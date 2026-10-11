@@ -1,44 +1,15 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Sun, 11 Oct 2026 23:26:43 +0000
-Message-ID: <573011.patch.677713c487ee@nixpkgs.nixlore.dev>
-In-Reply-To: <573011@nixpkgs.nixlore.dev>
-References: <573011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 18.8.9 -> 18.9.2
+Date: Sun, 11 Oct 2026 23:28:55 +0000
+Message-ID: <572968.c6115112141@nixpkgs.nixlore.dev>
+In-Reply-To: <572968@nixpkgs.nixlore.dev>
+References: <572968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573011/commits/677713c487ee4402c4db9b14769879f632d9f485
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572968#issuecomment-6115112141
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 7cbe0fba8934..966a802602f0 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -3541,11 +3541,12 @@
-       ps:
-       with ps;
-       [
-+        kaco-modbus
-         modbus-connection
-         pymodbus
-         tmodbus
-       ]
--      ++ modbus-connection.optional-dependencies.tmodbus; # missing inputs: kaco-modbus
-+      ++ modbus-connection.optional-dependencies.tmodbus;
-     "kaiser_nienhaus" =
-       ps: with ps; [
-       ];
-@@ -8927,6 +8928,7 @@
-     "juicenet"
-     "justnimbus"
-     "jvc_projector"
-+    "kaco_modbus"
-     "kaleidescape"
-     "karakeep"
-     "keenetic_ndms2"
+@naxdy are you still planning on being involved with maintaining this package?
