@@ -1,39 +1,64 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "ford-prefect" <ford-prefect@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] music-assistant: fix librespot patch
-Date: Sun, 11 Oct 2026 17:06:18 +0000
-Message-ID: <572850.r5484166820@nixpkgs.nixlore.dev>
-In-Reply-To: <572850@nixpkgs.nixlore.dev>
-References: <572850@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pixelfed_0.12.9_=E2=86=92_0.14.4?=
+Date: Sun, 11 Oct 2026 17:07:06 +0000
+Message-ID: <572890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572850#pullrequestreview-5484166820
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572890
+X-GitHub-Login: ford-prefect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Checked that `providers/spotify/helpers.py` gets patched correctly this time.
+- Stable (26.05)
 
-PS: I'm not familiar with the patch machinery in nixpkgs, but perhaps when the patch is malformed it should throw an error? `git patch` for example failed to apply the broken patch when I tested it iirc
+### Package name
 
-## `nixpkgs-review` result
+pixelfed
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+### Upstream version
 
-Command: `nixpkgs-review pr 572850 --tests`
-Commit: `b69e583d48048f589e5912f5be2c1e04879290dc`
+0.14.4
+
+### Nixpkgs version
+
+0.12.9
+
+### Changelog
+
+https://github.com/pixelfed/pixelfed/releases
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@eljamm
+@ethancedwards8
+@phanirithvij
+@Prince213
 
 ---
-### `x86_64-linux`
 
-  ✅ 1 test built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- music-assistant.tests
 
-  ✅ 1 package built:
+### I assert that this issue is relevant for Nixpkgs
 
-- music-assistant
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/572890
