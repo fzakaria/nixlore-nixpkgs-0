@@ -1,27 +1,27 @@
 From: "John Rizzo" <johnrizzo1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] vectorcraft: init at 0.7.0
-Date: Sun, 11 Oct 2026 20:22:40 +0000
-Message-ID: <572947.patch.3ba31147f19a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] wordcraft: init at 0.5.0
+Date: Sun, 11 Oct 2026 20:22:41 +0000
+Message-ID: <572947.patch.6bd3a48fda19@nixpkgs.nixlore.dev>
 In-Reply-To: <572947@nixpkgs.nixlore.dev>
 References: <572947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572947/commits/3ba31147f19a71eafb94644a901fb35b4734007f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572947/commits/6bd3a48fda192f1faf1150672b92aada98d7490f
 X-GitHub-Login: johnrizzo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/vectorcraft/package.nix | 175 ++++++++++++++++++++++++
+ pkgs/by-name/wo/wordcraft/package.nix | 175 ++++++++++++++++++++++++++
  1 file changed, 175 insertions(+)
- create mode 100644 pkgs/by-name/ve/vectorcraft/package.nix
+ create mode 100644 pkgs/by-name/wo/wordcraft/package.nix
 
-diff --git a/pkgs/by-name/ve/vectorcraft/package.nix b/pkgs/by-name/ve/vectorcraft/package.nix
+diff --git a/pkgs/by-name/wo/wordcraft/package.nix b/pkgs/by-name/wo/wordcraft/package.nix
 new file mode 100644
-index 000000000000..816df920c4a9
+index 000000000000..ef8fecfd33cf
 --- /dev/null
-+++ b/pkgs/by-name/ve/vectorcraft/package.nix
++++ b/pkgs/by-name/wo/wordcraft/package.nix
 @@ -0,0 +1,175 @@
 +{
 +  lib,
@@ -49,16 +49,16 @@ index 000000000000..816df920c4a9
 +}:
 +
 +let
-+  pname = "vectorcraft";
-+  version = "0.7.0";
-+  commit = "af7a5239be4636035abf7ecf79e6b0b8d274c7c3";
-+  buildDate = "2026-10-08";
++  pname = "wordcraft";
++  version = "0.5.0";
++  commit = "e4b7d155f15a7784197ba34eeea0b54490d70eb2";
++  buildDate = "2026-10-10";
 +
 +  craftFonts = fetchFromGitHub {
 +    owner = "storytold";
 +    repo = "craft-fonts";
-+    rev = "abb83316d96aa59c1cf64784289e378fe9fa5695";
-+    hash = "sha256-e+6HpOYoAFTh6mNfGBBw2njnBzcE8W8+Jybv1+dKOCA=";
++    rev = "8dcdacd5153e64560d109541a47d806f26f048c0";
++    hash = "sha256-4E9OrthE5z39xFXpvpwn4Fn6RH3wX2sF56rZZejZT+I=";
 +  };
 +
 +  runtimeLibs = lib.optionals stdenv.hostPlatform.isLinux [
@@ -76,9 +76,9 @@ index 000000000000..816df920c4a9
 +
 +  workspacePackages = [
 +    "-p"
-+    "vectorcraft"
++    "wordcraft"
 +    "-p"
-+    "vectorcraft-cli"
++    "wordcraft-cli"
 +  ];
 +in
 +rustPlatform.buildRustPackage {
@@ -88,12 +88,12 @@ index 000000000000..816df920c4a9
 +
 +  src = fetchFromGitHub {
 +    owner = "storytold";
-+    repo = "vectorcraft";
++    repo = "wordcraft";
 +    rev = "v${version}";
-+    hash = "sha256-W76TxJHWIfLwFmocahH8MCaWARGJYS6q3YLJNoWb0AI=";
++    hash = "sha256-yJk5hzvvjwJXJkZFc/dO+Llf70w7xZnoX7zI3ifIuoY=";
 +  };
 +
-+  cargoHash = "sha256-mCTuARKTk/8Dhiefool5VAUlYEM+tSu4tkUTnmlKaLY=";
++  cargoHash = "sha256-OljEFWaPOT3nmWU/xVTcbn3ePAdEYkhG6/U4ysVG9Kc=";
 +
 +  nativeBuildInputs = [
 +    pkg-config
@@ -119,25 +119,25 @@ index 000000000000..816df920c4a9
 +      CRAFT_FONTS_REQUIRED = "1";
 +    }
 +    // {
-+      VECTORCRAFT_BUILD_SHA = commit;
-+      VECTORCRAFT_BUILD_DATE = buildDate;
++      WORDCRAFT_BUILD_SHA = commit;
++      WORDCRAFT_BUILD_DATE = buildDate;
 +    };
 +
 +  postInstall = ''
-+    install -Dm644 packaging/linux/ai.storyteller.vectorcraft.desktop $out/share/applications/ai.storyteller.vectorcraft.desktop
-+    install -Dm644 packaging/linux/ai.storyteller.vectorcraft.mime.xml $out/share/mime/packages/ai.storyteller.vectorcraft.xml
++    install -Dm644 packaging/linux/ai.storyteller.wordcraft.desktop $out/share/applications/ai.storyteller.wordcraft.desktop
++    install -Dm644 packaging/linux/ai.storyteller.wordcraft.mime.xml $out/share/mime/packages/ai.storyteller.wordcraft.xml
 +
 +    mkdir -p $out/share/metainfo
 +    sed -e "s/@VERSION@/${version}/g" -e "s/@DATE@/${buildDate}/g" \
-+      packaging/linux/ai.storyteller.vectorcraft.metainfo.xml.in > $out/share/metainfo/ai.storyteller.vectorcraft.metainfo.xml
++      packaging/linux/ai.storyteller.wordcraft.metainfo.xml.in > $out/share/metainfo/ai.storyteller.wordcraft.metainfo.xml
 +
 +    mkdir -p $out/share/icons
 +    cp -r assets/app-icon/hicolor $out/share/icons/
 +
-+    mkdir -p $out/share/doc/vectorcraft
-+    for f in README.md LICENSE LICENSE-MIT LICENSE-APACHE NOTICE COPYRIGHT; do
++    mkdir -p $out/share/doc/wordcraft
++    for f in README.md LICENSE LICENSE-MIT LICENSE-APACHE COPYRIGHT NOTICE ATTRIBUTION.md; do
 +      if [ -f "$f" ]; then
-+        install -Dm644 "$f" "$out/share/doc/vectorcraft/$f"
++        install -Dm644 "$f" "$out/share/doc/wordcraft/$f"
 +      fi
 +    done
 +  ''
@@ -145,22 +145,22 @@ index 000000000000..816df920c4a9
 +    for lic in ${craftFonts}/fonts/*/OFL.txt; do
 +      if [ -f "$lic" ]; then
 +        fam=$(basename $(dirname "$lic"))
-+        install -Dm644 "$lic" "$out/share/doc/vectorcraft/OFL-$fam.txt"
++        install -Dm644 "$lic" "$out/share/doc/wordcraft/OFL-$fam.txt"
 +      fi
 +    done
 +  ''
 +  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+        wrapProgram $out/bin/vectorcraft \
++        wrapProgram $out/bin/wordcraft \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${
 +            lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""
 +          } \
 +          ${lib.optionalString defaultToXWayland "--unset WAYLAND_DISPLAY --unset WAYLAND_SOCKET"}
 +
-+        wrapProgram $out/bin/vectorcraft-cli \
++        wrapProgram $out/bin/wordcraft-cli \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
 +
-+        makeWrapper $out/bin/.vectorcraft-wrapped $out/bin/vectorcraft-xwayland \
++        makeWrapper $out/bin/.wordcraft-wrapped $out/bin/wordcraft-xwayland \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${
 +            lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""
@@ -168,33 +168,33 @@ index 000000000000..816df920c4a9
 +          --unset WAYLAND_DISPLAY \
 +          --unset WAYLAND_SOCKET
 +
-+        makeWrapper $out/bin/.vectorcraft-wrapped $out/bin/vectorcraft-wayland \
++        makeWrapper $out/bin/.wordcraft-wrapped $out/bin/wordcraft-wayland \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""}
 +
-+        cat >> $out/share/applications/ai.storyteller.vectorcraft.desktop <<EOF
++        cat >> $out/share/applications/ai.storyteller.wordcraft.desktop <<EOF
 +
 +    Actions=XWayland;Wayland;
 +
 +    [Desktop Action XWayland]
-+    Name=Open under XWayland
-+    Exec=vectorcraft-xwayland %F
++    Name=Open under XWayland (Drag and Drop support)
++    Exec=wordcraft-xwayland %F
 +
 +    [Desktop Action Wayland]
 +    Name=Open under native Wayland
-+    Exec=vectorcraft-wayland %F
++    Exec=wordcraft-wayland %F
 +    EOF
 +  '';
 +
 +  meta = with lib; {
-+    description = "Open-source, clean-room reimplementation of Adobe Illustrator in pure Rust";
-+    homepage = "https://github.com/storytold/vectorcraft";
++    description = "Clean-room word processor and document designer in pure Rust";
++    homepage = "https://github.com/storytold/wordcraft";
 +    license = with licenses; [
 +      mit
 +      asl20
 +    ];
 +    maintainers = with lib.maintainers; [ johnrizzo1 ];
-+    mainProgram = "vectorcraft";
++    mainProgram = "wordcraft";
 +    platforms = platforms.unix;
 +  };
 +}
