@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.66.0 -> 0.66.1
-Date: Sun, 11 Oct 2026 15:56:57 +0000
-Message-ID: <572751.merged.1791734217@nixpkgs.nixlore.dev>
-In-Reply-To: <572751@nixpkgs.nixlore.dev>
-References: <572751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: fix Darwin build
+Date: Sun, 11 Oct 2026 15:57:06 +0000
+Message-ID: <572863.c6110858853@nixpkgs.nixlore.dev>
+In-Reply-To: <572863@nixpkgs.nixlore.dev>
+References: <572863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572751
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572863#issuecomment-6110858853
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dfddc3d34c5f67b3053f13fd540ec9bf13ae98c.
+I'm also running into the same issue. Thanks for fixing it!
