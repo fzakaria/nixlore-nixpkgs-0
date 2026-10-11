@@ -1,33 +1,44 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buildVimPlugin: stop warning about vimPrefix
-Date: Sun, 11 Oct 2026 21:42:12 +0000
-Message-ID: <572980.patch.d9a8d60b89ec@nixpkgs.nixlore.dev>
-In-Reply-To: <572980@nixpkgs.nixlore.dev>
-References: <572980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 1.10.2 -> 1.14.0
+Date: Sun, 11 Oct 2026 21:49:11 +0000
+Message-ID: <572973.c6114175842@nixpkgs.nixlore.dev>
+In-Reply-To: <572973@nixpkgs.nixlore.dev>
+References: <572973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572980/commits/d9a8d60b89ec905c5053a5d0f96a42fffda8b326
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572973#issuecomment-6114175842
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removed in 2024 and it actually has nasty side effects like overriding
-version wont change name
----
- .../applications/editors/vim/plugins/utils/build-vim-plugin.nix | 2 --
- 1 file changed, 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/utils/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/utils/build-vim-plugin.nix
-index d79ceaadad6d..945ef9cb8493 100644
---- a/pkgs/applications/editors/vim/plugins/utils/build-vim-plugin.nix
-+++ b/pkgs/applications/editors/vim/plugins/utils/build-vim-plugin.nix
-@@ -26,8 +26,6 @@
-       drv = stdenv.mkDerivation (
-         attrs
-         // {
--          name = lib.warnIf (attrs ? vimprefix) "The 'vimprefix' is now hardcoded in toVimPlugin" name;
--
-           __structuredAttrs = true;
-           inherit
-             unpackPhase
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`cde55f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/cde55f7cf4df2aed115a191e06c6cebe7e6cadee))
+
+Command: `nixpkgs-review pr 572973`
+Commit: [`b94bed07e6200020a7c555c03fb5d7441078c0f4`](https://github.com/NixOS/nixpkgs/commit/b94bed07e6200020a7c555c03fb5d7441078c0f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b94bed07e6200020a7c555c03fb5d7441078c0f4..pull/572973/head))
+Merge: [`5e6fc34c4f414f9328e3cb665d5f1009d6dcca2b`](https://github.com/NixOS/nixpkgs/commit/5e6fc34c4f414f9328e3cb665d5f1009d6dcca2b)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/38177434834/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
