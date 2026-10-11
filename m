@@ -1,67 +1,28 @@
-From: "Kiran Rubin" <xor@vavakado.xyz>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hinoirisetr: 1.6.3 -> 1.6.5
-Date: Sun, 11 Oct 2026 17:34:29 +0000
-Message-ID: <572898.patch.eab4a832d490@nixpkgs.nixlore.dev>
-In-Reply-To: <572898@nixpkgs.nixlore.dev>
-References: <572898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-newt: 1.18.0 -> 1.18.1
+Date: Sun, 11 Oct 2026 17:37:56 +0000
+Message-ID: <572866.c6111793973@nixpkgs.nixlore.dev>
+In-Reply-To: <572866@nixpkgs.nixlore.dev>
+References: <572866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572898/commits/eab4a832d4907e05d22a3380feab834cdab3ead5
-X-GitHub-Login: vavakado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572866#issuecomment-6111793973
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/hinoirisetr/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hi/hinoirisetr/package.nix b/pkgs/by-name/hi/hinoirisetr/package.nix
-index f81630e23e47..9f0edd91294a 100644
---- a/pkgs/by-name/hi/hinoirisetr/package.nix
-+++ b/pkgs/by-name/hi/hinoirisetr/package.nix
-@@ -3,14 +3,14 @@
-   installShellFiles,
-   lib,
-   libnotify,
--  pandoc,
-   patchelf,
-   rustPlatform,
-+  scdoc,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hinoirisetr";
--  version = "1.6.3";
-+  version = "1.6.5";
- 
-   __structuredAttrs = true;
- 
-@@ -19,15 +19,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "me";
-     repo = "hinoirisetr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XgIeeVCnlntf2RopA6SMuFCgbqTlTEZv6V5ezjEHVKA=";
-+    hash = "sha256-/76APHYDswc1rKIk9aiQcOOax+L0+2iuayqjqEMCBSU=";
-   };
- 
--  cargoHash = "sha256-lydS9TWb+Y1PPC7C3Mn6KNVX1fsooAcDKJeKMnXWZY0=";
-+  cargoHash = "sha256-UX2Js2rrT6xBGe9CbgtqYF9F0tJdBYyiqjX5NpB09zc=";
- 
-   nativeBuildInputs = [
-     installShellFiles
--    pandoc
-     patchelf
-+    scdoc
-   ];
- 
-   buildInputs = [
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
- 
-   postBuild = ''
--    pandoc manpages/hinoirisetr.1.md -s -t man -o hinoirisetr.1
-+    scdoc < manpages/hinoirisetr.1.sc > hinoirisetr.1
-   '';
- 
-   postInstall = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572866`
+Commit: `59e1380e0eb03c55913a6b0fe1f44d5198a13202`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- fosrl-newt
+- pangolin-cli
