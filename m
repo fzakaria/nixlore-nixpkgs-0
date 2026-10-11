@@ -1,18 +1,41 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rkflashtool: 6.1 -> 0-unstable-2025-09-30
-Date: Sun, 11 Oct 2026 15:41:07 +0000
-Message-ID: <572669.c6110712030@nixpkgs.nixlore.dev>
-In-Reply-To: <572669@nixpkgs.nixlore.dev>
-References: <572669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.66.0 -> 0.66.1
+Date: Sun, 11 Oct 2026 15:42:48 +0000
+Message-ID: <572751.c6110727046@nixpkgs.nixlore.dev>
+In-Reply-To: <572751@nixpkgs.nixlore.dev>
+References: <572751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572669#issuecomment-6110712030
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572751#issuecomment-6110727046
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ungeskriptet ig you as a guy who recently touched this package may want to review these changes.
-Basically, rkflastool is abandoned and community maintains a fork with support of newer platforms
+## `nixpkgs-review` result
 
-Arch Linux AUR packages this fork (https://aur.archlinux.org/packages/rkflashtool)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572751`
+Commit: `8e5f32e5dedef6fc28db6f11b7f5583357f45b1d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- lazygit
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- lazygit
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- lazygit
