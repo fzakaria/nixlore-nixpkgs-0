@@ -1,41 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prototext: init at 0.3.0
-Date: Sun, 11 Oct 2026 14:11:51 +0000
-Message-ID: <572580.c6109906484@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 14:12:04 +0000
+Message-ID: <572580.r5483617427@nixpkgs.nixlore.dev>
 In-Reply-To: <572580@nixpkgs.nixlore.dev>
 References: <572580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572580#issuecomment-6109906484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572580#pullrequestreview-5483617427
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good, thanks!
 
-Command: `nixpkgs-review pr 572580`
-Commit: `259af5471039f88e44edf6d68abc3aea1c2ee635`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- prototext
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- prototext
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- prototext
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
