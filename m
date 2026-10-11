@@ -1,51 +1,47 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vim utils: remove some old warnings
-Date: Sun, 11 Oct 2026 21:42:10 +0000
-Message-ID: <572980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimUtils: throw on addRtp
+Date: Sun, 11 Oct 2026 21:42:11 +0000
+Message-ID: <572980.patch.d13750aa2517@nixpkgs.nixlore.dev>
+In-Reply-To: <572980@nixpkgs.nixlore.dev>
+References: <572980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572980/commits/d13750aa25177467ab8719a86cfd9162d15e235f
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-removed some old warnings.
-see commit messages for details
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+we've been warning for years, let's throw in this release and remove on
+next release.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572980
-base-commit: 740d2c7ed1a0db1f9e1e41c697f3411ea137f1a2
+ .../applications/editors/vim/plugins/utils/build-vim-plugin.nix | 2 +-
+ pkgs/applications/editors/vim/plugins/utils/vim-utils.nix       | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/utils/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/utils/build-vim-plugin.nix
+index a9d023b6c491..d79ceaadad6d 100644
+--- a/pkgs/applications/editors/vim/plugins/utils/build-vim-plugin.nix
++++ b/pkgs/applications/editors/vim/plugins/utils/build-vim-plugin.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ {
+-  addRtp = drv: lib.warn "`addRtp` is deprecated, does nothing." drv;
++  addRtp = drv: lib.throw "`addRtp` has been removed.";
+ 
+   buildVimPlugin =
+     {
+diff --git a/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix b/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
+index 7d5af312e476..5fcdc8f18f4d 100644
+--- a/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
++++ b/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
+@@ -114,7 +114,7 @@
+ 
+     vim_with_plugins =
+       let vim = vim-full;
+-          inherit (vimUtil.override {inherit vim}) rtpPath addRtp buildVimPlugin vimHelpTags;
++          inherit (vimUtil.override {inherit vim}) rtpPath buildVimPlugin vimHelpTags;
+           vimPlugins = [
+             # the derivation list from the buffer created by nix#ExportPluginsForNix
+             # don't set which will default to pkgs.vimPlugins
