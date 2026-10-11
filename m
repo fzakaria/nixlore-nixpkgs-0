@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.wal2jon: 2.6 -> 2.7
-Date: Sun, 11 Oct 2026 10:04:30 +0000
-Message-ID: <572757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.wal2jon: 2.6 -> 2.7
+Date: Sun, 11 Oct 2026 10:04:31 +0000
+Message-ID: <572757.patch.fcb9e3973833@nixpkgs.nixlore.dev>
+In-Reply-To: <572757@nixpkgs.nixlore.dev>
+References: <572757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572757/commits/fcb9e397383343e54cc55b49ea2b6a574d860028
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,34 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Release Notes:
 https://github.com/eulerto/wal2json/releases/tag/wal2json_2_7
-
-Adds support for PG 19.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572757
-base-commit: 24d9c5c1022f35576c93b82fcbebc6d921e49997
+ pkgs/servers/sql/postgresql/ext/wal2json.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/wal2json.nix b/pkgs/servers/sql/postgresql/ext/wal2json.nix
+index 44a54bf17a9e..3aa405eb52b2 100644
+--- a/pkgs/servers/sql/postgresql/ext/wal2json.nix
++++ b/pkgs/servers/sql/postgresql/ext/wal2json.nix
+@@ -9,13 +9,13 @@
+ 
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "wal2json";
+-  version = "2.6";
++  version = "2.7";
+ 
+   src = fetchFromGitHub {
+     owner = "eulerto";
+     repo = "wal2json";
+     tag = "wal2json_${lib.replaceString "." "_" finalAttrs.version}";
+-    hash = "sha256-+QoACPCKiFfuT2lJfSUmgfzC5MXf75KpSoc2PzPxKyM=";
++    hash = "sha256-9MgrR5szMoFskiyG162AuqNw3k+YznN/sjIAScLFP/8=";
+   };
+ 
+   makeFlags = [ "USE_PGXS=1" ];
