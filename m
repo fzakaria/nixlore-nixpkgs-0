@@ -1,30 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "m9tdev" <m9tdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rahasher: 1.8.3 -> 1.8.4
-Date: Sun, 11 Oct 2026 23:22:42 +0000
-Message-ID: <572928.c6115060328@nixpkgs.nixlore.dev>
-In-Reply-To: <572928@nixpkgs.nixlore.dev>
-References: <572928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipsw: 3.1.673 -> 3.1.736
+Date: Sun, 11 Oct 2026 23:23:08 +0000
+Message-ID: <573010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572928#issuecomment-6115060328
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573010
+X-GitHub-Login: m9tdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gaelj wants to merge this PR.
+Changelog: https://github.com/blacktop/ipsw/releases/tag/v3.1.736
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: gaelj is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: gaelj is a maintainer of all touched packages on the master branch.
+## Things done
 
-:x: Pull Request could not be merged (#305350)
+- **Update to 3.1.736.** With 3.1.673, `ipsw download dev` (Apple Developer Portal) fails at sign-in: `failed to deserialize response body JSON: invalid character '<'`. 3.1.736 signs in and downloads (tested 2026-10-11 with an Xcode 27 download).
+- **`proxyVendor = true`.** In newer releases, `internal/diff/sandbox.go` and `cmd/ipsw/cmd/sb/sb_reach.go` (both `//go:build sandbox`) import `pkg/sandbox`, which upstream keeps out of git (`.gitignore`; closed source). The default build does not compile them, but `go mod vendor` resolves the imports of all build tags and fails with `no required module provides package github.com/blacktop/ipsw/pkg/sandbox`. Upstream's goreleaser config uses `go mod download` for the same reason.
+- **Version flags fixed.** `-X …AppVersion==${version}` made `ipsw version` print `=3.1.673`. Now it prints `Version: 3.1.736, BuildCommit: v3.1.736`.
+
+- Built on x86_64-linux (NixOS) against master `cb90777e`.
+- Tested: `ipsw version`, `ipsw download dev` (sign-in with 2FA, Xcode download).
+- `nixfmt` passes.
+- [ ] Not tested on Darwin or aarch64-linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573010
+base-commit: 3554b585247dd6c35dd977073d852cee72d1cc28
