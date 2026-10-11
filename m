@@ -1,49 +1,33 @@
-From: "ibbem" <ibbem@users.noreply.github.com>
+From: "ibbem" <ibbem@ibbem.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pass-git-helper: document breaking changes
-Date: Sun, 11 Oct 2026 12:35:46 +0000
-Message-ID: <572796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pass-git-helper: document breaking changes
+Date: Sun, 11 Oct 2026 12:35:47 +0000
+Message-ID: <572796.patch.df967f7ab8a3@nixpkgs.nixlore.dev>
+In-Reply-To: <572796@nixpkgs.nixlore.dev>
+References: <572796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572796/commits/df967f7ab8a385d6f39788f0180d8232705d987d
 X-GitHub-Login: ibbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The actual update was committed in 307de257e0dc4e2d79e48792c071ec6f0699f15e
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The actual update was committed in
+307de257e0dc4e2d79e48792c071ec6f0699f15e
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572796
-base-commit: 3549ae1e157c8d4c2f2b1444ef9f5717edf168cc
+ doc/release-notes/rl-2611.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index b0e6bbab75b6..aed3f73ac353 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -206,6 +206,8 @@
+ 
+ - `katex` has been updated from 0.16 to 0.18 and has introduced breaking changes.  See upstream changelog for details: [0.17.0](https://github.com/KaTeX/KaTeX/releases/tag/v0.17.0), [0.18.0](https://github.com/KaTeX/KaTeX/releases/tag/v0.18.0).
+ 
++- `pass-git-helper` has been updated to `5.x.x` which has introduced some breaking changes. See [upstream changelog](https://github.com/languitar/pass-git-helper/releases/tag/v5.0.0) for details.
++
+ - `keycloak` was updated to >= 26.7.0 and includes some breaking internal (API) changes. See the [upstream migration guide](https://www.keycloak.org/docs/latest/upgrading/#migrating-to-26-7-0) for more information.
+ 
+ - `pdfium` is now built from source instead of packaging prebuilt binaries. `pdfium-binaries` has been renamed to `pdfium`, and `pdfium-binaries-v8` has been removed.
