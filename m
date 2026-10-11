@@ -1,56 +1,52 @@
-From: "Dmitry Bogatov" <git#v1@kaction.cc>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnum4: build offline html documentation
-Date: Sun, 11 Oct 2026 13:12:07 +0000
-Message-ID: <572806.patch.d1918f30424e@nixpkgs.nixlore.dev>
-In-Reply-To: <572806@nixpkgs.nixlore.dev>
-References: <572806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiokef: unbreak python3.14
+Date: Sun, 11 Oct 2026 13:13:45 +0000
+Message-ID: <572807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572806/commits/d1918f30424ec1c9346ad87cd6a3563b22a96b4d
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572807
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since GNU m4 is a bootstrap package, the documentation is built in a
-separate derivation instead of being new output of main derivation.
----
- pkgs/by-name/gn/gnum4/package.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+This fixes the Hydra breakage:
+https://hydra.nixos.org/build/347231022
 
-diff --git a/pkgs/by-name/gn/gnum4/package.nix b/pkgs/by-name/gn/gnum4/package.nix
-index 78e02d2698fa..899e5b9885fe 100644
---- a/pkgs/by-name/gn/gnum4/package.nix
-+++ b/pkgs/by-name/gn/gnum4/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   gnulib,
-+  texinfo,
- }:
- 
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -49,6 +50,23 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   __structuredAttrs = true;
- 
-+  # Separate derivation due bootstrapping and cyclic dependencies.
-+  passthru.doc = stdenv.mkDerivation {
-+    # Mimic look and feel of multiple outputs.
-+    name = "${finalAttrs.pname}-${finalAttrs.version}-doc";
-+    inherit (finalAttrs) src;
-+    dontConfigure = true;
-+
-+    nativeBuildInputs = [ texinfo ];
-+    buildPhase = ''
-+      makeinfo --html --no-split doc/m4.texi
-+    '';
-+
-+    installPhase = ''
-+      install -Dm644 ./m4.html $out/share/doc/${finalAttrs.pname}-${finalAttrs.version}/index.html
-+    '';
-+  };
-+
-   meta = {
-     description = "GNU M4, a macro processor";
-     longDescription = ''
+REF: https://github.com/NixOS/nixpkgs/issues/566956
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572807
+base-commit: d189d380577c3365d5ecb5b3c5c3ac731759e9ad
