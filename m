@@ -1,35 +1,38 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 7.2.9 -> 7.2.10
-Date: Sun, 11 Oct 2026 19:02:21 +0000
-Message-ID: <572920.patch.c21a6a91d12a@nixpkgs.nixlore.dev>
-In-Reply-To: <572920@nixpkgs.nixlore.dev>
-References: <572920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syntax-highlight: fix CLI app bundle lookup
+Date: Sun, 11 Oct 2026 19:03:33 +0000
+Message-ID: <572917.c6112581079@nixpkgs.nixlore.dev>
+In-Reply-To: <572917@nixpkgs.nixlore.dev>
+References: <572917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572920/commits/c21a6a91d12a9b047a416ae32ce2e60bed46e4da
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572917#issuecomment-6112581079
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/7.2/ChangeLog-7.2.10-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/7.2.9-xanmod1..7.2.10-xanmod1?from_project_id=51590166
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 02c77a10b82a..698d447beffe 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -21,8 +21,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "7.2.9";
--      hash = "sha256-BQU4U4YdDVxUGasAiCgoZ7jWMkPcTfkHDiimyKIhwQ4=";
-+      version = "7.2.10";
-+      hash = "sha256-mix9hVthsoqJdf/2vZ/qltl2wb+yIMw8Kw6o5rkkzQg=";
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 572917`
+Commit: [`af2e58303b6b005c71b1cd2ade70e85072d7fcbe`](https://github.com/NixOS/nixpkgs/commit/af2e58303b6b005c71b1cd2ade70e85072d7fcbe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/af2e58303b6b005c71b1cd2ade70e85072d7fcbe..pull/572917/head))
+Merge: [`967c7ffb9f73b2a37e03806608989851f61c764d`](https://github.com/NixOS/nixpkgs/commit/967c7ffb9f73b2a37e03806608989851f61c764d)
+
+Triggered by @kinnrai (72676584)
+Logs: https://github.com/kinnrai/nixpkgs-review-gha/actions/runs/38166147435/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- syntax-highlight
