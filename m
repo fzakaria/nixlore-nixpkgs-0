@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmopolitan: fix build
-Date: Sun, 11 Oct 2026 02:34:39 +0000
-Message-ID: <572373.merged.1791686079@nixpkgs.nixlore.dev>
-In-Reply-To: <572373@nixpkgs.nixlore.dev>
-References: <572373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asmc-linux: 2.39.07 -> 2.40
+Date: Sun, 11 Oct 2026 05:23:54 +0000
+Message-ID: <572370.c6105804638@nixpkgs.nixlore.dev>
+In-Reply-To: <572370@nixpkgs.nixlore.dev>
+References: <572370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572373
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572370#issuecomment-6105804638
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2edbf2c9ff5f2dbf2751cae2a7961823c26e49d6.
+@NixOS/nixpkgs-merge-bot merge
