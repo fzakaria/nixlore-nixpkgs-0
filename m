@@ -1,46 +1,33 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mistral-rs: mark as broken on cuda 13.4
-Date: Sun, 11 Oct 2026 13:59:56 +0000
-Message-ID: <572820.patch.d93a9f1ea781@nixpkgs.nixlore.dev>
-In-Reply-To: <572820@nixpkgs.nixlore.dev>
-References: <572820@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/93] buildLinux: drop obsolete `preUnpack`
+Date: Sun, 11 Oct 2026 13:59:57 +0000
+Message-ID: <572819.patch.d53079faf7e1@nixpkgs.nixlore.dev>
+In-Reply-To: <572819@nixpkgs.nixlore.dev>
+References: <572819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572820/commits/d93a9f1ea78136d985e1c24dd2e00725adebed29
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/d53079faf7e182aa44615be9f10c3ea0df022c93
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was added in 2c38df1c5bd2f79b9c6f28118ae0520fdd95974b, and has
+been inert since f620b1b693ec25af1aadcb0508710dc22e92453a.
 ---
- pkgs/by-name/mi/mistral-rs/package.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/kernel/generic.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mistral-rs/package.nix b/pkgs/by-name/mi/mistral-rs/package.nix
-index 8d7d31caf092..e7e48296088c 100644
---- a/pkgs/by-name/mi/mistral-rs/package.nix
-+++ b/pkgs/by-name/mi/mistral-rs/package.nix
-@@ -294,11 +294,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         [ "x86_64-linux" ]
-       else
-         lib.platforms.unix;
--    problems = lib.optionalAttrs mklSupport {
--      broken-mkl-support = {
--        kind = "broken";
--        message = "mistral-rs' MKL support is currently broken.";
-+    problems =
-+      lib.optionalAttrs mklSupport {
-+        broken-mkl-support = {
-+          kind = "broken";
-+          message = "mistral-rs' MKL support is currently broken.";
-+        };
-+      }
-+      // lib.optionalAttrs (cudaSupport && (cudaPackages.cudaAtLeast "13.4")) {
-+        unsupported-cuda-toolkit = {
-+          kind = "broken";
-+          message = "mistral-rs is not compatible with CUDA ${cudaPackages.cudaMajorMinorVersion}.";
-+        };
-       };
--    };
-   };
- })
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 7016c21eba69..5790a2daeec7 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -194,8 +194,6 @@ lib.makeOverridable (
+         sed -e '/fflush(stdout);/i\printf("###");' -i scripts/kconfig/conf.c
+       '';
+ 
+-      preUnpack = kernel.preUnpack or "";
+-
+       inherit (kernel) src patches;
+ 
+       buildPhase =
