@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: don't fail if sourceRoot is already source
-Date: Sun, 11 Oct 2026 11:53:27 +0000
-Message-ID: <572739.merged.1791719607@nixpkgs.nixlore.dev>
-In-Reply-To: <572739@nixpkgs.nixlore.dev>
-References: <572739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-matter-hub: 2.0.57 -> 2.0.58
+Date: Sun, 11 Oct 2026 11:54:16 +0000
+Message-ID: <572709.merged.1791719656@nixpkgs.nixlore.dev>
+In-Reply-To: <572709@nixpkgs.nixlore.dev>
+References: <572709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572739
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572709
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 01e51f3d3a8b0649848496dfcf29fc0accb2ca3a.
+Merged into master as 55b64f6f6db46679639a19f972186b4583a2bef6.
