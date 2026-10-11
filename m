@@ -1,34 +1,38 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/93] linux: drop obsolete hardened variant patching
-Date: Sun, 11 Oct 2026 14:00:00 +0000
-Message-ID: <572819.patch.7c34df332248@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/93] linux: drop obsolete AArch64 kept file
+Date: Sun, 11 Oct 2026 14:00:01 +0000
+Message-ID: <572819.patch.cd5b3241f5bb@nixpkgs.nixlore.dev>
 In-Reply-To: <572819@nixpkgs.nixlore.dev>
 References: <572819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/7c34df332248f979b0331b9967db93c8ab21b57b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/cd5b3241f5bb23a7190bf7e47e3585ceb6958db9
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hardened kernel was removed, but this is in any case redundant
-to the blanket `patchShebangs scripts` a few lines below.
+This has been obsolete since 4.15; see upstream commit
+[be0f272bfc83797f70d44faca86954df62e2bbc0].
+
+[be0f272bfc83797f70d44faca86954df62e2bbc0]:
+<https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=be0f272bfc83797f70d44faca86954df62e2bbc0>
 ---
- pkgs/os-specific/linux/kernel/build.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/os-specific/linux/kernel/build.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index dd49ad44673a..42a7dcacae86 100644
+index 42a7dcacae86..2f99a68e0da1 100644
 --- a/pkgs/os-specific/linux/kernel/build.nix
 +++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -293,9 +293,6 @@ lib.makeOverridable (
-     ++ commonMakeFlags;
+@@ -382,8 +382,8 @@ lib.makeOverridable (
+       # from a `try-run` call from the Makefile
+       rm -f $dev/lib/modules/${modDirVersion}/build/.[0-9]*.d
  
-     postPatch = ''
--      # Some linux-hardened patches now remove certain files in the scripts directory, so the file may not exist.
--      [[ -f scripts/ld-version.sh ]] && patchShebangs scripts/ld-version.sh
--
-       # Set randstruct seed to a deterministic but diversified value. Note:
-       # we could have instead patched gen-random-seed.sh to take input from
-       # the buildFlags, but that would require also patching the kernel's
+-      # Keep some extra files on some arches (powerpc, aarch64)
+-      for f in arch/powerpc/lib/crtsavres.o arch/arm64/kernel/ftrace-mod.o; do
++      # Keep an extra file on powerpc
++      for f in arch/powerpc/lib/crtsavres.o; do
+         if [ -f "$buildRoot/$f" ]; then
+           mkdir -p "$(dirname $dev/lib/modules/${modDirVersion}/build/$f)"
+           cp $buildRoot/$f $dev/lib/modules/${modDirVersion}/build/$f
