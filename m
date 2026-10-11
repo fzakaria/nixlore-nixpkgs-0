@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amz-x" <amz-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.74.4 -> 0.74.5
-Date: Sun, 11 Oct 2026 03:57:17 +0000
-Message-ID: <572683.patch.f2dfc4a92b40@nixpkgs.nixlore.dev>
-In-Reply-To: <572683@nixpkgs.nixlore.dev>
-References: <572683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pantheon updates 2026-10-11
+Date: Sun, 11 Oct 2026 04:00:59 +0000
+Message-ID: <572665.r5481808348@nixpkgs.nixlore.dev>
+In-Reply-To: <572665@nixpkgs.nixlore.dev>
+References: <572665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572683/commits/f2dfc4a92b40f2afe85538d8dec183f57b9b3f69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572665#pullrequestreview-5481808348
+X-GitHub-Login: amz-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fz/fzf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fz/fzf/package.nix b/pkgs/by-name/fz/fzf/package.nix
-index ef3e4c9f499f..7c23e0c4e80e 100644
---- a/pkgs/by-name/fz/fzf/package.nix
-+++ b/pkgs/by-name/fz/fzf/package.nix
-@@ -11,7 +11,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fzf";
--  version = "0.74.4";
-+  version = "0.74.5";
- 
-   __structuredAttrs = true;
- 
-@@ -19,7 +19,7 @@ buildGoModule (finalAttrs: {
-     owner = "junegunn";
-     repo = "fzf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QQ4hwbTeZ6MSojjCFn7dlISz1aGQbewGq4wnfs3/4K0=";
-+    hash = "sha256-+v3oSlf3HBpPkNqS3QxRV/B1yHYb07/a70WYuS0aopY=";
-   };
- 
-   vendorHash = "sha256-NojjUf/3c4q4B96eQ/qcI+GdRvHakHUyMRaQ6/IZpEw=";
+Thank you! Was about to open PRs for both those packages, you beat me to it. 😃 Looks good, approved!
+
+Reviewed-by: amz-x <amz-x@users.noreply.github.com>
