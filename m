@@ -1,27 +1,29 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rkflashtool: 6.1 -> 0-unstable-2025-09-30
+Subject: [PATCH 0/1] ffmpeg: fix musl build
 Date: Sun, 11 Oct 2026 01:42:12 +0000
-Message-ID: <572655@nixpkgs.nixlore.dev>
+Message-ID: <572656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572655
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572656
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+MPEG tests exceeded the default musl stack size.
+
 ## Things done
 
-- Built on platform:
+- Built `pkgsMusl.ffmpeg-headless` on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -42,9 +44,6 @@ Content-Transfer-Encoding: 8bit
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Basically, rockchip was abandoned and forked onto https://github.com/linux-rockchip/rkflashtool, which has support for newer platforms.
-Other distros like archlinux package newer version - https://aur.archlinux.org/packages/rkflashtool
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572655
-base-commit: 62a8af03ba0588a93297c9c0899d87f99f2ac85f
+GitHub: https://github.com/NixOS/nixpkgs/pull/572656
+base-commit: f37cc68bb3a493d83d6b9cd2fda47fbeb06e22b3
