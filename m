@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.wal2jon: 2.6 -> 2.7
-Date: Sun, 11 Oct 2026 10:31:34 +0000
-Message-ID: <572757.c6108101465@nixpkgs.nixlore.dev>
-In-Reply-To: <572757@nixpkgs.nixlore.dev>
-References: <572757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oas2html: init at 0.1.0
+Date: Sun, 11 Oct 2026 10:32:55 +0000
+Message-ID: <572761.c6108111578@nixpkgs.nixlore.dev>
+In-Reply-To: <572761@nixpkgs.nixlore.dev>
+References: <572761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572757#issuecomment-6108101465
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572761#issuecomment-6108111578
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,53 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 572757 --additional-package postgresql15Packages.wal2json.tests --additional-package postgresql18Packages.wal2json.tests --additional-package postgresql14Packages.wal2json.tests --additional-package postgresql17Packages.wal2json.tests --additional-package postgresql16Packages.wal2json.tests --additional-package postgresql19Packages.wal2json.tests`
-Commit: `fcb9e397383343e54cc55b49ea2b6a574d860028`
+Command: `nixpkgs-review pr 572761`
+Commit: `1e93786ec815fe3a28461c37ecb68be46502a3e5`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  ✅ 1 package built:
 
-- postgresql14Packages.wal2json
-- postgresql14Packages.wal2json.tests
-- postgresql15Packages.wal2json
-- postgresql15Packages.wal2json.tests
-- postgresql16Packages.wal2json
-- postgresql16Packages.wal2json.tests
-- postgresql17Packages.wal2json
-- postgresql17Packages.wal2json.tests
-- postgresqlPackages.wal2json (postgresql18Packages.wal2json)
-- postgresql18Packages.wal2json.tests
-- postgresql19Packages.wal2json
-- postgresql19Packages.wal2json.tests
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- postgresql14Packages.wal2json
-- postgresql14Packages.wal2json.tests
-- postgresql15Packages.wal2json
-- postgresql15Packages.wal2json.tests
-- postgresql16Packages.wal2json
-- postgresql16Packages.wal2json.tests
-- postgresql17Packages.wal2json
-- postgresql17Packages.wal2json.tests
-- postgresqlPackages.wal2json (postgresql18Packages.wal2json)
-- postgresql18Packages.wal2json.tests
-- postgresql19Packages.wal2json
-- postgresql19Packages.wal2json.tests
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql14Packages.wal2json
-- postgresql15Packages.wal2json
-- postgresql16Packages.wal2json
-- postgresql17Packages.wal2json
-- postgresqlPackages.wal2json (postgresql18Packages.wal2json)
-- postgresql19Packages.wal2json
+- oas2html
