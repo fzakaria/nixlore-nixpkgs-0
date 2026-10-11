@@ -1,39 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.energyflip-api-client: remove disabled
-Date: Sun, 11 Oct 2026 22:47:57 +0000
-Message-ID: <572998.patch.a25498ccf7e7@nixpkgs.nixlore.dev>
-In-Reply-To: <572998@nixpkgs.nixlore.dev>
-References: <572998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/check-target-branch-policy: add exemption for kernel config
+Date: Sun, 11 Oct 2026 22:49:14 +0000
+Message-ID: <572634.c6114773645@nixpkgs.nixlore.dev>
+In-Reply-To: <572634@nixpkgs.nixlore.dev>
+References: <572634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572998/commits/a25498ccf7e7d0ee3b3d741fc7f25ae83e287554
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572634#issuecomment-6114773645
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/energyflip-api-client/default.nix           | 3 ---
- 1 file changed, 3 deletions(-)
+~~I'll change this to exempt all files in `pkgs/os-specific/linux/kernel/*` so it covers the config and package.~~
 
-diff --git a/pkgs/development/python-modules/energyflip-api-client/default.nix b/pkgs/development/python-modules/energyflip-api-client/default.nix
-index 8a1908e84723..509081b729d6 100644
---- a/pkgs/development/python-modules/energyflip-api-client/default.nix
-+++ b/pkgs/development/python-modules/energyflip-api-client/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
-   setuptools,
-   aiohttp,
-   yarl,
-@@ -15,8 +14,6 @@ buildPythonPackage (finalAttrs: {
-   version = "0.3.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.12";
--
-   src = fetchFromGitHub {
-     owner = "DieEneSchrodinger";
-     repo = "energyflip-client";
+Reconsidered this, kernel changes are usually just the config so for now I won't add a more complicated exemption.
