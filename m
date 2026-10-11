@@ -1,40 +1,46 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/93] linux: move `KBUILD_BUILD_VERSION` to `makeFlags`
-Date: Sun, 11 Oct 2026 14:00:08 +0000
-Message-ID: <572819.patch.1d4847e80275@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/93] linux: move `src` unsetting to `makeFlags`
+Date: Sun, 11 Oct 2026 14:00:09 +0000
+Message-ID: <572819.patch.40371828afbd@nixpkgs.nixlore.dev>
 In-Reply-To: <572819@nixpkgs.nixlore.dev>
 References: <572819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/1d4847e8027583cdcfff3e55657025cb2891520f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/40371828afbd8eb29b2ccf0c4dcdd4a950d31cdf
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No reason for this to be inconsistent between invocations, and it
-keeps flags out of our build targets variable.
+This is more consistent with how we handle the `modules` variable
+and allows for easier reuse.
 ---
- pkgs/os-specific/linux/kernel/build.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/build.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index 41d5441c48c7..f7727dc39554 100644
+index f7727dc39554..97673a1cd1e2 100644
 --- a/pkgs/os-specific/linux/kernel/build.nix
 +++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -218,7 +218,6 @@ lib.makeOverridable (
-           });
- 
-     buildFlags = [
--      "KBUILD_BUILD_VERSION=1-NixOS"
-       target
-       "scripts_gdb"
+@@ -341,6 +341,10 @@ lib.makeOverridable (
+       # variable before any Makefiles are read, ensuring that the
+       # kernel’s definition creates a new, unexported variable.
+       "--eval=undefine modules"
++
++      # unset $src because the build system tries to use it and spams a bunch of warnings
++      # see: https://github.com/torvalds/linux/commit/b1992c3772e69a6fd0e3fc81cd4d2820c8b6eca0
++      "--eval=undefine src"
      ]
-@@ -325,6 +324,7 @@ lib.makeOverridable (
-     makeFlags = [
-       "O=$(buildRoot)"
-       "KBUILD_BUILD_TIMESTAMP=@$(SOURCE_DATE_EPOCH)"
-+      "KBUILD_BUILD_VERSION=1-NixOS"
+     ++ commonMakeFlags;
  
-       "DTC_FLAGS=-@"
+@@ -365,10 +369,6 @@ lib.makeOverridable (
+       for i in $(find arch -name install.sh); do
+           patchShebangs "$i"
+       done
+-
+-      # unset $src because the build system tries to use it and spams a bunch of warnings
+-      # see: https://github.com/torvalds/linux/commit/b1992c3772e69a6fd0e3fc81cd4d2820c8b6eca0
+-      unset src
+     '';
  
+     configurePhase = ''
