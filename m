@@ -1,17 +1,20 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttt: init at 1.8.0
-Date: Sun, 11 Oct 2026 11:35:17 +0000
-Message-ID: <566783.c6108596456@nixpkgs.nixlore.dev>
-In-Reply-To: <566783@nixpkgs.nixlore.dev>
-References: <566783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/ovn: init module
+Date: Sun, 11 Oct 2026 12:47:41 +0000
+Message-ID: <566699.c6109180023@nixpkgs.nixlore.dev>
+In-Reply-To: <566699@nixpkgs.nixlore.dev>
+References: <566699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566783#issuecomment-6108596456
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566699#issuecomment-6109180023
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/90f1d3bd-b3ce-45d6-a7da-61eaa82c85e0
+@adamcstephens This should be ready now. From the previous version you considered, the following changed:
 
-Works fine without those dependencies.
+- patched ovn-ctl to support --no-monitor for db services (patch sent to upstream)
+- used --no-monitor and switched to forking for db services
+- added another patch to stabilize one test failure in system suite
+- added myself as maintainer for ovs nixos module and its nixos test
