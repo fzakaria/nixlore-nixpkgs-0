@@ -1,27 +1,15 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prototext: init at 0.3.0
+Subject: [PATCH 70/93] Merge master into staging-nixos
 Date: Sun, 11 Oct 2026 14:00:21 +0000
-Message-ID: <572580.rc4241844189@nixpkgs.nixlore.dev>
-In-Reply-To: <572580.rc4241770701@nixpkgs.nixlore.dev>
-References: <572580@nixpkgs.nixlore.dev> <572580.rc4241770701@nixpkgs.nixlore.dev>
+Message-ID: <572819.patch.a43db357fb88@nixpkgs.nixlore.dev>
+In-Reply-To: <572819@nixpkgs.nixlore.dev>
+References: <572819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572580#discussion_r4241844189
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/a43db357fb88c78803981fe0992c8e2970020aa6
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prototext/package.nix b/pkgs/by-name/pr/prototext/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  lib,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +  installShellFiles,
-> +  protobuf,
-> +  versionCheckHook,
-> +  nix-update-script,
-> +  stdenv,
-
-OK
+[nixlore: commit a43db357fb88c78803981fe0992c8e2970020aa6 is a merge and has no patch of its own.]
