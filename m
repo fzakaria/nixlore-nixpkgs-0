@@ -1,49 +1,42 @@
-From: "Luo Chen" <luochen1990@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/network-interfaces-systemd: drop duplicate wake-on-LAN link generator
-Date: Sun, 11 Oct 2026 16:30:40 +0000
-Message-ID: <572878.patch.6cdbbd8619d2@nixpkgs.nixlore.dev>
-In-Reply-To: <572878@nixpkgs.nixlore.dev>
-References: <572878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: 26.924.51851 -> 26.1007.21434 (Linux) / 26.1007.30912 (Darwin)
+Date: Sun, 11 Oct 2026 16:31:14 +0000
+Message-ID: <572855.c6111180296@nixpkgs.nixlore.dev>
+In-Reply-To: <572855@nixpkgs.nixlore.dev>
+References: <572855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572878/commits/6cdbbd8619d2297fd81da4b55f614d25bdcd1179
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572855#issuecomment-6111180296
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wakeOnLan .link generator added in 4dd357b322 duplicates what the
-shared generator in network-interfaces.nix already covers for both
-backends, and sets matchConfig.name — not a valid [Match] key for .link
-files (interface names are matched via OriginalName= per systemd.link(5)),
-so udevd logs "Unknown key 'name' in section [Match], ignoring" on every
-(re)load.
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 7fd4004d0511991fff3a0524856a9be09e28c5f0 → 2a8c86bc625fe3f592181e47efd8b4c9930b61d3
 
-The shared generator emits the correct OriginalName= and the same
-WakeOnLan= policy, so this block is redundant; removing it only silences
-the warning.
+Expand this for a reproducible command.
+```sh
+npb --base 7fd4004d0511991fff3a0524856a9be09e28c5f0 --head 2a8c86bc625fe3f592181e47efd8b4c9930b61d3 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Fixes #572877
+### `x86_64-linux`
 
-Signed-off-by: Luo Chen <luochen1990@gmail.com>
----
- nixos/modules/tasks/network-interfaces-systemd.nix | 6 ------
- 1 file changed, 6 deletions(-)
+✅ → ✅ · 1 package
+- `chatgpt`
 
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index d6568b85512e..b4f4332de96f 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -80,12 +80,6 @@ let
- 
-   interfaceNetworks = mkMerge (
-     forEach interfaces (i: {
--      links = mkIf i.wakeOnLan.enable {
--        "40-${i.name}" = {
--          matchConfig.name = i.name;
--          linkConfig.WakeOnLan = concatStringsSep " " i.wakeOnLan.policy;
--        };
--      };
-       netdevs = mkIf i.virtual {
-         "40-${i.name}" = {
-           netdevConfig = {
+### `aarch64-linux`
+
+✅ → ✅ · 1 package
+- `chatgpt`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 1 package
+- `chatgpt`
