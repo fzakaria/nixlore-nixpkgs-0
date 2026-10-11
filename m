@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-hypervisor: fix riscv64-linux build
-Date: Sun, 11 Oct 2026 14:38:52 +0000
-Message-ID: <572828.c6110147493@nixpkgs.nixlore.dev>
-In-Reply-To: <572828@nixpkgs.nixlore.dev>
-References: <572828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forecast: 0-unstable-2026-09-29 -> 0-unstable-2026-10-01
+Date: Sun, 11 Oct 2026 14:39:41 +0000
+Message-ID: <572752.c6110154933@nixpkgs.nixlore.dev>
+In-Reply-To: <572752@nixpkgs.nixlore.dev>
+References: <572752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572828#issuecomment-6110147493
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572752#issuecomment-6110154933
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 572828 --package cloud-hypervisor`
-Commit: `90a1ff5567779e54e3cdf0c2d441bfeb0ec0befe`
+Command: `nixpkgs-review pr 572752`
+Commit: `88de8deeb21f66ac118170f473f1b3d641b98664`
 
 ---
-### `riscv64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 package built:
 
-- cloud-hypervisor
+- forecast
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- forecast
