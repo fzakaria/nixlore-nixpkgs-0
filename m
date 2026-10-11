@@ -1,15 +1,19 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asmc-linux: 2.39.07 -> 2.40
-Date: Sun, 11 Oct 2026 05:23:54 +0000
-Message-ID: <572370.c6105804638@nixpkgs.nixlore.dev>
-In-Reply-To: <572370@nixpkgs.nixlore.dev>
-References: <572370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.56.0 -> 0.57.0
+Date: Sun, 11 Oct 2026 06:15:25 +0000
+Message-ID: <572300.r5482145367@nixpkgs.nixlore.dev>
+In-Reply-To: <572300@nixpkgs.nixlore.dev>
+References: <572300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572370#issuecomment-6105804638
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572300#pullrequestreview-5482145367
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Tested
+
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
