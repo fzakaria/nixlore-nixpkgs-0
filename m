@@ -1,28 +1,28 @@
 From: "John Rizzo" <johnrizzo1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] filmcraft: init at 0.6.0
-Date: Sun, 11 Oct 2026 20:22:34 +0000
-Message-ID: <572947.patch.9113bbe04e84@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] gridcraft: init at 0.5.0
+Date: Sun, 11 Oct 2026 20:22:35 +0000
+Message-ID: <572947.patch.ced0b72442eb@nixpkgs.nixlore.dev>
 In-Reply-To: <572947@nixpkgs.nixlore.dev>
 References: <572947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572947/commits/9113bbe04e847962be492c6e391e5b1395338a7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572947/commits/ced0b72442eb08efd3a398cd16a8a44457d47958
 X-GitHub-Login: johnrizzo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/filmcraft/package.nix | 192 ++++++++++++++++++++++++++
- 1 file changed, 192 insertions(+)
- create mode 100644 pkgs/by-name/fi/filmcraft/package.nix
+ pkgs/by-name/gr/gridcraft/package.nix | 175 ++++++++++++++++++++++++++
+ 1 file changed, 175 insertions(+)
+ create mode 100644 pkgs/by-name/gr/gridcraft/package.nix
 
-diff --git a/pkgs/by-name/fi/filmcraft/package.nix b/pkgs/by-name/fi/filmcraft/package.nix
+diff --git a/pkgs/by-name/gr/gridcraft/package.nix b/pkgs/by-name/gr/gridcraft/package.nix
 new file mode 100644
-index 000000000000..4ee6e0ca09f8
+index 000000000000..da3775373150
 --- /dev/null
-+++ b/pkgs/by-name/fi/filmcraft/package.nix
-@@ -0,0 +1,192 @@
++++ b/pkgs/by-name/gr/gridcraft/package.nix
+@@ -0,0 +1,175 @@
 +{
 +  lib,
 +  stdenv,
@@ -30,7 +30,6 @@ index 000000000000..4ee6e0ca09f8
 +  rustPlatform,
 +  pkg-config,
 +  makeWrapper,
-+  alsa-lib,
 +  fontconfig,
 +  libGL,
 +  libx11,
@@ -45,16 +44,14 @@ index 000000000000..4ee6e0ca09f8
 +  autoAddDriverRunpath ? null,
 +  apple-sdk ? null,
 +  withCraftFonts ? true,
-+  withWhisper ? false,
-+  withNeuralVoices ? false,
 +  defaultToXWayland ? false,
 +  xwayland ? null,
 +}:
 +
 +let
-+  pname = "filmcraft";
-+  version = "0.6.0";
-+  commit = "2ff3f5e266838700c292a35aaf762e3d4dcef980";
++  pname = "gridcraft";
++  version = "0.5.0";
++  commit = "9f896c1249f40d18bf182199dc03042959be5f3f";
 +  buildDate = "2026-10-10";
 +
 +  craftFonts = fetchFromGitHub {
@@ -65,7 +62,6 @@ index 000000000000..4ee6e0ca09f8
 +  };
 +
 +  runtimeLibs = lib.optionals stdenv.hostPlatform.isLinux [
-+    alsa-lib
 +    libGL
 +    vulkan-loader
 +    libxkbcommon
@@ -80,9 +76,9 @@ index 000000000000..4ee6e0ca09f8
 +
 +  workspacePackages = [
 +    "-p"
-+    "filmcraft"
++    "gridcraft"
 +    "-p"
-+    "filmcraft-cli"
++    "gridcraft-cli"
 +  ];
 +in
 +rustPlatform.buildRustPackage {
@@ -92,12 +88,12 @@ index 000000000000..4ee6e0ca09f8
 +
 +  src = fetchFromGitHub {
 +    owner = "storytold";
-+    repo = "filmcraft";
++    repo = "gridcraft";
 +    rev = "v${version}";
-+    hash = "sha256-aAKyxB3r3y1IEYyMjD2CJgD118kk8OdWeVCnvM5+v+0=";
++    hash = "sha256-TFziJLqG7Jmf5DD0xsS4H3WzX7FXeyyezj0kSA7TFw0=";
 +  };
 +
-+  cargoHash = "sha256-oJadymZHT/paCUvI9iXlUlST4SckUpdH6r5PCJkXbXI=";
++  cargoHash = "sha256-bbKrNxzWaCgeohB9B0kkXAnncbD7ODJ04TbGrRQ/KXE=";
 +
 +  nativeBuildInputs = [
 +    pkg-config
@@ -117,44 +113,31 @@ index 000000000000..4ee6e0ca09f8
 +  cargoBuildFlags = workspacePackages;
 +  cargoTestFlags = workspacePackages;
 +
-+  buildFeatures =
-+    lib.optionals withWhisper [
-+      "filmcraft/whisper"
-+      "filmcraft-cli/whisper"
-+    ]
-+    ++ lib.optionals withNeuralVoices [ "filmcraft/neural-voices" ];
-+
 +  env =
 +    lib.optionalAttrs withCraftFonts {
 +      CRAFT_FONTS_DIR = "${craftFonts}";
 +      CRAFT_FONTS_REQUIRED = "1";
 +    }
 +    // {
-+      FILMCRAFT_BUILD_SHA = commit;
-+      FILMCRAFT_BUILD_DATE = buildDate;
++      GRIDCRAFT_BUILD_SHA = commit;
++      GRIDCRAFT_BUILD_DATE = buildDate;
 +    };
 +
 +  postInstall = ''
-+    install -Dm644 packaging/linux/ai.storyteller.filmcraft.desktop $out/share/applications/ai.storyteller.filmcraft.desktop
-+    install -Dm644 packaging/linux/ai.storyteller.filmcraft.mime.xml $out/share/mime/packages/ai.storyteller.filmcraft.xml
++    install -Dm644 packaging/linux/ai.storyteller.gridcraft.desktop $out/share/applications/ai.storyteller.gridcraft.desktop
++    install -Dm644 packaging/linux/ai.storyteller.gridcraft.mime.xml $out/share/mime/packages/ai.storyteller.gridcraft.xml
 +
 +    mkdir -p $out/share/metainfo
-+    substitute packaging/linux/ai.storyteller.filmcraft.metainfo.xml.in $out/share/metainfo/ai.storyteller.filmcraft.metainfo.xml \
-+      --subst-var-by VERSION "${version}" \
-+      --subst-var-by DATE "${buildDate}"
++    sed -e "s/@VERSION@/${version}/g" -e "s/@DATE@/${buildDate}/g" \
++      packaging/linux/ai.storyteller.gridcraft.metainfo.xml.in > $out/share/metainfo/ai.storyteller.gridcraft.metainfo.xml
 +
 +    mkdir -p $out/share/icons
 +    cp -r assets/app-icon/hicolor $out/share/icons/
 +
-+    mkdir -p $out/share/doc/filmcraft
++    mkdir -p $out/share/doc/gridcraft
 +    for f in README.md LICENSE LICENSE-MIT LICENSE-APACHE COPYRIGHT NOTICE ATTRIBUTION.md; do
 +      if [ -f "$f" ]; then
-+        install -Dm644 "$f" "$out/share/doc/filmcraft/$f"
-+      fi
-+    done
-+    for f in assets/fonts/OFL-*.txt; do
-+      if [ -f "$f" ]; then
-+        install -Dm644 "$f" "$out/share/doc/filmcraft/$(basename "$f")"
++        install -Dm644 "$f" "$out/share/doc/gridcraft/$f"
 +      fi
 +    done
 +  ''
@@ -162,22 +145,22 @@ index 000000000000..4ee6e0ca09f8
 +    for lic in ${craftFonts}/fonts/*/OFL.txt; do
 +      if [ -f "$lic" ]; then
 +        fam=$(basename $(dirname "$lic"))
-+        install -Dm644 "$lic" "$out/share/doc/filmcraft/OFL-$fam.txt"
++        install -Dm644 "$lic" "$out/share/doc/gridcraft/OFL-$fam.txt"
 +      fi
 +    done
 +  ''
 +  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+        wrapProgram $out/bin/filmcraft \
++        wrapProgram $out/bin/gridcraft \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${
 +            lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""
 +          } \
 +          ${lib.optionalString defaultToXWayland "--unset WAYLAND_DISPLAY --unset WAYLAND_SOCKET"}
 +
-+        wrapProgram $out/bin/filmcraft-cli \
++        wrapProgram $out/bin/gridcraft-cli \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
 +
-+        makeWrapper $out/bin/.filmcraft-wrapped $out/bin/filmcraft-xwayland \
++        makeWrapper $out/bin/.gridcraft-wrapped $out/bin/gridcraft-xwayland \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${
 +            lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""
@@ -185,33 +168,33 @@ index 000000000000..4ee6e0ca09f8
 +          --unset WAYLAND_DISPLAY \
 +          --unset WAYLAND_SOCKET
 +
-+        makeWrapper $out/bin/.filmcraft-wrapped $out/bin/filmcraft-wayland \
++        makeWrapper $out/bin/.gridcraft-wrapped $out/bin/gridcraft-wayland \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""}
 +
-+        cat >> $out/share/applications/ai.storyteller.filmcraft.desktop <<EOF
++        cat >> $out/share/applications/ai.storyteller.gridcraft.desktop <<EOF
 +
 +    Actions=XWayland;Wayland;
 +
 +    [Desktop Action XWayland]
 +    Name=Open under XWayland (Drag and Drop support)
-+    Exec=filmcraft-xwayland %F
++    Exec=gridcraft-xwayland %F
 +
 +    [Desktop Action Wayland]
 +    Name=Open under native Wayland
-+    Exec=filmcraft-wayland %F
++    Exec=gridcraft-wayland %F
 +    EOF
 +  '';
 +
 +  meta = with lib; {
-+    description = "Clean-room video editor, color grading and audio workstation in pure Rust";
-+    homepage = "https://github.com/storytold/filmcraft";
++    description = "Clean-room spreadsheet workbench to calculate, analyse and chart data in pure Rust";
++    homepage = "https://github.com/storytold/gridcraft";
 +    license = with licenses; [
 +      mit
 +      asl20
 +    ];
 +    maintainers = with lib.maintainers; [ johnrizzo1 ];
-+    mainProgram = "filmcraft";
++    mainProgram = "gridcraft";
 +    platforms = platforms.unix;
 +  };
 +}
