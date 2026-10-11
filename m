@@ -1,28 +1,28 @@
 From: "John Rizzo" <johnrizzo1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] soundcraft: init at 0.5.0
-Date: Sun, 11 Oct 2026 20:22:39 +0000
-Message-ID: <572947.patch.2cd0ec3cb04d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] vectorcraft: init at 0.7.0
+Date: Sun, 11 Oct 2026 20:22:40 +0000
+Message-ID: <572947.patch.3ba31147f19a@nixpkgs.nixlore.dev>
 In-Reply-To: <572947@nixpkgs.nixlore.dev>
 References: <572947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572947/commits/2cd0ec3cb04d01977b72bebea3045423f94b468d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572947/commits/3ba31147f19a71eafb94644a901fb35b4734007f
 X-GitHub-Login: johnrizzo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/soundcraft/package.nix | 156 +++++++++++++++++++++++++
- 1 file changed, 156 insertions(+)
- create mode 100644 pkgs/by-name/so/soundcraft/package.nix
+ pkgs/by-name/ve/vectorcraft/package.nix | 175 ++++++++++++++++++++++++
+ 1 file changed, 175 insertions(+)
+ create mode 100644 pkgs/by-name/ve/vectorcraft/package.nix
 
-diff --git a/pkgs/by-name/so/soundcraft/package.nix b/pkgs/by-name/so/soundcraft/package.nix
+diff --git a/pkgs/by-name/ve/vectorcraft/package.nix b/pkgs/by-name/ve/vectorcraft/package.nix
 new file mode 100644
-index 000000000000..e21261f7cec9
+index 000000000000..816df920c4a9
 --- /dev/null
-+++ b/pkgs/by-name/so/soundcraft/package.nix
-@@ -0,0 +1,156 @@
++++ b/pkgs/by-name/ve/vectorcraft/package.nix
+@@ -0,0 +1,175 @@
 +{
 +  lib,
 +  stdenv,
@@ -30,7 +30,6 @@ index 000000000000..e21261f7cec9
 +  rustPlatform,
 +  pkg-config,
 +  makeWrapper,
-+  alsa-lib,
 +  fontconfig,
 +  libGL,
 +  libx11,
@@ -44,18 +43,25 @@ index 000000000000..e21261f7cec9
 +  vulkan-loader,
 +  autoAddDriverRunpath ? null,
 +  apple-sdk ? null,
++  withCraftFonts ? true,
 +  defaultToXWayland ? false,
 +  xwayland ? null,
 +}:
 +
 +let
-+  pname = "soundcraft";
-+  version = "0.5.0";
-+  commit = "4410486fc21561a9db0dc33961a2017469127e0d";
-+  buildDate = "2026-10-10";
++  pname = "vectorcraft";
++  version = "0.7.0";
++  commit = "af7a5239be4636035abf7ecf79e6b0b8d274c7c3";
++  buildDate = "2026-10-08";
++
++  craftFonts = fetchFromGitHub {
++    owner = "storytold";
++    repo = "craft-fonts";
++    rev = "abb83316d96aa59c1cf64784289e378fe9fa5695";
++    hash = "sha256-e+6HpOYoAFTh6mNfGBBw2njnBzcE8W8+Jybv1+dKOCA=";
++  };
 +
 +  runtimeLibs = lib.optionals stdenv.hostPlatform.isLinux [
-+    alsa-lib
 +    libGL
 +    vulkan-loader
 +    libxkbcommon
@@ -70,9 +76,9 @@ index 000000000000..e21261f7cec9
 +
 +  workspacePackages = [
 +    "-p"
-+    "soundcraft"
++    "vectorcraft"
 +    "-p"
-+    "soundcraft-cli"
++    "vectorcraft-cli"
 +  ];
 +in
 +rustPlatform.buildRustPackage {
@@ -82,12 +88,12 @@ index 000000000000..e21261f7cec9
 +
 +  src = fetchFromGitHub {
 +    owner = "storytold";
-+    repo = "soundcraft";
++    repo = "vectorcraft";
 +    rev = "v${version}";
-+    hash = "sha256-rOFqnKmhbokRZQObNGBQOeqeXT6sZwO623G/7oUPJGk=";
++    hash = "sha256-W76TxJHWIfLwFmocahH8MCaWARGJYS6q3YLJNoWb0AI=";
 +  };
 +
-+  cargoHash = "sha256-4zY/R2IJ8lpSrEx6+7cEtdsrjgPhyzwngbMoRk5yErk=";
++  cargoHash = "sha256-mCTuARKTk/8Dhiefool5VAUlYEM+tSu4tkUTnmlKaLY=";
 +
 +  nativeBuildInputs = [
 +    pkg-config
@@ -107,41 +113,54 @@ index 000000000000..e21261f7cec9
 +  cargoBuildFlags = workspacePackages;
 +  cargoTestFlags = workspacePackages;
 +
-+  env = {
-+    SOUNDCRAFT_BUILD_SHA = commit;
-+    SOUNDCRAFT_BUILD_DATE = buildDate;
-+  };
++  env =
++    lib.optionalAttrs withCraftFonts {
++      CRAFT_FONTS_DIR = "${craftFonts}";
++      CRAFT_FONTS_REQUIRED = "1";
++    }
++    // {
++      VECTORCRAFT_BUILD_SHA = commit;
++      VECTORCRAFT_BUILD_DATE = buildDate;
++    };
 +
 +  postInstall = ''
-+    install -Dm644 packaging/linux/ai.storyteller.soundcraft.desktop $out/share/applications/ai.storyteller.soundcraft.desktop
-+    install -Dm644 packaging/linux/ai.storyteller.soundcraft.mime.xml $out/share/mime/packages/ai.storyteller.soundcraft.xml
++    install -Dm644 packaging/linux/ai.storyteller.vectorcraft.desktop $out/share/applications/ai.storyteller.vectorcraft.desktop
++    install -Dm644 packaging/linux/ai.storyteller.vectorcraft.mime.xml $out/share/mime/packages/ai.storyteller.vectorcraft.xml
 +
 +    mkdir -p $out/share/metainfo
 +    sed -e "s/@VERSION@/${version}/g" -e "s/@DATE@/${buildDate}/g" \
-+      packaging/linux/ai.storyteller.soundcraft.metainfo.xml.in > $out/share/metainfo/ai.storyteller.soundcraft.metainfo.xml
++      packaging/linux/ai.storyteller.vectorcraft.metainfo.xml.in > $out/share/metainfo/ai.storyteller.vectorcraft.metainfo.xml
 +
 +    mkdir -p $out/share/icons
 +    cp -r assets/app-icon/hicolor $out/share/icons/
 +
-+    mkdir -p $out/share/doc/soundcraft
-+    for f in README.md LICENSE LICENSE-MIT LICENSE-APACHE COPYRIGHT NOTICE ATTRIBUTION.md; do
++    mkdir -p $out/share/doc/vectorcraft
++    for f in README.md LICENSE LICENSE-MIT LICENSE-APACHE NOTICE COPYRIGHT; do
 +      if [ -f "$f" ]; then
-+        install -Dm644 "$f" "$out/share/doc/soundcraft/$f"
++        install -Dm644 "$f" "$out/share/doc/vectorcraft/$f"
++      fi
++    done
++  ''
++  + lib.optionalString withCraftFonts ''
++    for lic in ${craftFonts}/fonts/*/OFL.txt; do
++      if [ -f "$lic" ]; then
++        fam=$(basename $(dirname "$lic"))
++        install -Dm644 "$lic" "$out/share/doc/vectorcraft/OFL-$fam.txt"
 +      fi
 +    done
 +  ''
 +  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+        wrapProgram $out/bin/soundcraft \
++        wrapProgram $out/bin/vectorcraft \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${
 +            lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""
 +          } \
 +          ${lib.optionalString defaultToXWayland "--unset WAYLAND_DISPLAY --unset WAYLAND_SOCKET"}
 +
-+        wrapProgram $out/bin/soundcraft-cli \
++        wrapProgram $out/bin/vectorcraft-cli \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
 +
-+        makeWrapper $out/bin/.soundcraft-wrapped $out/bin/soundcraft-xwayland \
++        makeWrapper $out/bin/.vectorcraft-wrapped $out/bin/vectorcraft-xwayland \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${
 +            lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""
@@ -149,33 +168,33 @@ index 000000000000..e21261f7cec9
 +          --unset WAYLAND_DISPLAY \
 +          --unset WAYLAND_SOCKET
 +
-+        makeWrapper $out/bin/.soundcraft-wrapped $out/bin/soundcraft-wayland \
++        makeWrapper $out/bin/.vectorcraft-wrapped $out/bin/vectorcraft-wayland \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""}
 +
-+        cat >> $out/share/applications/ai.storyteller.soundcraft.desktop <<EOF
++        cat >> $out/share/applications/ai.storyteller.vectorcraft.desktop <<EOF
 +
 +    Actions=XWayland;Wayland;
 +
 +    [Desktop Action XWayland]
-+    Name=Open under XWayland (Drag and Drop support)
-+    Exec=soundcraft-xwayland %F
++    Name=Open under XWayland
++    Exec=vectorcraft-xwayland %F
 +
 +    [Desktop Action Wayland]
 +    Name=Open under native Wayland
-+    Exec=soundcraft-wayland %F
++    Exec=vectorcraft-wayland %F
 +    EOF
 +  '';
 +
 +  meta = with lib; {
-+    description = "Clean-room digital audio workstation (DAW) in pure Rust";
-+    homepage = "https://github.com/storytold/soundcraft";
++    description = "Open-source, clean-room reimplementation of Adobe Illustrator in pure Rust";
++    homepage = "https://github.com/storytold/vectorcraft";
 +    license = with licenses; [
 +      mit
 +      asl20
 +    ];
 +    maintainers = with lib.maintainers; [ johnrizzo1 ];
-+    mainProgram = "soundcraft";
++    mainProgram = "vectorcraft";
 +    platforms = platforms.unix;
 +  };
 +}
