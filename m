@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marktext: 0.17.0-unstable-2025-11-19 -> 0.19.1 (migrating from yarn to pnpm)
-Date: Sun, 27 Sep 2026 16:45:47 +0000
-Message-ID: <550608.merged.1790527547@nixpkgs.nixlore.dev>
-In-Reply-To: <550608@nixpkgs.nixlore.dev>
-References: <550608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qtile: remove myself from maintainence
+Date: Sun, 11 Oct 2026 12:56:46 +0000
+Message-ID: <550613.c6109254711@nixpkgs.nixlore.dev>
+In-Reply-To: <550613@nixpkgs.nixlore.dev>
+References: <550613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550608
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550613#issuecomment-6109254711
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bacb5de9b91aa8347a881a602ad74adf03c713b9.
+Successfully created backport PR for `release-26.05`:
+- #572801
