@@ -1,19 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.11.4 -> 0.12.0
-Date: Sun, 11 Oct 2026 15:00:50 +0000
-Message-ID: <572794.r5483764947@nixpkgs.nixlore.dev>
-In-Reply-To: <572794@nixpkgs.nixlore.dev>
-References: <572794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tree-sitter: 0.26.11 -> 0.27.1
+Date: Sun, 11 Oct 2026 15:01:08 +0000
+Message-ID: <572638.rc4242032451@nixpkgs.nixlore.dev>
+In-Reply-To: <572638.rc4240043962@nixpkgs.nixlore.dev>
+References: <572638@nixpkgs.nixlore.dev> <572638.rc4240043962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572794#pullrequestreview-5483764947
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572638#discussion_r4242032451
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
+> @@ -131,39 +139,56 @@ let
+> [...]
+> +  wasiCC = pkgsCross.wasi32.stdenv.cc;
+> +  wasiSdk = symlinkJoin {
+> +    name = "wasi-sdk";
+> +    paths = [ wasiCC ];
+> +    postBuild = ''
+> +      ln -s ${wasiCC.targetPrefix}clang $out/bin/clang
+> +    '';
+> +  };
 
-Approved automatically on behalf of @codgician (15964984) following the successful run of `nixpkgs-review` ([Logs](https://github.com/codgician/nixpkgs-review-gha/actions/runs/38147248126/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+ah yeah I didn't see that PR, but this fixes both `tree-sitter build --wasm` and `tree-sitter playground` (locally tested with tree-sitter-python) when built with both wasmSupport/webUISupport
