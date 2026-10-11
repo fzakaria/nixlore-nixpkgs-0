@@ -1,54 +1,65 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openroad: pin to boost192 to fix dbSta segfault
-Date: Sun, 11 Oct 2026 14:50:22 +0000
-Message-ID: <571439.c6110250430@nixpkgs.nixlore.dev>
-In-Reply-To: <571439@nixpkgs.nixlore.dev>
-References: <571439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
+Date: Sun, 11 Oct 2026 14:51:46 +0000
+Message-ID: <571418.c6110263164@nixpkgs.nixlore.dev>
+In-Reply-To: <571418@nixpkgs.nixlore.dev>
+References: <571418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571439#issuecomment-6110250430
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#issuecomment-6110263164
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+If you are using flakes, you can use this minimal setup to set up photocraft. Of course, you can add another 'craft' application and extend it with the fonts, like you can see below.
+```
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+    nixpkgs-photocraft = {
+      url = "github:Cleboost/nixpkgs/photocraft-0.3.0";
+      flake = false;
+    };
 
-Command: `nixpkgs-review pr 571439`
-Commit: `b858904fd1569dc5a5bf3f4376b9a2a4bf3e68d0`
+    nixpkgs-craft-fonts = {
+      url = "github:Cleboost/nixpkgs/craft-fonts-0.1.0";
+      flake = false;
+    };
+  };
 
----
-### `x86_64-linux`
+  outputs = { self, nixpkgs, ... }@inputs:
+    let
+      system = "x86_64-linux";
 
-  ✅ 2 packages built:
+      # Inject craftFonts into the photocraft set.
+      pkgsCraftFonts = import inputs.nixpkgs-craft-fonts { inherit system; };
+      injectCraftFonts = final: prev: {
+        craftFonts = pkgsCraftFonts.craftFonts;
+      };
 
-- openroad
-- librelane
+      pkgsPhotocraft =
+        (import inputs.nixpkgs-photocraft { inherit system; }).extend injectCraftFonts;
 
----
-### `aarch64-linux`
+      # Expose it under its upstream attribute name.
+      photocraftOverlay = final: prev: {
+        photocraft = pkgsPhotocraft.photocraft;
+      };
+    in {
+      nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
+        inherit system;
+        modules = [
+          { nixpkgs.overlays = [ photocraftOverlay ]; }
+          ({ pkgs, ... }: {
+            # or users.users.<you>.packages
+            environment.systemPackages = [ pkgs.photocraft ];
+          })
+        ];
+      };
 
-  ✅ 2 packages built:
-
-- openroad
-- librelane
-
----
-### `aarch64-darwin`
-
-  ❌ 1 package failed to build:
-
-- openroad
-
----
-
-openroad
-<pre>cannot build on &#x27;ssh://gaetan@91.224.148.58&#x27;: error: failed to start SSH connection to &#x27;91.224.148.58&#x27;: Warning: Identity file /run/user/1000/agenix/ssh-liberodark not accessible: No such file or directory.
-Permission denied, please try again.
-Permission denied, please try again.
-Received disconnect from 91.224.148.58 port 22:2: Too many authentication failures
-Disconnected from 91.224.148.58 port 22
-cannot build on &#x27;ssh://glepage@darwin-build-box.nix-community.org&#x27;: error: failed to start SSH connection to &#x27;darwin-build-box.nix-community.org&#x27;: Warning: Identity file /run/user/1000/agenix/ssh-nix-community not accessible: No such file or directory.
-glepage@darwin-build-box.nix-community.org: Permission denied (publickey).</pre>
+      # Optional: test without rebuilding the system.
+      packages.${system}.photocraft = pkgsPhotocraft.photocraft;
+    };
+}
+```
