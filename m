@@ -1,40 +1,32 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/93] linux: drop obsolete reproducibility workaround
-Date: Sun, 11 Oct 2026 14:00:02 +0000
-Message-ID: <572819.patch.e39ab317e1f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/93] linux: drop redundant `vmlinux` build target
+Date: Sun, 11 Oct 2026 14:00:03 +0000
+Message-ID: <572819.patch.31e42e49a678@nixpkgs.nixlore.dev>
 In-Reply-To: <572819@nixpkgs.nixlore.dev>
 References: <572819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/e39ab317e1f16d81be6e348738449e97304383aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/31e42e49a67843460e63190feb132635234ffb9e
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed in 4.16 with [e847f6aaf68f6156a5e9b26afe1a7316b9ab697e],
-as was observed for 4.20 in the [original PR].
-
-[e847f6aaf68f6156a5e9b26afe1a7316b9ab697e]:
-<https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=e847f6aaf68f6156a5e9b26afe1a7316b9ab697e>
-
-[original PR]: <https://github.com/NixOS/nixpkgs/pull/57100>
+Kernel images already depend on `vmlinux` (also, `perf(8)` doesn’t
+really need it any more, so the comment is inaccurate).
 ---
- pkgs/os-specific/linux/kernel/build.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/os-specific/linux/kernel/build.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index 2f99a68e0da1..61de3fb04060 100644
+index 61de3fb04060..400bafc0adb5 100644
 --- a/pkgs/os-specific/linux/kernel/build.nix
 +++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -378,10 +378,6 @@ lib.makeOverridable (
-       cp $buildRoot/{.config,Module.symvers} $dev/lib/modules/${modDirVersion}/build
-       make modules_prepare "''${makeFlags[@]}" O=$dev/lib/modules/${modDirVersion}/build
- 
--      # For reproducibility, removes accidental leftovers from a `cc1` call
--      # from a `try-run` call from the Makefile
--      rm -f $dev/lib/modules/${modDirVersion}/build/.[0-9]*.d
--
-       # Keep an extra file on powerpc
-       for f in arch/powerpc/lib/crtsavres.o; do
-         if [ -f "$buildRoot/$f" ]; then
+@@ -220,7 +220,6 @@ lib.makeOverridable (
+     buildFlags = [
+       "KBUILD_BUILD_VERSION=1-NixOS"
+       target
+-      "vmlinux" # for "perf" and things like that
+       "scripts_gdb"
+     ]
+     ++ optional isModular "modules"
