@@ -1,27 +1,31 @@
-From: "dilan-pauli" <dilan-pauli@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeroclaw: enable channel-matrix feature by default
-Date: Sun, 11 Oct 2026 07:20:48 +0000
-Message-ID: <572726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] unpackerr: add connor-grady as maintainer
+Date: Sun, 11 Oct 2026 07:20:49 +0000
+Message-ID: <572725.patch.474b30942198@nixpkgs.nixlore.dev>
+In-Reply-To: <572725@nixpkgs.nixlore.dev>
+References: <572725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572726
-X-GitHub-Login: dilan-pauli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572725/commits/474b30942198e33e65a579738f957371d4e94f52
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream ZeroClaw designates `channel-matrix` under `dist_extra_features` in `Cargo.toml` as an intended feature for distribution artifacts. Currently, `zeroclaw` in nixpkgs is built without this feature, resulting in `🚫 Matrix (configured, not compiled)` when users configure a Matrix channel.
-
-This change adds a `withMatrix ? true` option and appends `--features zeroclawlabs/channel-matrix` to `cargoBuildFlags` by default, while allowing users who prefer a minimal build to disable it with `zeroclaw.override { withMatrix = false; }`.
-
-###### Things done
-- [x] Tested whether package evaluates cleanly (`nix-instantiate . -A zeroclaw`)
-- [x] Tested that `zeroclaw.override { withMatrix = false; }` restores the previous derivation
-- [x] Verified code adheres to Nixpkgs contributing conventions
-
-cc maintainers: @drupol @nixosclaw
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572726
-base-commit: 6dd3a172f1eb48d8af56118ac93f938c9683e1b8
+ pkgs/by-name/un/unpackerr/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/un/unpackerr/package.nix b/pkgs/by-name/un/unpackerr/package.nix
+index 7ccf89ca63dd..0eb2e882ee70 100644
+--- a/pkgs/by-name/un/unpackerr/package.nix
++++ b/pkgs/by-name/un/unpackerr/package.nix
+@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
+   meta = {
+     description = "Extracts downloads for Radarr, Sonarr, Lidarr - Deletes extracted files after import";
+     homepage = "https://unpackerr.zip/";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ connor-grady ];
+     license = lib.licenses.mit;
+     mainProgram = "unpackerr";
+   };
