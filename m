@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.qtile: remove myself from maintainence
-Date: Sun, 11 Oct 2026 12:56:44 +0000
-Message-ID: <572801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.qtile: remove myself from maintainence
+Date: Sun, 11 Oct 2026 12:56:45 +0000
+Message-ID: <572801.patch.a305af769913@nixpkgs.nixlore.dev>
+In-Reply-To: <572801@nixpkgs.nixlore.dev>
+References: <572801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572801/commits/a305af7699137cacf2c9721b92ca5b6111fe8698
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #550613.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0441f7ff642eefeb6a57a89ef4825dfedd00e461)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572801
-base-commit: 66122b3ef5540b3396135e7f04bd263da1297c74
+ pkgs/development/python-modules/qtile/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
+index c51c2c0f5559..572b1bd90e41 100644
+--- a/pkgs/development/python-modules/qtile/default.nix
++++ b/pkgs/development/python-modules/qtile/default.nix
+@@ -223,7 +223,6 @@ buildPythonPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       arjan-s
+       sigmanificient
+-      doronbehar
+     ];
+   };
+ })
