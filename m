@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-searxng: 2.5.0 -> 2.5.1
-Date: Sun, 11 Oct 2026 14:53:40 +0000
-Message-ID: <570892.merged.1791730420@nixpkgs.nixlore.dev>
-In-Reply-To: <570892@nixpkgs.nixlore.dev>
-References: <570892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [release-26.05] wordpress_7_1: 7.1.2 -> 7.1.3, wordpress_7_0: 7.0.6 -> 7.0.7, wordpress_6_9: 6.9.9 -> 6.9.10, wordpress_6_8: 6.8.10 -> 6.8.11, wordpress_6_7: 6.7.9 -> 6.7.10
+Date: Sun, 11 Oct 2026 15:36:35 +0000
+Message-ID: <571037.closed.1791732995@nixpkgs.nixlore.dev>
+In-Reply-To: <571037@nixpkgs.nixlore.dev>
+References: <571037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570892
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571037
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45dfde1ac7f4b8484f8d880349390f83917c86c7.
+Closed without merging.
