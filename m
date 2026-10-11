@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] xfstests: 2023.05.14 -> 2026.05.17
-Date: Sun, 11 Oct 2026 09:53:34 +0000
-Message-ID: <538315.closed.1791712414@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 09:53:37 +0000
+Message-ID: <538315.reopened.1791712417@nixpkgs.nixlore.dev>
 In-Reply-To: <538315@nixpkgs.nixlore.dev>
 References: <538315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
