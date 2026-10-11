@@ -1,34 +1,45 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_47/93]_linux:_don=E2=80=99t_append_`extraMakeFlags`_to_`?= =?utf-8?q?buildFlags`?=
-Date: Sun, 11 Oct 2026 13:59:58 +0000
-Message-ID: <572819.patch.470dce2c9e0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/93] linux: drop obsolete Makefile path replacement
+Date: Sun, 11 Oct 2026 13:59:59 +0000
+Message-ID: <572819.patch.5bdfc097b1ac@nixpkgs.nixlore.dev>
 In-Reply-To: <572819@nixpkgs.nixlore.dev>
 References: <572819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/470dce2c9e0e1327e843d31f518dcee5a39f0544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/5bdfc097b1ac1123035669399ca02c7c31778b52
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They’re already appended to `makeFlags`, so this was appending
-them twice.
+Fixed upstream in 5.11 with [436e980e2ed526832de822cbf13c317a458b78e1],
+backported to 5.10 with [3ca425885bb74e8b286308707c067aaabc6f4fce],
+and moved out of the Makefile entirely in 6.6 with
+[79b96c332241c06b4c63cfa0e23a539558b79b90].
+
+[436e980e2ed526832de822cbf13c317a458b78e1]:
+<https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=436e980e2ed526832de822cbf13c317a458b78e1>
+
+[3ca425885bb74e8b286308707c067aaabc6f4fce]:
+<https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=3ca425885bb74e8b286308707c067aaabc6f4fce>
+
+[79b96c332241c06b4c63cfa0e23a539558b79b90]:
+<https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=79b96c332241c06b4c63cfa0e23a539558b79b90>
 ---
- pkgs/os-specific/linux/kernel/build.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/build.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index 390238c89ba0..2167ff2c6b40 100644
+index 2167ff2c6b40..dd49ad44673a 100644
 --- a/pkgs/os-specific/linux/kernel/build.nix
 +++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -227,8 +227,7 @@ lib.makeOverridable (
-     ++ optionals buildDTBs [
-       "dtbs"
-       "DTC_FLAGS=-@"
--    ]
--    ++ extraMakeFlags;
-+    ];
+@@ -293,9 +293,6 @@ lib.makeOverridable (
+     ++ commonMakeFlags;
  
-     installFlags = [
-       "INSTALL_PATH=${placeholder "out"}"
+     postPatch = ''
+-      # Ensure that depmod gets resolved through PATH
+-      sed -i Makefile -e 's|= /sbin/depmod|= depmod|'
+-
+       # Some linux-hardened patches now remove certain files in the scripts directory, so the file may not exist.
+       [[ -f scripts/ld-version.sh ]] && patchShebangs scripts/ld-version.sh
+ 
