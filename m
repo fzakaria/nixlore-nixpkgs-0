@@ -1,28 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-10-11
-Date: Sun, 11 Oct 2026 20:29:53 +0000
-Message-ID: <572920.c6113415772@nixpkgs.nixlore.dev>
-In-Reply-To: <572920@nixpkgs.nixlore.dev>
-References: <572920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.22.5 -> 4.22.8
+Date: Sun, 11 Oct 2026 20:33:09 +0000
+Message-ID: <572949.r5484843671@nixpkgs.nixlore.dev>
+In-Reply-To: <572949@nixpkgs.nixlore.dev>
+References: <572949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572920#issuecomment-6113415772
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572949#pullrequestreview-5484843671
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM!
 
-Command: `nixpkgs-review pr 572920 --package linux_xanmod --package linux_xanmod_latest`
-Commit: `c21a6a91d12a9b047a416ae32ce2e60bed46e4da`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- linux_xanmod
-- linux_xanmod_latest
+Reviewed-by: iedame <iedame@users.noreply.github.com>
