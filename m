@@ -1,51 +1,94 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.bitvis-protobuf: init at 2.0.4
-Date: Sun, 11 Oct 2026 22:37:15 +0000
-Message-ID: <572994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.bitvis-protobuf: init at 2.0.4
+Date: Sun, 11 Oct 2026 22:37:16 +0000
+Message-ID: <572994.patch.c74ab76e3e21@nixpkgs.nixlore.dev>
+In-Reply-To: <572994@nixpkgs.nixlore.dev>
+References: <572994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572994/commits/c74ab76e3e211db39bfae5698d2535fce0f5326e
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/bitvis-protobuf/
-- https://github.com/bitvis-io/bitvis-protobuf
-- https://www.home-assistant.io/integrations/bitvis/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572994
-base-commit: f8476e59da832873210a863fb41d51390b1f9330
+ .../bitvis-protobuf/default.nix               | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bitvis-protobuf/default.nix
+
+diff --git a/pkgs/development/python-modules/bitvis-protobuf/default.nix b/pkgs/development/python-modules/bitvis-protobuf/default.nix
+new file mode 100644
+index 000000000000..e1ee6b55e9d3
+--- /dev/null
++++ b/pkgs/development/python-modules/bitvis-protobuf/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  grpcio-tools,
++  setuptools,
++  wheel,
++  getmac,
++  protobuf,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "bitvis-protobuf";
++  version = "2.0.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "bitvis-io";
++    repo = "bitvis-protobuf";
++    tag = finalAttrs.version;
++    hash = "sha256-WLbWm37VsyTJ2wba8K5dGnILsmp31Kd7OFgK0ScwhRA=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "grpcio-tools>=1.64.0,<=1.80.0" "grpcio-tools>=1.64.0"
++  '';
++
++  build-system = [
++    grpcio-tools
++    setuptools
++    wheel
++  ];
++
++  dependencies = [
++    getmac
++    protobuf
++  ];
++
++  doCheck = false; # Upstream has no tests.
++
++  pythonImportsCheck = [
++    "bitvis_protobuf"
++    "bitvis_protobuf.cli"
++  ];
++
++  meta = {
++    description = "Protobuf definitions for Bitvis Power Hub";
++    homepage = "https://github.com/bitvis-io/bitvis-protobuf";
++    changelog = "https://github.com/bitvis-io/bitvis-protobuf/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.jamiemagee ];
++    mainProgram = "bitvis-listen";
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 46aabeeefd87..80f0b3b7717e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2491,6 +2491,8 @@ self: super: with self; {
+ 
+   bitvector-for-humans = callPackage ../development/python-modules/bitvector-for-humans { };
+ 
++  bitvis-protobuf = callPackage ../development/python-modules/bitvis-protobuf { };
++
+   bizkaibus = callPackage ../development/python-modules/bizkaibus { };
+ 
+   bk7231tools = callPackage ../development/python-modules/bk7231tools { };
