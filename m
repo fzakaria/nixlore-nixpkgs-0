@@ -1,10 +1,12 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "cleboost" <clement.balarot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotifast: 0.11.2 -> 0.12.0
-Date: Sun, 11 Oct 2026 13:24:04 +0000
-Message-ID: <572808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotifast: 0.11.2 -> 0.12.0
+Date: Sun, 11 Oct 2026 13:24:05 +0000
+Message-ID: <572808.patch.6e57f09e0f1d@nixpkgs.nixlore.dev>
+In-Reply-To: <572808@nixpkgs.nixlore.dev>
+References: <572808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572808/commits/6e57f09e0f1dfd0f811d12bfdfa8d2039c77f9d9
 X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/crmne/spotifast/releases/tag/v0.12.0
 
-Follow-up to #566927. Upstream removed the `fastpotify` compatibility binary in v0.12.0, so the Linux `postFixup` no longer wraps `$out/bin/fastpotify`.
+Upstream dropped the fastpotify compatibility binary.
 
-Hashes updated with `nix-update`.
-
-Assisted-by: Cursor (Composer 2.5) for preparing this PR. Source and cargo hashes were generated with `nix-update` (community automation, exempt).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Cursor (Composer 2.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572808
-base-commit: 80d1e44089d536764377d77100a1b4ad637e9d70
+ pkgs/by-name/sp/spotifast/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spotifast/package.nix b/pkgs/by-name/sp/spotifast/package.nix
+index 4497ce7513fa..0ce6b2714e6f 100644
+--- a/pkgs/by-name/sp/spotifast/package.nix
++++ b/pkgs/by-name/sp/spotifast/package.nix
+@@ -37,7 +37,7 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "spotifast";
+-  version = "0.11.2";
++  version = "0.12.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -45,10 +45,10 @@ rustPlatform.buildRustPackage rec {
+     owner = "crmne";
+     repo = "spotifast";
+     tag = "v${version}";
+-    hash = "sha256-4hseXK3dvXL6fBNDuQ2sq8wrtpRqSRZPErgCixPdt50=";
++    hash = "sha256-+LSrPWmgQZLpIbJxbQbJuN3etG9DHcygzUKDLvRijwo=";
+   };
+ 
+-  cargoHash = "sha256-giJlt4MNb0/zWV8Y319HYtZc+q/ADRBxbodt/2MKu/0=";
++  cargoHash = "sha256-2thLwV0G3+DoKeZF7+xP7v8jgzeTpkamDYey/QBj0E0=";
+ 
+   # projectm-sys only searches lib, while CMake may otherwise install to lib64.
+   postPatch = ''
+@@ -87,8 +87,6 @@ rustPlatform.buildRustPackage rec {
+ 
+   postFixup =
+     lib.optionalString stdenv.hostPlatform.isLinux ''
+-      wrapProgram $out/bin/fastpotify \
+-        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibraries}
+       wrapProgram $out/bin/spotifast \
+         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibraries}
+     ''
