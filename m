@@ -1,38 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpiboot: 20250908-162618-bookworm -> 20261002-115811
-Date: Sun, 11 Oct 2026 05:45:15 +0000
-Message-ID: <572706.patch.1b360f1086d9@nixpkgs.nixlore.dev>
-In-Reply-To: <572706@nixpkgs.nixlore.dev>
-References: <572706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ttp-templates: 0.6.10 -> 0.6.14
+Date: Sun, 11 Oct 2026 05:45:43 +0000
+Message-ID: <572701.c6105951876@nixpkgs.nixlore.dev>
+In-Reply-To: <572701@nixpkgs.nixlore.dev>
+References: <572701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572706/commits/1b360f1086d9924de5b6737e112283e6f7ad85be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572701#issuecomment-6105951876
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpiboot/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rp/rpiboot/package.nix b/pkgs/by-name/rp/rpiboot/package.nix
-index ab25daf1743a..1df4b0f02aee 100644
---- a/pkgs/by-name/rp/rpiboot/package.nix
-+++ b/pkgs/by-name/rp/rpiboot/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rpiboot";
--  version = "20250908-162618-bookworm";
-+  version = "20261002-115811";
- 
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = "usbboot";
-     tag = finalAttrs.version;
--    hash = "sha256-BJOm8VBEbrUasYwuV8NqwmsolJzmaqIaxYqj9EkU5hc=";
-+    hash = "sha256-+AaJAbBqDpYT4YQdSxyNo4zqWM3/spF8uDVV1HiI1Lw=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572701`
+Commit: `57df63f29b86c8c887dc208562aa0487075beb72`
+
+---
+### `x86_64-linux`
+
+  ✅ 49 packages built:
+
+- ansible
+- napalm
+- pyinfra
+- ansible-doctor
+- bbot
+- peering-manager
+- python313Packages.ansible
+- molecule
+- python313Packages.ansible-core
+- python313Packages.dynaconf
+- python313Packages.netutils
+- python313Packages.napalm-hp-procurve
+- python313Packages.napalm
+- python313Packages.ttp
+- python313Packages.ttp-templates
+- python313Packages.ansible-runner
+- python314Packages.ansible-compat
+- python314Packages.ansible-core
+- python313Packages.ansible-kernel
+- python314Packages.ansible-runner
+- python313Packages.pytest-testinfra
+- python314Packages.ansible
+- python314Packages.molecule
+- python314Packages.napalm
+- python314Packages.napalm-hp-procurve
+- ansible-lint
+- python313Packages.ansible-vault
+- python314Packages.pyinfra
+- python314Packages.pytest-ansible
+- python314Packages.pytest-testinfra
+- python314Packages.ttp
+- python314Packages.ttp-templates
+- python314Packages.dynaconf
+- python314Packages.netutils
+- ttp
+- python313Packages.pyinfra
+- python313Packages.ansible-compat
+- python314Packages.ansible-vault
+- python314Packages.ansible-kernel
+- python313Packages.napalm-ros
+- python313Packages.molecule
+- tft-cli
+- ansible-navigator
+- python313Packages.pytest-ansible
+- python314Packages.napalm-ros
+- scap-security-guide
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-facts
