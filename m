@@ -1,15 +1,17 @@
-From: "wildsands" <wildsands@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_open-webui_0.11.4_=E2=86=92_0.12.0?=
-Date: Sun, 11 Oct 2026 19:58:31 +0000
-Message-ID: <572918.closed.1791748711@nixpkgs.nixlore.dev>
-In-Reply-To: <572918@nixpkgs.nixlore.dev>
-References: <572918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: support `--specialisation` for `build-image`
+Date: Sun, 11 Oct 2026 19:58:33 +0000
+Message-ID: <572897.c6113113338@nixpkgs.nixlore.dev>
+In-Reply-To: <572897@nixpkgs.nixlore.dev>
+References: <572897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572918
-X-GitHub-Login: wildsands
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572897#issuecomment-6113113338
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Again, sorry that I sounded rude. I wasn't aware that that's a comment posted by `nixpkgs-review` and not something you said. It confused me and that's why I asked for clarification. Now I know better and am happy that my code is good :slightly_smiling_face: 
+
+Thanks for your quick review!
