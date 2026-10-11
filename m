@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-olm: 1.10.0 -> 1.10.1
+Subject: Re: [PATCH 0/1] fosrl-newt: 1.18.0 -> 1.18.1
 Date: Sun, 11 Oct 2026 17:47:07 +0000
-Message-ID: <572711.c6111877073@nixpkgs.nixlore.dev>
-In-Reply-To: <572711@nixpkgs.nixlore.dev>
-References: <572711@nixpkgs.nixlore.dev>
+Message-ID: <572866.c6111877191@nixpkgs.nixlore.dev>
+In-Reply-To: <572866@nixpkgs.nixlore.dev>
+References: <572866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572711#issuecomment-6111877073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572866#issuecomment-6111877191
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
