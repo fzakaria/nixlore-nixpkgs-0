@@ -1,47 +1,38 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shattered-pixel-dungeon: 4.0.1 -> 4.0.2
-Date: Sun, 11 Oct 2026 09:30:32 +0000
-Message-ID: <572749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shattered-pixel-dungeon: 4.0.1 -> 4.0.2
+Date: Sun, 11 Oct 2026 09:30:33 +0000
+Message-ID: <572749.patch.461a55aad0a7@nixpkgs.nixlore.dev>
+In-Reply-To: <572749@nixpkgs.nixlore.dev>
+References: <572749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572749/commits/461a55aad0a76af93505404ac217c2f039365d2c
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572749
-base-commit: 338ddf19f362db6f0eaf6c5ccf8a117431fd9b3c
+ pkgs/by-name/sh/shattered-pixel-dungeon/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shattered-pixel-dungeon/package.nix b/pkgs/by-name/sh/shattered-pixel-dungeon/package.nix
+index d570504f77b5..1b6bf0f252b1 100644
+--- a/pkgs/by-name/sh/shattered-pixel-dungeon/package.nix
++++ b/pkgs/by-name/sh/shattered-pixel-dungeon/package.nix
+@@ -6,13 +6,13 @@
+ 
+ callPackage ./generic.nix rec {
+   pname = "shattered-pixel-dungeon";
+-  version = "4.0.1";
++  version = "4.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "00-Evan";
+     repo = "shattered-pixel-dungeon";
+     tag = "v${version}";
+-    hash = "sha256-5O18s/rTXArhE6RdU75HdI2o1ejbsrLhOtYDBpSV7IU=";
++    hash = "sha256-zikKyniUgLisM2HeWddHqhhA9t8jlVQiaV0RS7wlVkM=";
+   };
+ 
+   patches = [ ];
