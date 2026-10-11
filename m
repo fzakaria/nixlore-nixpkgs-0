@@ -1,37 +1,42 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crates-lsp: add riscv64-linux support
-Date: Sun, 11 Oct 2026 20:46:14 +0000
-Message-ID: <572957.patch.1d1a73fcb9dd@nixpkgs.nixlore.dev>
-In-Reply-To: <572957@nixpkgs.nixlore.dev>
-References: <572957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tmp: add setting `boot.tmp.perUser`
+Date: Sun, 11 Oct 2026 20:46:46 +0000
+Message-ID: <572933.c6113575810@nixpkgs.nixlore.dev>
+In-Reply-To: <572933@nixpkgs.nixlore.dev>
+References: <572933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572957/commits/1d1a73fcb9dd2ddf0df7acd4517aed37141abd21
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572933#issuecomment-6113575810
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crates-lsp/package.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/crates-lsp/package.nix b/pkgs/by-name/cr/crates-lsp/package.nix
-index fee204199ea1..74c7f30d0981 100644
---- a/pkgs/by-name/cr/crates-lsp/package.nix
-+++ b/pkgs/by-name/cr/crates-lsp/package.nix
-@@ -23,13 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Language Server implementation for Cargo.toml";
-     homepage = "https://github.com/MathiasPius/crates-lsp";
-     license = lib.licenses.mit;
--
--    platforms = [
--      "x86_64-linux"
--      "aarch64-linux"
--      "aarch64-darwin"
--      "x86_64-windows"
--    ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.windows;
-     maintainers = with lib.maintainers; [ steveej ];
-     mainProgram = "crates-lsp";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572933`
+Commit: `13d82d2ba1fba346949c136204a59dcd6da3a062`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.simple-container
+- nixosTests.simple-vm
+
+  :white_check_mark: 6 packages built:
+
+- nixpkgs-manual
+- pam_tmpdir
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
