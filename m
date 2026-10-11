@@ -1,27 +1,42 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rocmPackages: 7.2.3 -> 7.2.4
-Date: Sun, 11 Oct 2026 12:32:43 +0000
-Message-ID: <572764.rc4241577022@nixpkgs.nixlore.dev>
-In-Reply-To: <572764.patch.a1f37187acd9@nixpkgs.nixlore.dev>
-References: <572764@nixpkgs.nixlore.dev> <572764.patch.a1f37187acd9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redumper: 726 -> 770, modernize
+Date: Sun, 11 Oct 2026 12:33:07 +0000
+Message-ID: <572787.c6109059777@nixpkgs.nixlore.dev>
+In-Reply-To: <572787@nixpkgs.nixlore.dev>
+References: <572787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572764#discussion_r4241577022
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572787#issuecomment-6109059777
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/rocprofiler-sdk/default.nix b/pkgs/development/rocm-modules/rocprofiler-sdk/default.nix
-> @@ -102,52 +102,48 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      # is too invasive (40 files + new abseil submodule) to backport.
->      ./0009-rocprofiler-sdk-guard-ompt-auto-start.patch
-> -
-> -    # fmt v12.2.0 changed the structure of fmt/core.h, so this switches uses of
-> -    # fmt/core.h to fmt/format.h. backport of the relevant parts of
-> -    # https://github.com/ROCm/rocm-systems/commit/e2f588592ecfb0653ed5b3078753186325adf70a
-> -    # as upstream has changed significantly since 7.2.3.
-> -    ./0010-fmt-12.2.0-format.h.patch
+## :white_check_mark: `nixpkgs-review` result
 
-Part of https://github.com/NixOS/nixpkgs/pull/572764/changes#diff-0d3f75ee3332800b9e0291fff3cc593b9faa07d5631f923914985cbcf77523f3
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 572787`
+Commit: [`2221f2b63e82d3c518cdd35a84b5f35196847cf3`](https://github.com/NixOS/nixpkgs/commit/2221f2b63e82d3c518cdd35a84b5f35196847cf3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2221f2b63e82d3c518cdd35a84b5f35196847cf3..pull/572787/head))
+Merge: [`8f4739049f1909db997ab7f89a9449f17ae3856d`](https://github.com/NixOS/nixpkgs/commit/8f4739049f1909db997ab7f89a9449f17ae3856d)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/38138596150/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- redumper
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- redumper
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- redumper
