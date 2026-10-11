@@ -1,50 +1,19 @@
-From: "en" <54501296+2hexed@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiAddons: add service-discord-richpresence
-Date: Sun, 11 Oct 2026 19:33:35 +0000
-Message-ID: <572929.patch.cde23eee8180@nixpkgs.nixlore.dev>
-In-Reply-To: <572929@nixpkgs.nixlore.dev>
-References: <572929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: support `--specialisation` for `build-image`
+Date: Sun, 11 Oct 2026 19:34:59 +0000
+Message-ID: <572897.c6112892819@nixpkgs.nixlore.dev>
+In-Reply-To: <572897@nixpkgs.nixlore.dev>
+References: <572897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572929/commits/cde23eee8180e7755a3a434edb28bb317433e60f
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572897#issuecomment-6112892819
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: en <54501296+2hexed@users.noreply.github.com>
----
- .../service-discord-richpresence/default.nix  | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
- create mode 100644 pkgs/applications/video/kodi/addons/service-discord-richpresence/default.nix
+> Don't want to sound rude, but I would have expected at least a quick look at the code. I'm fairly confident about the correctness, but at the end different people will need to maintain the code and I'm not a python developer so I'm not very confident about the code quality...
 
-diff --git a/pkgs/applications/video/kodi/addons/service-discord-richpresence/default.nix b/pkgs/applications/video/kodi/addons/service-discord-richpresence/default.nix
-new file mode 100644
-index 000000000000..86b43452472e
---- /dev/null
-+++ b/pkgs/applications/video/kodi/addons/service-discord-richpresence/default.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  buildKodiAddon,
-+  fetchzip,
-+}:
-+
-+buildKodiAddon rec {
-+  pname = "service-discord-richpresence";
-+  version = "1.7.8";
-+  namespace = "service.discord.richpresence";
-+
-+  src = fetchzip {
-+    url = "https://github.com/Hiumee/service.discord.richpresence/releases/download/v${version}/service.discord.richpresence-${version}.zip";
-+    sha256 = "sha256-rzJ3DG3055D0iE7dtswCTSP6sNCLsI7yqDIk2/evzgE=";
-+  };
-+
-+  meta = with lib; {
-+    description = "Displays what you are watching with Kodi on Discord using Rich Presence";
-+    homepage = "https://github.com/Hiumee/service.discord.richpresence";
-+    license = licenses.mit;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ _2hexed ];
-+  };
-+}
+Why you're assuming that I didn't review the code? I only approve via nixpkgs-review after reviewing the code first...
+
+Also I am the only maintainer of this package, the code looks fine to me.
