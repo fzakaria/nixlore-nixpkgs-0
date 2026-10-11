@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "erikgoldenstein" <erikgoldenstein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfium: provide CMake package configuration
-Date: Sun, 11 Oct 2026 21:20:42 +0000
-Message-ID: <572969.c6113895195@nixpkgs.nixlore.dev>
-In-Reply-To: <572969@nixpkgs.nixlore.dev>
-References: <572969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: 2.11.1 -> 2.12.0
+Date: Sun, 11 Oct 2026 21:21:29 +0000
+Message-ID: <572955.reopened.1791753689@nixpkgs.nixlore.dev>
+In-Reply-To: <572955@nixpkgs.nixlore.dev>
+References: <572955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572969#issuecomment-6113895195
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572955
+X-GitHub-Login: erikgoldenstein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alibabashack please confirm it works for you
+Reopened.
