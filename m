@@ -1,35 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-stack: 0.1.1 -> 0.2.1
-Date: Sun, 11 Oct 2026 19:14:23 +0000
-Message-ID: <571486.c6112692303@nixpkgs.nixlore.dev>
-In-Reply-To: <571486@nixpkgs.nixlore.dev>
-References: <571486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tone3000: init at 0.0.12
+Date: Sun, 11 Oct 2026 19:20:33 +0000
+Message-ID: <571548.c6112755257@nixpkgs.nixlore.dev>
+In-Reply-To: <571548@nixpkgs.nixlore.dev>
+References: <571548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571486#issuecomment-6112692303
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571548#issuecomment-6112755257
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmenanno wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: mmenanno is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :x: mmenanno is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-> [!TIP]
-> Maintainers of all touched packages are:
-> - antoineco
-> - ethancedwards8
+Command: `nixpkgs-review pr 571548`
+Commit: [`ff92e68d11b0015e4b2fae9291131bc816d04f23`](https://github.com/NixOS/nixpkgs/commit/ff92e68d11b0015e4b2fae9291131bc816d04f23) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff92e68d11b0015e4b2fae9291131bc816d04f23..pull/571548/head))
+Merge: [`3ce946476fc7fc368fde8b25a18af959ba1d863d`](https://github.com/NixOS/nixpkgs/commit/3ce946476fc7fc368fde8b25a18af959ba1d863d)
 
-:x: Pull Request could not be merged (#305350)
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/38167292984/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tone3000-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tone3000-bin
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- tone3000-bin
