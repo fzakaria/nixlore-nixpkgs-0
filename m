@@ -1,22 +1,47 @@
-From: "dmfrpro" <dmfr2021y@gmail.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rkflashtool: 6.1 -> 0-unstable-2025-09-30
+Subject: [PATCH 1/1] ffmpeg: fix musl build
 Date: Sun, 11 Oct 2026 01:42:13 +0000
-Message-ID: <572655.patch.c12d1f6869b8@nixpkgs.nixlore.dev>
-In-Reply-To: <572655@nixpkgs.nixlore.dev>
-References: <572655@nixpkgs.nixlore.dev>
+Message-ID: <572656.patch.ea09efaac62a@nixpkgs.nixlore.dev>
+In-Reply-To: <572656@nixpkgs.nixlore.dev>
+References: <572656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572655/commits/c12d1f6869b8d0656a6494fe08d9d11e95e25df5
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572656/commits/ea09efaac62a32b3ff368d2cea07621d73d42dbe
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to the actively maintained linux-rockchip fork, which adds
-support for RK3308, RK3328, RK3528, RK3566/RK3568, RK3588 and RV1106
-on top of the stale SourceForge 6.1 snapshot. Also install udev rules
-for Rockchip USB devices.
+MPEG tests exceeded the default musl stack size.
 ---
-[nixlore: this commit changes 54899 files, too many to show as a patch.]
+ pkgs/development/libraries/ffmpeg/generic.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/c12d1f6869b8d0656a6494fe08d9d11e95e25df5.patch
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index edf2bc705107..e09b36279363 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -1003,12 +1003,17 @@ stdenv.mkDerivation (
+ 
+     buildFlags = [ "all" ] ++ optional buildQtFaststart "tools/qt-faststart"; # Build qt-faststart executable
+ 
+-    env = lib.optionalAttrs stdenv.cc.isGNU {
+-      NIX_CFLAGS_COMPILE = toString [
+-        "-Wno-error=incompatible-pointer-types"
+-        "-Wno-error=int-conversion"
+-      ];
+-    };
++    env =
++      lib.optionalAttrs stdenv.cc.isGNU {
++        NIX_CFLAGS_COMPILE = toString [
++          "-Wno-error=incompatible-pointer-types"
++          "-Wno-error=int-conversion"
++        ];
++      }
++      // lib.optionalAttrs stdenv.hostPlatform.isMusl {
++        # MPEG-TS demuxing exceeds musl's default 128 KiB thread stack.
++        NIX_LDFLAGS = "-z stack-size=262144";
++      };
+ 
+     # tests linking broken with shaderc after https://github.com/NixOS/nixpkgs/pull/477464/changes/5a47b12dfcd1b909ba35778a866394430054319a
+     doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform && !withShaderc;
