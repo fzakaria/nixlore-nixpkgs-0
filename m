@@ -1,54 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.rknn-toolkit-lite2: init at 2.5.0
-Date: Sun, 11 Oct 2026 09:16:06 +0000
-Message-ID: <572744.c6107495383@nixpkgs.nixlore.dev>
-In-Reply-To: <572744@nixpkgs.nixlore.dev>
-References: <572744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lrcget: fix WebKit crash with NVIDIA session settings
+Date: Sun, 11 Oct 2026 09:19:17 +0000
+Message-ID: <572747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572744#issuecomment-6107495383
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572747
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Fix a crash when opening popup menus on NVIDIA setups where WEBKIT_DISABLE_COMPOSITING_MODE=1 is inherited from the desktop session.
 
-Command: `nixpkgs-review pr 572744`
-Commit: [`1658bfa2fd57b98ff45812d5f9c3c9ec0a73da22`](https://github.com/NixOS/nixpkgs/commit/1658bfa2fd57b98ff45812d5f9c3c9ec0a73da22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1658bfa2fd57b98ff45812d5f9c3c9ec0a73da22..pull/572744/head))
-Merge: [`9e104dc39692a32b443b65923ca8614a1c17a7b2`](https://github.com/NixOS/nixpkgs/commit/9e104dc39692a32b443b65923ca8614a1c17a7b2)
+Re-enable compositing and force shared-memory rendering to avoid the crash.
 
-Triggered by @tlvince (323761)
-Logs: https://github.com/tlvince/nixpkgs-review-gha/actions/runs/38127391135/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://tlvince-nixos-config.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tlvince-nixos-config.cachix.org-1:PYVWI+uNlq7mSJxFSPDkkCEtaeQeF4WvjtQKa53ZOyM=
-  ' \
-  /nix/store/vf9w0inphwa1765fzc8za0fw973rm890-librknnrt-2.3.2
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- librknnrt
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/572747
+base-commit: f5257e0978cebb9e7c814c9c8d05ef12cfc6d35c
