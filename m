@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.odp-amsterdam: 7.1.0 -> 7.2.0
-Date: Sun, 11 Oct 2026 06:14:43 +0000
-Message-ID: <572713.patch.e1b57f8abc35@nixpkgs.nixlore.dev>
-In-Reply-To: <572713@nixpkgs.nixlore.dev>
-References: <572713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyowm: drop setuptools from dependencies (revert #305275)
+Date: Sun, 11 Oct 2026 06:15:16 +0000
+Message-ID: <572570.merged.1791699316@nixpkgs.nixlore.dev>
+In-Reply-To: <572570@nixpkgs.nixlore.dev>
+References: <572570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572713/commits/e1b57f8abc359dae15d4ed11f101913400760018
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572570
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/odp-amsterdam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/odp-amsterdam/default.nix b/pkgs/development/python-modules/odp-amsterdam/default.nix
-index f152a50c2819..460d9fa17734 100644
---- a/pkgs/development/python-modules/odp-amsterdam/default.nix
-+++ b/pkgs/development/python-modules/odp-amsterdam/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "odp-amsterdam";
--  version = "7.1.0";
-+  version = "7.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "klaasnicolaas";
-     repo = "python-odp-amsterdam";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YUO8L40FjqjdDWLcmDldQ+5hkdVgBQHvAhd1rBTfDLg=";
-+    hash = "sha256-aK6BGOkkHdKkiojg56qxkyZklpdstQWNzaTLM1s8//s=";
-   };
- 
-   postPatch = ''
+Merged into master as 169d7449a025471f3111a4ecc50450800e2df605.
