@@ -1,30 +1,19 @@
-From: "Stefan Haan" <stefan@kikeriki.at>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.oauthenticator: add jupyter to meta.teams
-Date: Mon, 12 Oct 2026 20:38:20 +0000
-Message-ID: <573357.patch.bda3f4cbb1b2@nixpkgs.nixlore.dev>
-In-Reply-To: <573357@nixpkgs.nixlore.dev>
-References: <573357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elogind: fix license
+Date: Mon, 12 Oct 2026 20:38:21 +0000
+Message-ID: <573311.c6132208178@nixpkgs.nixlore.dev>
+In-Reply-To: <573311@nixpkgs.nixlore.dev>
+References: <573311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573357/commits/bda3f4cbb1b214bee2a1c9a23ceda652f6eee4a2
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573311#issuecomment-6132208178
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Gaétan Lepage <gaetan@glepage.com>
----
- pkgs/development/python-modules/oauthenticator/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Thanks for flagging this - reread the policy, sorry for missing it. English isn't my native language, so I use an LLM to translate longer comments; the PR work itself is all manual. Will add a disclosure note from now on.
 
-diff --git a/pkgs/development/python-modules/oauthenticator/default.nix b/pkgs/development/python-modules/oauthenticator/default.nix
-index 7c145e076884..aa9789ea836c 100644
---- a/pkgs/development/python-modules/oauthenticator/default.nix
-+++ b/pkgs/development/python-modules/oauthenticator/default.nix
-@@ -81,5 +81,6 @@ buildPythonPackage rec {
-     changelog = "https://github.com/jupyterhub/oauthenticator/blob/${version}/docs/source/reference/changelog.md";
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
-+    teams = with lib.teams; [ jupyter ];
-   };
- }
+And fair point on the quote - I'll go with a plain list.
+
+(This comment translated with AI assistance.)
