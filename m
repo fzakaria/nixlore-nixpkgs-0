@@ -1,53 +1,31 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "Tom Vincent" <git@tlvince.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvino: disable LTO on aarch64
-Date: Mon, 12 Oct 2026 18:14:42 +0000
-Message-ID: <573300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvino: disable LTO on aarch64
+Date: Mon, 12 Oct 2026 18:14:43 +0000
+Message-ID: <573300.patch.46b40fdfdbf6@nixpkgs.nixlore.dev>
+In-Reply-To: <573300@nixpkgs.nixlore.dev>
+References: <573300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573300/commits/46b40fdfdbf638d79eedbf1028193a9798eb4d69
 X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream defaults [LTO off on ARM](https://github.com/openvinotoolkit/openvino/blob/b5d4be95b889739a44d9403f473036066974ecd1/cmake/developer_package/features.cmake#L15); nixpkgs forced-enabled it. With LTO on, unsupported instructions leak into the build (`libopenvino_arm_cpu_plugin.so`) which causes SIGKILLs.
-
-Restores the upstream default on aarch64.
-
-Closes #573088
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573300
-base-commit: 29a45e807f6b6b23430b8f13f9ab800bc6a6e4b0
+ pkgs/by-name/op/openvino/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
+index 7cbea42f8597..7a9bfef032fa 100644
+--- a/pkgs/by-name/op/openvino/package.nix
++++ b/pkgs/by-name/op/openvino/package.nix
+@@ -126,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (cmakeBool "ENABLE_INTEL_GPU" true)
+     (cmakeBool "ENABLE_INTEL_NPU" stdenv.hostPlatform.isx86_64)
+     (cmakeBool "ENABLE_JS" false)
+-    (cmakeBool "ENABLE_LTO" true)
++    (cmakeBool "ENABLE_LTO" (!stdenv.hostPlatform.isAarch64)) # LTO leaks SVE into generic code on ARM (SIGILL); upstream defaults it off there.
+     (cmakeBool "ENABLE_ONEDNN_FOR_GPU" false)
+     (cmakeBool "ENABLE_OPENCV" true)
+     (cmakeBool "ENABLE_OV_JAX_FRONTEND" false) # auto-patchelf could not satisfy dependency libopenvino_jax_frontend.so.2450
