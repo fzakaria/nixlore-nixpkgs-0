@@ -1,17 +1,17 @@
-From: "toXel" <toXel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: 21.1 -> 21.1.1
-Date: Mon, 12 Oct 2026 19:23:55 +0000
-Message-ID: <573190.c6131082311@nixpkgs.nixlore.dev>
-In-Reply-To: <573190@nixpkgs.nixlore.dev>
-References: <573190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netgen-vlsi: add MrAbhi19 as maintainer
+Date: Mon, 12 Oct 2026 19:24:26 +0000
+Message-ID: <573259.r5495130391@nixpkgs.nixlore.dev>
+In-Reply-To: <573259@nixpkgs.nixlore.dev>
+References: <573259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573190#issuecomment-6131082311
-X-GitHub-Login: toXel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573259#pullrequestreview-5495130391
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on GNOME. Looks good.
+Approved.
 
-@NixOS/nixpkgs-merge-bot merge
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
