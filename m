@@ -1,404 +1,739 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/61] nixos/doc: Drop scripted stage 1
-Date: Mon, 12 Oct 2026 01:05:18 +0000
-Message-ID: <573038.patch.d2c6e64b1255@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/61] treewide: Remove explicit systemd stage 1 enablement
+Date: Mon, 12 Oct 2026 01:05:19 +0000
+Message-ID: <573038.patch.ff4e60d244cb@nixpkgs.nixlore.dev>
 In-Reply-To: <573038@nixpkgs.nixlore.dev>
 References: <573038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573038/commits/d2c6e64b12559dc0b764a66e2ae3680f08d82cc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573038/commits/ff4e60d244cbe36b45960758f69846d126e276a1
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../administration/boot-problems.section.md   |  50 -----
- .../luks-file-systems.section.md              |  52 +----
- .../installing-from-other-distro.section.md   | 184 +-----------------
- nixos/doc/manual/redirects.json               |  14 +-
- 4 files changed, 10 insertions(+), 290 deletions(-)
+ nixos/modules/profiles/image-based-appliance.nix           | 1 -
+ nixos/modules/system/boot/plymouth-tpm2-totp.md            | 5 +----
+ nixos/modules/virtualisation/vz-vm.nix                     | 2 --
+ nixos/tests/activation/etc-overlay-immutable.nix           | 1 -
+ nixos/tests/activation/etc-overlay-mutable.nix             | 3 ---
+ nixos/tests/activation/nixos-init.nix                      | 1 -
+ nixos/tests/appliance-repart-image-verity-store.nix        | 5 +----
+ nixos/tests/filesystems-overlayfs.nix                      | 2 --
+ nixos/tests/ifstate/initrd-partial-broken-config.nix       | 1 -
+ nixos/tests/ifstate/initrd-wireguard.nix                   | 1 -
+ nixos/tests/ifstate/initrd.nix                             | 1 -
+ nixos/tests/initrd-secrets-changing.nix                    | 1 -
+ nixos/tests/initrd-secrets.nix                             | 1 -
+ nixos/tests/luks-suspend.nix                               | 1 -
+ nixos/tests/lvm2/systemd-stage-1.nix                       | 5 +----
+ nixos/tests/nix-store-veritysetup.nix                      | 5 +----
+ nixos/tests/non-default-filesystems.nix                    | 1 -
+ nixos/tests/swap-file-btrfs.nix                            | 1 -
+ nixos/tests/swap-partition.nix                             | 1 -
+ nixos/tests/swap-random-encryption.nix                     | 1 -
+ nixos/tests/systemd-initrd-bridge.nix                      | 1 -
+ nixos/tests/systemd-initrd-btrfs-raid.nix                  | 5 +----
+ nixos/tests/systemd-initrd-credentials.nix                 | 2 --
+ nixos/tests/systemd-initrd-luks-fido2.nix                  | 2 --
+ nixos/tests/systemd-initrd-luks-keyfile.nix                | 5 +----
+ nixos/tests/systemd-initrd-luks-password.nix               | 5 +----
+ nixos/tests/systemd-initrd-luks-tpm2.nix                   | 5 +----
+ nixos/tests/systemd-initrd-luks-unl0kr.nix                 | 1 -
+ nixos/tests/systemd-initrd-modprobe.nix                    | 3 +--
+ nixos/tests/systemd-initrd-networkd-ssh.nix                | 1 -
+ nixos/tests/systemd-initrd-networkd.nix                    | 1 -
+ nixos/tests/systemd-initrd-non-nixos.nix                   | 2 --
+ nixos/tests/systemd-initrd-simple.nix                      | 3 +--
+ nixos/tests/systemd-initrd-swraid.nix                      | 5 +----
+ nixos/tests/systemd-initrd-terminfo.nix                    | 5 +----
+ nixos/tests/systemd-initrd-vconsole.nix                    | 7 ++-----
+ nixos/tests/systemd-initrd-vlan.nix                        | 1 -
+ nixos/tests/systemd-machinectl.nix                         | 1 -
+ nixos/tests/systemd-pstore.nix                             | 1 -
+ nixos/tests/systemd-repart.nix                             | 7 -------
+ nixos/tests/systemd-resolved.nix                           | 1 -
+ nixos/tests/systemd-sysusers-mutable.nix                   | 1 -
+ .../systemd-sysusers-password-option-override-ordering.nix | 1 -
+ nixos/tests/tzpfms.nix                                     | 1 -
+ nixos/tests/userborn-immutable-etc.nix                     | 1 -
+ nixos/tests/userborn-mutable-etc.nix                       | 1 -
+ nixos/tests/userborn-static.nix                            | 1 -
+ nixos/tests/userborn-subids-immutable-etc.nix              | 1 -
+ 48 files changed, 14 insertions(+), 97 deletions(-)
 
-diff --git a/nixos/doc/manual/administration/boot-problems.section.md b/nixos/doc/manual/administration/boot-problems.section.md
-index 357c6e5ea0ef..0de365bfbc51 100644
---- a/nixos/doc/manual/administration/boot-problems.section.md
-+++ b/nixos/doc/manual/administration/boot-problems.section.md
-@@ -9,53 +9,3 @@ If NixOS fails to boot, there are a number of kernel command line parameters tha
- : Set the password for the `nixos` live user. This can be used for SSH access if there are issues using the terminal.
+diff --git a/nixos/modules/profiles/image-based-appliance.nix b/nixos/modules/profiles/image-based-appliance.nix
+index 67e173dd9366..18e5b64bd8a4 100644
+--- a/nixos/modules/profiles/image-based-appliance.nix
++++ b/nixos/modules/profiles/image-based-appliance.nix
+@@ -21,6 +21,5 @@
  
- If no login prompts or X11 login screens appear (e.g. due to hanging dependencies), you can press Alt+ArrowUp. If you’re lucky, this will start `rescue.target` (described in {manpage}`systemd.special(7)`). (Also note that since most units have a 90-second timeout before systemd gives up on them, the `agetty` login prompts should appear eventually unless something is very wrong.)
--
--## Scripted stage 1 {#sec-boot-problems-scripted-stage-1}
--
--The scripted implementation of stage 1 also understands these boot parameters.
--
--::: {.warning}
--The scripted implementation of stage 1 is disabled by default and deprecated. These parameters have no effect, unless systemd stage 1 is explicitly disabled with `boot.initrd.systemd.enable = false;`.
--:::
--
--`boot.shell_on_fail`
--
--: Allows the user to start a root shell if something goes wrong in stage 1 of the boot process (the initial ramdisk). This is disabled by default because there is no authentication for the root shell.
--
--  ::: {.note}
--  systemd stage 1 alternative: `SYSTEMD_SULOGIN_FORCE=1` for rescue mode, or `rd.systemd.debug_shell` for shell on tty9.
--  :::
--
--`boot.debug1`
--
--: Start an interactive shell in stage 1 before anything useful has been done. That is, no modules have been loaded and no file systems have been mounted, except for `/proc` and `/sys`.
--
--  ::: {.note}
--  systemd stage 1 alternative: `rd.systemd.break=pre-udev`
--  :::
--
--`boot.debug1devices`
--
--: Like `boot.debug1`, but runs stage1 until kernel modules are loaded and device nodes are created. This may help with e.g. making the keyboard work.
--
--  ::: {.note}
--  systemd stage 1 alternative: `rd.systemd.break=pre-mount`
--  :::
--
--`boot.debug1mounts`
--
--: Like `boot.debug1` or `boot.debug1devices`, but runs stage1 until all filesystems that are mounted during initrd are mounted (see [neededForBoot](#opt-fileSystems._name_.neededForBoot)). As a motivating example, this could be useful if you've forgotten to set [neededForBoot](#opt-fileSystems._name_.neededForBoot) on a file system.
--
--  ::: {.note}
--  systemd stage 1 alternative: `rd.systemd.break=pre-switch-root`
--  :::
--
--`boot.trace`
--
--: Print every shell command executed by the stage 1 and 2 boot scripts.
--
--  ::: {.note}
--  systemd stage 1 alternative: `rd.systemd.log_level=debug`
--  :::
--
--Notice that for `boot.shell_on_fail`, `boot.debug1`, `boot.debug1devices`, and `boot.debug1mounts`, if you did **not** select "start the new shell as pid 1", and you `exit` from the new shell, boot will proceed normally from the point where it failed, as if you'd chosen "ignore the error and continue".
-diff --git a/nixos/doc/manual/configuration/luks-file-systems.section.md b/nixos/doc/manual/configuration/luks-file-systems.section.md
-index e78ce819be7f..f1f36f3e0359 100644
---- a/nixos/doc/manual/configuration/luks-file-systems.section.md
-+++ b/nixos/doc/manual/configuration/luks-file-systems.section.md
-@@ -44,53 +44,10 @@ encrypted partition, it is necessary to add the following grub option:
- 
- ## FIDO2 {#sec-luks-file-systems-fido2}
- 
--NixOS also supports unlocking your LUKS-Encrypted file system using a FIDO2
--compatible token.
--
--### Without systemd in initrd {#sec-luks-file-systems-fido2-legacy}
--
--In the following example, we will create a new
--FIDO2 credential and add it as a new key to our existing device
--`/dev/sda2`:
--
--```ShellSession
--# export FIDO2_LABEL="/dev/sda2 @ $HOSTNAME"
--# fido2luks credential "$FIDO2_LABEL"
--f1d00200108b9d6e849a8b388da457688e3dd653b4e53770012d8f28e5d3b269865038c346802f36f3da7278b13ad6a3bb6a1452e24ebeeaa24ba40eef559b1b287d2a2f80b7
--
--# fido2luks -i add-key /dev/sda2 f1d00200108b9d6e849a8b388da457688e3dd653b4e53770012d8f28e5d3b269865038c346802f36f3da7278b13ad6a3bb6a1452e24ebeeaa24ba40eef559b1b287d2a2f80b7
--Password:
--Password (again):
--Old password:
--Old password (again):
--Added to key to device /dev/sda2, slot: 2
--```
--
--To ensure that this file system is decrypted using the FIDO2 compatible
--key, add the following to `configuration.nix`:
--
--```nix
--{
--  boot.initrd.luks.fido2Support = true;
--  boot.initrd.luks.devices."/dev/sda2".fido2.credential =
--    "f1d00200108b9d6e849a8b388da457688e3dd653b4e53770012d8f28e5d3b269865038c346802f36f3da7278b13ad6a3bb6a1452e24ebeeaa24ba40eef559b1b287d2a2f80b7";
--}
--```
--
--You can also use the FIDO2 passwordless setup, but for security reasons,
--you might want to enable it only when your device is PIN protected, such
--as [Trezor](https://trezor.io/).
--
--```nix
--{ boot.initrd.luks.devices."/dev/sda2".fido2.passwordLess = true; }
--```
--
--### systemd Stage 1 {#sec-luks-file-systems-fido2-systemd}
--
--If systemd stage 1 is enabled, it handles unlocking of LUKS-encrypted volumes
--during boot. The following example enables systemd stage1 and adds support for
--unlocking the existing LUKS2 volume `root` using any enrolled FIDO2 compatible
--tokens.
-+NixOS also supports unlocking your LUKS-Encrypted file system using a
-+FIDO2 compatible token. The following example adds support for
-+unlocking the existing LUKS2 volume `root` using any enrolled FIDO2
-+compatible tokens.
+   # The system avoids interpreters as much as possible to reduce its attack
+   # surface.
+-  boot.initrd.systemd.enable = lib.mkDefault true;
+   networking.useNetworkd = lib.mkDefault true;
+ }
+diff --git a/nixos/modules/system/boot/plymouth-tpm2-totp.md b/nixos/modules/system/boot/plymouth-tpm2-totp.md
+index aecec001ca63..aed84d795ad4 100644
+--- a/nixos/modules/system/boot/plymouth-tpm2-totp.md
++++ b/nixos/modules/system/boot/plymouth-tpm2-totp.md
+@@ -8,11 +8,8 @@
  
  ```nix
  {
-@@ -99,7 +56,6 @@ tokens.
-       crypttabExtraOpts = [ "fido2-device=auto" ];
-       device = "/dev/sda2";
-     };
--    systemd.enable = true;
-   };
+-  boot.plymouth.tpm2-totp.enable = true;
+-
+-  # Plymouth and systemd initrd/stage-1 are required:
+   boot.plymouth.enable = true;
+-  boot.initrd.systemd.enable = true;
++  boot.plymouth.tpm2-totp.enable = true;
  }
  ```
-diff --git a/nixos/doc/manual/installation/installing-from-other-distro.section.md b/nixos/doc/manual/installation/installing-from-other-distro.section.md
-index 3ccb16cbe50e..7b536febdaa4 100644
---- a/nixos/doc/manual/installation/installing-from-other-distro.section.md
-+++ b/nixos/doc/manual/installation/installing-from-other-distro.section.md
-@@ -8,13 +8,10 @@ instance:
- 1.  Install NixOS on another partition, from your existing Linux
-     distribution (without the use of a USB or optical device!)
  
--1.  Install NixOS on the same partition (in place!), from your existing
--    non-NixOS Linux distribution using `NIXOS_LUSTRATE`.
--
- 1.  Install NixOS on your hard drive from the Live CD of any Linux
-     distribution.
+diff --git a/nixos/modules/virtualisation/vz-vm.nix b/nixos/modules/virtualisation/vz-vm.nix
+index c6fdc6e3a697..77f6d9a3d919 100644
+--- a/nixos/modules/virtualisation/vz-vm.nix
++++ b/nixos/modules/virtualisation/vz-vm.nix
+@@ -236,8 +236,6 @@ in
+       # Inbound connections go via vsock; loaded in the initrd so `systemd-ssh-generator` finds `/dev/vsock`.
+       boot.initrd.kernelModules = [ "vmw_vsock_virtio_transport" ];
  
--The first steps to all these are the same:
-+The steps for these are the same:
+-      boot.initrd.systemd.enable = lib.mkDefault true;
+-
+       system.requiredKernelConfig = with config.lib.kernelConfig; [
+         (isEnabled "VIRTIO_BLK")
+         (isEnabled "VIRTIO_PCI")
+diff --git a/nixos/tests/activation/etc-overlay-immutable.nix b/nixos/tests/activation/etc-overlay-immutable.nix
+index febac2e016f2..f9739d0ae537 100644
+--- a/nixos/tests/activation/etc-overlay-immutable.nix
++++ b/nixos/tests/activation/etc-overlay-immutable.nix
+@@ -42,7 +42,6 @@
+       # Prerequisites
+       systemd.sysusers.enable = true;
+       users.mutableUsers = false;
+-      boot.initrd.systemd.enable = true;
+       time.timeZone = "Utc";
  
- 1.  Install the Nix package manager:
+       # The standard resolvconf service tries to write to /etc and crashes,
+diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
+index 3bfe85db8fdd..d2673bb6264d 100644
+--- a/nixos/tests/activation/etc-overlay-mutable.nix
++++ b/nixos/tests/activation/etc-overlay-mutable.nix
+@@ -39,9 +39,6 @@
+         };
+       };
  
-@@ -60,21 +57,12 @@ The first steps to all these are the same:
-     $ nix-env -f '<nixpkgs>' -iA nixos-install-tools
-     ```
+-      # Prerequisites
+-      boot.initrd.systemd.enable = true;
+-
+       specialisation.new-generation.configuration = {
+         environment.etc."newgen".text = "newgen";
+         # Regression test for https://github.com/NixOS/nixpkgs/issues/505475:
+diff --git a/nixos/tests/activation/nixos-init.nix b/nixos/tests/activation/nixos-init.nix
+index 2b3ee5c5ec55..30f125231ac8 100644
+--- a/nixos/tests/activation/nixos-init.nix
++++ b/nixos/tests/activation/nixos-init.nix
+@@ -8,7 +8,6 @@
+   nodes.machine =
+     { modulesPath, ... }:
+     {
+-      boot.initrd.systemd.enable = true;
+       system.etc.overlay.enable = true;
+       services.userborn.enable = true;
+       boot.postBootCommands = lib.mkForce "";
+diff --git a/nixos/tests/appliance-repart-image-verity-store.nix b/nixos/tests/appliance-repart-image-verity-store.nix
+index 46c4c10bfcf1..50bb5327442a 100644
+--- a/nixos/tests/appliance-repart-image-verity-store.nix
++++ b/nixos/tests/appliance-repart-image-verity-store.nix
+@@ -55,10 +55,7 @@
+         useEFIBoot = true;
+       };
  
--1.  ::: {.note}
--    The following 5 steps are only for installing NixOS to another
--    partition. For installing NixOS in place using `NIXOS_LUSTRATE`,
--    skip ahead.
--    :::
--
--    Prepare your target partition:
-+1.  Prepare your target partition:
+-      boot = {
+-        loader.grub.enable = false;
+-        initrd.systemd.enable = true;
+-      };
++      boot.loader.grub.enable = false;
  
-     At this point it is time to prepare your target partition. Please
-     refer to the partitioning, file-system creation, and mounting steps
-     of [](#sec-installation)
+       system.image.id = "nixos-appliance";
  
--    If you're about to install NixOS in place using `NIXOS_LUSTRATE`
--    there is nothing to do for this step.
+diff --git a/nixos/tests/filesystems-overlayfs.nix b/nixos/tests/filesystems-overlayfs.nix
+index f79f45187be9..8696a0520d75 100644
+--- a/nixos/tests/filesystems-overlayfs.nix
++++ b/nixos/tests/filesystems-overlayfs.nix
+@@ -27,8 +27,6 @@ in
+   nodes.machine =
+     { config, pkgs, ... }:
+     {
+-      boot.initrd.systemd.enable = true;
 -
- 1.  Generate your NixOS configuration:
+       virtualisation.fileSystems = {
+         "/initrd-overlay" = {
+           overlay = {
+diff --git a/nixos/tests/ifstate/initrd-partial-broken-config.nix b/nixos/tests/ifstate/initrd-partial-broken-config.nix
+index fe6396857d8a..5af153566fc3 100644
+--- a/nixos/tests/ifstate/initrd-partial-broken-config.nix
++++ b/nixos/tests/ifstate/initrd-partial-broken-config.nix
+@@ -51,7 +51,6 @@ in
+           };
  
-     ```ShellSession
-@@ -143,171 +131,3 @@ The first steps to all these are the same:
-     If you do not wish to keep the Nix package manager installed either,
-     run something like `sudo rm -rv ~/.nix-* /nix` and remove the line
-     that the Nix installer added to your `~/.profile`.
+           systemd = {
+-            enable = true;
+             network.enable = false;
+             services.boot-blocker = {
+               before = [ "initrd.target" ];
+diff --git a/nixos/tests/ifstate/initrd-wireguard.nix b/nixos/tests/ifstate/initrd-wireguard.nix
+index 781d7505f87c..c7c50dad80c5 100644
+--- a/nixos/tests/ifstate/initrd-wireguard.nix
++++ b/nixos/tests/ifstate/initrd-wireguard.nix
+@@ -81,7 +81,6 @@ in
+           };
+ 
+           systemd = {
+-            enable = true;
+             network.enable = false;
+             services.boot-blocker = {
+               before = [ "initrd.target" ];
+diff --git a/nixos/tests/ifstate/initrd.nix b/nixos/tests/ifstate/initrd.nix
+index f21ca566f728..0f7305fc5155 100644
+--- a/nixos/tests/ifstate/initrd.nix
++++ b/nixos/tests/ifstate/initrd.nix
+@@ -37,7 +37,6 @@ in
+         };
+ 
+         systemd = {
+-          enable = true;
+           network.enable = false;
+           services.boot-blocker = {
+             before = [ "initrd.target" ];
+diff --git a/nixos/tests/initrd-secrets-changing.nix b/nixos/tests/initrd-secrets-changing.nix
+index 1ff8a9aabdcb..695ab03a11ef 100644
+--- a/nixos/tests/initrd-secrets-changing.nix
++++ b/nixos/tests/initrd-secrets-changing.nix
+@@ -27,7 +27,6 @@ testing.makeTest {
+         "/run/test" = secret1InStore;
+       };
+       boot.initrd.systemd = {
+-        enable = true;
+         tmpfiles.settings."00-copy-secret" = {
+           "/sysroot/secret-from-initramfs".C.argument = "/test";
+         };
+diff --git a/nixos/tests/initrd-secrets.nix b/nixos/tests/initrd-secrets.nix
+index ce0a54dac6c0..353739d2ff12 100644
+--- a/nixos/tests/initrd-secrets.nix
++++ b/nixos/tests/initrd-secrets.nix
+@@ -28,7 +28,6 @@ let
+             "/run/test" = secretInStore;
+           };
+           boot.initrd.systemd = {
+-            enable = true;
+             tmpfiles.settings."00-copy-secret" = {
+               "/sysroot/secret-from-initramfs".C.argument = "/test";
+             };
+diff --git a/nixos/tests/luks-suspend.nix b/nixos/tests/luks-suspend.nix
+index d1aa4862a85e..ff1bf17d8447 100644
+--- a/nixos/tests/luks-suspend.nix
++++ b/nixos/tests/luks-suspend.nix
+@@ -57,7 +57,6 @@ in
+       { pkgs, lib, ... }:
+       {
+         imports = [ commonMachine ];
+-        boot.initrd.systemd.enable = true;
+ 
+         # The test framework's qemu-vm module force-clears
+         # boot.initrd.luks.devices via mkVMOverride (priority 10) when
+diff --git a/nixos/tests/lvm2/systemd-stage-1.nix b/nixos/tests/lvm2/systemd-stage-1.nix
+index c6aed70675e2..66785da03ba7 100644
+--- a/nixos/tests/lvm2/systemd-stage-1.nix
++++ b/nixos/tests/lvm2/systemd-stage-1.nix
+@@ -95,10 +95,7 @@ in
+ 
+       environment.systemPackages = with pkgs; [ xfsprogs ];
+       boot = {
+-        initrd.systemd = {
+-          enable = true;
+-          emergencyAccess = true;
+-        };
++        initrd.systemd.emergencyAccess = true;
+         initrd.services.lvm.enable = true;
+         kernelPackages = lib.mkIf (kernelPackages != null) kernelPackages;
+       };
+diff --git a/nixos/tests/nix-store-veritysetup.nix b/nixos/tests/nix-store-veritysetup.nix
+index 031e1260e947..084b68c58616 100644
+--- a/nixos/tests/nix-store-veritysetup.nix
++++ b/nixos/tests/nix-store-veritysetup.nix
+@@ -41,10 +41,7 @@
+       };
+ 
+       boot.initrd = {
+-        systemd = {
+-          enable = true;
+-          dmVerity.enable = true;
+-        };
++        systemd.dmVerity.enable = true;
+         nix-store-veritysetup.enable = true;
+       };
+ 
+diff --git a/nixos/tests/non-default-filesystems.nix b/nixos/tests/non-default-filesystems.nix
+index c00d44755457..207fb678293b 100644
+--- a/nixos/tests/non-default-filesystems.nix
++++ b/nixos/tests/non-default-filesystems.nix
+@@ -67,7 +67,6 @@ with pkgs.lib;
+           boot.initrd.supportedFilesystems = [ "btrfs" ];
+ 
+           boot.initrd.systemd = {
+-            enable = true;
+             repart = {
+               enable = true;
+               device = disk;
+diff --git a/nixos/tests/swap-file-btrfs.nix b/nixos/tests/swap-file-btrfs.nix
+index 620639ae893f..177b6a8ffa96 100644
+--- a/nixos/tests/swap-file-btrfs.nix
++++ b/nixos/tests/swap-file-btrfs.nix
+@@ -11,7 +11,6 @@
+ 
+       virtualisation.rootDevice = "/dev/vda";
+ 
+-      boot.initrd.systemd.enable = true;
+       virtualisation.fileSystems = {
+         "/" = {
+           device = config.virtualisation.rootDevice;
+diff --git a/nixos/tests/swap-partition.nix b/nixos/tests/swap-partition.nix
+index fa370be079c8..e2e6443f06d9 100644
+--- a/nixos/tests/swap-partition.nix
++++ b/nixos/tests/swap-partition.nix
+@@ -10,7 +10,6 @@
+       virtualisation.rootDevice = "/dev/vda1";
+ 
+       boot.initrd.systemd = {
+-        enable = true;
+         repart = {
+           enable = true;
+           device = "/dev/vda";
+diff --git a/nixos/tests/swap-random-encryption.nix b/nixos/tests/swap-random-encryption.nix
+index f977104d8dff..f1014461ff80 100644
+--- a/nixos/tests/swap-random-encryption.nix
++++ b/nixos/tests/swap-random-encryption.nix
+@@ -12,7 +12,6 @@
+       virtualisation.rootDevice = "/dev/vda1";
+ 
+       boot.initrd.systemd = {
+-        enable = true;
+         repart = {
+           enable = true;
+           device = "/dev/vda";
+diff --git a/nixos/tests/systemd-initrd-bridge.nix b/nixos/tests/systemd-initrd-bridge.nix
+index 7548787bc18c..37487838bc2b 100644
+--- a/nixos/tests/systemd-initrd-bridge.nix
++++ b/nixos/tests/systemd-initrd-bridge.nix
+@@ -15,7 +15,6 @@
+     bridge =
+       { config, lib, ... }:
+       {
+-        boot.initrd.systemd.enable = true;
+         boot.initrd.network.enable = true;
+         boot.initrd.systemd.services.boot-blocker = {
+           before = [ "initrd.target" ];
+diff --git a/nixos/tests/systemd-initrd-btrfs-raid.nix b/nixos/tests/systemd-initrd-btrfs-raid.nix
+index 05caa522b0d7..17948b77815c 100644
+--- a/nixos/tests/systemd-initrd-btrfs-raid.nix
++++ b/nixos/tests/systemd-initrd-btrfs-raid.nix
+@@ -20,10 +20,7 @@
+       boot.loader.efi.canTouchEfiVariables = true;
+ 
+       environment.systemPackages = with pkgs; [ btrfs-progs ];
+-      boot.initrd.systemd = {
+-        enable = true;
+-        emergencyAccess = true;
+-      };
++      boot.initrd.systemd.emergencyAccess = true;
+ 
+       specialisation.boot-btrfs-raid.configuration = {
+         fileSystems = lib.mkVMOverride {
+diff --git a/nixos/tests/systemd-initrd-credentials.nix b/nixos/tests/systemd-initrd-credentials.nix
+index 7904ddc58476..3b356c021c59 100644
+--- a/nixos/tests/systemd-initrd-credentials.nix
++++ b/nixos/tests/systemd-initrd-credentials.nix
+@@ -16,8 +16,6 @@
+     ];
+ 
+     boot.kernelParams = [ "systemd.set_credential=cred-cmdline:secret-cmdline" ];
 -
--1.  ::: {.note}
--    The following steps are only for installing NixOS in place using
--    `NIXOS_LUSTRATE`:
--    :::
+-    boot.initrd.systemd.enable = true;
+   };
+ 
+   testScript = ''
+diff --git a/nixos/tests/systemd-initrd-luks-fido2.nix b/nixos/tests/systemd-initrd-luks-fido2.nix
+index 3c191dcbf509..e4cba75705f9 100644
+--- a/nixos/tests/systemd-initrd-luks-fido2.nix
++++ b/nixos/tests/systemd-initrd-luks-fido2.nix
+@@ -26,8 +26,6 @@
+ 
+       boot.loader.systemd-boot.enable = true;
+ 
+-      boot.initrd.systemd.enable = true;
 -
--    ::: {.warning}
--    The lustrate process will not work if the [](#opt-boot.initrd.systemd.enable) option is set to `true`, which is now the default. Setting this to `false` is deprecated and scheduled for removal in NixOS 26.11, along with `NIXOS_LUSTRATE`. Other installation methods, such as the one outlined above, or installing from [kexec](#sec-booting-via-kexec), are recommended instead.
--    :::
+       environment.systemPackages = with pkgs; [ cryptsetup ];
+ 
+       specialisation.boot-luks.configuration = {
+diff --git a/nixos/tests/systemd-initrd-luks-keyfile.nix b/nixos/tests/systemd-initrd-luks-keyfile.nix
+index b12e504a107a..85218fd60c86 100644
+--- a/nixos/tests/systemd-initrd-luks-keyfile.nix
++++ b/nixos/tests/systemd-initrd-luks-keyfile.nix
+@@ -25,10 +25,7 @@ in
+       boot.loader.systemd-boot.enable = true;
+ 
+       environment.systemPackages = with pkgs; [ cryptsetup ];
+-      boot.initrd.systemd = {
+-        enable = true;
+-        emergencyAccess = true;
+-      };
++      boot.initrd.systemd.emergencyAccess = true;
+ 
+       specialisation.boot-luks.configuration = {
+         boot.initrd.luks.devices = lib.mkVMOverride {
+diff --git a/nixos/tests/systemd-initrd-luks-password.nix b/nixos/tests/systemd-initrd-luks-password.nix
+index 8eeb9b178fa1..ff4d7e6c9abf 100644
+--- a/nixos/tests/systemd-initrd-luks-password.nix
++++ b/nixos/tests/systemd-initrd-luks-password.nix
+@@ -19,10 +19,7 @@
+       boot.loader.systemd-boot.enable = true;
+ 
+       environment.systemPackages = with pkgs; [ cryptsetup ];
+-      boot.initrd.systemd = {
+-        enable = true;
+-        emergencyAccess = true;
+-      };
++      boot.initrd.systemd.emergencyAccess = true;
+ 
+       specialisation.boot-luks.configuration = {
+         boot.initrd.luks.devices = lib.mkVMOverride {
+diff --git a/nixos/tests/systemd-initrd-luks-tpm2.nix b/nixos/tests/systemd-initrd-luks-tpm2.nix
+index 8628fc2b8a01..3d1661564547 100644
+--- a/nixos/tests/systemd-initrd-luks-tpm2.nix
++++ b/nixos/tests/systemd-initrd-luks-tpm2.nix
+@@ -1,4 +1,4 @@
+-{ lib, pkgs, ... }:
++{ lib, ... }:
+ {
+   name = "systemd-initrd-luks-tpm2";
+ 
+@@ -20,9 +20,6 @@
+       boot.initrd.availableKernelModules = [ "tpm_tis" ];
+ 
+       environment.systemPackages = with pkgs; [ cryptsetup ];
+-      boot.initrd.systemd = {
+-        enable = true;
+-      };
+ 
+       specialisation.boot-luks.configuration = {
+         boot.initrd.luks.devices = lib.mkVMOverride {
+diff --git a/nixos/tests/systemd-initrd-luks-unl0kr.nix b/nixos/tests/systemd-initrd-luks-unl0kr.nix
+index 4686fa0c5b02..0d9d6e21b04d 100644
+--- a/nixos/tests/systemd-initrd-luks-unl0kr.nix
++++ b/nixos/tests/systemd-initrd-luks-unl0kr.nix
+@@ -49,7 +49,6 @@ in
+         ++ debugPackages;
+       boot.initrd = {
+         systemd = {
+-          enable = true;
+           emergencyAccess = true;
+ 
+           storePaths = debugPackages;
+diff --git a/nixos/tests/systemd-initrd-modprobe.nix b/nixos/tests/systemd-initrd-modprobe.nix
+index 894de6e29ffd..ae6a1300a8ea 100644
+--- a/nixos/tests/systemd-initrd-modprobe.nix
++++ b/nixos/tests/systemd-initrd-modprobe.nix
+@@ -1,4 +1,4 @@
+-{ lib, pkgs, ... }:
++{ ... }:
+ {
+   name = "systemd-initrd-modprobe";
+ 
+@@ -6,7 +6,6 @@
+     { pkgs, ... }:
+     {
+       testing.initrdBackdoor = true;
+-      boot.initrd.systemd.enable = true;
+       boot.initrd.kernelModules = [ "tcp_hybla" ]; # Load module in initrd.
+       boot.extraModprobeConfig = ''
+         options tcp_hybla rtt0=42
+diff --git a/nixos/tests/systemd-initrd-networkd-ssh.nix b/nixos/tests/systemd-initrd-networkd-ssh.nix
+index bf59c925875c..53854ef1ce61 100644
+--- a/nixos/tests/systemd-initrd-networkd-ssh.nix
++++ b/nixos/tests/systemd-initrd-networkd-ssh.nix
+@@ -8,7 +8,6 @@
+       { config, pkgs, ... }:
+       {
+         testing.initrdBackdoor = true;
+-        boot.initrd.systemd.enable = true;
+         boot.initrd.systemd.contents."/etc/msg".text = "foo";
+         boot.initrd.network = {
+           enable = true;
+diff --git a/nixos/tests/systemd-initrd-networkd.nix b/nixos/tests/systemd-initrd-networkd.nix
+index ddc5966725db..475cee228e35 100644
+--- a/nixos/tests/systemd-initrd-networkd.nix
++++ b/nixos/tests/systemd-initrd-networkd.nix
+@@ -5,7 +5,6 @@ let
+     { pkgs, ... }:
+     {
+       boot.initrd.systemd = {
+-        enable = true;
+         network.wait-online.timeout = 10;
+         network.wait-online.anyInterface = true;
+         targets.network-online.requiredBy = [ "initrd.target" ];
+diff --git a/nixos/tests/systemd-initrd-non-nixos.nix b/nixos/tests/systemd-initrd-non-nixos.nix
+index 0f564af6504a..e3495c4884e3 100644
+--- a/nixos/tests/systemd-initrd-non-nixos.nix
++++ b/nixos/tests/systemd-initrd-non-nixos.nix
+@@ -12,8 +12,6 @@ let
+   '';
+ 
+   common = {
+-    boot.initrd.systemd.enable = true;
 -
--    Generate your NixOS configuration:
+     virtualisation = {
+       # tmpfs root, like real non-NixOS closure init= microvm consumers.
+       diskImage = null;
+diff --git a/nixos/tests/systemd-initrd-simple.nix b/nixos/tests/systemd-initrd-simple.nix
+index b02616e1b772..cadbd03f9aec 100644
+--- a/nixos/tests/systemd-initrd-simple.nix
++++ b/nixos/tests/systemd-initrd-simple.nix
+@@ -1,10 +1,9 @@
+-{ pkgs, ... }:
++{ ... }:
+ {
+   name = "systemd-initrd-simple";
+ 
+   nodes.machine = {
+     testing.initrdBackdoor = true;
+-    boot.initrd.systemd.enable = true;
+     virtualisation.fileSystems."/".autoResize = true;
+   };
+ 
+diff --git a/nixos/tests/systemd-initrd-swraid.nix b/nixos/tests/systemd-initrd-swraid.nix
+index 01fc9141997e..1778927a9cad 100644
+--- a/nixos/tests/systemd-initrd-swraid.nix
++++ b/nixos/tests/systemd-initrd-swraid.nix
+@@ -28,10 +28,7 @@
+         MAILADDR test@example.com
+       '';
+       boot.initrd = {
+-        systemd = {
+-          enable = true;
+-          emergencyAccess = true;
+-        };
++        systemd.emergencyAccess = true;
+         kernelModules = [ "raid0" ];
+       };
+ 
+diff --git a/nixos/tests/systemd-initrd-terminfo.nix b/nixos/tests/systemd-initrd-terminfo.nix
+index 24870eaf428a..af6998001d60 100644
+--- a/nixos/tests/systemd-initrd-terminfo.nix
++++ b/nixos/tests/systemd-initrd-terminfo.nix
+@@ -7,10 +7,7 @@
+   nodes.machine =
+     { config, ... }:
+     {
+-      boot.initrd.systemd = {
+-        enable = true;
+-        extraBin.script = "${config.boot.initrd.systemd.package.util-linux}/bin/script";
+-      };
++      boot.initrd.systemd.extraBin.script = "${config.boot.initrd.systemd.package.util-linux}/bin/script";
+       testing.initrdBackdoor = true;
+     };
+ 
+diff --git a/nixos/tests/systemd-initrd-vconsole.nix b/nixos/tests/systemd-initrd-vconsole.nix
+index 556679cdbb15..50cd439bb611 100644
+--- a/nixos/tests/systemd-initrd-vconsole.nix
++++ b/nixos/tests/systemd-initrd-vconsole.nix
+@@ -1,4 +1,4 @@
+-{ lib, pkgs, ... }:
++{ lib, ... }:
+ {
+   name = "systemd-initrd-vconsole";
+ 
+@@ -12,10 +12,7 @@
+         "systemd.log_level=warning"
+       ];
+ 
+-      boot.initrd.systemd = {
+-        enable = true;
+-        emergencyAccess = true;
+-      };
++      boot.initrd.systemd.emergencyAccess = true;
+ 
+       console = {
+         earlySetup = true;
+diff --git a/nixos/tests/systemd-initrd-vlan.nix b/nixos/tests/systemd-initrd-vlan.nix
+index dd1b9ec8b6bf..63779138b641 100644
+--- a/nixos/tests/systemd-initrd-vlan.nix
++++ b/nixos/tests/systemd-initrd-vlan.nix
+@@ -33,7 +33,6 @@
+     {
+       # Node that will use initrd networking.
+       server = network "1" // {
+-        boot.initrd.systemd.enable = true;
+         boot.initrd.network.enable = true;
+         boot.initrd.systemd.services.boot-blocker = {
+           before = [ "initrd.target" ];
+diff --git a/nixos/tests/systemd-machinectl.nix b/nixos/tests/systemd-machinectl.nix
+index 8a525a036977..89ff5dab3277 100644
+--- a/nixos/tests/systemd-machinectl.nix
++++ b/nixos/tests/systemd-machinectl.nix
+@@ -76,7 +76,6 @@ let
+   profile-guest-vmspawn = {
+     imports = [ ../modules/profiles/qemu-guest.nix ];
+ 
+-    boot.initrd.systemd.enable = true;
+     # root is defined by systemd-vmspawn
+     boot.initrd.systemd.root = null;
+ 
+diff --git a/nixos/tests/systemd-pstore.nix b/nixos/tests/systemd-pstore.nix
+index 7b9fc2f5142a..72adb42b8032 100644
+--- a/nixos/tests/systemd-pstore.nix
++++ b/nixos/tests/systemd-pstore.nix
+@@ -3,7 +3,6 @@
+ 
+   nodes.machine = {
+     virtualisation.useEFIBoot = true;
+-    boot.initrd.systemd.enable = true;
+     testing.initrdBackdoor = true;
+   };
+ 
+diff --git a/nixos/tests/systemd-repart.nix b/nixos/tests/systemd-repart.nix
+index ebc487a8c1bc..63d8177dc637 100644
+--- a/nixos/tests/systemd-repart.nix
++++ b/nixos/tests/systemd-repart.nix
+@@ -92,8 +92,6 @@ in
+       {
+         imports = [ common ];
+ 
+-        boot.initrd.systemd.enable = true;
 -
--    ```ShellSession
--    $ sudo `which nixos-generate-config`
--    ```
+         boot.initrd.systemd.repart.enable = true;
+         systemd.repart.partitions = {
+           "10-root" = {
+@@ -128,8 +126,6 @@ in
+       {
+         imports = [ common ];
+ 
+-        boot.initrd.systemd.enable = true;
 -
--    Note that this will place the generated configuration files in
--    `/etc/nixos`. You'll probably want to edit the configuration files.
--    Refer to the `nixos-generate-config` step in
--    [](#sec-installation) for more information.
+         boot.initrd.availableKernelModules = [ "dm_crypt" ];
+         boot.initrd.luks.devices = lib.mkVMOverride {
+           created-crypt = {
+@@ -249,8 +245,6 @@ in
+           copyChannel = false;
+         };
+ 
+-        boot.initrd.systemd.enable = true;
 -
--    ::: {.note}
--    On [UEFI](https://en.wikipedia.org/wiki/UEFI) systems, check that your `/etc/nixos/hardware-configuration.nix` did the right thing with the [EFI System Partition](https://en.wikipedia.org/wiki/EFI_system_partition).
--    In NixOS, by default, both [systemd-boot](https://systemd.io/BOOT/) and [grub](https://www.gnu.org/software/grub/index.html) expect it to be mounted on `/boot`.
--    However, the configuration generator bases its [](#opt-fileSystems) configuration on the current mount points at the time it is run.
--    If the current system and NixOS's bootloader configuration don't agree on where the [EFI System Partition](https://en.wikipedia.org/wiki/EFI_system_partition) is to be mounted, you'll need to manually alter the mount point in `hardware-configuration.nix` before building the system closure.
--    :::
--
--    You'll likely want to set a root password for your first boot using
--    the configuration files because you won't have a chance to enter a
--    password until after you reboot. You can initialize the root password
--    to an empty one with this line: (and of course don't forget to set
--    one once you've rebooted or to lock the account with
--    `sudo passwd -l root` if you use `sudo`)
--
--    ```nix
--    { users.users.root.initialHashedPassword = ""; }
--    ```
--
--1.  Build the NixOS closure and install it in the `system` profile:
--
--    ```ShellSession
--    $ nix-env -p /nix/var/nix/profiles/system -f '<nixpkgs/nixos>' -I nixos-config=/etc/nixos/configuration.nix -iA system
--    ```
--
--1.  Change ownership of the `/nix` tree to root (since your Nix install
--    was probably single user):
--
--    ```ShellSession
--    $ sudo chown -R 0:0 /nix
--    ```
--
--1.  Set up the `/etc/NIXOS` and `/etc/NIXOS_LUSTRATE` files:
--
--    `/etc/NIXOS` officializes that this is now a NixOS partition (the
--    bootup scripts require its presence).
--
--    `/etc/NIXOS_LUSTRATE` tells the NixOS bootup scripts to move
--    *everything* that's in the root partition to `/old-root`. This will
--    move your existing distribution out of the way in the very early
--    stages of the NixOS bootup. There are exceptions (we do need to keep
--    NixOS there after all), so the NixOS lustrate process will not
--    touch:
--
--    -   The `/nix` directory
--
--    -   The `/boot` directory
--
--    -   Any file or directory listed in `/etc/NIXOS_LUSTRATE` (one per
--        line)
--
--    ::: {.note}
--    The act of "lustrating" refers to the wiping of the existing distribution.
--    Creating `/etc/NIXOS_LUSTRATE` can also be used on NixOS to remove
--    all mutable files from your root partition (anything that's not in
--    `/nix` or `/boot` gets "lustrated" on the next boot.
--
--    lustrate /ˈlʌstreɪt/ verb.
--
--    purify by expiatory sacrifice, ceremonial washing, or some other
--    ritual action.
--    :::
--
--    Let's create the files:
--
--    ```ShellSession
--    $ sudo touch /etc/NIXOS
--    $ sudo touch /etc/NIXOS_LUSTRATE
--    ```
--
--    Let's also make sure the NixOS configuration files are kept once we
--    reboot on NixOS:
--
--    ```ShellSession
--    $ echo etc/nixos | sudo tee -a /etc/NIXOS_LUSTRATE
--    ```
--
--1.  Finally, install NixOS's boot system, backing up the current boot system's files in the process.
--
--    The details of this step can vary depending on the bootloader configuration in NixOS and the bootloader in use by the current system.
--
--    The commands below should work for:
--
--    - [BIOS](https://en.wikipedia.org/wiki/BIOS) systems.
--
--    - [UEFI](https://en.wikipedia.org/wiki/UEFI) systems where both the current system and NixOS mount the [EFI System Partition](https://en.wikipedia.org/wiki/EFI_system_partition) on `/boot`.
--      Both [systemd-boot](https://systemd.io/BOOT/) and [grub](https://www.gnu.org/software/grub/index.html) expect this by default in NixOS, but other distributions vary.
--
--    ::: {.warning}
--    Once you complete this step, your current distribution will no longer be bootable!
--    If you didn't get all the NixOS configuration right, especially those settings pertaining to boot loading and root partition, NixOS may not be bootable either.
--    Have a USB rescue device ready in case this happens.
--    :::
--
--    ::: {.warning}
--    On [UEFI](https://en.wikipedia.org/wiki/UEFI) systems, anything on the [EFI System Partition](https://en.wikipedia.org/wiki/EFI_system_partition) will be removed by these commands, such as other coexisting OS's bootloaders.
--    :::
--
--    ```ShellSession
--    $ sudo mkdir /boot.bak && sudo mv /boot/* /boot.bak &&
--    sudo NIXOS_INSTALL_BOOTLOADER=1 /nix/var/nix/profiles/system/bin/switch-to-configuration boot
--    ```
--
--    Cross your fingers, reboot, hopefully you should get a NixOS prompt!
--
--    In other cases, most commonly where the [EFI System Partition](https://en.wikipedia.org/wiki/EFI_system_partition) of the current system is instead mounted on `/boot/efi`, the goal is to:
--
--    - Make sure `/boot` (and the [EFI System Partition](https://en.wikipedia.org/wiki/EFI_system_partition), if mounted elsewhere) are mounted how the NixOS configuration would mount them.
--
--    - Clear them of files related to the current system, backing them up outside of `/boot`.
--      NixOS will move the backups into `/old-root` along with everything else when it first boots.
--
--    - Instruct the NixOS closure built earlier to install its bootloader with:
--      ```ShellSession
--      sudo NIXOS_INSTALL_BOOTLOADER=1 /nix/var/nix/profiles/system/bin/switch-to-configuration boot
--      ```
--
--1.  If for some reason you want to revert to the old distribution,
--    you'll need to boot on a USB rescue disk and do something along
--    these lines:
--
--    ```ShellSession
--    # mkdir root
--    # mount /dev/sdaX root
--    # mkdir root/nixos-root
--    # mv -v root/* root/nixos-root/
--    # mv -v root/nixos-root/old-root/* root/
--    # mv -v root/boot.bak root/boot  # We had renamed this by hand earlier
--    # umount root
--    # reboot
--    ```
--
--    This may work as is or you might also need to reinstall the boot
--    loader.
--
--    And of course, if you're happy with NixOS and no longer need the
--    old distribution:
--
--    ```ShellSession
--    sudo rm -rf /old-root
--    ```
--
--1.  It's also worth noting that this whole process can be automated.
--    This is especially useful for Cloud VMs, where provider do not
--    provide NixOS. For instance,
--    [nixos-infect](https://github.com/elitak/nixos-infect) uses the
--    lustrate process to convert Digital Ocean droplets to NixOS from
--    other distributions automatically.
-diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index eddf3ace6215..bc8550d9a187 100644
---- a/nixos/doc/manual/redirects.json
-+++ b/nixos/doc/manual/redirects.json
-@@ -280,9 +280,6 @@
-   "module-virtualisation-xen-introduction": [
-     "index.html#module-virtualisation-xen-introduction"
-   ],
--  "sec-boot-problems-scripted-stage-1": [
--    "index.html#sec-boot-problems-scripted-stage-1"
--  ],
-   "sec-nixos-test-vms-vs-containers": [
-     "index.html#sec-nixos-test-vms-vs-containers"
-   ],
-@@ -707,14 +704,10 @@
-     "index.html#sec-luks-file-systems"
-   ],
-   "sec-luks-file-systems-fido2": [
--    "index.html#sec-luks-file-systems-fido2"
--  ],
--  "sec-luks-file-systems-fido2-legacy": [
-+    "index.html#sec-luks-file-systems-fido2",
-+    "index.html#sec-luks-file-systems-fido2-systemd",
-     "index.html#sec-luks-file-systems-fido2-legacy"
-   ],
--  "sec-luks-file-systems-fido2-systemd": [
--    "index.html#sec-luks-file-systems-fido2-systemd"
--  ],
-   "sec-nfs-file-systems": [
-     "index.html#sec-nfs-file-systems"
-   ],
-@@ -2075,7 +2068,8 @@
-     "index.html#ch-troubleshooting"
-   ],
-   "sec-boot-problems": [
--    "index.html#sec-boot-problems"
-+    "index.html#sec-boot-problems",
-+    "index.html#sec-boot-problems-scripted-stage-1"
-   ],
-   "sec-maintenance-mode": [
-     "index.html#sec-maintenance-mode"
+         boot.initrd.systemd.repart.enable = true;
+         boot.initrd.systemd.repart.device = "/dev/vda";
+         systemd.repart.partitions = {
+@@ -301,7 +295,6 @@ in
+ 
+           initrd = {
+             systemd = {
+-              enable = true;
+               # avoids reaching cryptsetup.target before recreation of the
+               # "state" volume completed, during the factory reset and tries to
+               # ensure that devices are retriggered before trying to work with them.
+diff --git a/nixos/tests/systemd-resolved.nix b/nixos/tests/systemd-resolved.nix
+index 15243097c07f..a4d2e2512eb8 100644
+--- a/nixos/tests/systemd-resolved.nix
++++ b/nixos/tests/systemd-resolved.nix
+@@ -98,7 +98,6 @@
+ 
+       testing.initrdBackdoor = true;
+       boot.initrd = {
+-        systemd.enable = true;
+         systemd.initrdBin = [ pkgs.iputils ];
+         network.enable = true;
+         services.resolved.enable = true;
+diff --git a/nixos/tests/systemd-sysusers-mutable.nix b/nixos/tests/systemd-sysusers-mutable.nix
+index b0526d524584..6fa96b890390 100644
+--- a/nixos/tests/systemd-sysusers-mutable.nix
++++ b/nixos/tests/systemd-sysusers-mutable.nix
+@@ -20,7 +20,6 @@ in
+ 
+       # Prerequisites
+       system.etc.overlay.enable = true;
+-      boot.initrd.systemd.enable = true;
+       boot.kernelPackages = pkgs.linuxPackages_latest;
+ 
+       # Override the empty root password set by the test instrumentation
+diff --git a/nixos/tests/systemd-sysusers-password-option-override-ordering.nix b/nixos/tests/systemd-sysusers-password-option-override-ordering.nix
+index 4622459e77df..d9b7648a1a7f 100644
+--- a/nixos/tests/systemd-sysusers-password-option-override-ordering.nix
++++ b/nixos/tests/systemd-sysusers-password-option-override-ordering.nix
+@@ -18,7 +18,6 @@ in
+   nodes.machine = {
+     systemd.sysusers.enable = true;
+     system.etc.overlay.enable = true;
+-    boot.initrd.systemd.enable = true;
+ 
+     users.mutableUsers = true;
+ 
+diff --git a/nixos/tests/tzpfms.nix b/nixos/tests/tzpfms.nix
+index 8bd9131140ec..4148a87ece1b 100644
+--- a/nixos/tests/tzpfms.nix
++++ b/nixos/tests/tzpfms.nix
+@@ -17,7 +17,6 @@
+       ];
+ 
+       boot = {
+-        initrd.systemd.enable = true;
+         loader = {
+           systemd-boot.enable = true;
+           timeout = 0;
+diff --git a/nixos/tests/userborn-immutable-etc.nix b/nixos/tests/userborn-immutable-etc.nix
+index dc34537b9b51..4e9f8eac25b5 100644
+--- a/nixos/tests/userborn-immutable-etc.nix
++++ b/nixos/tests/userborn-immutable-etc.nix
+@@ -5,7 +5,6 @@ let
+ 
+   common = {
+     services.userborn.enable = true;
+-    boot.initrd.systemd.enable = true;
+     networking.useNetworkd = true;
+     system.etc.overlay = {
+       enable = true;
+diff --git a/nixos/tests/userborn-mutable-etc.nix b/nixos/tests/userborn-mutable-etc.nix
+index 020c29a048b9..e9d23a8bb232 100644
+--- a/nixos/tests/userborn-mutable-etc.nix
++++ b/nixos/tests/userborn-mutable-etc.nix
+@@ -5,7 +5,6 @@ let
+ 
+   common = {
+     services.userborn.enable = true;
+-    boot.initrd.systemd.enable = true;
+     system.etc.overlay = {
+       enable = true;
+       mutable = true;
+diff --git a/nixos/tests/userborn-static.nix b/nixos/tests/userborn-static.nix
+index e1d5cf259a7d..88fad7bf31bb 100644
+--- a/nixos/tests/userborn-static.nix
++++ b/nixos/tests/userborn-static.nix
+@@ -8,7 +8,6 @@ let
+       enable = true;
+       static = true;
+     };
+-    boot.initrd.systemd.enable = true;
+     networking.useNetworkd = true;
+     system.etc.overlay = {
+       enable = true;
+diff --git a/nixos/tests/userborn-subids-immutable-etc.nix b/nixos/tests/userborn-subids-immutable-etc.nix
+index 9706271d21e8..b459f4029f21 100644
+--- a/nixos/tests/userborn-subids-immutable-etc.nix
++++ b/nixos/tests/userborn-subids-immutable-etc.nix
+@@ -6,7 +6,6 @@
+ let
+   common = {
+     services.userborn.enable = true;
+-    boot.initrd.systemd.enable = true;
+     networking.useNetworkd = true;
+     system.etc.overlay = {
+       enable = true;
