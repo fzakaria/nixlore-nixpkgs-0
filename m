@@ -1,39 +1,48 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.torchWithXpu: init
-Date: Mon, 12 Oct 2026 17:31:32 +0000
-Message-ID: <573288.patch.ff215396d05e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] intel-llvm: make SYCL device libraries reachable from the driver
+Date: Mon, 12 Oct 2026 17:31:33 +0000
+Message-ID: <573288.patch.3a6889d191bc@nixpkgs.nixlore.dev>
 In-Reply-To: <573288@nixpkgs.nixlore.dev>
 References: <573288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573288/commits/ff215396d05ee43b409910ef4864597a42959357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573288/commits/3a6889d191bc108a913724d779dffbb2c588ed3c
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Expose the Intel GPU (XPU) build of torch so that Hydra builds and
-caches it, like torchWithRocm.
+The SYCL driver only searches <bindir>/../lib/dpcpp-<major>/sycl for its
+device libraries (libsycl-*.bc), but output splitting installs them into
+$lib. The driver then silently skips linking them, leaving device code
+with unresolved calls to e.g. bf16 conversions and cmath functions, which
+can make ahead-of-time compilation with ocloc take hours.
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Symlink $out/lib/dpcpp-* to $lib/lib/dpcpp-*.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013xdWrVMgnMBQ8UaLQv53RJ
 ---
- pkgs/top-level/python-packages.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/in/intel-llvm/unwrapped.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3af8e67c2722..5bf3e16074ba 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20982,6 +20982,12 @@ self: super: with self; {
- 
-   torchWithVulkan = self.torch.override { vulkanSupport = true; };
- 
-+  torchWithXpu = self.torch.override {
-+    xpuSupport = true;
-+    cudaSupport = false;
-+    rocmSupport = false;
-+  };
+diff --git a/pkgs/by-name/in/intel-llvm/unwrapped.nix b/pkgs/by-name/in/intel-llvm/unwrapped.nix
+index 1278a29ac1d7..d2565fd56e51 100644
+--- a/pkgs/by-name/in/intel-llvm/unwrapped.nix
++++ b/pkgs/by-name/in/intel-llvm/unwrapped.nix
+@@ -329,6 +329,15 @@ stdenv.mkDerivation (finalAttrs: {
+     moveToOutput "lib/clang/${llvmMajorVersion}" "$lib"
+     substituteInPlace "$dev/include/clang/Config/config.h" \
+       --replace-fail "../lib/clang/${llvmMajorVersion}" "$lib/lib/clang/${llvmMajorVersion}"
 +
-   torchWithoutCuda = self.torch.override { cudaSupport = false; };
++    # The SYCL driver only looks for its device libraries (libsycl-*.bc) under
++    # <bindir>/../lib/dpcpp-<major>/sycl, but they're installed into $lib.
++    # Without them it silently skips linking them, leaving unresolved calls
++    # (e.g. bf16 conversions, cmath) in device code.
++    mkdir -p $out/lib
++    for dir in $lib/lib/dpcpp-*; do
++      ln -s "$dir" "$out/lib/$(basename "$dir")"
++    done
+   '';
  
-   torchWithoutRocm = self.torch.override { rocmSupport = false; };
+   passthru = {
