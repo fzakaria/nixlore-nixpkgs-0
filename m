@@ -1,33 +1,26 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/61] nixos/ifstate: Drop systemd stage 1 assertion
+Subject: Re: [PATCH 00/61] nixos: Drop scripted stage 1
 Date: Mon, 12 Oct 2026 01:05:46 +0000
-Message-ID: <573038.patch.6f103ef2668b@nixpkgs.nixlore.dev>
+Message-ID: <573038.r5485795259@nixpkgs.nixlore.dev>
 In-Reply-To: <573038@nixpkgs.nixlore.dev>
 References: <573038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573038/commits/6f103ef2668bc8d384330b16bb43400b632d5491
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573038#pullrequestreview-5485795259
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/ifstate.nix | 4 ----
- 1 file changed, 4 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/modules/services/networking/ifstate.nix b/nixos/modules/services/networking/ifstate.nix
-index e25521ad825e..bd389938fa38 100644
---- a/nixos/modules/services/networking/ifstate.nix
-+++ b/nixos/modules/services/networking/ifstate.nix
-@@ -210,10 +210,6 @@ in
-           assertion = cfg.enable;
-           message = "If IfState is used in initrd, it should also be used for the stage 2 system (networking.ifstate), as initrd IfState does not clean up the network stack like it was before after execution.";
-         }
--        {
--          assertion = config.boot.initrd.systemd.enable;
--          message = "IfState only supports systemd stage one. See `boot.initrd.systemd.enable` option.";
--        }
-       ];
- 
-       environment.etc = {
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
