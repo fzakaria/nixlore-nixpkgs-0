@@ -1,15 +1,36 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tone3000: init at 0.0.12
-Date: Mon, 12 Oct 2026 08:00:36 +0000
-Message-ID: <571548.r5487875443@nixpkgs.nixlore.dev>
-In-Reply-To: <571548@nixpkgs.nixlore.dev>
-References: <571548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 2.42.1 -> 3.0.0
+Date: Mon, 12 Oct 2026 08:59:00 +0000
+Message-ID: <571336.c6121034242@nixpkgs.nixlore.dev>
+In-Reply-To: <571336@nixpkgs.nixlore.dev>
+References: <571336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571548#pullrequestreview-5487875443
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571336#issuecomment-6121034242
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The integration tests are also failing on loongarch64-linux. How can I fix this?
+
+```shell
+     Running integration.rs (target/loongarch64-unknown-linux-gnu/release/deps/integration-a67eeb1b5b3415e4)
+skipping targets without both compiler and QEMU: x86_64, i686, aarch64, aarch64_be, arm, armeb, riscv64, riscv32, ppc, ppc64, ppc64le, sparc64, s390x, sh4, sh4aeb, m68k
+FAIL loongarch64:arch-loongarch64-mcmodel-extreme (/build/source/target/loongarch64-unknown-linux-gnu/release/mold-test/out/test/results/loongarch64/arch-loongarch64-mcmodel-extreme.log)
+FAIL loongarch64:arch-loongarch64-relax-got-load (/build/source/target/loongarch64-unknown-linux-gnu/release/mold-test/out/test/results/loongarch64/arch-loongarch64-relax-got-load.log)
+FAIL loongarch64:arch-loongarch64-relax-got-load2 (/build/source/target/loongarch64-unknown-linux-gnu/release/mold-test/out/test/results/loongarch64/arch-loongarch64-relax-got-load2.log)
+FAIL loongarch64:arch-loongarch64-emit-relocs-tlsdesc-relax (/build/source/target/loongarch64-unknown-linux-gnu/release/mold-test/out/test/results/loongarch64/arch-loongarch64-emit-relocs-tlsdesc-relax.log)
+FAIL loongarch64:arch-loongarch64-relax-tlsdesc (/build/source/target/loongarch64-unknown-linux-gnu/release/mold-test/out/test/results/loongarch64/arch-loongarch64-relax-tlsdesc.log)
+FAIL loongarch64:arch-loongarch64-tlsdesc-extreme (/build/source/target/loongarch64-unknown-linux-gnu/release/mold-test/out/test/results/loongarch64/arch-loongarch64-tlsdesc-extreme.log)
+completed 100/491
+FAIL loongarch64:icf (/build/source/target/loongarch64-unknown-linux-gnu/release/mold-test/out/test/results/loongarch64/icf.log)
+completed 200/491
+completed 300/491
+completed 400/491
+FAIL loongarch64:range-extension-thunk5 [timeout] (/build/source/target/loongarch64-unknown-linux-gnu/release/mold-test/out/test/results/loongarch64/range-extension-thunk5.log)
+completed 491/491
+loongarch64: pass=418 skip=65 fail=8
+pass=418 skip=65 fail=8
+error: test failed, to rerun pass `-p mold-cli --test integration`
+```
