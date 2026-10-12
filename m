@@ -1,48 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2: 2.14 -> 2.16
-Date: Mon, 12 Oct 2026 19:29:39 +0000
-Message-ID: <567181.r5495173318@nixpkgs.nixlore.dev>
-In-Reply-To: <567181@nixpkgs.nixlore.dev>
-References: <567181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkding: add darwin support
+Date: Mon, 12 Oct 2026 19:34:03 +0000
+Message-ID: <567455.r5495208544@nixpkgs.nixlore.dev>
+In-Reply-To: <567455@nixpkgs.nixlore.dev>
+References: <567455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567181#pullrequestreview-5495173318
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567455#pullrequestreview-5495208544
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-(currently checking all the VM tests for GRUB, see #573302 for getting some of them to actually run when building `grub2.passthru.tests`)
+This looks good to me @iedame 
 
-https://gitlab.freedesktop.org/gnu-grub/grub/-/commit/0c2822769ea1060c6668577d671205d4c67f6cf0 requires a change to our tests:
+Just fyi: you mention wanting to tackle a Darwin module, but we don't host any modules for Darwin in this repo so any discussion concerning that will probably be best in LnL7/nix-darwin or indeed under home-manager
 
-```patch
-diff --git a/nixos/tests/grub/basic.nix b/nixos/tests/grub/basic.nix
-index 697681b1dc45..52ee57d89048 100644
---- a/nixos/tests/grub/basic.nix
-+++ b/nixos/tests/grub/basic.nix
-@@ -49,7 +49,7 @@
-     grub_select_all_configurations()
-     with subtest("Invalid credentials are rejected"):
-         grub_login_as("wronguser", "wrongsecret")
--        machine.wait_for_console_text("access denied")
-+        machine.wait_for_console_text("Authentication error")
- 
-     grub_select_all_configurations()
-     with subtest("Valid credentials are accepted"):
-diff --git a/nixos/tests/grub/hashed-password.nix b/nixos/tests/grub/hashed-password.nix
-index 191468f8b69a..6157f3a72ac9 100644
---- a/nixos/tests/grub/hashed-password.nix
-+++ b/nixos/tests/grub/hashed-password.nix
-@@ -63,7 +63,7 @@
-     grub_select_all_configurations()
-     with subtest("Invalid hashedPassword credentials are rejected"):
-         grub_login_as("bob", "wrongsecret")
--        machine.wait_for_console_text("access denied")
-+        machine.wait_for_console_text("Authentication error")
- 
-     grub_select_all_configurations()
-     with subtest("Valid hashedPassword credentials are accepted"):
-```
+Reviewed-by: squat <squat@users.noreply.github.com>
