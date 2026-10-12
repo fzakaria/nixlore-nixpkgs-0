@@ -1,45 +1,30 @@
-From: "archandanime" <36922812+archandanime@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kasmweb: safely quote passwords during hash generation
-Date: Mon, 12 Oct 2026 04:41:39 +0000
-Message-ID: <573070.patch.c80eb10a86d7@nixpkgs.nixlore.dev>
-In-Reply-To: <573070@nixpkgs.nixlore.dev>
-References: <573070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.25.0 -> 0.25.1
+Date: Mon, 12 Oct 2026 04:45:36 +0000
+Message-ID: <573056.c6117915061@nixpkgs.nixlore.dev>
+In-Reply-To: <573056@nixpkgs.nixlore.dev>
+References: <573056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573070/commits/c80eb10a86d744ac500d3471e266b6715b2c60f8
-X-GitHub-Login: archandanime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573056#issuecomment-6117915061
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passwords containing percent signs (%) or whitespace were passed directly
-as the format string to unquoted printf:
+@lonerOrz wants to merge this PR.
 
-  printf @defaultAdminPassword@${ADMIN_SALT}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: lonerOrz is a maintainer of all touched packages on the master branch.
 
-When a password contains format specifiers (e.g. %s) or whitespace,
-printf attempts to interpret them, corrupting the input string before
-hashing. This causes the generated hash to mismatch the user's actual
-password, leading to permanent authentication failure.
-
-Use `printf '%s' "..."` so passwords are treated strictly as literals.
----
- nixos/modules/services/web-apps/kasmweb/initialize_kasmweb.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/kasmweb/initialize_kasmweb.sh b/nixos/modules/services/web-apps/kasmweb/initialize_kasmweb.sh
-index 232fbf34028b..a2966f3305ac 100644
---- a/nixos/modules/services/web-apps/kasmweb/initialize_kasmweb.sh
-+++ b/nixos/modules/services/web-apps/kasmweb/initialize_kasmweb.sh
-@@ -92,9 +92,9 @@ sed -i -e "s/ token:.*/ token: \"@defaultManagerToken@\"/g" \
- 
- # Generate a salt and hash for the desired passwords. Update the yaml
- ADMIN_SALT=$(cat /proc/sys/kernel/random/uuid)
--ADMIN_HASH=$(printf @defaultAdminPassword@${ADMIN_SALT} | sha256sum | cut -c-64)
-+ADMIN_HASH=$(printf '%s' "@defaultAdminPassword@${ADMIN_SALT}" | sha256sum | cut -c-64)
- USER_SALT=$(cat /proc/sys/kernel/random/uuid)
--USER_HASH=$(printf @defaultUserPassword@${USER_SALT} | sha256sum | cut -c-64)
-+USER_HASH=$(printf '%s' "@defaultUserPassword@${USER_SALT}" | sha256sum | cut -c-64)
- 
- yq -i  '(.users.[] | select(.username=="admin@kasm.local") | .salt) = "'${ADMIN_SALT}'"'  @datastorePath@/conf/database/seed_data/default_properties.yaml
- yq -i  '(.users.[] | select(.username=="admin@kasm.local") | .pw_hash) = "'${ADMIN_HASH}'"'  @datastorePath@/conf/database/seed_data/default_properties.yaml
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
