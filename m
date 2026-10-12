@@ -1,27 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdo: add riscv64-linux support
-Date: Mon, 12 Oct 2026 13:04:42 +0000
-Message-ID: <573187.c6124844036@nixpkgs.nixlore.dev>
-In-Reply-To: <573187@nixpkgs.nixlore.dev>
-References: <573187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crispy-doom: modernize
+Date: Mon, 12 Oct 2026 13:05:22 +0000
+Message-ID: <573185.c6124855016@nixpkgs.nixlore.dev>
+In-Reply-To: <573185@nixpkgs.nixlore.dev>
+References: <573185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573187#issuecomment-6124844036
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573185#issuecomment-6124855016
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 573187 --package vdo`
-Commit: `fa965883de48719d2c6a2bee1f950628261e6d6f`
-
----
-### `riscv64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vdo
+@Gliczy Looks like the bot beat me. I think we can merge the other one and use this one as a 'modernization' MR.
