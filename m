@@ -1,44 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordcraft: 0.5.0 -> 0.6.1
-Date: Mon, 12 Oct 2026 18:49:53 +0000
-Message-ID: <573313.patch.3f7d465be451@nixpkgs.nixlore.dev>
-In-Reply-To: <573313@nixpkgs.nixlore.dev>
-References: <573313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mas: build from source
+Date: Mon, 12 Oct 2026 18:51:16 +0000
+Message-ID: <573304.c6130563759@nixpkgs.nixlore.dev>
+In-Reply-To: <573304@nixpkgs.nixlore.dev>
+References: <573304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573313/commits/3f7d465be4515a5524ad96346ee13ccbb9b3d0d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573304#issuecomment-6130563759
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wordcraft/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wo/wordcraft/package.nix b/pkgs/by-name/wo/wordcraft/package.nix
-index a4e72831f53d..4cd3d03c8eaf 100644
---- a/pkgs/by-name/wo/wordcraft/package.nix
-+++ b/pkgs/by-name/wo/wordcraft/package.nix
-@@ -37,7 +37,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wordcraft";
--  version = "0.5.0";
-+  version = "0.6.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -46,10 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "storytold";
-     repo = "wordcraft";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yJk5hzvvjwJXJkZFc/dO+Llf70w7xZnoX7zI3ifIuoY=";
-+    hash = "sha256-10djkguZ4kJBvZTH5Oni5D0XZrfe1gayy7WhsBlpd+0=";
-   };
- 
--  cargoHash = "sha256-OljEFWaPOT3nmWU/xVTcbn3ePAdEYkhG6/U4ysVG9Kc=";
-+  cargoHash = "sha256-L9NqKB/K/giJ4PmyevB389BHG2jEATHjWnGa15BVyUM=";
- 
-   cargoBuildFlags = [
-     "--package=wordcraft"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573304 --tests`
+Commit: [`75fda744d46257b8b7cabf59c56b88f52d12658e`](https://github.com/NixOS/nixpkgs/commit/75fda744d46257b8b7cabf59c56b88f52d12658e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75fda744d46257b8b7cabf59c56b88f52d12658e..pull/573304/head))
+Merge: [`46d0001a0a370b594cb7ce34ccbb38e14418563d`](https://github.com/NixOS/nixpkgs/commit/46d0001a0a370b594cb7ce34ccbb38e14418563d)
+
+Triggered by @kinnrai (72676584)
+Logs: https://github.com/kinnrai/nixpkgs-review-gha/actions/runs/38292232212/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 test built:
+
+- mas.tests.lookup
+:white_check_mark: 1 package built:
+
+- mas
