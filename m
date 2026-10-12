@@ -1,17 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ariang-native: 1.3.14 -> 1.3.15
-Date: Mon, 12 Oct 2026 18:11:27 +0000
-Message-ID: <573287.r5494456639@nixpkgs.nixlore.dev>
-In-Reply-To: <573287@nixpkgs.nixlore.dev>
-References: <573287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.warp-lang: 1.15.0 -> 1.18.0
+Date: Mon, 12 Oct 2026 18:12:25 +0000
+Message-ID: <573244.merged.1791828745@nixpkgs.nixlore.dev>
+In-Reply-To: <573244@nixpkgs.nixlore.dev>
+References: <573244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573287#pullrequestreview-5494456639
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573244
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
+Merged into master as b9e95bdfcd5d11a79918ac93622423409e623296.
