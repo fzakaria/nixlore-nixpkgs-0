@@ -1,19 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] libde265: 1.1.2 -> 1.1.3
-Date: Mon, 12 Oct 2026 19:47:03 +0000
-Message-ID: <572613.r5495310314@nixpkgs.nixlore.dev>
-In-Reply-To: <572613@nixpkgs.nixlore.dev>
-References: <572613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsviz: 0.11.1 -> 0.11.2
+Date: Mon, 12 Oct 2026 19:48:13 +0000
+Message-ID: <572921.merged.1791834493@nixpkgs.nixlore.dev>
+In-Reply-To: <572921@nixpkgs.nixlore.dev>
+References: <572921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572613#pullrequestreview-5495310314
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572921
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-built `libde265` and `libde265.tests` on all three major platforms, seems fine overall. should be non-breaking.
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Merged into master as 1e0165a609b75162634a5767de731789af60af43.
