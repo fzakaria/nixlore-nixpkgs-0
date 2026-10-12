@@ -1,17 +1,15 @@
-From: "avlnoir" <avlnoir@users.noreply.github.com>
+From: "jamerrq" <jamerrq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postgresqlPackages.pg_local_cache: init at 3.1.1
-Date: Mon, 12 Oct 2026 01:32:29 +0000
-Message-ID: <572290.r5485882857@nixpkgs.nixlore.dev>
-In-Reply-To: <572290@nixpkgs.nixlore.dev>
-References: <572290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stockfish: mark as broken if engine is newer than supported
+Date: Mon, 12 Oct 2026 02:31:39 +0000
+Message-ID: <572380.c6116694210@nixpkgs.nixlore.dev>
+In-Reply-To: <572380@nixpkgs.nixlore.dev>
+References: <572380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290#pullrequestreview-5485882857
-X-GitHub-Login: avlnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572380#issuecomment-6116694210
+X-GitHub-Login: jamerrq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: avlnoir <avlnoir@users.noreply.github.com>
+Thanks for the mention, this looks right to me
