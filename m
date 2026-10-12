@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.updater.updateInfo: fix `intellij-idea-oss` typo
-Date: Mon, 12 Oct 2026 04:10:43 +0000
-Message-ID: <573001.closed.1791778243@nixpkgs.nixlore.dev>
-In-Reply-To: <573001@nixpkgs.nixlore.dev>
-References: <573001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bark-server: 2.3.7 -> 2.3.9
+Date: Mon, 12 Oct 2026 04:19:21 +0000
+Message-ID: <572748.merged.1791778761@nixpkgs.nixlore.dev>
+In-Reply-To: <572748@nixpkgs.nixlore.dev>
+References: <572748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573001
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572748
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c4cc11a19c6a2b7fee791eaa918f1ae8ee43f56b.
