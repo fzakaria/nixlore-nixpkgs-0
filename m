@@ -1,30 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rlottie: 0.2-unstable-2026-09-11 -> 0.2-unstable-2026-10-01
-Date: Mon, 12 Oct 2026 20:27:22 +0000
-Message-ID: <573341.c6132047714@nixpkgs.nixlore.dev>
-In-Reply-To: <573341@nixpkgs.nixlore.dev>
-References: <573341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elogind: fix license
+Date: Mon, 12 Oct 2026 20:27:51 +0000
+Message-ID: <573311.c6132054786@nixpkgs.nixlore.dev>
+In-Reply-To: <573311@nixpkgs.nixlore.dev>
+References: <573311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573341#issuecomment-6132047714
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573311#issuecomment-6132054786
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CRTified wants to merge this PR.
+(Apologies if I've misread this @AlexAntonik, but are you using an AI to write, draft, or edit your responses? If so, please reread the automation/AI policy.)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: CRTified is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: CRTified is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Also, that discourse post mentions right as the second sentence what the plain list represents:
+"This is incorrect: the reason that meta.license accepts a list is to mention the licenses for different parts of the same package."
