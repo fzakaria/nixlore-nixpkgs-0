@@ -1,89 +1,120 @@
 From: "Filip Myslinski" <filipmyslinski2006@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cloudfoundryCliPlugins.multiapps: init at 3.12.0
-Date: Mon, 12 Oct 2026 14:21:26 +0000
-Message-ID: <573214.patch.2316bf3037f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cloudfoundry-cli: add withPlugins
+Date: Mon, 12 Oct 2026 14:21:27 +0000
+Message-ID: <573214.patch.a0b518a0d6de@nixpkgs.nixlore.dev>
 In-Reply-To: <573214@nixpkgs.nixlore.dev>
 References: <573214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573214/commits/2316bf3037f30431611f38b0a45e9e82cf268a91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573214/commits/a0b518a0d6de5e369b52d2f7c1fabe49d71a30be
 X-GitHub-Login: Vo1dSh4d0w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cl/cloudfoundry-cli/plugins/default.nix   |  5 +++
- .../cl/cloudfoundry-cli/plugins/multiapps.nix | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/cl/cloudfoundry-cli/plugins/default.nix
- create mode 100644 pkgs/by-name/cl/cloudfoundry-cli/plugins/multiapps.nix
+ pkgs/by-name/cl/cloudfoundry-cli/package.nix  | 24 +++++++++
+ .../cl/cloudfoundry-cli/with-plugins.nix      | 49 +++++++++++++++++++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/cl/cloudfoundry-cli/with-plugins.nix
 
-diff --git a/pkgs/by-name/cl/cloudfoundry-cli/plugins/default.nix b/pkgs/by-name/cl/cloudfoundry-cli/plugins/default.nix
-new file mode 100644
-index 000000000000..38d4a8cfce9c
---- /dev/null
-+++ b/pkgs/by-name/cl/cloudfoundry-cli/plugins/default.nix
-@@ -0,0 +1,5 @@
-+{ callPackage }:
+diff --git a/pkgs/by-name/cl/cloudfoundry-cli/package.nix b/pkgs/by-name/cl/cloudfoundry-cli/package.nix
+index 50302972887e..510873ebfe43 100644
+--- a/pkgs/by-name/cl/cloudfoundry-cli/package.nix
++++ b/pkgs/by-name/cl/cloudfoundry-cli/package.nix
+@@ -1,9 +1,11 @@
+ {
+   lib,
++  callPackage,
+   buildGoModule,
+   fetchFromGitHub,
+   fetchurl,
+   installShellFiles,
++  runCommand,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
+ }:
+@@ -53,6 +55,28 @@ buildGoModule (finalAttrs: {
+     writableTmpDirAsHomeHook
+   ];
+ 
++  passthru = {
++    withPlugins = callPackage ./with-plugins.nix {
++      cloudfoundry-cli = finalAttrs.finalPackage;
++    };
 +
-+{
-+  multiapps = callPackage ./multiapps.nix { };
-+}
-diff --git a/pkgs/by-name/cl/cloudfoundry-cli/plugins/multiapps.nix b/pkgs/by-name/cl/cloudfoundry-cli/plugins/multiapps.nix
++    tests.with-plugins =
++      runCommand "cloudfoundry-cli-with-plugins-test"
++        {
++          nativeBuildInputs = [
++            (finalAttrs.finalPackage.withPlugins (ps: [ ps.multiapps ]))
++            writableTmpDirAsHomeHook
++          ];
++        }
++        ''
++          cf plugins | tee plugins.txt
++          grep -q '^multiapps' plugins.txt
++          cf deploy --help > deploy-help.txt
++          grep -q 'Deploy a multi-target app archive' deploy-help.txt
++          touch $out
++        '';
++  };
++
+   meta = {
+     description = "Official command line client for Cloud Foundry";
+     homepage = "https://github.com/cloudfoundry/cli";
+diff --git a/pkgs/by-name/cl/cloudfoundry-cli/with-plugins.nix b/pkgs/by-name/cl/cloudfoundry-cli/with-plugins.nix
 new file mode 100644
-index 000000000000..4b52c2213712
+index 000000000000..c78fe10062f8
 --- /dev/null
-+++ b/pkgs/by-name/cl/cloudfoundry-cli/plugins/multiapps.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/by-name/cl/cloudfoundry-cli/with-plugins.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
++  runCommand,
++  symlinkJoin,
++  makeBinaryWrapper,
++  writableTmpDirAsHomeHook,
++  cloudfoundry-cli,
++  cloudfoundryCliPlugins,
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "cloudfoundry-cli-plugin-multiapps";
-+  version = "3.12.0";
++pluginsFun:
 +
-+  src = fetchFromGitHub {
-+    owner = "cloudfoundry";
-+    repo = "multiapps-cli-plugin";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-tV7lhlbSVzf6ormfRuAxhNUIBI22ApQmDX5XhgQk0ts=";
++let
++  plugins = pluginsFun cloudfoundryCliPlugins;
++
++  # cf reads installed plugins from $CF_PLUGIN_HOME/.cf/plugins/config.json,
++  # which holds metadata queried from each plugin binary at install time,
++  # so let cf itself populate the plugin home.
++  pluginHome =
++    runCommand "cloudfoundry-cli-plugin-home"
++      {
++        nativeBuildInputs = [
++          cloudfoundry-cli
++          writableTmpDirAsHomeHook
++        ];
++        # cf talks to the plugin over loopback RPC to read its metadata
++        __darwinAllowLocalNetworking = true;
++      }
++      ''
++        mkdir -p $out
++        export CF_PLUGIN_HOME=$out
++        ${lib.concatMapStringsSep "\n" (p: "cf install-plugin -f ${lib.getExe p}") plugins}
++      '';
++in
++symlinkJoin {
++  pname = "cloudfoundry-cli-with-plugins";
++  inherit (cloudfoundry-cli) version;
++  paths = [ cloudfoundry-cli ];
++  nativeBuildInputs = [ makeBinaryWrapper ];
++  postBuild = ''
++    rm $out/bin/cf
++    makeWrapper ${lib.getExe cloudfoundry-cli} $out/bin/cf \
++      --set-default CF_PLUGIN_HOME ${pluginHome}
++  '';
++  passthru = {
++    inherit pluginHome plugins;
 +  };
-+
-+  vendorHash = "sha256-ZjeBHq7KYD26ewNC6I6Pf3dpDK6La5bdh4Z5xkLiL1U=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.Version=${finalAttrs.version}"
-+  ];
-+
-+  # tests start local HTTP servers
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = {
-+    description = "Cloud Foundry CLI plugin for deploying and managing multi-target applications (MTA)";
-+    homepage = "https://github.com/cloudfoundry/multiapps-cli-plugin";
-+    changelog = "https://github.com/cloudfoundry/multiapps-cli-plugin/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ vo1dsh4d0w ];
-+    mainProgram = "multiapps-cli-plugin";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31443362e4a6..8584d9615c4d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1416,6 +1416,8 @@ with pkgs;
- 
-   clickgen = with python3Packages; toPythonApplication clickgen;
- 
-+  cloudfoundryCliPlugins = recurseIntoAttrs (callPackage ../by-name/cl/cloudfoundry-cli/plugins { });
-+
-   coloredlogs = with python3Packages; toPythonApplication coloredlogs;
- 
-   czkawka-full = czkawka.wrapper.override {
++  inherit (cloudfoundry-cli) meta;
++}
