@@ -1,30 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upsun: 5.11.1 -> 5.13.0
-Date: Mon, 12 Oct 2026 14:34:02 +0000
-Message-ID: <571965.c6126392389@nixpkgs.nixlore.dev>
-In-Reply-To: <571965@nixpkgs.nixlore.dev>
-References: <571965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: read system config from /etc on Darwin
+Date: Mon, 12 Oct 2026 14:39:36 +0000
+Message-ID: <571580.rc4249242023@nixpkgs.nixlore.dev>
+In-Reply-To: <571580.rc4221288383@nixpkgs.nixlore.dev>
+References: <571580@nixpkgs.nixlore.dev> <571580.rc4221288383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571965#issuecomment-6126392389
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#discussion_r4249242023
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spk wants to merge this PR.
+> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+> @@ -61,6 +61,8 @@
+>    By the time of this release, Homebrew will offer only limited [Tier 3](https://docs.brew.sh/Support-Tiers#tier-3) support for the platform, but MacPorts will likely continue to support it for a long time.
+>    We also recommend users consider installing NixOS, which should continue to run on essentially all Intel Macs, especially after Apple stops security support for macOS 26 in 2028.
+>  
+> +- `git` on Darwin now reads its system configuration from {file}`/etc/gitconfig` and {file}`/etc/gitattributes`, as it already does on Linux and Apple's {command}`/usr/bin/git`. Before, it read only {file}`gitconfig` in its own store path and ignored {file}`/etc`.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: spk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: spk is a maintainer of all touched packages on the master branch.
+I understand that the config is preserved, I just don't think that config option should be an override, rather a config option in nix-darwin or home-manager.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+My question to you and @eclairevoyant is whether or not shipping the config as part of the package will leave git broken. I don't think removing/deprecating the override will break it but I'm not a maintainer of git.
