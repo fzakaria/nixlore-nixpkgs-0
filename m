@@ -1,17 +1,17 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbrr: init at 0.4.0
-Date: Mon, 12 Oct 2026 15:09:07 +0000
-Message-ID: <557438.r5492626364@nixpkgs.nixlore.dev>
-In-Reply-To: <557438@nixpkgs.nixlore.dev>
-References: <557438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.9.0
+Date: Mon, 12 Oct 2026 23:11:17 +0000
+Message-ID: <557198.c6134383526@nixpkgs.nixlore.dev>
+In-Reply-To: <557198@nixpkgs.nixlore.dev>
+References: <557198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#pullrequestreview-5492626364
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557198#issuecomment-6134383526
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
+https://discourse.nixos.org/t/proton-drive-cli/80519/4
