@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balena-compose-parser: 0.4.1 -> 1.0.0
-Date: Mon, 12 Oct 2026 19:13:26 +0000
-Message-ID: <572330.merged.1791832406@nixpkgs.nixlore.dev>
-In-Reply-To: <572330@nixpkgs.nixlore.dev>
-References: <572330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.google.colab: 0.9.6 -> 0.9.7
+Date: Mon, 12 Oct 2026 19:14:19 +0000
+Message-ID: <572334.merged.1791832459@nixpkgs.nixlore.dev>
+In-Reply-To: <572334@nixpkgs.nixlore.dev>
+References: <572334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572334
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8add5fa74b245bc0fafcab4c707d9d49ed2c120.
+Merged into master as d8589c188c879776ef3bef8d4f73c74bf9dca916.
