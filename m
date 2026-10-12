@@ -1,27 +1,17 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-git-sh: 0-unstable-2026-08-06 -> 0-unstable-2026-10-17
-Date: Mon, 12 Oct 2026 08:30:19 +0000
-Message-ID: <570847.rc4246029499@nixpkgs.nixlore.dev>
-In-Reply-To: <570847.rc4239326053@nixpkgs.nixlore.dev>
-References: <570847@nixpkgs.nixlore.dev> <570847.rc4239326053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle_9: add riscv64-linux support
+Date: Mon, 12 Oct 2026 08:31:27 +0000
+Message-ID: <570825.r5488228096@nixpkgs.nixlore.dev>
+In-Reply-To: <570825@nixpkgs.nixlore.dev>
+References: <570825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570847#discussion_r4246029499
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570825#pullrequestreview-5488228096
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fz/fzf-git-sh/package.nix b/pkgs/by-name/fz/fzf-git-sh/package.nix
-> @@ -20,62 +20,71 @@
-> [...]
-> +      -e "/__fzf_git_tmux=.*readlink.*/d" \
-> +      fzf-git.tmux
->    '';
->  
->    installPhase = ''
->      install -D fzf-git.sh $out/share/${pname}/fzf-git.sh
->      install -D fzf-git.fish $out/share/${pname}/fzf-git.fish
-> +    install -D fzf-git.tmux $out/share/${pname}/fzf-git.tmux
+Approved.
 
-Thanks, every ${pname} has been replaced, and rec is gone too now.
+Reviewed-by: britter <britter@users.noreply.github.com>
