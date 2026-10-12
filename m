@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-postgresql-netfields: 1.4.1 -> 1.5.0
-Date: Mon, 12 Oct 2026 19:37:32 +0000
-Message-ID: <572575.merged.1791833852@nixpkgs.nixlore.dev>
-In-Reply-To: <572575@nixpkgs.nixlore.dev>
-References: <572575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy-bin: 1.39.1 -> 1.39.3
+Date: Mon, 12 Oct 2026 19:38:06 +0000
+Message-ID: <572583.merged.1791833886@nixpkgs.nixlore.dev>
+In-Reply-To: <572583@nixpkgs.nixlore.dev>
+References: <572583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572583
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 309f60369a6d024376d0a050296b77b288311f32.
+Merged into master as b9e98795d46c3e0ffd3109f49281e8a3cb20ee3d.
