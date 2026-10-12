@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.uv-build: fix loongarch64-linux build
-Date: Mon, 12 Oct 2026 11:18:30 +0000
-Message-ID: <572976.merged.1791803910@nixpkgs.nixlore.dev>
-In-Reply-To: <572976@nixpkgs.nixlore.dev>
-References: <572976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fceux: 2.6.6-unstable-2026-05-30 -> 2.7.0
+Date: Mon, 12 Oct 2026 11:22:19 +0000
+Message-ID: <572743.rc4247438154@nixpkgs.nixlore.dev>
+In-Reply-To: <572743.patch.a412c1b73c1c@nixpkgs.nixlore.dev>
+References: <572743@nixpkgs.nixlore.dev> <572743.patch.a412c1b73c1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572976
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572743#discussion_r4247438154
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as f2cff65cd93b7d14af3c5a609c0affb08311d037.
+> diff --git a/pkgs/by-name/fc/fceux/package.nix b/pkgs/by-name/fc/fceux/package.nix
+> @@ -31,13 +31,13 @@ assert lib.elem ___qtVersion [
+> [...]
+> +  version = "2.7.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "TASEmulators";
+>      repo = "fceux";
+> -    rev = "a62b868e9247c4aafd66f597cdfa8d2609704087";
+> -    hash = "sha256-nwlBRlIMUoLJO4T6Grle2AJYTpHt+as/cBMBegsL748=";
+> +    rev = "fceux-${finalAttrs.version}";
+
+```suggestion
+    tag = "fceux-${finalAttrs.version}";
+```
