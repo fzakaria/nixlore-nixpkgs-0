@@ -1,18 +1,29 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcpayserver: 2.4.2 -> 2.4.5
-Date: Mon, 12 Oct 2026 21:15:04 +0000
-Message-ID: <573332.c6132729994@nixpkgs.nixlore.dev>
-In-Reply-To: <573332@nixpkgs.nixlore.dev>
-References: <573332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: patch CVE-2026-108976
+Date: Mon, 12 Oct 2026 21:16:07 +0000
+Message-ID: <573262.rc4252388424@nixpkgs.nixlore.dev>
+In-Reply-To: <573262.rc4251635681@nixpkgs.nixlore.dev>
+References: <573262@nixpkgs.nixlore.dev> <573262.rc4251635681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573332#issuecomment-6132729994
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573262#discussion_r4252388424
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The btcpayserver's `update.sh` script tries to firstly update the `nbxplorer`, then the `btcpayserver`.
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -112,6 +112,15 @@ in
+> [...]
+> +      (fetchpatch {
+> +        name = "CVE-2026-108976.patch";
+> +        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=044b0203267db3b7912325d076d79a79000afe75";
+> +        hash = "sha256-kHS75QQhYun5tgZQ7FEQHp95URW0E4iY6MDk1wQBxVk=";
+> +        includes = [
+> +          "lisp/net/tramp-archive.el"
+> +          "lisp/net/tramp.el"
+> +        ];
 
-+1 to changing the script to update only `btcpayserver` and not `nbxplorer`
-+1 to adding `passthru.updateScript`
+> merge as-is, and add the patch to emacs30-macport in a subsequent PR
+
++1.  This way, the macport PR can be backported by bot.
