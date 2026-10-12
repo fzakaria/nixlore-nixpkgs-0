@@ -1,15 +1,27 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] kata-runtime: 3.32.0 -> 4.2.0, switch to rust runtime
-Date: Mon, 12 Oct 2026 12:35:41 +0000
-Message-ID: <572500.c6124375801@nixpkgs.nixlore.dev>
-In-Reply-To: <572500@nixpkgs.nixlore.dev>
-References: <572500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-manager-tui: 1.2.5 -> 1.3.0
+Date: Mon, 12 Oct 2026 15:34:16 +0000
+Message-ID: <572483.c6127448725@nixpkgs.nixlore.dev>
+In-Reply-To: <572483@nixpkgs.nixlore.dev>
+References: <572483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500#issuecomment-6124375801
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572483#issuecomment-6127448725
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RAVENz46 Yeah I understood that. I did include the patch but disabled it by default, you'd have to override the package to enable the patch. I do think it's a maintenance burden but we can basically not care about it too much since it won't be built by default. I think it's a nice escape hatch to provide as a best effort for people who wish to run with `users.mutableUsers = false`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572483`
+Commit: `e86f135c43bc9b6a898fe88a1e709d8efea87ed0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- systemd-manager-tui
