@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thokr: 0.5.0 -> 0.7.0
-Date: Mon, 12 Oct 2026 19:02:56 +0000
-Message-ID: <573315.patch.f9c9641a3e26@nixpkgs.nixlore.dev>
-In-Reply-To: <573315@nixpkgs.nixlore.dev>
-References: <573315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kache: 1.0.0 -> 1.1.1
+Date: Mon, 12 Oct 2026 19:03:30 +0000
+Message-ID: <573241.c6130753034@nixpkgs.nixlore.dev>
+In-Reply-To: <573241@nixpkgs.nixlore.dev>
+References: <573241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573315/commits/f9c9641a3e26b5d1716d65444a7a64422004a200
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573241#issuecomment-6130753034
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thokr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/th/thokr/package.nix b/pkgs/by-name/th/thokr/package.nix
-index 78b0bf8479a7..381835ee2f0b 100644
---- a/pkgs/by-name/th/thokr/package.nix
-+++ b/pkgs/by-name/th/thokr/package.nix
-@@ -6,7 +6,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "thokr";
--  version = "0.5.0";
-+  version = "0.7.0";
- 
-   __structuredAttrs = true;
- 
-@@ -14,10 +14,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "jrnxf";
-     repo = "thokr";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Ms90Eo2Bk9+QTOZv9fc73gQ1xwDntTbiwXsifF79ELE=";
-+    sha256 = "sha256-ouirz8ogB15iDY3O1KpRo8HA1p/OQsT9UvZjfq2Soc0=";
-   };
- 
--  cargoHash = "sha256-U0nClfSQnliQEVX/PrG4B+TLqHNbL0xvttLukEGFKeI=";
-+  cargoHash = "sha256-23e/YGz/If3zWnp925Ys3dnGYHJBQfdWKTbzCjVJa4E=";
- 
-   meta = {
-     description = "Typing tui with visualized results and historical logging";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573241`
+Commit: `0aca856726176c0318e34a43493063eb63e2267d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- kache
