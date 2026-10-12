@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appcleaner: 3.6.8 -> 3.7
-Date: Mon, 12 Oct 2026 00:39:26 +0000
-Message-ID: <566011.merged.1791765566@nixpkgs.nixlore.dev>
-In-Reply-To: <566011@nixpkgs.nixlore.dev>
-References: <566011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2026-09-18 -> 0-unstable-2026-09-22
+Date: Mon, 12 Oct 2026 12:52:39 +0000
+Message-ID: <565807.c6124644198@nixpkgs.nixlore.dev>
+In-Reply-To: <565807@nixpkgs.nixlore.dev>
+References: <565807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566011
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565807#issuecomment-6124644198
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f7e18a516b517e99d6245751b8f5f90277d6c1b.
+Superseded by: https://github.com/NixOS/nixpkgs/pull/570851
