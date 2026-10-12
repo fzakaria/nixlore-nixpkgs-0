@@ -1,40 +1,57 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.inwx_inwx: init at 1.7.1
-Date: Mon, 12 Oct 2026 14:30:13 +0000
-Message-ID: <573217.patch.4e06f15374cf@nixpkgs.nixlore.dev>
-In-Reply-To: <573217@nixpkgs.nixlore.dev>
-References: <573217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.charpand_openprovider: init at 1.1.2
+Date: Mon, 12 Oct 2026 14:30:18 +0000
+Message-ID: <573218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573217/commits/4e06f15374cfb0fc4acf9df04992dbe35a6f6882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573218
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:claude-opus-5-5
-Claude-Session: https://claude.ai/code/session_0198LmaCqyKjpqxkjsu6RMk6
----
- .../cluster/terraform-providers/providers.json           | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Add the OpenTofu/Terraform provider for the [Openprovider](https://www.openprovider.com/) domain registrar: https://registry.terraform.io/providers/charpand/openprovider. It manages domains, DNS records, nameserver groups, glue records, customers and SSL orders.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d5387bba6fad..c645276cdb8c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -777,6 +777,15 @@
-     "spdx": "MIT",
-     "vendorHash": "sha256-crDSVC0UvJ8fXoKwSgyFWHivwOA9XRO7dXoEOYLPZTo="
-   },
-+  "inwx_inwx": {
-+    "hash": "sha256-UCoWXC53KNXG4izgB4OaThLYHUULA6rz84uewcfsS5g=",
-+    "homepage": "https://registry.terraform.io/providers/inwx/inwx",
-+    "owner": "inwx",
-+    "repo": "terraform-provider-inwx",
-+    "rev": "1.7.1",
-+    "spdx": "MIT",
-+    "vendorHash": "sha256-VP1fntPgaGRCEXyWSoYGx/K/9zILSyAlmMh78RXI+yk="
-+  },
-   "jfrog_artifactory": {
-     "hash": "sha256-BSUOmqHwnDEYojtwTXBWo9oGG2FbgaODUKClZPCaK/I=",
-     "homepage": "https://registry.terraform.io/providers/jfrog/artifactory",
+Test: I built the package on x86_64-linux and started the plugin binary. Then I ran `tofu init` and `tofu providers schema -json` with `opentofu.withPlugins (p: [ p.charpand_openprovider ])` and a configuration that requires the provider. OpenTofu loaded the provider from the Nix store and showed its schema (6 resources).
+
+Assisted-by: Claude:claude-opus-5-5
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Assisted-by: Claude:claude-opus-5-5
+
+https://claude.ai/code/session_0198LmaCqyKjpqxkjsu6RMk6
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573218
+base-commit: 3208ebfa92ec02daf4cf494d775046e8a45f2dcb
