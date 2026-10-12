@@ -1,61 +1,85 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/{podman,docker}: test logs with the journald log driver
-Date: Mon, 12 Oct 2026 11:27:43 +0000
-Message-ID: <573159.patch.4180581a21e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] podman, docker: use systemdLibs with compression support
+Date: Mon, 12 Oct 2026 11:27:44 +0000
+Message-ID: <573159.patch.b22442c18010@nixpkgs.nixlore.dev>
 In-Reply-To: <573159@nixpkgs.nixlore.dev>
 References: <573159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573159/commits/4180581a21e0137360fd4cb28dcea8d085dc6230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573159/commits/b22442c18010a750af965b7b00acaadc067206b9
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reading container logs from the journal needs a libsystemd that can read
-compressed journal files.
+This will be reverted on staging where we changed systemdLibs to always be built
+with compression enabled.
 
 See https://github.com/NixOS/nixpkgs/pull/569814#discussion_r4246906182
 ---
- nixos/tests/docker.nix         | 7 +++++++
- nixos/tests/podman/default.nix | 9 +++++++++
- 2 files changed, 16 insertions(+)
+ pkgs/applications/virtualization/docker/default.nix | 4 +++-
+ pkgs/by-name/po/podman/package.nix                  | 8 +++++---
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/docker.nix b/nixos/tests/docker.nix
-index 7d6b3c400f36..4033ef3bb92e 100644
---- a/nixos/tests/docker.nix
-+++ b/nixos/tests/docker.nix
-@@ -41,6 +41,13 @@
-     docker.fail("sudo -u noprivs docker ps")
-     docker.succeed("docker stop sleeping")
- 
-+    with subtest("docker logs can read compressed journal files"):
-+        docker.succeed(
-+            "docker run --name=journald --log-driver=journald -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/echo docker-journald-test"
-+        )
-+        docker.wait_until_succeeds("docker logs journald | grep docker-journald-test", timeout=30)
-+        docker.succeed("docker rm journald")
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index ef25ff110dd1..07af82a70979 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -64,6 +64,8 @@ let
+       versionCheckHook,
+     }:
+     let
++      systemdLibs' = systemdLibs.override { withCompression = true; };
 +
-     # Must match version 4 times to ensure client and server git commits and versions are correct
-     docker.succeed('[ $(docker version | grep ${pkgs.docker.version} | wc -l) = "4" ]')
-     docker.succeed("systemctl restart systemd-sysctl")
-diff --git a/nixos/tests/podman/default.nix b/nixos/tests/podman/default.nix
-index 2f2788591574..64ca81833af9 100644
---- a/nixos/tests/podman/default.nix
-+++ b/nixos/tests/podman/default.nix
-@@ -203,6 +203,15 @@ import ../make-test-python.nix (
-           pid = rootful.succeed("podman run --rm --init busybox readlink /proc/self").strip()
-           assert pid == "2"
+       docker-meta = {
+         license = lib.licenses.asl20;
+         maintainers = with lib.maintainers; [
+@@ -188,7 +190,7 @@ let
+           ++ lib.optionals (lib.versionAtLeast version "29.0.0") [ nftables ]
+           ++ lib.optionals withLvm [ lvm2 ]
+           ++ lib.optionals withBtrfs [ btrfs-progs ]
+-          ++ lib.optionals withSystemd [ systemdLibs ]
++          ++ lib.optionals withSystemd [ systemdLibs' ]
+           ++ lib.optionals withSeccomp [ libseccomp ];
  
-+      with subtest("podman logs can read compressed journal files"):
-+          rootful.succeed(
-+              "podman run --name=journald --log-driver=journald busybox echo podman-journald-test"
-+          )
-+          rootful.wait_until_succeeds(
-+              "podman logs journald | grep podman-journald-test", timeout=30
-+          )
-+          rootful.succeed("podman rm journald")
-+
-       with subtest("aardvark-dns"):
-           dns.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
-           dns.succeed(
+           postPatch = ''
+diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
+index b4f15df2ebc2..2cc4690a53f0 100644
+--- a/pkgs/by-name/po/podman/package.nix
++++ b/pkgs/by-name/po/podman/package.nix
+@@ -11,7 +11,6 @@
+   libapparmor,
+   libseccomp,
+   libselinux,
+-  # TODO: investigate why changing from `systemd` to `systemdMinimal` breaks `podman logs`
+   systemdLibs,
+   nixosTests,
+   python3,
+@@ -40,6 +39,9 @@
+   coreutils,
+   runtimeShell,
+ }:
++let
++  systemdLibs' = systemdLibs.override { withCompression = true; };
++in
+ buildGoModule (finalAttrs: {
+   pname = "podman";
+   version = "5.8.8";
+@@ -82,7 +84,7 @@ buildGoModule (finalAttrs: {
+     libapparmor
+     libseccomp
+     libselinux
+-    systemdLibs
++    systemdLibs'
+   ];
+ 
+   env = {
+@@ -134,7 +136,7 @@ buildGoModule (finalAttrs: {
+ 
+   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+     RPATH=$(patchelf --print-rpath $out/bin/.podman-wrapped)
+-    patchelf --set-rpath "${lib.makeLibraryPath [ systemdLibs ]}":$RPATH $out/bin/.podman-wrapped
++    patchelf --set-rpath "${lib.makeLibraryPath [ systemdLibs' ]}":$RPATH $out/bin/.podman-wrapped
+     substituteInPlace "$out/share/systemd/user/podman-user-wait-network-online.service" \
+       --replace-fail sleep '${coreutils}/bin/sleep' \
+       --replace-fail /bin/sh '${runtimeShell}'
