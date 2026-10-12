@@ -1,39 +1,35 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musescore: 4.7.4 -> 4.7.5
-Date: Mon, 12 Oct 2026 08:47:25 +0000
-Message-ID: <573114.patch.9deaa56bb26d@nixpkgs.nixlore.dev>
-In-Reply-To: <573114@nixpkgs.nixlore.dev>
-References: <573114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery: 3.8.0 -> 3.8.1
+Date: Mon, 12 Oct 2026 08:48:29 +0000
+Message-ID: <573101.c6120880564@nixpkgs.nixlore.dev>
+In-Reply-To: <573101@nixpkgs.nixlore.dev>
+References: <573101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573114/commits/9deaa56bb26d616da9e2cb077edd272011153216
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573101#issuecomment-6120880564
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/musescore/MuseScore/compare/v4.7.4...v4.7.5
----
- pkgs/by-name/mu/musescore/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · aebd18ffb1b510bc0b035afa5d4f16fd9e1dc02c → 650d560a0b34e5ca79ea6d147031dcb2735101dd
 
-diff --git a/pkgs/by-name/mu/musescore/package.nix b/pkgs/by-name/mu/musescore/package.nix
-index 76e90f3b9c30..68f9c05dae61 100644
---- a/pkgs/by-name/mu/musescore/package.nix
-+++ b/pkgs/by-name/mu/musescore/package.nix
-@@ -37,13 +37,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "musescore";
--  version = "4.7.4";
-+  version = "4.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "musescore";
-     repo = "MuseScore";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ny6s5hQUxopb6c45KJugYEZULkC8fLP+Au5ghic0KvI=";
-+    hash = "sha256-WzVsItF4cyhd99Ax0BWkiX3JoxPY9+xpag7fu8yORD0=";
-   };
- 
-   patches = [
+Expand this for a reproducible command.
+```sh
+npb --base aebd18ffb1b510bc0b035afa5d4f16fd9e1dc02c --head 486aaa2fd0099ca08348bb0858c134f9787eb913 --patch 486aaa2fd0099ca08348bb0858c134f9787eb913...650d560a0b34e5ca79ea6d147031dcb2735101dd -s x86_64-linux
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `go-mockery`
+
+🚫 → ✅ · 1 package
+- `sesh`
