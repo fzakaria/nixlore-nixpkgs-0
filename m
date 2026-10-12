@@ -1,44 +1,50 @@
-From: "Anish Pallati" <i@anish.land>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-mockery: 3.8.0 -> 3.8.1
-Date: Mon, 12 Oct 2026 08:15:42 +0000
-Message-ID: <573101.patch.650d560a0b34@nixpkgs.nixlore.dev>
-In-Reply-To: <573101@nixpkgs.nixlore.dev>
-References: <573101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_zen: 7.2.9 -> 7.2.10
+Date: Mon, 12 Oct 2026 08:18:36 +0000
+Message-ID: <573102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573101/commits/650d560a0b34e5ca79ea6d147031dcb2735101dd
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573102
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/go/go-mockery/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Changelog: https://github.com/zen-kernel/zen-kernel/releases/tag/v7.2.10-zen1
+- Diff: https://github.com/zen-kernel/zen-kernel/compare/v7.2.9-zen1...v7.2.10-zen1
 
-diff --git a/pkgs/by-name/go/go-mockery/package.nix b/pkgs/by-name/go/go-mockery/package.nix
-index f567cf748978..f99734139e0f 100644
---- a/pkgs/by-name/go/go-mockery/package.nix
-+++ b/pkgs/by-name/go/go-mockery/package.nix
-@@ -10,17 +10,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-mockery";
--  version = "3.8.0";
-+  version = "3.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "vektra";
-     repo = "mockery";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T+z1IWpMUJr0729Q7bhHPu2hfxWxqjlUFLx143Ko58g=";
-+    hash = "sha256-HCbnifYWE/3CG85dt0FPWT9hLSQbgOXuOKTBJHO0S2U=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-ockGzV+nj/O6iRcscmhfx220TqJ8LACER/pOPqs21tY=";
-+  vendorHash = "sha256-ksfAHdPdOd8ELS0CSBg+E7KPd5xX/uGeLPn9HiItjdI=";
- 
-   ldflags = [
-     "-s"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573102
+base-commit: aebd18ffb1b510bc0b035afa5d4f16fd9e1dc02c
