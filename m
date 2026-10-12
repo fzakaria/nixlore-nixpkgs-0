@@ -1,39 +1,60 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "peppidesu" <peppidesu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcpayserver: 2.4.2 -> 2.4.5
-Date: Mon, 12 Oct 2026 21:13:04 +0000
-Message-ID: <573332.c6132702380@nixpkgs.nixlore.dev>
-In-Reply-To: <573332@nixpkgs.nixlore.dev>
-References: <573332@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_libultrahdr_1.4.0_=E2=86=92_2.0.2?=
+Date: Mon, 12 Oct 2026 21:14:20 +0000
+Message-ID: <573375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573332#issuecomment-6132702380
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573375
+X-GitHub-Login: peppidesu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Also, is there a reason why the `update.sh` script is not added into `passthru.updateScript`?
-> 
-> not sure, let's add it, I guess
+### Nixpkgs version
 
-The btcpayserver's `update.sh` script tries to firstly update the `nbxplorer`, then the `btcpayserver`.
+- Unstable (26.11)
 
-```
-echo "Updating nbxplorer"
-../../nb/nbxplorer/update.sh
-echo
-echo "Updating btcpayserver"
-../../nb/nbxplorer/util/update-common.sh btcpayserver deps.nix
-```
-The update of `nbxplorer` to `2.6.19` currently fails (tag&commit not signed by Nicolas - https://github.com/NixOS/nixpkgs/pull/571865#issue-5768427813)
+### Package name
 
-I know these packages are closely related, but I'm not sure if it's a good idea to update them both at the same time. I think we should keep only the btcpayserver update there.
+libultrahdr
 
-> 
-> > TW: Does it make sense to remove @erikarvstedt from maintainers? He seems to be completely inactive for many months now :(.
-> 
-> let's do this in a separate PR
+### Upstream version
 
-Will do.
+2.0.2
 
-**EDIT**: follow-up https://github.com/NixOS/nixpkgs/pull/573380
+### Nixpkgs version
+
+1.4.0
+
+### Changelog
+
+https://github.com/google/libultrahdr/releases
+
+### Additional context
+
+This package is multiple versions out of date.
+
+### Notify maintainers
+
+@yzx9
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/573375
