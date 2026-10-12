@@ -1,54 +1,41 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.pycec: add propagate-cec test
-Date: Mon, 12 Oct 2026 18:21:38 +0000
-Message-ID: <573303.patch.e40f8efc6c8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] libcec: install library files to out
+Date: Mon, 12 Oct 2026 18:21:39 +0000
+Message-ID: <573303.patch.901cef026343@nixpkgs.nixlore.dev>
 In-Reply-To: <573303@nixpkgs.nixlore.dev>
 References: <573303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573303/commits/e40f8efc6c8a85a95b103ab7f0003fe1951c641e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573303/commits/901cef0263431eef264ad2096a42a00e11094dd6
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycec/default.nix           | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/by-name/li/libcec/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycec/default.nix b/pkgs/development/python-modules/pycec/default.nix
-index 2b6bed26902e..c00ec1cffe74 100644
---- a/pkgs/development/python-modules/pycec/default.nix
-+++ b/pkgs/development/python-modules/pycec/default.nix
-@@ -5,6 +5,8 @@
-   libcec,
-   pytestCheckHook,
-   setuptools,
-+  runCommand,
-+  writers,
- }:
+diff --git a/pkgs/by-name/li/libcec/package.nix b/pkgs/by-name/li/libcec/package.nix
+index b2888179f74f..cf2ae1d383a9 100644
+--- a/pkgs/by-name/li/libcec/package.nix
++++ b/pkgs/by-name/li/libcec/package.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # 1. Fix dlopen path
+   # 2. Fix include directory for pkg-config: https://github.com/Pulse-Eight/libcec/pull/754
+   postPatch = ''
+-    substituteInPlace include/cecloader.h --replace-fail "\"libcec." "\"$lib/lib/libcec."
++    substituteInPlace include/cecloader.h --replace-fail "\"libcec." "\"$out/lib/libcec."
+     substituteInPlace src/libcec/CMakeLists.txt \
+       --replace-fail "\''${CMAKE_INSTALL_PREFIX}/include" "\''${CMAKE_INSTALL_INCLUDEDIR}"
+   '';
+@@ -53,8 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
  
- buildPythonPackage (finalAttrs: {
-@@ -35,6 +37,22 @@ buildPythonPackage (finalAttrs: {
-     "pycec"
+   outputs = [
+     "out"
++    "bin"
+     "dev"
+-    "lib"
    ];
  
-+  # Ideally, failures to propagate cec as an implicit dependency of
-+  # pycec would be caught by pythonImportsCheckPhase, but the way it's
-+  # currently designed to read the ambient $PYTHONPATH instead of
-+  # deriving $PYTHONPATH from $out/nix-support/propagated-build-inputs
-+  # may lead to false positives.
-+  #
-+  # See https://github.com/NixOS/nixpkgs/pull/573303
-+  passthru.tests.propagate-cec = runCommand "test-propagate-cec" { } ''
-+    ${writers.writePython3 "test-propagate-cec.py" {
-+      libraries = [ finalAttrs.finalPackage ];
-+      doCheck = false;
-+    } "import cec"}
-+
-+    touch "$out"
-+  '';
-+
    meta = {
-     description = "Python modules to access HDMI CEC devices";
-     mainProgram = "pycec";
