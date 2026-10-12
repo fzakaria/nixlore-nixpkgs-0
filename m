@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sliedes" <sliedes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kvmtool: 0-unstable-2024-04-09 -> 0-unstable-2026-08-06
-Date: Mon, 12 Oct 2026 00:26:31 +0000
-Message-ID: <572802.merged.1791764791@nixpkgs.nixlore.dev>
-In-Reply-To: <572802@nixpkgs.nixlore.dev>
-References: <572802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: preserve executability for unpacked files in asar (Resolves #573021)
+Date: Mon, 12 Oct 2026 00:27:06 +0000
+Message-ID: <573022.c6115592119@nixpkgs.nixlore.dev>
+In-Reply-To: <573022@nixpkgs.nixlore.dev>
+References: <573022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572802
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573022#issuecomment-6115592119
+X-GitHub-Login: sliedes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ae7e32e714d0b587e3c3cf65917ea7226f2f542.
+nixpkgs-review found some extensions without `node_modules.asar.unpacked`; fix pushed and starting new nixpkgs-review.
