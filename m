@@ -1,32 +1,20 @@
-From: "OriOnChip" <ori@orione.top>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/blocky: fix network resolution
-Date: Mon, 12 Oct 2026 15:42:50 +0000
-Message-ID: <573252.patch.84d8148d902d@nixpkgs.nixlore.dev>
-In-Reply-To: <573252@nixpkgs.nixlore.dev>
-References: <573252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt: sha256 -> hash for fetchFromCodeberg
+Date: Mon, 12 Oct 2026 15:46:52 +0000
+Message-ID: <573057.c6127663444@nixpkgs.nixlore.dev>
+In-Reply-To: <573057@nixpkgs.nixlore.dev>
+References: <573057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573252/commits/84d8148d902dd3ef5a2870794399e1682d95f756
-X-GitHub-Login: OriOnChip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573057#issuecomment-6127663444
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/blocky.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/networking/blocky.nix b/nixos/modules/services/networking/blocky.nix
-index 5bbc17139641..284e6a571093 100644
---- a/nixos/modules/services/networking/blocky.nix
-+++ b/nixos/modules/services/networking/blocky.nix
-@@ -38,6 +38,9 @@ in
-         "network-online.target"
-         "nss-lookup.target"
-       ];
-+      after = [
-+        "network-online.target"
-+      ];
-       before = [
-         "nss-lookup.target"
-       ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573057`
+Commit: `f8f2bc3a8613e466b41c900c754320c92d2b04f0`
