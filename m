@@ -1,42 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esptool: 5.4.0 -> 5.5.0
-Date: Mon, 12 Oct 2026 21:44:45 +0000
-Message-ID: <573394.patch.43a11ef31e20@nixpkgs.nixlore.dev>
-In-Reply-To: <573394@nixpkgs.nixlore.dev>
-References: <573394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libass: 0.17.4 -> 0.17.5
+Date: Mon, 12 Oct 2026 21:45:28 +0000
+Message-ID: <573395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573394/commits/43a11ef31e20b295ff8d53ae787e408bf0c8dd85
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573395
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/espressif/esptool/compare/v5.4.0...v5.5.0
+Bot-based backport to `staging-26.05`, triggered by a label in #534841.
 
-Changelog: https://github.com/espressif/esptool/blob/v5.5.0/CHANGELOG.md
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/es/esptool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/es/esptool/package.nix b/pkgs/by-name/es/esptool/package.nix
-index c060967da07d..3cccb84544f4 100644
---- a/pkgs/by-name/es/esptool/package.nix
-+++ b/pkgs/by-name/es/esptool/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "esptool";
--  version = "5.4.0";
-+  version = "5.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "espressif";
-     repo = "esptool";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oQdRwPQvIqK9m5h1Tah+1ltSHD4KQ4xf1rTXDhxv2+o=";
-+    hash = "sha256-Z+hTFGGFVZWJKBkWbaD2ZIhb1veByWQUs/pfS1o9uck=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/573395
+base-commit: 8e4f61514cdd3790dd84f00057cb94969e83f0ef
