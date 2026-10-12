@@ -1,17 +1,15 @@
-From: "Lilacious" <Lilacious@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble, murmur: 1.5.915 -> 1.5.939
-Date: Mon, 12 Oct 2026 23:31:26 +0000
-Message-ID: <572809.rc4253243251@nixpkgs.nixlore.dev>
-In-Reply-To: <572809.patch.f77130716482@nixpkgs.nixlore.dev>
-References: <572809@nixpkgs.nixlore.dev> <572809.patch.f77130716482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geogram: add riscv64-linux support
+Date: Mon, 12 Oct 2026 23:33:05 +0000
+Message-ID: <572720.merged.1791847985@nixpkgs.nixlore.dev>
+In-Reply-To: <572720@nixpkgs.nixlore.dev>
+References: <572720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572809#discussion_r4253243251
-X-GitHub-Login: Lilacious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572720
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-
-Perhaps this workaround patch can be removed?
+Merged into master as 9390e6505874e94f5162f2334064a274aeeb34f0.
