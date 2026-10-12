@@ -1,17 +1,17 @@
-From: "ZariTen" <ZariTen@users.noreply.github.com>
+From: "sascha8a" <sascha8a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: split desktop app into t3code-desktop and t3code-cli
-Date: Sun, 11 Oct 2026 19:58:10 +0000
-Message-ID: <555814.r5484725205@nixpkgs.nixlore.dev>
-In-Reply-To: <555814@nixpkgs.nixlore.dev>
-References: <555814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxglove-studio: fix update script
+Date: Mon, 12 Oct 2026 13:06:13 +0000
+Message-ID: <555852.r5491196226@nixpkgs.nixlore.dev>
+In-Reply-To: <555852@nixpkgs.nixlore.dev>
+References: <555852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555814#pullrequestreview-5484725205
-X-GitHub-Login: ZariTen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555852#pullrequestreview-5491196226
+X-GitHub-Login: sascha8a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ZariTen <ZariTen@users.noreply.github.com>
+Reviewed-by: sascha8a <sascha8a@users.noreply.github.com>
