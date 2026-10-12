@@ -1,17 +1,19 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-if-email-exists: 0.11.7 -> 0.11.9
-Date: Mon, 12 Oct 2026 13:06:56 +0000
-Message-ID: <573157.rc4248348006@nixpkgs.nixlore.dev>
-In-Reply-To: <573157.patch.7dbdc343d61b@nixpkgs.nixlore.dev>
-References: <573157@nixpkgs.nixlore.dev> <573157.patch.7dbdc343d61b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlmap: 1.10.9 -> 1.10.10
+Date: Mon, 12 Oct 2026 13:06:57 +0000
+Message-ID: <573132.r5491205403@nixpkgs.nixlore.dev>
+In-Reply-To: <573132@nixpkgs.nixlore.dev>
+References: <573132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573157#discussion_r4248348006
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573132#pullrequestreview-5491205403
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/check-if-email-exists/package.nix b/pkgs/by-name/ch/check-if-email-exists/package.nix
+Approved.
 
-release notes say this was relicensed to MIT with 0.11.9
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
