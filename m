@@ -1,122 +1,146 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-fx: 0.3.2 -> 0.4.0, refactor, mark broken for python3.14
-Date: Mon, 12 Oct 2026 16:35:11 +0000
-Message-ID: <573271.patch.ea171a1ce4f8@nixpkgs.nixlore.dev>
-In-Reply-To: <573271@nixpkgs.nixlore.dev>
-References: <573271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkycap: 26.9.6 -> 26.10.8
+Date: Mon, 12 Oct 2026 16:36:01 +0000
+Message-ID: <573197.c6128460683@nixpkgs.nixlore.dev>
+In-Reply-To: <573197@nixpkgs.nixlore.dev>
+References: <573197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573271/commits/ea171a1ce4f8be94d9d6c7864fc31da3f26f147a
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573197#issuecomment-6128460683
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-fx/default.nix      | 35 +++++++++----------
- 1 file changed, 17 insertions(+), 18 deletions(-)
+Hello,
 
-diff --git a/pkgs/development/python-modules/python-fx/default.nix b/pkgs/development/python-modules/python-fx/default.nix
-index 310725fbbf79..8caabfa34612 100644
---- a/pkgs/development/python-modules/python-fx/default.nix
-+++ b/pkgs/development/python-modules/python-fx/default.nix
-@@ -6,7 +6,6 @@
-   buildPythonPackage,
-   click,
-   dacite,
--  decorator,
-   fetchFromGitHub,
-   first,
-   jsonpath-ng,
-@@ -17,49 +16,53 @@
-   pyfiglet,
-   pyperclip,
-   pytestCheckHook,
-+  pyprojectVersionPatchHook,
-+  pythonAtLeast,
-   antlr4,
-   pyyaml,
-   setuptools,
-+  typing-extensions,
-   urwid,
-   parameterized,
-   wcwidth,
-   yamale,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "python-fx";
--  version = "0.3.2";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cielong";
-     repo = "pyfx";
--    tag = "v${version}";
--    hash = "sha256-Q5ihWnoa7nf4EkrY4SgrwjaNvTva4RdW9GRbnbsPXPc=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-a9gKdM6InH0KP0yrDOo6W90ClMVshbVxLjtiG9yiq1s=";
-   };
- 
-   postPatch = ''
-     rm src/pyfx/model/common/jsonpath/*.py # upstream checks in generated files, remove to ensure they were regenerated
-     antlr -Dlanguage=Python3 -visitor src/pyfx/model/common/jsonpath/*.g4
-     rm src/pyfx/model/common/jsonpath/*.{g4,interp,tokens} # no need to install
--
--    # https://github.com/cielong/pyfx/pull/148
--    substituteInPlace src/pyfx/view/common/frame.py \
--      --replace-fail "self.__super.__init__()" "super().__init__()"
-   '';
- 
-+  # the antlr stuff is broken: NameError: name 'JSONPathParser' is not defined
-+  disabled = pythonAtLeast "3.14";
-+
-   pythonRelaxDeps = true;
- 
-   build-system = [ setuptools ];
- 
--  nativeBuildInputs = [ antlr4 ];
-+  nativeBuildInputs = [
-+    antlr4
-+    pyprojectVersionPatchHook
-+  ];
- 
-   dependencies = [
-     antlr4-python3-runtime
-     asciimatics
-     click
-     dacite
--    decorator
-     first
-     jsonpath-ng
-     loguru
-@@ -69,6 +72,7 @@ buildPythonPackage rec {
-     pyfiglet
-     pyperclip
-     pyyaml
-+    typing-extensions
-     urwid
-     wcwidth
-     yamale
-@@ -84,17 +88,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "pyfx" ];
- 
--  disabledTests = [
--    # TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
--    "test_start"
--  ];
--
-   meta = {
-     description = "Module to view JSON in a TUI";
-     homepage = "https://github.com/cielong/pyfx";
--    changelog = "https://github.com/cielong/pyfx/releases/tag/${src.tag}";
-+    changelog = "https://github.com/cielong/pyfx/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "pyfx";
-   };
--}
-+})
+Here's what I have in mind when I have to package such a thing:
+```nix
+{
+  lib,
+  stdenv,
+  rustPlatform,
+  fetchFromForgejo,
+  buildNpmPackage,
+  cargo-tauri,
+  glib-networking,
+  gst_all_1,
+  libayatana-appindicator,
+  libsecret,
+  perl,
+  pkg-config,
+  tinymist,
+  webkitgtk_4_1,
+  wrapGAppsHook4,
+}:
+
+let
+  # from TINYMIST_VERSION in scripts/download-tinymist.sh.
+  # developer says it should work with newer version, but no guarantees.
+  requiredTinymistVersion = "0.15.2";
+in
+assert (builtins.compareVersions requiredTinymistVersion tinymist.version) <= 0;
+
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "inkycap";
+  version = "26.9.6";
+  __structuredAttrs = true;
+
+  src = fetchFromForgejo {
+    domain = "codefloe.com";
+    owner = "InkyCap";
+    repo = "app";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-X4KjRHUDYx0C61gBa5vr9i1u0DOZok1AUTwe6srVhy4=";
+  };
+
+  cargoRoot = "src-tauri";
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) src cargoRoot;
+    hash = "sha256-NHlLURI2O2W28gAWGZd6Hx7lWOXn8LNeoiubReRA5Bo=";
+  };
+  buildAndTestSubdir = "src-tauri";
+
+  nativeBuildInputs = [
+    cargo-tauri.hook
+    pkg-config
+    perl
+    wrapGAppsHook4
+  ];
+
+  buildInputs = [
+    glib-networking
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-bad
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-libav
+    libayatana-appindicator
+    libsecret
+    webkitgtk_4_1
+  ];
+
+  postPatch = ''
+    # Tauri expects sidecars as binaries/<name>-<triple>.
+    # make sure nixpkgs version and package version are synchronized
+    install -Dm755 ${tinymist}/bin/tinymist \
+      "src-tauri/binaries/inkycap-tinymist-${stdenv.hostPlatform.rust.rustcTargetSpec}"
+
+    cp -r ${finalAttrs.finalPackage.passthru.frontend} dist
+
+    # The frontend is already built; drop beforeBuildCommand so the
+    # tauri CLI does not re-run `npm run build`
+    substituteInPlace src-tauri/tauri.conf.json \
+      --replace-fail '"beforeBuildCommand": "npm run build"' "" \
+      --replace-fail '"beforeDevCommand": "npm run dev",' '"beforeDevCommand": "npm run dev"'
+  '';
+
+  passthru.frontend = buildNpmPackage {
+    pname = "inkycap-frontend";
+    inherit (finalAttrs) version src;
+
+    npmDepsHash = "sha256-vXf4W3U5EIzqHRdUkIy1z+0+umMbR1AflQ31pJCo37M=";
+
+    # The npm hook installs with `npm ci --ignore-scripts`, so the
+    # postinstall script (patch-package) never runs. Apply the patches
+    # from patches/ explicitly, before the bundle.
+    preBuild = ''
+      ./node_modules/.bin/patch-package
+    '';
+
+    installPhase = ''
+      runHook preInstall
+      cp -r dist $out
+      runHook postInstall
+    '';
+
+    meta = {
+      inherit (finalAttrs.meta)
+        changelog
+        homepage
+        license
+        maintainers
+        ;
+      description = "Frontend assets for InkyCap";
+    };
+  };
+
+  doCheck = false;
+
+  meta = {
+    changelog = "https://codefloe.com/InkyCap/app/releases/tag/v${finalAttrs.version}";
+    homepage = "http://inkycap.org/";
+    license = lib.licenses.liliq-p-11;
+    maintainers = with lib.maintainers; [ luker ];
+    description = "Personal knowledge management (PKM) tool that uses Typst markup";
+    longDescription = ''
+      InkyCap is a personal knowledge management tool that helps you explore
+      ideas and write. Tailored for academic workflows, research, writing,
+      task and date awareness; InkyCap provides flexible ways to organize
+      your information.
+    '';
+    platforms = lib.platforms.linux;
+    mainProgram = "inkycap";
+  };
+})
+```
+The idea is to avoid `rec` and `let...in` statements to facilitate the overriding.
