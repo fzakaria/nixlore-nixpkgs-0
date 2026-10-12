@@ -1,15 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mstore: 0.3.0 -> 0.4.0
-Date: Mon, 12 Oct 2026 12:50:10 +0000
-Message-ID: <570361.merged.1791809410@nixpkgs.nixlore.dev>
-In-Reply-To: <570361@nixpkgs.nixlore.dev>
-References: <570361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlever: 0.5.48 -> 0.6.0
+Date: Mon, 12 Oct 2026 14:20:20 +0000
+Message-ID: <570461.r5492072149@nixpkgs.nixlore.dev>
+In-Reply-To: <570461@nixpkgs.nixlore.dev>
+References: <570461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570361
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570461#pullrequestreview-5492072149
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33014544090968858693c3206b2e332cabd5b5c5.
+Approved.
+
+Update looks good to me.
+
+@eljamm , did you try to use  `opentelemetry-cpp` or `nlohmann-json` from Nixpkgs instead of packaging them in this recipe ?
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
