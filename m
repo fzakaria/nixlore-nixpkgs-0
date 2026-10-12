@@ -1,66 +1,68 @@
-From: "archandanime" <archandanime@users.noreply.github.com>
+From: "archandanime" <36922812+archandanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/vaultwarden: handle backup errors and empty attachment globs
-Date: Mon, 12 Oct 2026 06:00:59 +0000
-Message-ID: <573075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vaultwarden: handle backup errors and empty attachment globs
+Date: Mon, 12 Oct 2026 06:01:00 +0000
+Message-ID: <573075.patch.f20fed2fd0a4@nixpkgs.nixlore.dev>
+In-Reply-To: <573075@nixpkgs.nixlore.dev>
+References: <573075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573075/commits/f20fed2fd0a462171c4450184f58a7277ea9ffe9
 X-GitHub-Login: archandanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently in `nixos/modules/services/security/vaultwarden/backup.sh`, there are a few issues:
+The Vaultwarden backup script previously ignored the exit code of
+sqlite3, causing failed database backups to exit 0 and falsely report
+success to systemd if subsequent file copies succeeded.
 
-1. **Silent database backup failure:** `backup.sh` does not check the exit code of `sqlite3 .backup`. If sqlite3 fails (e.g., database locked, corrupted DB, or out of disk space), the script ignores the error and continues copying other files. If `cp` succeeds, the whole script exits with `0`, making systemd report that the backup was successful even though the password database was never backed up.
+Additionally, when no non-database files existed in $DATA_FOLDER, the
+!(db.*) glob expanded literally because nullglob was unset, causing
+cp to fail with an error on minimal vaults.
 
-2. **Crash on vaults without attachments or extra files:** `shopt -s extglob` is enabled, but `nullglob` is not. On a minimal vault where only `db.sqlite3` exists (no attachments, icons, or extra files yet), `!(db.*)` doesn't match anything and expands to the literal string `!(db.*)`. This causes `cp` to crash with:
-
-```text
-cp: cannot stat '.../!(db.*)': No such file or directory
-```
-
-3. **Check order:** `if [[ -f "$DATA_FOLDER"/db.sqlite3 ]]` runs before checking `if [ ! -d "$DATA_FOLDER" ]`. We should check if the directory exists first before checking files inside it.
-
-**Changes:**
-
-- Add an explicit check for `sqlite3 .backup` to print an error and exit with `1` if the database backup fails
-- Enable `nullglob` and use an array (`extra_files=("$DATA_FOLDER"/!(db.*))`) to copy files only when non-database files actually exist
-- Move the `$DATA_FOLDER` existence check before attempting to read files inside it
-
-**Testing:**
-
-I tested the changes against 4 cases:
-
-1. **Normal vault (database + attachments):**
-   - Database backed up cleanly, attachments copied. Exit code: `0`
-2. **Minimal vault (only `db.sqlite3`, no attachments):**
-   - Database backed up, skips `cp` cleanly without the old `cannot stat` error. Exit code: `0`
-3. **Corrupted / failing SQLite database:**
-   - Properly catches the failure, logs the error, and exits with `1` (previously exited `0`)
-4. **First launch (`$DATA_FOLDER` does not exist yet):**
-   - Exits `0` with the notice message as expected
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
+- Abort with exit 1 if sqlite3 .backup fails
+- Enable nullglob and check matching files before running cp
+- Reorder the $DATA_FOLDER existence check before reading files
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573075
-base-commit: d4f25161491708853942360d00bf0d39c599321e
+ .../services/security/vaultwarden/backup.sh   | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/security/vaultwarden/backup.sh b/nixos/modules/services/security/vaultwarden/backup.sh
+index 0c1cd3aa544f..357c015ec93d 100644
+--- a/nixos/modules/services/security/vaultwarden/backup.sh
++++ b/nixos/modules/services/security/vaultwarden/backup.sh
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env bash
+ 
+-# Allow use of !() when copying to not copy certain files
+-shopt -s extglob
++# Allow use of !() and ensure unmatched globs expand to empty
++shopt -s extglob nullglob
+ 
+ # Based on: https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+ if [ ! -d "$BACKUP_FOLDER" ]; then
+@@ -9,13 +9,19 @@ if [ ! -d "$BACKUP_FOLDER" ]; then
+   exit 1
+ fi
+ 
+-if [[ -f "$DATA_FOLDER"/db.sqlite3 ]]; then
+-  sqlite3 "$DATA_FOLDER"/db.sqlite3 ".backup '$BACKUP_FOLDER/db.sqlite3'"
+-fi
+-
+ if [ ! -d "$DATA_FOLDER" ]; then
+   echo "No data folder (yet). This will happen on first launch if backup is triggered before vaultwarden has started."
+   exit 0
+ fi
+ 
+-cp -r "$DATA_FOLDER"/!(db.*) "$BACKUP_FOLDER"/
++if [[ -f "$DATA_FOLDER"/db.sqlite3 ]]; then
++  if ! sqlite3 "$DATA_FOLDER"/db.sqlite3 ".backup '$BACKUP_FOLDER/db.sqlite3'"; then
++    echo "Failed to backup Vaultwarden SQLite database" >&2
++    exit 1
++  fi
++fi
++
++extra_files=("$DATA_FOLDER"/!(db.*))
++if [ ${#extra_files[@]} -gt 0 ]; then
++  cp -r "${extra_files[@]}" "$BACKUP_FOLDER"/
++fi
