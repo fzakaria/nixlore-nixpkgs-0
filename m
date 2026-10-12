@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davinci-resolve: 21.1 -> 21.1.1
-Date: Mon, 12 Oct 2026 13:11:32 +0000
-Message-ID: <573190.patch.134e02770b7d@nixpkgs.nixlore.dev>
-In-Reply-To: <573190@nixpkgs.nixlore.dev>
-References: <573190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/linkding: use uwsgi from package
+Date: Mon, 12 Oct 2026 13:13:05 +0000
+Message-ID: <573191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573190/commits/134e02770b7d23bcb1a7dcd763580e5d75a8b4e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573191
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/davinci-resolve/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Prevents a possible runtime crash when cfg.package is overridden
 
-diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
-index 597c9de405b9..c331aad41da5 100644
---- a/pkgs/by-name/da/davinci-resolve/package.nix
-+++ b/pkgs/by-name/da/davinci-resolve/package.nix
-@@ -56,7 +56,7 @@ let
-   davinci = (
-     stdenv.mkDerivation rec {
-       pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
--      version = "21.1";
-+      version = "21.1.1";
- 
-       nativeBuildInputs = [
-         appimageTools.appimage-exec
-@@ -78,9 +78,9 @@ let
-             outputHashAlgo = "sha256";
-             outputHash =
-               if studioVariant then
--                "sha256-P+zu8/OuFcDcIkwV3UMq0qg9U2JEGRkKDP+VLQesZjw="
-+                "sha256-rURkNmPzRjeD2aadEpZE9h/uQfsmVm43sJTJVODqP30="
-               else
--                "sha256-+3SB32EHpH9/0hM3h8CrO6f7V4ZAmxUFh3P8m6QDeO0=";
-+                "sha256-hU27MRgjuBv201uR4tdI1P4ay8dCKyhNBtxwZ9CajJM=";
- 
-             impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573191
+base-commit: b726e07b6797dcf1528adec3d5498f7ebf4c6faf
