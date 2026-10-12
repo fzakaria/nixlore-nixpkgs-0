@@ -1,26 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] rustplatform.cargoSetupHook: force common system libs
-Date: Mon, 12 Oct 2026 15:11:07 +0000
-Message-ID: <537108.r5492650416@nixpkgs.nixlore.dev>
-In-Reply-To: <537108@nixpkgs.nixlore.dev>
-References: <537108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
+Date: Mon, 12 Oct 2026 15:41:04 +0000
+Message-ID: <537215.c6127566533@nixpkgs.nixlore.dev>
+In-Reply-To: <537215@nixpkgs.nixlore.dev>
+References: <537215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#pullrequestreview-5492650416
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-6127566533
+X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Heads-up: 79a0b28 dropped `libseccomp` and `libcap_ng`, but the .deb still ships `resources/virtiofsd`, which links against both, so `autoPatchelfHook` fails:
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+    auto-patchelf could not satisfy dependency libseccomp.so.2 wanted by .../resources/virtiofsd
+    auto-patchelf could not satisfy dependency libcap-ng.so.0 wanted by .../resources/virtiofsd
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Adding them back to the args and `buildInputs` fixes it. With that, 2.31226.1 also builds and runs fine with just the version/hash bump (x86_64).
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Found and drafted with help from Claude Code (Opus 5.5).
