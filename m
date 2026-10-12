@@ -1,102 +1,52 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_26: fix build with libuv 1.53
-Date: Mon, 12 Oct 2026 13:14:30 +0000
-Message-ID: <573193.patch.86905ff50e01@nixpkgs.nixlore.dev>
-In-Reply-To: <573193@nixpkgs.nixlore.dev>
-References: <573193@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_home-assistant-custom-components.openai-tts:_3.10.2?= =?utf-8?q?_->_3.11,_use_gith=E2=80=A6?=
+Date: Mon, 12 Oct 2026 13:17:14 +0000
+Message-ID: <573194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573193/commits/86905ff50e011eb39250012967fab9afc3567f7b
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573194
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../web/nodejs/fix-libuv-1.53-support.patch   | 62 +++++++++++++++++++
- pkgs/development/web/nodejs/v26.nix           |  3 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/web/nodejs/fix-libuv-1.53-support.patch
+…ub releases for update script
 
-diff --git a/pkgs/development/web/nodejs/fix-libuv-1.53-support.patch b/pkgs/development/web/nodejs/fix-libuv-1.53-support.patch
-new file mode 100644
-index 000000000000..b446b11fbe81
---- /dev/null
-+++ b/pkgs/development/web/nodejs/fix-libuv-1.53-support.patch
-@@ -0,0 +1,62 @@
-+Extracted from https://github.com/nodejs/node/pull/66282
-+
-+diff --git a/src/node_sockaddr.cc b/src/node_sockaddr.cc
-+index 3f903f548e17..7c2285de32dd 100644
-+--- a/src/node_sockaddr.cc
-++++ b/src/node_sockaddr.cc
-+@@ -1046,8 +1046,8 @@ bool SocketAddressBlockListWrap::FastCheckString(
-+   // FastOneByteString is not NUL-terminated. Copy onto the stack
-+   // before any other work: a GC would invalidate `address`.
-+   //
-+-  // uv_ip6_addr only needs the address part (≤39 chars) plus an
-+-  // optional %zone. A zone longer than UV_IF_NAMESIZE is unknown
-++  // uv_ip6_addr only needs the address part (< INET6_ADDRSTRLEN chars)
-++  // plus an optional %zone. A zone longer than UV_IF_NAMESIZE is unknown
-+   // (scope_id 0), same as omitting it. Keep that behavior when the
-+   // full string does not fit so Fast API and CheckString agree.
-+   constexpr size_t kMax = INET6_ADDRSTRLEN + UV_IF_NAMESIZE;
-+@@ -1058,14 +1058,14 @@ bool SocketAddressBlockListWrap::FastCheckString(
-+   } else if (family == AF_INET6) {
-+     // uv_ip4_addr rejects %zone. Only IPv6 may drop an overlong zone
-+     // (unknown zone → scope_id 0, same as uv_ip6_addr).
-+-    // uv_ip6_addr copies the address part into a 40-byte buffer
-+-    // (39 chars + NUL). A 40+ char prefix (mixed notation) is
-+-    // truncated and fails inet_pton — do not keep the full prefix.
-++    // uv_ip6_addr copies the address part into an INET6_ADDRSTRLEN
-++    // buffer and truncates a longer one to INET6_ADDRSTRLEN - 1 chars
-++    // before inet_pton. Do the same so both paths parse the same prefix.
-+     const char* percent =
-+         static_cast<const char*>(memchr(address.data, '%', address.length));
-+     if (percent == nullptr) return false;
-+-    const size_t addr_len = static_cast<size_t>(percent - address.data);
-+-    if (addr_len >= 40) return false;
-++    size_t addr_len = static_cast<size_t>(percent - address.data);
-++    if (addr_len >= INET6_ADDRSTRLEN) addr_len = INET6_ADDRSTRLEN - 1;
-+     memcpy(buf, address.data, addr_len);
-+     buf[addr_len] = '\0';
-+   } else {
-+diff --git a/test/parallel/test-blocklist.js b/test/parallel/test-blocklist.js
-+index b0fe4303bfb2..c548917b1c77 100644
-+--- a/test/parallel/test-blocklist.js
-++++ b/test/parallel/test-blocklist.js
-+@@ -883,12 +883,17 @@ const util = require('util');
-+   blockList.addAddress('1.1.1.1');
-+   assert.strictEqual(blockList.check(`1.1.1.1%${'z'.repeat(200)}`), false);
-+ 
-+-  // Mixed-notation IPv6 is 45 chars. uv_ip6_addr truncates the
-+-  // address part to 39 when a zone is present, so this is a miss.
-++  // Mixed-notation IPv6 is 45 chars. uv_ip6_addr keeps up to
-++  // INET6_ADDRSTRLEN - 1 chars of the address part when a zone is
-++  // present, so this is a hit on libuv 1.53+.
-+   const mixed = 'ffff:ffff:ffff:ffff:ffff:ffff:255.255.255.255';
-+   blockList.addAddress(mixed, 'ipv6');
-+   assert.strictEqual(blockList.check(mixed, 'ipv6'), true);
-+-  assert.strictEqual(blockList.check(`${mixed}%${'z'.repeat(200)}`, 'ipv6'), false);
-++  const isModernLibuv = ((versionString) => {
-++    const [major, minor] = versionString.split('.', 2).map(Number);
-++    return major >= 1 && minor >= 53;
-++  })(process.versions.uv);
-++  assert.strictEqual(blockList.check(`${mixed}%${'z'.repeat(200)}`, 'ipv6'), isModernLibuv);
-+ }
-+ 
-+ // check() family parameter is case-insensitive.
-diff --git a/pkgs/development/web/nodejs/v26.nix b/pkgs/development/web/nodejs/v26.nix
-index fde53e108b69..a9d83fe617b0 100644
---- a/pkgs/development/web/nodejs/v26.nix
-+++ b/pkgs/development/web/nodejs/v26.nix
-@@ -50,6 +50,9 @@ buildNodejs {
- 
-       # https://github.com/NixOS/nixpkgs/issues/568974
-       ./memcpy-climits.patch
-+
-+      # TODO: remove once support for libuv 1.53+ has landed upstream
-+      ./fix-libuv-1.53-support.patch
-     ]
-     ++ gypPatches;
- }
+Diff: https://github.com/sfortis/openai_tts/compare/v3.10.2...v3.11
+Changelog: https://github.com/sfortis/openai_tts/releases/tag/v3.11
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573194
+base-commit: 2f0f88bf1a68cf94fe89cca5c1e501883bdcf046
