@@ -1,17 +1,19 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/jellystat: init module
-Date: Mon, 12 Oct 2026 12:47:45 +0000
-Message-ID: <552946.c6124565036@nixpkgs.nixlore.dev>
-In-Reply-To: <552946@nixpkgs.nixlore.dev>
-References: <552946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimp2: drop
+Date: Mon, 12 Oct 2026 18:04:32 +0000
+Message-ID: <552743.r5494395670@nixpkgs.nixlore.dev>
+In-Reply-To: <552743@nixpkgs.nixlore.dev>
+References: <552743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552946#issuecomment-6124565036
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552743#pullrequestreview-5494395670
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nit: tick the `Module addition` checkbox in the PR body 👍
+Approved.
 
-I completely forgot about those, I converted it from a draft and completely slipped my mind LOL, thanks for the reminder
+Changes look fine, thanks for the multiple rebases!
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
