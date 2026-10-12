@@ -1,32 +1,30 @@
-From: "AlexAntonik" <antonikavv@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] complete-alias: fix license
-Date: Mon, 12 Oct 2026 18:28:20 +0000
-Message-ID: <573306.patch.0b9dd01a7e69@nixpkgs.nixlore.dev>
-In-Reply-To: <573306@nixpkgs.nixlore.dev>
-References: <573306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliproxyapi: 8.0.8 -> 8.0.25
+Date: Mon, 12 Oct 2026 18:30:51 +0000
+Message-ID: <573168.c6130230803@nixpkgs.nixlore.dev>
+In-Reply-To: <573168@nixpkgs.nixlore.dev>
+References: <573168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573306/commits/0b9dd01a7e695242a63d4c2312a90985dc0121d4
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573168#issuecomment-6130230803
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: AlexAntonik <antonikavv@gmail.com>
----
- pkgs/by-name/co/complete-alias/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@ap-1 wants to merge this PR.
 
-diff --git a/pkgs/by-name/co/complete-alias/package.nix b/pkgs/by-name/co/complete-alias/package.nix
-index 6d29ebdf58da..da3a44299f9f 100644
---- a/pkgs/by-name/co/complete-alias/package.nix
-+++ b/pkgs/by-name/co/complete-alias/package.nix
-@@ -38,7 +38,7 @@ stdenvNoCC.mkDerivation rec {
-   meta = {
-     description = "Automagical shell alias completion";
-     homepage = "https://github.com/cykerway/complete-alias";
--    license = lib.licenses.lgpl3Only;
-+    license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ tuxinaut ];
-     mainProgram = "complete_alias";
-   };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ap-1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ap-1 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
