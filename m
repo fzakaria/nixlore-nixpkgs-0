@@ -1,16 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upsun: 5.11.1 -> 5.13.0
-Date: Mon, 12 Oct 2026 14:40:45 +0000
-Message-ID: <571965.c6126505985@nixpkgs.nixlore.dev>
-In-Reply-To: <571965@nixpkgs.nixlore.dev>
-References: <571965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjpeg: fix CVE-2026-6192
+Date: Mon, 12 Oct 2026 15:20:00 +0000
+Message-ID: <571874.rc4249646090@nixpkgs.nixlore.dev>
+In-Reply-To: <571874.rc4247308490@nixpkgs.nixlore.dev>
+References: <571874@nixpkgs.nixlore.dev> <571874.rc4247308490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571965#issuecomment-6126505985
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571874#discussion_r4249646090
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #573223
+> diff --git a/pkgs/by-name/op/openjpeg/package.nix b/pkgs/by-name/op/openjpeg/package.nix
+> @@ -49,6 +49,14 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-HSXGdpHUbwlYy5a+zKpcLo2d+b507Qf5nsaMghVBlZ8=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch2 {
+> +      name = "CVE-2026-6192.patch";
+> +      url = "https://patch-diff.githubusercontent.com/raw/uclouvain/openjpeg/pull/1621.patch";
+
+Thank you!
