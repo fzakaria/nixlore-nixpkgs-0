@@ -1,61 +1,35 @@
-From: "yangkx1024" <yangkx1024@users.noreply.github.com>
+From: "Kexuan Yang" <kexuan.yang@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mulu: init at 1.2.4
-Date: Mon, 12 Oct 2026 03:08:22 +0000
-Message-ID: <573052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add yangkx1024
+Date: Mon, 12 Oct 2026 03:08:23 +0000
+Message-ID: <573052.patch.0dfd30ba81af@nixpkgs.nixlore.dev>
+In-Reply-To: <573052@nixpkgs.nixlore.dev>
+References: <573052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573052/commits/0dfd30ba81afe691378034fd3999cc218292ff0e
 X-GitHub-Login: yangkx1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mulu is a lightweight MTP client for browsing, importing and exporting files on Android phones and cameras, built with GPUI and mtp-rs.
-
-Homepage: https://github.com/yangkx1024/mulu
-
-I'm the upstream author and will maintain the package.
-
-Notes:
-- The `updater` cargo feature (in-app GitHub release check) is disabled. Updates come through nixpkgs.
-- `doCheck = false` because upstream has no test suite. The check phase only rebuilt the crate graph.
-- GPUI dlopens Vulkan, EGL and wayland-client at runtime, so they are added to the rpath in `postFixup`. This follows `zed-editor`.
-- Accessing a phone requires udev rules granting the user access to MTP devices, e.g. `services.udev.packages = [ pkgs.libmtp ];`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Drafted with Claude Code (Claude Opus 5.5); reviewed, built and tested by me on NixOS (x86_64-linux, Wayland and X11).
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Kexuan Yang <kexuan.yang@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573052
-base-commit: bd32d225171657e764c052a7c09f91679c4d0195
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ff3b66bfbf2e..d00bf7a15d21 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -32223,6 +32223,11 @@
+     github = "yanganto";
+     githubId = 10803111;
+   };
++  yangkx1024 = {
++    github = "yangkx1024";
++    githubId = 8359081;
++    name = "Kexuan Yang";
++  };
+   yannham = {
+     github = "yannham";
+     githubId = 6530104;
