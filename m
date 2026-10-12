@@ -1,32 +1,46 @@
-From: "Jack Boykin" <jtboykin.jb@gmail.com>
+From: "archandanime" <archandanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_testing: 7.3-rc6 -> 7.3-rc7
-Date: Mon, 12 Oct 2026 03:58:38 +0000
-Message-ID: <573061.patch.063d86cd204c@nixpkgs.nixlore.dev>
-In-Reply-To: <573061@nixpkgs.nixlore.dev>
-References: <573061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nixos-install: quote tmpdir in cleanup trap
+Date: Mon, 12 Oct 2026 03:59:44 +0000
+Message-ID: <573062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573061/commits/063d86cd204c11627b101b5991b6a1f364a4bff5
-X-GitHub-Login: jackboykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573062
+X-GitHub-Login: archandanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In `nixos-install.sh`:
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 4d2fed9dbe0b..01dbc269ed93 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "7.3-rc6",
--        "hash": "sha256:0ry76lwn873ks2a547ba95ydmx566n2dql0ij6k0y9vb7dkhcpfz",
-+        "version": "7.3-rc7",
-+        "hash": "sha256:119ld4v32ydw63yj5jd15i9gmh3h3lbz3mvdrfnz9m6szyzsbm3g",
-         "lts": false
-     },
-     "6.1": {
+```bash
+tmpdir="$(mktemp -d -p "$mountPoint")"
+trap 'rm -rf $tmpdir' EXIT
+```
+
+If `$mountPoint` has a space in its path (e.g., `/mnt/nixos install`), bash splits `$tmpdir` into separate words when running `rm -rf`. This can cause `rm -rf` to delete the wrong files or directories when the script exits, which risks accidental data loss.
+
+**Changes:** Quoting `"$tmpdir"` makes sure paths with spaces are handled safely.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573062
+base-commit: 5c802b29c5cd56bc6e6bf1c3a6321c6cef4073b2
