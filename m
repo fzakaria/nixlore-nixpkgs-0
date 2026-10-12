@@ -1,43 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soundcraft: 0.5.0 -> 0.6.1
-Date: Mon, 12 Oct 2026 19:10:06 +0000
-Message-ID: <573319.patch.0151e4956cfd@nixpkgs.nixlore.dev>
-In-Reply-To: <573319@nixpkgs.nixlore.dev>
-References: <573319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] depr: init at 0.1.0
+Date: Mon, 12 Oct 2026 19:11:28 +0000
+Message-ID: <573141.c6130877826@nixpkgs.nixlore.dev>
+In-Reply-To: <573141@nixpkgs.nixlore.dev>
+References: <573141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573319/commits/0151e4956cfdb908d242504ccc0bdbda528fee7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573141#issuecomment-6130877826
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soundcraft/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/soundcraft/package.nix b/pkgs/by-name/so/soundcraft/package.nix
-index cba6f671aaeb..5f6fcb93c4f5 100644
---- a/pkgs/by-name/so/soundcraft/package.nix
-+++ b/pkgs/by-name/so/soundcraft/package.nix
-@@ -23,17 +23,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "soundcraft";
--  version = "0.5.0";
-+  version = "0.6.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "storytold";
-     repo = "soundcraft";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rOFqnKmhbokRZQObNGBQOeqeXT6sZwO623G/7oUPJGk=";
-+    hash = "sha256-VC9DzuzajyGr82cEKPpgc0rezU9lJdaGNKd+foazRU8=";
-   };
- 
--  cargoHash = "sha256-4zY/R2IJ8lpSrEx6+7cEtdsrjgPhyzwngbMoRk5yErk=";
-+  cargoHash = "sha256-qaY9GeH26onJoYfJC1bCBu3q3Xmc5JV2SsK8xSqbLzE=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573141`
+Commit: `c7816e99e28ee25b8e69080d0a71be3e065a090a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- depr
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- depr
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- depr
