@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rassumfrassum: 0.3.4 -> 0.3.5
-Date: Mon, 12 Oct 2026 04:50:00 +0000
-Message-ID: <573072.patch.7778087ae40b@nixpkgs.nixlore.dev>
-In-Reply-To: <573072@nixpkgs.nixlore.dev>
-References: <573072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.25.0 -> 0.25.1
+Date: Mon, 12 Oct 2026 04:51:50 +0000
+Message-ID: <573056.merged.1791780710@nixpkgs.nixlore.dev>
+In-Reply-To: <573056@nixpkgs.nixlore.dev>
+References: <573056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573072/commits/7778087ae40be2815445ba5a78142cba15cf8d28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573056
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rassumfrassum/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ra/rassumfrassum/package.nix b/pkgs/by-name/ra/rassumfrassum/package.nix
-index 88a5fa2ecc66..8fbf9f66f34f 100644
---- a/pkgs/by-name/ra/rassumfrassum/package.nix
-+++ b/pkgs/by-name/ra/rassumfrassum/package.nix
-@@ -9,7 +9,7 @@
- }:
- 
- let
--  version = "0.3.4";
-+  version = "0.3.5";
- in
- python3Packages.buildPythonApplication {
-   pname = "rassumfrassum";
-@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication {
-     owner = "joaotavora";
-     repo = "rassumfrassum";
-     tag = "v${version}";
--    hash = "sha256-q8Pv+E+UejK3z5xCw44Gji2xJ01uIo18qS5LHpLc5HE=";
-+    hash = "sha256-O9maAqmlj941aT7Y4rQ8Mwcgf9MCtffrH+rnzz1hBhY=";
-   };
- 
-   postPatch = ''
+Merged into master as d45eec03e550479c7712f35c8efe3f251309b01b.
