@@ -1,28 +1,29 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "Johan Herland" <johan@herland.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Cloudquery plugins architecture
-Date: Mon, 12 Oct 2026 09:28:14 +0000
-Message-ID: <573125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudquery: implement scalable plugin architecture with bundled plugins support
+Date: Mon, 12 Oct 2026 09:28:15 +0000
+Message-ID: <573125.patch.37f53dcfa006@nixpkgs.nixlore.dev>
+In-Reply-To: <573125@nixpkgs.nixlore.dev>
+References: <573125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573125/commits/37f53dcfa00675c338361ca2a9cf68ca2b138e41
 X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a framework for CloudQuery plugins, building them in nixpkgs, as well as preparing an environment where `cloudquery` can access the plugins at runtime.
-
-Documentation is included, both on how to build with existing plugins, and how to add new plugins to nixpkgs.
+Implement a complete plugin system for CloudQuery similar to Packer and Terraform
+providers, including:
 
 Architecture:
-- Separate `fetchOfficialPlugin` and `buildOfficialPlugin` functions
-- Plugin registry pattern with `sources.nix` and `destinations.nix`
-- Plugin namespace exposed via `cloudquery.plugins.sources`/`destinations`
-- `lib.extendMkDerivation` pattern for consistent plugin builds
+- Separate fetchOfficialPlugin and buildOfficialPlugin functions
+- Plugin registry pattern with sources.nix and destinations.nix
+- Plugin namespace exposed via cloudquery.plugins.sources/destinations
+- lib.extendMkDerivation pattern for consistent plugin builds
 
 Features:
-- `withPlugins` function to bundle plugins with `cloudquery` binary
-- `NIX_CQ_PLUGINS` environment variable for plugin discovery
+- withPlugins function to bundle plugins with cloudquery binary
+- NIX_CQ_PLUGINS environment variable for plugin discovery
 - Passthru validation test to verify config validation with bundled plugins
 - Documentation on writing configurations with environment variables
 
@@ -31,50 +32,667 @@ Plugins:
 - PostgreSQL destination plugin (v8.8.8)
 
 Configuration:
-- Plugins referenced via `${NIX_CQ_PLUGINS}/cloudquery-{type}-{name}` format
+- Plugins referenced via ${NIX_CQ_PLUGINS}/cloudquery-{type}-{name} format
 - Example configs with both source and destination specifications
 - Validation test that confirms config loading and plugin discovery
 
 Testing:
 - All individual plugins build successfully
-- `withPlugins` wrapper builds and sets environment correctly
-- `validate-config` test passes with bundled plugins
+- withPlugins wrapper builds and sets environment correctly
+- validate-config test passes with bundled plugins
 - Configuration examples validated in tests
 
 Assisted-by: Claude Haiku 4.5 <noreply@anthropic.com>
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573125
-base-commit: efb16cc13b54f12633e466fb15615d5073c483dc
+ pkgs/by-name/cl/cloudquery/README.md          | 301 ++++++++++++++++++
+ pkgs/by-name/cl/cloudquery/package.nix        | 253 ++++++++++++---
+ .../cl/cloudquery/plugins/destinations.nix    |  23 ++
+ .../by-name/cl/cloudquery/plugins/sources.nix |  26 ++
+ 4 files changed, 562 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/cl/cloudquery/README.md
+ create mode 100644 pkgs/by-name/cl/cloudquery/plugins/destinations.nix
+ create mode 100644 pkgs/by-name/cl/cloudquery/plugins/sources.nix
+
+diff --git a/pkgs/by-name/cl/cloudquery/README.md b/pkgs/by-name/cl/cloudquery/README.md
+new file mode 100644
+index 000000000000..bc690a268df9
+--- /dev/null
++++ b/pkgs/by-name/cl/cloudquery/README.md
+@@ -0,0 +1,301 @@
++# CloudQuery Plugin Architecture
++
++This directory implements a scalable plugin system for CloudQuery similar to Packer and Terraform providers. The architecture makes it easy to add, maintain, and version CloudQuery plugins independently while providing convenient bundling via the `withPlugins` function.
++
++## Directory Structure
++
++```
++cloudquery/
++├── package.nix             # Main CLI package with plugin builders and withPlugins function
++├── plugins/
++│   ├── sources.nix         # Registry of all source plugins
++│   └── destinations.nix    # Registry of all destination plugins
++└── README.md               # This file
++```
++
++## Architecture Overview
++
++### Core Components
++
++The plugin system is built on three main components:
++
++1. **fetchOfficialPlugin**: A wrapper around `fetchFromGitHub` that automatically resolves to the CloudQuery repository
++2. **buildOfficialPlugin**: A `lib.extendMkDerivation` builder that handles standard plugin builds
++3. **Plugin Registries**: Two separate registries (`sources.nix`, `destinations.nix`) that declare all available plugins
++
++### Plugin Builder
++
++The `buildOfficialPlugin` function is a reusable builder that handles:
++
++- Standard Go module building
++- Source fetching from GitHub
++- Plugin naming conventions (`cloudquery-{type}-{name}`)
++- Binary renaming and cleanup
++- Common metadata
++
++**Example plugin definition:**
++
++```nix
++buildOfficialPlugin (fa: {
++  pluginType = "source"; # or "destination"
++  pluginName = "aws"; # from upstream
++  version = "1.2.3"; # from upstream
++  src = fetchOfficialPlugin {
++    inherit (fa) pluginType pluginName version;
++    hash = "sha256-...";
++  };
++  vendorHash = "sha256-...";
++  doCheck = false; # most plugins skip tests because they require network access or external services.
++})
++```
++
++### Plugin Registries
++
++Plugins are organized in two registries based on type:
++
++**Source Plugins (`plugins/sources.nix`)** - Fetch data from external sources, for example:
++
++```nix
++{
++  aws = buildOfficialPlugin (fa: {
++    pluginType = "source";
++    pluginName = "aws";
++    version = "1.2.3";
++    src = fetchOfficialPlugin {
++      inherit (fa) pluginType pluginName version;
++      hash = "sha256-...";
++    };
++    vendorHash = "sha256-...";
++    doCheck = false;
++  });
++}
++```
++
++**Destination Plugins (`plugins/destinations.nix`)** - Write data to external destinations, for example:
++
++```nix
++{
++  postgresql = buildOfficialPlugin (fa: {
++    pluginType = "destination";
++    pluginName = "postgresql";
++    version = "4.5.6";
++    src = fetchOfficialPlugin {
++      inherit (fa) pluginType pluginName version;
++      hash = "sha256-...";
++    };
++    vendorHash = "sha256-...";
++    doCheck = false;
++  });
++}
++```
++
++## Usage
++
++### Building the CloudQuery CLI
++
++```bash
++nix build .#cloudquery
++```
++
++### Building Individual Plugins
++
++```bash
++nix build .#cloudquery.plugins.sources.aws
++nix build .#cloudquery.plugins.destinations.postgresql
++```
++
++### Using withPlugins to Bundle CloudQuery with Plugins
++
++The `cloudquery.withPlugins` function creates a wrapped CloudQuery binary with plugins automatically available via the `NIX_CQ_PLUGINS` environment variable:
++
++```nix
++pkgs.cloudquery.withPlugins [
++  pkgs.cloudquery.plugins.sources.aws
++  pkgs.cloudquery.plugins.destinations.postgresql
++]
++```
++
++**In NixOS Configuration:**
++
++```nix
++{
++  environment.systemPackages = [
++    (pkgs.cloudquery.withPlugins [
++      pkgs.cloudquery.plugins.sources.aws
++      pkgs.cloudquery.plugins.destinations.postgresql
++    ])
++  ];
++}
++```
++
++**In a Development Shell:**
++
++```nix
++# shell.nix
++{
++  pkgs ? import <nixpkgs> { },
++}:
++
++pkgs.mkShell {
++  buildInputs = [
++    (pkgs.cloudquery.withPlugins [
++      pkgs.cloudquery.plugins.sources.aws
++      pkgs.cloudquery.plugins.destinations.postgresql
++    ])
++  ];
++}
++```
++
++#### How withPlugins Works
++
++The `withPlugins` function:
++1. Takes a list of plugin derivations
++2. Creates a symlink tree combining all plugins in a single directory
++3. Wraps the cloudquery binary with the `NIX_CQ_PLUGINS` environment variable pointing to this directory
++4. This variable needs to be interpolated into the plugin path in the corresponding config, so `cloudquery` can find the executable when it runs
++
++This is useful when you want a pre-configured CloudQuery environment with specific plugins without having to manage multiple packages.
++
++## Writing CloudQuery Configurations
++
++When using `cloudquery.withPlugins`, your configuration files must reference bundled plugins using `registry: local` as well as a path that starts with the `${NIX_CQ_PLUGINS}` environment variable.
++This variable is automatically set by the wrapper to point to the directory containing the bundled plugins.
++
++### Plugin Path Format
++
++Plugin paths must follow this format:
++
++```yaml
++path: "${NIX_CQ_PLUGINS}/cloudquery-{type}-{name}"
++registry: local
++```
++
++Where:
++- `{type}` is either `source` or `destination`
++- `{name}` is the plugin name (e.g., `aws`, `postgresql`)
++
++### Example Configuration
++
++Here's a complete CloudQuery configuration that sources data from AWS and writes to PostgreSQL:
++
++```yaml
++# Source: AWS
++kind: source
++spec:
++  name: aws
++  path: "${NIX_CQ_PLUGINS}/cloudquery-source-aws"
++  registry: local
++  spec:
++    # AWS-specific options
++    regions: ["us-east-1", "us-west-2"]
++  tables: ["aws_ec2_instances", "aws_s3_buckets"]
++  destinations: ["postgresql"]
++
++# Destination: PostgreSQL
++kind: destination
++spec:
++  name: postgresql
++  path: "${NIX_CQ_PLUGINS}/cloudquery-destination-postgresql"
++  registry: local
++  spec:
++    connection_string: "postgres://user:password@localhost:5432/cloudquery"
++```
++
++## Adding New Plugins
++
++### Adding a Source Plugin
++
++1. Add entry to `plugins/sources.nix`, for example:
++
++```nix
++{
++  azure = buildOfficialPlugin (fa: {
++    pluginType = "source";
++    pluginName = "azure";
++    version = "1.0.0";
++    src = fetchOfficialPlugin {
++      inherit (fa) pluginType pluginName version;
++      hash = "sha256-xxxxx...";
++    };
++    vendorHash = "sha256-yyyyy...";
++    doCheck = false;
++    # Optional customizations:
++    preBuild = ''
++      # Custom pre-build steps
++    '';
++    postInstall = ''
++      # Custom post-install steps
++    '';
++  });
++}
++```
++
++2. Update hashes:
++   - `hash`: SHA256 of the source tarball from GitHub
++   - `vendorHash`: SHA256 of Go dependencies
++
++   Run `nix-prefetch-url` to get the hash, or let nix fail and use the suggested hash.
++
++3. Test the build:
++
++```bash
++nix build .#cloudquery.plugins.sources.azure
++```
++
++### Adding a Destination Plugin
++
++Same process as source plugins but add to `plugins/destinations.nix`:
++
++```nix
++{
++  elasticsearch = buildOfficialPlugin (fa: {
++    pluginType = "destination";
++    pluginName = "elasticsearch";
++    version = "1.0.0";
++    src = fetchOfficialPlugin {
++      inherit (fa) pluginType pluginName version;
++      hash = "sha256-xxxxx...";
++    };
++    vendorHash = "sha256-yyyyy...";
++    doCheck = false;
++  });
++}
++```
++
++## Versioning and Updates
++
++Each plugin is independently versioned. To update a plugin:
++
++1. Find the appropriate entry in `plugins/sources.nix` or `plugins/destinations.nix`
++2. Update the `version` field to the new version
++3. Update the `hash` and `vendorHash` fields (run the build to get the suggested hashes)
++
++For automated updates with `nix-update`, each plugin can have its own update script.
++
++## Troubleshooting
++
++### Build Fails with Hash Mismatch
++
++The plugin's source hash doesn't match. Run the build and copy the suggested hash:
++
++```bash
++nix build .#cloudquery.plugins.sources.aws 2>&1 | grep sha256
++```
++
++### Binary Not Found
++
++Check that the `postInstall` phase correctly renames the binary to `cloudquery-{type}-{name}`. This is handled automatically by `buildOfficialPlugin`.
++
++### Configuration Validation
++
++Validate your CloudQuery configuration before running sync:
++
++```bash
++cloudquery validate-config config.yaml
++```
++
++With `withPlugins`, plugins are automatically available:
++
++```bash
++nix develop -c cloudquery validate-config config.yaml
++```
+diff --git a/pkgs/by-name/cl/cloudquery/package.nix b/pkgs/by-name/cl/cloudquery/package.nix
+index 7e472e9ec077..b23de79af2ea 100644
+--- a/pkgs/by-name/cl/cloudquery/package.nix
++++ b/pkgs/by-name/cl/cloudquery/package.nix
+@@ -5,58 +5,229 @@
+   nix-update-script,
+   installShellFiles,
+   versionCheckHook,
++  callPackage,
++  makeWrapper,
++  symlinkJoin,
++  stdenv,
+ }:
+ 
+-buildGoModule (finalAttrs: {
+-  pname = "cloudquery";
+-  version = "6.43.0";
+-  __structuredAttrs = true;
++let
++  # Fetch official CloudQuery plugin from the cloudquery repository
++  fetchOfficialPlugin = lib.makeOverridable (
++    {
++      pluginType,
++      pluginName,
++      version,
++      hash,
++      tag ? "plugins-${pluginType}-${pluginName}-v${version}",
++    }:
++    fetchFromGitHub {
++      owner = "cloudquery";
++      repo = "cloudquery";
++      inherit hash tag;
++    }
++  );
+ 
+-  src = fetchFromGitHub {
+-    owner = "cloudquery";
+-    repo = "cloudquery";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-wTuMBiKjvG4bfH3gSIjG9cV6dsZ4Vn1QuLeiHTZT+qM=";
++  # Build a CloudQuery plugin using buildGoModule with extendMkDerivation
++  buildOfficialPlugin = lib.extendMkDerivation {
++    constructDrv = buildGoModule;
++
++    extendDrvArgs =
++      finalAttrs:
++      {
++        pluginType,
++        pluginName,
++        version,
++        vendorHash,
++        src,
++        sourceRoot ? "source/plugins/${pluginType}/${pluginName}",
++        subPackages ? [ "." ],
++        preBuild ? "",
++        postInstall ? "",
++        doCheck ? false,
++        meta ? { },
++        ...
++      }@prevAttrs:
++      {
++        pname = "cloudquery-${pluginType}-${pluginName}";
++        inherit
++          version
++          vendorHash
++          doCheck
++          src
++          sourceRoot
++          subPackages
++          preBuild
++          ;
++
++        ldflags = [
++          "-s"
++          "-w"
++          "-X github.com/cloudquery/cloudquery/plugins/${pluginType}/${pluginName}/resources/plugin.Version=${version}"
++        ];
++
++        postInstall = ''
++          mv $out/bin/${pluginName} $out/bin/cloudquery-${pluginType}-${pluginName}
++          rm -f $out/bin/gen
++        ''
++        + postInstall;
++
++        meta = {
++          description = "CloudQuery ${pluginType} plugin for ${pluginName}";
++          homepage = "https://github.com/cloudquery/cloudquery";
++          license = lib.licenses.mpl20;
++        }
++        // meta;
++      };
+   };
++in
++lib.makeOverridable (
++  finalAttrs:
++  buildGoModule (cliAttrs: {
++    pname = "cloudquery";
++    version = "6.43.0";
++    __structuredAttrs = true;
+ 
+-  modRoot = "cli";
++    src = fetchFromGitHub {
++      owner = "cloudquery";
++      repo = "cloudquery";
++      tag = "v${cliAttrs.version}";
++      hash = "sha256-wTuMBiKjvG4bfH3gSIjG9cV6dsZ4Vn1QuLeiHTZT+qM=";
++    };
+ 
+-  vendorHash = "sha256-F8iQmZ0n/rPmcDO+3SNLC4s4CRB/0HA45pGM+Nf6g2g=";
++    modRoot = "cli";
+ 
+-  subPackages = [
+-    "."
+-  ];
++    vendorHash = "sha256-F8iQmZ0n/rPmcDO+3SNLC4s4CRB/0HA45pGM+Nf6g2g=";
+ 
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/cloudquery/cloudquery/cli/v${lib.versions.major finalAttrs.version}/cmd.Version=${finalAttrs.version}"
+-  ];
++    subPackages = [
++      "."
++    ];
+ 
+-  doInstallCheck = true;
++    ldflags = [
++      "-s"
++      "-w"
++      "-X github.com/cloudquery/cloudquery/cli/v${lib.versions.major cliAttrs.version}/cmd.Version=${cliAttrs.version}"
++    ];
+ 
+-  nativeBuildInputs = [
+-    installShellFiles
+-    versionCheckHook
+-  ];
++    doInstallCheck = true;
+ 
+-  postInstall = ''
+-    mv $out/bin/cli $out/bin/cloudquery
++    nativeBuildInputs = [
++      installShellFiles
++      versionCheckHook
++    ];
+ 
+-    installShellCompletion --cmd cloudquery \
+-       --bash <($out/bin/cloudquery completion bash) \
+-       --fish <($out/bin/cloudquery completion fish) \
+-       --zsh <($out/bin/cloudquery completion zsh)
+-  '';
++    postInstall = ''
++      mv $out/bin/cli $out/bin/cloudquery
+ 
+-  passthru.updateScript = nix-update-script { };
++      installShellCompletion --cmd cloudquery \
++         --bash <($out/bin/cloudquery completion bash) \
++         --fish <($out/bin/cloudquery completion fish) \
++         --zsh <($out/bin/cloudquery completion zsh)
++    '';
+ 
+-  meta = {
+-    description = "Data pipelines for cloud config and security data";
+-    homepage = "https://github.com/cloudquery/cloudquery";
+-    changelog = "https://github.com/cloudquery/cloudquery/releases/tag/${finalAttrs.src.tag}";
+-    license = lib.licenses.mpl20;
+-    maintainers = with lib.maintainers; [ jlesquembre ];
+-    mainProgram = "cloudquery";
+-  };
+-})
++    passthru = {
++      updateScript = nix-update-script { };
++      inherit buildOfficialPlugin fetchOfficialPlugin;
++      # Plugin namespace for easy access
++      plugins = {
++        sources = callPackage ./plugins/sources.nix { inherit buildOfficialPlugin fetchOfficialPlugin; };
++        destinations = callPackage ./plugins/destinations.nix {
++          inherit buildOfficialPlugin fetchOfficialPlugin;
++        };
++      };
++      # Wrap cloudquery with a set of plugins, making them available in PATH
++      # Usage: pkgs.cloudquery.withPlugins [ pkgs.cloudquery.plugins.sources.aws ]
++      withPlugins =
++        plugins:
++        let
++          pluginList = if lib.isList plugins then plugins else lib.attrValues plugins;
++          pluginDir = symlinkJoin {
++            name = "cloudquery-plugins";
++            paths = pluginList;
++          };
++        in
++        stdenv.mkDerivation {
++          pname = "cloudquery-with-plugins";
++          inherit (cliAttrs) version;
++          inherit pluginDir;
++          dontUnpack = true;
++
++          nativeBuildInputs = [ makeWrapper ];
++
++          installPhase = ''
++            mkdir -p $out/bin
++            makeWrapper "${cliAttrs.finalPackage}/bin/cloudquery" $out/bin/cloudquery \
++              --set NIX_CQ_PLUGINS "$pluginDir/bin"
++          '';
++
++          meta = cliAttrs.meta // {
++            description = "${cliAttrs.meta.description} (with bundled plugins)";
++          };
++        };
++      # Test validate-config with bundled plugins
++      tests = {
++        validate-config =
++          let
++            awsPlugin = cliAttrs.passthru.plugins.sources.aws;
++            postgresPlugin = cliAttrs.passthru.plugins.destinations.postgresql;
++            pluginDir = symlinkJoin {
++              name = "cloudquery-test-plugins";
++              paths = [
++                awsPlugin
++                postgresPlugin
++              ];
++            };
++            configYaml = builtins.toFile "cloudquery-test-config.yaml" ''
++              kind: source
++              spec:
++                name: aws
++                path: "''${NIX_CQ_PLUGINS}/cloudquery-source-aws"
++                registry: local
++                tables: ["aws_s3_buckets"]
++                destinations: ["postgresql"]
++              ---
++              kind: destination
++              spec:
++                name: postgresql
++                path: "''${NIX_CQ_PLUGINS}/cloudquery-destination-postgresql"
++                registry: local
++                spec:
++                  connection_string: "postgres://localhost/test"
++            '';
++          in
++          stdenv.mkDerivation {
++            pname = "cloudquery-validate-config-test";
++            inherit (cliAttrs) version;
++            dontUnpack = true;
++
++            buildPhase = ''
++              echo "Validating CloudQuery config with AWS source and PostgreSQL destination..."
++              export NIX_CQ_PLUGINS="${pluginDir}/bin"
++              "${cliAttrs.finalPackage}/bin/cloudquery" validate-config ${configYaml}
++            '';
++
++            installPhase = ''
++              mkdir -p $out
++              touch $out/success
++            '';
++
++            meta = {
++              description = "Test cloudquery config validation";
++            };
++          };
++      };
++    };
++
++    meta = {
++      description = "Data pipelines for cloud config and security data";
++      homepage = "https://github.com/cloudquery/cloudquery";
++      changelog = "https://github.com/cloudquery/cloudquery/releases/tag/${cliAttrs.src.tag}";
++      license = lib.licenses.mpl20;
++      maintainers = with lib.maintainers; [
++        jlesquembre
++        jherland
++      ];
++      mainProgram = "cloudquery";
++    };
++  })
++) { }
+diff --git a/pkgs/by-name/cl/cloudquery/plugins/destinations.nix b/pkgs/by-name/cl/cloudquery/plugins/destinations.nix
+new file mode 100644
+index 000000000000..1f76b47f00d6
+--- /dev/null
++++ b/pkgs/by-name/cl/cloudquery/plugins/destinations.nix
+@@ -0,0 +1,23 @@
++{
++  buildOfficialPlugin,
++  fetchOfficialPlugin,
++}:
++
++# Destination plugins for CloudQuery
++{
++  postgresql = buildOfficialPlugin (fa: {
++    pluginType = "destination";
++    pluginName = "postgresql";
++    # Versions newer than 8.8.8 require Go v1.24.4+
++    version = "8.8.8";
++    src = fetchOfficialPlugin {
++      inherit (fa) pluginType pluginName version;
++      hash = "sha256-smvaLG5ebq4J8A3C37DUiTNA8B57K0LDEnB8WJsDfuA=";
++    };
++    vendorHash = "sha256-7AYf5OpQX0aW8VfVKbzJTK4eHY2qFCmhkdU21cqiQ7k=";
++    doCheck = false;
++    meta = {
++      description = "PostgreSQL destination plugin for CloudQuery";
++    };
++  });
++}
+diff --git a/pkgs/by-name/cl/cloudquery/plugins/sources.nix b/pkgs/by-name/cl/cloudquery/plugins/sources.nix
+new file mode 100644
+index 000000000000..1f99f217d122
+--- /dev/null
++++ b/pkgs/by-name/cl/cloudquery/plugins/sources.nix
+@@ -0,0 +1,26 @@
++{
++  buildOfficialPlugin,
++  fetchOfficialPlugin,
++}:
++
++# Source plugins for CloudQuery
++{
++  aws = buildOfficialPlugin (fa: {
++    pluginType = "source";
++    pluginName = "aws";
++    # Versions after 22.19.2 are paid and cannot be pulled from GitHub
++    version = "22.19.2";
++    src = fetchOfficialPlugin {
++      inherit (fa) pluginType pluginName version;
++      hash = "sha256-oEBGTbU2ppLN7vwNtCYKqHUm8UE6OG5TnKYbLdS2B4w=";
++    };
++    vendorHash = "sha256-jDyotlJAma899o4E3/0+EJ8VoAudiYvTgE0q1zrKccg=";
++    preBuild = ''
++      rm -rf ./views/athena
++    '';
++    doCheck = false;
++    meta = {
++      description = "AWS source plugin for CloudQuery";
++    };
++  });
++}
