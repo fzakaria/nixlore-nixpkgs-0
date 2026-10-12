@@ -1,21 +1,22 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-machine-learning: fix immich-model pname
-Date: Mon, 12 Oct 2026 22:07:40 +0000
-Message-ID: <573401.r5496456826@nixpkgs.nixlore.dev>
-In-Reply-To: <573401@nixpkgs.nixlore.dev>
-References: <573401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvino: disable LTO on aarch64
+Date: Mon, 12 Oct 2026 22:08:27 +0000
+Message-ID: <573300.c6133509330@nixpkgs.nixlore.dev>
+In-Reply-To: <573300@nixpkgs.nixlore.dev>
+References: <573300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573401#pullrequestreview-5496456826
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573300#issuecomment-6133509330
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The gcc fix was already applied in 21e5cb56d0421d81bba950c6f5edde447c7f2410. 
 
-Oopsie 😅 Nice catch
+I also tried a few other things before this:
 
-Didn't attempt to build, but code changes LGTM and I see you built it already.
+1. unconditional `asimd-only`
+2. `ENABLE_SVE=OFF`: still crashed, SVE still present at shifted offsets
 
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+LTE off resolves it per upstream refs https://github.com/openvinotoolkit/openvino/pull/35994, https://github.com/openvinotoolkit/openvino/pull/36453
