@@ -1,31 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renpy: 8.5.3.26051504-unstable-2026-05-17 -> 8.5.3.26051504
-Date: Mon, 12 Oct 2026 21:00:32 +0000
-Message-ID: <573369.patch.cd8156a96d84@nixpkgs.nixlore.dev>
-In-Reply-To: <573369@nixpkgs.nixlore.dev>
-References: <573369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtksourceview: Prevents timeout of gtksourceview build when resources are contested
+Date: Mon, 12 Oct 2026 21:00:35 +0000
+Message-ID: <573199.r5495897735@nixpkgs.nixlore.dev>
+In-Reply-To: <573199@nixpkgs.nixlore.dev>
+References: <573199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573369/commits/cd8156a96d84158b0708a8331ee39e536c4e4738
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573199#pullrequestreview-5495897735
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renpy/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/re/renpy/package.nix b/pkgs/by-name/re/renpy/package.nix
-index 107e3a4274a6..fe81e61de282 100644
---- a/pkgs/by-name/re/renpy/package.nix
-+++ b/pkgs/by-name/re/renpy/package.nix
-@@ -87,7 +87,7 @@ in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "renpy";
-   # 8.5.3 tag is on fix branch, but we need new dependency lookup behavior (currently only on master branch)
--  version = "8.5.3.26051504-unstable-2026-05-17";
-+  version = "8.5.3.26051504";
- 
-   src = fetchFromGitHub {
-     owner = "renpy";
+- Diff LGTM
+- Verified that both of `gtksourceview{4,5}` build on `x86_64-linux`
+- Verified that the CA hashes of both packages stay the same on `x86_64-linux`
+
+Thanks for the fix!
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
