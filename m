@@ -1,21 +1,44 @@
-From: "squat" <squat@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkding: add darwin support
-Date: Mon, 12 Oct 2026 19:34:03 +0000
-Message-ID: <567455.r5495208544@nixpkgs.nixlore.dev>
-In-Reply-To: <567455@nixpkgs.nixlore.dev>
-References: <567455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zennotes-server: init at 2.75.0
+Date: Mon, 12 Oct 2026 19:35:44 +0000
+Message-ID: <567499.c6131271027@nixpkgs.nixlore.dev>
+In-Reply-To: <567499@nixpkgs.nixlore.dev>
+References: <567499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567455#pullrequestreview-5495208544
-X-GitHub-Login: squat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567499#issuecomment-6131271027
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result for [#567499](https://github.com/NixOS/nixpkgs/pull/567499)
 
-This looks good to me @iedame 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85088ce`](https://github.com/Defelo/nixpkgs-review-gha/commit/85088ce477ac92e020bcea5afa8c87d5b891da96))
 
-Just fyi: you mention wanting to tackle a Darwin module, but we don't host any modules for Darwin in this repo so any discussion concerning that will probably be best in LnL7/nix-darwin or indeed under home-manager
+Command: `nixpkgs-review pr 567499`
+Commit: [`84c8271640b7f65a60597538d3a99320f88e5c6d`](https://github.com/NixOS/nixpkgs/commit/84c8271640b7f65a60597538d3a99320f88e5c6d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84c8271640b7f65a60597538d3a99320f88e5c6d..pull/567499/head))
+Merge: [`cfe67835334e5533e50ba34175186db54beba51e`](https://github.com/NixOS/nixpkgs/commit/cfe67835334e5533e50ba34175186db54beba51e)
 
-Reviewed-by: squat <squat@users.noreply.github.com>
+Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/38298060169/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zennotes-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zennotes-server
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zennotes-server
