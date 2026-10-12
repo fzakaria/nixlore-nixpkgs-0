@@ -1,16 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lerobot: 0.6.0 -> 0.6.1
-Date: Mon, 12 Oct 2026 19:55:05 +0000
-Message-ID: <573305.c6131570831@nixpkgs.nixlore.dev>
-In-Reply-To: <573305@nixpkgs.nixlore.dev>
-References: <573305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namespace-cli: 0.0.583 -> 0.0.587
+Date: Mon, 12 Oct 2026 19:55:23 +0000
+Message-ID: <573121.merged.1791834923@nixpkgs.nixlore.dev>
+In-Reply-To: <573121@nixpkgs.nixlore.dev>
+References: <573121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573305#issuecomment-6131570831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573121
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per the AI policy:
-> In the case of LLM‐based AI tooling used for commits, this must be in the form of an Assisted-by: Git commit trailer, including at least the tool name and the primary model name and version used for the contribution. A Co-authored-by: trailer does not satisfy this policy.
+Merged into master as cfe48ba878bf1a7211bc4f12b7a12535def23b92.
