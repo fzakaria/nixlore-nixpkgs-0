@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gradle_9: add riscv64-linux support
-Date: Mon, 12 Oct 2026 23:03:42 +0000
-Message-ID: <570825.rc4253095609@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2026 23:47:46 +0000
+Message-ID: <570825.rc4253331190@nixpkgs.nixlore.dev>
 In-Reply-To: <570825.rc4252981950@nixpkgs.nixlore.dev>
 References: <570825@nixpkgs.nixlore.dev> <570825.rc4252981950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570825#discussion_r4253095609
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570825#discussion_r4253331190
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,9 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # gradle 9 ships native-platform 0.22-milestone-29
 
-Hi,
-
-Simply because there is no precompiled riscv64 version.
-Therefore, riscv64 needs to build it from source using gradle-native-platform.
-
-Best Regards
+Of course one might wonder if we can make it unconditional. I'd prefer to make this a future task.
