@@ -1,52 +1,54 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cairosvg: 2.9.0 -> 2.9.1
-Date: Mon, 12 Oct 2026 17:17:00 +0000
-Message-ID: <573284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cairosvg: update to finalAttrs, __structuredAttrs
+Date: Mon, 12 Oct 2026 17:17:01 +0000
+Message-ID: <573284.patch.8f76d8320bc9@nixpkgs.nixlore.dev>
+In-Reply-To: <573284@nixpkgs.nixlore.dev>
+References: <573284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573284/commits/8f76d8320bc9d795fbe8b34683e73302dc06e135
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Update to `finalAttrs` and `__structuredAttrs`
-2. Version update in response to [CVE-2026-107378](https://tracker.security.nixos.org/suggestions/by-id/50116)
-
-Fixes #572404
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573284
-base-commit: 42dd45b8e717916509363c7ff9ce524681bc87e5
+ pkgs/development/python-modules/cairosvg/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
+index 7daab37c42a4..130dec3388f5 100644
+--- a/pkgs/development/python-modules/cairosvg/default.nix
++++ b/pkgs/development/python-modules/cairosvg/default.nix
+@@ -17,15 +17,16 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "cairosvg";
+   version = "2.9.0";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Kozea";
+     repo = "CairoSVG";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-WtMFOYaN/cRrL1Q4ma/UkR3kNFObNhp0Gm7i9NQAqz8=";
+   };
+ 
+@@ -49,10 +50,10 @@ buildPythonPackage rec {
+ 
+   meta = {
+     homepage = "https://cairosvg.org";
+-    changelog = "https://github.com/Kozea/CairoSVG/releases/tag/${version}";
++    changelog = "https://github.com/Kozea/CairoSVG/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.lgpl3Plus;
+     description = "SVG converter based on Cairo";
+     mainProgram = "cairosvg";
+     maintainers = [ lib.maintainers.sarahec ];
+   };
+-}
++})
