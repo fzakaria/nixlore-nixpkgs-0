@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kubernetes-validate: 1.36.0 -> 1.37.0
-Date: Mon, 12 Oct 2026 16:25:43 +0000
-Message-ID: <572804.c6128302472@nixpkgs.nixlore.dev>
-In-Reply-To: <572804@nixpkgs.nixlore.dev>
-References: <572804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspec: 1.13.2 -> 1.14.1
+Date: Mon, 12 Oct 2026 16:42:28 +0000
+Message-ID: <572991.c6128561806@nixpkgs.nixlore.dev>
+In-Reply-To: <572991@nixpkgs.nixlore.dev>
+References: <572991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572804#issuecomment-6128302472
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572991#issuecomment-6128561806
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #573268
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572991 --checkout commit`
+Commit: `c6fc7e087ee92ae176841d2d46d440455f29a1fe`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- openspec
