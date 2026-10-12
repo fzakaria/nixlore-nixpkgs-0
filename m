@@ -1,15 +1,23 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] li-ri: fix license
-Date: Mon, 12 Oct 2026 22:28:53 +0000
-Message-ID: <571042.merged.1791844133@nixpkgs.nixlore.dev>
-In-Reply-To: <571042@nixpkgs.nixlore.dev>
-References: <571042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle_9: add riscv64-linux support
+Date: Mon, 12 Oct 2026 22:42:55 +0000
+Message-ID: <570825.rc4252981950@nixpkgs.nixlore.dev>
+In-Reply-To: <570825.patch.14e339c52234@nixpkgs.nixlore.dev>
+References: <570825@nixpkgs.nixlore.dev> <570825.patch.14e339c52234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571042
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570825#discussion_r4252981950
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1941f04c4e08b7a3914ba58d3b27cfa275738f2.
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -369,6 +370,20 @@ let
+>  
+>    # Calls the generated Gradle package with default arguments.
+>    mkGradle = args: callPackage (mkGradle' args) { };
+> +
+> +  # gradle 9 ships native-platform 0.22-milestone-29
+
+But why is the condition than only on riscv?
