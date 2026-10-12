@@ -1,49 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abcmidi: 2026.06.16 -> 2026.10.09
-Date: Mon, 12 Oct 2026 21:33:09 +0000
-Message-ID: <573387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abcmidi: 2026.06.16 -> 2026.10.09
+Date: Mon, 12 Oct 2026 21:33:10 +0000
+Message-ID: <573387.patch.1cef1666fe2b@nixpkgs.nixlore.dev>
+In-Reply-To: <573387@nixpkgs.nixlore.dev>
+References: <573387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573387/commits/1cef1666fe2b3001ceb6f120f7d49dbac3038a9c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/sshlien/abcmidi/compare/2026.06.16...2026.10.09
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573387
-base-commit: c1d46a41c82e74761cd6aacec9f8a9bb5f4a0784
+ pkgs/by-name/ab/abcmidi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ab/abcmidi/package.nix b/pkgs/by-name/ab/abcmidi/package.nix
+index cb4be65be820..c04d47e4f4eb 100644
+--- a/pkgs/by-name/ab/abcmidi/package.nix
++++ b/pkgs/by-name/ab/abcmidi/package.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "abcmidi";
+-  version = "2026.06.16";
++  version = "2026.10.09";
+ 
+   src = fetchFromGitHub {
+     owner = "sshlien";
+     repo = "abcmidi";
+     tag = finalAttrs.version;
+-    hash = "sha256-GkCvIZSspqwV3Q0+GZh08pQt5RFgPTdJ4fS9OaV+jXs=";
++    hash = "sha256-VHW/5v8XvbA1gXFyGyvKNoFOfoa35nCKJWVjH3G/v84=";
+   };
+ 
+   # TODO: remove once https://github.com/sshlien/abcmidi/pull/15 merged
