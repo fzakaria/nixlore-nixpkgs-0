@@ -1,91 +1,87 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] ipmiview: use copyDesktopItems for desktop entry installation, use finalAttrs
-Date: Mon, 12 Oct 2026 07:52:21 +0000
-Message-ID: <573090.patch.6f7f87a931f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] michabo: use copyDesktopItems for desktop entry installation, use finalAttrs
+Date: Mon, 12 Oct 2026 07:52:22 +0000
+Message-ID: <573090.patch.196415e7a6bb@nixpkgs.nixlore.dev>
 In-Reply-To: <573090@nixpkgs.nixlore.dev>
 References: <573090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/6f7f87a931f0ceecc241b693c9003b1f3a70883b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/196415e7a6bb3c3e3d6d9932b24b1e363590bc40
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ip/ipmiview/package.nix | 26 ++++++++++++++------------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ pkgs/by-name/mi/michabo/package.nix | 28 +++++++++++++---------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/ip/ipmiview/package.nix b/pkgs/by-name/ip/ipmiview/package.nix
-index 4761fd92fa96..951f1a828204 100644
---- a/pkgs/by-name/ip/ipmiview/package.nix
-+++ b/pkgs/by-name/ip/ipmiview/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
+diff --git a/pkgs/by-name/mi/michabo/package.nix b/pkgs/by-name/mi/michabo/package.nix
+index 4e9875d1d78f..86adccd51a81 100644
+--- a/pkgs/by-name/mi/michabo/package.nix
++++ b/pkgs/by-name/mi/michabo/package.nix
+@@ -4,17 +4,10 @@
    makeDesktopItem,
+   fetchFromGitLab,
+   libsForQt5,
 +  copyDesktopItems,
-   makeWrapper,
-   patchelf,
-   fontconfig,
-@@ -18,19 +19,20 @@
-   libx11,
  }:
  
+-let
+-  desktopItem = makeDesktopItem {
+-    name = "Michabo";
+-    desktopName = "Michabo";
+-    exec = "Michabo";
+-  };
+-
+-in
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "IPMIView";
-   version = "2.21.0";
-   buildVersion = "221118";
+   pname = "michabo";
+   version = "0.1";
  
-   src = fetchurl {
--    url = "https://www.supermicro.com/wftp/utility/IPMIView/Linux/IPMIView_${version}_build.${buildVersion}_bundleJRE_Linux_x64.tar.gz";
-+    url = "https://www.supermicro.com/wftp/utility/IPMIView/Linux/IPMIView_${finalAttrs.version}_build.${finalAttrs.buildVersion}_bundleJRE_Linux_x64.tar.gz";
-     hash = "sha256-ZN0vadGbjGj9U2wPqvHLjS9fsk3DNCbXoNvzUfnn8IM=";
+@@ -22,28 +15,33 @@ stdenv.mkDerivation rec {
+     domain = "git.pleroma.social";
+     owner = "kaniini";
+     repo = "michabo";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "0pl4ymdb36r0kwlclfjjp6b1qml3fm9ql7ag5inprny5y8vcjpzn";
    };
  
    nativeBuildInputs = [
-     patchelf
-     makeWrapper
+     libsForQt5.qmake
+     libsForQt5.wrapQtAppsHook
 +    copyDesktopItems
    ];
-   buildPhase =
-     let
-@@ -61,13 +63,15 @@ stdenv.mkDerivation rec {
-       runHook postBuild
-     '';
+   buildInputs = [
+     libsForQt5.qtbase
+     libsForQt5.qtwebsockets
+   ];
  
--  desktopItem = makeDesktopItem rec {
--    name = "IPMIView";
--    exec = "IPMIView";
--    desktopName = name;
--    genericName = "Supermicro BMC manager";
--    categories = [ "Network" ];
--  };
 +  desktopItems = [
-+    (makeDesktopItem rec {
-+      name = "IPMIView";
-+      exec = "IPMIView";
-+      desktopName = name;
-+      genericName = "Supermicro BMC manager";
-+      categories = [ "Network" ];
++    (makeDesktopItem {
++      name = "Michabo";
++      desktopName = "Michabo";
++      exec = "Michabo";
 +    })
 +  ];
++
+   qmakeFlags = [
+     "michabo.pro"
+     "DESTDIR=${placeholder "out"}/bin"
+   ];
  
-   installPhase = ''
-     runHook preInstall
-@@ -75,8 +79,6 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-     cp -R . $out/
- 
+-  postInstall = ''
 -    ln -s ${desktopItem}/share $out/share
+-  '';
 -
-     # LD_LIBRARY_PATH: fontconfig is used from java code
-     # PATH: iputils is used for ping, and psmisc is for killall
-     # WORK_DIR: unfortunately the ikvm related binaries are loaded from
-@@ -111,4 +113,4 @@ stdenv.mkDerivation rec {
-     ];
-     mainProgram = "IPMIView";
+   meta = {
+     description = "Native desktop app for Pleroma and Mastodon servers";
+     mainProgram = "Michabo";
+@@ -52,4 +50,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ fgaz ];
+     platforms = lib.platforms.all;
    };
 -}
 +})
