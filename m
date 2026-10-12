@@ -1,29 +1,23 @@
 From: "blakesmith" <blakesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [26.05] gotosocial: backport 2FA security fix from 0.22.2
-Date: Mon, 12 Oct 2026 12:05:40 +0000
-Message-ID: <572932.rc4247805706@nixpkgs.nixlore.dev>
-In-Reply-To: <572932.patch.52e0128b9045@nixpkgs.nixlore.dev>
-References: <572932@nixpkgs.nixlore.dev> <572932.patch.52e0128b9045@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2026 12:12:54 +0000
+Message-ID: <572932.r5490371701@nixpkgs.nixlore.dev>
+In-Reply-To: <572932@nixpkgs.nixlore.dev>
+References: <572932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572932#discussion_r4247805706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572932#pullrequestreview-5490371701
 X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gotosocial/0001-bugfix-tighten-auth-requirements-for-mustUserFromSes.patch b/pkgs/by-name/go/gotosocial/0001-bugfix-tighten-auth-requirements-for-mustUserFromSes.patch
-> @@ -0,0 +1,139 @@
-> [...]
-> + 	}
-> +
-> +@@ -75,7 +78,7 @@ func (m *Module) AuthorizeGETHandler(c *gin.Context) {
-> +
-> + 	// Everything looks OK.
-> + 	// Start preparing to render the html template.
-> +-	instance, errWithCode := m.processor.InstanceGetV1(c.Request.Context())
-> ++	instance, errWithCode := m.processor.InstanceGetV1(ctx)
+Approved.
 
-This hunk doesn't exist in upstream commit here: https://codeberg.org/superseriousbusiness/gotosocial/commit/15c856abd268c66dca2ba2d12d5d6d197436f66d. Doesn't look like [what's in gotosocial#main](https://codeberg.org/superseriousbusiness/gotosocial/src/branch/main/internal/api/auth/authorize.go#L44) looks up the instance anymore.
+Thanks for this backport!
 
-This should be safe: Just binding the existing context object from the request.
+I based my review on the upstream 2FA fix commit here: https://codeberg.org/superseriousbusiness/gotosocial/commit/15c856abd268c66dca2ba2d12d5d6d197436f66d, and what's [in v0.21.3](https://codeberg.org/superseriousbusiness/gotosocial/src/tag/v0.21.3)
+
+This all looks good from the surface. The [release notes for v0.22.2](https://codeberg.org/superseriousbusiness/gotosocial/releases/tag/v0.22.2) (where the security issue was patched) mention some major DB migrations in v0.22.0. I'm guessing these DB migrations are not needed for this kind of auth patch, but it might be worth double checking.
+
+Reviewed-by: blakesmith <blakesmith@users.noreply.github.com>
