@@ -1,161 +1,108 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] pymol: use copyDesktopItems for desktop entry installation, use finalAttrs
-Date: Mon, 12 Oct 2026 07:52:24 +0000
-Message-ID: <573090.patch.bac8cf2ed33c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] groove: use copyDesktopItems for desktop entry installation, use finalAttrs
+Date: Mon, 12 Oct 2026 07:52:25 +0000
+Message-ID: <573090.patch.736a5f26884f@nixpkgs.nixlore.dev>
 In-Reply-To: <573090@nixpkgs.nixlore.dev>
 References: <573090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/bac8cf2ed33c25088dd4d61f82dec8aaaedb5448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/736a5f26884f62d560bef3e4c1ca8ff6abc40332
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pymol/package.nix | 91 +++++++++++++++----------------
- 1 file changed, 45 insertions(+), 46 deletions(-)
+ pkgs/by-name/gr/groove/package.nix | 42 +++++++++++++++++-------------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/py/pymol/package.nix b/pkgs/by-name/py/pymol/package.nix
-index 7f190f3019eb..4dcb3532d1d5 100644
---- a/pkgs/by-name/py/pymol/package.nix
-+++ b/pkgs/by-name/py/pymol/package.nix
-@@ -5,6 +5,7 @@
-   fetchpatch,
-   fetchpatch2,
+diff --git a/pkgs/by-name/gr/groove/package.nix b/pkgs/by-name/gr/groove/package.nix
+index 8f3947650929..42da849e57b2 100644
+--- a/pkgs/by-name/gr/groove/package.nix
++++ b/pkgs/by-name/gr/groove/package.nix
+@@ -5,31 +5,21 @@
+   unzip,
+   makeWrapper,
    makeDesktopItem,
 +  copyDesktopItems,
-   cmake,
-   python3Packages,
-   netcdf,
-@@ -17,43 +18,19 @@
-   msgpack-cxx,
-   qt5,
+   icoutils,
+   jre8,
  }:
-+
+ 
  let
--  pname = "pymol";
-   description = "Python-enhanced molecular graphics tool";
--
 -  desktopItem = makeDesktopItem {
--    name = pname;
--    exec = pname;
--    desktopName = "PyMol Molecular Graphics System";
--    genericName = "Molecular Modeler";
--    comment = description;
--    icon = pname;
--    mimeTypes = [
--      "chemical/x-pdb"
--      "chemical/x-mdl-molfile"
--      "chemical/x-mol2"
--      "chemical/seq-aa-fasta"
--      "chemical/seq-na-fasta"
--      "chemical/x-xyz"
--      "chemical/x-mdl-sdf"
--    ];
+-    name = "groove-simulator";
+-    exec = "groove-simulator";
+-    icon = "groove";
+-    desktopName = "GROOVE Simulator";
+-    comment = "GRaphs for Object-Oriented VErification";
 -    categories = [
--      "Graphics"
--      "Education"
 -      "Science"
--      "Chemistry"
+-      "ComputerScience"
 -    ];
 -  };
+ 
  in
--python3Packages.buildPythonApplication rec {
--  inherit pname;
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "pymol";
-   version = "3.1.0";
-   pyproject = true;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "groove";
+   version = "5.8.1";
  
-   src = fetchFromGitHub {
-     owner = "schrodinger";
-     repo = "pymol-open-source";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-2C9kUpNfK9g7ehmk83iUVqqz4gn4wKO3lW5rSduFP6U=";
+   src = fetchurl {
+-    url = "mirror://sourceforge/groove/groove/${version}/groove-${
+-      builtins.replaceStrings [ "." ] [ "_" ] version
++    url = "mirror://sourceforge/groove/groove/${finalAttrs.version}/groove-${
++      builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
+     }-bin.zip";
+     sha256 = "sha256-JwoUlO6F2+8NtCnLC+xm5q0Jm8RIyU1rnuKGmjgJhFU=";
    };
- 
-@@ -91,6 +68,32 @@ python3Packages.buildPythonApplication rec {
-       --replace-fail '"cmake>=3.13.3",' ""
-   '';
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = finalAttrs.pname;
-+      exec = finalAttrs.pname;
-+      desktopName = "PyMol Molecular Graphics System";
-+      genericName = "Molecular Modeler";
-+      comment = description;
-+      icon = finalAttrs.pname;
-+      mimeTypes = [
-+        "chemical/x-pdb"
-+        "chemical/x-mdl-molfile"
-+        "chemical/x-mol2"
-+        "chemical/seq-aa-fasta"
-+        "chemical/seq-na-fasta"
-+        "chemical/x-xyz"
-+        "chemical/x-mdl-sdf"
-+      ];
-+      categories = [
-+        "Graphics"
-+        "Education"
-+        "Science"
-+        "Chemistry"
-+      ];
-+    })
+@@ -38,11 +28,28 @@ stdenv.mkDerivation rec {
+     unzip
+     makeWrapper
+     icoutils
++    copyDesktopItems
 +  ];
 +
-   env.PREFIX_PATH = lib.optionalString (!stdenv.hostPlatform.isDarwin) "${msgpack-cxx}";
-   build-system = [ python3Packages.setuptools ];
-   dontUseCmakeConfigure = true;
-@@ -98,6 +101,7 @@ python3Packages.buildPythonApplication rec {
-   nativeBuildInputs = [
-     cmake
-     qt5.wrapQtAppsHook
-+    copyDesktopItems
++  desktopItems = [
++    (makeDesktopItem {
++      name = "groove-simulator";
++      exec = "groove-simulator";
++      icon = "groove";
++      desktopName = "GROOVE Simulator";
++      comment = "GRaphs for Object-Oriented VErification";
++      categories = [
++        "Science"
++        "ComputerScience"
++      ];
++    })
    ];
  
-   buildInputs = [
-@@ -121,23 +125,18 @@ python3Packages.buildPythonApplication rec {
+   dontBuild = true;
  
-   env.NIX_CFLAGS_COMPILE = "-I ${libxml2.dev}/include/libxml2";
- 
--  postInstall =
--    with python3Packages;
--    ''
--      wrapProgram $out/bin/pymol \
--        --prefix PYTHONPATH : ${
--          lib.makeSearchPathOutput "lib" python3Packages.python.sitePackages [
--            pyqt5
--            pyqt5.pyqt5-sip
--          ]
--        }
--
--      mkdir -p "$out/share/icons/"
--      ln -s $out/${python3Packages.python.sitePackages}/pymol/pymol_path/data/pymol/icons/icon2.svg "$out/share/icons/pymol.svg"
--    ''
--    + lib.optionalString stdenv.hostPlatform.isLinux ''
--      cp -r "${desktopItem}/share/applications/" "$out/share/"
--    '';
-+  postInstall = with python3Packages; ''
-+    wrapProgram $out/bin/pymol \
-+      --prefix PYTHONPATH : ${
-+        lib.makeSearchPathOutput "lib" python3Packages.python.sitePackages [
-+          pyqt5
-+          pyqt5.pyqt5-sip
-+        ]
-+      }
+   installPhase = ''
++    runHook preInstall
 +
-+    mkdir -p "$out/share/icons/"
-+    ln -s $out/${python3Packages.python.sitePackages}/pymol/pymol_path/data/pymol/icons/icon2.svg "$out/share/icons/pymol.svg"
-+  '';
+     mkdir -p $out/share/groove
+     cp -r bin lib $out/share/groove/
  
-   pythonImportsCheck = [ "pymol" ];
+@@ -55,12 +62,11 @@ stdenv.mkDerivation rec {
+         --add-flags "-jar $out/share/groove/bin/$bin.jar"
+     done
  
-@@ -192,4 +191,4 @@ python3Packages.buildPythonApplication rec {
-       samlich
-     ];
+-    mkdir -p $out/share/applications
+-    ln -s ${desktopItem}/share/applications/* $out/share/applications/
+-
+     mkdir -p $out/share/icons/hicolor/{16x16,32x32}/apps
+     icotool -x -i 1 -o $out/share/icons/hicolor/32x32/apps/groove.png groove-green-g.ico
+     icotool -x -i 2 -o $out/share/icons/hicolor/16x16/apps/groove.png groove-green-g.ico
++
++    runHook postInstall
+   '';
+ 
+   meta = {
+@@ -71,4 +77,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.all;
+     maintainers = [ ];
    };
 -}
 +})
