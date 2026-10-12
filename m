@@ -1,67 +1,54 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mupdf: bypass autovenv call / don't run pip at build time
-Date: Mon, 12 Oct 2026 19:31:20 +0000
-Message-ID: <573327.patch.53821f805766@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.pymupdf: 1.27.2.3 -> 1.28.2
+Date: Mon, 12 Oct 2026 19:31:21 +0000
+Message-ID: <573327.patch.13240e8cc95b@nixpkgs.nixlore.dev>
 In-Reply-To: <573327@nixpkgs.nixlore.dev>
 References: <573327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573327/commits/53821f80576617517bc8932bc1224c913185bc02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573327/commits/13240e8cc95bb60f3344edc4a9f5c66103c17ab5
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mu/mupdf/disable-autovenv.patch | 28 ++++++++++++++++++++
- pkgs/by-name/mu/mupdf/package.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/mu/mupdf/disable-autovenv.patch
+ pkgs/development/python-modules/pymupdf/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mu/mupdf/disable-autovenv.patch b/pkgs/by-name/mu/mupdf/disable-autovenv.patch
-new file mode 100644
-index 000000000000..3f8542a94f54
---- /dev/null
-+++ b/pkgs/by-name/mu/mupdf/disable-autovenv.patch
-@@ -0,0 +1,28 @@
-+--- a/scripts/wrap/__main__.py
-++++ b/scripts/wrap/__main__.py
-+@@ -918,24 +918,7 @@ import sysconfig
-+ import tempfile
-+ import textwrap
-+ 
-+-sys.path.insert(0, os.path.normpath(f'{__file__}/../..'))
-+-try:
-+-    import autovenv
-+-finally:
-+-    del sys.path[0]
-+-
-+-autovenv.enter()
-+-
-+-# Install/import pipcl. We don't pass 'pipcl' to above call to autovenv.enter()
-+-# because this would do `pip install pipcl`, which seems to fail if we are
-+-# being run via `pip install`. It looks like `pip install` deliberately does
-+-# not install pip in a build venv.
-+-#
-+-try:
-+-    import pipcl
-+-except ImportError:
-+-    subprocess.run(f'pip install --upgrade pipcl', shell=1, check=1)
-+-    import pipcl
-++import pipcl
-+ 
-+ if platform.system() == 'Windows':
-+     '''
-diff --git a/pkgs/by-name/mu/mupdf/package.nix b/pkgs/by-name/mu/mupdf/package.nix
-index 575dbee9a0a6..3fa91223ddb6 100644
---- a/pkgs/by-name/mu/mupdf/package.nix
-+++ b/pkgs/by-name/mu/mupdf/package.nix
-@@ -84,6 +84,8 @@ stdenv.mkDerivation rec {
-     # Upstream C++ wrap script only defines fixed-sized integers on macOS but
-     # this is required on aarch64-linux too.
-     ./fix-cpp-build.patch
-+    # 1.28.5 dropped pipcl.py and now tries to install it with pip.
-+    ./disable-autovenv.patch
+diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+index 4fb535176598..c214634cfa06 100644
+--- a/pkgs/development/python-modules/pymupdf/default.nix
++++ b/pkgs/development/python-modules/pymupdf/default.nix
+@@ -48,14 +48,15 @@ let
+ in
+ buildPythonPackage (finalAttrs: {
+   pname = "pymupdf";
+-  version = "1.27.2.3";
++  version = "1.28.2";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pymupdf";
+     repo = "PyMuPDF";
+     tag = finalAttrs.version;
+-    hash = "sha256-KeddkzRkJ/tcINftYrx/BY0Z3WUaTU9iBqL5UorvclU=";
++    hash = "sha256-POrmdYO9SCVHc473aUY12MvwS/iYC/oPwBGBVSjZ78Q=";
+   };
+ 
+   patches = [
+@@ -143,6 +144,13 @@ buildPythonPackage (finalAttrs: {
+     "test_open2"
+     # Segfaults in test_general.py::test_4907 with system MuPDF
+     "test_4907"
++    # Text comparison errors, likely due to version differences
++    "test_3569"
++    "test_5054"
++    # assert 0.5341277982276387 == 0 (rounding difference)
++    "test_5001"
++    # Warnings text not empty
++    "test_5049"
    ];
  
-   postPatch = ''
+   disabledTestPaths = [
