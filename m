@@ -1,15 +1,15 @@
-From: "eana" <eana@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] context-mode: 1.0.143 -> 1.0.169, install the opencode plugin entry
-Date: Mon, 12 Oct 2026 11:37:42 +0000
-Message-ID: <567569.c6123493154@nixpkgs.nixlore.dev>
-In-Reply-To: <567569@nixpkgs.nixlore.dev>
-References: <567569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclPackages.blt: init at 2.5.3
+Date: Mon, 12 Oct 2026 12:15:36 +0000
+Message-ID: <567657.merged.1791807336@nixpkgs.nixlore.dev>
+In-Reply-To: <567657@nixpkgs.nixlore.dev>
+References: <567657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567569#issuecomment-6123493154
-X-GitHub-Login: eana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567657
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 apologies for the direction mention, is there anything on my side that I can do get this moved forward?
+Merged into master as 45a36dc65a2ace6591d673f8b556cc08da274c80.
