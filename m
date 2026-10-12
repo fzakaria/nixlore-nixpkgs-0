@@ -1,27 +1,27 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware.nvidia: add options for 4th gen NVSwitch config
-Date: Mon, 12 Oct 2026 08:28:11 +0000
-Message-ID: <570795.rc4246013461@nixpkgs.nixlore.dev>
-In-Reply-To: <570795.rc4209324330@nixpkgs.nixlore.dev>
-References: <570795@nixpkgs.nixlore.dev> <570795.rc4209324330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-git-sh: 0-unstable-2026-08-06 -> 0-unstable-2026-10-17
+Date: Mon, 12 Oct 2026 08:30:19 +0000
+Message-ID: <570847.rc4246029499@nixpkgs.nixlore.dev>
+In-Reply-To: <570847.rc4239326053@nixpkgs.nixlore.dev>
+References: <570847@nixpkgs.nixlore.dev> <570847.rc4239326053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570795#discussion_r4246013461
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570847#discussion_r4246029499
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -855,63 +940,180 @@ in
+> diff --git a/pkgs/by-name/fz/fzf-git-sh/package.nix b/pkgs/by-name/fz/fzf-git-sh/package.nix
+> @@ -20,62 +20,71 @@
 > [...]
-> +                message = ''
-> +                  The libnvidia_nscq version (${cfg.datacenter.nvswitch.cudaPackages.libnvidia_nscq.version}) and libnvsdm version (${cfg.datacenter.nvswitch.cudaPackages.libnvsdm.version}) from hardware.nvidia.datacenter.nvswitch.cudaPackages do not
-> +                  match the NVIDIA driver version (${nvidia_x11.version}).
-> +                  The NSCQ and NVSDM libraries must share the driver's major
-> +                  version branch. Set hardware.nvidia.datacenter.nvswitch.cudaPackages
-> +                  to the cudaPackages version that matches your driver. For example,
-> +                  use pkgs.cudaPackages_13_1 for DC 590 drivers.
-> +                '';
+> +      -e "/__fzf_git_tmux=.*readlink.*/d" \
+> +      fzf-git.tmux
+>    '';
+>  
+>    installPhase = ''
+>      install -D fzf-git.sh $out/share/${pname}/fzf-git.sh
+>      install -D fzf-git.fish $out/share/${pname}/fzf-git.fish
+> +    install -D fzf-git.tmux $out/share/${pname}/fzf-git.tmux
 
-Hm, honestly I have no idea. I guess there are two ways this could go? Either CUDA releases will still be tied to a driver version (which would not change the current logic). Or CUDA stuff becomes more independent of the driver, which would allow us to relax such restrictions?
+Thanks, every ${pname} has been replaced, and rec is gone too now.
