@@ -1,27 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] jetbrains.updater: refactor `Ide` & `VersionInfo` methods
-Date: Mon, 12 Oct 2026 07:55:46 +0000
-Message-ID: <573006.rc4245775900@nixpkgs.nixlore.dev>
-In-Reply-To: <573006.rc4245189024@nixpkgs.nixlore.dev>
-References: <573006@nixpkgs.nixlore.dev> <573006.rc4245189024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oas2html: init at 0.1.0
+Date: Mon, 12 Oct 2026 07:55:49 +0000
+Message-ID: <572761.merged.1791791749@nixpkgs.nixlore.dev>
+In-Reply-To: <572761@nixpkgs.nixlore.dev>
+References: <572761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573006#discussion_r4245775900
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572761
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/fetcher.py b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/fetcher.py
-> @@ -9,29 +10,40 @@
-> [...]
-> -        download_response.raise_for_status()
-> -        return download_response.content.decode("UTF-8").split(" ")[0]
-> +    @cached_property
-> +    def hashed_urls(self) -> dict[str, HashedUrl | None]:
-> +        return {
-> +            system: (HashedUrl(url) if url else None)
-> +            for system, url in self.urls.items()
-> +        }
-
-I originally thought it'd be more encapsulated this way, but your suggestion was simpler. Done, thanks!
+Merged into master as 5a4dc4163ba1a35b7484e8cdaf59484c01830f68.
