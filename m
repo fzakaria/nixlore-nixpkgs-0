@@ -1,31 +1,34 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/61] nixos/top-level: initrd.systemd.enable -> initrd.enable
-Date: Mon, 12 Oct 2026 01:06:04 +0000
-Message-ID: <573038.patch.672592656420@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/61] nixos/doc: Remove bad link from 26.05 release notes
+Date: Mon, 12 Oct 2026 01:06:05 +0000
+Message-ID: <573038.patch.24389d98f211@nixpkgs.nixlore.dev>
 In-Reply-To: <573038@nixpkgs.nixlore.dev>
 References: <573038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573038/commits/6725926564204c5230a935cca1c5b3f6f53a8bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573038/commits/24389d98f211c80095fe92a588d914d6efd372b3
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+When the option is removed, the manual fails to build because the link
+is broken. The only reasonable redirect would just be to the 26.11
+release notes, which would link back to here, so just remove the link.
 ---
- nixos/modules/system/activation/top-level.nix | 2 +-
+ nixos/doc/manual/release-notes/rl-2605.section.md | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index d13cde4eb098..99a5645b8ee6 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -12,7 +12,7 @@ let
-     mkdir $out
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 7552ce53787e..fdaf8179681f 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -6,7 +6,7 @@
  
-     ${
--      if config.boot.initrd.enable && config.boot.initrd.systemd.enable then
-+      if config.boot.initrd.enable then
-         ''
-           # This must not be a symlink or the abs_path of the grub builder for the tests
-           # will resolve the symlink and we end up with a path that doesn't point to a
+ - Stage 1 (a.k.a. initrd) is now based on systemd by default, and the old scripted implementation is deprecated and scheduled for removal in 26.11. If you run into issues migrating, you can [get help from the community](https://nixos.org/community/) or report an issue on GitHub.
+ 
+-  You can temporarily revert to the scripted stage 1 implementation by disabling [](#opt-boot.initrd.systemd.enable), but this is discouraged.
++  You can temporarily revert to the scripted stage 1 implementation by disabling `boot.initrd.systemd.enable`, but this is discouraged.
+ 
+   Most incompatibilities will be explained with assertions during configuration evaluation, but be aware of the following that can't be automatically detected:
+ 
