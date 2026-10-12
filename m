@@ -1,87 +1,95 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/21] michabo: use copyDesktopItems for desktop entry installation, use finalAttrs
-Date: Mon, 12 Oct 2026 07:52:22 +0000
-Message-ID: <573090.patch.196415e7a6bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/21] xpdf: use copyDesktopItems for desktop entry installation, use finalAttrs
+Date: Mon, 12 Oct 2026 07:52:23 +0000
+Message-ID: <573090.patch.4d75dd5bd660@nixpkgs.nixlore.dev>
 In-Reply-To: <573090@nixpkgs.nixlore.dev>
 References: <573090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/196415e7a6bb3c3e3d6d9932b24b1e363590bc40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/4d75dd5bd6609454a5d2254b750c26116e51b755
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/michabo/package.nix | 28 +++++++++++++---------------
- 1 file changed, 13 insertions(+), 15 deletions(-)
+ pkgs/applications/misc/xpdf/default.nix | 34 +++++++++++++++----------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/mi/michabo/package.nix b/pkgs/by-name/mi/michabo/package.nix
-index 4e9875d1d78f..86adccd51a81 100644
---- a/pkgs/by-name/mi/michabo/package.nix
-+++ b/pkgs/by-name/mi/michabo/package.nix
-@@ -4,17 +4,10 @@
+diff --git a/pkgs/applications/misc/xpdf/default.nix b/pkgs/applications/misc/xpdf/default.nix
+index 6b1cab8958d4..b9d25028c529 100644
+--- a/pkgs/applications/misc/xpdf/default.nix
++++ b/pkgs/applications/misc/xpdf/default.nix
+@@ -7,6 +7,7 @@
+   fetchzip,
+   cmake,
    makeDesktopItem,
-   fetchFromGitLab,
-   libsForQt5,
 +  copyDesktopItems,
- }:
+   zlib,
+   libpng,
+   cups ? null,
+@@ -20,14 +21,14 @@ assert enableGUI -> qtbase != null && qtsvg != null && freetype != null;
+ assert enablePDFtoPPM -> freetype != null;
+ assert enablePrinting -> cups != null;
  
--let
--  desktopItem = makeDesktopItem {
--    name = "Michabo";
--    desktopName = "Michabo";
--    exec = "Michabo";
--  };
--
--in
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "michabo";
-   version = "0.1";
+   pname = "xpdf";
+   version = "4.06";
  
-@@ -22,28 +15,33 @@ stdenv.mkDerivation rec {
-     domain = "git.pleroma.social";
-     owner = "kaniini";
-     repo = "michabo";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "0pl4ymdb36r0kwlclfjjp6b1qml3fm9ql7ag5inprny5y8vcjpzn";
+   src = fetchzip {
+     urls = [
+-      "https://dl.xpdfreader.com/xpdf-${version}.tar.gz"
+-      "https://dl.xpdfreader.com/old/xpdf-${version}.tar.gz"
++      "https://dl.xpdfreader.com/xpdf-${finalAttrs.version}.tar.gz"
++      "https://dl.xpdfreader.com/old/xpdf-${finalAttrs.version}.tar.gz"
+     ];
+     hash = "sha256-n8Qeb1OKELzkjK+wqWlKbjt2XVX/+6hfbbFvw3EzS1w=";
    };
+@@ -40,7 +41,11 @@ stdenv.mkDerivation rec {
+         'cmake_minimum_required(VERSION 2.8.12)' 'cmake_minimum_required(VERSION 3.1.0)'
+   '';
  
-   nativeBuildInputs = [
-     libsForQt5.qmake
-     libsForQt5.wrapQtAppsHook
+-  nativeBuildInputs = [ cmake ] ++ lib.optional enableGUI wrapQtAppsHook;
++  nativeBuildInputs = [
++    cmake
 +    copyDesktopItems
-   ];
-   buildInputs = [
-     libsForQt5.qtbase
-     libsForQt5.qtwebsockets
-   ];
++  ]
++  ++ lib.optional enableGUI wrapQtAppsHook;
  
+   cmakeFlags = [
+     "-DSYSTEM_XPDFRC=/etc/xpdfrc"
+@@ -57,17 +62,18 @@ stdenv.mkDerivation rec {
+   ++ lib.optional enablePrinting cups
+   ++ lib.optional enablePDFtoPPM freetype;
+ 
+-  desktopItem = makeDesktopItem {
+-    name = "xpdf";
+-    desktopName = "Xpdf";
+-    comment = "Views Adobe PDF files";
+-    icon = "xpdf";
+-    exec = "xpdf %f";
+-    categories = [ "Office" ];
+-  };
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = "Michabo";
-+      desktopName = "Michabo";
-+      exec = "Michabo";
++      name = "xpdf";
++      desktopName = "Xpdf";
++      comment = "Views Adobe PDF files";
++      icon = "xpdf";
++      exec = "xpdf %f";
++      categories = [ "Office" ];
 +    })
 +  ];
-+
-   qmakeFlags = [
-     "michabo.pro"
-     "DESTDIR=${placeholder "out"}/bin"
-   ];
  
--  postInstall = ''
--    ln -s ${desktopItem}/share $out/share
--  '';
--
-   meta = {
-     description = "Native desktop app for Pleroma and Mastodon servers";
-     mainProgram = "Michabo";
-@@ -52,4 +50,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ fgaz ];
-     platforms = lib.platforms.all;
+   postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    install -Dm644 ${desktopItem}/share/applications/xpdf.desktop -t $out/share/applications
+     install -Dm644 $src/xpdf-qt/xpdf-icon.svg $out/share/pixmaps/xpdf.svg
+   '';
+ 
+@@ -94,4 +100,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ sikmir ];
    };
 -}
 +})
