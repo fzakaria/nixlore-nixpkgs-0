@@ -1,15 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] electron: allow use of suid sandbox
-Date: Mon, 12 Oct 2026 17:24:45 +0000
-Message-ID: <560945.c6129199647@nixpkgs.nixlore.dev>
-In-Reply-To: <560945@nixpkgs.nixlore.dev>
-References: <560945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] josm: add the gtk3 schemas for the file chooser
+Date: Mon, 12 Oct 2026 18:02:47 +0000
+Message-ID: <560672.r5494380910@nixpkgs.nixlore.dev>
+In-Reply-To: <560672@nixpkgs.nixlore.dev>
+References: <560672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560945#issuecomment-6129199647
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560672#pullrequestreview-5494380910
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT this PR does not touch `electron-bin`. I'd assume we need to have the same changes applied to it, no?
+Approved.
+
+Reviewed-by: starsep <starsep@users.noreply.github.com>
