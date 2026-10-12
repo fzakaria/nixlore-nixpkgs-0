@@ -1,20 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] kata-runtime: 3.32.0 -> 4.2.0, switch to rust runtime
-Date: Mon, 12 Oct 2026 18:45:54 +0000
-Message-ID: <572500.rc4251302945@nixpkgs.nixlore.dev>
-In-Reply-To: <572500.patch.333f5c23775a@nixpkgs.nixlore.dev>
-References: <572500@nixpkgs.nixlore.dev> <572500.patch.333f5c23775a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20260925234224 -> 20261009101206
+Date: Mon, 12 Oct 2026 18:46:53 +0000
+Message-ID: <572515.merged.1791830813@nixpkgs.nixlore.dev>
+In-Reply-To: <572515@nixpkgs.nixlore.dev>
+References: <572515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500#discussion_r4251302945
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572515
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-> @@ -1,18 +1,37 @@
->  # Derived from https://github.com/colemickens/nixpkgs-kubernetes
-
-```suggestion
-```
+Merged into master as f079eda7d017658b2a6dc1bef4dd53b951881ee8.
