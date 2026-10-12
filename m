@@ -1,59 +1,136 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] scummvm: 2026.3.0 -> 2026.4.0
-Date: Mon, 12 Oct 2026 17:08:20 +0000
-Message-ID: <573278.patch.6dcf96f0e178@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] scummvm: modernize
+Date: Mon, 12 Oct 2026 17:08:21 +0000
+Message-ID: <573278.patch.e31743a1a173@nixpkgs.nixlore.dev>
 In-Reply-To: <573278@nixpkgs.nixlore.dev>
 References: <573278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573278/commits/6dcf96f0e178207c881c3ca4364a0a32573e2963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573278/commits/e31743a1a1733c1470abf3b6d8de17984d34849c
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scummvm/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/by-name/sc/scummvm/package.nix | 50 +++++++++++++++++------------
+ 1 file changed, 29 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/by-name/sc/scummvm/package.nix b/pkgs/by-name/sc/scummvm/package.nix
-index d990c342fde1..f47b5a1e0261 100644
+index f47b5a1e0261..824f61040bd1 100644
 --- a/pkgs/by-name/sc/scummvm/package.nix
 +++ b/pkgs/by-name/sc/scummvm/package.nix
-@@ -21,19 +21,18 @@
-   SDL2,
-   zlib,
-   cctools,
--  fetchpatch,
+@@ -2,32 +2,36 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  nasm,
+-  pkg-config,
++  SDL2,
+   alsa-lib,
++  cctools,
+   curl,
+   flac,
+   fluidsynth,
+   freetype,
++  libGL,
++  libGLU,
+   libjpeg,
+   libmad,
+   libmpeg2,
+   libogg,
+   libtheora,
+   libvorbis,
+-  libGLU,
+-  libGL,
+   libx11,
+-  SDL2,
+-  zlib,
+-  cctools,
++  nasm,
    nix-update-script,
++  pkg-config,
++  versionCheckHook,
++  zlib,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "scummvm";
--  version = "2026.3.0";
-+  version = "2026.4.0";
+   version = "2026.4.0";
  
++  __structuredAttrs = true;
++  strictDeps = true;
++
    src = fetchFromGitHub {
      owner = "scummvm";
      repo = "scummvm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wFEYg3hRVNVlxpw3xP8O8s4ILKy487k5hyWENaLiOlw=";
-+    hash = "sha256-GBPfByKCWP4/YGRXMapM1oo0MzZZ2bAzFRu4DmZQMrI=";
+@@ -35,9 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-GBPfByKCWP4/YGRXMapM1oo0MzZZ2bAzFRu4DmZQMrI=";
    };
  
-   strictDeps = true;
-@@ -88,14 +87,6 @@ stdenv.mkDerivation (finalAttrs: {
+-  strictDeps = true;
+-  __structuredAttrs = true;
+-
+   nativeBuildInputs = [
+     nasm
+     pkg-config
+@@ -66,7 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+ 
+   dontDisableStatic = true;
+-
+   enableParallelBuilding = true;
+ 
+   configurePlatforms = [ "host" ];
+@@ -74,6 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "--enable-release"
+   ];
+ 
++  env.NIX_CFLAGS_COMPILE = toString [ "-fpermissive" ];
++
+   preConfigure = ''
+     PATH="${lib.getDev SDL2}/bin:$PATH"
+   '';
+@@ -87,26 +89,32 @@ stdenv.mkDerivation (finalAttrs: {
        --replace-fail ${stdenv.hostPlatform.config}-ranlib ${cctools}/bin/ranlib
    '';
  
--  patches = [
--    # Nancy Drew build error. Remove after next release.
--    (fetchpatch {
--      url = "https://github.com/scummvm/scummvm/commit/e2ef63e84123c199ab55de445e406aa626147e10.patch";
--      hash = "sha256-sdabI0W6Apav/pgGBxY+usHUakxECZtYu2tdyi8gojk=";
--    })
--  ];
--
-   env.NIX_CFLAGS_COMPILE = toString [ "-fpermissive" ];
+-  env.NIX_CFLAGS_COMPILE = toString [ "-fpermissive" ];
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckKeepEnvironment = "SDL_VIDEODRIVER";
  
-   passthru = {
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
++  preVersionCheck = ''
++    export SDL_VIDEODRIVER=dummy
++  '';
++
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Program to run certain classic graphical point-and-click adventure games (such as Monkey Island)";
+     longDescription = ''
+-      ScummVM is a program which allows you to run a variety of classic
+-      graphical point-and-click adventure games and role-playing games,
+-      provided you already have their data files. It reimplements the original
++      ScummVM allows you to play classic graphic point-and-click adventure games,
++      text adventure games, and RPGs. It reimplements the original
+       engines (SCUMM, SCI, AGS, and many more) so those games can be played
+       on systems and hardware they were never designed for.
+     '';
+     homepage = "https://www.scummvm.org/";
+-    changelog = "https://github.com/scummvm/scummvm/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/scummvm/scummvm/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ peterhoeg ];
+-    mainProgram = "scummvm";
++    maintainers = with lib.maintainers; [
++      keenanweaver
++      peterhoeg
++    ];
+     platforms = lib.platforms.unix;
++    mainProgram = "scummvm";
+   };
+ })
