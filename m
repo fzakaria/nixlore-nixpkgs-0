@@ -1,17 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 18.9.2 -> 18.10.0
-Date: Mon, 12 Oct 2026 12:21:56 +0000
-Message-ID: <573050.r5490686469@nixpkgs.nixlore.dev>
-In-Reply-To: <573050@nixpkgs.nixlore.dev>
-References: <573050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfium: provide CMake package configuration
+Date: Mon, 12 Oct 2026 12:24:25 +0000
+Message-ID: <572969.c6124205891@nixpkgs.nixlore.dev>
+In-Reply-To: <572969@nixpkgs.nixlore.dev>
+References: <572969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573050#pullrequestreview-5490686469
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572969#issuecomment-6124205891
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+Thanks a lot for confirming, the steps look legit. I will make sure it's included before 26.11 is cut so we don't regress between release branches.
