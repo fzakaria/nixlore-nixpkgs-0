@@ -1,70 +1,58 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/vikunja: apply hardening settings
-Date: Mon, 12 Oct 2026 16:17:54 +0000
-Message-ID: <573265.patch.13b89570bfe6@nixpkgs.nixlore.dev>
-In-Reply-To: <573265@nixpkgs.nixlore.dev>
-References: <573265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plum-py: refactor and unbreak
+Date: Mon, 12 Oct 2026 16:19:07 +0000
+Message-ID: <573264.c6128198284@nixpkgs.nixlore.dev>
+In-Reply-To: <573264@nixpkgs.nixlore.dev>
+References: <573264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573265/commits/13b89570bfe6a3d30005a0e7739f3991574ebd67
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573264#issuecomment-6128198284
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- nixos/modules/services/web-apps/vikunja.nix | 37 +++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-apps/vikunja.nix b/nixos/modules/services/web-apps/vikunja.nix
-index 3286041c1f29..3639773b9b18 100644
---- a/nixos/modules/services/web-apps/vikunja.nix
-+++ b/nixos/modules/services/web-apps/vikunja.nix
-@@ -133,9 +133,46 @@ in
-         Type = "simple";
-         DynamicUser = true;
-         StateDirectory = "vikunja";
-+        StateDirectoryMode = "0750";
-         ExecStart = "${cfg.package}/bin/vikunja";
-         Restart = "always";
-         EnvironmentFile = cfg.environmentFiles;
-+        AmbientCapabilities = "";
-+        CapabilityBoundingSet = "";
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        MountAPIVFS = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateIPC = true;
-+        PrivateMounts = true;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = "strict";
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_UNIX"
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SocketBindAllow = [
-+          "tcp:${toString cfg.port}"
-+        ];
-+        SocketBindDeny = "any";
-+        SystemCallArchitectures = "native";
-+        UMask = 27;
-       };
-     };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573264`
+Commit: [`feae49ffad2cb8444e5d7e32fddb2b0c93998130`](https://github.com/NixOS/nixpkgs/commit/feae49ffad2cb8444e5d7e32fddb2b0c93998130) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/feae49ffad2cb8444e5d7e32fddb2b0c93998130..pull/573264/head))
+Merge: [`8c992ca284935efb3d5853cdf079206ba0d92e49`](https://github.com/NixOS/nixpkgs/commit/8c992ca284935efb3d5853cdf079206ba0d92e49)
+
+Triggered by @Letgamer (62446107)
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/38275953588/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- python313Packages.exif
+- python313Packages.plum-py
+- python314Packages.plum-py
+- python314Packages.exif
+- beeref
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- python313Packages.exif
+- python313Packages.plum-py
+- python314Packages.plum-py
+- python314Packages.exif
+- beeref
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 5 packages built:
+
+- beeref
+- python313Packages.exif
+- python313Packages.plum-py
+- python314Packages.exif
+- python314Packages.plum-py
