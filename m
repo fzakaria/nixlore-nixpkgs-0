@@ -1,15 +1,16 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mockery: 3.8.0 -> 3.8.1
-Date: Mon, 12 Oct 2026 14:23:13 +0000
-Message-ID: <573099.closed.1791814993@nixpkgs.nixlore.dev>
-In-Reply-To: <573099@nixpkgs.nixlore.dev>
-References: <573099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
+Date: Mon, 12 Oct 2026 14:25:58 +0000
+Message-ID: <573087.c6126252935@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573099
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6126252935
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This should be switched to use [sable-next](https://github.com/SableClient/sable-next) as this is now the stable version of sable.
+https://github.com/user-attachments/assets/b3eefc3e-1c6f-4a04-beb0-c52139ad6bb0
