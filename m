@@ -1,106 +1,103 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] ghidra: use copyDesktopItems for desktop entry installation, use finalAttrs
-Date: Mon, 12 Oct 2026 07:52:15 +0000
-Message-ID: <573090.patch.d2ab4d43584b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] lyrebird: use copyDesktopItems for desktop entry installation, use finalAttrs
+Date: Mon, 12 Oct 2026 07:52:16 +0000
+Message-ID: <573090.patch.e93e893c4f35@nixpkgs.nixlore.dev>
 In-Reply-To: <573090@nixpkgs.nixlore.dev>
 References: <573090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/d2ab4d43584b586a48126e3715459d5afac35465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/e93e893c4f3592101b254a53006c0b09496f7fdb
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/ghidra/default.nix | 40 ++++++++++++++------------
- 1 file changed, 22 insertions(+), 18 deletions(-)
+ pkgs/by-name/ly/lyrebird/package.nix | 41 ++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
-index ca967f90a877..40889d472c51 100644
---- a/pkgs/tools/security/ghidra/default.nix
-+++ b/pkgs/tools/security/ghidra/default.nix
-@@ -7,37 +7,26 @@
-   openjdk21,
-   pam,
-   makeDesktopItem,
+diff --git a/pkgs/by-name/ly/lyrebird/package.nix b/pkgs/by-name/ly/lyrebird/package.nix
+index 80e7524e15d2..18222cefe3a4 100644
+--- a/pkgs/by-name/ly/lyrebird/package.nix
++++ b/pkgs/by-name/ly/lyrebird/package.nix
+@@ -6,23 +6,12 @@
+   wrapGAppsHook3,
+   gtk3,
+   gobject-introspection,
 +  copyDesktopItems,
-   icoutils,
+   sox,
+   pulseaudio,
  }:
- 
- let
--
-   pkg_path = "$out/lib/ghidra";
--
+-let
 -  desktopItem = makeDesktopItem {
--    name = "ghidra";
--    exec = "ghidra";
--    icon = "ghidra";
--    desktopName = "Ghidra";
--    genericName = "Ghidra Software Reverse Engineering Suite";
--    categories = [ "Development" ];
--    terminal = false;
--    startupWMClass = "ghidra-Ghidra";
+-    name = "lyrebird";
+-    exec = "lyrebird";
+-    icon = "${placeholder "out"}/share/lyrebird/icon.png";
+-    desktopName = "Lyrebird";
+-    genericName = "Voice Changer";
+-    categories = [
+-      "AudioVideo"
+-      "Audio"
+-    ];
 -  };
--
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ghidra";
-   version = "12.1.4";
-   versiondate = "20260921";
-   src = fetchzip {
--    url = "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_${version}_build/ghidra_${version}_PUBLIC_${versiondate}.zip";
-+    url = "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_${finalAttrs.version}_build/ghidra_${finalAttrs.version}_PUBLIC_${finalAttrs.versiondate}.zip";
-     hash = "sha256-ZD4Vs1i7BMvrneAbAiOc7F9iBj64Rbom+PaVO//TzK8=";
+-in
+-python3Packages.buildPythonApplication rec {
++
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "lyrebird";
+   version = "1.2.0";
+ 
+@@ -32,7 +21,7 @@ python3Packages.buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "lyrebird-voice-changer";
+     repo = "lyrebird";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     sha256 = "sha256-VIYcOxvSpzRvJMzEv2i5b7t0WMF7aQxB4Y1jfvuZN/Y=";
    };
  
+@@ -44,6 +33,7 @@ python3Packages.buildPythonApplication rec {
    nativeBuildInputs = [
-     makeWrapper
-     icoutils
+     wrapGAppsHook3
+     gobject-introspection
 +    copyDesktopItems
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+   ];
  
-@@ -48,11 +37,24 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+@@ -65,12 +55,29 @@ python3Packages.buildPythonApplication rec {
+   ];
  
-   dontStrip = true;
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "ghidra";
-+      exec = "ghidra";
-+      icon = "ghidra";
-+      desktopName = "Ghidra";
-+      genericName = "Ghidra Software Reverse Engineering Suite";
-+      categories = [ "Development" ];
-+      terminal = false;
-+      startupWMClass = "ghidra-Ghidra";
-+    })
-+  ];
-+
    installPhase = ''
 +    runHook preInstall
 +
-     mkdir -p "${pkg_path}"
--    mkdir -p "${pkg_path}" "$out/share/applications"
-     cp -a * "${pkg_path}"
--    ln -s ${desktopItem}/share/applications/* $out/share/applications
- 
-     icotool -x "${pkg_path}/support/ghidra.ico"
-     rm ghidra_4_40x40x32.png
-@@ -61,6 +63,8 @@ stdenv.mkDerivation rec {
-       mkdir -pv "$out/share/icons/hicolor/$res/apps"
-       mv "$f" "$out/share/icons/hicolor/$res/apps/ghidra.png"
-     done;
+     mkdir -p $out/{bin,share/{applications,lyrebird}}
+     cp -at $out/share/lyrebird/ app icon.png
+-    cp -at $out/share/applications/ ${desktopItem}
+     install -Dm755 app.py $out/bin/lyrebird
 +
 +    runHook postInstall
    '';
  
-   postFixup = ''
-@@ -91,4 +95,4 @@ stdenv.mkDerivation rec {
-     ];
++  desktopItems = [
++    (makeDesktopItem {
++      name = "lyrebird";
++      exec = "lyrebird";
++      icon = "${placeholder "out"}/share/lyrebird/icon.png";
++      desktopName = "Lyrebird";
++      genericName = "Voice Changer";
++      categories = [
++        "AudioVideo"
++        "Audio"
++      ];
++    })
++  ];
++
+   meta = {
+     description = "Simple and powerful voice changer for Linux, written in GTK 3";
+     mainProgram = "lyrebird";
+@@ -79,4 +86,4 @@ python3Packages.buildPythonApplication rec {
+     maintainers = with lib.maintainers; [ OPNA2608 ];
+     platforms = lib.platforms.linux;
    };
- 
 -}
 +})
