@@ -1,15 +1,15 @@
-From: "psmedianator" <psmedianator@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcec: split outputs
-Date: Mon, 12 Oct 2026 12:38:47 +0000
-Message-ID: <570484.c6124423176@nixpkgs.nixlore.dev>
-In-Reply-To: <570484@nixpkgs.nixlore.dev>
-References: <570484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mstore: 0.3.0 -> 0.4.0
+Date: Mon, 12 Oct 2026 12:50:10 +0000
+Message-ID: <570361.merged.1791809410@nixpkgs.nixlore.dev>
+In-Reply-To: <570361@nixpkgs.nixlore.dev>
+References: <570361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570484#issuecomment-6124423176
-X-GitHub-Login: psmedianator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570361
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Home Assistant tests don't use `pycec` at all. Source: https://github.com/home-assistant/core/tree/9942caba481e51760915abb788620bf25e492104/tests/components/hdmi_cec. The module is not detected because `pycec` is built against `libcec` which no longer contains the python bindings (they are now only in `libcec` `lib` output).
+Merged into master as 33014544090968858693c3206b2e332cabd5b5c5.
