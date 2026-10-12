@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcec: split outputs
-Date: Mon, 12 Oct 2026 11:57:05 +0000
-Message-ID: <570484.c6123780010@nixpkgs.nixlore.dev>
-In-Reply-To: <570484@nixpkgs.nixlore.dev>
-References: <570484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mstore: 0.3.0 -> 0.4.0
+Date: Mon, 12 Oct 2026 12:35:10 +0000
+Message-ID: <570361.c6124367526@nixpkgs.nixlore.dev>
+In-Reply-To: <570361@nixpkgs.nixlore.dev>
+References: <570361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570484#issuecomment-6123780010
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570361#issuecomment-6124367526
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests.home-assistant-components.hdmi_cec builds fine on master for me.
+All clear now. tblie and xtb build.
