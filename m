@@ -1,15 +1,15 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "felixzieger" <felixzieger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon-tweaks: 2.5.2 -> 2.6.0
-Date: Mon, 12 Oct 2026 07:04:49 +0000
-Message-ID: <573025.c6119422676@nixpkgs.nixlore.dev>
-In-Reply-To: <573025@nixpkgs.nixlore.dev>
-References: <573025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scooter: 0.9.1 -> 0.10.0
+Date: Mon, 12 Oct 2026 07:09:05 +0000
+Message-ID: <572693.r5487454391@nixpkgs.nixlore.dev>
+In-Reply-To: <572693@nixpkgs.nixlore.dev>
+References: <572693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573025#issuecomment-6119422676
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572693#pullrequestreview-5487454391
+X-GitHub-Login: felixzieger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobby285271 should `appstream` not be included in the buildInputs?
+@NixOS/nixpkgs-merge-bot merge
