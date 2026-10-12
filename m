@@ -1,27 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cleanuparr: init at 2.10.12
-Date: Mon, 12 Oct 2026 12:51:05 +0000
-Message-ID: <561246.rc4248198391@nixpkgs.nixlore.dev>
-In-Reply-To: <561246.rc4248075098@nixpkgs.nixlore.dev>
-References: <561246@nixpkgs.nixlore.dev> <561246.rc4248075098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: withPackage should use coq from the scope
+Date: Mon, 12 Oct 2026 21:37:04 +0000
+Message-ID: <561553.merged.1791841024@nixpkgs.nixlore.dev>
+In-Reply-To: <561553@nixpkgs.nixlore.dev>
+References: <561553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561246#discussion_r4248198391
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561553
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cleanuparr/package.nix b/pkgs/by-name/cl/cleanuparr/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +  fetchNpmDeps,
-> +  callPackage,
-> +  makeWrapper,
-> +}:
-> +buildDotnetModule (finalAttrs: {
-> +  pname = "cleanuparr";
-> +  version = "2.10.5";
-> +
-
-oh huh, I've never seen this before, never added it to a package. I'm certainly not opposed to it, but it doesn't seem to get much use in nixpkgs
+Merged into release-26.05 as 2da4b3442f427f9f7746622e0654ae1e34e72727.
