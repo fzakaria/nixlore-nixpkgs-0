@@ -1,25 +1,48 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] various: OCaml multiple outputs
-Date: Mon, 12 Oct 2026 18:35:02 +0000
-Message-ID: <567406.rc4251212820@nixpkgs.nixlore.dev>
-In-Reply-To: <567406.patch.744f994f42d7@nixpkgs.nixlore.dev>
-References: <567406@nixpkgs.nixlore.dev> <567406.patch.744f994f42d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grub2: 2.14 -> 2.16
+Date: Mon, 12 Oct 2026 19:29:39 +0000
+Message-ID: <567181.r5495173318@nixpkgs.nixlore.dev>
+In-Reply-To: <567181@nixpkgs.nixlore.dev>
+References: <567181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567406#discussion_r4251212820
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567181#pullrequestreview-5495173318
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
-> @@ -45,6 +52,22 @@ lib.extendMkDerivation {
->  
->          strictDeps = true;
->  
-> +        outputs =
-> +          args.outputs or (
+Changes requested.
 
-Doesn't this always take `arg.outputs` if set? So why do we then still have a boolean that checks for it in the fallback case, rather than just setting outputs to `["out" "dev" "man" "dev"]` in the fallback case?
+(currently checking all the VM tests for GRUB, see #573302 for getting some of them to actually run when building `grub2.passthru.tests`)
 
-I'd argue it would make the code much simpler if we would only keep that, and update callsites that have a custom `installPhase` to also set `outputs` explicitly (not sure how feasible, and maybe only worthwhile if the only other place using the `splitOutputs` bool ends up not needing to be conditonalized on it, see comment below.
+https://gitlab.freedesktop.org/gnu-grub/grub/-/commit/0c2822769ea1060c6668577d671205d4c67f6cf0 requires a change to our tests:
+
+```patch
+diff --git a/nixos/tests/grub/basic.nix b/nixos/tests/grub/basic.nix
+index 697681b1dc45..52ee57d89048 100644
+--- a/nixos/tests/grub/basic.nix
++++ b/nixos/tests/grub/basic.nix
+@@ -49,7 +49,7 @@
+     grub_select_all_configurations()
+     with subtest("Invalid credentials are rejected"):
+         grub_login_as("wronguser", "wrongsecret")
+-        machine.wait_for_console_text("access denied")
++        machine.wait_for_console_text("Authentication error")
+ 
+     grub_select_all_configurations()
+     with subtest("Valid credentials are accepted"):
+diff --git a/nixos/tests/grub/hashed-password.nix b/nixos/tests/grub/hashed-password.nix
+index 191468f8b69a..6157f3a72ac9 100644
+--- a/nixos/tests/grub/hashed-password.nix
++++ b/nixos/tests/grub/hashed-password.nix
+@@ -63,7 +63,7 @@
+     grub_select_all_configurations()
+     with subtest("Invalid hashedPassword credentials are rejected"):
+         grub_login_as("bob", "wrongsecret")
+-        machine.wait_for_console_text("access denied")
++        machine.wait_for_console_text("Authentication error")
+ 
+     grub_select_all_configurations()
+     with subtest("Valid hashedPassword credentials are accepted"):
+```
