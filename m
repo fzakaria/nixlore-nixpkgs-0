@@ -1,55 +1,50 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] jellyfin-web: backport item details XSS fix
-Date: Mon, 12 Oct 2026 00:46:10 +0000
-Message-ID: <573032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin-web: backport item details XSS fix
+Date: Mon, 12 Oct 2026 00:46:11 +0000
+Message-ID: <573032.patch.5719d6d0746d@nixpkgs.nixlore.dev>
+In-Reply-To: <573032@nixpkgs.nixlore.dev>
+References: <573032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573032/commits/5719d6d0746debcb0b2cb4f7b70b82c5f776ba9c
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My understanding of the attack:
-
-This bug allows an attacker to update e.g. tmdb metadata on a popular item with
-an embedded xss script call, then wait for it to propagate through jellyfin
-servers into user browsers when they open the item details page, potentially
-stealing their session cookies. (If the user is admin, it gives even more
-power.)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: master is on 12.2 that includes the fix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573032
-base-commit: 7993f34ee47e28a3d607a525aadc6c94b73be728
+ pkgs/by-name/je/jellyfin-web/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
+index 29f64fc61ab8..4e3b475e4b62 100644
+--- a/pkgs/by-name/je/jellyfin-web/package.nix
++++ b/pkgs/by-name/je/jellyfin-web/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   buildNpmPackage,
+   nodejs_22,
+   nix-update-script,
+@@ -26,6 +27,18 @@ buildNpmPackage (finalAttrs: {
+ 
+   nodejs = nodejs_22;
+ 
++  patches = [
++    # Escape track titles and external URLs on the item details page.
++    # https://github.com/jellyfin/jellyfin-web/pull/8533
++    (fetchpatch {
++      url = "https://github.com/jellyfin/jellyfin-web/commit/4cffcb7d34d3707caaad68d5a0acad0c39287971.patch";
++      # src/apps/legacy/ -> src/
++      stripLen = 4;
++      extraPrefix = "src/";
++      hash = "sha256-tLZVsnKNFznKLM7K0R2oJzZeBun3g47Fbjqp0NNtx9E=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace webpack.common.js \
+       --replace-fail "git describe --always --dirty" "echo ${finalAttrs.src.rev}"
