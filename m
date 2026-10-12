@@ -1,76 +1,46 @@
-From: "dastarruer" <dastarruer@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: musescore: Unable to find ffmpeg install directory
-Date: Mon, 12 Oct 2026 01:26:02 +0000
-Message-ID: <573042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whisparr_3: 3.6.2-release.1727 -> 3.6.4-release.1865
+Date: Mon, 12 Oct 2026 01:36:18 +0000
+Message-ID: <573041.c6116202099@nixpkgs.nixlore.dev>
+In-Reply-To: <573041@nixpkgs.nixlore.dev>
+References: <573041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573042
-X-GitHub-Login: dastarruer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573041#issuecomment-6116202099
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
 
-### Describe the bug
+Command: `nixpkgs-review pr 573041`
+Commit: [`332c9cb3cbb07837b408b4103828dd9a47d278f6`](https://github.com/NixOS/nixpkgs/commit/332c9cb3cbb07837b408b4103828dd9a47d278f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/332c9cb3cbb07837b408b4103828dd9a47d278f6..pull/573041/head))
+Merge: [`de0695d6cb80a9523d4074e90fe033b7a61d2f71`](https://github.com/NixOS/nixpkgs/commit/de0695d6cb80a9523d4074e90fe033b7a61d2f71)
 
-Unable to export score as mp4 video file, since musescore cannot find ffmpeg installation directory:
-
-https://github.com/user-attachments/assets/e32ab566-45b4-47e5-9447-c3aa5dd58bf9
-
-### Steps to reproduce
-
-1. Open score in musescore
-2. Go to File > Export and select mp4 video as format
-
-### Expected behaviour
-
-Musescore should be preconfigured to see the ffmpeg binary
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.8-cachyos, NixOS, 26.11 (Zokor), 26.11.20261003.a7868a7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/5wwvz80gd6v1z981bsrvr7c1vhkyc3as-source`
-
-### Notify maintainers
-
-@vandenoever @doronbehar @sarunint
+Triggered by @connor-grady (50903811)
+Logs: https://github.com/connor-grady/nixpkgs-review-gha/actions/runs/38191973149/attempts/1
 
 ---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- whisparr_3
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573042
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- whisparr_3
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- whisparr_3
