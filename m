@@ -1,28 +1,17 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: get rid of wrapped compiler usage warning
-Date: Mon, 12 Oct 2026 13:22:58 +0000
-Message-ID: <569495.c6125160212@nixpkgs.nixlore.dev>
-In-Reply-To: <569495@nixpkgs.nixlore.dev>
-References: <569495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lk-jwt-service: 0.4.4 -> 0.8.0
+Date: Mon, 12 Oct 2026 23:18:07 +0000
+Message-ID: <569498.c6134464174@nixpkgs.nixlore.dev>
+In-Reply-To: <569498@nixpkgs.nixlore.dev>
+References: <569498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569495#issuecomment-6125160212
-X-GitHub-Login: thevar1able
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569498#issuecomment-6134464174
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 569495`
-Commit: `051d2dea0357fce6dda7fd3e90acce6c71aedc52`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- clickhouse
-- clickhouse-lts
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7751
