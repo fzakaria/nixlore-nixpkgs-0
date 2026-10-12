@@ -1,21 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: make compound licenses the default
-Date: Mon, 12 Oct 2026 21:25:13 +0000
-Message-ID: <568049.r5496115140@nixpkgs.nixlore.dev>
-In-Reply-To: <568049@nixpkgs.nixlore.dev>
-References: <568049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sc2-headless: fix map unpacking, 4.7.1 -> 4.10, adopt
+Date: Mon, 12 Oct 2026 22:39:43 +0000
+Message-ID: <567952.c6133980783@nixpkgs.nixlore.dev>
+In-Reply-To: <567952@nixpkgs.nixlore.dev>
+References: <567952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568049#pullrequestreview-5496115140
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567952#issuecomment-6133980783
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you make the manual "treewide" explicitly note that it's just a few manually selected packages? The current commit message implies that it's something more. The explanation is also superflous.
+## `nixpkgs-review` result
 
-Could you link the upstream spdx docs on the operators? It's fine to duplicate (especially with the Nix-specific implementation details) but they are the authoritative source.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Please make it explicit that the OR migration migrates only that operator in the commit title and does so for all cases of the `# or` pattern. I know this is nit-picky but treewide-commit messages will be visible in many places and should therefore be held to a higher standard.
+Command: `nixpkgs-review pr 567952 --extra-nixpkgs-config '{sc2-headless.accept_license=true;}' --package sc2-headless`
+Commit: `153829d4291744cbcdc005a65358eecb03d411e4`
 
-The check-meta changes do not make sense; we don't want to mix properly declared composite licenses with legacy unspecific composite licenses. If we're going to handle that case, then it should be an error to mix.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sc2-headless
