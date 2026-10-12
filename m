@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtksourceview: Prevents timeout of gtksourceview build when resources are contested
-Date: Mon, 12 Oct 2026 20:52:58 +0000
-Message-ID: <573199.c6132418610@nixpkgs.nixlore.dev>
-In-Reply-To: <573199@nixpkgs.nixlore.dev>
-References: <573199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "podman, docker: use systemdLibs with compression support"
+Date: Mon, 12 Oct 2026 20:53:23 +0000
+Message-ID: <573364.c6132424654@nixpkgs.nixlore.dev>
+In-Reply-To: <573364@nixpkgs.nixlore.dev>
+References: <573364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573199#issuecomment-6132418610
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573364#issuecomment-6132424654
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the prefix for you. Technically, the package attributes are `gtksourceview4` and `gtksourceview5` and there is no package `gtksourceview`. Getting the prefix right is good practice [because it influences what OfBorg (CI) builds](https://github.com/NixOS/nixpkgs/blob/cb05a63e8584e596c5747f368669e7c7ff3615aa/pkgs/README.md#commit-conventions). Not super important in this case, but good practice.
+See https://github.com/NixOS/nixpkgs/pull/573367, opened this one from the wrong branch.
