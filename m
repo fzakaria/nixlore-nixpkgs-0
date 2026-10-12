@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s2n-tls: 1.7.8 -> 1.7.11
-Date: Mon, 12 Oct 2026 20:19:38 +0000
-Message-ID: <565976.closed.1791836378@nixpkgs.nixlore.dev>
-In-Reply-To: <565976@nixpkgs.nixlore.dev>
-References: <565976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bubblewrap: 0.12.0 -> 0.13.0
+Date: Mon, 12 Oct 2026 21:40:47 +0000
+Message-ID: <565894.merged.1791841247@nixpkgs.nixlore.dev>
+In-Reply-To: <565894@nixpkgs.nixlore.dev>
+References: <565894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565976
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565894
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 91654737a1b305c095329400305db0bd62930adc.
