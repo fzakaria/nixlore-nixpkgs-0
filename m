@@ -1,51 +1,114 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.solaredged: init at 0.5.0
-Date: Mon, 12 Oct 2026 02:10:35 +0000
-Message-ID: <573048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.solaredged: init at 0.5.0
+Date: Mon, 12 Oct 2026 02:10:36 +0000
+Message-ID: <573048.patch.246cd6dc484b@nixpkgs.nixlore.dev>
+In-Reply-To: <573048@nixpkgs.nixlore.dev>
+References: <573048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573048/commits/246cd6dc484b84351b275e54e0efd466c9f1d859
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/solaredged/
-- https://github.com/frenck/python-solaredged
-- https://www.home-assistant.io/integrations/solaredge_modbus/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573048
-base-commit: 6ecfc1e90872eeed69f8f0360b06f481b0d76a70
+ .../python-modules/solaredged/default.nix     | 75 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/solaredged/default.nix
+
+diff --git a/pkgs/development/python-modules/solaredged/default.nix b/pkgs/development/python-modules/solaredged/default.nix
+new file mode 100644
+index 000000000000..a011be97c1a1
+--- /dev/null
++++ b/pkgs/development/python-modules/solaredged/default.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hypothesis,
++  modbus-connection,
++  poetry-core,
++  pyprojectVersionPatchHook,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  rich,
++  syrupy,
++  textual,
++  textual-plotext,
++  typer,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "solaredged";
++  version = "0.5.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.12";
++
++  src = fetchFromGitHub {
++    owner = "frenck";
++    repo = "python-solaredged";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-5pRVETwRVcNVpBzq28hNrKo6JdaqxZ/kJAztWtXk7vk=";
++  };
++
++  nativeBuildInputs = [
++    pyprojectVersionPatchHook
++  ];
++
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    modbus-connection
++  ];
++
++  optional-dependencies = {
++    cli = [
++      rich
++      textual
++      textual-plotext
++      typer
++    ];
++    pymodbus = modbus-connection.optional-dependencies.pymodbus;
++    tmodbus = modbus-connection.optional-dependencies.tmodbus;
++  };
++
++  nativeCheckInputs = [
++    hypothesis
++    pytest-asyncio
++    pytestCheckHook
++    syrupy
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
++
++  pythonImportsCheck = [
++    "solaredged"
++  ];
++
++  meta = {
++    description = "Asynchronous Python client for SolarEdge inverters over Modbus";
++    homepage = "https://github.com/frenck/python-solaredged";
++    changelog = "https://github.com/frenck/python-solaredged/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 46aabeeefd87..b370abe570b2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19474,6 +19474,8 @@ self: super: with self; {
+ 
+   solaredge-web = callPackage ../development/python-modules/solaredge-web { };
+ 
++  solaredged = callPackage ../development/python-modules/solaredged { };
++
+   solarlog-cli = callPackage ../development/python-modules/solarlog-cli { };
+ 
+   solarman-opendata = callPackage ../development/python-modules/solarman-opendata { };
