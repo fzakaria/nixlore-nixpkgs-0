@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Miniflux 2.3.0 through 2.3.3 SSRF via Per-Feed Proxy URL
-Date: Mon, 12 Oct 2026 15:00:18 +0000
-Message-ID: <573234@nixpkgs.nixlore.dev>
+Subject: GPAC MP4Box os_thread.c gf_mx_v use after free
+Date: Mon, 12 Oct 2026 15:00:27 +0000
+Message-ID: <573235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573235
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2983)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2984)
 
-## [CVE-2026-108735](https://tracker.security.nixos.org/suggestions/by-id/51309) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-108735))
+## [CVE-2026-108538](https://tracker.security.nixos.org/suggestions/by-id/51340) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-108538))
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -22,19 +22,20 @@ Content-Transfer-Encoding: 8bit
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,29 +48,32 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**Miniflux 2.3.0 through 2.3.3 SSRF via Per-Feed Proxy URL**
-Miniflux 2.3.0 through 2.3.3 contains a server-side request forgery vulnerability that allows authenticated users to reach internal addresses by setting a feed's proxy_url. Attackers can point proxy_url at loopback or internal hosts, bypassing FETCHER_ALLOW_PRIVATE_NETWORKS checks to probe internal ports and send proxy-style requests to internal services.
+**GPAC MP4Box os_thread.c gf_mx_v use after free**
+A security vulnerability has been detected in GPAC up to 26.07.0. The impacted element is the function gf_mx_v of the file utils/os_thread.c of the component MP4Box. Such manipulation leads to use after free. The attack can be launched remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in any way.
 
 ### References
 
-- https://hackmd.io/@haind03/miniflux-feed-proxy-url-private-network-bypass (`third-party-advisory`)
-- https://github.com/miniflux/v2/blob/c4d54f87a81b30aa173fddf05d7ff83ae7da5796/internal/reader/fetcher/request_builder.go#L155-L220 (`technical-description`)
-- https://github.com/miniflux/v2/blob/c4d54f87a81b30aa173fddf05d7ff83ae7da5796/internal/urllib/url.go#L64-L72 (`technical-description`)
-- https://github.com/miniflux/v2 (`product`)
-- [VulnCheck Advisory: Miniflux 2.3.0 through 2.3.3 SSRF via Per-Feed Proxy URL](https://www.vulncheck.com/advisories/miniflux-2.3.0-through-2.3.3-ssrf-via-per-feed-proxy-url) (`third-party-advisory`)
+- [VDB-416193 | GPAC MP4Box os_thread.c gf_mx_v use after free](https://vuldb.com/vuln/416193) (`vdb-entry`, `technical-description`)
+- [VDB-416193 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/416193/cti) (`signature`, `permissions-required`)
+- [CVE-2026-108538 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-108538) (`third-party-advisory`)
+- [Submit #941979 | gpac v26.07.0 Memory Corruption](https://vuldb.com/submit/941979) (`third-party-advisory`)
+- https://github.com/user-attachments/files/31270809/PoC.zip (`exploit`)
 
 ## Affected packages
 
-- `miniflux` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+miniflux+in%3Atitle+-%3E+in%3Atitle))
-  - 2.3.3@master
-  - 2.3.1@release-25.11
-  - 2.3.3@release-26.05
+- `gpac` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac+in%3Atitle+-%3E+in%3Atitle))
+  - 26.07.0@master
+  - 2.4.0@release-25.11
+  - 26.07.0@release-26.05
+- `gpac-unstable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac-unstable+in%3Atitle+-%3E+in%3Atitle))
+  - 26.07.0-unstable-2026-08-04@master
+  - 2.4.0-unstable-2025-12-23@release-25.11
+  - 26.07.0-unstable-2026-08-04@release-26.05
 
 ## Affected package maintainers
 
-@emilylange, @benpye, @rvolosatovs, @adamcstephens
+@thesn10, @mgdelacroix
 
 # Next steps
 
@@ -77,4 +81,4 @@ Miniflux 2.3.0 through 2.3.3 contains a server-side request forgery vulnerabilit
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573234
+GitHub: https://github.com/NixOS/nixpkgs/issues/573235
