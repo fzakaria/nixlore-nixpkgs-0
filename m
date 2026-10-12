@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtm: 2026.09.29 -> 2026.10.05
-Date: Mon, 12 Oct 2026 19:56:15 +0000
-Message-ID: <573124.merged.1791834975@nixpkgs.nixlore.dev>
-In-Reply-To: <573124@nixpkgs.nixlore.dev>
-References: <573124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mupdf, python3Packages.pymupdf: update to 1.28.x
+Date: Mon, 12 Oct 2026 19:56:26 +0000
+Message-ID: <573327.c6131590553@nixpkgs.nixlore.dev>
+In-Reply-To: <573327@nixpkgs.nixlore.dev>
+References: <573327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573124
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573327#issuecomment-6131590553
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6352b5723d6146c62413e9cb736930b7a073d67.
+We'll need to cherry-pick https://github.com/NixOS/nixpkgs/pull/539022 and fix the build of pymupdf.
+
+Also, please link to the changelog.
