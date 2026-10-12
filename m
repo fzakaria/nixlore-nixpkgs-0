@@ -1,15 +1,27 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tether: 0.2.35 -> 0.2.37
-Date: Mon, 12 Oct 2026 11:07:59 +0000
-Message-ID: <573144.merged.1791803279@nixpkgs.nixlore.dev>
-In-Reply-To: <573144@nixpkgs.nixlore.dev>
-References: <573144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcevcdec: add riscv64-linux support
+Date: Mon, 12 Oct 2026 11:08:02 +0000
+Message-ID: <573153.c6123046639@nixpkgs.nixlore.dev>
+In-Reply-To: <573153@nixpkgs.nixlore.dev>
+References: <573153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573144
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573153#issuecomment-6123046639
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02fe0d7e689e3ecca6fd26666d9c65e85a14549f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573153 --package lcevcdec`
+Commit: `a1348b02cbcf862756d411f53c5853998aabb059`
+
+---
+### `riscv64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lcevcdec
