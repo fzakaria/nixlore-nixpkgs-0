@@ -1,51 +1,45 @@
-From: "archandanime" <archandanime@users.noreply.github.com>
+From: "archandanime" <36922812+archandanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kasmweb: safely quote passwords during hash generation
-Date: Mon, 12 Oct 2026 04:41:38 +0000
-Message-ID: <573070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kasmweb: safely quote passwords during hash generation
+Date: Mon, 12 Oct 2026 04:41:39 +0000
+Message-ID: <573070.patch.c80eb10a86d7@nixpkgs.nixlore.dev>
+In-Reply-To: <573070@nixpkgs.nixlore.dev>
+References: <573070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573070/commits/c80eb10a86d744ac500d3471e266b6715b2c60f8
 X-GitHub-Login: archandanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In `initialize_kasmweb.sh`, passwords are passed directly to `printf` without quotes or a format specifier:
+Passwords containing percent signs (%) or whitespace were passed directly
+as the format string to unquoted printf:
 
-```bash
-ADMIN_HASH=$(printf @defaultAdminPassword@${ADMIN_SALT} | sha256sum | cut -c-64)
-USER_HASH=$(printf @defaultUserPassword@${USER_SALT} | sha256sum | cut -c-64)
-```
+  printf @defaultAdminPassword@${ADMIN_SALT}
 
-This causes issues if a user or admin password has special characters:
+When a password contains format specifiers (e.g. %s) or whitespace,
+printf attempts to interpret them, corrupting the input string before
+hashing. This causes the generated hash to mismatch the user's actual
+password, leading to permanent authentication failure.
 
-- If the password contains `%` (like `%s` or `%d`), `printf` treats it as a format specifier instead of a literal string.
-- If the password has spaces or escape characters, bash splits it into separate arguments.
-
-Because of this, the string piped into `sha256sum` gets corrupted, producing the wrong hash. When the user tries to log into the web interface later with the actual password, authentication will fail.
-
-**Changes:** Use `printf '%s' "..."` so the password and salt are always handled as literal strings.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
+Use `printf '%s' "..."` so passwords are treated strictly as literals.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573070
-base-commit: 309869d5b1c66e93d700a38d42528a59e8bfacb6
+ nixos/modules/services/web-apps/kasmweb/initialize_kasmweb.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/kasmweb/initialize_kasmweb.sh b/nixos/modules/services/web-apps/kasmweb/initialize_kasmweb.sh
+index 232fbf34028b..a2966f3305ac 100644
+--- a/nixos/modules/services/web-apps/kasmweb/initialize_kasmweb.sh
++++ b/nixos/modules/services/web-apps/kasmweb/initialize_kasmweb.sh
+@@ -92,9 +92,9 @@ sed -i -e "s/ token:.*/ token: \"@defaultManagerToken@\"/g" \
+ 
+ # Generate a salt and hash for the desired passwords. Update the yaml
+ ADMIN_SALT=$(cat /proc/sys/kernel/random/uuid)
+-ADMIN_HASH=$(printf @defaultAdminPassword@${ADMIN_SALT} | sha256sum | cut -c-64)
++ADMIN_HASH=$(printf '%s' "@defaultAdminPassword@${ADMIN_SALT}" | sha256sum | cut -c-64)
+ USER_SALT=$(cat /proc/sys/kernel/random/uuid)
+-USER_HASH=$(printf @defaultUserPassword@${USER_SALT} | sha256sum | cut -c-64)
++USER_HASH=$(printf '%s' "@defaultUserPassword@${USER_SALT}" | sha256sum | cut -c-64)
+ 
+ yq -i  '(.users.[] | select(.username=="admin@kasm.local") | .salt) = "'${ADMIN_SALT}'"'  @datastorePath@/conf/database/seed_data/default_properties.yaml
+ yq -i  '(.users.[] | select(.username=="admin@kasm.local") | .pw_hash) = "'${ADMIN_HASH}'"'  @datastorePath@/conf/database/seed_data/default_properties.yaml
