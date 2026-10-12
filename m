@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: fix macOS "app is damaged" issue
-Date: Mon, 12 Oct 2026 00:29:53 +0000
-Message-ID: <561388.merged.1791764993@nixpkgs.nixlore.dev>
-In-Reply-To: <561388@nixpkgs.nixlore.dev>
-References: <561388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.3.73 -> 4.3.160
+Date: Mon, 12 Oct 2026 09:59:57 +0000
+Message-ID: <561494.c6121976141@nixpkgs.nixlore.dev>
+In-Reply-To: <561494@nixpkgs.nixlore.dev>
+References: <561494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561388
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561494#issuecomment-6121976141
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bf343717ddb138089f66e71296d959259991988.
+Thank you!
