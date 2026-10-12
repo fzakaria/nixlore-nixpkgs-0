@@ -1,237 +1,143 @@
 From: "IanHollow" <72767437+IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] chatgpt: repair incomplete bundled plugin caches
-Date: Mon, 12 Oct 2026 23:45:38 +0000
-Message-ID: <573417.patch.128a1f109483@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] chatgpt: repair cache contents only while no application uses them
+Date: Mon, 12 Oct 2026 23:45:39 +0000
+Message-ID: <573417.patch.4393d7d23004@nixpkgs.nixlore.dev>
 In-Reply-To: <573417@nixpkgs.nixlore.dev>
 References: <573417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573417/commits/128a1f109483096ac7c2965b3d03af95507918d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573417/commits/4393d7d230042dff26d388539f3e797fd1e562f7
 X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Keep the existing initialization and directory-lock protocol. Refuse repair of an actively used cache, preserve runtime aliases and user additions, and bound app-start waits in the regression tests.
+
 Assisted-by: Codex (GPT-6)
 ---
- pkgs/by-name/ch/chatgpt/launcher.nix      |  23 +++-
- pkgs/by-name/ch/chatgpt/package.nix       |   3 +
- pkgs/by-name/ch/chatgpt/test-launcher.nix |  17 +++
- pkgs/by-name/ch/chatgpt/test-launcher.py  | 158 ++++++++++++++++++++++
- 4 files changed, 199 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/ch/chatgpt/test-launcher.nix
- create mode 100644 pkgs/by-name/ch/chatgpt/test-launcher.py
+ pkgs/by-name/ch/chatgpt/launcher.nix     | 12 ++++-
+ pkgs/by-name/ch/chatgpt/test-launcher.py | 65 ++++++++++++++++++++++--
+ 2 files changed, 72 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ch/chatgpt/launcher.nix b/pkgs/by-name/ch/chatgpt/launcher.nix
-index 403b9b45e3bc..fa57876fa246 100644
+index fa57876fa246..6091b8634c4d 100644
 --- a/pkgs/by-name/ch/chatgpt/launcher.nix
 +++ b/pkgs/by-name/ch/chatgpt/launcher.nix
-@@ -38,13 +38,32 @@ writeShellApplication {
-       fi
+@@ -39,6 +39,7 @@ writeShellApplication {
      done
  
--    if [[ ! -f "$resourcesPath/.complete" ]]; then
-+    resourcesAreComplete() {
-+      for resource in codex codex-code-mode-host cua_node native rg tectonic; do
-+        [[ "$resourcesPath/$resource" -ef "$CHATGPT_RESOURCES_SOURCE/$resource" ]] || return 1
-+      done
-+      # Check presence, not contents: Electron legitimately edits manifests.
-+      while IFS= read -r -d "" pluginFile; do
-+        [[ -f "$resourcesPath/plugins/$pluginFile" ]] || return 1
-+      done < <(find "$CHATGPT_RESOURCES_SOURCE/plugins" -type f -printf '%P\0')
-+    }
-+
-+    if [[ ! -f "$resourcesPath/.complete" ]] || ! resourcesAreComplete; then
-+      rm -f "$resourcesPath/.complete"
+     resourcesAreComplete() {
++      [[ -d "$CHATGPT_RESOURCES_SOURCE/plugins" ]] || return 1
+       for resource in codex codex-code-mode-host cua_node native rg tectonic; do
+         [[ "$resourcesPath/$resource" -ef "$CHATGPT_RESOURCES_SOURCE/$resource" ]] || return 1
+       done
+@@ -49,13 +50,18 @@ writeShellApplication {
+     }
+ 
+     if [[ ! -f "$resourcesPath/.complete" ]] || ! resourcesAreComplete; then
++      # Repair only with no running app reading or rewriting this resource tree.
++      # Do not wait indefinitely for an application to exit while holding initLock.
++      if ! flock --exclusive --nonblock "$resourcesLockFd"; then
++        echo "ChatGPT bundled-plugin cache needs repair but is in use; close the running app and retry." >&2
++        exit 1
++      fi
+       rm -f "$resourcesPath/.complete"
        ln -sfn -t "$resourcesPath" \
          "$CHATGPT_RESOURCES_SOURCE"/{codex,codex-code-mode-host,cua_node,native,rg,tectonic}
        mkdir -p "$resourcesPath/plugins"
        chmod -R u+w "$resourcesPath/plugins"
--      cp -RT --preserve=mode "$CHATGPT_RESOURCES_SOURCE/plugins" "$resourcesPath/plugins"
-+      # Restore missing files without overwriting existing mutable manifests,
-+      # including when another application instance is using this directory.
-+      cp -RT --update=none --preserve=mode "$CHATGPT_RESOURCES_SOURCE/plugins" "$resourcesPath/plugins"
+-      # Restore missing files without overwriting existing mutable manifests,
+-      # including when another application instance is using this directory.
++      # Restore missing files without overwriting existing mutable manifests.
+       cp -RT --update=none --preserve=mode "$CHATGPT_RESOURCES_SOURCE/plugins" "$resourcesPath/plugins"
        chmod -R u+w "$resourcesPath/plugins"
-+      # An incompatible existing file type cannot be repaired non-destructively.
-+      if ! resourcesAreComplete; then
-+        rm -f "$resourcesPath/.complete"
-+        echo "ChatGPT bundled-plugin cache is incomplete: $resourcesPath" >&2
-+        exit 1
-+      fi
+       # An incompatible existing file type cannot be repaired non-destructively.
+@@ -67,6 +73,8 @@ writeShellApplication {
        sync --file-system "$resourcesPath"
        touch "$resourcesPath/.complete"
        sync --file-system "$resourcesPath"
-diff --git a/pkgs/by-name/ch/chatgpt/package.nix b/pkgs/by-name/ch/chatgpt/package.nix
-index adb41649dc17..519a838fdd16 100644
---- a/pkgs/by-name/ch/chatgpt/package.nix
-+++ b/pkgs/by-name/ch/chatgpt/package.nix
-@@ -258,6 +258,9 @@ stdenv.mkDerivation (finalAttrs: {
-     sources = lib.importJSON ./source.json;
-     source = finalAttrs.passthru.sources.${system} or (throw "chatgpt is not supported on ${system}");
-     launcher = callPackage ./launcher.nix { };
-+    tests = lib.optionalAttrs isLinux {
-+      launcher = callPackage ./test-launcher.nix { inherit (finalAttrs.passthru) launcher; };
-+    };
-   };
++      # The launched app retains a shared lock so tmpfiles skips its resources.
++      flock --shared "$resourcesLockFd"
+     fi
+     exec {initLockFd}>&-
  
-   meta = {
-diff --git a/pkgs/by-name/ch/chatgpt/test-launcher.nix b/pkgs/by-name/ch/chatgpt/test-launcher.nix
-new file mode 100644
-index 000000000000..1768ce47a3c2
---- /dev/null
-+++ b/pkgs/by-name/ch/chatgpt/test-launcher.nix
-@@ -0,0 +1,17 @@
-+{
-+  launcher,
-+  runCommand,
-+  python3,
-+  util-linux,
-+}:
-+runCommand "chatgpt-launcher-test"
-+  {
-+    nativeBuildInputs = [
-+      python3
-+      util-linux
-+    ];
-+  }
-+  ''
-+    python3 ${./test-launcher.py} ${launcher}/bin/chatgpt-launcher
-+    touch "$out"
-+  ''
 diff --git a/pkgs/by-name/ch/chatgpt/test-launcher.py b/pkgs/by-name/ch/chatgpt/test-launcher.py
-new file mode 100644
-index 000000000000..d7c907487225
---- /dev/null
+index d7c907487225..7b74e99f6e00 100644
+--- a/pkgs/by-name/ch/chatgpt/test-launcher.py
 +++ b/pkgs/by-name/ch/chatgpt/test-launcher.py
-@@ -0,0 +1,158 @@
-+"""Test cache recovery and launcher behavior with a disposable fake app."""
-+
-+import json
-+import os
-+import subprocess
-+import sys
-+import tempfile
-+import unittest
-+from pathlib import Path
-+
-+LAUNCHER = Path(sys.argv.pop(1)).resolve()
-+
-+
-+class LauncherTests(unittest.TestCase):
-+    def setUp(self):
-+        self.temporary = tempfile.TemporaryDirectory(prefix="chatgpt-launcher-test-")
-+        self.addCleanup(self.temporary.cleanup)
-+        self.root = Path(self.temporary.name)
-+        self.source = self.root / "resources"
-+        self.source.mkdir()
-+        for resource in ["codex", "codex-code-mode-host", "rg"]:
-+            (self.source / resource).write_text("fixture")
-+        for resource in ["cua_node", "native", "tectonic"]:
-+            (self.source / resource).mkdir()
-+        self.manifest = Path("browser/.codex-plugin/plugin.json")
-+        self.service = Path("browser/scripts/browser service.mjs")
-+        for relative, content in [
-+            (self.manifest, '{"original": true}\n'),
-+            (self.service, "fixture\n"),
-+        ]:
-+            path = self.source / "plugins" / relative
-+            path.parent.mkdir(parents=True, exist_ok=True)
-+            path.write_text(content)
-+            path.chmod(0o444)
-+        app = self.root / "fake-app"
-+        app.write_text(
-+            f"#!{sys.executable}\n"
-+            + """
-+import json,os,sys
-+print(json.dumps({'args':sys.argv[1:],'resources':os.environ['CODEX_ELECTRON_BUNDLED_PLUGINS_RESOURCES_PATH']}),flush=True)
-+if os.environ.get('HOLD_APP'):
-+    sys.stdin.buffer.read(1)
-+"""
+@@ -2,6 +2,7 @@
+ 
+ import json
+ import os
++import selectors
+ import subprocess
+ import sys
+ import tempfile
+@@ -127,7 +128,29 @@ if os.environ.get('HOLD_APP'):
+                     command.kill()
+                 command.wait()
+ 
+-    def test_running_application_holds_cleanup_lock(self):
++    def wait_for_app(self, command):
++        # A failed or deadlocked launcher must not leave this test blocked on read.
++        with selectors.DefaultSelector() as selector:
++            selector.register(command.stdout, selectors.EVENT_READ)
++            self.assertTrue(
++                selector.select(timeout=10), "launcher did not start the app"
++            )
++        self.assertEqual(
++            json.loads(command.stdout.readline())["resources"], str(self.cache)
 +        )
-+        app.chmod(0o755)
-+        self.env = {
-+            **os.environ,
-+            "HOME": str(self.root / "home"),
-+            "XDG_CACHE_HOME": str(self.root / "cache"),
-+            "CHATGPT_EXECUTABLE": str(app),
-+            "CHATGPT_RESOURCES_SOURCE": str(self.source),
-+            "CHATGPT_RESOURCES_CACHE_KEY": "fixture-output",
-+            "NIXOS_OZONE_WL": "",
-+            "WAYLAND_DISPLAY": "",
-+        }
-+        self.cache = self.root / "cache/chatgpt/bundled-plugins-v2/fixture-output"
 +
-+    def launch(self, *args):
-+        result = subprocess.run(
-+            [str(LAUNCHER), *args],
-+            env=self.env,
-+            capture_output=True,
-+            text=True,
-+            timeout=10,
-+            check=True,
-+        )
-+        return json.loads(result.stdout)
-+
-+    def test_initialization_and_arguments(self):
-+        data = self.launch("--fixture", "argument with spaces")
-+        self.assertEqual(data["args"], ["--fixture", "argument with spaces"])
-+        self.assertEqual(data["resources"], str(self.cache))
-+        self.assertTrue((self.cache / ".complete").is_file())
-+        self.assertTrue((self.cache / "plugins" / self.service).stat().st_mode & 0o200)
-+        self.assertTrue((self.cache / "codex").samefile(self.source / "codex"))
-+
-+    def test_deleted_file_repaired_without_overwriting_manifest(self):
++    def test_runtime_aliases_and_user_additions_survive_repair(self):
 +        self.launch()
-+        manifest = self.cache / "plugins" / self.manifest
-+        manifest.write_text('{"modified": true}\n')
++        addition = self.cache / "plugins/local-addition"
++        addition.write_text("keep this file")
++        alias = self.cache / "plugins/latest"
++        alias.symlink_to("browser")
 +        (self.cache / "plugins" / self.service).unlink()
 +        self.launch()
-+        self.assertTrue((self.cache / "plugins" / self.service).is_file())
-+        self.assertEqual(manifest.read_text(), '{"modified": true}\n')
++        self.assertEqual(addition.read_text(), "keep this file")
++        self.assertEqual(os.readlink(alias), "browser")
 +
-+    def test_broken_helper_link_repaired(self):
-+        self.launch()
-+        (self.cache / "codex").unlink()
-+        (self.cache / "codex").symlink_to(self.root / "missing")
-+        self.launch()
-+        self.assertTrue((self.cache / "codex").samefile(self.source / "codex"))
-+
-+    def test_partial_initialization_preserves_existing_manifest(self):
-+        manifest = self.cache / "plugins" / self.manifest
-+        manifest.parent.mkdir(parents=True)
-+        manifest.write_text('{"modified": true}\n')
-+        self.launch()
-+        self.assertEqual(manifest.read_text(), '{"modified": true}\n')
-+        self.assertTrue((self.cache / "plugins" / self.service).is_file())
-+
-+    def test_wayland_requires_both_environment_variables(self):
-+        self.env["NIXOS_OZONE_WL"] = "1"
-+        self.assertEqual(self.launch()["args"], [])
-+        self.env["WAYLAND_DISPLAY"] = "wayland-fixture"
-+        self.assertIn("--ozone-platform=wayland", self.launch()["args"])
-+
-+    def test_concurrent_initialization(self):
-+        commands = [
-+            subprocess.Popen(
++    def test_repair_refuses_active_cache_then_succeeds_after_exit(self):
+         command = subprocess.Popen(
+             [str(LAUNCHER)],
+             env={**self.env, "HOLD_APP": "1"},
+@@ -137,9 +160,45 @@ if os.environ.get('HOLD_APP'):
+             text=True,
+         )
+         try:
+-            self.assertEqual(
+-                json.loads(command.stdout.readline())["resources"], str(self.cache)
++            self.wait_for_app(command)
++            missing = self.cache / "plugins" / self.service
++            missing.unlink()
++            manifest = self.cache / "plugins" / self.manifest
++            manifest.write_text('{"modified": true}\n')
++            result = subprocess.run(
 +                [str(LAUNCHER)],
 +                env=self.env,
-+                stdout=subprocess.PIPE,
-+                stderr=subprocess.PIPE,
++                capture_output=True,
 +                text=True,
-+            )
-+            for _ in range(2)
-+        ]
-+        try:
-+            for command in commands:
-+                stdout, stderr = command.communicate(timeout=10)
-+                self.assertEqual(command.returncode, 0, stderr)
-+                self.assertEqual(json.loads(stdout)["resources"], str(self.cache))
-+            self.assertTrue((self.cache / "plugins" / self.service).is_file())
++                timeout=10,
++                check=False,
+             )
++            self.assertNotEqual(result.returncode, 0)
++            self.assertIn("cache needs repair but is in use", result.stderr)
++            self.assertFalse(missing.exists())
++            self.assertTrue((self.cache / ".complete").is_file())
++            self.assertEqual(manifest.read_text(), '{"modified": true}\n')
++            command.communicate(input="x", timeout=10)
++            self.assertEqual(command.returncode, 0)
++            self.launch()
++            self.assertTrue(missing.is_file())
++            self.assertEqual(manifest.read_text(), '{"modified": true}\n')
 +        finally:
-+            for command in commands:
-+                if command.poll() is None:
-+                    command.kill()
-+                command.wait()
++            if command.poll() is None:
++                command.kill()
++            command.wait()
 +
 +    def test_running_application_holds_cleanup_lock(self):
 +        command = subprocess.Popen(
@@ -243,22 +149,7 @@ index 000000000000..d7c907487225
 +            text=True,
 +        )
 +        try:
-+            self.assertEqual(
-+                json.loads(command.stdout.readline())["resources"], str(self.cache)
-+            )
-+            result = subprocess.run(
-+                ["flock", "--exclusive", "--nonblock", str(self.cache), "true"],
-+                timeout=10,
-+                check=False,
-+            )
-+            self.assertEqual(result.returncode, 1)
-+            command.communicate(input="x", timeout=10)
-+            self.assertEqual(command.returncode, 0)
-+        finally:
-+            if command.poll() is None:
-+                command.kill()
-+            command.wait()
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
++            self.wait_for_app(command)
+             result = subprocess.run(
+                 ["flock", "--exclusive", "--nonblock", str(self.cache), "true"],
+                 timeout=10,
