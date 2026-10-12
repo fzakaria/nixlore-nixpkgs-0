@@ -1,19 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: make compound licenses the default
-Date: Mon, 12 Oct 2026 08:31:21 +0000
-Message-ID: <568049.r5488215079@nixpkgs.nixlore.dev>
-In-Reply-To: <568049@nixpkgs.nixlore.dev>
-References: <568049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.dream-html: 3.11.2 -> 4.0.0
+Date: Mon, 12 Oct 2026 08:44:48 +0000
+Message-ID: <567608.r5488355053@nixpkgs.nixlore.dev>
+In-Reply-To: <567608@nixpkgs.nixlore.dev>
+References: <567608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568049#pullrequestreview-5488215079
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567608#pullrequestreview-5488355053
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+This PR is SPAM (duplicate of #567606).
