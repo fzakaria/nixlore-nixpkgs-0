@@ -1,41 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GPAC MP4Box os_thread.c gf_mx_v use after free
-Date: Mon, 12 Oct 2026 15:00:27 +0000
-Message-ID: <573235@nixpkgs.nixlore.dev>
+Subject: Traccar 5.7 through 6.16.0 Login CSRF via OpenID Connect Callback
+Date: Mon, 12 Oct 2026 15:00:34 +0000
+Message-ID: <573236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573236
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2984)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2985)
 
-## [CVE-2026-108538](https://tracker.security.nixos.org/suggestions/by-id/51340) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-108538))
+## [CVE-2026-108738](https://tracker.security.nixos.org/suggestions/by-id/51361) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-108738))
 
-**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+**2.3 LOW** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): Low (L)
 - Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
 - Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -48,32 +47,30 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**GPAC MP4Box os_thread.c gf_mx_v use after free**
-A security vulnerability has been detected in GPAC up to 26.07.0. The impacted element is the function gf_mx_v of the file utils/os_thread.c of the component MP4Box. Such manipulation leads to use after free. The attack can be launched remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in any way.
+**Traccar 5.7 through 6.16.0 Login CSRF via OpenID Connect Callback**
+Traccar 5.7 through 6.16.0 contains a cross-site request forgery vulnerability that allows attackers to log victims into attacker-controlled accounts because the OpenID Connect callback never validates the OAuth state parameter. Attackers can induce a victim's browser to load /api/session/openid/callback with their own authorization code, causing data the victim enters, such as registered devices, to land in the attacker's account.
 
 ### References
 
-- [VDB-416193 | GPAC MP4Box os_thread.c gf_mx_v use after free](https://vuldb.com/vuln/416193) (`vdb-entry`, `technical-description`)
-- [VDB-416193 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/416193/cti) (`signature`, `permissions-required`)
-- [CVE-2026-108538 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-108538) (`third-party-advisory`)
-- [Submit #941979 | gpac v26.07.0 Memory Corruption](https://vuldb.com/submit/941979) (`third-party-advisory`)
-- https://github.com/user-attachments/files/31270809/PoC.zip (`exploit`)
+- https://hackmd.io/@haind/traccar-oidc-client-missing-state-login-csrf (`third-party-advisory`)
+- https://github.com/traccar/traccar/blob/cfab560c79ee9c9eaa41c79c6df351e820d6284b/src/main/java/org/traccar/database/OpenIdProvider.java#L110-L198 (`technical-description`)
+- https://github.com/traccar/traccar/blob/cfab560c79ee9c9eaa41c79c6df351e820d6284b/src/main/java/org/traccar/api/resource/SessionResource.java#L175-L193 (`technical-description`)
+- https://github.com/traccar/traccar (`product`)
+- [VulnCheck Advisory: Traccar 5.7 through 6.16.0 Login CSRF via OpenID Connect Callback](https://www.vulncheck.com/advisories/traccar-5.7-through-6.16.0-login-csrf-via-openid-connect-callback) (`third-party-advisory`)
 
 ## Affected packages
 
-- `gpac` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac+in%3Atitle+-%3E+in%3Atitle))
-  - 26.07.0@master
-  - 2.4.0@release-25.11
-  - 26.07.0@release-26.05
-- `gpac-unstable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac-unstable+in%3Atitle+-%3E+in%3Atitle))
-  - 26.07.0-unstable-2026-08-04@master
-  - 2.4.0-unstable-2025-12-23@release-25.11
-  - 26.07.0-unstable-2026-08-04@release-26.05
+- `traccar` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+traccar+in%3Atitle+-%3E+in%3Atitle))
+  - 6.15.3@master
+  - 6.6@release-25.05
+  - 6.13.0@release-25.11
+  - 6.15.2@release-26.05
 
 ## Affected package maintainers
 
-@thesn10, @mgdelacroix
+@frederictobiasc, @ungeskriptet
 
 # Next steps
 
@@ -81,4 +78,4 @@ A security vulnerability has been detected in GPAC up to 26.07.0. The impacted e
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573235
+GitHub: https://github.com/NixOS/nixpkgs/issues/573236
