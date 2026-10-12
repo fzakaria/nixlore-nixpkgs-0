@@ -1,32 +1,31 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/48] conky: rely on Python environment splicing
-Date: Mon, 12 Oct 2026 05:03:43 +0000
-Message-ID: <573073.patch.8214ef391b89@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/48] deviceTree: rely on Python environment splicing
+Date: Mon, 12 Oct 2026 05:03:44 +0000
+Message-ID: <573073.patch.e4bc7dd9386f@nixpkgs.nixlore.dev>
 In-Reply-To: <573073@nixpkgs.nixlore.dev>
 References: <573073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/8214ef391b8949146141e34cf40c9432e3187f85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/e4bc7dd9386f1ebaf5cb6a9a3893abaa5de84f43
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/conky/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/os-specific/linux/device-tree/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
-index 3c164a706aef..e3eb8c0084e6 100644
---- a/pkgs/os-specific/linux/conky/default.nix
-+++ b/pkgs/os-specific/linux/conky/default.nix
-@@ -118,8 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional docsSupport pandoc
-   ++ lib.optional (docsSupport || extrasSupport) (
--    # Use buildPackages to work around https://github.com/NixOS/nixpkgs/issues/305858
--    buildPackages.python3.withPackages (ps: [
-+    python3.withPackages (ps: [
-       ps.jinja2
-       ps.pyyaml
-     ])
+diff --git a/pkgs/os-specific/linux/device-tree/default.nix b/pkgs/os-specific/linux/device-tree/default.nix
+index a40c2d7c355b..6f3606c27cb6 100644
+--- a/pkgs/os-specific/linux/device-tree/default.nix
++++ b/pkgs/os-specific/linux/device-tree/default.nix
+@@ -39,7 +39,7 @@
+     stdenvNoCC.mkDerivation {
+       name = "device-tree-overlays";
+       nativeBuildInputs = [
+-        (python3.pythonOnBuildForHost.withPackages (ps: [ ps.libfdt ]))
++        (python3.withPackages (ps: [ ps.libfdt ]))
+       ];
+       buildCommand = ''
+         python ${./apply_overlays.py} --source ${base} --destination $out --overlays ${writers.writeJSON "overlays.json" overlays'}
