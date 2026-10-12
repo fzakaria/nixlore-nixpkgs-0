@@ -1,52 +1,51 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nono: install shell completions
-Date: Mon, 12 Oct 2026 15:09:56 +0000
-Message-ID: <573242.patch.4a69032b6c6b@nixpkgs.nixlore.dev>
-In-Reply-To: <573242@nixpkgs.nixlore.dev>
-References: <573242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cons: fix license
+Date: Mon, 12 Oct 2026 15:10:17 +0000
+Message-ID: <573243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573242/commits/4a69032b6c6bfb91e49b7a06d5abec01d4c4593f
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573243
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nono/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+https://github.com/pythological/python-cons/blob/v0.4.7/LICENSE.txt
 
-diff --git a/pkgs/by-name/no/nono/package.nix b/pkgs/by-name/no/nono/package.nix
-index 2bdcfa21cf3c..860305207f00 100644
---- a/pkgs/by-name/no/nono/package.nix
-+++ b/pkgs/by-name/no/nono/package.nix
-@@ -8,6 +8,7 @@
- 
-   dbus,
- 
-+  installShellFiles,
-   writableTmpDirAsHomeHook,
-   gitMinimal,
-   nix-update-script,
-@@ -29,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     pkg-config
-+    installShellFiles
-   ];
- 
-   buildInputs = [
-@@ -227,6 +229,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ]
-   );
- 
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd nono \
-+      --bash <($out/bin/nono completion bash) \
-+      --zsh <($out/bin/nono completion zsh) \
-+      --fish <($out/bin/nono completion fish)
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
-   meta = {
-     description = "Secure, kernel-enforced sandbox for AI agents, MCP and LLM workloads";
+Related to https://github.com/NixOS/nixpkgs/issues/564638
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573243
+base-commit: 4140aa8c795cd2c144928e6fb4e6d182cae78b37
