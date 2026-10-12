@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fittrackee: 1.3.5 -> 1.4.0b1
-Date: Mon, 12 Oct 2026 00:14:00 +0000
-Message-ID: <567730.c6115477806@nixpkgs.nixlore.dev>
-In-Reply-To: <567730@nixpkgs.nixlore.dev>
-References: <567730@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 12 Oct 2026 04:58:08 +0000
+Message-ID: <567960.c6118031309@nixpkgs.nixlore.dev>
+In-Reply-To: <567960@nixpkgs.nixlore.dev>
+References: <567960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567730#issuecomment-6115477806
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-6118031309
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/573016 updates to 1.3.6 and should stop r-ryantm from making pre-release PRs.
+AFAIK, no blocker for Coq (aka Rocq) and no blocker for OCaml.
