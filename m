@@ -1,53 +1,39 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] python3Packages.dm-tree: fix build with __structuredAttrs
-Date: Mon, 12 Oct 2026 22:10:58 +0000
-Message-ID: <573405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dm-tree: fix build with __structuredAttrs
+Date: Mon, 12 Oct 2026 22:10:59 +0000
+Message-ID: <573405.patch.4577918a599a@nixpkgs.nixlore.dev>
+In-Reply-To: <573405@nixpkgs.nixlore.dev>
+References: <573405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573405/commits/4577918a599a278b642a9efb7d11d86d2ffdd559
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-__structuredAttrs is now enabled by default for python packages. this means that the current way of passing cmakeFlags, by interpreting it as string in the environment variable, no longer works; it now becomes a regular bash array. to work around this, we expand it directly in nix.
+__structuredAttrs is now enabled by default for python packages. this
+means that the current way of passing cmakeFlags, by interpreting it as
+string in the environment variable, no longer works; it now becomes a
+regular bash array. to work around this, we expand it directly in nix.
 
-the other alternative i can think of is using `'import json; cmake_args = json.load(open(os.environ["NIX_ATTRS_JSON_FILE"])).get("cmakeFlags", []) + ['` but i'm not sure that's much better either. let me know if you'd prefer that or can come up with some other approach.
-
-failing build logs: https://hydra.nixos.org/build/348959351/step/2/log
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+the other alternative i can think of is using
+'import json; cmake_args = json.load(open(os.environ["NIX_ATTRS_JSON_FILE"])).get("cmakeFlags", []) + ['
+but i'm not sure that's much better either.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573405
-base-commit: 9c535cab08144f0a42e9362b3625ace23924a97d
+ pkgs/development/python-modules/dm-tree/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
+index 45792a3f70d5..e6d6f3c25105 100644
+--- a/pkgs/development/python-modules/dm-tree/default.nix
++++ b/pkgs/development/python-modules/dm-tree/default.nix
+@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
+     substituteInPlace setup.py \
+       --replace-fail \
+         "cmake_args = [" \
+-        'cmake_args = [ *os.environ.get("cmakeFlags", "").split(),'
++        "cmake_args = [ *\"''${cmakeFlags[*]}\".split(),"
+   '';
+   cmakeFlags = [
+     (lib.cmakeBool "USE_SYSTEM_ABSEIL" true)
