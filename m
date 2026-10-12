@@ -1,45 +1,106 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/61] nixos/swraid: Drop scripted stage 1
-Date: Mon, 12 Oct 2026 01:05:39 +0000
-Message-ID: <573038.patch.2fe3f65e94c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/61] nixos/lvm: Drop scripted stage 1
+Date: Mon, 12 Oct 2026 01:05:40 +0000
+Message-ID: <573038.patch.68cf573c2402@nixpkgs.nixlore.dev>
 In-Reply-To: <573038@nixpkgs.nixlore.dev>
 References: <573038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573038/commits/2fe3f65e94c3cb9ba51c9540f07fa4033ac833b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573038/commits/68cf573c240255721463bacf52be0549e8049421
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/swraid.nix | 16 ----------------
- 1 file changed, 16 deletions(-)
+ nixos/modules/tasks/lvm.nix | 56 ++-----------------------------------
+ 1 file changed, 2 insertions(+), 54 deletions(-)
 
-diff --git a/nixos/modules/tasks/swraid.nix b/nixos/modules/tasks/swraid.nix
-index 556bb45a456b..d2acfa914a9d 100644
---- a/nixos/modules/tasks/swraid.nix
-+++ b/nixos/modules/tasks/swraid.nix
-@@ -79,22 +79,6 @@ in
-         "raid456"
-       ];
+diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
+index 4b33b3e79ed0..82dec5089535 100644
+--- a/nixos/modules/tasks/lvm.nix
++++ b/nixos/modules/tasks/lvm.nix
+@@ -43,13 +43,8 @@ in
+   };
  
--      extraUdevRulesCommands = lib.mkIf (!config.boot.initrd.systemd.enable) ''
--        cp -v ${pkgs.mdadm}/lib/udev/rules.d/*.rules $out/
+   options.boot.initrd.services.lvm.enable = mkEnableOption "booting from LVM2 in the initrd" // {
+-    description = ''
+-      *This will only be used when systemd is used in stage 1.*
+-
+-      Whether to enable booting from LVM2 in the initrd.
+-    '';
+-    default = config.boot.initrd.systemd.enable && config.services.lvm.enable;
+-    defaultText = lib.literalExpression "config.boot.initrd.systemd.enable && config.services.lvm.enable";
++    default = config.services.lvm.enable;
++    defaultText = lib.literalExpression "config.services.lvm.enable";
+   };
+ 
+   config = mkMerge [
+@@ -90,18 +85,6 @@ in
+         systemd.initrdBin = lib.mkIf config.boot.initrd.services.lvm.enable [
+           pkgs.thin-provisioning-tools
+         ];
+-
+-        extraUtilsCommands = mkIf (!config.boot.initrd.systemd.enable) ''
+-          for BIN in ${pkgs.thin-provisioning-tools}/bin/*; do
+-            copy_bin_and_libs $BIN
+-          done
+-        '';
+-
+-        extraUtilsCommandsTest = mkIf (!config.boot.initrd.systemd.enable) ''
+-          ls ${pkgs.thin-provisioning-tools}/bin/ | grep -v pdata_tools | while read BIN; do
+-            $out/bin/$(basename $BIN) --help > /dev/null
+-          done
+-        '';
+       };
+ 
+       environment.etc."lvm/lvm.conf".text =
+@@ -131,21 +114,6 @@ in
+           kernelModules = [ "dm-vdo" ];
+ 
+           systemd.initrdBin = lib.mkIf config.boot.initrd.services.lvm.enable [ pkgs.vdo ];
+-
+-          extraUtilsCommands = mkIf (!config.boot.initrd.systemd.enable) ''
+-            ls ${pkgs.vdo}/bin/ | while read BIN; do
+-              copy_bin_and_libs ${pkgs.vdo}/bin/$BIN
+-            done
+-            substituteInPlace $out/bin/vdorecover --replace "${pkgs.bash}/bin/bash" "/bin/sh"
+-            substituteInPlace $out/bin/adaptlvm --replace "${pkgs.bash}/bin/bash" "/bin/sh"
+-          '';
+-
+-          extraUtilsCommandsTest = mkIf (!config.boot.initrd.systemd.enable) ''
+-            exclude='adaptlvm|vdorecover|vdocalculatesize'
+-            ls ${pkgs.vdo}/bin/ | grep -vE "($exclude)" | while read BIN; do
+-              $out/bin/$(basename $BIN) --help > /dev/null
+-            done
+-          '';
+         };
+       };
+ 
+@@ -170,26 +138,6 @@ in
+           dmeventd/executable = /bin/false
+           activation/monitoring = 0
+         '';
+-
+-      boot.initrd.preLVMCommands = mkIf (!config.boot.initrd.systemd.enable) ''
+-        mkdir -p /etc/lvm
+-        cat << EOF >> /etc/lvm/lvm.conf
+-        ${optionalString cfg.boot.thin.enable (
+-          concatMapStringsSep "\n" (bin: "global/${bin}_executable = $(command -v ${bin})") [
+-            "thin_check"
+-            "thin_dump"
+-            "thin_repair"
+-            "cache_check"
+-            "cache_dump"
+-            "cache_repair"
+-          ]
+-        )}
+-        ${optionalString cfg.dmeventd.enable ''
+-          dmeventd/executable = "$(command -v false)"
+-          activation/monitoring = 0
+-        ''}
+-        EOF
 -      '';
--
--      extraUtilsCommands = lib.mkIf (!config.boot.initrd.systemd.enable) ''
--        # Add RAID mdadm tool.
--        copy_bin_and_libs ${pkgs.mdadm}/sbin/mdadm
--        copy_bin_and_libs ${pkgs.mdadm}/sbin/mdmon
--      '';
--
--      extraUtilsCommandsTest = lib.mkIf (!config.boot.initrd.systemd.enable) ''
--        $out/bin/mdadm --version
--      '';
--
--      extraFiles."/etc/mdadm.conf".source = pkgs.writeText "mdadm.conf" mdadm_conf.text;
--
-       systemd = {
-         contents."/etc/mdadm.conf".text = mdadm_conf.text;
+     })
+   ];
  
