@@ -1,55 +1,82 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "Seong Yong-ju" <sei40kr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jj-hunk-tool: init at 0.1.0-unstable-2026-06-05
-Date: Mon, 12 Oct 2026 13:57:28 +0000
-Message-ID: <573207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jj-hunk-tool: init at 0.1.0-unstable-2026-06-05
+Date: Mon, 12 Oct 2026 13:57:29 +0000
+Message-ID: <573207.patch.24d29ad23d62@nixpkgs.nixlore.dev>
+In-Reply-To: <573207@nixpkgs.nixlore.dev>
+References: <573207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573207/commits/24d29ad23d62c016cfe7b16f9b7a6b41bcaff3bc
 X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [jj-hunk-tool](https://github.com/mvzink/jj-hunk-tool): non-interactive hunk-level operations (`split`, `squash`, `diffedit`, `restore`, `absorb`) for Jujutsu, built on git-surgeon. Think `jj split -i` without the interactive diff editor; hunks get stable IDs you can pass on the command line.
+Non-interactive hunk-level operations (split, squash, diffedit,
+restore, absorb) for Jujutsu, built on git-surgeon. Upstream has no
+tagged release yet, so pin the latest commit on the default branch.
 
-Upstream has no tagged release yet, so this pins the latest commit on the default branch. The agent skills upstream ships under `skills/` are installed through `installAgentSkills`. The integration tests drive a real jj repository, hence `jujutsu`, `git` and `writableTmpDirAsHomeHook` in `nativeCheckInputs`.
+Upstream ships agent skills under skills/, installed via
+installAgentSkills. The integration tests spawn a real jj repository,
+hence jujutsu, git and a writable HOME in nativeCheckInputs.
 
-Related: #528053 packages the same tool at an older commit (and its version string dates the pin to 2025 while the commit is from 2026-05-05). Happy to close this one in favour of that PR if its author picks it back up.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Fable 5.1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573207
-base-commit: 3cc854282503206e7f7dec4c32d33af39a1080dc
+ pkgs/by-name/jj/jj-hunk-tool/package.nix | 48 ++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/jj/jj-hunk-tool/package.nix
+
+diff --git a/pkgs/by-name/jj/jj-hunk-tool/package.nix b/pkgs/by-name/jj/jj-hunk-tool/package.nix
+new file mode 100644
+index 000000000000..7bc63a45d6d7
+--- /dev/null
++++ b/pkgs/by-name/jj/jj-hunk-tool/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  git,
++  installAgentSkills,
++  jujutsu,
++  nix-update-script,
++  writableTmpDirAsHomeHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "jj-hunk-tool";
++  version = "0.1.0-unstable-2026-06-05";
++
++  src = fetchFromGitHub {
++    owner = "mvzink";
++    repo = "jj-hunk-tool";
++    rev = "817a3d19cab8ed9bf04ebf64f2f3073fe195d641";
++    hash = "sha256-HtuR2IL/WIq6+y8saHFAyquQ8cFGvvz0t3VqZXBQ7gI=";
++  };
++
++  cargoHash = "sha256-ncpm8g5In2Ih5cx3AnG2vPfGFy5oMnR012hBKqV4fYw=";
++
++  __structuredAttrs = true;
++
++  # Installs upstream's skills/ into $out/share/skills/jj-hunk-tool.
++  nativeBuildInputs = [ installAgentSkills ];
++
++  # Integration tests drive a real jj repository.
++  nativeCheckInputs = [
++    git
++    jujutsu
++    writableTmpDirAsHomeHook
++  ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
++
++  meta = {
++    description = "Non-interactive hunk-level operations for Jujutsu (jj)";
++    homepage = "https://github.com/mvzink/jj-hunk-tool";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sei40kr ];
++    mainProgram = "jj-hunk-tool";
++  };
++})
