@@ -1,12 +1,12 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/48] python: enable integration tests for cross builds
-Date: Mon, 12 Oct 2026 05:03:10 +0000
-Message-ID: <573073.patch.ad5be9fd9468@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/48] python: enable Conda tests for cross builds
+Date: Mon, 12 Oct 2026 05:03:11 +0000
+Message-ID: <573073.patch.d86db9ed93db@nixpkgs.nixlore.dev>
 In-Reply-To: <573073@nixpkgs.nixlore.dev>
 References: <573073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/ad5be9fd946835a7a30f0d21e51caf4288b77d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/d86db9ed93db754ac9983d3761db518ad2bb68df
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,59 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex, GPT-6-Astra xhigh
 ---
- .../development/interpreters/python/tests.nix | 31 +++++++++++++------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ .../development/interpreters/python/tests.nix | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
-index bf09e869ff94..66df46fc50d4 100644
+index 66df46fc50d4..97bf9cf89b03 100644
 --- a/pkgs/development/interpreters/python/tests.nix
 +++ b/pkgs/development/interpreters/python/tests.nix
-@@ -128,22 +128,32 @@ let
-     {
-       # Make sure tkinter is importable. See https://github.com/NixOS/nixpkgs/issues/238990
-       tkinter = callPackage ./tests/test_tkinter {
--        interpreter = python;
--      };
+@@ -339,16 +339,17 @@ let
+       }
+     );
+ 
+-  # depends on mypy, which depends on CPython internals
+-  condaTests = lib.optionalAttrs (!python.isPyPy) (
++  # Test importing a package installed from a Conda archive.
++  condaTests =
+     let
+-      requests = callPackage (
++      testPython = python.pythonOnBuildForHost;
++      requests = pkgs.pkgsBuildBuild.callPackage (
+         {
+           autoPatchelfHook,
+           fetchurl,
+           pythonCondaPackages,
+         }:
+-        python.pkgs.buildPythonPackage {
++        testPython.pkgs.buildPythonPackage {
+           pname = "requests";
+           version = "2.24.0";
+           pyproject = false;
+@@ -359,12 +360,12 @@ let
+           nativeBuildInputs = [
+             autoPatchelfHook
+           ]
+-          ++ (with python.pkgs; [
++          ++ (with testPython.pkgs; [
+             condaUnpackHook
+             condaInstallHook
+           ]);
+           buildInputs = pythonCondaPackages.condaPatchelfLibs;
+-          propagatedBuildInputs = with python.pkgs; [
++          propagatedBuildInputs = with testPython.pkgs; [
+             chardet
+             idna
+             urllib3
+@@ -374,16 +375,15 @@ let
+       ) { };
+       pythonWithRequests = requests.pythonModule.withPackages (ps: [ requests ]);
+     in
+-    lib.optionalAttrs (python.isPy3k && stdenv.hostPlatform.isLinux) {
++    lib.optionalAttrs (!python.isPyPy && python.isPy3k && stdenv.buildPlatform.isLinux) {
+       condaExamplePackage = runCommand "import-requests" { } ''
+         ${pythonWithRequests.interpreter} -c "import requests" > $out
+       '';
 -    }
--    // lib.optionalAttrs (python.isPy3k && python.pythonOlder "3.13" && !stdenv.hostPlatform.isDarwin) {
--      # darwin has no split-debug
--      # fails on python3.13
--      cpython-gdb = callPackage ./tests/test_cpython_gdb {
--        interpreter = python;
-+        interpreter = python.pythonOnBuildForHost;
-       };
-     }
-+    //
-+      lib.optionalAttrs
-+        (
-+          python.isPy3k
-+          # Fails on Python 3.13.
-+          && python.pythonOlder "3.13"
-+          # Darwin has no split-debug.
-+          && !stdenv.buildPlatform.isDarwin
-+        )
-+        {
-+          cpython-gdb = callPackage ./tests/test_cpython_gdb {
-+            interpreter = python.pythonOnBuildForHost;
-+
-+            # GDB must target the build platform to debug this interpreter.
-+            gdb = pkgs.pkgsBuildBuild.gdb;
-+          };
-+        }
-     // lib.optionalAttrs (python.isPy3k && python.pythonOlder "3.13") {
-       # Before the addition of NIX_PYTHONPREFIX mypy was broken with typed packages
-       # mypy does not yet support python3.13
-       # https://github.com/python/mypy/issues/17264
-       nix-pythonprefix-mypy = callPackage ./tests/test_nix_pythonprefix {
--        interpreter = python;
-+        interpreter = python.pythonOnBuildForHost;
-       };
-     }
-   );
-@@ -375,4 +385,5 @@ in
+-  );
++    };
+ 
+ in
  overrideTests
  // editableTests
  // environmentTests
--// lib.optionalAttrs (stdenv.hostPlatform == stdenv.buildPlatform) (integrationTests // condaTests)
-+// integrationTests
-+// lib.optionalAttrs (stdenv.hostPlatform == stdenv.buildPlatform) condaTests
+ // integrationTests
+-// lib.optionalAttrs (stdenv.hostPlatform == stdenv.buildPlatform) condaTests
++// condaTests
