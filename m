@@ -1,17 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aldente: 1.37 -> 1.39.4
-Date: Mon, 12 Oct 2026 19:31:40 +0000
-Message-ID: <573154.r5495189097@nixpkgs.nixlore.dev>
-In-Reply-To: <573154@nixpkgs.nixlore.dev>
-References: <573154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: patch CVE-2026-108976
+Date: Mon, 12 Oct 2026 19:32:23 +0000
+Message-ID: <573262.rc4251649579@nixpkgs.nixlore.dev>
+In-Reply-To: <573262.patch.68665701b8fc@nixpkgs.nixlore.dev>
+References: <573262@nixpkgs.nixlore.dev> <573262.patch.68665701b8fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573154#pullrequestreview-5495189097
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573262#discussion_r4251649579
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -112,6 +112,15 @@ in
+>      rev = "emacs-31.1";
+>      hash = "sha256-lFT5Vt49G17t/fRm5yppO5p9ui10I9JNJVaGO1GPZFI=";
+>      patches = fetchpatch: [
+> +      (fetchpatch {
+> +        name = "CVE-2026-108976.patch";
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+We should also add this patch to Emacsen on 26.05.
