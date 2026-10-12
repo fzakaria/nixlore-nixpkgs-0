@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordcraft: 0.5.0 -> 0.6.1
-Date: Mon, 12 Oct 2026 20:52:42 +0000
-Message-ID: <573313.merged.1791838362@nixpkgs.nixlore.dev>
-In-Reply-To: <573313@nixpkgs.nixlore.dev>
-References: <573313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtksourceview: Prevents timeout of gtksourceview build when resources are contested
+Date: Mon, 12 Oct 2026 20:52:58 +0000
+Message-ID: <573199.c6132418610@nixpkgs.nixlore.dev>
+In-Reply-To: <573199@nixpkgs.nixlore.dev>
+References: <573199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573313
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573199#issuecomment-6132418610
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb0668bb4d2471e1aaa767652a520c35ac0048f3.
+I fixed the prefix for you. Technically, the package attributes are `gtksourceview4` and `gtksourceview5` and there is no package `gtksourceview`. Getting the prefix right is good practice [because it influences what OfBorg (CI) builds](https://github.com/NixOS/nixpkgs/blob/cb05a63e8584e596c5747f368669e7c7ff3615aa/pkgs/README.md#commit-conventions). Not super important in this case, but good practice.
