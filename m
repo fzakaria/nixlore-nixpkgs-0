@@ -1,17 +1,17 @@
-From: "felixzieger" <felixzieger@users.noreply.github.com>
+From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scooter: 0.9.1 -> 0.10.0
-Date: Mon, 12 Oct 2026 07:09:48 +0000
-Message-ID: <572693.r5487459654@nixpkgs.nixlore.dev>
-In-Reply-To: <572693@nixpkgs.nixlore.dev>
-References: <572693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-enhance: 0.8.0 -> 0.8.1
+Date: Mon, 12 Oct 2026 07:13:28 +0000
+Message-ID: <572688.rc4245474082@nixpkgs.nixlore.dev>
+In-Reply-To: <572688.patch.99d77d6954e5@nixpkgs.nixlore.dev>
+References: <572688@nixpkgs.nixlore.dev> <572688.patch.99d77d6954e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572693#pullrequestreview-5487459654
-X-GitHub-Login: felixzieger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572688#discussion_r4245474082
+X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gh/gh-enhance/package.nix b/pkgs/by-name/gh/gh-enhance/package.nix
 
-Reviewed-by: felixzieger <felixzieger@users.noreply.github.com>
+`__darwinAllowLocalNetworking = true;`
