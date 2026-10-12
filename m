@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode_2: init at 2.0.26
-Date: Mon, 12 Oct 2026 08:46:01 +0000
-Message-ID: <572946.c6120844058@nixpkgs.nixlore.dev>
-In-Reply-To: <572946@nixpkgs.nixlore.dev>
-References: <572946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] pythonPackages.*: remove redundant structuredAttrs
+Date: Mon, 12 Oct 2026 08:46:04 +0000
+Message-ID: <572961.c6120844749@nixpkgs.nixlore.dev>
+In-Reply-To: <572961@nixpkgs.nixlore.dev>
+References: <572961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572946#issuecomment-6120844058
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961#issuecomment-6120844749
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's already an open PR (https://github.com/NixOS/nixpkgs/pull/569770) that includes opencide desktop as well. ~~I'll try to do a review in the next few days.~~ I added a review in #569770.
+i seems that `pleroma-bot` can be used as a library: https://github.com/ioistired/iobot/blob/trunk/iobot.py#L9, but that's clearly not the primary usage.
