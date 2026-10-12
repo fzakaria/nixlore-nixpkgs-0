@@ -1,79 +1,108 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: calamares-nixos-extensions: remove pantheon desktop
-Date: Mon, 12 Oct 2026 17:34:21 +0000
-Message-ID: <573292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupytext: 1.19.5 -> 1.19.6
+Date: Mon, 12 Oct 2026 17:36:55 +0000
+Message-ID: <573186.c6129394109@nixpkgs.nixlore.dev>
+In-Reply-To: <573186@nixpkgs.nixlore.dev>
+References: <573186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573292
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573186#issuecomment-6129394109
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-The Pantheon Desktop does not work (for me). It often crashes and i loose data. It is dangerous to recommend it to users.
-
-The first step to protect users from it is to not recommend it to new users. It might work for existing users.
-
-If i'm the only one with these issues (https://github.com/NixOS/nixpkgs/issues/556713, https://github.com/NixOS/nixpkgs/issues/573274, https://github.com/NixOS/nixpkgs/issues/556736), we can keep it. Please comment if you also experience crashes or not as a Pantheon users. But i might be the last user left who bothers to use this broken software.
-
-It can also be tested if the issues are resolved in nixos unstable, but i don't expect that.
-
-### Steps to reproduce
-
-1. Use Pantheon
-
-### Expected behaviour
-
-New users should not be able to install a broken desktop.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-It looks relatively easy. I could figure it out. But you can do it if you know how it's done.
-
-https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py#L161-L169
-
-### System metadata
-
-.
-
-### Notify maintainers
-
-@NixOS/pantheon please decide if this should be done. I'm not really involved anymore.
+Command: `nixpkgs-review pr 573186`
+Commit: `999c7d091d2b08d6776f512114a206f40a200676`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  ✅ 24 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- kaggle
+- nbqa
+- python313Packages.jupytext
+- python313Packages.mkdocs-jupyter
+- python313Packages.kaggle
+- python313Packages.jupyterlite-sphinx
+- python313Packages.jupyterlab-git
+- python313Packages.euporie
+- python314Packages.jupyterlab-git
+- python314Packages.jupytext
+- python314Packages.kaggle
+- python314Packages.mkdocs-jupyter
+- python314Packages.jupyterlite-sphinx
+- python313Packages.vegafusion
+- python313Packages.sphinx-gallery
+- python313Packages.pymoo
+- python314Packages.vegafusion
+- python314Packages.sphinx-gallery
+- sphinx-gallery
+- python314Packages.pymoo
+- python313Packages.ax-platform
+- python313Packages.syne-tune
+- python314Packages.otter-grader
+- python313Packages.otter-grader
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573292
+### `aarch64-linux`
+
+  ✅ 24 packages built:
+
+- kaggle
+- python314Packages.jupyterlab-git
+- python314Packages.jupyterlite-sphinx
+- python314Packages.jupytext
+- python314Packages.kaggle
+- python314Packages.mkdocs-jupyter
+- nbqa
+- python313Packages.jupytext
+- python313Packages.mkdocs-jupyter
+- python313Packages.euporie
+- python313Packages.jupyterlab-git
+- python313Packages.kaggle
+- python313Packages.jupyterlite-sphinx
+- python314Packages.vegafusion
+- python314Packages.sphinx-gallery
+- python314Packages.pymoo
+- sphinx-gallery
+- python313Packages.vegafusion
+- python313Packages.sphinx-gallery
+- python313Packages.pymoo
+- python313Packages.ax-platform
+- python313Packages.syne-tune
+- python314Packages.otter-grader
+- python313Packages.otter-grader
+
+---
+### `aarch64-darwin`
+
+  ✅ 22 packages built:
+
+- python314Packages.jupyterlite-sphinx
+- python313Packages.jupyterlite-sphinx
+- python314Packages.jupytext
+- nbqa
+- kaggle
+- python314Packages.mkdocs-jupyter
+- python314Packages.jupyterlab-git
+- python313Packages.jupytext
+- python313Packages.mkdocs-jupyter
+- python313Packages.jupyterlab-git
+- python313Packages.kaggle
+- python314Packages.kaggle
+- python313Packages.euporie
+- python314Packages.vegafusion
+- python313Packages.vegafusion
+- sphinx-gallery
+- python313Packages.sphinx-gallery
+- python314Packages.sphinx-gallery
+- python314Packages.pymoo
+- python313Packages.pymoo
+- python314Packages.otter-grader
+- python313Packages.otter-grader
