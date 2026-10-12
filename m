@@ -1,102 +1,104 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] saleae-logic: use copyDesktopItems for desktop entry installation, use finalAttrs
-Date: Mon, 12 Oct 2026 07:52:28 +0000
-Message-ID: <573090.patch.3f863418a4e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/21] open-ecard: use copyDesktopItems for desktop entry installation, use finalAttrs
+Date: Mon, 12 Oct 2026 07:52:29 +0000
+Message-ID: <573090.patch.d7ccc7ee0da6@nixpkgs.nixlore.dev>
 In-Reply-To: <573090@nixpkgs.nixlore.dev>
 References: <573090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/3f863418a4e2024254068e60acfaf98eb1b57a2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/d7ccc7ee0da67be797c690031d23bdfe16c27ce8
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sa/saleae-logic/package.nix | 42 ++++++++++++++----------
- 1 file changed, 24 insertions(+), 18 deletions(-)
+ pkgs/by-name/op/open-ecard/package.nix | 43 ++++++++++++++++----------
+ 1 file changed, 26 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/sa/saleae-logic/package.nix b/pkgs/by-name/sa/saleae-logic/package.nix
-index b7443047f830..3370347bed42 100644
---- a/pkgs/by-name/sa/saleae-logic/package.nix
-+++ b/pkgs/by-name/sa/saleae-logic/package.nix
-@@ -30,6 +30,7 @@
-   zlib,
-   pciutils,
+diff --git a/pkgs/by-name/op/open-ecard/package.nix b/pkgs/by-name/op/open-ecard/package.nix
+index 70a56c1c2d77..6850a046b698 100644
+--- a/pkgs/by-name/op/open-ecard/package.nix
++++ b/pkgs/by-name/op/open-ecard/package.nix
+@@ -5,6 +5,7 @@
+   jre,
+   pcsclite,
    makeDesktopItem,
 +  copyDesktopItems,
-   xkeyboard-config,
-   dbus,
-   runtimeShell,
-@@ -63,29 +64,36 @@ let
+   makeWrapper,
+ }:
  
+@@ -25,7 +26,7 @@ let
+     };
+   };
  in
- 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "saleae-logic";
-   version = "1.2.18";
+   pname = "open-ecard";
+   inherit version;
  
-   src = fetchurl {
--    name = "saleae-logic-${version}-64bit.zip";
--    url = "https://downloads.saleae.com/logic/${version}/Logic%20${version}%20(64-bit).zip";
-+    name = "saleae-logic-${finalAttrs.version}-64bit.zip";
-+    url = "https://downloads.saleae.com/logic/${finalAttrs.version}/Logic%20${finalAttrs.version}%20(64-bit).zip";
-     sha256 = "0lhair2vsg8sjvzicvfcjfmvy30q7i01xj4z02iqh7pgzpb025h8";
-   };
+@@ -33,35 +34,43 @@ stdenv.mkDerivation rec {
+ 
+   dontUnpack = true;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    copyDesktopItems
++  ];
  
 -  desktopItem = makeDesktopItem {
--    name = "saleae-logic";
--    exec = "saleae-logic";
--    icon = ""; # the package contains no icon
--    comment = "Software for Saleae logic analyzers";
--    desktopName = "Saleae Logic";
--    genericName = "Logic analyzer";
--    categories = [ "Development" ];
+-    name = pname;
+-    desktopName = "Open eCard App";
+-    genericName = "eCard App";
+-    comment = "Client side implementation of the eCard-API-Framework";
+-    icon = "oec_logo_bg-transparent.svg";
+-    exec = pname;
+-    categories = [
+-      "Utility"
+-      "Security"
+-    ];
 -  };
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = "saleae-logic";
-+      exec = "saleae-logic";
-+      icon = ""; # the package contains no icon
-+      comment = "Software for Saleae logic analyzers";
-+      desktopName = "Saleae Logic";
-+      genericName = "Logic analyzer";
-+      categories = [ "Development" ];
++      name = finalAttrs.pname;
++      desktopName = "Open eCard App";
++      genericName = "eCard App";
++      comment = "Client side implementation of the eCard-API-Framework";
++      icon = "oec_logo_bg-transparent.svg";
++      exec = finalAttrs.pname;
++      categories = [
++        "Utility"
++        "Security"
++      ];
 +    })
-+  ];
- 
--  nativeBuildInputs = [ unzip ];
-+  nativeBuildInputs = [
-+    unzip
-+    copyDesktopItems
 +  ];
  
    installPhase = ''
 +    runHook preInstall
 +
-     # Copy prebuilt app to $out
-     mkdir "$out"
-     cp -r * "$out"
-@@ -117,13 +125,11 @@ stdenv.mkDerivation rec {
-     EOF
-     chmod a+x "$out"/bin/saleae-logic
+     mkdir -p $out/share/java
+     cp ${srcs.richclient} $out/share/java/richclient-${version}.jar
+     cp ${srcs.cifs} $out/share/java/cifs-${version}.jar
  
--    # Copy the generated .desktop file
--    mkdir -p "$out/share/applications"
--    cp "$desktopItem"/share/applications/* "$out/share/applications/"
--
-     # Install provided udev rules
-     mkdir -p "$out/etc/udev/rules.d"
-     cp Drivers/99-SaleaeLogic.rules "$out/etc/udev/rules.d/"
+     mkdir -p $out/share/applications $out/share/pixmaps
+-    cp $desktopItem/share/applications/* $out/share/applications
+     cp ${srcs.logo} $out/share/pixmaps/oec_logo_bg-transparent.svg
+ 
+     mkdir -p $out/bin
+-    makeWrapper ${jre}/bin/java $out/bin/${pname} \
++    makeWrapper ${jre}/bin/java $out/bin/${finalAttrs.pname} \
+       --add-flags "-cp $out/share/java/cifs-${version}.jar" \
+       --add-flags "-jar $out/share/java/richclient-${version}.jar" \
+       --suffix LD_LIBRARY_PATH ':' ${lib.getLib pcsclite}/lib
 +
 +    runHook postInstall
    '';
  
    meta = {
-@@ -134,4 +140,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.intersectLists lib.platforms.x86_64 lib.platforms.linux;
-     maintainers = [ lib.maintainers.bjornfor ];
+@@ -74,4 +83,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ sephalon ];
+     platforms = lib.platforms.linux;
    };
 -}
 +})
