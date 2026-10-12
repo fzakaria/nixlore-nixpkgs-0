@@ -1,51 +1,33 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] ubports-click: fix build with __structuredAttrs
-Date: Mon, 12 Oct 2026 21:35:01 +0000
-Message-ID: <573388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubports-click: fix build with __structuredAttrs
+Date: Mon, 12 Oct 2026 21:35:02 +0000
+Message-ID: <573388.patch.0519f5bbd7e8@nixpkgs.nixlore.dev>
+In-Reply-To: <573388@nixpkgs.nixlore.dev>
+References: <573388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573388/commits/0519f5bbd7e8181aca89e4796fd18771c5130f90
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-__structuredAttrs is now enabled by default for python packages, so this list needs to be handled as a native bash array now.
-
-https://hydra.nixos.org/build/348857143/log
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+structuredAtrs is now enabled by default for python packages, so this
+list needs to be handled as a native bash array now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573388
-base-commit: 9c535cab08144f0a42e9362b3625ace23924a97d
+ pkgs/by-name/ub/ubports-click/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ub/ubports-click/package.nix b/pkgs/by-name/ub/ubports-click/package.nix
+index 8ac74e640764..cc18d270b4b0 100644
+--- a/pkgs/by-name/ub/ubports-click/package.nix
++++ b/pkgs/by-name/ub/ubports-click/package.nix
+@@ -140,7 +140,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     ''
+     # Haven't been able to get them excluded via disabledTest{s,Paths}, just deleting them
+     + ''
+-      for path in $disabledTestPaths; do
++      for path in ''${disabledTestPaths[@]}; do
+         rm -v $path
+       done
+     '';
