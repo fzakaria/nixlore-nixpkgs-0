@@ -1,39 +1,30 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beamPackages.hex: 2.5.1 -> 2.5.2
-Date: Mon, 12 Oct 2026 18:52:28 +0000
-Message-ID: <573314.patch.98df3341575f@nixpkgs.nixlore.dev>
-In-Reply-To: <573314@nixpkgs.nixlore.dev>
-References: <573314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.kubernetes-validate: 1.36.0 -> 1.37.0
+Date: Mon, 12 Oct 2026 18:54:57 +0000
+Message-ID: <573268.c6130621246@nixpkgs.nixlore.dev>
+In-Reply-To: <573268@nixpkgs.nixlore.dev>
+References: <573268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573314/commits/98df3341575f935def4355565dc8adc776dc0438
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573268#issuecomment-6130621246
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hexpm/hex/compare/v2.5.1...v2.5.2
----
- pkgs/development/beam-modules/hex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Lykos153 wants to merge this PR.
 
-diff --git a/pkgs/development/beam-modules/hex/default.nix b/pkgs/development/beam-modules/hex/default.nix
-index b85f22ce547b..1f254864877f 100644
---- a/pkgs/development/beam-modules/hex/default.nix
-+++ b/pkgs/development/beam-modules/hex/default.nix
-@@ -18,13 +18,13 @@ let
-     self:
-     stdenv.mkDerivation rec {
-       pname = "hex";
--      version = "2.5.1";
-+      version = "2.5.2";
- 
-       src = fetchFromGitHub {
-         owner = "hexpm";
-         repo = "hex";
-         rev = "v${version}";
--        sha256 = "sha256-1xiv8FWX8fk9WBoJXCUfgFN9lo7ClMVUBYb1mmr6u9U=";
-+        sha256 = "sha256-7g4axCdKQw4zfezUu5XggMG+ejeV8/6/rWGzNLlCTyQ=";
-       };
- 
-       setupHook = writeText "setupHook.sh" ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Lykos153 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Lykos153 is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
