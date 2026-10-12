@@ -1,67 +1,53 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] libcec: split out python outputs
-Date: Mon, 12 Oct 2026 18:21:40 +0000
-Message-ID: <573303.patch.851acdaae389@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] libcec: wrap pyCecClient so it can be directly executed
+Date: Mon, 12 Oct 2026 18:21:41 +0000
+Message-ID: <573303.patch.e7f5c5addee0@nixpkgs.nixlore.dev>
 In-Reply-To: <573303@nixpkgs.nixlore.dev>
 References: <573303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573303/commits/851acdaae389e46aff52254647911f352a7cbe84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573303/commits/e7f5c5addee0eed02c0bbebf6d29f4bf23044104
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libcec/package.nix |  9 +++++++++
- pkgs/top-level/python-packages.nix | 13 +++++++------
- 2 files changed, 16 insertions(+), 6 deletions(-)
+ pkgs/by-name/li/libcec/package.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/libcec/package.nix b/pkgs/by-name/li/libcec/package.nix
-index cf2ae1d383a9..a0ea718d604a 100644
+index a0ea718d604a..38e85a0ebd4c 100644
 --- a/pkgs/by-name/li/libcec/package.nix
 +++ b/pkgs/by-name/li/libcec/package.nix
-@@ -51,10 +51,19 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -36,7 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     cmake
+   ]
+-  ++ lib.optional pythonSupport swig;
++  ++ lib.optionals pythonSupport [
++    swig
++    python3.pkgs.wrapPython
++  ];
++
+   buildInputs = [
+     libcec_platform
+   ]
+@@ -51,9 +55,17 @@ stdenv.mkDerivation (finalAttrs: {
      "-DHAVE_LINUX_API=1"
    ];
  
-+  postFixup = lib.optionalString pythonSupport ''
-+    moveToOutput "lib/${python3.libPrefix}" "$python"
-+    moveToOutput "bin/pyCecClient" "$python_bin"
-+  '';
-+
++  # pyCecClient uses incorrect import path since:
++  # https://github.com/Pulse-Eight/libcec/pull/655/changes
++  #
++  # Apparently the change was intended to fix ubuntu & windows
++  # packages, so we manually revert it for our use case
+   postFixup = lib.optionalString pythonSupport ''
+     moveToOutput "lib/${python3.libPrefix}" "$python"
+     moveToOutput "bin/pyCecClient" "$python_bin"
++    substituteInPlace "$python_bin/bin/pyCecClient" \
++      --replace-fail 'from cec import cec' 'import cec'
++    wrapPythonProgramsIn "$python_bin" "$python"
+   '';
+ 
    outputs = [
-     "out"
-     "bin"
-     "dev"
-+  ]
-+  ++ lib.optionals pythonSupport [
-+    "python"
-+    "python_bin"
-   ];
- 
-   meta = {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee036578c4a5..d0828d12a4c1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9624,12 +9624,13 @@ self: super: with self; {
-     )
-   ) { };
- 
--  libcec = toPythonModule (
--    pkgs.libcec.override {
--      python3 = python;
--      pythonSupport = true;
--    }
--  );
-+  libcec =
-+    (toPythonModule (
-+      pkgs.libcec.override {
-+        python3 = python;
-+        pythonSupport = true;
-+      }
-+    )).python;
- 
-   libcloud = callPackage ../development/python-modules/libcloud { };
- 
