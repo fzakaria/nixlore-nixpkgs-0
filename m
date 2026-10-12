@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] protoc-gen-grpc-java: 1.84.0 -> 1.84.1
-Date: Mon, 12 Oct 2026 08:21:51 +0000
-Message-ID: <572959.merged.1791793311@nixpkgs.nixlore.dev>
-In-Reply-To: <572959@nixpkgs.nixlore.dev>
-References: <572959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinchflat-ngx: init at 2026.10.15
+Date: Mon, 12 Oct 2026 08:22:39 +0000
+Message-ID: <573009.r5488139703@nixpkgs.nixlore.dev>
+In-Reply-To: <573009@nixpkgs.nixlore.dev>
+References: <573009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572959
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573009#pullrequestreview-5488139703
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6a7c159559d7767b0abd25a3a2c1b3314db57ac9.
+This is super cool, didn't know there was a replacement project. From reading through the open PRs, seems they plan on allowing to migrate to PostgreSQL directly from pinchflat legacy.
+
+Do you have any plans on overhauling the pinchflat module to allow for that?
