@@ -1,17 +1,17 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mcp_2: init at 2.2.0
-Date: Mon, 12 Oct 2026 14:16:36 +0000
-Message-ID: <568831.r5492031988@nixpkgs.nixlore.dev>
-In-Reply-To: <568831@nixpkgs.nixlore.dev>
-References: <568831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aliyun-cli: 3.4.11 -> 3.5.1
+Date: Mon, 12 Oct 2026 14:19:52 +0000
+Message-ID: <568922.c6126146700@nixpkgs.nixlore.dev>
+In-Reply-To: <568922@nixpkgs.nixlore.dev>
+References: <568922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568831#pullrequestreview-5492031988
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568922#issuecomment-6126146700
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: bryanhonof <bryanhonof@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3393
