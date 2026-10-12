@@ -1,29 +1,49 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivado: add vivado package
-Date: Mon, 12 Oct 2026 21:19:23 +0000
-Message-ID: <573308.c6132797362@nixpkgs.nixlore.dev>
-In-Reply-To: <573308@nixpkgs.nixlore.dev>
-References: <573308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xrizer: 0.5 -> 0.6
+Date: Mon, 12 Oct 2026 21:20:03 +0000
+Message-ID: <573377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573308#issuecomment-6132797362
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573377
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a stab at something similar for vivado 2023.2 a while back: https://git.grimmauld.de/Grimmauld/praktikum-ahe/src/branch/master/nix/vivado.nix
+https://github.com/Supreeeme/xrizer/releases/tag/v0.6
 
-A lot of similar stuff, with some improvements i think you can make.
+## Things done
 
-`install_config.txt` could just be a normal text file instead of shell strings (line 66 in mine), maybe using `substitute` (as i did) or written using nix using `writeText` if you want to expand variables.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-I'd like making sure the vendored JRE is not used, e.g. by removing it outright (line 62-63 in mine). I see you set the interpreter to our JRE, which is less hacky than the `ln` i did, but making sure with an `rm` would still be nice.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-The custom builder script is awful, please just don't. Use the build helpers we have. (mine isn't a great example, i forgot to reinstate pre/post hooks on install phase, but you get the idea).
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-`patchShebangs` and `patchelf` is also verbose about the patching it does, you don't really need to echo those `done` lines.
-
-Also these should use `finalAttrs` fixpoint pattern (yes, i didn't do that in mine either when i wrote it, but whatever - upstream nixpkgs standards should be better than some random uni project of mine).
-
-Lastly, i am VERY skeptical on introducing more dependents on `gtk2`. It is in the process of being removed, see #410814. Is this absolutely strictly necessary? I understand this is basically the last version of vivado that is viable to package like this, and i appreciate the attempt. But if it already would depend on garbage we'd much rather delete entirely, i am not sure it'd be appropriate to introduce this anachronism of software here.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573377
+base-commit: 5f18bea32c578134eb159b9b1c901b51100452c6
