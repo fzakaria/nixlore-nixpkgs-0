@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.nomicfoundation.hardhat-solidity: 0.9.2 -> 0.9.3
-Date: Mon, 12 Oct 2026 18:49:17 +0000
-Message-ID: <572571.r5494815493@nixpkgs.nixlore.dev>
-In-Reply-To: <572571@nixpkgs.nixlore.dev>
-References: <572571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.88.0 -> 0.89.0
+Date: Mon, 12 Oct 2026 18:53:46 +0000
+Message-ID: <572941.c6130603350@nixpkgs.nixlore.dev>
+In-Reply-To: <572941@nixpkgs.nixlore.dev>
+References: <572941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572571#pullrequestreview-5494815493
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572941#issuecomment-6130603350
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572941`
+Commit: `b35ee9397bedaf7548de552a522ffda865ab98be`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- portfolio
