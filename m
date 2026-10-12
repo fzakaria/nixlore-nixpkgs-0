@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faraday-agent-dispatcher: 3.9.1 -> 3.9.2
-Date: Mon, 12 Oct 2026 04:10:44 +0000
-Message-ID: <573063.patch.1507fa4fb42b@nixpkgs.nixlore.dev>
-In-Reply-To: <573063@nixpkgs.nixlore.dev>
-References: <573063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/virtualbox-guest: Set argv[0]
+Date: Mon, 12 Oct 2026 04:11:10 +0000
+Message-ID: <573064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573063/commits/1507fa4fb42b500ae60fb732a559bcff73517b98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573064
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faraday-agent-dispatcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix System ExecStart Script
 
-diff --git a/pkgs/by-name/fa/faraday-agent-dispatcher/package.nix b/pkgs/by-name/fa/faraday-agent-dispatcher/package.nix
-index a8db879395c6..68d235db6016 100644
---- a/pkgs/by-name/fa/faraday-agent-dispatcher/package.nix
-+++ b/pkgs/by-name/fa/faraday-agent-dispatcher/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "faraday-agent-dispatcher";
--  version = "3.9.1";
-+  version = "3.9.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "infobyte";
-     repo = "faraday_agent_dispatcher";
-     tag = finalAttrs.version;
--    hash = "sha256-uf1oXE8pFvIPTDgcHXRbZDz8NZn9NecPe1eYuYhb1Xw=";
-+    hash = "sha256-naSAobcw0BNEZLM5w+Ulvy6oJG8T6dCQMh14ttMcd2w=";
-   };
- 
-   postPatch = ''
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573064
+base-commit: 4cc6ebbd2921450066dc4a0ca548dcff97463740
