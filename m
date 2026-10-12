@@ -1,61 +1,68 @@
 From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.cxxheaderparser: 1.9.2 -> 2.2.0
-Date: Mon, 12 Oct 2026 09:56:30 +0000
-Message-ID: <573135.patch.b97d390c0490@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.angr-data: init at 0.2.0
+Date: Mon, 12 Oct 2026 09:56:31 +0000
+Message-ID: <573135.patch.2251219d8c9d@nixpkgs.nixlore.dev>
 In-Reply-To: <573135@nixpkgs.nixlore.dev>
 References: <573135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573135/commits/b97d390c04909047823ebb6e82be7afd4e31d0e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573135/commits/2251219d8c9ded5d0abe7c0b5a7d25302a60a80d
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cxxheaderparser/default.nix     | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../python-modules/angr-data/default.nix      | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/angr-data/default.nix
 
-diff --git a/pkgs/development/python-modules/cxxheaderparser/default.nix b/pkgs/development/python-modules/cxxheaderparser/default.nix
-index f75361131a64..55deda6f12e8 100644
---- a/pkgs/development/python-modules/cxxheaderparser/default.nix
-+++ b/pkgs/development/python-modules/cxxheaderparser/default.nix
-@@ -8,21 +8,21 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/angr-data/default.nix b/pkgs/development/python-modules/angr-data/default.nix
+new file mode 100644
+index 000000000000..f4e8a35c16ce
+--- /dev/null
++++ b/pkgs/development/python-modules/angr-data/default.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++}:
 +buildPythonPackage (finalAttrs: {
-   pname = "cxxheaderparser";
--  version = "1.9.2";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "robotpy";
-     repo = "cxxheaderparser";
--    tag = version;
--    hash = "sha256-IOruSQoBw/uREnFSx09BIAavt7xM4AWW19cOgLGr/Hw=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-N21KZNROHFhg6ulJQyob38pFHbLssJIlbe2scr6LT0w=";
-   };
- 
-   postPatch = ''
-     # version.py is generated based on latest git tag
--    echo "__version__ = '${version}'" > cxxheaderparser/version.py
-+    echo "__version__ = '${finalAttrs.version}'" > cxxheaderparser/version.py
-   '';
- 
-   build-system = [
-@@ -39,9 +39,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Modern pure Python C++ header parser";
-     homepage = "https://github.com/robotpy/cxxheaderparser";
--    changelog = "https://github.com/robotpy/cxxheaderparser/releases/tag/${src.tag}";
-+    changelog = "https://github.com/robotpy/cxxheaderparser/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ nim65s ];
-     platforms = lib.platforms.unix;
-   };
--}
++  pname = "angr-data";
++  version = "0.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "angr";
++    repo = "angr-data";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-xnU3XWvYsQGaCFy2GEwkJvsVbZcg7pHqDXUEIftDRNg=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  meta = {
++    description = "Function and type prototype definitions for angr";
++    homepage = "https://github.com/angr/angr-data";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ letgamer ];
++  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b739ab471030..eea4b450580b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1101,6 +1101,8 @@ self: super: with self; {
+ 
+   angr = callPackage ../development/python-modules/angr { };
+ 
++  angr-data = callPackage ../development/python-modules/angr-data { };
++
+   angrcli = callPackage ../development/python-modules/angrcli { inherit (pkgs) coreutils; };
+ 
+   angrop = callPackage ../development/python-modules/angrop { };
