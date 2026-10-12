@@ -1,57 +1,57 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.tasansga_lldap: init at 0.4.4
-Date: Mon, 12 Oct 2026 14:30:00 +0000
-Message-ID: <573215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.tasansga_lldap: init at 0.4.3
+Date: Mon, 12 Oct 2026 14:30:01 +0000
+Message-ID: <573215.patch.e3df06a1d873@nixpkgs.nixlore.dev>
+In-Reply-To: <573215@nixpkgs.nixlore.dev>
+References: <573215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573215/commits/e3df06a1d873b4bd93bff9dabe7dbc0b9a29a551
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [the OpenTofu/Terraform provider](https://registry.terraform.io/providers/tasansga/lldap) for [LLDAP](https://github.com/lldap/lldap)
-
-Test: I built the package on x86_64-linux and started the plugin binary. Then I ran `tofu init` and `tofu providers schema -json` with `opentofu.withPlugins (p: [ p.tasansga_lldap ])` and a configuration that requires the provider. OpenTofu loaded the provider from the Nix store and showed its schema (9 resources).
-
 Assisted-by: Claude:claude-opus-5-5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Assisted-by: Claude:claude-opus-5-5
-
-https://claude.ai/code/session_0198LmaCqyKjpqxkjsu6RMk6
-
+Claude-Session: https://claude.ai/code/session_0198LmaCqyKjpqxkjsu6RMk6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573215
-base-commit: 8f45e66d6d7c86ee999cf28de0a83a075f18dbe8
+ .../networking/cluster/terraform-providers/default.nix   | 5 +++++
+ .../cluster/terraform-providers/providers.json           | 9 +++++++++
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index bc0b676a0d57..501c4039178a 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -123,6 +123,11 @@ let
+     charpand_openprovider = automated-providers.charpand_openprovider.override {
+       mkProviderGoModule = buildGoLatestModule;
+     };
++    # The `main` package of the provider is not at the root of the repository.
++    # The repository also has a CLI, which is not built here.
++    tasansga_lldap = automated-providers.tasansga_lldap.overrideAttrs (_: {
++      subPackages = [ "cmd/terraform-provider-lldap" ];
++    });
+   };
+ 
+   # Put all the providers we not longer support in this list.
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 81b879585fa1..2d05b6cceda0 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -1336,6 +1336,15 @@
+     "spdx": "MIT",
+     "vendorHash": "sha256-rD4W2PkRrIQfACm8UWdF0yfZ+Qc5hTjH1lA6U7GJxpE="
+   },
++  "tasansga_lldap": {
++    "hash": "sha256-P87NPce4yd9uQG76oNJcs07y74WvC9ZZR0IbaTOZU58=",
++    "homepage": "https://registry.terraform.io/providers/tasansga/lldap",
++    "owner": "tasansga",
++    "repo": "terraform-provider-lldap",
++    "rev": "v0.4.4",
++    "spdx": "MPL-2.0",
++    "vendorHash": "sha256-5kRtjoxe0p3kt4/nNqR///jMm4x6PdoRUOdciqhp58s="
++  },
+   "telmate_proxmox": {
+     "hash": "sha256-uZxq/vrvhqvi897G/rxFK89dV+zsvcks9oZf1V28NwA=",
+     "homepage": "https://registry.terraform.io/providers/Telmate/proxmox",
