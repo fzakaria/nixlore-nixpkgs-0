@@ -1,29 +1,42 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] openjpeg: add cpe
-Date: Mon, 12 Oct 2026 10:47:55 +0000
-Message-ID: <573146.patch.a0af7b26ccb8@nixpkgs.nixlore.dev>
-In-Reply-To: <573146@nixpkgs.nixlore.dev>
-References: <573146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zinit: 3.17.0 -> 3.17.1
+Date: Mon, 12 Oct 2026 10:49:46 +0000
+Message-ID: <573133.c6122770433@nixpkgs.nixlore.dev>
+In-Reply-To: <573133@nixpkgs.nixlore.dev>
+References: <573133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573146/commits/a0af7b26ccb8ad4d2064059ae70619c73b5ea455
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573133#issuecomment-6122770433
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openjpeg/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openjpeg/package.nix b/pkgs/by-name/op/openjpeg/package.nix
-index a0a887cfdd38..4f6319084e2f 100644
---- a/pkgs/by-name/op/openjpeg/package.nix
-+++ b/pkgs/by-name/op/openjpeg/package.nix
-@@ -127,5 +127,6 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = [ ];
-     platforms = lib.platforms.all;
-     changelog = "https://github.com/uclouvain/openjpeg/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "uclouvain" finalAttrs.version;
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573133`
+Commit: [`6b28ace83030c6d8c1812a105597448561b3d54e`](https://github.com/NixOS/nixpkgs/commit/6b28ace83030c6d8c1812a105597448561b3d54e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b28ace83030c6d8c1812a105597448561b3d54e..pull/573133/head))
+Merge: [`3a3e44d7f7025efdee058292137116fb3c6a5aad`](https://github.com/NixOS/nixpkgs/commit/3a3e44d7f7025efdee058292137116fb3c6a5aad)
+
+Triggered by @kaynetik (48174247)
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/38238387916/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- zinit
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- zinit
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- zinit
