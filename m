@@ -1,17 +1,29 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crispy-doom: 7.1 -> 7.2
-Date: Mon, 12 Oct 2026 13:39:49 +0000
-Message-ID: <573183.r5491588755@nixpkgs.nixlore.dev>
-In-Reply-To: <573183@nixpkgs.nixlore.dev>
-References: <573183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] depr: init at 0.1.0
+Date: Mon, 12 Oct 2026 13:40:17 +0000
+Message-ID: <573141.rc4248662043@nixpkgs.nixlore.dev>
+In-Reply-To: <573141.patch.c7816e99e28e@nixpkgs.nixlore.dev>
+References: <573141@nixpkgs.nixlore.dev> <573141.patch.c7816e99e28e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573183#pullrequestreview-5491588755
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573141#discussion_r4248662043
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/de/depr/package.nix b/pkgs/by-name/de/depr/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  ldflags = [
+> +    "-s"
+> +    "-X codeberg.org/EdgeLordKirito/depr/cmd.version=${finalAttrs.version}"
+> +  ];
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "--version";
 
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+```suggestion
+```
+That's the default.
