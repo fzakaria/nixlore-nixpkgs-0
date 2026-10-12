@@ -1,12 +1,12 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] sfinx: init at 1.1
-Date: Mon, 12 Oct 2026 17:08:28 +0000
-Message-ID: <573278.patch.e4c41a2990ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] soltys: init at 1.0
+Date: Mon, 12 Oct 2026 17:08:29 +0000
+Message-ID: <573278.patch.e932059e2664@nixpkgs.nixlore.dev>
 In-Reply-To: <573278@nixpkgs.nixlore.dev>
 References: <573278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573278/commits/e4c41a2990abe6f10e13457a0b8ee91aa6ea2b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573278/commits/e932059e2664816408ca8d74aaf54b213dcaa365
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/sc/scummvm/games.nix | 14 ++++++++++++++
+ pkgs/by-name/sc/scummvm/games.nix | 15 +++++++++++++++
  pkgs/top-level/all-packages.nix   |  1 +
- 2 files changed, 15 insertions(+)
+ 2 files changed, 16 insertions(+)
 
 diff --git a/pkgs/by-name/sc/scummvm/games.nix b/pkgs/by-name/sc/scummvm/games.nix
-index bfeabd8585b2..6c4d4ff53c0b 100644
+index 6c4d4ff53c0b..78e790bbadf6 100644
 --- a/pkgs/by-name/sc/scummvm/games.nix
 +++ b/pkgs/by-name/sc/scummvm/games.nix
-@@ -237,4 +237,18 @@ in
-       "IT"
-     ];
+@@ -251,4 +251,19 @@ in
+     docs = [ "license.txt" ];
+     files = [ "vol.*" ];
    };
 +
-+  sfinx = generic rec {
-+    plong = "Sfinx";
-+    pshort = "sfinx";
-+    pcode = "sfinx";
-+    description = "Polish 2D point-and-click adventure game set in a fantasy kingdom";
-+    version = "1.1";
++  soltys = generic rec {
++    plong = "Soltys";
++    pshort = "soltys";
++    pcode = "soltys";
++    description = "Polish 2D point-and-click adventure game about a village mayor";
++    version = "1.0";
 +    src = fetchurl {
-+      url = "https://downloads.scummvm.org/frs/extras/Sfinx/sfinx-en-v${version}.zip";
-+      hash = "sha256-9RazCgRlJveMvJI9j5B9Jnq5ZMzZt3CvxyNQ6NRn7E0=";
++      url = "https://downloads.scummvm.org/frs/extras/Soltys/soltys-en-v${version}.zip";
++      hash = "sha256-h7ieZUuKW46+NCy0xcYEmrmkOl77R02cSbr7d9zOSPY=";
 +    };
++    sourceRoot = ".";
 +    docs = [ "license.txt" ];
 +    files = [ "vol.*" ];
 +  };
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2c8e867bf2f1..3df8b6bc75b5 100644
+index 3df8b6bc75b5..e74db141f445 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9779,6 +9779,7 @@ with pkgs;
-     lure-of-the-temptress
+@@ -9780,6 +9780,7 @@ with pkgs;
      mystery-house
      nippon-safes-inc
-+    sfinx
+     sfinx
++    soltys
      ;
  
    sgt-puzzles-mobile = callPackage ../by-name/sg/sgt-puzzles/package.nix {
