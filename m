@@ -1,25 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore: Unable to find ffmpeg install directory
-Date: Mon, 12 Oct 2026 08:47:51 +0000
-Message-ID: <573042.c6120871105@nixpkgs.nixlore.dev>
-In-Reply-To: <573042@nixpkgs.nixlore.dev>
-References: <573042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundcraft: init at 0.5.0
+Date: Mon, 12 Oct 2026 08:51:09 +0000
+Message-ID: <572993.rc4246194092@nixpkgs.nixlore.dev>
+In-Reply-To: <572993.patch.af0b4741faa5@nixpkgs.nixlore.dev>
+References: <572993@nixpkgs.nixlore.dev> <572993.patch.af0b4741faa5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573042#issuecomment-6120871105
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572993#discussion_r4246194092
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my system, musescore 4.7.4:
+> diff --git a/pkgs/by-name/so/soundcraft/package.nix b/pkgs/by-name/so/soundcraft/package.nix
+> @@ -0,0 +1,158 @@
+> [...]
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "SoundCraft desktop app";
+> +    homepage = "https://github.com/storytold/soundcraft";
 
-https://github.com/user-attachments/assets/8dccc214-de4d-4029-aac9-c7b80a591884
-
-The nixpkgs version you reported in the issue description, is a7868a727837f3c09cee2ce0ca671c76b1589fed, which has:
-
-https://github.com/NixOS/nixpkgs/blob/a7868a727837f3c09cee2ce0ca671c76b1589fed/pkgs/by-name/mu/musescore/package.nix#L153-L160
-
-Could you check again with the latest nixpkgs? Or better, with:
-
-- https://github.com/NixOS/nixpkgs/pull/573114
+```suggestion
+    homepage = "https://github.com/storytold/soundcraft";
+    changelog = "https://github.com/storytold/soundcraft/releases/tag/${finalAttrs.src.tag}";
+```
