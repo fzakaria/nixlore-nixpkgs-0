@@ -1,19 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtksourceview: Prevents timeout of gtksourceview build when resources are contested
-Date: Mon, 12 Oct 2026 20:01:03 +0000
-Message-ID: <573199.r5495422213@nixpkgs.nixlore.dev>
-In-Reply-To: <573199@nixpkgs.nixlore.dev>
-References: <573199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hex: 0.7.0 -> 0.7.1
+Date: Mon, 12 Oct 2026 20:01:06 +0000
+Message-ID: <573096.merged.1791835266@nixpkgs.nixlore.dev>
+In-Reply-To: <573096@nixpkgs.nixlore.dev>
+References: <573096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573199#pullrequestreview-5495422213
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573096
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Diff LGTM and verified that the CA hashes are the same before/after this change.
-
-However please make sure your commit messages are following our [commit conventions](https://github.com/NixOS/nixpkgs/blob/cb05a63e8584e596c5747f368669e7c7ff3615aa/CONTRIBUTING.md#commit-conventions) (CI is also complaining about this).
+Merged into master as e4b86b7d1efc40d5b30ec27904209304cde767bb.
