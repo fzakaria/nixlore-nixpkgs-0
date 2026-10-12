@@ -1,39 +1,31 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/48] libkrun-efi: rely on Python environment splicing
-Date: Mon, 12 Oct 2026 05:03:26 +0000
-Message-ID: <573073.patch.d8152eded034@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/48] lxcfs: rely on Python environment splicing
+Date: Mon, 12 Oct 2026 05:03:27 +0000
+Message-ID: <573073.patch.877fbf91b902@nixpkgs.nixlore.dev>
 In-Reply-To: <573073@nixpkgs.nixlore.dev>
 References: <573073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/d8152eded034cf4bc0080259f9383f41340579f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/877fbf91b902311437be504a214c295b0d6799a5
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libkrun-efi/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/lx/lxcfs/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libkrun-efi/package.nix b/pkgs/by-name/li/libkrun-efi/package.nix
-index 0e5a71d35063..751323f326cc 100644
---- a/pkgs/by-name/li/libkrun-efi/package.nix
-+++ b/pkgs/by-name/li/libkrun-efi/package.nix
-@@ -8,6 +8,7 @@
-   libkrun-efi,
-   moltenvk,
-   pkg-config,
-+  python3,
-   buildPackages,
-   rustc,
-   rustPlatform,
-@@ -50,7 +51,7 @@ let
-       meson
-       ninja
-       pkg-config
--      (buildPackages.python3.withPackages (ps: [ ps.pyyaml ]))
-+      (python3.withPackages (ps: [ ps.pyyaml ]))
-     ];
- 
-     mesonFlags = [
+diff --git a/pkgs/by-name/lx/lxcfs/package.nix b/pkgs/by-name/lx/lxcfs/package.nix
+index 5f7a2236c9eb..4951160eac4a 100644
+--- a/pkgs/by-name/lx/lxcfs/package.nix
++++ b/pkgs/by-name/lx/lxcfs/package.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     help2man
+     makeWrapper
+     ninja
+-    (python3.pythonOnBuildForHost.withPackages (p: [ p.jinja2 ]))
++    (python3.withPackages (p: [ p.jinja2 ]))
+     pkg-config
+   ];
+   buildInputs = [ fuse3 ];
