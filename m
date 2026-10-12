@@ -1,59 +1,45 @@
-From: "louwers" <louwers@users.noreply.github.com>
+From: "Bart Louwers" <bart@emeel.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bobby: 50.0.2 -> 51.0.2
-Date: Mon, 12 Oct 2026 19:53:27 +0000
-Message-ID: <573337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bobby: 50.0.2 -> 51.0.2
+Date: Mon, 12 Oct 2026 19:53:28 +0000
+Message-ID: <573337.patch.dbf841432098@nixpkgs.nixlore.dev>
+In-Reply-To: <573337@nixpkgs.nixlore.dev>
+References: <573337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573337/commits/dbf841432098615f27c9e23107ea84ba78068791
 X-GitHub-Login: louwers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/hbons/Bobby/blob/v51.0.2/data/studio.planetpeanut.Bobby.metainfo.xml
-
-- 51.0.0: use GNOME 51, add search (Ctrl+F), fix memory leak reloading tables
-- 51.0.1: fix copy-to-clipboard regression
-- 51.0.2: add New Window action (Ctrl+N), fix search not clearing in some cases, fix shadows in screenshots
-
-Only the version and the two hashes change. The meson test suite passes (`doCheck`), and `bobby --version` / `--help` work on the built output.
-
-AI disclosure: Claude Code (Claude Opus 5.5) was used to bump the version, compute the hashes and write this description. I reviewed the result.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573337
-base-commit: 0f574a1da0ed0eab3ea3b863d23264abb3636fcd
+ pkgs/by-name/bo/bobby/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bo/bobby/package.nix b/pkgs/by-name/bo/bobby/package.nix
+index 5b61c8e5ffb9..1a1e94501dfa 100644
+--- a/pkgs/by-name/bo/bobby/package.nix
++++ b/pkgs/by-name/bo/bobby/package.nix
+@@ -19,18 +19,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bobby";
+-  version = "50.0.2";
++  version = "51.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "hbons";
+     repo = "bobby";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/N7CmzPwUdGkHIZujCGW3LvsGM6DdXrcm2kH6XlVGDA=";
++    hash = "sha256-eTQlUQIfvxTIKr6p6yCVf789yKuwn9Br1bld4u9B3tY=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-TT3ceAy44sfyKZ7wmH3C4nj5TyfiJlu4vBWAaGs+pGg=";
++    hash = "sha256-WdrpkkAMCmR4/Kc0b1spIDLuu+iOkMNX/DBTmYoDiXs=";
+   };
+ 
+   buildInputs = [
