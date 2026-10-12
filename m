@@ -1,161 +1,83 @@
-From: "L.Kamadadze" <lasha@kamadadze.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] sable-desktop: init at 2.3.8
-Date: Mon, 12 Oct 2026 07:30:00 +0000
-Message-ID: <573087.patch.3038c45237e1@nixpkgs.nixlore.dev>
-In-Reply-To: <573087@nixpkgs.nixlore.dev>
-References: <573087@nixpkgs.nixlore.dev>
+Subject: openvino: SIGILLs on aarch64-linux
+Date: Mon, 12 Oct 2026 07:37:50 +0000
+Message-ID: <573088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087/commits/3038c45237e1fcb721900dae16f7cefe5d230d9b
-X-GitHub-Login: LashaKamadadze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573088
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Desktop client for Sable, a Matrix client.
+### Nixpkgs version
 
-This packages sable-next, the rewrite that is Sable's stable release
-since 2.0, with Electron like upstream's own desktop builds. Like
-upstream's stable builds, it takes over the app id and url schemes of
-Sable 1.
+- Unstable (26.11)
 
-It builds on the frontend and the vendored crates of
-sable-next-unwrapped, so the version and all hashes come from there.
-The Rust core and the audio module are built natively as node modules.
+### Describe the bug
 
-Co-authored-by: Bart Oostveen <bart@bartoostveen.nl>
-Co-authored-by: lunar-seal <lunar-seal@ff15.eu>
-Assisted-by: Claude Code (Claude Opus 5.5)
+On an `aarch64-linux` box (CM3588) with **no SVE**, any inference through the onnxruntime OpenVINO execution provider dies with SIGILL inside `libopenvino_arm_cpu_plugin.so`.
+
+### Steps to reproduce
+
+Start an `immich-machine-learning` job. systemd records a coredump:
+
+ ```
+ onnxruntime_pybind11_state.so: InferenceSession::Run
+ → libonnxruntime_providers_openvino.so: BasicBackend::Infer
+ → libopenvino.so: ov::threading::CPUStreamsExecutor / IAsyncInferRequest::infer
+ → libopenvino_arm_cpu_plugin.so +0x1ea75c4 / +0x1f6037c / +0x1dd6e90 (TBB threads)
+ ```
+
+### Expected behaviour
+
+No segfault
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Related: #560185
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 7.2.9, NixOS, 26.11 (Zokor), 26.11.20261010.04b095a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/gvwmyxxij7jzmwm5pphnd1wrljwamjbw-source`
+
+### Notify maintainers
+
+
+
 ---
- pkgs/by-name/sa/sable-desktop/package.nix | 122 ++++++++++++++++++++++
- 1 file changed, 122 insertions(+)
- create mode 100644 pkgs/by-name/sa/sable-desktop/package.nix
 
-diff --git a/pkgs/by-name/sa/sable-desktop/package.nix b/pkgs/by-name/sa/sable-desktop/package.nix
-new file mode 100644
-index 000000000000..fd2858bf2ac8
---- /dev/null
-+++ b/pkgs/by-name/sa/sable-desktop/package.nix
-@@ -0,0 +1,122 @@
-+{
-+  lib,
-+  stdenv,
-+  autoPatchelfHook,
-+  aws-lc,
-+  cargo,
-+  electron_45,
-+  libpulseaudio,
-+  makeWrapper,
-+  nodejs-slim,
-+  pipewire,
-+  pkg-config,
-+  pnpm_12,
-+  pnpmConfigHook,
-+  rustPlatform,
-+  rustc,
-+  sable-next-unwrapped,
-+  sqlite,
-+}:
-+
-+let
-+  electron = electron_45;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  pname = "sable-desktop";
-+  # the frontend and the vendored dependencies come from sable-next-unwrapped
-+  inherit (sable-next-unwrapped)
-+    version
-+    src
-+    pnpmDeps
-+    cargoDeps
-+    ;
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeWrapper
-+    nodejs-slim
-+    pkg-config
-+    pnpm_12
-+    pnpmConfigHook
-+    rustPlatform.bindgenHook
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    rustc
-+  ];
-+
-+  buildInputs = [
-+    # cargoSetupHook makes aws-lc-sys and libsqlite3-sys use the system libraries
-+    aws-lc
-+    libpulseaudio
-+    pipewire
-+    sqlite
-+    # venmic, the prebuilt node module for screen share audio, links libstdc++
-+    (lib.getLib stdenv.cc.cc)
-+  ];
-+
-+  env = {
-+    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+    # takes over the app id and url schemes of sable 1, like upstream's stable builds
-+    SABLE_BUILD_FLAVOR = "stable";
-+    VERSION = finalAttrs.version;
-+  };
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    cp -r --no-preserve=mode ${sable-next-unwrapped} dist
-+    cp -r ${electron.dist} electron-dist
-+    chmod -R u+w electron-dist
-+    pnpm --dir electron package --linux --dir \
-+      -c.electronDist="$PWD/electron-dist" \
-+      -c.electronVersion=${electron.version}
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/sable
-+    cp -r electron/release/linux*-unpacked/resources/. $out/share/sable
-+    # tells the app that the package manager installs the desktop entry and the updates
-+    echo nix > $out/share/sable/package-type
-+
-+    makeWrapper ${lib.getExe electron} $out/bin/sable \
-+      --add-flags $out/share/sable/app.asar \
-+      --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
-+      --inherit-argv0
-+
-+    install -Dm644 packaging/flatpak/moe.sable.client.desktop -t $out/share/applications
-+    for size in 32 64 128 256; do
-+      install -Dm644 packaging/flatpak/icons/''${size}x''${size}.png \
-+        $out/share/icons/hicolor/''${size}x''${size}/apps/moe.sable.client.png
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Desktop client for Sable, a Matrix client";
-+    inherit (sable-next-unwrapped.meta) homepage changelog license;
-+    maintainers = with lib.maintainers; [
-+      bartoostveen
-+      fugi
-+      lashakamadadze
-+      toasteruwu
-+    ];
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      # venmic ships as a prebuilt node module
-+      binaryNativeCode
-+    ];
-+    mainProgram = "sable";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+  };
-+})
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/573088
