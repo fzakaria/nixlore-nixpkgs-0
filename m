@@ -1,31 +1,40 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/48] tinysparql: rely on Python environment splicing
-Date: Mon, 12 Oct 2026 05:03:34 +0000
-Message-ID: <573073.patch.b075b95da9ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/48] virglrenderer: rely on Python environment splicing
+Date: Mon, 12 Oct 2026 05:03:35 +0000
+Message-ID: <573073.patch.855c347dee4b@nixpkgs.nixlore.dev>
 In-Reply-To: <573073@nixpkgs.nixlore.dev>
 References: <573073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/b075b95da9ba0bea8d10b765b09ee42172cbfb0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/855c347dee4b17f22d1f9140942785f9e4b731ab
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tinysparql/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/vi/virglrenderer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ti/tinysparql/package.nix b/pkgs/by-name/ti/tinysparql/package.nix
-index aeeae95159df..7a28a60df832 100644
---- a/pkgs/by-name/ti/tinysparql/package.nix
-+++ b/pkgs/by-name/ti/tinysparql/package.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gettext
-     glib
-     wrapGAppsNoGuiHook
--    (python3.pythonOnBuildForHost.withPackages (p: [ p.pygobject3 ]))
-+    (python3.withPackages (p: [ p.pygobject3 ]))
-   ]
-   ++ lib.optionals withIntrospection [
-     gobject-introspection
+diff --git a/pkgs/by-name/vi/virglrenderer/package.nix b/pkgs/by-name/vi/virglrenderer/package.nix
+index 34baba6b2676..7f72713a5dd2 100644
+--- a/pkgs/by-name/vi/virglrenderer/package.nix
++++ b/pkgs/by-name/vi/virglrenderer/package.nix
+@@ -5,7 +5,7 @@
+   meson,
+   ninja,
+   pkg-config,
+-  buildPackages,
++  python3,
+   libGLU,
+   libepoxy,
+   libx11,
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     meson
+     ninja
+     pkg-config
+-    (buildPackages.python3.withPackages (ps: [
++    (python3.withPackages (ps: [
+       ps.pyyaml
+     ]))
+   ];
