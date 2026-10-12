@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sliedes" <sliedes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hebcal: 5.16.0 -> 5.17.0
-Date: Mon, 12 Oct 2026 01:39:24 +0000
-Message-ID: <573044.patch.deef3ea03813@nixpkgs.nixlore.dev>
-In-Reply-To: <573044@nixpkgs.nixlore.dev>
-References: <573044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: preserve executability for unpacked files in asar (Resolves #573021)
+Date: Mon, 12 Oct 2026 01:39:33 +0000
+Message-ID: <573022.c6116230478@nixpkgs.nixlore.dev>
+In-Reply-To: <573022@nixpkgs.nixlore.dev>
+References: <573022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573044/commits/deef3ea038134877576923e413b43785aa540754
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573022#issuecomment-6116230478
+X-GitHub-Login: sliedes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hebcal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/he/hebcal/package.nix b/pkgs/by-name/he/hebcal/package.nix
-index 83c982157d53..7f26f4318f39 100644
---- a/pkgs/by-name/he/hebcal/package.nix
-+++ b/pkgs/by-name/he/hebcal/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "hebcal";
--  version = "5.16.0";
-+  version = "5.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "hebcal";
-     repo = "hebcal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-toQezD8k9loMg2jsbe04dfgTL/WVGfeTZaUobyM1+vw=";
-+    hash = "sha256-IZUuIFEtJuUQNR2dWlfv0K3ffQw/eFx5kMmxLrinTlA=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573022`
+Commit: `5afda13aeb786ec0429f2d2d36ff601741d46378`
+
+---
+### `x86_64-linux`
+
+  ✅ 12 packages built:
+
+- antigravity-ide
+- vscode
+- kiro
+- kiro-fhs
+- vscodium
+- vscodium-fhs
+- code-cursor
+- code-cursor-fhs
+- antigravity-ide-fhs
+- devin-desktop
+- vscode-fhs
+- vscode-with-extensions
