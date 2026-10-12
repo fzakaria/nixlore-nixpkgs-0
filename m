@@ -1,21 +1,23 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "meenzen" <meenzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode, opencode-desktop: 1.19.0 -> 2.0.32
-Date: Mon, 12 Oct 2026 10:03:06 +0000
-Message-ID: <569770.r5488519608@nixpkgs.nixlore.dev>
-In-Reply-To: <569770@nixpkgs.nixlore.dev>
-References: <569770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use systemdLibs for virtualization and container tools
+Date: Mon, 12 Oct 2026 10:18:42 +0000
+Message-ID: <569814.rc4246906182@nixpkgs.nixlore.dev>
+In-Reply-To: <569814.patch.276a90dfafa9@nixpkgs.nixlore.dev>
+References: <569814@nixpkgs.nixlore.dev> <569814.patch.276a90dfafa9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569770#pullrequestreview-5488519608
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569814#discussion_r4246906182
+X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
+> @@ -12,7 +12,7 @@
+>    libseccomp,
+>    libselinux,
+>    # TODO: investigate why changing from `systemd` to `systemdMinimal` breaks `podman logs`
+> -  systemd,
+> +  systemdLibs,
 
-The naming of both packages doesn't follow the naming scheme (https://github.com/NixOS/nixpkgs/tree/master/pkgs#package-naming). The should be called `opencode{,-desktop}_2`.
-
-> This packages OpenCode v2 separately so users can test side-by-side without disturbing existing opencode v1 setups or Home Manager configurations.
-
-I don't think this is the case here. But also not really necessary, since the support for having both version installed was also dropped upstream (see first paragraph: https://opencode.ai/v2/docs/migrate-v1/). Optimally, v2 is compatible with the current home-manager module.
+I think this reintroduces the `podman logs` issue mentioned in the comment above. Original fix: https://github.com/NixOS/nixpkgs/pull/471084
