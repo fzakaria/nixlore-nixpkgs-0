@@ -1,104 +1,49 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "ggirol-rc" <ggirol-rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] techmino: use copyDesktopItems for desktop entry installation, use finalAttrs
-Date: Mon, 12 Oct 2026 07:52:33 +0000
-Message-ID: <573090.patch.8f18fea91c59@nixpkgs.nixlore.dev>
-In-Reply-To: <573090@nixpkgs.nixlore.dev>
-References: <573090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] comby: 1.8.1 -> 1.8.1-unstable-2026-06-08
+Date: Mon, 12 Oct 2026 07:56:32 +0000
+Message-ID: <573092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/8f18fea91c59e5fd70e559a8bf1da67032f8b173
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573092
+X-GitHub-Login: ggirol-rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/techmino/package.nix | 46 +++++++++++++++-------------
- 1 file changed, 24 insertions(+), 22 deletions(-)
+Unbreak comby by building an unreleased commit with support for ocaml5.
 
-diff --git a/pkgs/by-name/te/techmino/package.nix b/pkgs/by-name/te/techmino/package.nix
-index a64d29bdcca7..85cd1cf96f70 100644
---- a/pkgs/by-name/te/techmino/package.nix
-+++ b/pkgs/by-name/te/techmino/package.nix
-@@ -5,6 +5,7 @@
-   callPackage,
-   makeWrapper,
-   makeDesktopItem,
-+  copyDesktopItems,
-   love,
-   luajit,
-   writeShellScript,
-@@ -16,35 +17,39 @@
- let
-   pname = "techmino";
-   description = "Modern Tetris clone with many features";
--
--  desktopItem = makeDesktopItem {
--    name = pname;
--    exec = "techmino";
--    icon = fetchurl {
--      name = "techmino.png";
--      url = "https://github.com/26F-Studio/Techmino/assets/9590981/95981af1-f39a-47d9-bd99-a78ab767c08f";
--      hash = "sha256-+j+8m2vwaWgHYSFL6urvTcB0vA+PCZ+FYJ22CNXfcSc=";
--    };
--    comment = description;
--    desktopName = "Techmino";
--    genericName = "Tetris Clone";
--    categories = [ "Game" ];
--  };
- in
--
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   inherit pname;
-   version = "0.17.21";
- 
-   src = fetchurl {
--    url = "https://github.com/26F-Studio/Techmino/releases/download/v${version}/Techmino_Bare.love";
-+    url = "https://github.com/26F-Studio/Techmino/releases/download/v${finalAttrs.version}/Techmino_Bare.love";
-     hash = "sha256-8gMIyNP1FS52LnbpQ+G9XNtK3rQruzkMDRz7Gk9LZcQ=";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    copyDesktopItems
-+  ];
- 
-   dontUnpack = true;
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      exec = "techmino";
-+      icon = fetchurl {
-+        name = "techmino.png";
-+        url = "https://github.com/26F-Studio/Techmino/assets/9590981/95981af1-f39a-47d9-bd99-a78ab767c08f";
-+        hash = "sha256-+j+8m2vwaWgHYSFL6urvTcB0vA+PCZ+FYJ22CNXfcSc=";
-+      };
-+      comment = description;
-+      desktopName = "Techmino";
-+      genericName = "Tetris Clone";
-+      categories = [ "Game" ];
-+    })
-+  ];
-+
-   installPhase = ''
-     runHook preInstall
- 
-@@ -56,9 +61,6 @@ stdenv.mkDerivation rec {
-       --add-flags $out/share/games/lovegames/techmino.love \
-       --suffix LUA_CPATH : ${ccloader}/lib/lua/${luajit.luaversion}/CCLoader.so
- 
--    mkdir -p $out/share/applications
--    ln -s ${desktopItem}/share/applications/* $out/share/applications/
--
-     runHook postInstall
-   '';
- 
-@@ -80,4 +82,4 @@ stdenv.mkDerivation rec {
-     mainProgram = "techmino";
-     maintainers = with lib.maintainers; [ chayleaf ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573092
+base-commit: cec8f72b95a77cf012d1ead353d35b67249c20ac
