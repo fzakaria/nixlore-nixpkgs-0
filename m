@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] zinit: 3.17.0 -> 3.17.1
-Date: Mon, 12 Oct 2026 11:56:16 +0000
-Message-ID: <573167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zinit: 3.17.0 -> 3.17.1
+Date: Mon, 12 Oct 2026 11:56:17 +0000
+Message-ID: <573167.patch.a9b6d8e55e05@nixpkgs.nixlore.dev>
+In-Reply-To: <573167@nixpkgs.nixlore.dev>
+References: <573167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573167/commits/a9b6d8e55e05f08ad52d6a265827b3800e747d02
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #573133.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6b28ace83030c6d8c1812a105597448561b3d54e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573167
-base-commit: 7336b4978e0bc34b9934582f2147f834d5769d57
+ pkgs/by-name/zi/zinit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zi/zinit/package.nix b/pkgs/by-name/zi/zinit/package.nix
+index 644a83527456..4ca90c3b1732 100644
+--- a/pkgs/by-name/zi/zinit/package.nix
++++ b/pkgs/by-name/zi/zinit/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "zinit";
+-  version = "3.17.0";
++  version = "3.17.1";
+ 
+   src = fetchFromGitHub {
+     owner = "zdharma-continuum";
+     repo = "zinit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5QURQfU0J1zrnJFVlFYM3WNRbQPd5iWTX6MGxManDOs=";
++    hash = "sha256-oHhcsPDYoDppuOVc1zFWbBywRVXUkAbbhWDA8+c9FNs=";
+   };
+ 
+   outputs = [
