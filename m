@@ -1,38 +1,21 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomat: enable support for darwin
-Date: Mon, 12 Oct 2026 22:02:15 +0000
-Message-ID: <573348.c6133428517@nixpkgs.nixlore.dev>
-In-Reply-To: <573348@nixpkgs.nixlore.dev>
-References: <573348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-machine-learning: fix immich-model pname
+Date: Mon, 12 Oct 2026 22:07:40 +0000
+Message-ID: <573401.r5496456826@nixpkgs.nixlore.dev>
+In-Reply-To: <573401@nixpkgs.nixlore.dev>
+References: <573401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573348#issuecomment-6133428517
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573401#pullrequestreview-5496456826
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried this on `aarch64-darwin` and it fails in `checkPhase`: one of tomat's own tests shells out to `plutil`, which isn't available in the build sandbox.
+Approved.
 
-```
-test service::tests::launchd_service_is_a_valid_plist ... FAILED
+Oopsie 😅 Nice catch
 
-thread 'service::tests::launchd_service_is_a_valid_plist' panicked at src/service.rs:733:14:
-called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+Didn't attempt to build, but code changes LGTM and I see you built it already.
 
-test result: FAILED. 91 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out
-```
-
-Skipping that test on Darwin fixes it. With the following added to `checkFlags`, the package builds and `tomat --version` prints `2.13.0`:
-
-```diff
-@@ checkFlags = [
-     "--skip=timer::tests::test_icon_path_creation"
-     "--skip=timer::tests::test_notification_icon_config"
-     "--skip=integration::"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Needs plutil, which is not available in the sandbox
-+    "--skip=service::tests::launchd_service_is_a_valid_plist"
-   ];
-```
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
