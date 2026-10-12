@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: fix update script
-Date: Mon, 12 Oct 2026 04:10:41 +0000
-Message-ID: <566914.merged.1791778241@nixpkgs.nixlore.dev>
-In-Reply-To: <566914@nixpkgs.nixlore.dev>
-References: <566914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] log4shib: 1.0.9 -> 2.0.1
+Date: Mon, 12 Oct 2026 09:21:27 +0000
+Message-ID: <566838.c6121382634@nixpkgs.nixlore.dev>
+In-Reply-To: <566838@nixpkgs.nixlore.dev>
+References: <566838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566914
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566838#issuecomment-6121382634
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cc6ebbd2921450066dc4a0ca548dcff97463740.
+Hello, the build failure were due to external issues, not linked to this change. Fixed in #568963 and #566870. Can you try again @pbsds?
