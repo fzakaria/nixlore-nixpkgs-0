@@ -1,53 +1,33 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.{sqliteschema,simplesqlite,pytest-md-report}: relax typepy
-Date: Mon, 12 Oct 2026 08:37:28 +0000
-Message-ID: <573108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.sqliteschema: relax typepy
+Date: Mon, 12 Oct 2026 08:37:29 +0000
+Message-ID: <573108.patch.508cad3b0bc7@nixpkgs.nixlore.dev>
+In-Reply-To: <573108@nixpkgs.nixlore.dev>
+References: <573108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573108/commits/508cad3b0bc7ec19922ca08aeacb176cea3cdfc2
 X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Relax the `typepy<2` upper bound so these packages build with typepy 2.0.0 (bumped on staging in 9a8f4407e179). The only API change in typepy 2.0 is pytz --> zoneinfo in `DateTimeConverter`'s timezone handling, which none of these packages use; their test suites pass against 2.0.0.
-
-Resolves #573084
-
-cc @rrbutani for pytest-md-report
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Allow typepy 2.0.0, which is now used on staging. The existing passthru
+pytest suite passes with this version (20 passed, 2 skipped).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573108
-base-commit: 97bc58563293d6ae4c2f8d048ab70d7e826b2fd4
+ pkgs/development/python-modules/sqliteschema/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/sqliteschema/default.nix b/pkgs/development/python-modules/sqliteschema/default.nix
+index aa985a8fe238..64d9b54dd6fe 100644
+--- a/pkgs/development/python-modules/sqliteschema/default.nix
++++ b/pkgs/development/python-modules/sqliteschema/default.nix
+@@ -24,6 +24,8 @@ buildPythonPackage rec {
+     hash = "sha256-ZGDzGfj78v8o0GvAHcP26JiJCOWPaIr2h1Lqzh5AuSg=";
+   };
+ 
++  pythonRelaxDeps = [ "typepy" ];
++
+   nativeBuildInputs = [
+     setuptools
+     setuptools-scm
