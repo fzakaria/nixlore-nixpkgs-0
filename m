@@ -1,109 +1,79 @@
 From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python3Packages.pyvex: 9.2.154 -> 10.0.3
-Date: Mon, 12 Oct 2026 09:56:26 +0000
-Message-ID: <573135.patch.31678d4b9bc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python3Packages.ailment: drop
+Date: Mon, 12 Oct 2026 09:56:27 +0000
+Message-ID: <573135.patch.2bf8f9bc691e@nixpkgs.nixlore.dev>
 In-Reply-To: <573135@nixpkgs.nixlore.dev>
 References: <573135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573135/commits/31678d4b9bc60907a6cc0e18d9aaf4befd801fc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573135/commits/2bf8f9bc691edec581a6601b74837a3302ef47a6
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyvex/default.nix          | 59 ++++++++++---------
- 1 file changed, 30 insertions(+), 29 deletions(-)
+ .../python-modules/ailment/default.nix        | 40 -------------------
+ pkgs/top-level/python-packages.nix            |  2 -
+ 2 files changed, 42 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/ailment/default.nix
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 6593f4c8cafa..c71c041090bf 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -1,56 +1,57 @@
- {
-   lib,
-   stdenv,
--  bitstring,
-   buildPythonPackage,
--  buildPackages,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  bitstring,
-   cffi,
--  fetchPypi,
--  pycparser,
+diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
+deleted file mode 100644
+index 1163d72f6f5e..000000000000
+--- a/pkgs/development/python-modules/ailment/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  pyvex,
 -  setuptools,
-+  cmake,
-+  ninja,
-+  scikit-build-core,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyvex";
--  version = "9.2.154";
-+  version = "10.0.3";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-a3ei2w66v18QKAofpPvDUoM42zHRHPrNQic+FE+rLKY=";
-+  src = fetchFromGitHub {
-+    owner = "angr";
-+    repo = "pyvex";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-87UoNnucymq1XYlpHImF4LB3ExQP7kiabaPtIeHXfXc=";
-+    fetchSubmodules = true;
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    scikit-build-core
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    cffi
-+  ];
- 
-   dependencies = [
-     bitstring
-     cffi
--    pycparser
-   ];
- 
--  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  # scikit-build-core owns the CMake configure/build lifecycle for the wheel.
-+  dontUseCmakeConfigure = true;
- 
--  nativeBuildInputs = [ cffi ];
+-  typing-extensions,
+-}:
 -
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"scikit-build-core ~= 0.12.2"' '"scikit-build-core"'
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace vex/Makefile-gcc \
-       --replace-fail '/usr/bin/ar' 'ar'
-   '';
- 
--  setupPyBuildFlags = lib.optionals stdenv.hostPlatform.isLinux [
--    "--plat-name"
--    "linux"
+-buildPythonPackage rec {
+-  pname = "ailment";
+-  version = "9.2.158";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "angr";
+-    repo = "ailment";
+-    tag = "v${version}";
+-    hash = "sha256-WnDtJaEpka6IhYOfOb2DZY0Hd8ghIn8mY5AuF/JktLg=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    pyvex
+-    typing-extensions
 -  ];
 -
--  preBuild = ''
--    export CC=${stdenv.cc.targetPrefix}cc
--    substituteInPlace pyvex_c/Makefile \
--      --replace-fail 'AR=ar' 'AR=${stdenv.cc.targetPrefix}ar'
--  '';
--
--  # No tests are available on PyPI, GitHub release has tests
--  # Switch to GitHub release after all angr parts are present
+-  # Tests depend on angr (possibly a circular dependency)
 -  doCheck = false;
-+  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  pythonImportsCheck = [ "ailment" ];
+-
+-  meta = {
+-    description = "Angr Intermediate Language";
+-    homepage = "https://github.com/angr/ailment";
+-    license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aa0726fd3d55..557ffde69fb4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -174,8 +174,6 @@ self: super: with self; {
  
-   pythonImportsCheck = [ "pyvex" ];
+   aigpy = callPackage ../development/python-modules/aigpy { };
  
+-  ailment = callPackage ../development/python-modules/ailment { };
+-
+   aio-geojson-client = callPackage ../development/python-modules/aio-geojson-client { };
+ 
+   aio-geojson-generic-client =
