@@ -1,15 +1,23 @@
-From: "arthuraa" <arthuraa@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.VST: build the `vst` target
-Date: Mon, 12 Oct 2026 15:18:28 +0000
-Message-ID: <568683.c6127183483@nixpkgs.nixlore.dev>
-In-Reply-To: <568683@nixpkgs.nixlore.dev>
-References: <568683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openjdk/generic.nix: Refactor
+Date: Mon, 12 Oct 2026 16:14:16 +0000
+Message-ID: <568738.rc4250120973@nixpkgs.nixlore.dev>
+In-Reply-To: <568738.rc4246867348@nixpkgs.nixlore.dev>
+References: <568738@nixpkgs.nixlore.dev> <568738.rc4246867348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568683#issuecomment-6127183483
-X-GitHub-Login: arthuraa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568738#discussion_r4250120973
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl Care to look at this one?
+> diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
+> @@ -288,7 +231,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      libxrandr
+>      fontconfig
+>    ]
+> -  ++ lib.optionals (atLeast11 && !atLeast21) [
+> +  ++ lib.optionals (between "11" "22") [
+
+Good catch
