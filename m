@@ -1,238 +1,52 @@
-From: "kinnrai" <me@kinnrai.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mas: build from source
-Date: Mon, 12 Oct 2026 18:25:00 +0000
-Message-ID: <573304.patch.d462366aaaa6@nixpkgs.nixlore.dev>
-In-Reply-To: <573304@nixpkgs.nixlore.dev>
-References: <573304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.lerobot: 0.6.0 -> 0.6.1
+Date: Mon, 12 Oct 2026 18:27:07 +0000
+Message-ID: <573305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573304/commits/d462366aaaa6f4567c76cb9e8648057cd37b2813
-X-GitHub-Login: kinnrai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573305
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mas/nix-build.patch |  24 ++++++
- pkgs/by-name/ma/mas/package.nix     | 119 +++++++++++++++++++++-------
- pkgs/by-name/ma/mas/update.sh       |  17 ----
- 3 files changed, 115 insertions(+), 45 deletions(-)
- create mode 100644 pkgs/by-name/ma/mas/nix-build.patch
- delete mode 100755 pkgs/by-name/ma/mas/update.sh
+- **python3Packages.draccus: 0.11.5 -> 0.11.6**
+- **python3Packages.lerobot: 0.6.0 -> 0.6.1** ([Diff](https://github.com/huggingface/lerobot/compare/v0.6.0...v0.6.1), [Changelog](https://github.com/huggingface/lerobot/releases/tag/v0.6.1))
 
-diff --git a/pkgs/by-name/ma/mas/nix-build.patch b/pkgs/by-name/ma/mas/nix-build.patch
-new file mode 100644
-index 000000000000..3c9eede3bbab
---- /dev/null
-+++ b/pkgs/by-name/ma/mas/nix-build.patch
-@@ -0,0 +1,24 @@
-+Disable the build-info plugin, which requires Git metadata unavailable in
-+source archives. The package generates fixed build information instead.
-+
-+Remove the host private-framework search path so the Nix Apple SDK hook
-+can supply the framework paths.
-+
-+--- a/Package.swift
-++++ b/Package.swift
-+@@ -29,6 +29,5 @@
-+ 	],
-+ 	targets: [
-+-		.plugin(name: "MASBuildToolPlugin", capability: .buildTool()),
-+ 		.target(name: "PrivateFrameworks"),
-+ 		.executableTarget(
-+ 			name: "mas",
-+@@ -43,8 +42,6 @@
-+ 				"SwiftSoup",
-+ 			],
-+ 			swiftSettings: swiftSettings,
-+-			linkerSettings: [.unsafeFlags(["-F", "/System/Library/PrivateFrameworks"])],
-+-			plugins: [.plugin(name: "MASBuildToolPlugin")],
-+ 		),
-+ 		.testTarget(
-+ 			name: "MASTests",
-diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
-index 9905d36b58fb..a82a1d86ecde 100644
---- a/pkgs/by-name/ma/mas/package.nix
-+++ b/pkgs/by-name/ma/mas/package.nix
-@@ -1,59 +1,99 @@
- {
--  lib,
--  stdenvNoCC,
--  fetchurl,
-+  apple-sdk,
-+  darwin,
-+  fetchFromGitHub,
-+  fetchSwiftPMDeps,
-   installShellFiles,
-   jq,
--  libarchive,
--  p7zip,
-+  lib,
-+  nix-update-script,
-+  stdenv,
-+  swift,
-+  swiftpm,
-+  testers,
-   versionCheckHook,
-   zsh,
- }:
- 
--stdenvNoCC.mkDerivation (finalAttrs: {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "mas";
-   version = "7.0.0";
- 
--  __structuredAttrs = true;
-+  src = fetchFromGitHub {
-+    owner = "mas-cli";
-+    repo = "mas";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HauB/3kDR5q8Dug9VLPJGPonUG5dtPY0mr3QyLplfNQ=";
-+  };
- 
--  # nix store prefetch-file https://github.com/mas-cli/mas/releases/download/v$VERSION/mas-$VERSION-arm64.pkg
--  src = fetchurl {
--    url = "https://github.com/mas-cli/mas/releases/download/v${finalAttrs.version}/mas-${finalAttrs.version}-arm64.pkg";
--    hash = "sha256-vCGKhUyF2eHJVJapayYoe7ZgVrlWiLkPkdBPpi7SG3U=";
-+  swiftpmDeps = fetchSwiftPMDeps {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-cY/139jvYr3uhlA1bSAhpospNV9feoc68l658cCUJls=";
-   };
- 
-+  patches = [ ./nix-build.patch ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-+    apple-sdk.privateFrameworksHook
-+    darwin.sigtool
-     installShellFiles
--    libarchive
--    p7zip
-+    swift
-+    swiftpm
-   ];
- 
--  unpackPhase = ''
--    runHook preUnpack
-+  postPatch = ''
-+    # Swift Testing must use at least the toolchain's deployment target.
-+    substituteInPlace Package.swift \
-+      --replace-fail '.macOS(.v13)' '.macOS("${stdenv.hostPlatform.darwinMinVersion}")'
-+
-+    # Source archives have no Git metadata; generate fixed build information.
-+    cat > Sources/mas/MAS+BuildInfo.swift <<'EOF'
-+    extension MAS {
-+      static let version = "${finalAttrs.version}"
-+      static let distribution = "nixpkgs"
-+      static let gitOrigin = "https://github.com/mas-cli/mas"
-+      static let gitRevision = "${finalAttrs.src.tag}"
-+      static let swiftVersion = "${swift.version}"
-+      static let swiftDriverVersion = "${swift.version}"
-+    }
-+    EOF
-+  '';
- 
--    7z x $src
--    bsdtar -xf Payload~
-+  doCheck = true;
- 
--    runHook postUnpack
--  '';
-+  checkPhase = ''
-+    runHook preCheck
- 
--  dontConfigure = true;
--  dontBuild = true;
--  strictDeps = true;
-+    # Use the upstream test script with its default debug configuration.
-+    # Supply the version because source archives have no Git metadata.
-+    flagsArray=()
-+    concatTo flagsArray swiftpmFlags swiftpmFlagsArray
-+    MAS_VERSION=${finalAttrs.version} ${lib.getExe zsh} -Ndefgku Scripts/test \
-+      --disable-sandbox -j "$NIX_BUILD_CORES" \
-+      -Xswiftc -module-cache-path -Xswiftc "$NIX_BUILD_TOP/module-cache" \
-+      "''${flagsArray[@]}"
-+
-+    runHook postCheck
-+  '';
- 
-   installPhase = ''
-     runHook preInstall
- 
--    installBin usr/local/opt/mas/bin/mas
--    install -D --mode=755 usr/local/opt/mas/libexec/bin/mas "$out/libexec/bin/mas"
-+    installBin Scripts/mas
-+    install -D --mode=755 "$(swiftpmBinPath)/mas" "$out/libexec/bin/mas"
- 
-     substituteInPlace "$out/bin/mas" \
-       --replace-fail "#!/bin/zsh" "#!${lib.getExe zsh}" \
-       --replace-fail "/usr/bin/jq" "${lib.getExe jq}"
- 
--    installManPage usr/local/opt/mas/share/man/man1/mas.1
--    installShellCompletion --bash usr/local/opt/mas/etc/bash_completion.d/mas
--    installShellCompletion --fish usr/local/opt/mas/share/fish/vendor_completions.d/mas.fish
-+    swift package --disable-sandbox generate-manual \
-+      --date "$(date -u -d "@$SOURCE_DATE_EPOCH" +%F)"
-+    installManPage .build/plugins/GenerateManual/outputs/mas/mas.1
-+    installShellCompletion --bash contrib/completion/mas.bash
-+    installShellCompletion --fish contrib/completion/mas.fish
- 
-     runHook postInstall
-   '';
-@@ -61,7 +101,30 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
--  passthru.updateScript = ./update.sh;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    # Exercise the wrapper's jq pipeline without making an App Store request.
-+    "$out/bin/mas" lookup --help > lookup-help.txt
-+    grep -F 'USAGE: mas lookup' lookup-help.txt
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.tests.lookup = testers.runCommand {
-+    name = "mas-test-lookup";
-+    script = ''
-+      # Query Xcode without an App Store account or installing anything.
-+      ${lib.getExe finalAttrs.finalPackage} lookup 497799835 > lookup.txt
-+      grep -E '^App .* Xcode$' lookup.txt
-+
-+      touch "$out"
-+    '';
-+  };
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--subpackage=swiftpmDeps.vendorStaging" ];
-+  };
- 
-   meta = {
-     description = "Mac App Store command line interface";
-diff --git a/pkgs/by-name/ma/mas/update.sh b/pkgs/by-name/ma/mas/update.sh
-deleted file mode 100755
-index 6ed1b5b71a3c..000000000000
---- a/pkgs/by-name/ma/mas/update.sh
-+++ /dev/null
-@@ -1,17 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl jq nurl gnused
--
--set -eu
--
--ROOT="$(dirname "$(readlink -f "$0")")"
--NIX_DRV="$ROOT/package.nix"
--
--VERSION="$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} https://api.github.com/repos/mas-cli/mas/releases/latest \
--  | jq -r '.tag_name | ltrimstr("v")')"
--
--URL="https://github.com/mas-cli/mas/releases/download/v${VERSION}/mas-${VERSION}-arm64.pkg"
--HASH=$(nurl --hash --expr \
--    "(import <nixpkgs> { }).fetchurl { url = \"$URL\"; }")
--
--sed -i "s/version = \".*\"/version = \"$VERSION\"/" "$NIX_DRV"
--sed -i "/arm64.pkg\";/{n; s|hash = \"sha256-.\{44\}\"|hash = \"$HASH\"|}" "$NIX_DRV"
+**This PR was assisted by an LLM: Claude Opus 5.5**
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573305
+base-commit: c1d46a41c82e74761cd6aacec9f8a9bb5f4a0784
