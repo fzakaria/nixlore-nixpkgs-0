@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgcf: 2.3.0 -> 2.3.1
-Date: Mon, 12 Oct 2026 20:07:25 +0000
-Message-ID: <573054.merged.1791835645@nixpkgs.nixlore.dev>
-In-Reply-To: <573054@nixpkgs.nixlore.dev>
-References: <573054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 34.7.0 -> 34.9.0
+Date: Mon, 12 Oct 2026 20:26:59 +0000
+Message-ID: <572924.r5495632565@nixpkgs.nixlore.dev>
+In-Reply-To: <572924@nixpkgs.nixlore.dev>
+References: <572924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573054
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572924#pullrequestreview-5495632565
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91cc1b7e7a56d62d2ae55d7d52fc7793b15d9c27.
+Approved.
+
+Reviewed-by: toastal <toastal@users.noreply.github.com>
