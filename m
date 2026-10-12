@@ -1,83 +1,49 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openvino: SIGILLs on aarch64-linux
-Date: Mon, 12 Oct 2026 07:37:50 +0000
-Message-ID: <573088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typstyle: 0.15.1 -> 0.15.2
+Date: Mon, 12 Oct 2026 07:44:42 +0000
+Message-ID: <573089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573088
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573089
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Changelog: https://github.com/typstyle-rs/typstyle/releases/tag/v0.15.2
+Diff: https://github.com/typstyle-rs/typstyle/compare/v0.15.1...v0.15.2
 
-- Unstable (26.11)
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-### Describe the bug
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-On an `aarch64-linux` box (CM3588) with **no SVE**, any inference through the onnxruntime OpenVINO execution provider dies with SIGILL inside `libopenvino_arm_cpu_plugin.so`.
-
-### Steps to reproduce
-
-Start an `immich-machine-learning` job. systemd records a coredump:
-
- ```
- onnxruntime_pybind11_state.so: InferenceSession::Run
- → libonnxruntime_providers_openvino.so: BasicBackend::Infer
- → libopenvino.so: ov::threading::CPUStreamsExecutor / IAsyncInferRequest::infer
- → libopenvino_arm_cpu_plugin.so +0x1ea75c4 / +0x1f6037c / +0x1dd6e90 (TBB threads)
- ```
-
-### Expected behaviour
-
-No segfault
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-Related: #560185
-
-### System metadata
-
- - system: `"aarch64-linux"`
- - host os: `Linux 7.2.9, NixOS, 26.11 (Zokor), 26.11.20261010.04b095a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/gvwmyxxij7jzmwm5pphnd1wrljwamjbw-source`
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/573088
+GitHub: https://github.com/NixOS/nixpkgs/pull/573089
+base-commit: 4f2b26b99779517aa76321709cf5f81d078fc6df
