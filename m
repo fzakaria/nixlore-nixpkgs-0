@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Firefox: 157.0.1 -> 158.0; 153.4.0esr -> 153.5.0esr
-Date: Mon, 12 Oct 2026 21:03:42 +0000
-Message-ID: <573366.merged.1791839022@nixpkgs.nixlore.dev>
-In-Reply-To: <573366@nixpkgs.nixlore.dev>
-References: <573366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt: sha256 -> hash for fetchFromCodeberg
+Date: Mon, 12 Oct 2026 21:03:54 +0000
+Message-ID: <573057.c6132573746@nixpkgs.nixlore.dev>
+In-Reply-To: <573057@nixpkgs.nixlore.dev>
+References: <573057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573366
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573057#issuecomment-6132573746
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92a55a9fe609bacc4d4d604e7e2a359ee372b63a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7750
