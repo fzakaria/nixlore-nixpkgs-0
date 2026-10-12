@@ -1,61 +1,51 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.torch: add rdma-core to the runpath for TensorPipe
-Date: Mon, 12 Oct 2026 15:15:42 +0000
-Message-ID: <573245.patch.421d8d680ee8@nixpkgs.nixlore.dev>
-In-Reply-To: <573245@nixpkgs.nixlore.dev>
-References: <573245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdnf: fix license
+Date: Mon, 12 Oct 2026 15:18:42 +0000
+Message-ID: <573246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573245/commits/421d8d680ee8c371786160c3f4c5140235136281
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573246
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TensorPipe, the transport behind torch.distributed.rpc, dlopens
-libibverbs.so.1 for its InfiniBand transport (TP_ENABLE_IBV) and, with
-CUDA, its GPUDirect RDMA channel (TP_ENABLE_CUDA_GDR). Both are built by
-default on Linux, but torch never links libibverbs, so without it on the
-runpath the dlopen fails and both silently stay unavailable.
+https://github.com/rpm-software-management/libdnf/tree/0.76.0#license
 
-postPatchelfPhase iterated `$extraRunpaths`, which under
-__structuredAttrs expands to the first element of the array only. That
-went unnoticed while libnvrtc was the only entry; iterate over the whole
-array instead.
+Related to https://github.com/NixOS/nixpkgs/issues/564638
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/torch/source/default.nix            | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index 813bda09d196..a7bca6b0b8d4 100644
---- a/pkgs/development/python-modules/torch/source/default.nix
-+++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -52,6 +52,7 @@
-   pybind11,
-   pkg-config,
-   removeReferencesTo,
-+  rdma-core,
- 
-   # buildInputs
-   openssl,
-@@ -760,11 +761,16 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-   #
-   # This is a quick hack to add `libnvrtc` to the runpath so that torch can find
-   # it when it is needed at runtime.
--  extraRunpaths = lib.optionals cudaSupport [ "${lib.getLib cudaPackages.cuda_nvrtc}/lib" ];
-+  extraRunpaths =
-+    lib.optionals cudaSupport [ "${lib.getLib cudaPackages.cuda_nvrtc}/lib" ]
-+    # TensorPipe (torch.distributed.rpc) dlopens libibverbs.so.1 for its InfiniBand transport (TP_ENABLE_IBV) and, with
-+    # CUDA, its GPUDirect RDMA channel (TP_ENABLE_CUDA_GDR); both are built by default on Linux and are silently
-+    # unavailable when the library can't be found.
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [ "${lib.getLib rdma-core}/lib" ];
-   postPhases = lib.optionals stdenv.hostPlatform.isLinux [ "postPatchelfPhase" ];
-   postPatchelfPhase = ''
-     while IFS= read -r -d $'\0' elf ; do
--      for extra in $extraRunpaths ; do
-+      for extra in "''${extraRunpaths[@]}" ; do
-         echo patchelf "$elf" --add-rpath "$extra" >&2
-         patchelf "$elf" --add-rpath "$extra"
-       done
+GitHub: https://github.com/NixOS/nixpkgs/pull/573246
+base-commit: 8c6e4f5def92285abcce7bf7d41371289fb50136
