@@ -1,88 +1,102 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] mission-planner: use copyDesktopItems for desktop entry installation, use finalAttrs
-Date: Mon, 12 Oct 2026 07:52:27 +0000
-Message-ID: <573090.patch.19a1c5727e53@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] saleae-logic: use copyDesktopItems for desktop entry installation, use finalAttrs
+Date: Mon, 12 Oct 2026 07:52:28 +0000
+Message-ID: <573090.patch.3f863418a4e2@nixpkgs.nixlore.dev>
 In-Reply-To: <573090@nixpkgs.nixlore.dev>
 References: <573090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/19a1c5727e53e10e171c0a5583e5c7ae912d5c2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/3f863418a4e2024254068e60acfaf98eb1b57a2a
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/mission-planner/package.nix | 31 +++++++++++----------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+ pkgs/by-name/sa/saleae-logic/package.nix | 42 ++++++++++++++----------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mission-planner/package.nix b/pkgs/by-name/mi/mission-planner/package.nix
-index 662ae3430fa9..8b7c3ef88f8d 100644
---- a/pkgs/by-name/mi/mission-planner/package.nix
-+++ b/pkgs/by-name/mi/mission-planner/package.nix
-@@ -3,29 +3,19 @@
-   stdenv,
-   fetchurl,
+diff --git a/pkgs/by-name/sa/saleae-logic/package.nix b/pkgs/by-name/sa/saleae-logic/package.nix
+index b7443047f830..3370347bed42 100644
+--- a/pkgs/by-name/sa/saleae-logic/package.nix
++++ b/pkgs/by-name/sa/saleae-logic/package.nix
+@@ -30,6 +30,7 @@
+   zlib,
+   pciutils,
    makeDesktopItem,
 +  copyDesktopItems,
-   makeWrapper,
-   unzip,
-   mono,
-   gitUpdater,
- }:
+   xkeyboard-config,
+   dbus,
+   runtimeShell,
+@@ -63,29 +64,36 @@ let
  
--let
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "mission-planner";
--  desktopItem = makeDesktopItem {
--    name = pname;
--    exec = pname;
--    icon = pname;
--    comment = "MissionPlanner GCS & Ardupilot configuration tool";
--    desktopName = "MissionPlanner";
--    genericName = "Ground Control Station";
--  };
--in
+ in
+ 
 -stdenv.mkDerivation rec {
--  inherit pname;
-   version = "1.3.83";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "saleae-logic";
+   version = "1.2.18";
  
    src = fetchurl {
--    url = "https://firmware.ardupilot.org/Tools/MissionPlanner/MissionPlanner-${version}.zip";
-+    url = "https://firmware.ardupilot.org/Tools/MissionPlanner/MissionPlanner-${finalAttrs.version}.zip";
-     sha256 = "sha256-/zaU96kDjK91ZUUEndeu9049DY/jWG6HqogQRXBN1vk=";
+-    name = "saleae-logic-${version}-64bit.zip";
+-    url = "https://downloads.saleae.com/logic/${version}/Logic%20${version}%20(64-bit).zip";
++    name = "saleae-logic-${finalAttrs.version}-64bit.zip";
++    url = "https://downloads.saleae.com/logic/${finalAttrs.version}/Logic%20${finalAttrs.version}%20(64-bit).zip";
+     sha256 = "0lhair2vsg8sjvzicvfcjfmvy30q7i01xj4z02iqh7pgzpb025h8";
    };
  
-@@ -33,6 +23,18 @@ stdenv.mkDerivation rec {
-     makeWrapper
-     mono
-     unzip
-+    copyDesktopItems
-+  ];
-+
+-  desktopItem = makeDesktopItem {
+-    name = "saleae-logic";
+-    exec = "saleae-logic";
+-    icon = ""; # the package contains no icon
+-    comment = "Software for Saleae logic analyzers";
+-    desktopName = "Saleae Logic";
+-    genericName = "Logic analyzer";
+-    categories = [ "Development" ];
+-  };
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = finalAttrs.pname;
-+      exec = finalAttrs.pname;
-+      icon = finalAttrs.pname;
-+      comment = "MissionPlanner GCS & Ardupilot configuration tool";
-+      desktopName = "MissionPlanner";
-+      genericName = "Ground Control Station";
++      name = "saleae-logic";
++      exec = "saleae-logic";
++      icon = ""; # the package contains no icon
++      comment = "Software for Saleae logic analyzers";
++      desktopName = "Saleae Logic";
++      genericName = "Logic analyzer";
++      categories = [ "Development" ];
 +    })
-   ];
++  ];
  
-   # zip has no outer directory, so make one and unpack there
-@@ -64,7 +66,6 @@ stdenv.mkDerivation rec {
-     runHook preInstall
-     mkdir -p $out/{bin,opt/mission-planner}
-     install -m 444 -D mpdesktop150.png $out/share/icons/mission-planner.png
--    cp -r ${desktopItem}/share/applications $out/share/
-     mv * $out/opt/mission-planner
-     makeWrapper ${mono}/bin/mono $out/bin/mission-planner \
-       --add-flags $out/opt/mission-planner/MissionPlanner.exe
-@@ -85,4 +86,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ wucke13 ];
-     platforms = lib.platforms.all;
+-  nativeBuildInputs = [ unzip ];
++  nativeBuildInputs = [
++    unzip
++    copyDesktopItems
++  ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     # Copy prebuilt app to $out
+     mkdir "$out"
+     cp -r * "$out"
+@@ -117,13 +125,11 @@ stdenv.mkDerivation rec {
+     EOF
+     chmod a+x "$out"/bin/saleae-logic
+ 
+-    # Copy the generated .desktop file
+-    mkdir -p "$out/share/applications"
+-    cp "$desktopItem"/share/applications/* "$out/share/applications/"
+-
+     # Install provided udev rules
+     mkdir -p "$out/etc/udev/rules.d"
+     cp Drivers/99-SaleaeLogic.rules "$out/etc/udev/rules.d/"
++
++    runHook postInstall
+   '';
+ 
+   meta = {
+@@ -134,4 +140,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.intersectLists lib.platforms.x86_64 lib.platforms.linux;
+     maintainers = [ lib.maintainers.bjornfor ];
    };
 -}
 +})
