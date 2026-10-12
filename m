@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sc2-headless: fix map unpacking, 4.7.1 -> 4.10, adopt
-Date: Mon, 12 Oct 2026 22:46:15 +0000
-Message-ID: <567952.merged.1791845175@nixpkgs.nixlore.dev>
-In-Reply-To: <567952@nixpkgs.nixlore.dev>
-References: <567952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud{33,34,35}.packages.apps: update all apps
+Date: Mon, 12 Oct 2026 23:19:11 +0000
+Message-ID: <567945.c6134476881@nixpkgs.nixlore.dev>
+In-Reply-To: <567945@nixpkgs.nixlore.dev>
+References: <567945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567952
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567945#issuecomment-6134476881
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ed740eaf4e44872f99ae146f928c77c5f856e35.
+The checks fail because the commit message misses a colon, maybe next time change it to `nextcloudPackages: update` as done in similar pull requests (example: #572120).
+Closing since the linked pull request supersedes this one.
