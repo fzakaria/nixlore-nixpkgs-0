@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 2.1.6 -> 2.1.8
-Date: Sat, 10 Oct 2026 17:15:20 +0000
-Message-ID: <566656.merged.1791652520@nixpkgs.nixlore.dev>
-In-Reply-To: <566656@nixpkgs.nixlore.dev>
-References: <566656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rayburst: init at 4.0.1, drop motrix-next
+Date: Mon, 12 Oct 2026 01:40:52 +0000
+Message-ID: <566586.c6116242376@nixpkgs.nixlore.dev>
+In-Reply-To: <566586@nixpkgs.nixlore.dev>
+References: <566586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566656
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566586#issuecomment-6116242376
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62ad4c2a59a51a441cefcf1dd3ed886464adc97d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7748
