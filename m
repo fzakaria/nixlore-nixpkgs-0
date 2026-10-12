@@ -1,17 +1,26 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] git: compress closure
-Date: Mon, 12 Oct 2026 20:44:37 +0000
-Message-ID: <572595.c6132298091@nixpkgs.nixlore.dev>
-In-Reply-To: <572595@nixpkgs.nixlore.dev>
-References: <572595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] minio: drop, minio-client: mark with knownVulnerabilities
+Date: Mon, 12 Oct 2026 20:46:54 +0000
+Message-ID: <572974.rc4252182255@nixpkgs.nixlore.dev>
+In-Reply-To: <572974.patch.a6143ed02770@nixpkgs.nixlore.dev>
+References: <572974@nixpkgs.nixlore.dev> <572974.patch.a6143ed02770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572595#issuecomment-6132298091
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572974#discussion_r4252182255
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I've correctly understood things from the skim I've given so far, this PR replaces the current `gitMinimal` package, which in particular has a restricted set of input packages required to build it, with one of the outputs of the `git` package.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -1228,11 +1227,6 @@ in
+>      _module.args.testName = "ncps-custom-storage-local";
+>      defaults.services.ncps.cache.storage.local = "/path/to/ncps";
+>    };
+> -  ncps-ha-pg-redis = runTest ./ncps-ha-pg-redis.nix;
+> -  ncps-ha-pg-redis-cdc = runTest {
+> -    imports = [ ./ncps-ha-pg-redis.nix ];
+> -    defaults.services.ncps.cache.cdc.enabled = true;
+> -  };
 
-If that works, that sounds great, but I'm wary that `gitMinimal` is a very early dependency of *a lot* of packages, in the name of avoiding recursive package definitions. I think this PR will need some very careful review and testing to make sure it doesn't cause problems (or at least not problems we're comfortable living with), including for the more esoteric platforms with less well-exercised bootstrap processes.
+Please don't remove these tests, they should instead be switched to use garage. If you're unable to work on them then it's fine, I can follow up with a revert and fix myself as I will be releasing ncps 0.10 soon anyways.
