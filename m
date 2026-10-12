@@ -1,109 +1,101 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] wasabiwallet: use copyDesktopItems for desktop entry installation, use finalAttrs
-Date: Mon, 12 Oct 2026 07:52:19 +0000
-Message-ID: <573090.patch.28da6e73735e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] styluslabs-write-bin: use copyDesktopItems for desktop entry installation, use finalAttrs
+Date: Mon, 12 Oct 2026 07:52:20 +0000
+Message-ID: <573090.patch.50d599ebd8c6@nixpkgs.nixlore.dev>
 In-Reply-To: <573090@nixpkgs.nixlore.dev>
 References: <573090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/28da6e73735e9b308f9b4b93a7809d6396a3cdc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/50d599ebd8c6fa7dc0fe1f623b0da06aff1bf418
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/wasabiwallet/package.nix | 42 ++++++++++++++----------
- 1 file changed, 24 insertions(+), 18 deletions(-)
+ .../st/styluslabs-write-bin/package.nix       | 47 +++++++++++--------
+ 1 file changed, 27 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wasabiwallet/package.nix b/pkgs/by-name/wa/wasabiwallet/package.nix
-index c345e1b1c665..ff21488feeac 100644
---- a/pkgs/by-name/wa/wasabiwallet/package.nix
-+++ b/pkgs/by-name/wa/wasabiwallet/package.nix
-@@ -5,6 +5,7 @@
-   makeWrapper,
+diff --git a/pkgs/by-name/st/styluslabs-write-bin/package.nix b/pkgs/by-name/st/styluslabs-write-bin/package.nix
+index f54141952fe9..5b40a117356d 100644
+--- a/pkgs/by-name/st/styluslabs-write-bin/package.nix
++++ b/pkgs/by-name/st/styluslabs-write-bin/package.nix
+@@ -7,27 +7,15 @@
+   libxi,
    fetchurl,
    makeDesktopItem,
 +  copyDesktopItems,
-   lttng-ust_2_12,
-   fontconfig,
-   openssl,
-@@ -27,50 +28,55 @@ let
-     zlib
-   ];
- in
+ }:
+-let
+-  desktopItem = makeDesktopItem {
+-    name = "Write";
+-    exec = "Write";
+-    comment = "A word processor for handwriting";
+-    icon = "write_stylus";
+-    desktopName = "Write";
+-    genericName = "Write";
+-    categories = [
+-      "Office"
+-      "Graphics"
+-    ];
+-  };
+-in
 -stdenv.mkDerivation rec {
++
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "wasabiwallet";
-   version = "2.7.1";
+   pname = "styluslabs-write-bin";
+   version = "300";
  
    src = fetchurl {
--    url = "https://github.com/WalletWasabi/WalletWasabi/releases/download/v${version}/Wasabi-${version}-linux-x64.tar.gz";
-+    url = "https://github.com/WalletWasabi/WalletWasabi/releases/download/v${finalAttrs.version}/Wasabi-${finalAttrs.version}-linux-x64.tar.gz";
-     sha256 = "sha256-o2e2NDG2aMrEYc/7x5iFex9oRlrQXeKIINuW80ZwWcI=";
+-    url = "http://www.styluslabs.com/write/write${version}.tar.gz";
++    url = "http://www.styluslabs.com/write/write${finalAttrs.version}.tar.gz";
+     sha256 = "0h1wf3af7jzp3f3l8mlnshi83d7a4v4y8nfqfai4lmskyicqlz7c";
    };
+ 
+@@ -35,18 +23,37 @@ stdenv.mkDerivation rec {
  
    dontBuild = true;
  
--  desktopItem = makeDesktopItem {
--    name = "wasabi";
--    exec = "wasabiwallet-desktop";
--    desktopName = "Wasabi";
--    genericName = "Bitcoin wallet";
--    comment = meta.description;
--    categories = [
--      "Network"
--      "Utility"
--    ];
--  };
++  nativeBuildInputs = [ copyDesktopItems ];
++
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = "wasabi";
-+      exec = "wasabiwallet-desktop";
-+      desktopName = "Wasabi";
-+      genericName = "Bitcoin wallet";
-+      comment = finalAttrs.meta.description;
++      name = "Write";
++      exec = "Write";
++      comment = "A word processor for handwriting";
++      icon = "write_stylus";
++      desktopName = "Write";
++      genericName = "Write";
 +      categories = [
-+        "Network"
-+        "Utility"
++        "Office"
++        "Graphics"
 +      ];
 +    })
 +  ];
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
-     makeWrapper
-+    copyDesktopItems
-   ];
-   buildInputs = runtimeLibs ++ [
-     lttng-ust_2_12
-   ];
- 
++
    installPhase = ''
--    mkdir -p $out/opt/${pname} $out/bin $out/share/applications
 +    runHook preInstall
 +
-+    mkdir -p $out/opt/${finalAttrs.pname} $out/bin
+     mkdir -p $out/bin
+     cp -R Write $out/
+     # symlink the binary to bin/
+     ln -s $out/Write/Write $out/bin/Write
  
-     # The weird path is an upstream packaging error and could be fixed in the upcoming release
--    cp -Rv ./runner/work/WalletWasabi/WalletWasabi/build/linux-x64/* $out/opt/${pname}
-+    cp -Rv ./runner/work/WalletWasabi/WalletWasabi/build/linux-x64/* $out/opt/${finalAttrs.pname}
- 
-     for nameMap in "wassabee:desktop" "wassabeed:daemon" "wcoordinator:coordinator" "wbackend:backend"; do
-       IFS=":" read -r filename wrappedname <<< "$nameMap"
--      makeWrapper "$out/opt/${pname}/$filename" "$out/bin/${pname}-$wrappedname" \
-+      makeWrapper "$out/opt/${finalAttrs.pname}/$filename" "$out/bin/${finalAttrs.pname}-$wrappedname" \
-         --suffix "LD_LIBRARY_PATH" : "${lib.makeLibraryPath runtimeLibs}"
-     done
- 
--    cp -v $desktopItem/share/applications/* $out/share/applications
+-    # Create desktop item
+-    mkdir -p $out/share/applications
+-    ln -s ${desktopItem}/share/applications/* $out/share/applications/
+     mkdir -p $out/share/icons
+     ln -s $out/Write/Write144x144.png $out/share/icons/write_stylus.png
++
 +    runHook postInstall
    '';
- 
-   meta = {
-@@ -81,4 +87,4 @@ stdenv.mkDerivation rec {
-     platforms = [ "x86_64-linux" ];
-     maintainers = with lib.maintainers; [ mmahut ];
++
+   preFixup =
+     let
+       libPath = lib.makeLibraryPath [
+@@ -77,4 +84,4 @@ stdenv.mkDerivation rec {
+       atemu
+     ];
    };
 -}
 +})
