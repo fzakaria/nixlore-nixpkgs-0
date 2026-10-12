@@ -1,15 +1,17 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbm: 1.5.1 -> 1.5.2
-Date: Mon, 12 Oct 2026 14:05:35 +0000
-Message-ID: <573171.c6125901988@nixpkgs.nixlore.dev>
-In-Reply-To: <573171@nixpkgs.nixlore.dev>
-References: <573171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.angr: unbreak and fix dependencies
+Date: Mon, 12 Oct 2026 14:06:30 +0000
+Message-ID: <573135.rc4248926638@nixpkgs.nixlore.dev>
+In-Reply-To: <573135.rc4248154286@nixpkgs.nixlore.dev>
+References: <573135@nixpkgs.nixlore.dev> <573135.rc4248154286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573171#issuecomment-6125901988
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573135#discussion_r4248926638
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- @NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
+
+The simple reason for it is that the package has been moved into angr directly and the repo is archived: https://github.com/angr/ailment
