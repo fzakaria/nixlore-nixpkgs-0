@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] gotosocial: backport 2FA security fix from 0.22.2
-Date: Mon, 12 Oct 2026 22:20:59 +0000
-Message-ID: <572932.merged.1791843659@nixpkgs.nixlore.dev>
-In-Reply-To: <572932@nixpkgs.nixlore.dev>
-References: <572932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unpackerr: 0.15.2 -> 0.16.1, modernize, add connor-grady as maintainer
+Date: Mon, 12 Oct 2026 22:53:00 +0000
+Message-ID: <572725.merged.1791845580@nixpkgs.nixlore.dev>
+In-Reply-To: <572725@nixpkgs.nixlore.dev>
+References: <572725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572932
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572725
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1a4b04a078c73e0945f1e24cceaf98c9005aad16.
+Merged into master as d54c4414829c461c0ffd80d12c51c8697d609dee.
