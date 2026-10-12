@@ -1,41 +1,67 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] libcec: install library files to out
-Date: Mon, 12 Oct 2026 18:21:39 +0000
-Message-ID: <573303.patch.901cef026343@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] libcec: split out python outputs
+Date: Mon, 12 Oct 2026 18:21:40 +0000
+Message-ID: <573303.patch.851acdaae389@nixpkgs.nixlore.dev>
 In-Reply-To: <573303@nixpkgs.nixlore.dev>
 References: <573303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573303/commits/901cef0263431eef264ad2096a42a00e11094dd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573303/commits/851acdaae389e46aff52254647911f352a7cbe84
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libcec/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libcec/package.nix |  9 +++++++++
+ pkgs/top-level/python-packages.nix | 13 +++++++------
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/li/libcec/package.nix b/pkgs/by-name/li/libcec/package.nix
-index b2888179f74f..cf2ae1d383a9 100644
+index cf2ae1d383a9..a0ea718d604a 100644
 --- a/pkgs/by-name/li/libcec/package.nix
 +++ b/pkgs/by-name/li/libcec/package.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # 1. Fix dlopen path
-   # 2. Fix include directory for pkg-config: https://github.com/Pulse-Eight/libcec/pull/754
-   postPatch = ''
--    substituteInPlace include/cecloader.h --replace-fail "\"libcec." "\"$lib/lib/libcec."
-+    substituteInPlace include/cecloader.h --replace-fail "\"libcec." "\"$out/lib/libcec."
-     substituteInPlace src/libcec/CMakeLists.txt \
-       --replace-fail "\''${CMAKE_INSTALL_PREFIX}/include" "\''${CMAKE_INSTALL_INCLUDEDIR}"
-   '';
-@@ -53,8 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -51,10 +51,19 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DHAVE_LINUX_API=1"
+   ];
  
++  postFixup = lib.optionalString pythonSupport ''
++    moveToOutput "lib/${python3.libPrefix}" "$python"
++    moveToOutput "bin/pyCecClient" "$python_bin"
++  '';
++
    outputs = [
      "out"
-+    "bin"
+     "bin"
      "dev"
--    "lib"
++  ]
++  ++ lib.optionals pythonSupport [
++    "python"
++    "python_bin"
    ];
  
    meta = {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ee036578c4a5..d0828d12a4c1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9624,12 +9624,13 @@ self: super: with self; {
+     )
+   ) { };
+ 
+-  libcec = toPythonModule (
+-    pkgs.libcec.override {
+-      python3 = python;
+-      pythonSupport = true;
+-    }
+-  );
++  libcec =
++    (toPythonModule (
++      pkgs.libcec.override {
++        python3 = python;
++        pythonSupport = true;
++      }
++    )).python;
+ 
+   libcloud = callPackage ../development/python-modules/libcloud { };
+ 
