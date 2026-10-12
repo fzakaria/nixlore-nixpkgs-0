@@ -1,70 +1,104 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mupdf, python3Packages.pymupdf: update to 1.28.x
-Date: Mon, 12 Oct 2026 19:31:17 +0000
-Message-ID: <573327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mupdf: 1.27.2 -> 1.28.5
+Date: Mon, 12 Oct 2026 19:31:18 +0000
+Message-ID: <573327.patch.3b07790569dc@nixpkgs.nixlore.dev>
+In-Reply-To: <573327@nixpkgs.nixlore.dev>
+References: <573327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573327/commits/3b07790569dc0fadf31fe72810be8956a79e2978
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### mupdf 1.28.5
-
-Commits: https://github.com/ArtifexSoftware/mupdf/compare/1.27.2...1.28.5
-
-Changelog: https://github.com/ArtifexSoftware/mupdf/blob/1.28.5/CHANGES
-
-1. Updated Makefile patch to support changes between 1.28.4 and 1.28.5.
-2. `mupdf` un-bundled `pipcl`; added `pipcl` to native build inputs for Python builds
-3. `mupdf` now constructs a virtual environment and calls `pip install --upgrade` to populate it. (`autovenv.py`) Added a patch to disable calls to `autovenv` and `pip`.
-4. Added a python-with-packages to configure an interpreter for wrapper scripts. (Else they would use `autovenv`.)
-
-### python3Packages.pymupdf 1.28.2 + CVE patch
-
-Commits: https://github.com/pymupdf/PyMuPDF/compare/1.27.2.3...1.28.2
-
-Changelog: https://github.com/pymupdf/PyMuPDF/blob/1.28.2/changes.txt
-
-1. Version update
-2. [CVE-2026-82035](https://nvd.nist.gov/vuln/detail/CVE-2026-82035) documents a path escape error in releases up to current. A post-release commit fixes this, applied as a patch.
-
-Fixes #563476
-Supersedes #539022
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573327
-base-commit: baa82799b627d760265eae9965b54c180462de23
+ .../mu/mupdf/fix-darwin-system-deps.patch      | 18 +++++++++++-------
+ pkgs/by-name/mu/mupdf/package.nix              |  5 +++--
+ 2 files changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/mu/mupdf/fix-darwin-system-deps.patch b/pkgs/by-name/mu/mupdf/fix-darwin-system-deps.patch
+index 93c872e56be1..6a2716558392 100644
+--- a/pkgs/by-name/mu/mupdf/fix-darwin-system-deps.patch
++++ b/pkgs/by-name/mu/mupdf/fix-darwin-system-deps.patch
+@@ -1,8 +1,6 @@
+-diff --git a/Makefile b/Makefile
+-index a16a69968..aa741b037 100644
+ --- a/Makefile
+ +++ b/Makefile
+-@@ -454,8 +454,10 @@ install-libs: libs install-headers
++@@ -491,8 +491,10 @@ install-libs: libs install-headers
+  ifeq ($(shared),yes)
+  	install -m $(SO_INSTALL_MODE) $(OUT)/libmupdf.$(SO)$(SO_VERSION) $(DESTDIR)$(libdir)/libmupdf.$(SO)$(SO_VERSION)
+    ifneq ($(OS),OpenBSD)
+@@ -15,11 +13,9 @@ index a16a69968..aa741b037 100644
+    endif
+  else
+  	install -m 644 $(MUPDF_LIB) $(DESTDIR)$(libdir)
+-diff --git a/Makerules b/Makerules
+-index ba4df2189..8eb62622a 100644
+ --- a/Makerules
+ +++ b/Makerules
+-@@ -212,101 +212,82 @@ ifneq "$(CLUSTER)" ""
++@@ -220,105 +220,86 @@ ifneq "$(CLUSTER)" ""
+    CFLAGS += -DCLUSTER
+  endif
+  
+@@ -93,6 +89,10 @@ index ba4df2189..8eb62622a 100644
+ -    SYS_BROTLI_CFLAGS := $(shell pkg-config --cflags libbrotlidec libbrotlienc)
+ -    SYS_BROTLI_LIBS := $(shell pkg-config --libs libbrotlidec libbrotlienc)
+ -  endif
++-  ifeq ($(shell pkg-config --exists libcmark-gfm && echo yes),yes)
++-    SYS_CMARK_GFM_CFLAGS := $(shell pkg-config --cflags libcmark-gfm)
++-    SYS_CMARK_GFM_LIBS := $(shell pkg-config --libs libcmark-gfm)
++-  endif
+ +ifeq ($(shell pkg-config --exists 'freetype2 >= 18.3.12' && echo yes),yes)
+ +  SYS_FREETYPE_CFLAGS := $(shell pkg-config --cflags freetype2)
+ +  SYS_FREETYPE_LIBS := $(shell pkg-config --libs freetype2)
+@@ -125,6 +125,10 @@ index ba4df2189..8eb62622a 100644
+ +  SYS_BROTLI_CFLAGS := $(shell pkg-config --cflags libbrotlidec libbrotlienc)
+ +  SYS_BROTLI_LIBS := $(shell pkg-config --libs libbrotlidec libbrotlienc)
+ +endif
+++ifeq ($(shell pkg-config --exists libcmark-gfm && echo yes),yes)
+++  SYS_CMARK_GFM_CFLAGS := $(shell pkg-config --cflags libcmark-gfm)
+++  SYS_CMARK_GFM_LIBS := $(shell pkg-config --libs libcmark-gfm)
+++endif
+  
+ -  HAVE_SYS_LEPTONICA := $(shell pkg-config --exists 'lept >= 1.7.4' && echo yes)
+ -  ifeq ($(HAVE_SYS_LEPTONICA),yes)
+@@ -189,7 +193,7 @@ index ba4df2189..8eb62622a 100644
+    ifeq ($(HAVE_GLUT),)
+      HAVE_GLUT := $(shell pkg-config --exists gl x11 xrandr && echo yes)
+    endif
+-@@ -321,29 +302,28 @@ else
++@@ -333,29 +314,28 @@ else
+        SYS_GLUT_LIBS := -lglut
+      endif
+    endif
+diff --git a/pkgs/by-name/mu/mupdf/package.nix b/pkgs/by-name/mu/mupdf/package.nix
+index b2a097ef2b8f..636532be722f 100644
+--- a/pkgs/by-name/mu/mupdf/package.nix
++++ b/pkgs/by-name/mu/mupdf/package.nix
+@@ -62,12 +62,12 @@ let
+   });
+ in
+ stdenv.mkDerivation rec {
+-  version = "1.27.2";
++  version = "1.28.5";
+   pname = "mupdf";
+ 
+   src = fetchurl {
+     url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
+-    hash = "sha256-VThnsTUwPcTCWrZ8XyNNjpAKDjbmboSE2ZrcBf4ehzc=";
++    hash = "sha256-mKXBDNogw5ks33b/ayoRScMr15zHltP3AyMLEYW36TQ=";
+   };
+ 
+   patches = [
+@@ -116,6 +116,7 @@ stdenv.mkDerivation rec {
+     (python3.pythonOnBuildForHost.withPackages (ps: [
+       ps.setuptools
+       ps.clang
++      ps.pipcl
+     ]))
+   ]
+   ++ lib.optionals enablePython [
