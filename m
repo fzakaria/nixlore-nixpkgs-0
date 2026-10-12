@@ -1,62 +1,29 @@
-From: "vendion" <vendion@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_opencloud_7.5.0_=E2=86=92_8.1.0?=
-Date: Mon, 12 Oct 2026 00:20:41 +0000
-Message-ID: <573024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mango: import wayland-session.nix
+Date: Mon, 12 Oct 2026 00:21:02 +0000
+Message-ID: <572987.rc4243846480@nixpkgs.nixlore.dev>
+In-Reply-To: <572987.patch.b595f0d7bd0d@nixpkgs.nixlore.dev>
+References: <572987@nixpkgs.nixlore.dev> <572987.patch.b595f0d7bd0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573024
-X-GitHub-Login: vendion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572987#discussion_r4243846480
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/nixos/modules/programs/wayland/mango.nix b/nixos/modules/programs/wayland/mango.nix
+> @@ -22,35 +22,36 @@ in
+> [...]
+> -    # Necessary Wayland plumbing
+> -    xdg.portal = {
+> -      enable = true;
+> -
+> -      extraPortals = with pkgs; [
+> -        xdg-desktop-portal-wlr
+> -        xdg-desktop-portal-gtk
+> -      ];
 
-- Unstable (26.11)
+i realized I was being cryptic in my previous comments. I meant `xdg-desktop-portal-wlr` here. You removed it, but wayland sessions.nix doesn't add it (I think). Would be good to confirm that this doesn't have the same effect:
 
-### Package name
-
-opencloud
-
-### Upstream version
-
-8.1.0
-
-### Nixpkgs version
-
-7.5.0
-
-### Changelog
-
-https://github.com/opencloud-eu/opencloud/releases/tag/v8.1.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@christoph-heiss 
-@K900 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/573024
+  xdg.portal.wlr.enable = lib.mkIf enableWlrPortal true;
