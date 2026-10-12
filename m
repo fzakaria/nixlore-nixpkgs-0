@@ -1,40 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.solaredged: remove disabled
-Date: Mon, 12 Oct 2026 02:10:38 +0000
-Message-ID: <573048.patch.80c0c53a6f80@nixpkgs.nixlore.dev>
-In-Reply-To: <573048@nixpkgs.nixlore.dev>
-References: <573048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpclient: 2.6.5 -> 3.0.5
+Date: Mon, 12 Oct 2026 02:12:42 +0000
+Message-ID: <573002.c6116526406@nixpkgs.nixlore.dev>
+In-Reply-To: <573002@nixpkgs.nixlore.dev>
+References: <573002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573048/commits/80c0c53a6f8083f2e6335fbccf48b16a081481b5
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573002#issuecomment-6116526406
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed pythonOlder dependency and disabled condition for version 3.12.
----
- pkgs/development/python-modules/solaredged/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/solaredged/default.nix b/pkgs/development/python-modules/solaredged/default.nix
-index a011be97c1a1..789ec670e9c3 100644
---- a/pkgs/development/python-modules/solaredged/default.nix
-+++ b/pkgs/development/python-modules/solaredged/default.nix
-@@ -8,7 +8,6 @@
-   pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonOlder,
-   rich,
-   syrupy,
-   textual,
-@@ -21,8 +20,6 @@ buildPythonPackage (finalAttrs: {
-   version = "0.5.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.12";
--
-   src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-solaredged";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573002 --tests`
+Commit: `886485687d510bcd6105a9c89ab808571bada9fc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- gpauth.tests.runtime-tls
+
+  :white_check_mark: 2 packages built:
+
+- gpauth
+- gpclient
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- gpauth.tests.runtime-tls
+
+  :white_check_mark: 2 packages built:
+
+- gpauth
+- gpclient
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- gpauth.tests.runtime-tls
+
+  :white_check_mark: 2 packages built:
+
+- gpauth
+- gpclient
