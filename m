@@ -1,19 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "ginkogruen" <ginkogruen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openjdk/generic.nix: Refactor
-Date: Mon, 12 Oct 2026 08:22:33 +0000
-Message-ID: <568738.r5488042154@nixpkgs.nixlore.dev>
-In-Reply-To: <568738@nixpkgs.nixlore.dev>
-References: <568738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cook-cli: add server to buildFeatures
+Date: Mon, 12 Oct 2026 09:18:34 +0000
+Message-ID: <568765.closed.1791796714@nixpkgs.nixlore.dev>
+In-Reply-To: <568765@nixpkgs.nixlore.dev>
+References: <568765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568738#pullrequestreview-5488042154
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568765
+X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-A very nice refactor, thank you :)
-
-Would like that TODO taken care of now since it (at least to my eye) is pretty straight forward.
+Closed without merging.
