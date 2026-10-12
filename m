@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfcraft: init at 0.14.0
-Date: Mon, 12 Oct 2026 06:39:38 +0000
-Message-ID: <571437.c6119120487@nixpkgs.nixlore.dev>
-In-Reply-To: <571437@nixpkgs.nixlore.dev>
-References: <571437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: boost191 -> boost192
+Date: Mon, 12 Oct 2026 07:19:19 +0000
+Message-ID: <571409.c6119608624@nixpkgs.nixlore.dev>
+In-Reply-To: <571409@nixpkgs.nixlore.dev>
+References: <571409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571437#issuecomment-6119120487
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571409#issuecomment-6119608624
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version 0.6.0 released
+Superseded by https://github.com/NixOS/nixpkgs/pull/563790
