@@ -1,73 +1,36 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.snowflake-connector-python: unbreak python3.14
-Date: Mon, 12 Oct 2026 17:51:57 +0000
-Message-ID: <573290.c6129623294@nixpkgs.nixlore.dev>
-In-Reply-To: <573290@nixpkgs.nixlore.dev>
-References: <573290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ttnn: explicitly disable tests
+Date: Mon, 12 Oct 2026 17:52:01 +0000
+Message-ID: <573286.c6129624293@nixpkgs.nixlore.dev>
+In-Reply-To: <573286@nixpkgs.nixlore.dev>
+References: <573286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573290#issuecomment-6129623294
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573286#issuecomment-6129624293
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 573290`
-Commit: [`9b8ed72c611714ade97291aad1c21b77b9eab11e`](https://github.com/NixOS/nixpkgs/commit/9b8ed72c611714ade97291aad1c21b77b9eab11e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b8ed72c611714ade97291aad1c21b77b9eab11e..pull/573290/head))
-Merge: [`f9d5881ae1ace340eb3e58a7b17b114ba68c5aaf`](https://github.com/NixOS/nixpkgs/commit/f9d5881ae1ace340eb3e58a7b17b114ba68c5aaf)
-
-Triggered by @Letgamer (62446107)
-Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/38285843536/attempts/1
+Command: `nixpkgs-review pr 573286`
+Commit: `76c14a67c2d6432a6047200f18ee30b9d33be57f`
 
 ---
 ### `x86_64-linux`
-:x: 1 package failed to build:
 
-- snowflake-cli
-:white_check_mark: 7 packages built:
+  ✅ 2 packages built:
 
-- python313Packages.snowflake-connector-python
-- python313Packages.snowflake-sqlalchemy
-- python313Packages.snowflake-core
-- python313Packages.dbt-snowflake
-- python314Packages.snowflake-connector-python
-- python314Packages.snowflake-core
-- python314Packages.snowflake-sqlalchemy
+- python314Packages.ttnn
+- python313Packages.ttnn
 
 ---
 ### `aarch64-linux`
-:x: 1 package failed to build:
 
-- snowflake-cli
-:white_check_mark: 7 packages built:
+  ✅ 2 packages built:
 
-- python313Packages.snowflake-connector-python
-- python313Packages.dbt-snowflake
-- python313Packages.snowflake-core
-- python313Packages.snowflake-sqlalchemy
-- python314Packages.snowflake-connector-python
-- python314Packages.snowflake-sqlalchemy
-- python314Packages.snowflake-core
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- snowflake-cli
-:white_check_mark: 7 packages built:
-
-- python313Packages.dbt-snowflake
-- python313Packages.snowflake-connector-python
-- python313Packages.snowflake-core
-- python313Packages.snowflake-sqlalchemy
-- python314Packages.snowflake-connector-python
-- python314Packages.snowflake-core
-- python314Packages.snowflake-sqlalchemy
+- python314Packages.ttnn
+- python313Packages.ttnn
