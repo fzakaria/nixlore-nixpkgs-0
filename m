@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "duckysocks22" <duckysocks22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/avahi: migrate settings to rfc42
-Date: Fri, 09 Oct 2026 13:59:56 +0000
-Message-ID: <521552.c6082431033@nixpkgs.nixlore.dev>
-In-Reply-To: <521552@nixpkgs.nixlore.dev>
-References: <521552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] greenlight-stream: init at 2.4.2
+Date: Mon, 12 Oct 2026 03:41:36 +0000
+Message-ID: <521460.c6117328212@nixpkgs.nixlore.dev>
+In-Reply-To: <521460@nixpkgs.nixlore.dev>
+References: <521460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521552#issuecomment-6082431033
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521460#issuecomment-6117328212
+X-GitHub-Login: duckysocks22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scrumplex I would rather avoid self-merging this but there is no maintainer associated with module so I am tagging you :) . Change is backwards compatible but can display quite a few rename notices, so I thought as release-manager you should be aware of the change.
+PR + Packaged renamed due to a different program with the same name getting merged upstream.
