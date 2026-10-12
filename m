@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.23.0 -> 2.25.0
-Date: Mon, 12 Oct 2026 10:12:21 +0000
-Message-ID: <573131.merged.1791799941@nixpkgs.nixlore.dev>
-In-Reply-To: <573131@nixpkgs.nixlore.dev>
-References: <573131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reknife: 1.8.2 -> 1.8.3
+Date: Mon, 12 Oct 2026 10:12:46 +0000
+Message-ID: <573129.c6122183128@nixpkgs.nixlore.dev>
+In-Reply-To: <573129@nixpkgs.nixlore.dev>
+References: <573129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573131
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573129#issuecomment-6122183128
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2ba27e330eecf4f713d9a174e15042daab9f80e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573129`
+Commit: `f30299086dacb0f76ece6880a699dd94505ae158`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reknife
