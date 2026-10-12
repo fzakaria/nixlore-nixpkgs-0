@@ -1,49 +1,57 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "Johan Larsson" <johan@jolars.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tomat: enable support for darwin
-Date: Mon, 12 Oct 2026 20:14:27 +0000
-Message-ID: <573348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tomat: enable support for darwin
+Date: Mon, 12 Oct 2026 20:14:28 +0000
+Message-ID: <573348.patch.2df70e1020f9@nixpkgs.nixlore.dev>
+In-Reply-To: <573348@nixpkgs.nixlore.dev>
+References: <573348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573348/commits/2df70e1020f98db9ca3ddbb3950a78cc2c14302b
 X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Enable support for darwin in the tomat package (which I am the maintainer of). Unfortunately I don't have a macOS machine, so we'll see what of borg says.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573348
-base-commit: 3b01d1fb998e25b12fe54ee32cf6a93943aef5f9
+ pkgs/by-name/to/tomat/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/to/tomat/package.nix b/pkgs/by-name/to/tomat/package.nix
+index 37b2c558fa16..df7a58dbd5f4 100644
+--- a/pkgs/by-name/to/tomat/package.nix
++++ b/pkgs/by-name/to/tomat/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+   installShellFiles,
+@@ -25,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     installShellFiles
+   ];
+ 
+-  buildInputs = [
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     alsa-lib
+   ];
+ 
+@@ -34,6 +35,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=timer::tests::test_icon_path_creation"
+     "--skip=timer::tests::test_notification_icon_config"
+     "--skip=integration::"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Apple's plutil is unavailable in the Nix build sandbox.
++    "--skip=service::tests::launchd_service_is_a_valid_plist"
+   ];
+ 
+   postInstall = ''
+@@ -52,6 +57,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ jolars ];
+     mainProgram = "tomat";
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ })
