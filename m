@@ -1,98 +1,161 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/networking: Warnings about non-existing settings
-Date: Mon, 12 Oct 2026 07:52:23 +0000
-Message-ID: <573091@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/21] pymol: use copyDesktopItems for desktop entry installation, use finalAttrs
+Date: Mon, 12 Oct 2026 07:52:24 +0000
+Message-ID: <573090.patch.bac8cf2ed33c@nixpkgs.nixlore.dev>
+In-Reply-To: <573090@nixpkgs.nixlore.dev>
+References: <573090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573091
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090/commits/bac8cf2ed33c25088dd4d61f82dec8aaaedb5448
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.11)
-
-### Describe the bug
-
-Every time I boot I get warnings like these:
-
-```log
-systemd-sysctl[614]: Couldn't write '0' to 'net/ipv4/conf/enp16s0/proxy_arp', ignoring: No such file or directory
-systemd-sysctl[614]: Couldn't write '0' to 'net/ipv4/conf/wlp17s0/proxy_arp', ignoring: No such file or directory
-systemd-sysctl[614]: Couldn't write '2' to 'net/ipv6/conf/enp16s0/use_tempaddr', ignoring: No such file or directory
-systemd-sysctl[614]: Couldn't write '2' to 'net/ipv6/conf/wlp17s0/use_tempaddr', ignoring: No such file or directory
-```
-
-On another machine:
-
-```log
-systemd-sysctl[589]: Couldn't write '0' to 'net/ipv4/conf/wlo1/proxy_arp', ignoring: No such file or directory
-systemd-sysctl[589]: Couldn't write '2' to 'net/ipv6/conf/wlo1/use_tempaddr', ignoring: No such file or directory
-```
-
-That is, "Couldn't write '[value]' to [NIC-specific location]".
-
-### Steps to reproduce
-
-Not sure, because I don't know when these started appearing. Maybe simply enabling networking?
-
-### Expected behaviour
-
-Ideally, the values should only be set if they are supported. If that is not possible to detect at build time, maybe there is a universally recognised "default" value for these features, and we can treat the relevant NixOS setting value as not needing an explicit configuration value. That is, if `proxy_arp = false`, can we avoid attempting to write anything to `net/[…]/proxy_arp`?
-
-Ultimately, the goal would be no warnings at boot.
-
-### Screenshots
-
-_No response_
-
-### Additional context
-
-On a related note, I'd like to filter out these messages in the short term. `journalctl --boot --output=json | jq ". | select(.MESSAGE | match(\"Couldn't write '0' to 'net/ipv4/conf/wlp17s0/proxy_arp', ignoring: No such file or directory\"))"` says this was reported by "systemd-sysctl", but looking through the logs for that service I don't see the notifications:
-
-```log
-❯ journalctl --boot --output=cat --unit=systemd-sysctl
-Starting Apply Kernel Variables...
-Finished Apply Kernel Variables.
-systemd-sysctl.service: Deactivated successfully.
-Stopped Apply Kernel Variables.
-Starting Apply Kernel Variables...
-Finished Apply Kernel Variables.
-```
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.55, NixOS, 26.11 (Zokor), 26.11.20261010.6510408`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/rhsxvv1380jmchb5p3a43d24mhlmp2ry-source`
-
-### Notify maintainers
-
-@rnhmjoj
-
 ---
+ pkgs/by-name/py/pymol/package.nix | 91 +++++++++++++++----------------
+ 1 file changed, 45 insertions(+), 46 deletions(-)
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/573091
+diff --git a/pkgs/by-name/py/pymol/package.nix b/pkgs/by-name/py/pymol/package.nix
+index 7f190f3019eb..4dcb3532d1d5 100644
+--- a/pkgs/by-name/py/pymol/package.nix
++++ b/pkgs/by-name/py/pymol/package.nix
+@@ -5,6 +5,7 @@
+   fetchpatch,
+   fetchpatch2,
+   makeDesktopItem,
++  copyDesktopItems,
+   cmake,
+   python3Packages,
+   netcdf,
+@@ -17,43 +18,19 @@
+   msgpack-cxx,
+   qt5,
+ }:
++
+ let
+-  pname = "pymol";
+   description = "Python-enhanced molecular graphics tool";
+-
+-  desktopItem = makeDesktopItem {
+-    name = pname;
+-    exec = pname;
+-    desktopName = "PyMol Molecular Graphics System";
+-    genericName = "Molecular Modeler";
+-    comment = description;
+-    icon = pname;
+-    mimeTypes = [
+-      "chemical/x-pdb"
+-      "chemical/x-mdl-molfile"
+-      "chemical/x-mol2"
+-      "chemical/seq-aa-fasta"
+-      "chemical/seq-na-fasta"
+-      "chemical/x-xyz"
+-      "chemical/x-mdl-sdf"
+-    ];
+-    categories = [
+-      "Graphics"
+-      "Education"
+-      "Science"
+-      "Chemistry"
+-    ];
+-  };
+ in
+-python3Packages.buildPythonApplication rec {
+-  inherit pname;
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "pymol";
+   version = "3.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "schrodinger";
+     repo = "pymol-open-source";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-2C9kUpNfK9g7ehmk83iUVqqz4gn4wKO3lW5rSduFP6U=";
+   };
+ 
+@@ -91,6 +68,32 @@ python3Packages.buildPythonApplication rec {
+       --replace-fail '"cmake>=3.13.3",' ""
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = finalAttrs.pname;
++      exec = finalAttrs.pname;
++      desktopName = "PyMol Molecular Graphics System";
++      genericName = "Molecular Modeler";
++      comment = description;
++      icon = finalAttrs.pname;
++      mimeTypes = [
++        "chemical/x-pdb"
++        "chemical/x-mdl-molfile"
++        "chemical/x-mol2"
++        "chemical/seq-aa-fasta"
++        "chemical/seq-na-fasta"
++        "chemical/x-xyz"
++        "chemical/x-mdl-sdf"
++      ];
++      categories = [
++        "Graphics"
++        "Education"
++        "Science"
++        "Chemistry"
++      ];
++    })
++  ];
++
+   env.PREFIX_PATH = lib.optionalString (!stdenv.hostPlatform.isDarwin) "${msgpack-cxx}";
+   build-system = [ python3Packages.setuptools ];
+   dontUseCmakeConfigure = true;
+@@ -98,6 +101,7 @@ python3Packages.buildPythonApplication rec {
+   nativeBuildInputs = [
+     cmake
+     qt5.wrapQtAppsHook
++    copyDesktopItems
+   ];
+ 
+   buildInputs = [
+@@ -121,23 +125,18 @@ python3Packages.buildPythonApplication rec {
+ 
+   env.NIX_CFLAGS_COMPILE = "-I ${libxml2.dev}/include/libxml2";
+ 
+-  postInstall =
+-    with python3Packages;
+-    ''
+-      wrapProgram $out/bin/pymol \
+-        --prefix PYTHONPATH : ${
+-          lib.makeSearchPathOutput "lib" python3Packages.python.sitePackages [
+-            pyqt5
+-            pyqt5.pyqt5-sip
+-          ]
+-        }
+-
+-      mkdir -p "$out/share/icons/"
+-      ln -s $out/${python3Packages.python.sitePackages}/pymol/pymol_path/data/pymol/icons/icon2.svg "$out/share/icons/pymol.svg"
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isLinux ''
+-      cp -r "${desktopItem}/share/applications/" "$out/share/"
+-    '';
++  postInstall = with python3Packages; ''
++    wrapProgram $out/bin/pymol \
++      --prefix PYTHONPATH : ${
++        lib.makeSearchPathOutput "lib" python3Packages.python.sitePackages [
++          pyqt5
++          pyqt5.pyqt5-sip
++        ]
++      }
++
++    mkdir -p "$out/share/icons/"
++    ln -s $out/${python3Packages.python.sitePackages}/pymol/pymol_path/data/pymol/icons/icon2.svg "$out/share/icons/pymol.svg"
++  '';
+ 
+   pythonImportsCheck = [ "pymol" ];
+ 
+@@ -192,4 +191,4 @@ python3Packages.buildPythonApplication rec {
+       samlich
+     ];
+   };
+-}
++})
