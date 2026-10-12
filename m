@@ -1,76 +1,273 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cuda-bindings: search LD_LIBRARY_PATH before the driver link
-Date: Mon, 12 Oct 2026 20:10:02 +0000
-Message-ID: <573342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cuda-bindings: search LD_LIBRARY_PATH before the driver link
+Date: Mon, 12 Oct 2026 20:10:03 +0000
+Message-ID: <573342.patch.6254244afd87@nixpkgs.nixlore.dev>
+In-Reply-To: <573342@nixpkgs.nixlore.dev>
+References: <573342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573342/commits/6254244afd87957562791c07232f4b5fc201b6e2
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cuda-bindings` loads `libcuda.so.1` and `libnvidia-ml.so` from the NixOS driver link by absolute path. Libraries that carry the driver link in their RUNPATH (torch, NCCL and the like) still honour `LD_LIBRARY_PATH`, because the dynamic linker searches it first. An absolute `dlopen` path doesn't. So on non-NixOS hosts where the driver is exposed through `LD_LIBRARY_PATH` (nixglhost, container runtimes), every `cuda.bindings` driver and NVML call fails with `OSError: /run/opengl-driver/lib/libcuda.so.1: cannot open shared object file`.
+cuda-bindings loads libcuda and libnvidia-ml by absolute path from the
+NixOS driver link. Unlike libraries that carry the driver link in their
+RUNPATH, that ignores LD_LIBRARY_PATH, so on non-NixOS hosts where the
+driver is exposed that way (nixglhost, container runtimes) every
+cuda.bindings driver and NVML call fails. Packages that probe the GPU
+through cuda.bindings then silently fall back: CUTLASS DSL, for one,
+compiles for its default sm_100a and the kernels fail to launch with
+cudaErrorNoKernelImageForDevice.
 
-Callers that probe the GPU through `cuda.bindings` then fall back without saying so. The CUTLASS DSL's `detect_gpu_arch` logs the failure at info level and compiles for its default `sm_100a`. On a GB10 (SM 12.1), `flash-attn-4` kernels compiled that way fail to launch with `cudaErrorNoKernelImageForDevice`.
+Try the soname first and fall back to the configured path, matching the
+dynamic linker's order for RUNPATH-linked libraries. On NixOS the soname
+lookup finds nothing and the driver link is used as before.
 
-This changes the driver loads in the per-version patches. In the 13.4 patch, there are three: `driver_linux.pyx`, `nvml_linux.pyx`, and the `libcuda` preload in `runtime_linux.pyx`. The 12.9, 13.1, 13.2 and 13.3 patches load only NVML by absolute path (`nvml_linux.pyx`, or `_nvml_linux.pyx` in 13.1), so they change only that load; those versions load `libcuda` by soname upstream, and the patches leave it alone. 13.0 has no NVML module. Each changed load now tries the soname first (`libcuda.so.1`, `libnvidia-ml.so.1`) and falls back to the configured path, which is the dynamic linker's order for a RUNPATH-linked library. On NixOS the soname lookup finds nothing (no `LD_LIBRARY_PATH`, no `ld.so.cache` entry), and the driver link is used as before. Libraries that come from the Nix store (cudart, nvrtc, nvJitLink and so on) are unchanged.
+This affects NVML in the 12.9 and 13.1 through 13.4 patches, and libcuda
+in the 13.4 patch only; earlier versions load libcuda by soname, which
+the patches leave alone. 13.0 has no NVML module.
 
-A second commit fixes `passthru.gpuCheck`, which was built from the `cuda-bindings` function argument, the package before any override. So `(cuda-bindings.override { cudaPackages = cudaPackages_12_9; }).gpuCheck` actually tested the default 13.4 build. It now uses `finalAttrs.finalPackage.overrideAttrs`, as `cuda-cccl` does, and the unused argument is dropped.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (`config.cudaSupport = true;`, CUDA 13.4, on a remote builder with no GPU: build and `pythonImportsCheck` only; the 12.9 to 13.3 variants weren't built on x86_64)
-  - [x] aarch64-linux (`config.cudaSupport = true; config.cudaCapabilities = [ "12.1a" ];`): CUDA 13.4 (`cuda-bindings` 13.4.3), and `cuda-bindings.override { cudaPackages = cudaPackages_<v>; }` for 12.9, 13.1, 13.2 and 13.3
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests]: `passthru.gpuCheck` (the package's own test suite on a GPU): **543 passed, 21 skipped**, 16 deselected, built with `nix build --option sandbox false` on a GB10 (SM 12.1, Ubuntu, driver 615.71.09) whose `system-features` include `cuda`. The host isn't NixOS, so I copied its driver libraries into `/run/opengl-driver/lib` (with `RUNPATH=$ORIGIN`, as the NixOS driver package has). The Nixpkgs used had my other open CUDA PRs applied (#573069, #573071, #573342, #573349, #573384, #573385, #573245, #559522), plus a newer torch (2.14, scikit-build-core) in place of `python3Packages.torch`. Not run inside the sandbox. With the driver link populated, this exercises the unchanged fallback path; the `LD_LIBRARY_PATH` case is covered below.
-    - The same check for the other patched versions, using the fixed `gpuCheck` on `cuda-bindings.override { cudaPackages = cudaPackages_<v>; }`, compared with the same expression on master (with the `gpuCheck` fix applied by hand there):
-      - 12.9: 245 passed, 2 failed; master: the same 2 failures.
-      - 13.1: 254 passed, 2 failed; master: the same 2 failures.
-      - 13.2: 328 passed.
-      - 13.3: 387 passed, 6 failed; master: the same 6 failures.
-    - The 12.9 and 13.1 failures are `tests/nvml/test_pynvml.py::test_device_get_memory_info` and `::test_device_get_pcie_throughput`, which raise NVML `NotSupportedError` on GB10 (unified memory, no PCIe link).
-    - The 13.3 failures are six `tests/test_examples.py` examples (`conjugate_gradient_multi_block_cg`, `global_to_shmem_async_copy`, `simple_cuda_graphs`, `simple_cubemap_texture`, `clock_nvrtc`, `system_wide_atomics`), which fail in `cudaSetDevice` with `cudaErrorInsufficientDriver`.
-    - All of these failures also happen on master, so this PR doesn't introduce them.
-    - The NVML change in those versions was also checked directly: under nixglhost each version's NVML came from nixglhost's directory (via `LD_LIBRARY_PATH`), and without it from the driver link, both reporting driver 615.71.09.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - On a non-NixOS host (Ubuntu, driver 615.71.09) with the driver exposed by nixglhost, in `python3.withPackages (ps: [ ps.cuda-bindings ps.nvidia-cutlass-dsl ])`:
-    - before: `cuInit` raises the `OSError` above, and `cutlass.base_dsl.env_manager.detect_gpu_arch("CUTE_DSL")` returns `sm_100a`;
-    - after: `cuInit` returns `CUDA_SUCCESS`, `cuDeviceGetCount` returns 1, NVML reports driver `615.71.09`, and `detect_gpu_arch` returns `sm_121a`;
-    - without nixglhost (no driver reachable), loading falls through to the driver-link path and fails exactly as before.
-  - The package's own `tests/test_cuda.py`, `tests/test_cudart.py` and `tests/nvml/` (the suites `passthru.gpuCheck` runs), run from the 13.4.3 source tree on a GB10 under nixglhost, outside the sandbox:
-    - master: pytest exits with status 4 before running anything, because collection fails with `OSError: /run/opengl-driver/lib/libnvidia-ml.so: cannot open shared object file`;
-    - this branch: `175 passed, 19 skipped`.
-  - Not tested on NixOS. There the soname lookup has nothing to find, so behaviour falls back to the unchanged driver-link path.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-This change and PR description were prepared with Claude Code (Claude Opus 5.5).
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573342
-base-commit: e76ae67f86179f5e3cd54c7466717211237f7a1b
+ .../patch-nvidia-libs-paths_12_9.patch        | 12 ++++--
+ .../patch-nvidia-libs-paths_13_1.patch        | 11 ++++--
+ .../patch-nvidia-libs-paths_13_2.patch        | 12 ++++--
+ .../patch-nvidia-libs-paths_13_3.patch        | 12 ++++--
+ .../patch-nvidia-libs-paths_13_4.patch        | 37 +++++++++++++------
+ 5 files changed, 61 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_12_9.patch b/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_12_9.patch
+index c16faa0305e7..708fc169f13c 100644
+--- a/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_12_9.patch
++++ b/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_12_9.patch
+@@ -65,7 +65,7 @@ index d676aac372..ed3c000566 100644
+  
+  
+ diff --git a/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx b/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
+-index 51f6e8205b..233160cc24 100644
++index 51f6e8205b..1dd64a6d5e 100644
+ --- a/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
+ +++ b/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
+ @@ -10,7 +10,7 @@ import threading
+@@ -77,12 +77,18 @@ index 51f6e8205b..233160cc24 100644
+  
+  
+  ###############################################################################
+-@@ -414,7 +414,7 @@ cdef void* __nvmlGpuInstanceSetVgpuSchedulerState_v2 = NULL
++@@ -414,7 +414,13 @@ cdef void* __nvmlGpuInstanceSetVgpuSchedulerState_v2 = NULL
+  
+  
+  cdef void* load_library() except* with gil:
+ -    cdef uintptr_t handle = load_nvidia_dynamic_lib("nvml")._handle_uint
+-+    cdef uintptr_t handle = CDLL("@libnvml@/lib/libnvidia-ml.so")._handle
+++    # Search like the dynamic linker would for a library with the driver link in its RUNPATH: LD_LIBRARY_PATH
+++    # first (e.g. a host driver exposed by nixglhost or a container runtime), then the configured path.
+++    cdef uintptr_t handle
+++    try:
+++        handle = CDLL("libnvidia-ml.so.1")._handle
+++    except OSError:
+++        handle = CDLL("@libnvml@/lib/libnvidia-ml.so")._handle
+      return <void*>handle
+  
+  
+diff --git a/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_1.patch b/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_1.patch
+index 0585ca7500ae..55d84df23405 100644
+--- a/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_1.patch
++++ b/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_1.patch
+@@ -30,7 +30,7 @@ index 608aebd1af..7f60917f71 100644
+          # Load function
+          {{if 'nvrtcGetErrorString' in found_functions}}
+ diff --git a/cuda_bindings/cuda/bindings/_internal/_nvml_linux.pyx b/cuda_bindings/cuda/bindings/_internal/_nvml_linux.pyx
+-index 1622cc82aa..ddff5dad75 100644
++index 1622cc82aa..36eba31d32 100644
+ --- a/cuda_bindings/cuda/bindings/_internal/_nvml_linux.pyx
+ +++ b/cuda_bindings/cuda/bindings/_internal/_nvml_linux.pyx
+ @@ -10,7 +10,7 @@ import threading
+@@ -42,12 +42,17 @@ index 1622cc82aa..ddff5dad75 100644
+  
+  
+  ###############################################################################
+-@@ -410,7 +410,7 @@ cdef void* __nvmlDeviceGetSramUniqueUncorrectedEccErrorCounts = NULL
++@@ -410,7 +410,12 @@ cdef void* __nvmlDeviceGetSramUniqueUncorrectedEccErrorCounts = NULL
+  
+  
+  cdef void* load_library() except* with gil:
+ -    return dlopen("libnvidia-ml.so.1", RTLD_NOW | RTLD_GLOBAL)
+-+    return dlopen("@libnvml@/lib/libnvidia-ml.so.1", RTLD_NOW | RTLD_GLOBAL)
+++    # Search like the dynamic linker would for a library with the driver link in its RUNPATH: LD_LIBRARY_PATH
+++    # first (e.g. a host driver exposed by nixglhost or a container runtime), then the configured path.
+++    cdef void* handle = dlopen("libnvidia-ml.so.1", RTLD_NOW | RTLD_GLOBAL)
+++    if handle == NULL:
+++        handle = dlopen("@libnvml@/lib/libnvidia-ml.so.1", RTLD_NOW | RTLD_GLOBAL)
+++    return handle
+  
+  
+  cdef int _init_nvml() except -1 nogil:
+diff --git a/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_2.patch b/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_2.patch
+index f0cabbad67d5..6e024bb87b06 100644
+--- a/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_2.patch
++++ b/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_2.patch
+@@ -96,7 +96,7 @@ index d676aac372..ed3c000566 100644
+  
+  
+ diff --git a/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx b/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
+-index 28f0919423..852f75e46d 100644
++index 28f0919423..e53f359ca7 100644
+ --- a/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
+ +++ b/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
+ @@ -10,7 +10,7 @@ import threading
+@@ -108,12 +108,18 @@ index 28f0919423..852f75e46d 100644
+  
+  
+  ###############################################################################
+-@@ -406,7 +406,7 @@ cdef void* __nvmlDeviceSetRusdSettings_v1 = NULL
++@@ -406,7 +406,13 @@ cdef void* __nvmlDeviceSetRusdSettings_v1 = NULL
+  
+  
+  cdef void* load_library() except* with gil:
+ -    cdef uintptr_t handle = load_nvidia_dynamic_lib("nvml")._handle_uint
+-+    cdef uintptr_t handle = CDLL("@libnvml@/lib/libnvidia-ml.so")._handle
+++    # Search like the dynamic linker would for a library with the driver link in its RUNPATH: LD_LIBRARY_PATH
+++    # first (e.g. a host driver exposed by nixglhost or a container runtime), then the configured path.
+++    cdef uintptr_t handle
+++    try:
+++        handle = CDLL("libnvidia-ml.so.1")._handle
+++    except OSError:
+++        handle = CDLL("@libnvml@/lib/libnvidia-ml.so")._handle
+      return <void*>handle
+  
+  
+diff --git a/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_3.patch b/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_3.patch
+index ed818e9f8da2..e336da2864be 100644
+--- a/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_3.patch
++++ b/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_3.patch
+@@ -65,7 +65,7 @@ index 34ad6b5f0c..dc20de43a7 100644
+  
+  
+ diff --git a/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx b/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
+-index 825931d756..77004f360c 100644
++index 825931d756..3bb4459c0b 100644
+ --- a/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
+ +++ b/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
+ @@ -10,7 +10,7 @@ import threading
+@@ -77,12 +77,18 @@ index 825931d756..77004f360c 100644
+  
+  
+  ###############################################################################
+-@@ -414,7 +414,7 @@ cdef void* __nvmlGpuInstanceSetVgpuSchedulerState_v2 = NULL
++@@ -414,7 +414,13 @@ cdef void* __nvmlGpuInstanceSetVgpuSchedulerState_v2 = NULL
+  
+  
+  cdef void* load_library() except* with gil:
+ -    cdef uintptr_t handle = load_nvidia_dynamic_lib("nvml")._handle_uint
+-+    cdef uintptr_t handle = CDLL("@libnvml@/lib/libnvidia-ml.so")._handle
+++    # Search like the dynamic linker would for a library with the driver link in its RUNPATH: LD_LIBRARY_PATH
+++    # first (e.g. a host driver exposed by nixglhost or a container runtime), then the configured path.
+++    cdef uintptr_t handle
+++    try:
+++        handle = CDLL("libnvidia-ml.so.1")._handle
+++    except OSError:
+++        handle = CDLL("@libnvml@/lib/libnvidia-ml.so")._handle
+      return <void*>handle
+  
+  
+diff --git a/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_4.patch b/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_4.patch
+index 98f26a5fba8b..311795df39c3 100644
+--- a/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_4.patch
++++ b/pkgs/development/python-modules/cuda-bindings/patch-nvidia-libs-paths_13_4.patch
+@@ -43,7 +43,7 @@ index 03864ddd836..4e2a705a2ae 100644
+  
+  
+ diff --git a/cuda_bindings/cuda/bindings/_internal/driver_linux.pyx b/cuda_bindings/cuda/bindings/_internal/driver_linux.pyx
+-index 6fc1ca20c77..2dde8001e9f 100644
++index 6fc1ca20c77..6090745eb4e 100644
+ --- a/cuda_bindings/cuda/bindings/_internal/driver_linux.pyx
+ +++ b/cuda_bindings/cuda/bindings/_internal/driver_linux.pyx
+ @@ -59,7 +59,7 @@ cdef object _cyb_symbol_lock = _cyb_threading.Lock()
+@@ -55,12 +55,18 @@ index 6fc1ca20c77..2dde8001e9f 100644
+  
+  
+  ###############################################################################
+-@@ -3785,7 +3785,7 @@ cpdef _inspect_function_pointer(str name):
++@@ -3785,7 +3785,13 @@ cpdef _inspect_function_pointer(str name):
+  
+  
+  cdef void* load_library() except* with gil:
+ -    cdef uintptr_t handle = load_nvidia_dynamic_lib("cuda")._handle_uint
+-+    cdef uintptr_t handle = CDLL("@libcuda@/lib/libcuda.so.1")._handle
+++    # Search like the dynamic linker would for a library with the driver link in its RUNPATH: LD_LIBRARY_PATH
+++    # first (e.g. a host driver exposed by nixglhost or a container runtime), then the configured path.
+++    cdef uintptr_t handle
+++    try:
+++        handle = CDLL("libcuda.so.1")._handle
+++    except OSError:
+++        handle = CDLL("@libcuda@/lib/libcuda.so.1")._handle
+      return <void*>handle
+  
+  
+@@ -109,7 +115,7 @@ index 4c21693caf7..72e9b920802 100644
+  
+  
+ diff --git a/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx b/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
+-index ab251a57fe1..ee16dc46525 100644
++index ab251a57fe1..a5e95f1348f 100644
+ --- a/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
+ +++ b/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
+ @@ -57,7 +57,7 @@ cdef object _cyb_symbol_lock = _cyb_threading.Lock()
+@@ -121,12 +127,18 @@ index ab251a57fe1..ee16dc46525 100644
+  
+  
+  ###############################################################################
+-@@ -4171,7 +4171,7 @@ cpdef _inspect_function_pointer(str name):
++@@ -4171,7 +4171,13 @@ cpdef _inspect_function_pointer(str name):
+  
+  
+  cdef void* load_library() except* with gil:
+ -    cdef uintptr_t handle = load_nvidia_dynamic_lib("nvml")._handle_uint
+-+    cdef uintptr_t handle = CDLL("@libnvml@/lib/libnvidia-ml.so")._handle
+++    # Search like the dynamic linker would for a library with the driver link in its RUNPATH: LD_LIBRARY_PATH
+++    # first (e.g. a host driver exposed by nixglhost or a container runtime), then the configured path.
+++    cdef uintptr_t handle
+++    try:
+++        handle = CDLL("libnvidia-ml.so.1")._handle
+++    except OSError:
+++        handle = CDLL("@libnvml@/lib/libnvidia-ml.so")._handle
+      return <void*>handle
+  
+  
+@@ -175,10 +187,10 @@ index 39329bc9b64..220577dbc4a 100644
+  
+  
+ diff --git a/cuda_bindings/cuda/bindings/_internal/runtime_linux.pyx b/cuda_bindings/cuda/bindings/_internal/runtime_linux.pyx
+-index 1ae37127bd1..9d012257a2f 100644
++index 1ae37127bd1..eb7b9054cf1 100644
+ --- a/cuda_bindings/cuda/bindings/_internal/runtime_linux.pyx
+ +++ b/cuda_bindings/cuda/bindings/_internal/runtime_linux.pyx
+-@@ -9,11 +9,16 @@ import os
++@@ -9,11 +9,19 @@ import os
+  
+  from libc.stdint cimport uintptr_t
+  
+@@ -189,14 +201,17 @@ index 1ae37127bd1..9d012257a2f 100644
+  cimport cython
+  
+ +try:
+-+    CDLL("@libcuda@/lib/libcuda.so.1")
+++    CDLL("libcuda.so.1")
+ +except OSError:
+-+    pass
+++    try:
+++        CDLL("@libcuda@/lib/libcuda.so.1")
+++    except OSError:
+++        pass
+ +
+  
+  ###############################################################################
+  # Per-thread default stream dispatch
+-@@ -50,14 +55,14 @@ include "../_lib/cyruntime/cyruntime.pxi"
++@@ -50,14 +58,14 @@ include "../_lib/cyruntime/cyruntime.pxi"
+  cdef cudaError_t _getLocalRuntimeVersion(int* runtimeVersion) except ?cudaErrorCallRequiresNewerDriver nogil:
+      # Load cudart dynamically to read its embedded version number.
+      with gil:
