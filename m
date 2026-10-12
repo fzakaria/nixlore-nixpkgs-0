@@ -1,64 +1,30 @@
-From: "Skye Soss" <skye@soss.website>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.torchWithXpu: disable fortify for SYCL sources
-Date: Mon, 12 Oct 2026 17:31:35 +0000
-Message-ID: <573288.patch.c61d4fa1e35d@nixpkgs.nixlore.dev>
-In-Reply-To: <573288@nixpkgs.nixlore.dev>
-References: <573288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbirds: 1.6.0 -> 1.7.0
+Date: Mon, 12 Oct 2026 17:31:41 +0000
+Message-ID: <573080.c6129310205@nixpkgs.nixlore.dev>
+In-Reply-To: <573080@nixpkgs.nixlore.dev>
+References: <573080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573288/commits/c61d4fa1e35d5de67d2fbd7b696644e5b0b5965c
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573080#issuecomment-6129310205
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With _FORTIFY_SOURCE, glibc turns small memcpys in device code (e.g.
-c10::Half bit casts) into __memcpy_chk calls, which can't be resolved on
-the GPU. ocloc then takes hours and tens of GB per GridSampler kernel.
+@tbutter wants to merge this PR.
 
-The cc-wrapper re-adds -D_FORTIFY_SOURCE after user flags, so wrap
-dpclang/dpclang++ to drop fortify from NIX_HARDENING_ENABLE (both the
-plain and the salted variable) instead. Non-SYCL sources keep fortify.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tbutter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: tbutter is a maintainer of all touched packages on the master branch.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_013xdWrVMgnMBQ8UaLQv53RJ
----
- .../python-modules/torch/source/default.nix   | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index a318cf9ac929..54e978752763 100644
---- a/pkgs/development/python-modules/torch/source/default.nix
-+++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -264,10 +264,29 @@ let
-   # PyTorch's open-source SYCL toolchain support looks for `dpclang`/`dpclang++`.
-   # intel-llvm ships those names, but only as unwrapped binaries; point them at the
-   # cc-wrapped clang so that libc/libstdc++ headers and the SYCL headers are found.
-+  # Fortify hardening is disabled for SYCL sources: _FORTIFY_SOURCE turns small
-+  # memcpys in device code (e.g. c10::Half bit casts) into __memcpy_chk calls, which
-+  # can't be resolved on the GPU and make IGC take hours and tens of GB per kernel.
-+  # The cc-wrapper re-adds -D_FORTIFY_SOURCE after user flags, so -U doesn't work.
-+  # Filter both variables: the wrapper appends NIX_HARDENING_ENABLE to the salted one.
-+  # The host pass (sycl-host-cxx) inherits this, so it's built without fortify too.
-+  mkDpclang =
-+    name:
-+    writeShellScript "dp${name}" ''
-+      for var in NIX_HARDENING_ENABLE NIX_HARDENING_ENABLE_${stdenv.cc.suffixSalt}; do
-+        [[ -v $var ]] || continue
-+        hardening=()
-+        for flag in ''${!var}; do
-+          [[ $flag == fortify || $flag == fortify3 ]] || hardening+=("$flag")
-+        done
-+        export "$var=''${hardening[*]}"
-+      done
-+      exec ${intel-llvm}/bin/${name} "$@"
-+    '';
-   dpclang-wrapped = runCommand "dpclang-wrapped" { } ''
-     mkdir -p $out/bin
--    ln -s ${intel-llvm}/bin/clang $out/bin/dpclang
--    ln -s ${intel-llvm}/bin/clang++ $out/bin/dpclang++
-+    ln -s ${mkDpclang "clang"} $out/bin/dpclang
-+    ln -s ${mkDpclang "clang++"} $out/bin/dpclang++
-   '';
- 
-   # Use vendored CK as header only dep if rocmPackages' CK doesn't properly support targets
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
