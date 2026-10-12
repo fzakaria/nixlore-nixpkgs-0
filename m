@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cairosvg: 2.9.0 -> 2.9.1
-Date: Mon, 12 Oct 2026 17:28:44 +0000
-Message-ID: <573284.reopened.1791826124@nixpkgs.nixlore.dev>
-In-Reply-To: <573284@nixpkgs.nixlore.dev>
-References: <573284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.grumphp: 2.24.0 -> 2.25.0
+Date: Mon, 12 Oct 2026 17:30:11 +0000
+Message-ID: <573212.r5494096733@nixpkgs.nixlore.dev>
+In-Reply-To: <573212@nixpkgs.nixlore.dev>
+References: <573212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573284
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573212#pullrequestreview-5494096733
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
