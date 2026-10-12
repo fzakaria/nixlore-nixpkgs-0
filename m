@@ -1,31 +1,30 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] craft-fonts: init at 0.1.0
-Date: Mon, 12 Oct 2026 21:20:50 +0000
-Message-ID: <572622.c6132821569@nixpkgs.nixlore.dev>
-In-Reply-To: <572622@nixpkgs.nixlore.dev>
-References: <572622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grav_2: 2.2.5 -> 2.2.6
+Date: Mon, 12 Oct 2026 21:22:26 +0000
+Message-ID: <572857.c6132848346@nixpkgs.nixlore.dev>
+In-Reply-To: <572857@nixpkgs.nixlore.dev>
+References: <572857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572622#issuecomment-6132821569
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572857#issuecomment-6132848346
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Good catch on including the ofl licence, but upstream does also have Apache 2 and MIT.
-> 
-> So I believe it should be
-> 
-> ```nix
-> license =
->       with lib.licenses;
->       AND [
->         (OR [
->           mit
->           asl20
->         ])
->         ofl
->       ];
-> ```
+@rycee wants to merge this PR.
 
-I saw it but we don't use the rust part of the repo so we take only font licence? (not sure about that, can you confirm)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rycee is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: rycee is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
