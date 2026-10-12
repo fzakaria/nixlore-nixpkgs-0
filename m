@@ -1,19 +1,24 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-desktopeditors: 9.1.0 -> 9.4.0
-Date: Mon, 12 Oct 2026 23:46:03 +0000
-Message-ID: <573403.c6134783857@nixpkgs.nixlore.dev>
-In-Reply-To: <573403@nixpkgs.nixlore.dev>
-References: <573403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] keycloak: 26.7.5 -> 26.8.0
+Date: Mon, 12 Oct 2026 23:46:19 +0000
+Message-ID: <573418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573403#issuecomment-6134783857
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573418
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that OnlyOffice now has some new license controversy, adding some terms to the AGPL that are apparently in conflict with the AGPL:
+Bot-based backport to `release-26.05`, triggered by a label in #573115.
 
-https://www.theregister.com/software/2026/04/02/forking-frenzy-ensues-after-launch-of-euro-office/5221537
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Not super clear what to make of that, but I think it's reasonable for us to keep the license as AGPL for now.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573418
+base-commit: 0af7da2023a5ffdbf8bfbdaa6ca1b72dca00b4d0
