@@ -1,17 +1,27 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "Vagahbond" <Vagahbond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] minio: drop, minio-client: mark with knownVulnerabilities
-Date: Mon, 12 Oct 2026 08:30:00 +0000
-Message-ID: <572974.r5488215254@nixpkgs.nixlore.dev>
-In-Reply-To: <572974@nixpkgs.nixlore.dev>
-References: <572974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/affine-server: init
+Date: Mon, 12 Oct 2026 08:30:57 +0000
+Message-ID: <573013.c6120618031@nixpkgs.nixlore.dev>
+In-Reply-To: <573013@nixpkgs.nixlore.dev>
+References: <573013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572974#pullrequestreview-5488215254
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573013#issuecomment-6120618031
+X-GitHub-Login: Vagahbond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: britter <britter@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573013`
+Commit: `23bfb2627a7cc66cd66e89e35d67513b434d19b7`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- affine-server
