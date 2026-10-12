@@ -1,27 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vllm-tt-plugin: init at 0.1.0-unstable-2026-10-09
-Date: Mon, 12 Oct 2026 16:25:20 +0000
-Message-ID: <569767.rc4250213128@nixpkgs.nixlore.dev>
-In-Reply-To: <569767.rc4239107835@nixpkgs.nixlore.dev>
-References: <569767@nixpkgs.nixlore.dev> <569767.rc4239107835@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2026 16:26:12 +0000
+Message-ID: <569767.c6128309888@nixpkgs.nixlore.dev>
+In-Reply-To: <569767@nixpkgs.nixlore.dev>
+References: <569767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569767#discussion_r4250213128
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569767#issuecomment-6128309888
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ttnn/default.nix b/pkgs/development/python-modules/ttnn/default.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +  ];
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/${python.sitePackages}/ttnn/runtime
-> +    ln -s ${tt-metal'.sfpi} $out/${python.sitePackages}/ttnn/runtime/sfpi
-> +  '';
-> +
-> +  pythonImportsCheck = [ "ttnn" ];
+## `nixpkgs-review` result
 
-Example: https://github.com/NixOS/nixpkgs/blob/3ac1760a71b8ce49af8dba54d82de87a5bd00877/pkgs/development/python-modules/lightwave2/default.nix#L23-L24
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569767`
+Commit: `c67b2f70e2a5845d5b98f13a452bdb25be8623f8`
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.ttnn
+- python314Packages.ttnn
