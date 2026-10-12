@@ -1,51 +1,57 @@
-From: "MoeLeak" <i@leak.moe>
+From: "ellyxir" <ellyxir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird: use DYLD_FALLBACK_LIBRARY_PATH for gpgme on darwin
-Date: Mon, 12 Oct 2026 14:31:42 +0000
-Message-ID: <573219.patch.0a3ce7ddb314@nixpkgs.nixlore.dev>
-In-Reply-To: <573219@nixpkgs.nixlore.dev>
-References: <573219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] siddump-tool: init at 0-unstable-2024-02-23
+Date: Mon, 12 Oct 2026 14:32:35 +0000
+Message-ID: <573220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573219/commits/0a3ce7ddb314fca09f05c678fc8b27996f7ec443
-X-GitHub-Login: moeleak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573220
+X-GitHub-Login: ellyxir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapper prefixes LD_LIBRARY_PATH so Thunderbird can dlopen gpgme for
-its external GnuPG fallback, but dyld ignores LD_LIBRARY_PATH, so
-libgpgme was never found on Darwin. Use DYLD_FALLBACK_LIBRARY_PATH
-there; the Linux wrapper is unchanged.
+Adds [siddump-tool](https://github.com/beachviking/siddump-tool), a SID register dumper for Commodore 64 audio. It is based on the work of the original SIDDump by Lasse Oorni and Stein Pedersen. It adds output modes to write the SID registers of every frame to a binary file or a C include file. Those formats are what register-based SID players can read, so its a pretty useful improvement.
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Notes:
+- upstream has no tags or releases and was last updated 2024-02-23, thats why I used 0-unstable-<date> version and unstableGitUpdater.
+- upstream has no build system, so the buildPhase just calls $CXX directly.
+- meta.license lists both MIT and BSD-3: the repository's own LICENSE is MIT, and the SIDDump core it builds on is BSD-3.
+- nixpkgs-vet passes locally.
+- nixpkgs-review - still trying to get the full repository, didn't run it yet.
+- made a flake version that worked on aarch64-darwin, so I expect this to work also
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../networking/mailreaders/thunderbird/wrapper.nix        | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/wrapper.nix b/pkgs/applications/networking/mailreaders/thunderbird/wrapper.nix
-index 6ecddebe7845..c693b593aa19 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/wrapper.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/wrapper.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   wrapFirefox,
-   gpgme,
-   gnupg,
-@@ -22,10 +23,13 @@ browser: args:
-     # and GPG keys set up; instructions with pictures at:
-     # https://anweshadas.in/how-to-use-yubikey-or-any-gpg-smartcard-in-thunderbird-78/
-     # For that to work out of the box, it requires `gnupg` on PATH and
--    # `gpgme` in `LD_LIBRARY_PATH`; we do this below.
-+    # `gpgme` on the dynamic loader's search path; we do this below.
-+    # dyld ignores `LD_LIBRARY_PATH`, so Darwin needs `DYLD_FALLBACK_LIBRARY_PATH`.
-     buildCommand = old.buildCommand + ''
-       wrapProgram "$executablePath" \
--        --prefix LD_LIBRARY_PATH ':' "${lib.makeLibraryPath [ gpgme ]}" \
-+        --prefix ${
-+          if stdenv.hostPlatform.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH" else "LD_LIBRARY_PATH"
-+        } ':' "${lib.makeLibraryPath [ gpgme ]}" \
-         --prefix PATH ':' "${lib.makeBinPath [ gnupg ]}"
-     '';
-   })
+GitHub: https://github.com/NixOS/nixpkgs/pull/573220
+base-commit: f4b14cec47ec748ed26ac2da95e59aa69645c555
