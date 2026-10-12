@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-markdown: 3.10.2.20260712 -> 3.10.2.20261007
-Date: Mon, 12 Oct 2026 08:01:46 +0000
-Message-ID: <572982.merged.1791792106@nixpkgs.nixlore.dev>
-In-Reply-To: <572982@nixpkgs.nixlore.dev>
-References: <572982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] craft-fonts: init at 0.1.0
+Date: Mon, 12 Oct 2026 08:05:15 +0000
+Message-ID: <572622.rc4245841575@nixpkgs.nixlore.dev>
+In-Reply-To: <572622.patch.67570627dc6a@nixpkgs.nixlore.dev>
+References: <572622@nixpkgs.nixlore.dev> <572622.patch.67570627dc6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572982
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572622#discussion_r4245841575
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6f32089954aa7b6504da9744d086d4615ec7bf9.
+> diff --git a/pkgs/by-name/cr/craft-fonts/package.nix b/pkgs/by-name/cr/craft-fonts/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    runHook preInstall
+> +
+> +    mkdir -p $out
+> +    cp -r fonts $out/fonts
+> +
+> +    install -d $out/share/doc/craft-fonts
+> +    install -m644 ATTRIBUTION.md README.md LICENSE-MIT LICENSE-APACHE \
+> +      $out/share/doc/craft-fonts/
+
+As raised by nix-julia above, please use the [`installFont`](https://nixos.org/manual/nixpkgs/stable/#installfonts) hook.
