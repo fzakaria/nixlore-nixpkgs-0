@@ -1,27 +1,26 @@
-From: "liquidnya" <liquidnya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-boot: add package override config
-Date: Mon, 12 Oct 2026 16:19:42 +0000
-Message-ID: <556141.rc4250167854@nixpkgs.nixlore.dev>
-In-Reply-To: <556141.rc3865422077@nixpkgs.nixlore.dev>
-References: <556141@nixpkgs.nixlore.dev> <556141.rc3865422077@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2026 16:36:17 +0000
+Message-ID: <556141.r5493608654@nixpkgs.nixlore.dev>
+In-Reply-To: <556141@nixpkgs.nixlore.dev>
+References: <556141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556141#discussion_r4250167854
-X-GitHub-Login: liquidnya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556141#pullrequestreview-5493608654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -176,6 +176,44 @@ in
-> [...]
->      };
->  
-> +    package = mkOption {
-> +      type = types.package;
-> +      example = literalExpression ''
-> +        let
-> +          systemd = config.systemd.package;
-> +          disabledAllWith = lib.pipe systemd.override [
+Thanks for contributing to the documentation.
 
-Using `pkgs.systemdMinimal` for `boot.loader.systemd-boot.package` will ignore the package set by `systemd.package` in the example, but that should be okay, since it is just an example and the shorter example makes it more clear.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
