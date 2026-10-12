@@ -1,39 +1,40 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/48] incus: rely on Python environment splicing
-Date: Mon, 12 Oct 2026 05:03:23 +0000
-Message-ID: <573073.patch.5430752277ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/48] libei: rely on Python environment splicing
+Date: Mon, 12 Oct 2026 05:03:24 +0000
+Message-ID: <573073.patch.1232e0acebb3@nixpkgs.nixlore.dev>
 In-Reply-To: <573073@nixpkgs.nixlore.dev>
 References: <573073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/5430752277ca0cb14dd5530ebb55feb575dabecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/1232e0acebb3853608399dae699d61642afa728b
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/incus/generic.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/libei/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/in/incus/generic.nix b/pkgs/by-name/in/incus/generic.nix
-index ed4e81edcfd3..69b2935bfa0d 100644
---- a/pkgs/by-name/in/incus/generic.nix
-+++ b/pkgs/by-name/in/incus/generic.nix
-@@ -22,6 +22,7 @@
-   libcap,
-   lxc,
-   pkg-config,
+diff --git a/pkgs/by-name/li/libei/package.nix b/pkgs/by-name/li/libei/package.nix
+index 24630a775a9c..c697eae799d4 100644
+--- a/pkgs/by-name/li/libei/package.nix
++++ b/pkgs/by-name/li/libei/package.nix
+@@ -13,7 +13,7 @@
+   protobufc,
+   systemdSupport ? stdenv.hostPlatform.isLinux,
+   systemdLibs,
+-  buildPackages,
 +  python3,
-   sqlite,
-   udev,
-   udevCheckHook,
-@@ -32,7 +33,7 @@
- 
- let
-   pname = "incus${lib.optionalString lts "-lts"}";
--  docsPython = buildPackages.python3.withPackages (
-+  docsPython = python3.withPackages (
-     py: with py; [
-       furo
-       gitpython
+   epoll-shim,
+   basu,
+   evdev-proto,
+@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+     meson
+     ninja
+     pkg-config
+-    (buildPackages.python3.withPackages (
++    (python3.withPackages (
+       ps: with ps; [
+         attrs
+         jinja2
