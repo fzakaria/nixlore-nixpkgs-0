@@ -1,54 +1,30 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "Otto Sabart" <seberm@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btcpayserver: remove erikarvstedt from maintainers
-Date: Mon, 12 Oct 2026 21:22:51 +0000
-Message-ID: <573380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btcpayserver: remove erikarvstedt from maintainers
+Date: Mon, 12 Oct 2026 21:22:52 +0000
+Message-ID: <573380.patch.3b33cb9bede1@nixpkgs.nixlore.dev>
+In-Reply-To: <573380@nixpkgs.nixlore.dev>
+References: <573380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573380/commits/3b33cb9bede13f0e3bfb28fe4228804c873dfeac
 X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-@erikarvstedt  seems to be completely inactive for many months now.
-
-Related to:
-- https://github.com/NixOS/nixpkgs/pull/573332#issuecomment-6132038734
-
-CC: @prusnak
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573380
-base-commit: 8d6dac12c72263373828586e1a34940d1f0267ca
+ pkgs/by-name/bt/btcpayserver/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/bt/btcpayserver/package.nix b/pkgs/by-name/bt/btcpayserver/package.nix
+index c3e6e05cb7a6..7f37630720e6 100644
+--- a/pkgs/by-name/bt/btcpayserver/package.nix
++++ b/pkgs/by-name/bt/btcpayserver/package.nix
+@@ -36,7 +36,6 @@ buildDotnetModule rec {
+     changelog = "https://github.com/btcpayserver/btcpayserver/blob/v${version}/Changelog.md";
+     maintainers = with lib.maintainers; [
+       kcalvinalvin
+-      erikarvstedt
+     ];
+     license = lib.licenses.mit;
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
