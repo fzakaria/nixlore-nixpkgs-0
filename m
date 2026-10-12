@@ -1,68 +1,64 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/matrix/continuwuity: correct docs to use services.matrix-continuwuity instead of services.continuwuity
-Date: Mon, 12 Oct 2026 16:31:21 +0000
-Message-ID: <573270.patch.a8209e9b689b@nixpkgs.nixlore.dev>
-In-Reply-To: <573270@nixpkgs.nixlore.dev>
-References: <573270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.warp-lang: 1.15.0 -> 1.18.0
+Date: Mon, 12 Oct 2026 16:32:40 +0000
+Message-ID: <573244.c6128409722@nixpkgs.nixlore.dev>
+In-Reply-To: <573244@nixpkgs.nixlore.dev>
+References: <573244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573270/commits/a8209e9b689b800b7e26f830c97a36ca5ddaaeb4
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573244#issuecomment-6128409722
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/matrix/continuwuity.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/matrix/continuwuity.nix b/nixos/modules/services/matrix/continuwuity.nix
-index dfa782fa01eb..ea9e0ad7cb5f 100644
---- a/nixos/modules/services/matrix/continuwuity.nix
-+++ b/nixos/modules/services/matrix/continuwuity.nix
-@@ -21,6 +21,7 @@ in
-     nyabinary
-     snaki
-   ];
-+
-   options.services.matrix-continuwuity = {
-     enable = lib.mkEnableOption "continuwuity";
- 
-@@ -89,12 +90,12 @@ in
-             description = ''
-               Listen on a UNIX socket at the specified path. If listening on a UNIX socket,
-               listening on an address will be disabled. The `address` option must be set to
--              `null` (the default value). The option {option}`services.continuwuity.group` must
-+              `null` (the default value). The option {option}`services.matrix-continuwuity.group` must
-               be set to a group your reverse proxy is part of.
- 
-               This will automatically add a system user "continuwuity" to your system if
--              {option}`services.continuwuity.user` is left at the default, and a "continuwuity"
--              group if {option}`services.continuwuity.group` is left at the default.
-+              {option}`services.matrix-continuwuity.user` is left at the default, and a "continuwuity"
-+              group if {option}`services.matrix-continuwuity.group` is left at the default.
-             '';
-           };
-           global.unix_socket_perms = lib.mkOption {
-@@ -193,18 +194,18 @@ in
-       {
-         assertion = !(cfg.settings ? global.unix_socket_path) || !(cfg.settings ? global.address);
-         message = ''
--          In `services.continuwuity.settings.global`, `unix_socket_path` and `address` cannot be set at the
-+          In `services.matrix-continuwuity.settings.global`, `unix_socket_path` and `address` cannot be set at the
-           same time.
-           Leave one of the two options unset or explicitly set them to `null`.
-         '';
-       }
-       {
-         assertion = cfg.user != defaultUser -> config ? users.users.${cfg.user};
--        message = "If `services.continuwuity.user` is changed, the configured user must already exist.";
-+        message = "If `services.matrix-continuwuity.user` is changed, the configured user must already exist.";
-       }
-       {
-         assertion = cfg.group != defaultGroup -> config ? users.groups.${cfg.group};
--        message = "If `services.continuwuity.group` is changed, the configured group must already exist.";
-+        message = "If `services.matrix-continuwuity.group` is changed, the configured group must already exist.";
-       }
-     ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573244`
+Commit: `54b2e1a4e4b3051a3765cfd366b1102080a94995`
+
+---
+### `x86_64-linux`
+
+  ✅ 10 packages built:
+
+- python313Packages.warp-lang
+- python314Packages.warp-lang
+- python313Packages.torchmd-net
+- python314Packages.torchmd-net
+- python313Packages.warp-nn
+- python314Packages.warp-nn
+- python313Packages.mujoco-warp
+- python314Packages.mujoco-warp
+- python314Packages.skrl
+- python313Packages.skrl
+
+---
+### `aarch64-linux`
+
+  ✅ 10 packages built:
+
+- python314Packages.warp-lang
+- python313Packages.warp-lang
+- python314Packages.torchmd-net
+- python314Packages.warp-nn
+- python313Packages.warp-nn
+- python313Packages.torchmd-net
+- python313Packages.mujoco-warp
+- python314Packages.mujoco-warp
+- python314Packages.skrl
+- python313Packages.skrl
+
+---
+### `aarch64-darwin`
+
+  ✅ 6 packages built:
+
+- python314Packages.warp-lang
+- python313Packages.warp-lang
+- python313Packages.torchmd-net
+- python313Packages.warp-nn
+- python314Packages.torchmd-net
+- python314Packages.warp-nn
