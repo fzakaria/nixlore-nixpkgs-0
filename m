@@ -1,58 +1,36 @@
-From: "Anish Pallati" <i@anish.land>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.blockbuster: modernize
-Date: Mon, 12 Oct 2026 20:37:50 +0000
-Message-ID: <573356.patch.0dce552c5dd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.aiohttp: remove blockbuster as it is only required for benchmark tests which we do not run
+Date: Mon, 12 Oct 2026 20:37:51 +0000
+Message-ID: <573356.patch.994f2b3db0a5@nixpkgs.nixlore.dev>
 In-Reply-To: <573356@nixpkgs.nixlore.dev>
 References: <573356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573356/commits/0dce552c5dd819009800ede284ab3c1f493c4570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573356/commits/994f2b3db0a5a00370a8967c7e2e98d760062e11
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
+Upstream has code to check if blockbuster exists and skips benchmark
+tests if it does not, which is exactly what we want.
+This reduces the rebuild count for blockbuster hopefully down to be
+mergeable to master.
+I verified this by running the tests before and after and all the counts
+stayed the same.
 ---
- pkgs/development/python-modules/blockbuster/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiohttp/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/blockbuster/default.nix b/pkgs/development/python-modules/blockbuster/default.nix
-index 5719688632aa..15373b115b5f 100644
---- a/pkgs/development/python-modules/blockbuster/default.nix
-+++ b/pkgs/development/python-modules/blockbuster/default.nix
-@@ -9,7 +9,7 @@
-   requests,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "blockbuster";
-   version = "1.5.29";
-   pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "cbornet";
-     repo = "blockbuster";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-RIy5xjTpw6Bsxo1oiKQ5fbrBpkL8eujOY85G2GW2lrI=";
-   };
- 
-@@ -39,13 +39,15 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index d94a6bd4688c..13ea96050f3a 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -108,7 +108,6 @@ buildPythonPackage (finalAttrs: {
    ];
  
-   __darwinAllowLocalNetworking = true;
-+  __structuredAttrs = true;
- 
-   pythonImportsCheck = [ "blockbuster" ];
- 
-   meta = {
-     description = "Utility to detect blocking calls in the async event loop";
-     homepage = "https://github.com/cbornet/blockbuster";
-+    changelog = "https://github.com/cbornet/blockbuster/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
--}
-+})
+   nativeCheckInputs = [
+-    blockbuster
+     freezegun
+     gunicorn
+     isal
