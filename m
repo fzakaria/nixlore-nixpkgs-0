@@ -1,44 +1,19 @@
-From: "sarunint" <sarunint@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: use FFmpeg v8
-Date: Mon, 12 Oct 2026 19:50:22 +0000
-Message-ID: <573316.c6131498516@nixpkgs.nixlore.dev>
-In-Reply-To: <573316@nixpkgs.nixlore.dev>
-References: <573316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 12 Oct 2026 19:50:29 +0000
+Message-ID: <573336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573316#issuecomment-6131498516
-X-GitHub-Login: sarunint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573336
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+This is an automated PR to sync the GitHub teams with access to this repository to the `lib.teams` list.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
-
-Command: `nixpkgs-review pr 573316`
-Commit: [`d9398f77aa58d4f98aff43882b5a4c1303a24eeb`](https://github.com/NixOS/nixpkgs/commit/d9398f77aa58d4f98aff43882b5a4c1303a24eeb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9398f77aa58d4f98aff43882b5a4c1303a24eeb..pull/573316/head))
-Merge: [`287aa5715d43ad879b797f1818819385e512cebc`](https://github.com/NixOS/nixpkgs/commit/287aa5715d43ad879b797f1818819385e512cebc)
-
-Logs: https://github.com/sarunint/nixpkgs-review-gha/actions/runs/38296816311/attempts/1
+This PR can be merged without taking any further action.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- musescore
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- musescore
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- musescore
+GitHub: https://github.com/NixOS/nixpkgs/pull/573336
+base-commit: 19f71e64090a428e94600f2e9251f726f37a18db
