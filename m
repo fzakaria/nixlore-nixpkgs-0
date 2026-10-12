@@ -1,36 +1,31 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioindiallsky: init at 0.1.6
-Date: Mon, 12 Oct 2026 20:50:31 +0000
-Message-ID: <573000.c6132382292@nixpkgs.nixlore.dev>
-In-Reply-To: <573000@nixpkgs.nixlore.dev>
-References: <573000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fceux: 2.6.6-unstable-2026-05-30 -> 2.7.0
+Date: Mon, 12 Oct 2026 20:53:23 +0000
+Message-ID: <572743.rc4252229202@nixpkgs.nixlore.dev>
+In-Reply-To: <572743.rc4247438154@nixpkgs.nixlore.dev>
+References: <572743@nixpkgs.nixlore.dev> <572743.rc4247438154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573000#issuecomment-6132382292
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572743#discussion_r4252229202
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fc/fceux/package.nix b/pkgs/by-name/fc/fceux/package.nix
+> @@ -31,13 +31,13 @@ assert lib.elem ___qtVersion [
+> [...]
+> +  version = "2.7.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "TASEmulators";
+>      repo = "fceux";
+> -    rev = "a62b868e9247c4aafd66f597cdfa8d2609704087";
+> -    hash = "sha256-nwlBRlIMUoLJO4T6Grle2AJYTpHt+as/cBMBegsL748=";
+> +    rev = "fceux-${finalAttrs.version}";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+There's a niche reason on why it's better to use `tag` for a `tag`
+But yeah, unfortunately this behavior is still very prevalent in nixpkgs :(
 
-Command: `nixpkgs-review pr 573000`
-Commit: [`b0902790577f3abb16b174c8e7d75bf025f43d06`](https://github.com/NixOS/nixpkgs/commit/b0902790577f3abb16b174c8e7d75bf025f43d06) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b0902790577f3abb16b174c8e7d75bf025f43d06..pull/573000/head))
-Merge: [`28c2c215aee16709c4994fd8b7806f16f58b0e58`](https://github.com/NixOS/nixpkgs/commit/28c2c215aee16709c4994fd8b7806f16f58b0e58)
-
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/38306604910/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python314Packages.aioindiallsky
-- python313Packages.aioindiallsky
-- tests.home-assistant-components.indi_allsky
+https://nixos.org/manual/nixpkgs/stable/#fetchgit
+> If you want to fetch a tag you should pass the `tag` parameter instead of `rev` which has the same effect as setting `rev = "refs/tags"/${version}"`. This is safer than just setting `rev = version` w.r.t. possible branch and tag name conflicts.
