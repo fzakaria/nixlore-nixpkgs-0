@@ -1,36 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.aiohttp: remove blockbuster as it is only required for benchmark tests which we do not run
-Date: Mon, 12 Oct 2026 20:37:51 +0000
-Message-ID: <573356.patch.994f2b3db0a5@nixpkgs.nixlore.dev>
-In-Reply-To: <573356@nixpkgs.nixlore.dev>
-References: <573356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.jupyterhub: 5.5.0 -> 6.0.1
+Date: Mon, 12 Oct 2026 20:38:18 +0000
+Message-ID: <573357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573356/commits/994f2b3db0a5a00370a8967c7e2e98d760062e11
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573357
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has code to check if blockbuster exists and skips benchmark
-tests if it does not, which is exactly what we want.
-This reduces the rebuild count for blockbuster hopefully down to be
-mergeable to master.
-I verified this by running the tests before and after and all the counts
-stayed the same.
----
- pkgs/development/python-modules/aiohttp/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Upstream changelog: https://github.com/jupyterhub/jupyterhub/blob/6.0.1/docs/source/reference/changelog.md
 
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index d94a6bd4688c..13ea96050f3a 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -108,7 +108,6 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   nativeCheckInputs = [
--    blockbuster
-     freezegun
-     gunicorn
-     isal
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573357
+base-commit: cd0a087a1c68e5f83be528048c09ee157c534891
