@@ -1,31 +1,39 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/48] python3Packages.shiboken6: rely on Python environment splicing
-Date: Mon, 12 Oct 2026 05:03:40 +0000
-Message-ID: <573073.patch.85c64875fe72@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/48] optee-os: rely on Python environment splicing
+Date: Mon, 12 Oct 2026 05:03:41 +0000
+Message-ID: <573073.patch.b9a0bd873b6d@nixpkgs.nixlore.dev>
 In-Reply-To: <573073@nixpkgs.nixlore.dev>
 References: <573073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/85c64875fe72f79943e907c29802d103d5250b1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/b9a0bd873b6d1b56674c17f747b1b86f5e714ea9
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/shiboken6/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/misc/optee-os/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
-index b5b9a8e98ac1..6d8af6649cd6 100644
---- a/pkgs/development/python-modules/shiboken6/default.nix
-+++ b/pkgs/development/python-modules/shiboken6/default.nix
-@@ -22,7 +22,7 @@ stdenv'.mkDerivation (finalAttrs: {
-     cmake
-     python.pkgs.ninja
-     shiboken6-generator
--    (python.pythonOnBuildForHost.withPackages (ps: [
-+    (python.withPackages (ps: [
-       ps.packaging
-       ps.setuptools
-     ]))
+diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
+index 416e87b3dd46..c96609adf1e2 100644
+--- a/pkgs/misc/optee-os/default.nix
++++ b/pkgs/misc/optee-os/default.nix
+@@ -4,6 +4,7 @@
+   lib,
+   nukeReferences,
+   pkgsBuildBuild,
++  python3,
+   stdenv,
+ }:
+ 
+@@ -64,7 +65,7 @@ let
+         nativeBuildInputs = [
+           dtc
+           nukeReferences
+-          (pkgsBuildBuild.python3.withPackages (
++          (python3.withPackages (
+             p: with p; [
+               pyelftools
+               cryptography
