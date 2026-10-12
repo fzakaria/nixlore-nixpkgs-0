@@ -1,32 +1,54 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: patch CVE-2026-108976
-Date: Mon, 12 Oct 2026 19:41:18 +0000
-Message-ID: <573262.rc4251713071@nixpkgs.nixlore.dev>
-In-Reply-To: <573262.rc4251635681@nixpkgs.nixlore.dev>
-References: <573262@nixpkgs.nixlore.dev> <573262.rc4251635681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poppler: 26.09.0 -> 26.10.0
+Date: Mon, 12 Oct 2026 19:41:50 +0000
+Message-ID: <573330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573262#discussion_r4251713071
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573330
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -112,6 +112,15 @@ in
-> [...]
-> +      (fetchpatch {
-> +        name = "CVE-2026-108976.patch";
-> +        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=044b0203267db3b7912325d076d79a79000afe75";
-> +        hash = "sha256-kHS75QQhYun5tgZQ7FEQHp95URW0E4iY6MDk1wQBxVk=";
-> +        includes = [
-> +          "lisp/net/tramp-archive.el"
-> +          "lisp/net/tramp.el"
-> +        ];
+changelog: https://gitlab.freedesktop.org/poppler/poppler/-/blob/poppler-26.10.0/NEWS
 
-The maintainer posted the changes as a security fix for the CVE, applicable to Emacs 31.1, and I stuck with it.
-The rest of the extended patch applies changes to the documentation, and to a set of tests.
-I haven't checked if they apply cleanly to Emacs 31.1, but it very well might not.
-The maintainer did the effort to select the part that actually fixes the issue, and publish it separately. My thinking is that he knows better.
+Fixes CVE-2026-107705
+- https://nvd.nist.gov/vuln/detail/cve-2026-107705
+- https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1814
+- https://www.vulncheck.com/advisories/poppler-0.42.0-through-26.10.0-stack-buffer-overflow-via-decrypt-revision6hash
 
-I've been running nixpkgs-review on this PR for almost an hour, and the one by niriga is close to two. Mi inkling is to minimize the inital set of uncertainty, in order to achieve a successful test run ASAP.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573330
+base-commit: bdf2d07fa2cffa70113b4b3a8b722a81c6b43025
