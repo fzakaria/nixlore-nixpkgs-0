@@ -1,27 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solaar: add libnotify dependency
-Date: Mon, 12 Oct 2026 22:17:32 +0000
-Message-ID: <569595.rc4252811292@nixpkgs.nixlore.dev>
-In-Reply-To: <569595.rc4239478131@nixpkgs.nixlore.dev>
-References: <569595@nixpkgs.nixlore.dev> <569595.rc4239478131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/tenstorrent: init
+Date: Mon, 12 Oct 2026 22:19:54 +0000
+Message-ID: <569761.c6133671630@nixpkgs.nixlore.dev>
+In-Reply-To: <569761@nixpkgs.nixlore.dev>
+References: <569761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569595#discussion_r4252811292
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569761#issuecomment-6133671630
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/solaar/package.nix b/pkgs/by-name/so/solaar/package.nix
-> @@ -75,8 +78,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> +    xvfb-run
->    ];
->  
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    xvfb-run -s '-screen 0 1280x720x24' pytest
-> +    runHook postCheck
-> +  '';
+Approved :
 
-then i think that would be better solution. This approach masks all the affordances provided by pytestCheckHook
+```
+gh api orgs/NixOS/teams --paginate --jq '.[] | select(.slug == "tenstorrent") | {slug, parent: .parent.slug}'
+{
+  "parent": "nixpkgs-maintainers",
+  "slug": "tenstorrent"
+}
+```
