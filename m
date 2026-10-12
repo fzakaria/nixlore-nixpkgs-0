@@ -1,17 +1,17 @@
-From: "dilan-pauli" <dilan-pauli@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroclaw: enable channel-matrix feature by default
-Date: Mon, 12 Oct 2026 18:31:06 +0000
-Message-ID: <572726.c6130234768@nixpkgs.nixlore.dev>
-In-Reply-To: <572726@nixpkgs.nixlore.dev>
-References: <572726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: prefix numeric handle with underscore
+Date: Mon, 12 Oct 2026 18:48:35 +0000
+Message-ID: <572556.r5494809828@nixpkgs.nixlore.dev>
+In-Reply-To: <572556@nixpkgs.nixlore.dev>
+References: <572556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572726#issuecomment-6130234768
-X-GitHub-Login: dilan-pauli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572556#pullrequestreview-5494809828
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Much better, a small detail, but it matter.
+Approved.
 
-No problem, you are right to call it out.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
