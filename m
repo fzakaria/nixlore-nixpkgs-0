@@ -1,27 +1,31 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openjdk/generic.nix: Refactor
-Date: Mon, 12 Oct 2026 16:25:06 +0000
-Message-ID: <568738.rc4250211216@nixpkgs.nixlore.dev>
-In-Reply-To: <568738.rc4245896585@nixpkgs.nixlore.dev>
-References: <568738@nixpkgs.nixlore.dev> <568738.rc4245896585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-runtime-inmem: 0.34.1 -> 0.36.0
+Date: Mon, 12 Oct 2026 16:37:54 +0000
+Message-ID: <568861.c6128489948@nixpkgs.nixlore.dev>
+In-Reply-To: <568861@nixpkgs.nixlore.dev>
+References: <568861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568738#discussion_r4250211216
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568861#issuecomment-6128489948
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
-> @@ -97,11 +80,56 @@ let
-> [...]
-> +    if patch == [ ] then
-> +      [ ]
-> +    else
-> +      let
-> +        # We only expect a single patch.
-> +        # TODO warn if there's more than one patch.
-> +        p = builtins.head patch;
-> +      in
+## `nixpkgs-review` result
 
-Looks good to me, applied. Thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568861 --checkout commit`
+Commit: `5c5a24207e5e140bdc9fb187f2d05eec58c333a2`
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-runtime-inmem
+- langgraph-cli
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-cli
