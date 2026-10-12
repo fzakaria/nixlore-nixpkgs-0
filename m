@@ -1,62 +1,78 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "Otto Sabart" <seberm@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] electrs: 0.11.0 -> 0.12.0
-Date: Mon, 12 Oct 2026 20:47:44 +0000
-Message-ID: <573362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] electrs: fix update script to verify SSH instead of GPG key
+Date: Mon, 12 Oct 2026 20:47:45 +0000
+Message-ID: <573362.patch.dffee31b3da9@nixpkgs.nixlore.dev>
+In-Reply-To: <573362@nixpkgs.nixlore.dev>
+References: <573362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573362/commits/dffee31b3da9fb16cb8645e74e8d55b221acc7c5
 X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Link to release notes:
-- https://github.com/romanz/electrs/releases/tag/v0.12.0
-
-The new release switches to a new index format:
-
-> Switch to [bindex](https://github.com/romanz/bindex-rs):
->    - requires Bitcoin Core 31+
->    - uses REST API server (-rest=1)
->    - new index format - requires reindexing!
-
-I also updated the `update.sh` script to use Romanz's SSH pubkey for verification instead of GPG:
-- https://github.com/romanz/keys
-
 ---
+ pkgs/by-name/el/electrs/update.sh | 32 +++++++++++++++++--------------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/573362
-base-commit: f81b67acf1499b19e4d01ad3f349f38213e2b8b7
+diff --git a/pkgs/by-name/el/electrs/update.sh b/pkgs/by-name/el/electrs/update.sh
+index ef6a1ac123e0..e6c15437ac54 100755
+--- a/pkgs/by-name/el/electrs/update.sh
++++ b/pkgs/by-name/el/electrs/update.sh
+@@ -4,7 +4,7 @@ set -euo pipefail
+ 
+ trap 'echo "Error at ${BASH_SOURCE[0]}:$LINENO"' ERR
+ 
+-# Fetch latest release, GPG-verify the tag, update derivation
++# Fetch latest release, SSH-verify the tag, update derivation
+ 
+ scriptDir=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
+ nixpkgs=$(realpath "$scriptDir"/../../../..)
+@@ -12,29 +12,33 @@ nixpkgs=$(realpath "$scriptDir"/../../../..)
+ oldVersion=$(nix-instantiate --eval -E "(import \"$nixpkgs\" { config = {}; overlays = []; }).electrs.version" | tr -d '"')
+ version=$(curl -s --show-error "https://api.github.com/repos/romanz/electrs/releases/latest" | jq -r '.tag_name' | tail -c +2)
+ 
+-if [[ $version == $oldVersion ]]; then
++if [[ $version == "$oldVersion" ]]; then
+   echo "Already at latest version $version"
+   exit 0
+ fi
+ echo "New version: $version"
+ 
+-tmpdir=$(mktemp -d /tmp/electrs-verify-gpg.XXX)
+-repo=$tmpdir/repo
+-trap "rm -rf $tmpdir" EXIT
++tmpdir=$(mktemp -d "/tmp/electrs-verify-ssh.XXXXXX")
++repo="${tmpdir}/repo"
++trap 'rm -rf "$tmpdir"' EXIT
+ 
+-git clone --depth 1 --branch v${version} -c advice.detachedHead=false https://github.com/romanz/electrs $repo
+-git -C $repo checkout tags/v${version}
++git clone --depth 1 --branch "v${version}" -c advice.detachedHead=false https://github.com/romanz/electrs "$repo"
++git -C "$repo" checkout "tags/v${version}"
+ 
+-export GNUPGHOME=$tmpdir
+ echo
+-echo "Fetching romanz's key"
+-gpg --keyserver hkps://keys.openpgp.org --recv-keys 15c8c3574ae4f1e25f3f35c587cae5fa46917cbb 2> /dev/null
++echo "Configuring allowed signers for SSH tag verification"
++
++# Romanz's public SSH Key from: https://github.com/romanz/keys
++echo "git@romanzey.de ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAZVq/3fgkildjN/MqEnhrP5550sDpFzGxMwevr5q/9w" > "${tmpdir}/allowed_signers"
++git -C "$repo" config gpg.format ssh
++git -C "$repo" config gpg.ssh.allowedSignersFile "$tmpdir/allowed_signers"
++
+ echo
+-echo "Verifying commit"
+-git -C $repo verify-tag v${version}
++echo "Verifying tag"
++git -C "$repo" verify-tag "v${version}"
+ 
+-rm -rf $repo/.git
+-hash=$(nix --extra-experimental-features nix-command hash path $repo)
++rm -rf "$repo/.git"
++hash=$(nix --extra-experimental-features nix-command hash path "$repo")
+ 
+ (cd "$nixpkgs" && update-source-version electrs "$version" "$hash" && update-source-version electrs --ignore-same-version --source-key=cargoDeps.vendorStaging)
+ echo
