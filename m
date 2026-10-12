@@ -1,21 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlever: 0.5.48 -> 0.6.0
-Date: Mon, 12 Oct 2026 14:20:20 +0000
-Message-ID: <570461.r5492072149@nixpkgs.nixlore.dev>
-In-Reply-To: <570461@nixpkgs.nixlore.dev>
-References: <570461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openvino-intel-npu-compiler: init at 2026.38-rc1
+Date: Mon, 12 Oct 2026 14:20:30 +0000
+Message-ID: <570230.c6126157649@nixpkgs.nixlore.dev>
+In-Reply-To: <570230@nixpkgs.nixlore.dev>
+References: <570230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570461#pullrequestreview-5492072149
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570230#issuecomment-6126157649
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Update looks good to me.
-
-@eljamm , did you try to use  `opentelemetry-cpp` or `nlohmann-json` from Nixpkgs instead of packaging them in this recipe ?
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3394
