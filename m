@@ -1,41 +1,23 @@
-From: "whoomee" <git@miglix.eu>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poppler: 26.09.0 -> 26.10.0
-Date: Mon, 12 Oct 2026 19:41:51 +0000
-Message-ID: <573330.patch.2ac96a21431c@nixpkgs.nixlore.dev>
-In-Reply-To: <573330@nixpkgs.nixlore.dev>
-References: <573330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: patch CVE-2026-108976
+Date: Mon, 12 Oct 2026 19:42:15 +0000
+Message-ID: <573262.rc4251719790@nixpkgs.nixlore.dev>
+In-Reply-To: <573262.rc4251649579@nixpkgs.nixlore.dev>
+References: <573262@nixpkgs.nixlore.dev> <573262.rc4251649579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573330/commits/2ac96a21431c7a4d618a40d01e751edd5ba3cb3d
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573262#discussion_r4251719790
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.freedesktop.org/poppler/poppler/-/blob/poppler-26.10.0/NEWS
----
- pkgs/development/libraries/poppler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -112,6 +112,15 @@ in
+>      rev = "emacs-31.1";
+>      hash = "sha256-lFT5Vt49G17t/fRm5yppO5p9ui10I9JNJVaGO1GPZFI=";
+>      patches = fetchpatch: [
+> +      (fetchpatch {
+> +        name = "CVE-2026-108976.patch";
 
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 7313f9c8eda0..1e8ce6555e00 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -65,7 +65,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "poppler-${suffix}";
--  version = "26.09.0";
-+  version = "26.10.0";
- 
-   outputs = [
-     "out"
-@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://poppler.freedesktop.org/poppler-${finalAttrs.version}.tar.xz";
--    hash = "sha256-gFnq22gFNAdo8TjEZbV/gWTJK0oHc8N+8DHqbA2Yey4=";
-+    hash = "sha256-Z5LLfGkgUAeth9LpNs7MWzox+sKatU/8MXX9trKmzjU=";
-   };
- 
-   nativeBuildInputs = [
+Yes, and with the backport in mind, keeping the applied patch minimal increases its chances to apply cleanly, /methinks.
