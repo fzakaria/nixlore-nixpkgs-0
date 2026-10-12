@@ -1,40 +1,54 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: update component packages
-Date: Mon, 12 Oct 2026 01:57:13 +0000
-Message-ID: <573045.patch.b633fa9d833c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pyrejseplan: remove wheel
+Date: Mon, 12 Oct 2026 01:57:14 +0000
+Message-ID: <573045.patch.3a8dfd440401@nixpkgs.nixlore.dev>
 In-Reply-To: <573045@nixpkgs.nixlore.dev>
 References: <573045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573045/commits/b633fa9d833ce8dbfb00af0ebda24b48c01c426e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573045/commits/3a8dfd440401e47819f762d97881070ce95a2a0c
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../python-modules/pyrejseplan/default.nix         | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 7cbe0fba8934..3c3c0dfd5fee 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -6036,7 +6036,8 @@
-       ];
-     "rejseplanen" =
-       ps: with ps; [
--      ]; # missing inputs: pyrejseplan
-+        pyrejseplan
-+      ];
-     "remember_the_milk" =
-       ps: with ps; [
-         aiortm
-@@ -9265,6 +9266,7 @@
-     "redgtech"
-     "refoss"
-     "rehlko"
-+    "rejseplanen"
-     "remember_the_milk"
-     "remote"
-     "remote_calendar"
+diff --git a/pkgs/development/python-modules/pyrejseplan/default.nix b/pkgs/development/python-modules/pyrejseplan/default.nix
+index 65f7f72b6f93..411e58fff7a3 100644
+--- a/pkgs/development/python-modules/pyrejseplan/default.nix
++++ b/pkgs/development/python-modules/pyrejseplan/default.nix
+@@ -1,17 +1,16 @@
+ {
+   lib,
++  aiohttp,
++  build,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  build,
+-  setuptools,
+-  setuptools-scm,
+-  wheel,
+-  aiohttp,
+   pydantic-xml,
+-  requests,
+-  urllib3,
+   pytest-asyncio,
+   pytestCheckHook,
++  requests,
++  setuptools-scm,
++  setuptools,
++  urllib3,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+@@ -30,7 +29,6 @@ buildPythonPackage (finalAttrs: {
+     build
+     setuptools
+     setuptools-scm
+-    wheel
+   ];
+ 
+   env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
