@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vg: 1.75.1 -> 1.77.0
-Date: Mon, 12 Oct 2026 14:50:20 +0000
-Message-ID: <570449.merged.1791816620@nixpkgs.nixlore.dev>
-In-Reply-To: <570449@nixpkgs.nixlore.dev>
-References: <570449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcec: split outputs
+Date: Mon, 12 Oct 2026 18:11:32 +0000
+Message-ID: <570484.c6129930532@nixpkgs.nixlore.dev>
+In-Reply-To: <570484@nixpkgs.nixlore.dev>
+References: <570484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570449
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570484#issuecomment-6129930532
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d51814c70b4e19f7c989fbe24c6797a76ef4b971.
+Thanks @psmedianator! I missed this during review, but yeah, since this is a "lib" package we should install libraries to `$out` and binary files to `$bin` (like we do for `libxslt`)
