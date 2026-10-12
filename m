@@ -1,41 +1,26 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/48] lix: rely on Python environment splicing
+Subject: Re: [PATCH 00/48] python3.withPackages: splice environments for cross compilation
 Date: Mon, 12 Oct 2026 05:03:46 +0000
-Message-ID: <573073.patch.ae733403801f@nixpkgs.nixlore.dev>
+Message-ID: <573073.r5486696544@nixpkgs.nixlore.dev>
 In-Reply-To: <573073@nixpkgs.nixlore.dev>
 References: <573073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/ae733403801f70580bfbb6ad8693796f6239e70c
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073#pullrequestreview-5486696544
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/lix/common-lix.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
-index 084a511858a9..cd111db8b295 100644
---- a/pkgs/tools/package-management/lix/common-lix.nix
-+++ b/pkgs/tools/package-management/lix/common-lix.nix
-@@ -71,7 +71,7 @@ assert lib.assertMsg (
-   rust-cbindgen,
-   toml11,
-   pegtl,
--  buildPackages,
-+  python3,
-   pkg-config,
-   rapidcheck,
-   sqlite,
-@@ -231,8 +231,7 @@ stdenv.mkDerivation (finalAttrs: {
-   dontUseCmakeConfigure = true;
- 
-   nativeBuildInputs = [
--    # python3.withPackages does not splice properly, see https://github.com/NixOS/nixpkgs/issues/305858
--    (buildPackages.python3.withPackages (
-+    (python3.withPackages (
-       p:
-       [ p.python-frontmatter ]
-       ++ lib.optionals (lib.versionOlder version "2.94") [ p.toml ]
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
