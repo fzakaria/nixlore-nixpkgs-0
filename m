@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixodbcDrivers.sqlite: fix install phase
-Date: Mon, 12 Oct 2026 19:16:16 +0000
-Message-ID: <571224.merged.1791832576@nixpkgs.nixlore.dev>
-In-Reply-To: <571224@nixpkgs.nixlore.dev>
-References: <571224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ssl: 0.7.0 -> 0.8.0
+Date: Mon, 12 Oct 2026 19:19:36 +0000
+Message-ID: <571217.merged.1791832776@nixpkgs.nixlore.dev>
+In-Reply-To: <571217@nixpkgs.nixlore.dev>
+References: <571217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571224
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571217
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f7d3a77892aabd9dd9c9f4dcfa83b097369fb006.
+Merged into master as dde3dba5c61d4605d1f4839c0a192df4be904532.
