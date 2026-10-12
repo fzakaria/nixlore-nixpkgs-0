@@ -1,31 +1,29 @@
-From: "paotsaq" <paotsaq@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Refactor/readme and stylesheet
-Date: Mon, 12 Oct 2026 10:44:20 +0000
-Message-ID: <572065.rc4247126978@nixpkgs.nixlore.dev>
-In-Reply-To: <572065.rc4232324183@nixpkgs.nixlore.dev>
-References: <572065@nixpkgs.nixlore.dev> <572065.rc4232324183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] treewide: transition away from unittestFlagsArray
+Date: Mon, 12 Oct 2026 11:09:49 +0000
+Message-ID: <572090.rc4247335607@nixpkgs.nixlore.dev>
+In-Reply-To: <572090.patch.a65a5a821a3f@nixpkgs.nixlore.dev>
+References: <572090@nixpkgs.nixlore.dev> <572090.patch.a65a5a821a3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065#discussion_r4247126978
-X-GitHub-Login: paotsaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090#discussion_r4247335607
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -197,110 +76,11 @@ Watermelon
+> diff --git a/pkgs/development/python-modules/simplefix/default.nix b/pkgs/development/python-modules/simplefix/default.nix
+> @@ -5,31 +5,30 @@
 > [...]
-> -:::
-> -
-> -Only acts on ASCII characters.
-> -Unicode characters are passed through unchanged.
-> -````
-> +* prose follows the [style guide](./styleguide.md);
-> +* source file follows custom [markdown syntax](#syntax);
-> +* technical writing follows [Diátaxis](https://nix.dev/contributing/documentation/diataxis).
+> +    "--start-directory=test"
+>    ];
+>  
+>    meta = {
+>      description = "Simple FIX Protocol implementation for Python";
+>      homepage = "https://github.com/da4089/simplefix";
+> -    changelog = "https://github.com/da4089/simplefix/releases/tag/v${version}";
+> +    changelog = "https://github.com/da4089/simplefix/releases/tag/${finalAttrs.src.tag}";
 
-I think this is where the docs are quite unclear, and to press on a clarification will do wonders for the documentation efforts! :) 
-
-As for Diátaxis – is it not the case that we intend to use it? That seems to be the statement at `Nix.dev`. 
-
-As for all writing to follow the `styleguide.md`, I believe that the `## Syntax` section can later be refactored into its own file – I also see how it can find a place in `styleguide.md`, by further dividing the file in more structure `##` subheadings.
+```suggestion
+    ${if finalAttrs.src.tag or null != null then "changelog" else null} = "https://github.com/da4089/simplefix/releases/tag/${finalAttrs.src.tag}";
+```
