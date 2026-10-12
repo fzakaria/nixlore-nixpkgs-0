@@ -1,52 +1,57 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_home-assistant-custom-components.openai-tts:_3.10.2?= =?utf-8?q?_->_3.11,_use_gith=E2=80=A6?=
-Date: Mon, 12 Oct 2026 13:17:14 +0000
-Message-ID: <573194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.openai-tts: 3.10.2 -> 3.11, use github releases for update script
+Date: Mon, 12 Oct 2026 13:17:15 +0000
+Message-ID: <573194.patch.4ae935d55e4c@nixpkgs.nixlore.dev>
+In-Reply-To: <573194@nixpkgs.nixlore.dev>
+References: <573194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573194/commits/4ae935d55e4c5194862fe38df2d5f1da9c7bf552
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…ub releases for update script
-
 Diff: https://github.com/sfortis/openai_tts/compare/v3.10.2...v3.11
 Changelog: https://github.com/sfortis/openai_tts/releases/tag/v3.11
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573194
-base-commit: 2f0f88bf1a68cf94fe89cca5c1e501883bdcf046
+ .../custom-components/openai-tts/package.nix               | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/openai-tts/package.nix b/pkgs/servers/home-assistant/custom-components/openai-tts/package.nix
+index a890ffe84d08..00eeb191b915 100644
+--- a/pkgs/servers/home-assistant/custom-components/openai-tts/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/openai-tts/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildHomeAssistantComponent,
+   fetchFromGitHub,
++  nix-update-script,
+   pytestCheckHook,
+   sentence-stream,
+ }:
+@@ -9,13 +10,13 @@
+ buildHomeAssistantComponent (finalAttrs: {
+   owner = "sfortis";
+   domain = "openai_tts";
+-  version = "3.10.2";
++  version = "3.11";
+ 
+   src = fetchFromGitHub {
+     inherit (finalAttrs) owner;
+     repo = "openai_tts";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EWccy3XtFHL8+jiZNXhkw3lDgcgcPumbdwH+sd+f49Y=";
++    hash = "sha256-eBSp1gKPB7NE2zJgs8+czdUrEN1qg7vsKSzr+5484pk=";
+   };
+ 
+   dependencies = [ sentence-stream ];
+@@ -24,6 +25,8 @@ buildHomeAssistantComponent (finalAttrs: {
+     pytestCheckHook
+   ];
+ 
++  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
++
+   meta = {
+     description = "Custom TTS component for Home Assistant. Utilizes the OpenAI speech engine or any compatible endpoint to deliver high-quality speech";
+     longDescription = ''
