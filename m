@@ -1,69 +1,63 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/48] python: fix environment prefix tests for Python 3.14
-Date: Mon, 12 Oct 2026 05:03:08 +0000
-Message-ID: <573073.patch.dc361f003967@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/48] python: enable environment tests for cross builds
+Date: Mon, 12 Oct 2026 05:03:09 +0000
+Message-ID: <573073.patch.eee49bfca651@nixpkgs.nixlore.dev>
 In-Reply-To: <573073@nixpkgs.nixlore.dev>
 References: <573073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/dc361f003967eba2fef0ac5304926383ca42361f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573073/commits/eee49bfca651f0540f9023cf78619a6b9a8b015a
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.14 reports the active environment prefix through sysconfig.
-Compare against the original interpreter path directly.
-
 Assisted-by: Codex, GPT-6-Astra xhigh
 ---
- pkgs/development/interpreters/python/tests.nix             | 1 +
- .../python/tests/test_environments/test_python.py          | 7 ++++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/python/tests.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
-index ef4d80121352..863669e70e76 100644
+index 863669e70e76..bf09e869ff94 100644
 --- a/pkgs/development/interpreters/python/tests.nix
 +++ b/pkgs/development/interpreters/python/tests.nix
-@@ -104,6 +104,7 @@ let
+@@ -19,9 +19,11 @@ let
+   # we aim to support.
+   environmentTests =
+     let
++      inherit (python) pythonOnBuildForHost;
++
+       environments =
+         let
+-          inherit python;
++          python = pythonOnBuildForHost;
+           pythonEnv = python.withPackages (ps: [ ]);
+           pythonVirtualEnv =
+             if python.isPy3k then
+@@ -43,7 +45,7 @@ let
+             is_virtualenv = "False";
+           };
+         }
+-        // lib.optionalAttrs (!python.isPyPy && !stdenv.hostPlatform.isDarwin) {
++        // lib.optionalAttrs (!python.isPyPy && !stdenv.buildPlatform.isDarwin) {
+           # Use virtualenv from a Nix env.
+           # Fails on darwin with
+           #   virtualenv: error: argument dest: the destination . is not write-able at /nix/store
+@@ -104,7 +106,7 @@ let
            (
              {
                inherit (python) pythonVersion;
-+              pythonPrefix = python;
+-              pythonPrefix = python;
++              pythonPrefix = pythonOnBuildForHost;
              }
              // attrs
            )
-diff --git a/pkgs/development/interpreters/python/tests/test_environments/test_python.py b/pkgs/development/interpreters/python/tests/test_environments/test_python.py
-index 0302ae1a6f0b..1c1914557f43 100644
---- a/pkgs/development/interpreters/python/tests/test_environments/test_python.py
-+++ b/pkgs/development/interpreters/python/tests/test_environments/test_python.py
-@@ -8,7 +8,6 @@ that would interfere with the tests.
- 
- import platform
- import sys
--import sysconfig
- import unittest
- import site
- 
-@@ -16,6 +15,7 @@ import site
- ENV = "@environment@"
- INTERPRETER = "@interpreter@"
- PYTHON_VERSION = "@pythonVersion@"
-+PYTHON_PREFIX = "@pythonPrefix@"
- 
- IS_VIRTUALENV = @is_virtualenv@
- IS_VENV = @is_venv@
-@@ -43,10 +43,11 @@ class TestCasePython(unittest.TestCase):
-             self.assertNotEqual(sys.prefix, sys.base_prefix)
-         else:
-             self.assertEqual(sys.prefix, sys.base_prefix)
-+
-         if IS_NIXENV:
--            self.assertNotEqual(sys.base_prefix, sysconfig.get_config_var('prefix'))
-+            self.assertNotEqual(sys.base_prefix, PYTHON_PREFIX)
-         else:
--            self.assertEqual(sys.base_prefix, sysconfig.get_config_var('prefix'))
-+            self.assertEqual(sys.base_prefix, PYTHON_PREFIX)
- 
-     @unittest.skipIf(sys.version_info.major==3, "sys.real_prefix is only set by virtualenv in case of Python 2.")
-     def test_real_prefix(self):
+@@ -372,6 +374,5 @@ let
+ in
+ overrideTests
+ // editableTests
+-// lib.optionalAttrs (stdenv.hostPlatform == stdenv.buildPlatform) (
+-  environmentTests // integrationTests // condaTests
+-)
++// environmentTests
++// lib.optionalAttrs (stdenv.hostPlatform == stdenv.buildPlatform) (integrationTests // condaTests)
