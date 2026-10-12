@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amiberry: 8.3.0 -> 8.4.2
-Date: Mon, 12 Oct 2026 00:38:31 +0000
-Message-ID: <573029.patch.0be9e407f720@nixpkgs.nixlore.dev>
-In-Reply-To: <573029@nixpkgs.nixlore.dev>
-References: <573029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tmux: 3.7c -> 3.8; python3Packages.libtmux: 0.61.0 -> 0.62.0
+Date: Mon, 12 Oct 2026 00:38:59 +0000
+Message-ID: <573028.r5485711498@nixpkgs.nixlore.dev>
+In-Reply-To: <573028@nixpkgs.nixlore.dev>
+References: <573028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573029/commits/0be9e407f720370bac3f6121246b5e6fa4e446e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573028#pullrequestreview-5485711498
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amiberry/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/am/amiberry/package.nix b/pkgs/by-name/am/amiberry/package.nix
-index 7051a3b72c19..18aac1e3350b 100644
---- a/pkgs/by-name/am/amiberry/package.nix
-+++ b/pkgs/by-name/am/amiberry/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "amiberry";
--  version = "8.3.0";
-+  version = "8.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "BlitterStudio";
-     repo = "amiberry";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8kkI+xINpV58riZxwJOycy0sJ0lmcMc5OFLOUkSrKiE=";
-+    hash = "sha256-LZp2cKYzaWjCVMzbdAAWFKseYEq9AXEEVCm9YM1O9Kg=";
-   };
- 
-   nativeBuildInputs = [
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
