@@ -1,53 +1,19 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git-igitt: 0.1.21 -> 0.2.0
-Date: Mon, 12 Oct 2026 10:40:55 +0000
-Message-ID: <573109.r5489603523@nixpkgs.nixlore.dev>
-In-Reply-To: <573109@nixpkgs.nixlore.dev>
-References: <573109@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.cascade:_0-unstable-2026-06-26_?= =?utf-8?q?=E2=86=92_1.1.0?=
+Date: Mon, 12 Oct 2026 10:45:54 +0000
+Message-ID: <573081.r5489649991@nixpkgs.nixlore.dev>
+In-Reply-To: <573081@nixpkgs.nixlore.dev>
+References: <573081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573109#pullrequestreview-5489603523
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573081#pullrequestreview-5489649991
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The release add support of `$GIT_DIR` https://github.com/git-bahn/git-igitt/releases/tag/v0.2.0
+LGTM! 👍
 
-Using the previous version :
-
-```sh
-git-igitt --version
-git-igitt 0.1.21
-```
-
-When specifying a `$GIT_DIR`, it opens a file explorer to find a repo :
-
-```sh
-GIT_DIR="$HOME/Project/mine/blog/.git" git-igitt
-```
-
-I built locally `2.0.0` version :
-
-```sh
-cd nixpkgs
-gh pr checkout 573109
-nix-build -A git-igitt
-# built /nix/store/85j18f88yk05ckyh6z7i3azflymfvgag-git-igitt-0.2.0
-```
-
-When i use the new version, it opens the repo as expected :
-
-```sh
-GIT_DIR="$HOME/Project/mine/blog/.git" /nix/store/85j18f88yk05ckyh6z7i3azflymfvgag-git-igitt-0.2.0/bin/git-igitt
-```
-
-LGTM
-
-Thanks
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: pinage404 <pinage404@users.noreply.github.com>
+Reviewed-by: vog <vog@users.noreply.github.com>
