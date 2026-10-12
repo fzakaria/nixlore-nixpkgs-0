@@ -1,55 +1,123 @@
-From: "kwaa" <kwaa@users.noreply.github.com>
+From: =?utf-8?q?=E8=97=8D+85CD?= <50108258+kwaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] auv: init at 0.0.38
-Date: Mon, 12 Oct 2026 11:09:43 +0000
-Message-ID: <573156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] auv: init at 0.0.38
+Date: Mon, 12 Oct 2026 11:09:44 +0000
+Message-ID: <573156.patch.5db488386ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <573156@nixpkgs.nixlore.dev>
+References: <573156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573156/commits/5db488386ef6dc94454d4195aa26373ff251f58b
 X-GitHub-Login: kwaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/moeru-ai/auv - OS automation toolkit, a programmable computer use.
-
-Some tests are excluded because their `/tmp` ownership requirements cannot be met in the build sandbox.
-
-Validated with a sandbox build and live desktop automation on GNOME Wayland.
-
-OpenAI Codex (GPT-6.1-Sol) was used during packaging.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-6.1-Sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573156
-base-commit: f0489e5fa048684154d3da923ae3776e4113a923
+ pkgs/by-name/au/auv/package.nix | 97 +++++++++++++++++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/au/auv/package.nix
+
+diff --git a/pkgs/by-name/au/auv/package.nix b/pkgs/by-name/au/auv/package.nix
+new file mode 100644
+index 000000000000..44f1ac7105e1
+--- /dev/null
++++ b/pkgs/by-name/au/auv/package.nix
+@@ -0,0 +1,97 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  buildPackages,
++  cmake,
++  copyDesktopItems,
++  leptonica,
++  libxkbcommon,
++  makeDesktopItem,
++  nix-update-script,
++  openssl,
++  pipewire,
++  pkg-config,
++  tesseract,
++  versionCheckHook,
++  wayland,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "auv";
++  version = "0.0.38";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "moeru-ai";
++    repo = "auv";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Y08dMwRzeSUXWFH05fJflZAhhxr0wMUdQz7a2PCA2Ug=";
++  };
++
++  cargoHash = "sha256-VHSpFj6T5qrRsVy5VtjCWuLaBMHMT7O4MYxvgAlyNq0=";
++
++  nativeBuildInputs = [
++    buildPackages.protobuf
++    cmake
++    copyDesktopItems
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    leptonica
++    libxkbcommon
++    openssl
++    pipewire
++    tesseract
++    wayland
++  ];
++
++  env = {
++    OPENSSL_NO_VENDOR = true;
++    PROTOC = lib.getExe buildPackages.protobuf;
++  };
++
++  cargoBuildFlags = [ "-p=auv-cli" ];
++
++  # Device-local daemon tests require a root-owned, sticky /tmp, whose owner UID
++  # may be unmapped in Linux build sandboxes.
++  cargoTestFlags = finalAttrs.cargoBuildFlags ++ [
++    "--lib"
++    "--test=op_cli"
++  ];
++
++  checkFlags = [
++    # These unit tests also depend on the /tmp ownership check.
++    "--skip=commands::device_local::tests::replacing_control_directory_cannot_redirect_local_socket"
++    "--skip=commands::device_local::tests::socket_is_resolved_only_from_the_local_store"
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "ai.moeru.auv";
++      desktopName = "AUV";
++      comment = finalAttrs.meta.description;
++      exec = finalAttrs.meta.mainProgram;
++      noDisplay = true;
++      terminal = false;
++    })
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "OS automation toolkit, a programmable computer use";
++    homepage = "https://github.com/moeru-ai/auv";
++    changelog = "https://github.com/moeru-ai/auv/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    mainProgram = "auv";
++    maintainers = with lib.maintainers; [ kwaa ];
++    platforms = lib.platforms.linux;
++  };
++})
