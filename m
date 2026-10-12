@@ -1,15 +1,15 @@
-From: "dilan-pauli" <dilan-pauli@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroclaw: enable channel-matrix feature by default
-Date: Mon, 12 Oct 2026 05:58:56 +0000
-Message-ID: <572726.c6118652311@nixpkgs.nixlore.dev>
-In-Reply-To: <572726@nixpkgs.nixlore.dev>
-References: <572726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: reenable TLS session tickets
+Date: Mon, 12 Oct 2026 06:05:32 +0000
+Message-ID: <572861.c6118725822@nixpkgs.nixlore.dev>
+In-Reply-To: <572861@nixpkgs.nixlore.dev>
+References: <572861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572726#issuecomment-6118652311
-X-GitHub-Login: dilan-pauli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572861#issuecomment-6118725822
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @drupol! Done — moved the `lib.optionals` block to the end of `cargoBuildFlags`.
+We already use OpenSSL 4.0 in our Nginx derivations, defined (obscurely) in `all-packages.nix` for now.
