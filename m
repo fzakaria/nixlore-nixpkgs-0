@@ -1,22 +1,19 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aravis: configure updateScript for stable releases
-Date: Mon, 12 Oct 2026 23:46:51 +0000
-Message-ID: <573386.rc4253326397@nixpkgs.nixlore.dev>
-In-Reply-To: <573386.rc4252880103@nixpkgs.nixlore.dev>
-References: <573386@nixpkgs.nixlore.dev> <573386.rc4252880103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-desktopeditors: 9.1.0 -> 9.4.0
+Date: Mon, 12 Oct 2026 23:50:55 +0000
+Message-ID: <573403.r5497161794@nixpkgs.nixlore.dev>
+In-Reply-To: <573403@nixpkgs.nixlore.dev>
+References: <573403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573386#discussion_r4253326397
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573403#pullrequestreview-5497161794
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/aravis/package.nix b/pkgs/by-name/ar/aravis/package.nix
-> @@ -84,6 +87,14 @@ stdenv.mkDerivation (finalAttrs: {
->    # needed for fakegv tests
->    __darwinAllowLocalNetworking = true;
->  
-> +  # TODO remove when 0.9.x becomes the stable release
+Approved.
 
-Very neat solution. Applied.
+Upstream changelog looks good, GUI works for me, merging.
+
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
