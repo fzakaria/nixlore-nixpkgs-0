@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyafaray: add riscv64-linux support
-Date: Mon, 12 Oct 2026 15:21:30 +0000
-Message-ID: <573209.c6127234081@nixpkgs.nixlore.dev>
-In-Reply-To: <573209@nixpkgs.nixlore.dev>
-References: <573209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kache: 1.0.0 -> 1.1.1
+Date: Mon, 12 Oct 2026 15:24:29 +0000
+Message-ID: <573241.c6127282998@nixpkgs.nixlore.dev>
+In-Reply-To: <573241@nixpkgs.nixlore.dev>
+References: <573241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573209#issuecomment-6127234081
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573241#issuecomment-6127282998
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 573209 --package libyafaray`
-Commit: `55060abfc362fd18a04f101638e710e9b69aa8be`
+Command: `nixpkgs-review pr 573241`
+Commit: `7270e118f1c0df256ace696d553ab10c5a081a9b`
 
 ---
-### `riscv64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 package built:
 
-- libyafaray
+- kache
