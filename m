@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202610111 -> 0.1.202610121
-Date: Mon, 12 Oct 2026 09:36:16 +0000
-Message-ID: <573112.merged.1791797776@nixpkgs.nixlore.dev>
-In-Reply-To: <573112@nixpkgs.nixlore.dev>
-References: <573112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prototext: 0.3.0 -> 0.3.3
+Date: Mon, 12 Oct 2026 09:39:27 +0000
+Message-ID: <573094.rc4246582173@nixpkgs.nixlore.dev>
+In-Reply-To: <573094.rc4246388965@nixpkgs.nixlore.dev>
+References: <573094@nixpkgs.nixlore.dev> <573094.rc4246388965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573112
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573094#discussion_r4246582173
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2876ee0392b1ac488971f04f8afc95977e610a52.
+> diff --git a/pkgs/by-name/pr/prototext/package.nix b/pkgs/by-name/pr/prototext/package.nix
+> @@ -70,7 +69,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        lossless.
+>      '';
+>      homepage = "https://github.com/douzebis/prototools";
+> -    changelog = "https://github.com/douzebis/prototools/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+> +    changelog = "https://github.com/douzebis/prototools/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+
+Ah, OK... Je fais la modif
