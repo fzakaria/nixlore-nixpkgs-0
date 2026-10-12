@@ -1,15 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ttnn: explicitly disable tests
-Date: Mon, 12 Oct 2026 20:34:43 +0000
-Message-ID: <573286.c6132154962@nixpkgs.nixlore.dev>
-In-Reply-To: <573286@nixpkgs.nixlore.dev>
-References: <573286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: patch CVE-2026-108976
+Date: Mon, 12 Oct 2026 20:35:17 +0000
+Message-ID: <573262.rc4252101260@nixpkgs.nixlore.dev>
+In-Reply-To: <573262.rc4251635681@nixpkgs.nixlore.dev>
+References: <573262@nixpkgs.nixlore.dev> <573262.rc4251635681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573286#issuecomment-6132154962
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573262#discussion_r4252101260
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @GaetanLepage
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -112,6 +112,15 @@ in
+> [...]
+> +      (fetchpatch {
+> +        name = "CVE-2026-108976.patch";
+> +        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=044b0203267db3b7912325d076d79a79000afe75";
+> +        hash = "sha256-kHS75QQhYun5tgZQ7FEQHp95URW0E4iY6MDk1wQBxVk=";
+> +        includes = [
+> +          "lisp/net/tramp-archive.el"
+> +          "lisp/net/tramp.el"
+> +        ];
+
+(Brain entering maintenance mode. Logging off.)
