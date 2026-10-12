@@ -1,33 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mas: build from source
-Date: Mon, 12 Oct 2026 18:51:16 +0000
-Message-ID: <573304.c6130563759@nixpkgs.nixlore.dev>
-In-Reply-To: <573304@nixpkgs.nixlore.dev>
-References: <573304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beamPackages.hex: 2.5.1 -> 2.5.2
+Date: Mon, 12 Oct 2026 18:52:27 +0000
+Message-ID: <573314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573304#issuecomment-6130563759
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573314
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/hexpm/hex/compare/v2.5.1...v2.5.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+## Things done
 
-Command: `nixpkgs-review pr 573304 --tests`
-Commit: [`75fda744d46257b8b7cabf59c56b88f52d12658e`](https://github.com/NixOS/nixpkgs/commit/75fda744d46257b8b7cabf59c56b88f52d12658e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75fda744d46257b8b7cabf59c56b88f52d12658e..pull/573304/head))
-Merge: [`46d0001a0a370b594cb7ce34ccbb38e14418563d`](https://github.com/NixOS/nixpkgs/commit/46d0001a0a370b594cb7ce34ccbb38e14418563d)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @kinnrai (72676584)
-Logs: https://github.com/kinnrai/nixpkgs-review-gha/actions/runs/38292232212/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 test built:
-
-- mas.tests.lookup
-:white_check_mark: 1 package built:
-
-- mas
+GitHub: https://github.com/NixOS/nixpkgs/pull/573314
+base-commit: 468d379ff763e9117bf6b0181a1af56e473791c7
