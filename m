@@ -1,34 +1,37 @@
-From: "EdgeLordKirito" <Leiteritz.till@gmail.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add EdgeLordKirito
-Date: Mon, 12 Oct 2026 10:13:22 +0000
-Message-ID: <573141.patch.14aba3790771@nixpkgs.nixlore.dev>
-In-Reply-To: <573141@nixpkgs.nixlore.dev>
-References: <573141@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tabbyapi: rocm support
+Date: Mon, 12 Oct 2026 10:13:23 +0000
+Message-ID: <573140.patch.96e36829b28f@nixpkgs.nixlore.dev>
+In-Reply-To: <573140@nixpkgs.nixlore.dev>
+References: <573140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573141/commits/14aba379077153b777a33eed7384cf9a05e1656a
-X-GitHub-Login: EdgeLordKirito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573140/commits/96e36829b28f7ea38f1d65a7d867cc47fa467276
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/modules/services/web-apps/tabbyapi.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5bc2617546c5..faa9ded6dd46 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8158,6 +8158,11 @@
-     github = "EdgarPost";
-     githubId = 488221;
-   };
-+  EdgeLordKirito = {
-+    name = "EdgeLordKirito";
-+    github = "EdgeLordKirito";
-+    githubId = 113261869;
-+  };
-   edlimerkaj = {
-     name = "Edli Merkaj";
-     email = "edli.merkaj@identinet.io";
+diff --git a/nixos/modules/services/web-apps/tabbyapi.nix b/nixos/modules/services/web-apps/tabbyapi.nix
+index ac8397205bfe..bb2ac5bef844 100644
+--- a/nixos/modules/services/web-apps/tabbyapi.nix
++++ b/nixos/modules/services/web-apps/tabbyapi.nix
+@@ -915,11 +915,12 @@ in
+   config = lib.mkIf cfg.enable {
+     assertions = [
+       {
+-        assertion = cfg.package.passthru.cudaSupport;
++        assertion = cfg.package.passthru.cudaSupport || cfg.package.passthru.rocmSupport;
+         message = ''
+-          TabbyAPI requires CUDA support to function. The configured package does not have CUDA enabled.
++          TabbyAPI requires CUDA or ROCm support to function.
+           Consider setting:
+             services.tabbyapi.package = pkgs.pkgsCuda.tabbyapi;
++            services.tabbyapi.package = pkgs.pkgsRocm.tabbyapi;
+         '';
+       }
+       {
