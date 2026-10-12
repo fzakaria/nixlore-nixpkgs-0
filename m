@@ -1,27 +1,15 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.angr: unbreak and fix dependencies
-Date: Mon, 12 Oct 2026 14:11:45 +0000
-Message-ID: <573135.rc4248982557@nixpkgs.nixlore.dev>
-In-Reply-To: <573135.rc4248178858@nixpkgs.nixlore.dev>
-References: <573135@nixpkgs.nixlore.dev> <573135.rc4248178858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.22.0 -> 1.23.2
+Date: Mon, 12 Oct 2026 14:13:07 +0000
+Message-ID: <573165.merged.1791814387@nixpkgs.nixlore.dev>
+In-Reply-To: <573165@nixpkgs.nixlore.dev>
+References: <573165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573135#discussion_r4248982557
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573165
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-> @@ -1,103 +1,150 @@
-> [...]
-> +    rustPlatform.cargoSetupHook
-> +    setuptools-rust
-> +    cargo
-> +    rustc
-> +    z3-solver
->    ];
->  
-> +  postPatch = ''
-
-Yes it is, I was also suprised by that. Apparently the hook only relaxes runtime dependencies, not the build-time dependencies section in the `pyproject.toml`, thereby it has to be patched manually in the postPatch phase
+Merged into master as e12512aefa9f8d7a06d33aa734d020a6505ae76b.
