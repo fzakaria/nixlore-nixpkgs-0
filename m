@@ -1,24 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wxwidgets_3_3: 3.3.3.1 -> 3.3.4
-Date: Mon, 12 Oct 2026 10:13:57 +0000
-Message-ID: <572584.c6122201101@nixpkgs.nixlore.dev>
-In-Reply-To: <572584@nixpkgs.nixlore.dev>
-References: <572584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.uv-build: fix loongarch64-linux build
+Date: Mon, 12 Oct 2026 10:20:16 +0000
+Message-ID: <572976.r5489381614@nixpkgs.nixlore.dev>
+In-Reply-To: <572976@nixpkgs.nixlore.dev>
+References: <572976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572584#issuecomment-6122201101
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572976#pullrequestreview-5489381614
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-orca-slicer failed to build
-```
+Approved.
 
-/build/source/src/slic3r/GUI/GUI_ObjectTable.cpp:205:29: error: no type named 'OnComboCloseUp' in 'wxGridCellChoiceEditor'
-  205 |     wxGridCellChoiceEditor::OnComboCloseUp(evt);
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~^
-/build/source/src/slic3r/GUI/GUI_ObjectTable.cpp:418:90: error: no type named 'OnComboCloseUp' in 'wxGridCellChoiceEditor'
-  418 | void GridCellChoiceEditor::OnComboCloseUp(wxCommandEvent &evt) { wxGridCellChoiceEditor::OnComboCloseUp(evt); }
-      |                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~^
-```
+I don't have a loongarch nixos available, so I'm going to file this under LGTM (after reviewing the patch)
+
+Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
