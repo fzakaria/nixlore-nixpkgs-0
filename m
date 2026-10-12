@@ -1,69 +1,61 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "Frederic Ruget" <fred@atlant.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prototext: 0.3.0 -> 0.3.3
-Date: Mon, 12 Oct 2026 08:01:15 +0000
-Message-ID: <573094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prototext: 0.3.0 -> 0.3.3
+Date: Mon, 12 Oct 2026 08:01:16 +0000
+Message-ID: <573094.patch.82d7533209d7@nixpkgs.nixlore.dev>
+In-Reply-To: <573094@nixpkgs.nixlore.dev>
+References: <573094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573094/commits/82d7533209d7eb61c84584a89e871acebb427d8b
 X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/douzebis/prototools/blob/v0.3.3/CHANGELOG.md
-
-Besides the version and hashes, one recipe change, which is why this
-update is not r-ryantm's: upstream removed the `prototext-gen-man` helper
-binary, so the man page is now written by `prototext` itself when
-`PROTOTEXT_GEN_MAN` names a directory, as protoscan's and protolens's
-are. The package now installs `prototext` alone in `bin/`.
-
-One cosmetic change brings the recipe in line with protoscan's (#572904):
-the update script's comment is shorter.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-  - (aarch64-linux and aarch64-darwin: built and tested by upstream CI with
-    this recipe, against nixos-26.05 rather than master.)
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-## AI disclosure
-
-This update was prepared with Claude Code (Claude Opus 5.5): the recipe
-change, the upstream changes it follows, the commit message and this
-description were drafted with it and reviewed by me, the maintainer, who
-is responsible for them. The commit carries an `Assisted-by:` trailer.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573094
-base-commit: 2876ee0392b1ac488971f04f8afc95977e610a52
+ pkgs/by-name/pr/prototext/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prototext/package.nix b/pkgs/by-name/pr/prototext/package.nix
+index b1b587f27e46..29ac091f068f 100644
+--- a/pkgs/by-name/pr/prototext/package.nix
++++ b/pkgs/by-name/pr/prototext/package.nix
+@@ -13,17 +13,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "prototext";
+-  version = "0.3.0";
++  version = "0.3.3";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "douzebis";
+     repo = "prototools";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ka/Pg/YMrRPYaUO4M1fdevLSPyZ+8XhWYa2EQu3Xq6o=";
++    hash = "sha256-SDgv/vrm7mJs1fjKPsn5zrp9s7rDj3W5qPdNt5OU/PE=";
+   };
+ 
+-  cargoHash = "sha256-5DgWKXYzrEB/3l2uDs2vc/VwRMlZ5trwJhor4ZnHEaw=";
++  cargoHash = "sha256-DXbYSztud6x+xWDM2dgwkHr88p1MtBR+122Jxe8axls=";
+ 
+   cargoBuildFlags = [
+     "-p"
+@@ -44,14 +44,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --bash <(PROTOTEXT_COMPLETE=bash $out/bin/prototext) \
+       --zsh <(PROTOTEXT_COMPLETE=zsh $out/bin/prototext) \
+       --fish <(PROTOTEXT_COMPLETE=fish $out/bin/prototext)
+-    $out/bin/prototext-gen-man $out/share/man/man1
++    PROTOTEXT_GEN_MAN=$out/share/man/man1 $out/bin/prototext
+   '';
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+-  # Only v-prefixed release tags: the repository also has workshop tags
+-  # (grehack2026-*), which are not versions.
++  # Only v-prefixed release tags
+   passthru.updateScript = nix-update-script {
+     extraArgs = [
+       "--version-regex"
