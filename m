@@ -1,15 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_linuxPackages.nvidiaPackages.new=5Ffeature_?= =?utf-8?q?615.71.09_=E2=86=92_615.78.08?=
-Date: Mon, 12 Oct 2026 22:59:29 +0000
-Message-ID: <572275.closed.1791845969@nixpkgs.nixlore.dev>
-In-Reply-To: <572275@nixpkgs.nixlore.dev>
-References: <572275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] treewide: transition away from unittestFlagsArray
+Date: Mon, 12 Oct 2026 23:02:53 +0000
+Message-ID: <572090.rc4253091341@nixpkgs.nixlore.dev>
+In-Reply-To: <572090.rc4247335607@nixpkgs.nixlore.dev>
+References: <572090@nixpkgs.nixlore.dev> <572090.rc4247335607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572275
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090#discussion_r4253091341
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/simplefix/default.nix b/pkgs/development/python-modules/simplefix/default.nix
+> @@ -5,31 +5,30 @@
+> [...]
+> +    "--start-directory=test"
+>    ];
+>  
+>    meta = {
+>      description = "Simple FIX Protocol implementation for Python";
+>      homepage = "https://github.com/da4089/simplefix";
+> -    changelog = "https://github.com/da4089/simplefix/releases/tag/v${version}";
+> +    changelog = "https://github.com/da4089/simplefix/releases/tag/${finalAttrs.src.tag}";
+
+It came to me that the `<pkg>.overrideAttrs` interface is not guarenteed to be stable by default.
+I'm not going to block for this, then.
