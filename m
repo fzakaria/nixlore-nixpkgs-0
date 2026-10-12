@@ -1,37 +1,64 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.torchWithXpu: device-link with the actual unwrapped compiler
-Date: Mon, 12 Oct 2026 17:31:34 +0000
-Message-ID: <573288.patch.b26bf3372e66@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.torchWithXpu: disable fortify for SYCL sources
+Date: Mon, 12 Oct 2026 17:31:35 +0000
+Message-ID: <573288.patch.c61d4fa1e35d@nixpkgs.nixlore.dev>
 In-Reply-To: <573288@nixpkgs.nixlore.dev>
 References: <573288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573288/commits/b26bf3372e667007b4a36beb0f3301e764db4f89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573288/commits/c61d4fa1e35d5de67d2fbd7b696644e5b0b5965c
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-intel-llvm is itself cc-wrapped, so ${intel-llvm}/bin/clang++ still adds
--Wl, flags to the -fsycl-link step and fails with "cannot specify -o when
-generating multiple output files". Use intel-llvm.unwrapped instead.
+With _FORTIFY_SOURCE, glibc turns small memcpys in device code (e.g.
+c10::Half bit casts) into __memcpy_chk calls, which can't be resolved on
+the GPU. ocloc then takes hours and tens of GB per GridSampler kernel.
+
+The cc-wrapper re-adds -D_FORTIFY_SOURCE after user flags, so wrap
+dpclang/dpclang++ to drop fortify from NIX_HARDENING_ENABLE (both the
+plain and the salted variable) instead. Non-SYCL sources keep fortify.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_013xdWrVMgnMBQ8UaLQv53RJ
 ---
- pkgs/development/python-modules/torch/source/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/torch/source/default.nix   | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index 9dbf4664322e..a318cf9ac929 100644
+index a318cf9ac929..54e978752763 100644
 --- a/pkgs/development/python-modules/torch/source/default.nix
 +++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -512,7 +512,7 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-     # images uncompressed, ~3.4GB for arl-h alone.)
-     substituteInPlace third_party/torch-xpu-ops/cmake/Modules/FindSYCL.cmake \
-       --replace-fail 'COMMAND ''${CMAKE_SYCL_COMPILER_LAUNCHER} ''${SYCL_EXECUTABLE}' \
--                     'COMMAND ''${CMAKE_SYCL_COMPILER_LAUNCHER} ${intel-llvm}/bin/clang++'
-+                     'COMMAND ''${CMAKE_SYCL_COMPILER_LAUNCHER} ${intel-llvm.unwrapped}/bin/clang++'
+@@ -264,10 +264,29 @@ let
+   # PyTorch's open-source SYCL toolchain support looks for `dpclang`/`dpclang++`.
+   # intel-llvm ships those names, but only as unwrapped binaries; point them at the
+   # cc-wrapped clang so that libc/libstdc++ headers and the SYCL headers are found.
++  # Fortify hardening is disabled for SYCL sources: _FORTIFY_SOURCE turns small
++  # memcpys in device code (e.g. c10::Half bit casts) into __memcpy_chk calls, which
++  # can't be resolved on the GPU and make IGC take hours and tens of GB per kernel.
++  # The cc-wrapper re-adds -D_FORTIFY_SOURCE after user flags, so -U doesn't work.
++  # Filter both variables: the wrapper appends NIX_HARDENING_ENABLE to the salted one.
++  # The host pass (sycl-host-cxx) inherits this, so it's built without fortify too.
++  mkDpclang =
++    name:
++    writeShellScript "dp${name}" ''
++      for var in NIX_HARDENING_ENABLE NIX_HARDENING_ENABLE_${stdenv.cc.suffixSalt}; do
++        [[ -v $var ]] || continue
++        hardening=()
++        for flag in ''${!var}; do
++          [[ $flag == fortify || $flag == fortify3 ]] || hardening+=("$flag")
++        done
++        export "$var=''${hardening[*]}"
++      done
++      exec ${intel-llvm}/bin/${name} "$@"
++    '';
+   dpclang-wrapped = runCommand "dpclang-wrapped" { } ''
+     mkdir -p $out/bin
+-    ln -s ${intel-llvm}/bin/clang $out/bin/dpclang
+-    ln -s ${intel-llvm}/bin/clang++ $out/bin/dpclang++
++    ln -s ${mkDpclang "clang"} $out/bin/dpclang
++    ln -s ${mkDpclang "clang++"} $out/bin/dpclang++
+   '';
  
-     # Build AOT images only, without the spir64 JIT fallback.
-     substituteInPlace third_party/torch-xpu-ops/cmake/BuildFlags.cmake \
+   # Use vendored CK as header only dep if rocmPackages' CK doesn't properly support targets
