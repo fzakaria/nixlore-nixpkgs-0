@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liquidnya" <liquidnya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-boot: add package override config
-Date: Mon, 12 Oct 2026 16:36:17 +0000
-Message-ID: <556141.r5493608654@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2026 16:43:42 +0000
+Message-ID: <556141.c6128580537@nixpkgs.nixlore.dev>
 In-Reply-To: <556141@nixpkgs.nixlore.dev>
 References: <556141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556141#pullrequestreview-5493608654
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556141#issuecomment-6128580537
+X-GitHub-Login: liquidnya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I rebased the PR and changed the example to use `systemdMinimal` and I have tested this change by cherry-picking my commit to nixos-unstable (6510408d147d8c5e6d76043e899e9251756f6a75), re-installing the bootloader and rebooting the system.
