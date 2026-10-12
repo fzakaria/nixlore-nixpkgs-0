@@ -1,10 +1,12 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stalwart_0_16: 0.16.25 -> 0.16.26
-Date: Mon, 12 Oct 2026 22:38:55 +0000
-Message-ID: <573409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stalwart_0_16: 0.16.25 -> 0.16.26
+Date: Mon, 12 Oct 2026 22:38:56 +0000
+Message-ID: <573409.patch.2af624e57790@nixpkgs.nixlore.dev>
+In-Reply-To: <573409@nixpkgs.nixlore.dev>
+References: <573409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573409/commits/2af624e57790c748fb26e29bb45ec942f323dadf
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,39 +17,33 @@ Content-Transfer-Encoding: 8bit
 * diff: https://github.com/stalwartlabs/stalwart/compare/v0.16.25...v0.16.26
 
 Related to: https://github.com/NixOS/nixpkgs/pull/552103#discussion_r4242675037
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573409
-base-commit: d1941f04c4e08b7a3914ba58d3b27cfa275738f2
+ pkgs/by-name/st/stalwart_0_16/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/stalwart_0_16/package.nix b/pkgs/by-name/st/stalwart_0_16/package.nix
+index 8762338145b9..bfb8c24ac2d1 100644
+--- a/pkgs/by-name/st/stalwart_0_16/package.nix
++++ b/pkgs/by-name/st/stalwart_0_16/package.nix
+@@ -51,7 +51,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
+-  version = "0.16.25";
++  version = "0.16.26";
+ 
+   __structuredAttrs = true;
+ 
+@@ -59,10 +59,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "stalwartlabs";
+     repo = "stalwart";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cIghghMc9IpjFt2L6i36BMruqzabShDnDZWX9Bg0Nzs=";
++    hash = "sha256-CJ8XOWojIOD0/xBMDnZq0oS68vd77AEXkbT1nZx7bzY=";
+   };
+ 
+-  cargoHash = "sha256-QKgvkXfU7dpVkqYwUaJdVah+jHOHI8v2OnDTB627wXU=";
++  cargoHash = "sha256-fE4+Dq6SGDA6FVDPO1Zf/Ow2VUALRQlPxGk+iETxqts=";
+ 
+   env = {
+     # https://docs.rs/openssl/latest/openssl/#manual
