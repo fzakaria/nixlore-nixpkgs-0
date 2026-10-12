@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitex: 0.16.3 -> 0.16.4
-Date: Mon, 12 Oct 2026 18:56:29 +0000
-Message-ID: <572428.r5494875912@nixpkgs.nixlore.dev>
-In-Reply-To: <572428@nixpkgs.nixlore.dev>
-References: <572428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mboxshell: 0.9.0 -> 1.0.0
+Date: Mon, 12 Oct 2026 18:57:00 +0000
+Message-ID: <572431.r5494880252@nixpkgs.nixlore.dev>
+In-Reply-To: <572431@nixpkgs.nixlore.dev>
+References: <572431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572428#pullrequestreview-5494875912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572431#pullrequestreview-5494880252
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
