@@ -1,20 +1,25 @@
-From: "alibabashack" <alibabashack@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pdfium: missing PDFiumConfig.cmake since migration from pdfium-binaries
-Date: Mon, 12 Oct 2026 11:22:19 +0000
-Message-ID: <572760.c6123259030@nixpkgs.nixlore.dev>
-In-Reply-To: <572760@nixpkgs.nixlore.dev>
-References: <572760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fceux: 2.6.6-unstable-2026-05-30 -> 2.7.0
+Date: Mon, 12 Oct 2026 11:23:37 +0000
+Message-ID: <572743.rc4247448762@nixpkgs.nixlore.dev>
+In-Reply-To: <572743.patch.a412c1b73c1c@nixpkgs.nixlore.dev>
+References: <572743@nixpkgs.nixlore.dev> <572743.patch.a412c1b73c1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572760#issuecomment-6123259030
-X-GitHub-Login: alibabashack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572743#discussion_r4247448762
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@booxter You are right, the PDFiumConfig.cmake seems to be part of the _pdfium-binaries_ patchset at
-https://github.com/bblanchon/pdfium-binaries/blob/master/patches/PDFiumConfig.cmake
-and is installed during the staging step:
-https://github.com/bblanchon/pdfium-binaries/blob/master/steps/07-stage.sh
+> diff --git a/pkgs/by-name/fc/fceux/package.nix b/pkgs/by-name/fc/fceux/package.nix
+> @@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    meta = {
+>      homepage = "http://www.fceux.com";
+>      description = "Nintendo Entertainment System (NES) Emulator";
+> -    changelog = "https://github.com/TASEmulators/fceux/blob/${finalAttrs.src.rev}/changelog.txt";
+> +    changelog = "https://github.com/TASEmulators/fceux/releases";
 
-I am unsure how nixpkgs usually handles non-upstream packaging additions like this CMake find script. Would it be okay to include this as part of the package? I guess there is no way to upstream this as the chromium team has their own build system and won't have an interest in including CMake related stuff.
+```suggestion
+    changelog = "https://github.com/TASEmulators/fceux/releases/tag/${finalAttrs.src.tag}";
+```
