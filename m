@@ -1,17 +1,32 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlt: 7.40.0 -> 7.42.0
-Date: Mon, 12 Oct 2026 13:37:18 +0000
-Message-ID: <569958.c6125401253@nixpkgs.nixlore.dev>
-In-Reply-To: <569958@nixpkgs.nixlore.dev>
-References: <569958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vllm-tt-plugin: init at 0.1.0-unstable-2026-10-09
+Date: Mon, 12 Oct 2026 13:55:34 +0000
+Message-ID: <569767.rc4248819894@nixpkgs.nixlore.dev>
+In-Reply-To: <569767.rc4239107835@nixpkgs.nixlore.dev>
+References: <569767@nixpkgs.nixlore.dev> <569767.rc4239107835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569958#issuecomment-6125401253
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569767#discussion_r4248819894
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything looks okay from my build and the changelog.
+> diff --git a/pkgs/development/python-modules/ttnn/default.nix b/pkgs/development/python-modules/ttnn/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +  ];
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/${python.sitePackages}/ttnn/runtime
+> +    ln -s ${tt-metal'.sfpi} $out/${python.sitePackages}/ttnn/runtime/sfpi
+> +  '';
+> +
+> +  pythonImportsCheck = [ "ttnn" ];
 
-@NixOS/nixpkgs-merge-bot merge
+Hi,
+
+No need `doCheck = false;`.
+Import is ok.
+
+Best Regards
