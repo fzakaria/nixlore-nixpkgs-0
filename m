@@ -1,122 +1,201 @@
 From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.cle: 9.2.154 -> 10.0.3
-Date: Mon, 12 Oct 2026 09:56:32 +0000
-Message-ID: <573135.patch.b7e3347835e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.angr: 9.2.193 -> 10.0.3, unbreak
+Date: Mon, 12 Oct 2026 09:56:33 +0000
+Message-ID: <573135.patch.0e648073c8ba@nixpkgs.nixlore.dev>
 In-Reply-To: <573135@nixpkgs.nixlore.dev>
 References: <573135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573135/commits/b7e3347835e417e7212426d87911d668dc71c570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573135/commits/0e648073c8ba0e299aefd64f731201730aaf0b3d
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cle/default.nix            | 40 ++++++++++---------
- 1 file changed, 21 insertions(+), 19 deletions(-)
+ .../python-modules/angr/default.nix           | 86 +++++++++++++++----
+ 1 file changed, 68 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index fa07d7d0cd77..7db3764da97d 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -1,32 +1,37 @@
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 97981c960938..78562ff309d0 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -1,103 +1,150 @@
  {
    lib,
+-  stdenv,
+-  ailment,
    archinfo,
-+  arpy,
++  angr-data,
    buildPythonPackage,
-   cart,
+   cachetools,
+   capstone,
++  cargo,
    cffi,
+-  claripy,
+   cle,
+   cppheaderparser,
+   cxxheaderparser,
+   dpkt,
    fetchFromGitHub,
-+  minidump,
-   pefile,
-   pyelftools,
-   pytestCheckHook,
++  fastmcp,
+   gitpython,
++  grpcio-tools,
+   itanium-demangler,
++  keystone-engine,
++  lmdb,
++  msgspec,
+   mulpyplexer,
++  mcp,
+   nampa,
+   networkx,
++  opentelemetry-api,
++  platformdirs,
+   progressbar2,
+   protobuf,
+   psutil,
+   pycparser,
++  pydantic-ai-slim,
+   pyformlang,
+   pydemumble,
++  pypcode,
    pyvex,
-+  pyxbe,
-+  pyxdia,
+   rich,
+   rpyc,
++  rustc,
++  rustPlatform,
++  setuptools-rust,
    setuptools,
    sortedcontainers,
-+  uefi-firmware,
-   nix-update-script,
+   sqlalchemy,
+   sympy,
+   unicorn-angr,
+   unique-log-filter,
++  z3-solver,
  }:
- 
- let
-   # The binaries are following the argr projects release cycle
--  version = "9.2.154";
-+  version = "10.0.3";
- 
-   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
-   binaries = fetchFromGitHub {
-     owner = "angr";
-     repo = "binaries";
-     tag = "v${version}";
--    hash = "sha256-XXJBySIT3ylK1nd3suP2bq4bVSVah/1XhOmkEONbCoY=";
-+    hash = "sha256-dFzB8ioQh9RxIw1+J7NF1LQBRfyuzNvM0gD7Y+ifgUk=";
-   };
- in
+-
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "cle";
-   inherit version;
+   pname = "angr";
+-  version = "9.2.193";
++  version = "10.0.3";
    pyproject = true;
-@@ -34,20 +39,25 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "angr";
-     repo = "cle";
+     repo = "angr";
 -    tag = "v${version}";
--    hash = "sha256-rWbZzm5hWi/C+te8zeQChxqYHO0S795tJ6Znocq9TTs=";
+-    hash = "sha256-7wBfxHWD5FRin8pfKup4izJBQzFN5N5dQZqIto5y83k=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-BCK7UfkLXczr61xWpHcgh5U/6TZ2gtxLnzkGTEZbL20=";
++    hash = "sha256-GBEKPDeqfEx/G+g3CxQNeVWbH8CkyPJEQnpSWaKQNTI=";
    };
  
-   build-system = [ setuptools ];
+-  pythonRelaxDeps = [ "capstone" ];
++  pythonRelaxDeps = true;
+ 
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-rust
++    z3-solver
++  ];
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      ;
++    hash = "sha256-kVDd3sXTyGZPPXg5rFZZqfC3UNqq6AxxHoZdhzMBKyo=";
++  };
  
    dependencies = [
+-    ailment
++    angr-data
      archinfo
-+    arpy
-     cart
+     cachetools
+     capstone
      cffi
-+    minidump
-     pefile
-     pyelftools
+-    claripy
+     cle
+     cppheaderparser
+     cxxheaderparser
+     dpkt
+     gitpython
++    grpcio-tools
+     itanium-demangler
++    lmdb
++    msgspec
+     mulpyplexer
+     nampa
+     networkx
++    platformdirs
+     progressbar2
+     protobuf
+     psutil
+     pycparser
+     pyformlang
+     pydemumble
++    pypcode
      pyvex
-+    pyxbe
-+    pyxdia
+     rich
+     rpyc
      sortedcontainers
-+    uefi-firmware
+     sympy
+     unique-log-filter
++    z3-solver
    ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
-@@ -58,19 +68,11 @@ buildPythonPackage rec {
-     cp -r ${binaries} $HOME/binaries
-   '';
+   optional-dependencies = {
+     angrdb = [ sqlalchemy ];
++    keystone = [ keystone-engine ];
++    telemetry = [ opentelemetry-api ];
++    llm = [
++      pydantic-ai-slim
++      mcp
++      fastmcp
++    ];
+     unicorn = [ unicorn-angr ];
+   };
  
--  disabledTests = [
--    # PPC tests seems to fails
--    "test_ppc_rel24_relocation"
--    "test_ppc_addr16_ha_relocation"
--    "test_ppc_addr16_lo_relocation"
--    "test_plt_full_relro"
--    # Test fails
--    "test_tls_pe_incorrect_tls_data_start"
--    "test_x86"
--    "test_x86_64"
--    # The required parts is not present on Nix
--    "test_remote_file_map"
--  ];
-+  # pythonRelaxDeps is resulting in a sed error
+-  setupPyBuildFlags = lib.optionals stdenv.hostPlatform.isLinux [
+-    "--plat-name"
+-    "linux"
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    setuptools-rust
++    cargo
++    rustc
++    z3-solver
+   ];
+ 
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace-fail '"arpy==1.1.1"' '"arpy"'
++      --replace-fail '"grpcio-tools~=1.80.0"' '"grpcio-tools"' \
++      --replace-fail '"protobuf>=6.31.1,<7"' '"protobuf"' \
++      --replace-fail '"pyvex==10.0.3"' '"pyvex"' \
++      --replace-fail '"z3-solver==5.1.0.0",' ' '
 +  '';
++
+   # Tests have additional requirements, e.g., pypcode and angr binaries
+   # cle is executing the tests with the angr binaries
+   doCheck = false;
  
-   pythonImportsCheck = [ "cle" ];
- 
-@@ -82,4 +84,4 @@ buildPythonPackage rec {
+   pythonImportsCheck = [
+     "angr"
+-    "claripy"
+     "cle"
+     "pyvex"
+     "archinfo"
+@@ -107,6 +154,9 @@ buildPythonPackage rec {
+     description = "Powerful and user-friendly binary analysis platform";
+     homepage = "https://angr.io/";
      license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ fab ];
+-    maintainers = with lib.maintainers; [ fab ];
++    maintainers = with lib.maintainers; [
++      fab
++      letgamer
++    ];
    };
 -}
 +})
