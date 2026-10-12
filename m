@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wgcf: 2.3.0 -> 2.3.1
-Date: Mon, 12 Oct 2026 03:17:27 +0000
-Message-ID: <573054.patch.a278b9841ae8@nixpkgs.nixlore.dev>
-In-Reply-To: <573054@nixpkgs.nixlore.dev>
-References: <573054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 18.9.2 -> 18.10.0
+Date: Mon, 12 Oct 2026 03:20:50 +0000
+Message-ID: <573050.c6117140884@nixpkgs.nixlore.dev>
+In-Reply-To: <573050@nixpkgs.nixlore.dev>
+References: <573050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573054/commits/a278b9841ae88f3279785ef01bf48cb5587b3994
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573050#issuecomment-6117140884
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wg/wgcf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Previously I had been running `nix-shell maintainers/scripts/update.nix --argstr package <package>`, and then opening a pr and triggering a review manually.
 
-diff --git a/pkgs/by-name/wg/wgcf/package.nix b/pkgs/by-name/wg/wgcf/package.nix
-index 2cd96a6a7bb8..0fa40fcabd1a 100644
---- a/pkgs/by-name/wg/wgcf/package.nix
-+++ b/pkgs/by-name/wg/wgcf/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "wgcf";
--  version = "2.3.0";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "ViRb3";
-     repo = "wgcf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zBU34dKCmXCo7e5Xsl7pDX0XsRIt9rmGWXRa46A2/2E=";
-+    hash = "sha256-NfdVtfZ9W3RTTRX72w7xbhl55QTW/U205wfuFE1OifE=";
-   };
- 
-   subPackages = ".";
- 
--  vendorHash = "sha256-tQlQrad4YsbwkegxxoKw0YAg4qDS2SxW+KenLF3FyHc=";
-+  vendorHash = "sha256-B8D/G2oxBlCcAxt0L38Z7s3YxC3sXRdSzoobGN2m+jk=";
- 
-   meta = {
-     description = "Cross-platform, unofficial CLI for Cloudflare Warp";
+Lol this does look like a llm though XD;
+
+Also the rate of updates with omp is kinda concerning ngl. I find it kind of annoying to have it prompt me to update three times a day. Need to figure out how to disable that
