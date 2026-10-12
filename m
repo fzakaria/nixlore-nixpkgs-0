@@ -1,46 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2026-10-06 -> 0-unstable-2026-10-14
-Date: Mon, 12 Oct 2026 15:03:06 +0000
-Message-ID: <573198.c6126899559@nixpkgs.nixlore.dev>
-In-Reply-To: <573198@nixpkgs.nixlore.dev>
-References: <573198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hibpwned: fix license
+Date: Mon, 12 Oct 2026 15:05:39 +0000
+Message-ID: <573240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573198#issuecomment-6126899559
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573240
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+https://github.com/plasticuproject/hibpwned/blob/1.3.9/pyproject.toml
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+Related to https://github.com/NixOS/nixpkgs/issues/564638
 
-Command: `nixpkgs-review pr 573198`
-Commit: [`fdf3c0baae8d8f4d2ca28b403686c76055a41c07`](https://github.com/NixOS/nixpkgs/commit/fdf3c0baae8d8f4d2ca28b403686c76055a41c07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fdf3c0baae8d8f4d2ca28b403686c76055a41c07..pull/573198/head))
-Merge: [`3a481716b47ffae2e7846ce9079f25992c1ce5b1`](https://github.com/NixOS/nixpkgs/commit/3a481716b47ffae2e7846ce9079f25992c1ce5b1)
+## Things done
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/38256191528/attempts/1
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ladybird
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ladybird
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- ladybird
+GitHub: https://github.com/NixOS/nixpkgs/pull/573240
+base-commit: 4140aa8c795cd2c144928e6fb4e6d182cae78b37
