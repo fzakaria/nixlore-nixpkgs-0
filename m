@@ -1,26 +1,27 @@
-From: "xscriptor" <xscriptor@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfetch: init at 1.0.1
-Date: Mon, 12 Oct 2026 11:15:11 +0000
-Message-ID: <566894.c6123151835@nixpkgs.nixlore.dev>
-In-Reply-To: <566894@nixpkgs.nixlore.dev>
-References: <566894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7zz: speculatively try unpacking any file
+Date: Mon, 12 Oct 2026 14:28:21 +0000
+Message-ID: <566897.rc4249134517@nixpkgs.nixlore.dev>
+In-Reply-To: <566897.rc4243694639@nixpkgs.nixlore.dev>
+References: <566897@nixpkgs.nixlore.dev> <566897.rc4243694639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566894#issuecomment-6123151835
-X-GitHub-Login: xscriptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566897#discussion_r4249134517
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient Thanks for the review! I've pushed a fix-up commit:
+> diff --git a/pkgs/by-name/_7/_7zz/setup-hook.sh b/pkgs/by-name/_7/_7zz/setup-hook.sh
+> @@ -1,5 +1,17 @@
+> [...]
+> +    # the build directory
+> +    return 1;
+> +  fi
+> +  # Disble stdout, progress, and error messages
+> +  # yes to all
+> +  # ignore NTFS streams
+> +  # extract to symlinks rather than hardlinks
+> +  7zz x -bso0 -bsp0 -bse0 -y -sns- -snld "$curSrc"
 
-- Switched to the `finalAttrs` pattern and used `tag = "v${finalAttrs.version}"` for `fetchFromGitHub` (the tag and the `rev` tarball are byte-identical, so the hash is unchanged).
-- Dropped the leading "A" from the `description`.
-- Computed the real `src` and `cargoHash` values — both previous hashes were wrong/stale, which is why every build failed.
-- Removed `sourceRoot`: the crate moved to the repository root, so `"${src.name}/xfetch"` pointed to a directory that doesn't exist in the `v1.0.0` tarball and the build would `cd` into it and fail.
-- Added a `passthru.tests.version` smoke test so the binary is exercised on all platforms.
-- Filled in the PR template.
-
-Built and smoke-tested on x86_64-linux (`xfetch --version`; full test suite: 218 unit + 6 e2e tests passed). Could you take another look?
-
-> AI disclosure: this commit and comment were produced with the assistance of OpenCode v2.0.26 running DeepSeek V4.1 Flash, under my review.
+7zip is pretty chatty, and unpackers generally are silent. It should fail silently if for example it is added to the closure, but not for unpackPhase.
