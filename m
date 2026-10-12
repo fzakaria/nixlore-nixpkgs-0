@@ -1,40 +1,31 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/61] nixos/virtualbox: Disable tests
-Date: Mon, 12 Oct 2026 01:05:14 +0000
-Message-ID: <573038.patch.01c40409d39c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/61] nixos/rauc: Disable tests
+Date: Mon, 12 Oct 2026 01:05:15 +0000
+Message-ID: <573038.patch.5dc1c542d646@nixpkgs.nixlore.dev>
 In-Reply-To: <573038@nixpkgs.nixlore.dev>
 References: <573038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573038/commits/01c40409d39c74af57648735db265baa14b444ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573038/commits/5dc1c542d64630277c251dc8bed53f75b9b97cd2
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/512148#issuecomment-4349181402
 ---
- nixos/tests/virtualbox.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/tests/rauc.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/virtualbox.nix b/nixos/tests/virtualbox.nix
-index ad82fb2da7f4..3183d7cabf31 100644
---- a/nixos/tests/virtualbox.nix
-+++ b/nixos/tests/virtualbox.nix
-@@ -77,8 +77,6 @@ let
+diff --git a/nixos/tests/rauc.nix b/nixos/tests/rauc.nix
+index b5db80d2d29a..545b3d0b7a04 100644
+--- a/nixos/tests/rauc.nix
++++ b/nixos/tests/rauc.nix
+@@ -3,6 +3,8 @@
+ {
+   name = "rauc";
  
-       virtualisation.virtualbox.guest.enable = true;
- 
--      boot.initrd.systemd.enable = false;
--
-       boot.initrd.kernelModules = [
-         "af_packet"
-         "vboxsf"
-@@ -462,6 +460,7 @@ let
- 
-       meta = with pkgs.lib.maintainers; {
-         maintainers = [ aszlig ];
-+        broken = builtins.trace "This test depends on the removed scripted stage 1." true;
-       };
-     };
- 
++  meta.broken = builtins.trace "This test depends on the removed scripted stage 1." true;
++
+   nodes.machine =
+     {
+       pkgs,
