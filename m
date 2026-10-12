@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yb: 0.4.2 -> 0.5.2
-Date: Mon, 12 Oct 2026 16:30:11 +0000
-Message-ID: <572336.rc4250253610@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2026 18:40:26 +0000
+Message-ID: <572336.rc4251261848@nixpkgs.nixlore.dev>
 In-Reply-To: <572336.rc4248559339@nixpkgs.nixlore.dev>
 References: <572336@nixpkgs.nixlore.dev> <572336.rc4248559339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572336#discussion_r4250253610
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572336#discussion_r4251261848
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    changelog = "https://github.com/douzebis/yb/releases/tag/v${finalAttrs.version}";
 > +    changelog = "https://github.com/douzebis/yb/blob/v${finalAttrs.version}/CHANGELOG.md";
 
-In this case `finalAttrs.src.rev` is better as it works even if the user overrides `src`.
+Yes, I'll apply `finalAttrs.src.rev`, thanks.
