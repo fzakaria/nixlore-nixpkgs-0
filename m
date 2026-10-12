@@ -1,32 +1,37 @@
-From: "AlexAntonik" <antonikavv@gmail.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] splash: fix license
-Date: Mon, 12 Oct 2026 18:35:25 +0000
-Message-ID: <573307.patch.4272aeed905e@nixpkgs.nixlore.dev>
-In-Reply-To: <573307@nixpkgs.nixlore.dev>
-References: <573307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 1.10.1 -> 1.11.0
+Date: Mon, 12 Oct 2026 18:37:18 +0000
+Message-ID: <573299.c6130342287@nixpkgs.nixlore.dev>
+In-Reply-To: <573299@nixpkgs.nixlore.dev>
+References: <573299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573307/commits/4272aeed905ec37d6b03b06ded3c822dfdbc9a27
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573299#issuecomment-6130342287
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: AlexAntonik <antonikavv@gmail.com>
----
- pkgs/by-name/sp/splash/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/splash/package.nix b/pkgs/by-name/sp/splash/package.nix
-index 13687bb9624d..bc6b8637cb67 100644
---- a/pkgs/by-name/sp/splash/package.nix
-+++ b/pkgs/by-name/sp/splash/package.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Interactive visualisation and plotting tool using kernel interpolation, mainly used for Smoothed Particle Hydrodynamics simulations";
-     inherit (finalAttrs.src.meta) homepage;
--    license = lib.licenses.lgpl3Plus;
-+    license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [ doronbehar ];
-     platforms = lib.platforms.all;
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573299`
+Commit: [`65f27e0c6fb397f1e6697e289cebb931221c5efa`](https://github.com/NixOS/nixpkgs/commit/65f27e0c6fb397f1e6697e289cebb931221c5efa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65f27e0c6fb397f1e6697e289cebb931221c5efa..pull/573299/head))
+Merge: [`609a6a1e0b00e67232e2ff6770a52d84a4f3d4c8`](https://github.com/NixOS/nixpkgs/commit/609a6a1e0b00e67232e2ff6770a52d84a4f3d4c8)
+
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/38291656376/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- outline
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- outline
