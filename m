@@ -1,165 +1,102 @@
 From: "yvnth" <yashupress@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] somewm: init at 2.0.1
-Date: Mon, 12 Oct 2026 07:23:59 +0000
-Message-ID: <573086.patch.feee2486dc03@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/somewm: init module
+Date: Mon, 12 Oct 2026 07:24:00 +0000
+Message-ID: <573086.patch.cc7066e95b96@nixpkgs.nixlore.dev>
 In-Reply-To: <573086@nixpkgs.nixlore.dev>
 References: <573086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573086/commits/feee2486dc038b9d0d40be91c5b508716aa4d879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573086/commits/cc7066e95b96eae0418a553d5ceeba47322e3c2e
 X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/somewm/package.nix | 140 +++++++++++++++++++++++++++++
- 1 file changed, 140 insertions(+)
- create mode 100644 pkgs/by-name/so/somewm/package.nix
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/wayland/somewm.nix     | 50 +++++++++++++++++++
+ 3 files changed, 53 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/somewm.nix
 
-diff --git a/pkgs/by-name/so/somewm/package.nix b/pkgs/by-name/so/somewm/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 42ae0a200831..3492be2c06fa 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -152,6 +152,8 @@
+ 
+ - [Umbriel](https://docs.noctalia.dev/umbriel/), a Wayland compositor built on wlroots and SceneFX. Available as [programs.umbriel](#opt-programs.umbriel.enable).
+ 
++- [somewm](https://somewm.org), a Wayland compositor with an AwesomeWM-compatible Lua API, built on wlroots. Available as [programs.somewm](#opt-programs.somewm.enable).
++
+ - [Rundeck](https://www.rundeck.com), Self-Service Operations [services.rundeck](#opt-services.rundeck.enable).
+ 
+ - [yet-another-cloudwatch-exporter](https://github.com/prometheus-community/yet-another-cloudwatch-exporter), a Prometheus exporter for AWS CloudWatch metrics. Available as [services.prometheus.exporters.yace](#opt-services.prometheus.exporters.yace.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index fbd0c931627a..8f52e326256a 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -376,6 +376,7 @@
+   ./programs/wayland/noctalia.nix
+   ./programs/wayland/pinnacle.nix
+   ./programs/wayland/river.nix
++  ./programs/wayland/somewm.nix
+   ./programs/wayland/sway.nix
+   ./programs/wayland/umbriel.nix
+   ./programs/wayland/uwsm.nix
+diff --git a/nixos/modules/programs/wayland/somewm.nix b/nixos/modules/programs/wayland/somewm.nix
 new file mode 100644
-index 000000000000..5d927b587184
+index 000000000000..5f5667aa2fd5
 --- /dev/null
-+++ b/pkgs/by-name/so/somewm/package.nix
-@@ -0,0 +1,140 @@
++++ b/nixos/modules/programs/wayland/somewm.nix
+@@ -0,0 +1,50 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  cairo,
-+  coreutils,
-+  dbus,
-+  gdk-pixbuf,
-+  glib,
-+  gobject-introspection,
-+  gtk3,
-+  harfbuzz,
-+  libdrm,
-+  libinput,
-+  librsvg,
-+  libxcb,
-+  libxcb-util,
-+  libxcb-wm,
-+  libxkbcommon,
-+  luajit,
-+  makeWrapper,
-+  meson,
-+  ninja,
-+  pam,
-+  pango,
-+  pkg-config,
-+  wayland,
-+  wayland-protocols,
-+  wayland-scanner,
-+  wlroots_0_20,
-+  wrapGAppsHook3,
-+  xwayland,
-+  extraGIPackages ? [ ],
-+  extraLuaPackages ? (_: [ ]),
++  pkgs,
++  ...
 +}:
++
 +let
-+  luaEnv = luajit.withPackages (
-+    ps:
-+    with ps;
-+    [
-+      lgi
-+      ldbus
-+    ]
-+    ++ (extraLuaPackages ps)
-+  );
++  cfg = config.programs.somewm;
 +in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "somewm";
-+  version = "2.0.1";
++{
++  options.programs.somewm = {
++    enable = lib.mkEnableOption "somewm, an AwesomeWM-compatible Wayland compositor";
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "trip-zip";
-+    repo = "somewm";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-E1992ZcMchbvwrcm5O7DNPYEoL7tugTxM8NSqQO5zPY=";
++    package = lib.mkPackageOption pkgs "somewm" {
++      example = "pkgs.somewm.override { extraLuaPackages = ps: [ ps.luafilesystem ]; }";
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    makeWrapper
-+    meson
-+    ninja
-+    pkg-config
-+    wayland-scanner
-+    wrapGAppsHook3
-+  ];
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        environment.systemPackages = [ cfg.package ];
 +
-+  buildInputs = [
-+    cairo
-+    dbus
-+    gdk-pixbuf
-+    glib
-+    gtk3
-+    harfbuzz
-+    libdrm
-+    libinput
-+    librsvg
-+    libxcb
-+    libxcb-util
-+    libxcb-wm
-+    libxkbcommon
-+    luajit
-+    luaEnv
-+    pam
-+    pango
-+    wayland
-+    wayland-protocols
-+    wlroots_0_20
-+    xwayland
-+  ];
++        services = {
++          displayManager.sessionPackages = [ cfg.package ];
++          gnome.gnome-keyring.enable = lib.mkDefault true;
++        };
 +
-+  mesonFlags = [
-+    (lib.mesonEnable "systemd" false)
-+  ];
++        xdg.portal = {
++          enable = lib.mkDefault true;
 +
-+  dontWrapGApps = true;
++          config.somewm = {
++            default = [
++              "gtk"
++            ];
++            "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
++            "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
++            "org.freedesktop.impl.portal.ScreenShot" = [ "wlr" ];
++            "org.freedesktop.impl.portal.Inhibit" = [ "gtk" ];
++          };
++        };
++      }
 +
-+  postFixup =
-+    let
-+      giPackages = [
-+        gdk-pixbuf
-+        glib.out
-+        gobject-introspection
-+        gtk3.out
-+        harfbuzz.out
-+        librsvg.out
-+        pango.out
-+      ]
-+      ++ extraGIPackages;
-+      giTypelibPath = lib.makeSearchPath "lib/girepository-1.0" giPackages;
-+      importEnvironment = "${lib.getExe' dbus "dbus-update-activation-environment"} --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=somewm; exec ${lib.getExe' coreutils "cat"} > /dev/null";
-+    in
-+    ''
-+      wrapProgram $out/bin/somewm \
-+        "''${gappsWrapperArgs[@]}" \
-+        --add-flag -s \
-+        --add-flag ${lib.escapeShellArg importEnvironment} \
-+        --prefix GI_TYPELIB_PATH : "${giTypelibPath}" \
-+        --prefix LUA_PATH : "${luaEnv}/share/lua/${luaEnv.luaversion}/?.lua;${luaEnv}/share/lua/${luaEnv.luaversion}/?/init.lua" \
-+        --prefix LUA_CPATH : "${luaEnv}/lib/lua/${luaEnv.luaversion}/?.so"
-+    '';
++      (import ./wayland-session.nix { inherit lib pkgs; })
++    ]
++  );
 +
-+  passthru = {
-+    providedSessions = [ "somewm" ];
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Wayland compositor with an AwesomeWM-compatible Lua API";
-+    homepage = "https://somewm.org";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ yvnth ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "somewm";
-+  };
-+})
++  meta.maintainers = with lib.maintainers; [ yvnth ];
++}
