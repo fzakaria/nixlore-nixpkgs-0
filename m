@@ -1,79 +1,58 @@
 From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.ailment: drop
-Date: Mon, 12 Oct 2026 09:56:27 +0000
-Message-ID: <573135.patch.2bf8f9bc691e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.archinfo: 9.2.154 -> 10.0.3
+Date: Mon, 12 Oct 2026 09:56:28 +0000
+Message-ID: <573135.patch.a87e8de80acb@nixpkgs.nixlore.dev>
 In-Reply-To: <573135@nixpkgs.nixlore.dev>
 References: <573135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573135/commits/2bf8f9bc691edec581a6601b74837a3302ef47a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573135/commits/a87e8de80acb03ad479592c238d19bc6c7e9607a
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ailment/default.nix        | 40 -------------------
- pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 42 deletions(-)
- delete mode 100644 pkgs/development/python-modules/ailment/default.nix
+ .../python-modules/archinfo/default.nix            | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
-deleted file mode 100644
-index 1163d72f6f5e..000000000000
---- a/pkgs/development/python-modules/ailment/default.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  pyvex,
--  setuptools,
--  typing-extensions,
--}:
--
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index 6a047838ef0b..7db2e83f11d7 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -1,25 +1,21 @@
+ {
+   lib,
+-  backports-strenum,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+ }:
+ 
 -buildPythonPackage rec {
--  pname = "ailment";
--  version = "9.2.158";
--  pyproject = true;
++buildPythonPackage (finalAttrs: {
+   pname = "archinfo";
+-  version = "9.2.154";
++  version = "10.0.3";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.12";
 -
--  src = fetchFromGitHub {
--    owner = "angr";
--    repo = "ailment";
+   src = fetchFromGitHub {
+     owner = "angr";
+     repo = "archinfo";
 -    tag = "v${version}";
--    hash = "sha256-WnDtJaEpka6IhYOfOb2DZY0Hd8ghIn8mY5AuF/JktLg=";
--  };
--
--  build-system = [ setuptools ];
--
--  dependencies = [
--    pyvex
--    typing-extensions
--  ];
--
--  # Tests depend on angr (possibly a circular dependency)
--  doCheck = false;
--
--  pythonImportsCheck = [ "ailment" ];
--
--  meta = {
--    description = "Angr Intermediate Language";
--    homepage = "https://github.com/angr/ailment";
--    license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ fab ];
--  };
+-    hash = "sha256-Vks7Rjd8x2zeHnJPs0laH56S4b8pnR1cK82SpK+XOgE=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-YQngKafRCnz0oaGKKruA+VY2k1A/P3g8ouOyiZWvkGs=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -34,4 +30,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ fab ];
+   };
 -}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aa0726fd3d55..557ffde69fb4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -174,8 +174,6 @@ self: super: with self; {
- 
-   aigpy = callPackage ../development/python-modules/aigpy { };
- 
--  ailment = callPackage ../development/python-modules/ailment { };
--
-   aio-geojson-client = callPackage ../development/python-modules/aio-geojson-client { };
- 
-   aio-geojson-generic-client =
++})
