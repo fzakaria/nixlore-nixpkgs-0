@@ -1,15 +1,15 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quartus-prime-lite: fix downloads with new baseURL and UA
-Date: Mon, 12 Oct 2026 18:32:17 +0000
-Message-ID: <571297.c6130254504@nixpkgs.nixlore.dev>
-In-Reply-To: <571297@nixpkgs.nixlore.dev>
-References: <571297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixodbcDrivers.sqlite: fix install phase
+Date: Mon, 12 Oct 2026 19:16:16 +0000
+Message-ID: <571224.merged.1791832576@nixpkgs.nixlore.dev>
+In-Reply-To: <571224@nixpkgs.nixlore.dev>
+References: <571224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571297#issuecomment-6130254504
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571224
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mop-u :goat:
+Merged into staging as f7d3a77892aabd9dd9c9f4dcfa83b097369fb006.
