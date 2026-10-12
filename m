@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_mcpelauncher-client_1.7.6-qt6_=E2=86=92_1.8?= =?utf-8?q?.4-qt6?=
-Date: Sun, 11 Oct 2026 23:43:42 +0000
-Message-ID: <564995.closed.1791762222@nixpkgs.nixlore.dev>
-In-Reply-To: <564995@nixpkgs.nixlore.dev>
-References: <564995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomuks-desktop: add support for aarch64-darwin
+Date: Mon, 12 Oct 2026 00:40:45 +0000
+Message-ID: <564757.merged.1791765645@nixpkgs.nixlore.dev>
+In-Reply-To: <564757@nixpkgs.nixlore.dev>
+References: <564757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564995
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564757
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 90ad745865b745f11b2bcc39daea22b31c8c0652.
