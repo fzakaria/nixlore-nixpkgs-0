@@ -1,21 +1,33 @@
-From: "vinnyduke" <vinnyduke@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: go-mockery
-Date: Mon, 12 Oct 2026 21:16:43 +0000
-Message-ID: <572848.c6132755016@nixpkgs.nixlore.dev>
-In-Reply-To: <572848@nixpkgs.nixlore.dev>
-References: <572848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] craft-fonts: init at 0.1.0
+Date: Mon, 12 Oct 2026 21:17:22 +0000
+Message-ID: <572622.r5496028566@nixpkgs.nixlore.dev>
+In-Reply-To: <572622@nixpkgs.nixlore.dev>
+References: <572622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572848#issuecomment-6132755016
-X-GitHub-Login: vinnyduke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572622#pullrequestreview-5496028566
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still reproduces on unstable tip `7fd4004` (2026-10-11), so the closure looks premature.
+Changes requested.
 
-Repro: `nix build` sesh from that rev fails on the same derivation (`go-mockery-3.8.0`), same error in `checkPhase` (`task test.ci` → `mocks.generate`):
+Good catch on including the ofl licence, but upstream does also have Apache 2 and MIT licenses.
 
-> could not import strings (… cannot decode "strings", export data version 5 is greater than maximum supported version 4)
+So it should be:
 
-i.e. mockery's vendored `x/tools` still can't read the new Go export data. Happy to retest on the next tip.
+```nix
+license =
+      with lib.licenses;
+      AND [
+        (OR [
+          mit
+          asl20
+        ])
+        ofl
+      ];
+```
+
+(A quick search in upstream did not reveal any references to cc0 or publicDomain, which is also referenced for example in wordcraft)
