@@ -1,19 +1,30 @@
-From: "avlnoir" <avlnoir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-bilibili-stream: init at 2.1.5
-Date: Mon, 12 Oct 2026 01:08:24 +0000
-Message-ID: <572912.c6115959625@nixpkgs.nixlore.dev>
-In-Reply-To: <572912@nixpkgs.nixlore.dev>
-References: <572912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: 4.76.0 -> 4.76.1
+Date: Mon, 12 Oct 2026 01:11:06 +0000
+Message-ID: <572970.c6115983002@nixpkgs.nixlore.dev>
+In-Reply-To: <572970@nixpkgs.nixlore.dev>
+References: <572970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572912#issuecomment-6115959625
-X-GitHub-Login: avlnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572970#issuecomment-6115983002
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm... Looks like we might have some problems here...
+@pineapplehunter wants to merge this PR.
 
-The PR itself seems technically fine to me, but I'm not sure how our AI policy applies here. The account trying to become a maintainer is automated, with @Kihara777 as the responsible human.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pineapplehunter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: pineapplehunter is a maintainer of all touched packages on the master branch.
 
-Maybe I could get your thoughts on this? @K900 @roberth :)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
