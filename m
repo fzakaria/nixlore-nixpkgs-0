@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 7.2.9 -> 7.2.10
-Date: Mon, 12 Oct 2026 09:29:09 +0000
-Message-ID: <573102.merged.1791797349@nixpkgs.nixlore.dev>
-In-Reply-To: <573102@nixpkgs.nixlore.dev>
-References: <573102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] linux_zen: 7.2.9 -> 7.2.10
+Date: Mon, 12 Oct 2026 09:29:29 +0000
+Message-ID: <573127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573102
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573127
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 757a3fccf759314536534be4e1aa2967d1070dbc.
+Bot-based backport to `release-26.05`, triggered by a label in #573102.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573127
+base-commit: 6a7c159559d7767b0abd25a3a2c1b3314db57ac9
