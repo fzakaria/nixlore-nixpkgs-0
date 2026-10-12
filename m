@@ -1,51 +1,63 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: update license metadata section with modern practices
-Date: Mon, 12 Oct 2026 19:42:43 +0000
-Message-ID: <573331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: update license metadata section with modern practices
+Date: Mon, 12 Oct 2026 19:42:44 +0000
+Message-ID: <573331.patch.c720148d60fc@nixpkgs.nixlore.dev>
+In-Reply-To: <573331@nixpkgs.nixlore.dev>
+References: <573331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573331/commits/c720148d60fce5aae1df47292564cd5f664decc6
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The existing documentation is [eleven!](https://github.com/NixOS/nixpkgs/commit/c45b5aba92cc6b7d7e3602335c97a084f2ed0144) years old and quite outdated compared to modern practice. This PR updates it, gives explicit examples using the newer compound licenses, and trims some old now-irrelevant information. In particular, the string-formatted licenses were recommended against even at the time and now have very few (if any?) uses in tree, so cut them from the manual entirely.
-
-I do wonder whether an example like `with lib.licenses; [ (OR [ mit asl20 ]) gpl3Plus ]` would be warranted, but I thought that it could already be inferred from the existing examples, and that explaining it would be excessively long. But I'm not very firm on this, if others think it would be useful then I'll include it.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573331
-base-commit: 6128bb8c13286580c9d1970af3efe26ca4e9bbda
+ doc/stdenv/meta.chapter.md | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index 09f621356f11..f11ee16a5151 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -77,15 +77,20 @@ A link or a list of links to the location of Changelog for a package. A link may
+ 
+ ### `license` {#var-meta-license}
+ 
+-The license, or licenses, for the package. One from the attribute set defined in [`nixpkgs/lib/licenses/licenses.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix). At this moment using both a list of licenses and a single license is valid. If the license field is in the form of a list representation, then it means that parts of the package are licensed differently. Each license should preferably be referenced by their attribute. The non-list attribute value can also be a space delimited string representation of the contained attribute `shortNames` or `spdxIds`. The following are all valid examples:
++The license, or licenses, for the package.
++The following are all valid examples:
+ 
+-- Single license referenced by attribute (preferred) `lib.licenses.gpl3Only`.
+-- Single license referenced by its attribute shortName (frowned upon) `"gpl3Only"`.
+-- Single license referenced by its attribute spdxId (frowned upon) `"GPL-3.0-only"`.
+-- Multiple licenses referenced by attribute (preferred) `with lib.licenses; [ asl20 free ofl ]`.
+-- Multiple licenses referenced as a space delimited string of attribute shortNames (frowned upon) `"asl20 free ofl"`.
++- Single license covering the entire package: `lib.licenses.gpl3Only`.
++- Multiple licenses covering the same part of a package, where users can select which to use: `with lib.licenses; OR [ mit asl20 ]`.
++- Multiple licenses covering a package, where users are bound by the obligations of all: `with lib.licenses; AND [ bsd3 cc0 ]`.
++  - This applies when the package directly incorporates code under another license.
+ 
+-For details, see [Licenses](#sec-meta-license).
++These compound licenses may also be combined within each other: `with lib.licenses; AND [ (OR [ mit asl20 ]) gpl3Plus ]`.
++
++The list of valid licenses is defined in [`nixpkgs/lib/licenses/licenses.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix).
++See [Licenses](#sec-meta-license) for additional generic values.
++Custom licenses may be specified directly in the `license` field, using the `lib.licenses.mkLicense` function.
++This should only be done when the license doesn't have an SPDX identifier and is unlikely to be useful for other packages.
+ 
+ ### `sourceProvenance` {#var-meta-sourceProvenance}
+ 
+@@ -220,9 +225,9 @@ If this list is not empty, the package is marked as "insecure", meaning that it
+ 
+ ## Licenses {#sec-meta-license}
+ 
+-The `meta.license` attribute should preferably contain a value from `lib.licenses` defined in [`nixpkgs/lib/licenses/licenses.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix), or in-place license description of the same format if the license is unlikely to be useful in another expression.
+-
+-Although it’s typically better to indicate the specific license, a few generic options are available:
++When available, use a value from `lib.licenses` defined in [`nixpkgs/lib/licenses/licenses.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix).
++Otherwise, a custom license can be defined using `lib.licenses.mkLicense`.
++These generic options are also available:
+ 
+ ### `lib.licenses.free`, `"free"` {#lib.licenses.free-free}
+ 
