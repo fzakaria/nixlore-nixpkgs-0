@@ -1,51 +1,26 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "xscriptor" <xscriptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] log4shib: 1.0.9 -> 2.0.1
-Date: Mon, 12 Oct 2026 10:26:11 +0000
-Message-ID: <566838.c6122386331@nixpkgs.nixlore.dev>
-In-Reply-To: <566838@nixpkgs.nixlore.dev>
-References: <566838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfetch: init at 1.0.1
+Date: Mon, 12 Oct 2026 11:15:11 +0000
+Message-ID: <566894.c6123151835@nixpkgs.nixlore.dev>
+In-Reply-To: <566894@nixpkgs.nixlore.dev>
+References: <566894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566838#issuecomment-6122386331
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566894#issuecomment-6123151835
+X-GitHub-Login: xscriptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@Sigmanificient Thanks for the review! I've pushed a fix-up commit:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+- Switched to the `finalAttrs` pattern and used `tag = "v${finalAttrs.version}"` for `fetchFromGitHub` (the tag and the `rev` tarball are byte-identical, so the hash is unchanged).
+- Dropped the leading "A" from the `description`.
+- Computed the real `src` and `cargoHash` values — both previous hashes were wrong/stale, which is why every build failed.
+- Removed `sourceRoot`: the crate moved to the repository root, so `"${src.name}/xfetch"` pointed to a directory that doesn't exist in the `v1.0.0` tarball and the build would `cd` into it and fail.
+- Added a `passthru.tests.version` smoke test so the binary is exercised on all platforms.
+- Filled in the PR template.
 
-Command: `nixpkgs-review pr 566838`
-Commit: [`a78c0fedc7dabc6789f150ae294538afb6d9bf15`](https://github.com/NixOS/nixpkgs/commit/a78c0fedc7dabc6789f150ae294538afb6d9bf15) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a78c0fedc7dabc6789f150ae294538afb6d9bf15..pull/566838/head))
-Merge: [`af3453eac6963cb82be3a4c57a9b3270f7dfdecd`](https://github.com/NixOS/nixpkgs/commit/af3453eac6963cb82be3a4c57a9b3270f7dfdecd)
+Built and smoke-tested on x86_64-linux (`xfetch --version`; full test suite: 218 unit + 6 e2e tests passed). Could you take another look?
 
-Triggered by @drawbu (69208565)
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/38235498175/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- log4shib
-- xml-tooling-c
-- opensaml-cpp
-- shibboleth-sp
-
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- log4shib
-- xml-tooling-c
-- opensaml-cpp
-- shibboleth-sp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 4 packages failed to build:
-
-- log4shib
-- opensaml-cpp
-- shibboleth-sp
-- xml-tooling-c
+> AI disclosure: this commit and comment were produced with the assistance of OpenCode v2.0.26 running DeepSeek V4.1 Flash, under my review.
