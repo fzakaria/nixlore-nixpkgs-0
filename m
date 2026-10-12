@@ -1,19 +1,27 @@
-From: "jgopel" <jgopel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins: fix update script writing wrong zipHash
-Date: Mon, 12 Oct 2026 14:53:23 +0000
-Message-ID: <572162.c6126725476@nixpkgs.nixlore.dev>
-In-Reply-To: <572162@nixpkgs.nixlore.dev>
-References: <572162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yb: 0.4.2 -> 0.5.2
+Date: Mon, 12 Oct 2026 16:30:11 +0000
+Message-ID: <572336.rc4250253610@nixpkgs.nixlore.dev>
+In-Reply-To: <572336.rc4248559339@nixpkgs.nixlore.dev>
+References: <572336@nixpkgs.nixlore.dev> <572336.rc4248559339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572162#issuecomment-6126725476
-X-GitHub-Login: jgopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572336#discussion_r4250253610
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok great - I opened a separate PR with the immediate fix at https://github.com/NixOS/nixpkgs/pull/573224.
+> diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
+> @@ -78,81 +76,50 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +      never leaves the YubiKey) and AES-256-GCM, and signed. Includes a
+> +      guided setup (yb format), a health report of the YubiKey and the store
+> +      (yb fsck), management key rotation, glob-pattern blob selection, and
+> +      shell completions for bash, zsh, and fish.
+>      '';
+>      homepage = "https://github.com/douzebis/yb";
+> -    changelog = "https://github.com/douzebis/yb/releases/tag/v${finalAttrs.version}";
+> +    changelog = "https://github.com/douzebis/yb/blob/v${finalAttrs.version}/CHANGELOG.md";
 
-I fell down the rabbit hole on the infrastructure here over the weekend trying to come up with a proposal for how to fix this more comprehensively, and I've reached a point where I'm not sure I understand the initial suggestion. I think what you were saying in your initial suggestion is that Ryan should run, open a PR with the result, and then a failure in the CI on that PR should indicate that the update script is broken. I believe this approach is impossible because I believe that Ryan won't open a PR for anything that doesn't build.
-
-I'm sure I've misunderstood or overlooked something here - I'm not trying to disagree with your suggestion, but rather to explain how I'm reaching my conclusion so that you can provide some additional guidance on what it is that you'd like to see out of an improvement here.
+In this case `finalAttrs.src.rev` is better as it works even if the user overrides `src`.
