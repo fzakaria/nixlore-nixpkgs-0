@@ -1,24 +1,51 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.graphite-web:_1.1.10-unstable-2?= =?utf-8?q?025-02-24_->_1.1.10-un=E2=80=A6?=
-Date: Tue, 13 Oct 2026 20:24:01 +0000
-Message-ID: <572826.rc4263624679@nixpkgs.nixlore.dev>
-In-Reply-To: <572826.rc4263005162@nixpkgs.nixlore.dev>
-References: <572826@nixpkgs.nixlore.dev> <572826.rc4263005162@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 20:33:49 +0000
+Message-ID: <572826.c6154650296@nixpkgs.nixlore.dev>
+In-Reply-To: <572826@nixpkgs.nixlore.dev>
+References: <572826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572826#discussion_r4263624679
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572826#issuecomment-6154650296
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/graphite-web/default.nix b/pkgs/development/python-modules/graphite-web/default.nix
-> @@ -31,16 +32,20 @@
->  
->  buildPythonPackage {
->    pname = "graphite-web";
-> -  version = "1.1.10-unstable-2025-02-24";
-> +  version = "1.1.10-unstable-2026-07-19";
->    pyproject = true;
+## :x: `nixpkgs-review` result
 
-It should be the default for python3Packages after the current staging-next iteration so it is not needed
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 572826`
+Commit: [`2f201d33328ad0b1adb4290008d060137f6eedaf`](https://github.com/NixOS/nixpkgs/commit/2f201d33328ad0b1adb4290008d060137f6eedaf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f201d33328ad0b1adb4290008d060137f6eedaf..pull/572826/head))
+Merge: [`180309371a6a1430f69c595ad6b4b4a0e5eb55b9`](https://github.com/NixOS/nixpkgs/commit/180309371a6a1430f69c595ad6b4b4a0e5eb55b9)
+
+Triggered by @Letgamer (62446107)
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/38463323783/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.graphite-web
+- python314Packages.graphite-web
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- python314Packages.graphite-web
+- python313Packages.graphite-web
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- python313Packages.graphite-web
+:white_check_mark: 1 package built:
+
+- python314Packages.graphite-web
