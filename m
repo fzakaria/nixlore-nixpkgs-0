@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixVersions:_2.35.2_->_2.35.3,_2.34.8_->_2.34.9?= =?utf-8?q?,_2.31.5_->_2.31.6,_2.=E2=80=A6?=
+Subject: Re: [PATCH 0/1] cudaPackages_13_4: 13.4.2 -> 13.4.3
 Date: Tue, 13 Oct 2026 15:52:53 +0000
-Message-ID: <573623.merged.1791906773@nixpkgs.nixlore.dev>
-In-Reply-To: <573623@nixpkgs.nixlore.dev>
-References: <573623@nixpkgs.nixlore.dev>
+Message-ID: <573627.merged.1791906773@nixpkgs.nixlore.dev>
+In-Reply-To: <573627@nixpkgs.nixlore.dev>
+References: <573627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573623
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573627
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98ba05085ffa8871c2bd1dccebabe27600e98e45.
+Merged into master as baa4a484cafd3391dd5bbedec49c8929fce27921.
