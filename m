@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] contract: fileSecrets
-Date: Tue, 13 Oct 2026 21:31:07 +0000
-Message-ID: <569488.r5510232645@nixpkgs.nixlore.dev>
-In-Reply-To: <569488@nixpkgs.nixlore.dev>
-References: <569488@nixpkgs.nixlore.dev>
+Subject: Re: solaar: missing libnotify typelib, desktop notifications unavailable
+Date: Tue, 13 Oct 2026 21:37:37 +0000
+Message-ID: <569407.closed.1791927457@nixpkgs.nixlore.dev>
+In-Reply-To: <569407@nixpkgs.nixlore.dev>
+References: <569407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569488#pullrequestreview-5510232645
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569407
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Closed.
