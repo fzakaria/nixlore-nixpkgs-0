@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.75.1 -> 1.75.2
-Date: Tue, 13 Oct 2026 13:16:21 +0000
-Message-ID: <573398.c6146417195@nixpkgs.nixlore.dev>
-In-Reply-To: <573398@nixpkgs.nixlore.dev>
-References: <573398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepseek-harness: 0.2.0-rc.2 -> 0.2.1-alpha.2
+Date: Tue, 13 Oct 2026 13:22:07 +0000
+Message-ID: <573435.c6146529278@nixpkgs.nixlore.dev>
+In-Reply-To: <573435@nixpkgs.nixlore.dev>
+References: <573435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573398#issuecomment-6146417195
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573435#issuecomment-6146529278
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #573597
+#573598
