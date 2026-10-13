@@ -1,15 +1,19 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] k3s: update all packages
-Date: Tue, 13 Oct 2026 16:20:05 +0000
-Message-ID: <573358.merged.1791908405@nixpkgs.nixlore.dev>
-In-Reply-To: <573358@nixpkgs.nixlore.dev>
-References: <573358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cuda-bindings: search LD_LIBRARY_PATH before the driver link
+Date: Tue, 13 Oct 2026 16:23:09 +0000
+Message-ID: <573342.c6150129602@nixpkgs.nixlore.dev>
+In-Reply-To: <573342@nixpkgs.nixlore.dev>
+References: <573342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573358
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573342#issuecomment-6150129602
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b583d8aa01b952a9a9cf7ee189af5f85e272b57.
+> @ConnorBaker shouldn't we handle that for other CTK versions as well?
+
+Yes we should, working on that now.
+
+EDIT: All done!
