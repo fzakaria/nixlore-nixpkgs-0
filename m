@@ -1,27 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.json-repair: 0.55.2 -> 0.63.5
-Date: Tue, 13 Oct 2026 21:34:35 +0000
-Message-ID: <567678.rc4264272585@nixpkgs.nixlore.dev>
-In-Reply-To: <567678.rc4264270602@nixpkgs.nixlore.dev>
-References: <567678@nixpkgs.nixlore.dev> <567678.rc4264270602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-bundle: 0.9.0 -> 0.12.0
+Date: Tue, 13 Oct 2026 21:51:25 +0000
+Message-ID: <567563.c6155959153@nixpkgs.nixlore.dev>
+In-Reply-To: <567563@nixpkgs.nixlore.dev>
+References: <567563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567678#discussion_r4264272585
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567563#issuecomment-6155959153
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/json-repair/default.nix b/pkgs/development/python-modules/json-repair/default.nix
-> @@ -2,25 +2,31 @@
-> [...]
->  
-> -  nativeCheckInputs = [ pytestCheckHook ];
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    jsonschema
-> +  ];
-> +
-> +  optionalDependencies = [ jsonschema ];
+## `nixpkgs-review` result
 
-https://github.com/mangiucugna/json_repair/blob/d34b372556392f9bfb49e8590d2c4f253c103309/pyproject.toml#L24-L28
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567563`
+Commit: `ea2e2b146a72a1a03318c215bdf7bb40f90044bf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-bundle
