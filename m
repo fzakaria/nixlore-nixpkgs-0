@@ -1,45 +1,27 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3: enable gettext on darwin
-Date: Tue, 13 Oct 2026 03:33:02 +0000
-Message-ID: <573472.patch.0de0c90b8ad9@nixpkgs.nixlore.dev>
-In-Reply-To: <573472@nixpkgs.nixlore.dev>
-References: <573472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: patch CVE-2026-108976
+Date: Tue, 13 Oct 2026 03:34:03 +0000
+Message-ID: <573262.rc4254432113@nixpkgs.nixlore.dev>
+In-Reply-To: <573262.rc4251635681@nixpkgs.nixlore.dev>
+References: <573262@nixpkgs.nixlore.dev> <573262.rc4251635681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573472/commits/0de0c90b8ad9c9caf324171308b35bacd22cb151
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573262#discussion_r4254432113
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glibc and musl provide gettext functions but libSystem on macOS does
-not, so we have to add libintl.
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -112,6 +112,15 @@ in
+> [...]
+> +      (fetchpatch {
+> +        name = "CVE-2026-108976.patch";
+> +        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=044b0203267db3b7912325d076d79a79000afe75";
+> +        hash = "sha256-kHS75QQhYun5tgZQ7FEQHp95URW0E4iY6MDk1wQBxVk=";
+> +        includes = [
+> +          "lisp/net/tramp-archive.el"
+> +          "lisp/net/tramp.el"
+> +        ];
 
-Fixes #458783
----
- pkgs/development/interpreters/python/cpython/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 767b4f05a19e..82966f1b48c3 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -36,6 +36,7 @@
- 
-   # platform-specific dependencies
-   bashNonInteractive,
-+  gettext,
-   windows,
- 
-   # optional dependencies
-@@ -276,6 +277,10 @@ let
-       xz
-       zlib
-     ]
-+    # darwin libc does not provide gettext functions
-+    ++ optionals (stdenv.hostPlatform.isDarwin && !withMinimalDeps) [
-+      gettext
-+    ]
-     ++ optionals withLibxcrypt [
-       libxcrypt
-     ]
+Tackled in #573469.
