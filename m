@@ -1,34 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update license metadata section with modern practices
-Date: Tue, 13 Oct 2026 12:27:30 +0000
-Message-ID: <573331.rc4258598843@nixpkgs.nixlore.dev>
-In-Reply-To: <573331.patch.c720148d60fc@nixpkgs.nixlore.dev>
-References: <573331@nixpkgs.nixlore.dev> <573331.patch.c720148d60fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-bad: optionally enable onnx plugin
+Date: Tue, 13 Oct 2026 12:30:36 +0000
+Message-ID: <573520.r5503518539@nixpkgs.nixlore.dev>
+In-Reply-To: <573520@nixpkgs.nixlore.dev>
+References: <573520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573331#discussion_r4258598843
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573520#pullrequestreview-5503518539
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -220,7 +223,7 @@ If this list is not empty, the package is marked as "insecure", meaning that it
->  
->  ## Licenses {#sec-meta-license}
->  
-> -The `meta.license` attribute should preferably contain a value from `lib.licenses` defined in [`nixpkgs/lib/licenses/licenses.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix), or in-place license description of the same format if the license is unlikely to be useful in another expression.
-> +The `meta.license` attribute should preferably contain a value from `lib.licenses` defined in [`nixpkgs/lib/licenses/licenses.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix).
-
-No vagueness please.  Cut:
-'should preferably' 
-
-Just say directly, what to do.
-
-Like: 
-
-Use the license from lib. 
-If none is available see how to specify a custom license.
-
-
-But I'm not a license guy. Just noticed that the language doesn't make a clear statement which is required by the styleguide.
+Since the default for onnxSupport is false in this PR, I have no strong feelings (that I might otherwise have if we were going to increase closure size).
+I think this change is also in one of my ongoing refactoring PRs, but I'm also happy to add this independently here.
+Will build this with onnxSupport enabled later today when I have time.
