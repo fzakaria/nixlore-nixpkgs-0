@@ -1,38 +1,36 @@
-From: "dvaerum" <dvaerum@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] cobang: 2.8.0 -> 2.10.0
-Date: Tue, 13 Oct 2026 13:36:43 +0000
-Message-ID: <573602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.iosched: remove missing maintainer
+Date: Tue, 13 Oct 2026 13:38:26 +0000
+Message-ID: <573603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573602
-X-GitHub-Login: dvaerum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573603
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped the version to 2.10.0 and added the package librsvg because it support for rsvg-convert been added in v2.9.0, thanks to <> for pointing it out
-
-https://github.com/hongquan/CoBang/commit/15538bf8e821e4beba8bc30a5f9c74cf7596697c
+mvs was removed from `lib.maintainers` in aeb1a4906f70 (maintainers: remove mvs, 2026-09-23) / #566270.  Remove the reference in nixosTests.iosched.meta.maintainers that otherwise causes an evaluation failure due to the missing attribute.
 
 ## Things done
 
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -47,5 +45,5 @@ https://github.com/hongquan/CoBang/commit/15538bf8e821e4beba8bc30a5f9c74cf759669
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573602
-base-commit: 5bf3cca61c3b49a08115a7ce2624f5b34bcfb224
+GitHub: https://github.com/NixOS/nixpkgs/pull/573603
+base-commit: 2bca0b689ade26ccd6ab4f3ed0a7af220816dbf3
