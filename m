@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flarum: 1.8.1 -> 1.8.19
-Date: Tue, 13 Oct 2026 19:40:50 +0000
-Message-ID: <573513.r5509005262@nixpkgs.nixlore.dev>
-In-Reply-To: <573513@nixpkgs.nixlore.dev>
-References: <573513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-look: 1.1.2 -> 1.2.0
+Date: Tue, 13 Oct 2026 19:41:52 +0000
+Message-ID: <573486.r5509016916@nixpkgs.nixlore.dev>
+In-Reply-To: <573486@nixpkgs.nixlore.dev>
+References: <573486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573513#pullrequestreview-5509005262
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573486#pullrequestreview-5509016916
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
