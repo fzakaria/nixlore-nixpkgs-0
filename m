@@ -1,81 +1,76 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: containerd: Unpack DoS via repeated opaque whiteouts
-Date: Tue, 13 Oct 2026 16:57:12 +0000
-Message-ID: <573681@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_yaziPlugins.clipboard:_0-unstable-2026-09-25_?= =?utf-8?q?=E2=86=92_0-unstable-2026-10-13?=
+Date: Tue, 13 Oct 2026 16:57:14 +0000
+Message-ID: <573656.c6150752259@nixpkgs.nixlore.dev>
+In-Reply-To: <573656@nixpkgs.nixlore.dev>
+References: <573656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573681
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573656#issuecomment-6150752259
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3010)
+## :white_check_mark: `nixpkgs-review` result
 
-## [CVE-2026-95838](https://tracker.security.nixos.org/suggestions/by-id/51935) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-95838))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
 
-**4.6 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+Command: `nixpkgs-review pr 573656`
+Commit: [`8524ecfd978fb1507af97a32c45d3f8047c3e334`](https://github.com/NixOS/nixpkgs/commit/8524ecfd978fb1507af97a32c45d3f8047c3e334) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8524ecfd978fb1507af97a32c45d3f8047c3e334..pull/573656/head))
+Merge: [`ad31500fde0d9c708508aec573ede508380c6bbf`](https://github.com/NixOS/nixpkgs/commit/ad31500fde0d9c708508aec573ede508380c6bbf)
 
-**containerd: Unpack DoS via repeated opaque whiteouts**
-containerd is an open-source container runtime. Prior to 1.7.35, 2.0.12, 2.2.8, and 2.3.5, containerd's layer unpack handler repeatedly traverses directories for certain opaque whiteout configurations. A malicious image layer can trigger repeated directory traversals while opaque whiteouts are processed. Pulling or importing the image can consume CPU, delay container startup, and reduce image-pull concurrency for unrelated deployments. This issue is fixed in versions 1.7.35, 2.0.12, 2.2.8, and 2.3.5.
+Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/38434075453/attempts/1
 
-### References
+Download packages from cache:
 
-- [https://github.com/containerd/containerd/security/advisories/GHSA-rp3h-jf77-q9p4](https://github.com/containerd/containerd/security/advisories/GHSA-rp3h-jf77-q9p4) (`x_refsource_CONFIRM`)
-- [https://github.com/containerd/containerd/commit/e6ca378dcfa610d06589a3ac96aa992de866e4f0](https://github.com/containerd/containerd/commit/e6ca378dcfa610d06589a3ac96aa992de866e4f0) (`x_refsource_MISC`)
-
-### Additional comment
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/fjzcj9nq3qhdw0wp51yhicacqdkk3nlj-clipboard.yazi-0-unstable-2026-10-13
 ```
-Needs something for stable
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/qbipw0ghrlankbma3pb4pimrigr483g6-clipboard.yazi-0-unstable-2026-10-13
 ```
-## Affected packages
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/jwmjn5br3fagy6b3fcrkjxs2bfr8fsdn-clipboard.yazi-0-unstable-2026-10-13
+```
+---
+### `x86_64-linux`
 
-- `containerd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+containerd+in%3Atitle+-%3E+in%3Atitle))
-  - 2.4.1@master
-  - 2.2.1@release-25.11
-  - 2.3.3@release-26.05
+  :white_check_mark: 1 package built:
 
-## Affected package maintainers
-
-@getchoo, @vdemeester
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+- yaziPlugins.clipboard
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573681
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.clipboard
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.clipboard
