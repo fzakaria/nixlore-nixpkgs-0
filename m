@@ -1,22 +1,21 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
-Date: Mon, 12 Oct 2026 15:41:04 +0000
-Message-ID: <537215.c6127566533@nixpkgs.nixlore.dev>
-In-Reply-To: <537215@nixpkgs.nixlore.dev>
-References: <537215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] rustplatform.cargoSetupHook: force common system libs
+Date: Tue, 13 Oct 2026 20:34:46 +0000
+Message-ID: <537108.r5509625330@nixpkgs.nixlore.dev>
+In-Reply-To: <537108@nixpkgs.nixlore.dev>
+References: <537108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-6127566533
-X-GitHub-Login: novalkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#pullrequestreview-5509625330
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heads-up: 79a0b28 dropped `libseccomp` and `libcap_ng`, but the .deb still ships `resources/virtiofsd`, which links against both, so `autoPatchelfHook` fails:
+Approved.
 
-    auto-patchelf could not satisfy dependency libseccomp.so.2 wanted by .../resources/virtiofsd
-    auto-patchelf could not satisfy dependency libcap-ng.so.0 wanted by .../resources/virtiofsd
+I want this. I built a good bit of stuff, and the fallout looks relatively simple to fix as it pops up.
 
-Adding them back to the args and `buildInputs` fixes it. With that, 2.31226.1 also builds and runs fine with just the version/hash bump (x86_64).
+I took the liberty of pushing a fix for `ruff` to your branch while at it, the only build failure i hit so far.
 
-Found and drafted with help from Claude Code (Opus 5.5).
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
