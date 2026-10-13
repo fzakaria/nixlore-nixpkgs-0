@@ -1,17 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdnf: fix license
-Date: Tue, 13 Oct 2026 06:10:47 +0000
-Message-ID: <573246.r5499473979@nixpkgs.nixlore.dev>
-In-Reply-To: <573246@nixpkgs.nixlore.dev>
-References: <573246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 158.0b1 -> 159.0b1
+Date: Tue, 13 Oct 2026 06:11:20 +0000
+Message-ID: <573500.closed.1791871880@nixpkgs.nixlore.dev>
+In-Reply-To: <573500@nixpkgs.nixlore.dev>
+References: <573500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573246#pullrequestreview-5499473979
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573500
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Closed without merging.
