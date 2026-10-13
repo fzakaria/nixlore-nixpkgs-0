@@ -1,17 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] buildPythonPackage: fix <pkg>.overridePythonAttrs correctness regarding meta.problems.unsupportedPython
-Date: Tue, 13 Oct 2026 11:51:47 +0000
-Message-ID: <570621.c6144912991@nixpkgs.nixlore.dev>
-In-Reply-To: <570621@nixpkgs.nixlore.dev>
-References: <570621@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 11:54:09 +0000
+Message-ID: <570621.rc4258274863@nixpkgs.nixlore.dev>
+In-Reply-To: <570621.patch.85831189d6c6@nixpkgs.nixlore.dev>
+References: <570621@nixpkgs.nixlore.dev> <570621.patch.85831189d6c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570621#issuecomment-6144912991
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570621#discussion_r4258274863
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased as PR #570872 lands on `masetr`.
+> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+> @@ -18,10 +24,21 @@ let
+> [...]
+> -      origArgs:
+> +      origArgs':
+>        let
+> +        origArgs =
+> +          if isFunction origArgs' then
+> +            finalAttrs:
+> +            let
+> +              previousArgs = origArgs' finalAttrs;
 
-Renamed the added `meta.problems` from `buildPythonPackage-attrs-disabled-overridePythonPackage` to `buildPythonPackage-internal-disabled-overridePythonPackage` to emphasize it being an implementation detail.
+Does this work correctly with `.overridePythonAttrs (finalArgs: prevArgs: { disabled = ... }`? Or do we need to use something like `toExtension`, and/or gate this behind `isInitialCall`?
