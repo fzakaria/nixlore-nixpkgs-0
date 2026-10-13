@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electrs: 0.11.0 -> 0.12.0
-Date: Tue, 13 Oct 2026 09:23:35 +0000
-Message-ID: <573362.merged.1791883415@nixpkgs.nixlore.dev>
-In-Reply-To: <573362@nixpkgs.nixlore.dev>
-References: <573362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niks3: 1.14.2 -> 1.15.0
+Date: Tue, 13 Oct 2026 09:26:53 +0000
+Message-ID: <573325.r5501468313@nixpkgs.nixlore.dev>
+In-Reply-To: <573325@nixpkgs.nixlore.dev>
+References: <573325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573362
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573325#pullrequestreview-5501468313
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcc88ce8777891130e59ff24c7929f8e5b26c7d3.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
