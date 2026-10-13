@@ -1,37 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.urlextract: 1.9.0 -> 1.10.0
-Date: Tue, 13 Oct 2026 03:37:06 +0000
-Message-ID: <573475.patch.3bfa20535f46@nixpkgs.nixlore.dev>
-In-Reply-To: <573475@nixpkgs.nixlore.dev>
-References: <573475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sunsynk-api-client: init at 1.4.0
+Date: Tue, 13 Oct 2026 03:38:22 +0000
+Message-ID: <573470.c6137662726@nixpkgs.nixlore.dev>
+In-Reply-To: <573470@nixpkgs.nixlore.dev>
+References: <573470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573475/commits/3bfa20535f4698e637886348d6aeaa5d4a82dea8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573470#issuecomment-6137662726
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/urlextract/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/urlextract/default.nix b/pkgs/development/python-modules/urlextract/default.nix
-index 3d0579b5a846..979c48405804 100644
---- a/pkgs/development/python-modules/urlextract/default.nix
-+++ b/pkgs/development/python-modules/urlextract/default.nix
-@@ -13,12 +13,12 @@
- 
- buildPythonPackage rec {
-   pname = "urlextract";
--  version = "1.9.0";
-+  version = "1.10.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cFCOArqd83LiXPBkLbNnzs4nPocSzQzngXj8XdfqANs=";
-+    hash = "sha256-VckUA+CfTh99NroO+4iIPkdu8UyNQjvdzgmDlckL4dg=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573470`
+Commit: [`e1ff1e388799777d489408b59ef4c0123f3b9325`](https://github.com/NixOS/nixpkgs/commit/e1ff1e388799777d489408b59ef4c0123f3b9325) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1ff1e388799777d489408b59ef4c0123f3b9325..pull/573470/head))
+Merge: [`505765a5e531f1ffe79596d7847c68bdf5f2a243`](https://github.com/NixOS/nixpkgs/commit/505765a5e531f1ffe79596d7847c68bdf5f2a243)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/38342104973/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.sunsynk-api-client
+- python313Packages.sunsynk-api-client
+- tests.home-assistant-components.sunsynk
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.sunsynk-api-client
+- python313Packages.sunsynk-api-client
+- tests.home-assistant-components.sunsynk
