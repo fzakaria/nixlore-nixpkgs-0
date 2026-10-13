@@ -1,38 +1,34 @@
 From: "yvnth" <yashupress@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lua-language-server: 3.19.1 -> 3.19.2
-Date: Tue, 13 Oct 2026 10:40:36 +0000
-Message-ID: <573554.patch.90503a0911a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lua-language-server: add yvnth as maintainer
+Date: Tue, 13 Oct 2026 10:40:37 +0000
+Message-ID: <573554.patch.fc61cc8a5f88@nixpkgs.nixlore.dev>
 In-Reply-To: <573554@nixpkgs.nixlore.dev>
 References: <573554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573554/commits/90503a0911a3e51e3fd3d77ccc08b5cd5615d42e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573554/commits/fc61cc8a5f883cad98f46d3d3a8fb689a9e6475c
 X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lu/lua-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/lu/lua-language-server/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/lu/lua-language-server/package.nix b/pkgs/by-name/lu/lua-language-server/package.nix
-index 78e4996e66c0..a3a2d0b21690 100644
+index a3a2d0b21690..8298087b0a9d 100644
 --- a/pkgs/by-name/lu/lua-language-server/package.nix
 +++ b/pkgs/by-name/lu/lua-language-server/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lua-language-server";
--  version = "3.19.1";
-+  version = "3.19.2";
- 
-   src = fetchFromGitHub {
-     owner = "luals";
-     repo = "lua-language-server";
-     tag = finalAttrs.version;
--    hash = "sha256-3Sm958Fr5wn54B+aJMaK+cR/F10dPIcGvBrhjHTy2us=";
-+    hash = "sha256-5faQvh+zyObOq25ExsDcp3XNZnczzHg+I2AnmQoT93c=";
-     fetchSubmodules = true;
+@@ -156,7 +156,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/luals/lua-language-server";
+     changelog = "https://github.com/LuaLS/lua-language-server/blob/${finalAttrs.version}/changelog.md";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ gepbird ];
++    maintainers = with lib.maintainers; [
++      gepbird
++      yvnth
++    ];
+     mainProgram = "lua-language-server";
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
    };
- 
