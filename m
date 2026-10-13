@@ -1,47 +1,26 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: use DT_RPATH for alsa-lib instead of LD_LIBRARY_PATH
-Date: Tue, 13 Oct 2026 05:55:15 +0000
-Message-ID: <569098.c6139253390@nixpkgs.nixlore.dev>
-In-Reply-To: <569098@nixpkgs.nixlore.dev>
-References: <569098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] token2-fido-bridge, nixos/token2-fido-bridge: init
+Date: Tue, 13 Oct 2026 06:18:16 +0000
+Message-ID: <569492.r5499531118@nixpkgs.nixlore.dev>
+In-Reply-To: <569492@nixpkgs.nixlore.dev>
+References: <569492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569098#issuecomment-6139253390
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569492#pullrequestreview-5499531118
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 569098`
-Commit: [`b27c125a44fc7875026183e59d89eca0ffe1a948`](https://github.com/NixOS/nixpkgs/commit/b27c125a44fc7875026183e59d89eca0ffe1a948) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b27c125a44fc7875026183e59d89eca0ffe1a948..pull/569098/head))
-Merge: [`2f337c3e897101e71b9c80536f7df250242f2cec`](https://github.com/NixOS/nixpkgs/commit/2f337c3e897101e71b9c80536f7df250242f2cec)
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/38353203195/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- claude-agent-acp
-- claude-code
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
