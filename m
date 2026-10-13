@@ -1,78 +1,29 @@
-From: "salva09" <salva09@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] COSMIC Stable 1.10.0
-Date: Tue, 13 Oct 2026 00:02:21 +0000
-Message-ID: <572347.c6134963872@nixpkgs.nixlore.dev>
-In-Reply-To: <572347@nixpkgs.nixlore.dev>
-References: <572347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] treewide: transition away from unittestFlagsArray
+Date: Tue, 13 Oct 2026 00:04:48 +0000
+Message-ID: <572090.rc4253417069@nixpkgs.nixlore.dev>
+In-Reply-To: <572090.rc4253162772@nixpkgs.nixlore.dev>
+References: <572090@nixpkgs.nixlore.dev> <572090.rc4253162772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572347#issuecomment-6134963872
-X-GitHub-Login: salva09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090#discussion_r4253417069
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those who want to try early
-Here's a nix overlay that can be used to have the latest packages from this pull request in your own system, letting you experience the latest packages.
+> diff --git a/pkgs/by-name/ma/macs2/package.nix b/pkgs/by-name/ma/macs2/package.nix
+> @@ -7,14 +7,14 @@
+> [...]
+>    pname = "macs2";
+>    version = "2.2.9.1";
+>    pyproject = true;
+>  
+>    src = fetchPypi {
+> -    pname = lib.toUpper pname;
+> -    inherit version;
+> +    pname = lib.toUpper finalAttrs.pname;
 
-Please read carefully the following warnings before applying the overlay in your own system
+The docs should probably be updated then: just above the section you linked the pattern I used is used as an example: https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-function (and at six more places in the Python manual in the context of `fetchPypi`).
 
-- While upstream changes are tested by System76, with this overlay you are using untested packages, which could be missing a few changes we need to do on our side to fix
-- If there's an update to this pr, be sure to update the `rev` and `hash` values inside `fetchFromGitHub`.
-
-Now here's the overlay, have fun compiling those packages!
-```nix
-nixpkgs.overlays = [
-        (
-          final: prev:
-          let
-            src = prev.fetchFromGitHub {
-              owner = "salva09";
-              repo = "nixpkgs";
-              rev = "c1a77c2ed8e2165817b986795b01473d03561e3c";
-              hash = "sha256-jL4rbTJSp6jnx3qPN8o3n0BOUTJD1iFaLpb4bW/9VVg=";
-            };
-
-            byName = name: "${src}/pkgs/by-name/${builtins.substring 0 2 name}/${name}/package.nix";
-
-            pkgNames = [
-              "cosmic-applets"
-              "cosmic-app-library"
-              "cosmic-bg"
-              "cosmic-comp"
-              "cosmic-edit"
-              "cosmic-files"
-              "cosmic-greeter"
-              "cosmic-icons"
-              "cosmic-idle"
-              "cosmic-initial-setup"
-              "cosmic-launcher"
-              "cosmic-notifications"
-              "cosmic-osd"
-              "cosmic-osk"
-              "cosmic-panel"
-              "cosmic-player"
-              "cosmic-randr"
-              "cosmic-screenshot"
-              "cosmic-session"
-              "cosmic-settings"
-              "cosmic-settings-daemon"
-              "cosmic-store"
-              "cosmic-term"
-              "cosmic-viewer"
-              "cosmic-wallpapers"
-              "cosmic-workspaces-epoch"
-              "xdg-desktop-portal-cosmic"
-              "cosmic-protocols"
-              "cosmic-monitor"
-            ];
-          in
-          prev.lib.genAttrs pkgNames (
-            name:
-            (final.callPackage (byName name) { }).overrideAttrs (_: {
-              doCheck = false;
-            })
-          )
-        )
-      ];
-```
+Also, in this particular case the package should probably just be dropped soon, it's broken even while pinning all sorts of old stuff, and there is a MACS3 apparently. But I don't want to do that in this PR.
