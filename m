@@ -1,12 +1,12 @@
 From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rdma-core: fix Python discovery when cross compiling
-Date: Tue, 13 Oct 2026 00:02:54 +0000
-Message-ID: <572620.rc4253407628@nixpkgs.nixlore.dev>
-In-Reply-To: <572620@nixpkgs.nixlore.dev>
-References: <572620@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 00:09:59 +0000
+Message-ID: <572620.rc4253442516@nixpkgs.nixlore.dev>
+In-Reply-To: <572620.rc4253407628@nixpkgs.nixlore.dev>
+References: <572620@nixpkgs.nixlore.dev> <572620.rc4253407628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572620#discussion_r4253407628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572620#discussion_r4253442516
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++            FIND_PACKAGE(Python 3 REQUIRED COMPONENTS Interpreter)
 > ++        else()
 
-Since you're already unconditionally patching this, IMO you might as well leave out the NO_PYVERBS conditional. It is a bit confusing because one might assume `NO_PYVERBS` is used somewhere else, but - unless I'm mistaken - it's only introduced to be used here.
+Ah, sorry, I just saw that upstream actually uses `NO_PYVERBS` elsewhere.
