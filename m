@@ -1,41 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyfa: 2.69.0 -> 2.69.2
-Date: Tue, 13 Oct 2026 18:45:03 +0000
-Message-ID: <573718.patch.94bae3e88985@nixpkgs.nixlore.dev>
-In-Reply-To: <573718@nixpkgs.nixlore.dev>
-References: <573718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0.0.5-unstable-2026-10-02 -> sdk-v0.0.5-unstable-2026-10-13
+Date: Tue, 13 Oct 2026 18:45:32 +0000
+Message-ID: <573625.c6152690362@nixpkgs.nixlore.dev>
+In-Reply-To: <573625@nixpkgs.nixlore.dev>
+References: <573625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573718/commits/94bae3e8898569ccd99bd6cbcb306bd13282a335
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573625#issuecomment-6152690362
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7170a67446e1227360d5e40f91f6cab618b9f632)
----
- pkgs/by-name/py/pyfa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
-index ecf1c552f170..495bbae0737d 100644
---- a/pkgs/by-name/py/pyfa/package.nix
-+++ b/pkgs/by-name/py/pyfa/package.nix
-@@ -11,7 +11,7 @@
-   copyDesktopItems,
- }:
- let
--  version = "2.69.0";
-+  version = "2.69.2";
- in
- python3Packages.buildPythonApplication rec {
-   inherit version;
-@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "pyfa-org";
-     repo = "Pyfa";
-     tag = "v${version}";
--    hash = "sha256-sLZ5907hsiYerYDKOWrBfnoNueqg7lbff0e1Eh4ia0g=";
-+    hash = "sha256-Zf4Vjcp731AZOeHi+S9hJRkoVMf6wbSv0bZoY93ZEzI=";
-   };
- 
-   patches = [ ./dark-theme-wxpython-4.2-compat.patch ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573625`
+Commit: [`dd1795ad4335330479e0cc3c92b836f4962cfaaa`](https://github.com/NixOS/nixpkgs/commit/dd1795ad4335330479e0cc3c92b836f4962cfaaa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd1795ad4335330479e0cc3c92b836f4962cfaaa..pull/573625/head))
+Merge: [`9df1910c6999bfc8ce7591071c5dcf73849888b0`](https://github.com/NixOS/nixpkgs/commit/9df1910c6999bfc8ce7591071c5dcf73849888b0)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/38448490931/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- models-dev
+- cyberstrike
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- models-dev
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 3 packages failed to build:
+
+- models-dev
+- opencode
+- opencode-desktop
