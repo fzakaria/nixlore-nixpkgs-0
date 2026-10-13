@@ -1,28 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Fijxu" <Fijxu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.command-not-found: init
-Date: Mon, 12 Oct 2026 22:31:00 +0000
-Message-ID: <512785.rc4252900778@nixpkgs.nixlore.dev>
-In-Reply-To: <512785.patch.4b976f969cd6@nixpkgs.nixlore.dev>
-References: <512785@nixpkgs.nixlore.dev> <512785.patch.4b976f969cd6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crystal_1_20: init at 1.20.3
+Date: Tue, 13 Oct 2026 07:05:29 +0000
+Message-ID: <512881.c6140223719@nixpkgs.nixlore.dev>
+In-Reply-To: <512881@nixpkgs.nixlore.dev>
+References: <512881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512785#discussion_r4252900778
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512881#issuecomment-6140223719
+X-GitHub-Login: Fijxu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/command-not-found.nix b/nixos/tests/command-not-found.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    }:
-> +    {
-> +      assertions = [
-> +        {
-> +          assertion = !config.programs.command-not-found.enable;
-> +          message = "command-not-found should not conflict with minimal profile's definition.";
-> +        }
-> +      ];
+Crystal 1.22.0 is released and Nix is still stuck on 1.19.x
 
-```suggestion
-```
+https://github.com/crystal-lang/crystal/releases/tag/1.22.0
+
+I'm willing to be a maintainer of the Crystal packages if no one haves the the time to do it.
