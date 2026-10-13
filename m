@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fresh-editor: 0.5.2 -> 0.5.3
-Date: Tue, 13 Oct 2026 18:36:58 +0000
-Message-ID: <573712.patch.8c767ca26781@nixpkgs.nixlore.dev>
-In-Reply-To: <573712@nixpkgs.nixlore.dev>
-References: <573712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ansible-core: 2.21.4 -> 2.21.5
+Date: Tue, 13 Oct 2026 18:37:37 +0000
+Message-ID: <573713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573712/commits/8c767ca26781499ee0baf90698a9a6032b9c1691
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573713
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/fresh-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/ansible/ansible/blob/v2.21.5/changelogs/CHANGELOG-v2.21.rst
 
-diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-index 863a11f418a6..7bf90f9d5910 100644
---- a/pkgs/by-name/fr/fresh-editor/package.nix
-+++ b/pkgs/by-name/fr/fresh-editor/package.nix
-@@ -13,16 +13,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fresh";
--  version = "0.5.2";
-+  version = "0.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "sinelaw";
-     repo = "fresh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g+G/g7Q5jFl7CPsodHQPBimg99BHXiezW01hYLfwI8c=";
-+    hash = "sha256-BherBpkukiGikcvCo/ursft2T7WEljXHFjM9xTrm8pA=";
-   };
- 
--  cargoHash = "sha256-Q4Vf8i8jOr6H1rYXiQHc7TAckzk49512THkjDgKiPes=";
-+  cargoHash = "sha256-81wwGMtF2Phj+t4xUKBiBfN9DdSyL5gQVg8iC2RY1Gc=";
- 
-   __structuredAttrs = true;
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573713
+base-commit: 78d60f5d80f67fb5eb47818c42a3093dc278789a
