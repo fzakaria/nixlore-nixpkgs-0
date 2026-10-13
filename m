@@ -1,51 +1,40 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sphinxHook: fix sphinxBuilders with __structuredAttrs
-Date: Tue, 13 Oct 2026 03:58:49 +0000
-Message-ID: <573479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sphinxHook: fix sphinxBuilders with __structuredAttrs
+Date: Tue, 13 Oct 2026 03:58:50 +0000
+Message-ID: <573479.patch.0608057d5727@nixpkgs.nixlore.dev>
+In-Reply-To: <573479@nixpkgs.nixlore.dev>
+References: <573479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573479/commits/0608057d5727a5629f5d9056042ef5d6504d187b
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when `__structuredAttrs` is true and `sphinxBuilders` has multiple entries (e.g. `sphinxBuilders = [ "html" "man" ]`), the current code just ignores all but the first. this is currently observed with `borgbackup`. to deal with this, simply port to `concatTo`, the primitive explicitly designed to handle arrays and strings in this way.
-
-disclaimer: i am not *at all* a bash knower, so i'm mostly guessing here.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (built `borgbackup` with `__structuredAttrs` set to both true and false, where it appears to produce docs correctly in both cases)
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+when `__structuredAttrs` is true and `sphinxBuilders` has multiple
+entries (e.g. `sphinxBuilders = [ "html" "man" ]`), the current code
+just ignores all but the first. this is currently observed with
+`borgbackup`. to deal with this, simply port to `concatTo`, the
+primitive explicitly designed to handle arrays and strings in this way.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573479
-base-commit: 225442eeafa3285aa98056e1016ea6377eb7939c
+ pkgs/development/interpreters/python/hooks/sphinx-hook.sh | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
+index b077438323dd..2d72d3d96caf 100644
+--- a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
+@@ -30,11 +30,7 @@ buildSphinxPhase() {
+         exit 1
+     fi
+ 
+-    if [ -n "${sphinxBuilders-}" ]; then
+-        eval "__sphinxBuilders=($sphinxBuilders)"
+-    else
+-        __sphinxBuilders=(html)
+-    fi
++    concatTo __sphinxBuilders sphinxBuilders=html
+ 
+     for __builder in "${__sphinxBuilders[@]}"; do
+         echo "Executing sphinx-build with ${__builder} builder"
