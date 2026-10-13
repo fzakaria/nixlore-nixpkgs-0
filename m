@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doppler: 3.76.6 -> 3.77.0
-Date: Tue, 13 Oct 2026 22:11:02 +0000
-Message-ID: <573606.merged.1791929462@nixpkgs.nixlore.dev>
-In-Reply-To: <573606@nixpkgs.nixlore.dev>
-References: <573606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lk-jwt-service: 0.8.0 -> 0.9.0
+Date: Tue, 13 Oct 2026 22:11:49 +0000
+Message-ID: <573608.merged.1791929509@nixpkgs.nixlore.dev>
+In-Reply-To: <573608@nixpkgs.nixlore.dev>
+References: <573608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573608
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c717f226b8c370e0de79da173ced8a897d697e03.
+Merged into master as 5cfcec83032083bd1b23aad1d8fb37a2f5eaee70.
