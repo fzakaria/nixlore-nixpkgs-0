@@ -1,36 +1,33 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] freebsd.vtfontcvt: set platforms
-Date: Tue, 13 Oct 2026 03:08:56 +0000
-Message-ID: <573462.patch.04c78469dcba@nixpkgs.nixlore.dev>
-In-Reply-To: <573462@nixpkgs.nixlore.dev>
-References: <573462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mas: build from source
+Date: Tue, 13 Oct 2026 03:10:14 +0000
+Message-ID: <573304.c6137339745@nixpkgs.nixlore.dev>
+In-Reply-To: <573304@nixpkgs.nixlore.dev>
+References: <573304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573462/commits/04c78469dcbabf25dc5027bc66fd3302fdde152c
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573304#issuecomment-6137339745
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed to cross build a VM
----
- pkgs/os-specific/bsd/freebsd/pkgs/vtfontcvt.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/vtfontcvt.nix b/pkgs/os-specific/bsd/freebsd/pkgs/vtfontcvt.nix
-index 14212c82062d..522c11fa6678 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/vtfontcvt.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/vtfontcvt.nix
-@@ -1,4 +1,4 @@
--{ mkDerivation }:
-+{ lib, mkDerivation }:
- mkDerivation {
-   path = "usr.bin/vtfontcvt";
-   extraPaths = [ "sys/cddl/contrib/opensolaris/common/lz4" ];
-@@ -6,4 +6,6 @@ mkDerivation {
-   NIX_CFLAGS_COMPILE = [
-     "-Wno-unterminated-string-initialization"
-   ];
-+
-+  meta.platforms = lib.platforms.unix;
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573304 --tests`
+Commit: [`d462366aaaa6f4567c76cb9e8648057cd37b2813`](https://github.com/NixOS/nixpkgs/commit/d462366aaaa6f4567c76cb9e8648057cd37b2813) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d462366aaaa6f4567c76cb9e8648057cd37b2813..pull/573304/head))
+Merge: [`a3b15590f07f1de1d6bb14883a73eb738a2fe986`](https://github.com/NixOS/nixpkgs/commit/a3b15590f07f1de1d6bb14883a73eb738a2fe986)
+
+Triggered by @kinnrai (72676584)
+Logs: https://github.com/kinnrai/nixpkgs-review-gha/actions/runs/38339416901/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 test built:
+
+- mas.tests.lookup
+:white_check_mark: 1 package built:
+
+- mas
