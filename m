@@ -1,15 +1,25 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.graphics_cmds: fix issues identified in #565702
-Date: Tue, 13 Oct 2026 04:14:10 +0000
-Message-ID: <571979.merged.1791864850@nixpkgs.nixlore.dev>
-In-Reply-To: <571979@nixpkgs.nixlore.dev>
-References: <571979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: read system config from /etc on Darwin
+Date: Tue, 13 Oct 2026 06:32:02 +0000
+Message-ID: <571580.rc4255438057@nixpkgs.nixlore.dev>
+In-Reply-To: <571580.rc4251810285@nixpkgs.nixlore.dev>
+References: <571580@nixpkgs.nixlore.dev> <571580.rc4251810285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571979
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#discussion_r4255438057
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 34b574673fa8c558e97e83ac79305e00bf5b7b5e.
+> diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
+> @@ -469,7 +484,9 @@ stdenv.mkDerivation (finalAttrs: {
+>        ''
+>    )
+>    + lib.optionalString osxkeychainSupport ''
+> -    # enable git-credential-osxkeychain on darwin if desired (default)
+> +    # git reads only /etc/gitconfig, so these defaults take effect when it
+> +    # includes them, as git's maintainers recommend for distributor defaults:
+> +    # https://patchwork.kernel.org/comment/22455375/
+
+updated
