@@ -1,41 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.libnvshmem: 3.7.2-0 -> 3.8.0-0
-Date: Tue, 13 Oct 2026 11:40:52 +0000
-Message-ID: <573571.patch.7aa2bae44630@nixpkgs.nixlore.dev>
-In-Reply-To: <573571@nixpkgs.nixlore.dev>
-References: <573571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkly: 0.5.39 -> 0.5.41
+Date: Tue, 13 Oct 2026 11:41:30 +0000
+Message-ID: <573566.c6144742310@nixpkgs.nixlore.dev>
+In-Reply-To: <573566@nixpkgs.nixlore.dev>
+References: <573566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573571/commits/7aa2bae44630c0511daf64fbcb3a0353da8f9fd3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573566#issuecomment-6144742310
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NVIDIA/nvshmem/compare/v3.7.2-0...v3.8.0-0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/NVIDIA/nvshmem/releases/tag/v3.8.0-0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573566`
+Commit: `77fe70fa77e6aba1ad51429fae69b64af85e3db7`
+
 ---
- pkgs/development/cuda-modules/packages/libnvshmem.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/cuda-modules/packages/libnvshmem.nix b/pkgs/development/cuda-modules/packages/libnvshmem.nix
-index 32fda0798600..13bdaef32634 100644
---- a/pkgs/development/cuda-modules/packages/libnvshmem.nix
-+++ b/pkgs/development/cuda-modules/packages/libnvshmem.nix
-@@ -64,13 +64,13 @@ backendStdenv.mkDerivation (finalAttrs: {
-   # NOTE: Depends on the CUDA package set, so use cudaNamePrefix.
-   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
-   pname = "libnvshmem";
--  version = "3.7.2-0";
-+  version = "3.8.0-0";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "nvshmem";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PK/BsXBHGL0jnhVhQAC6WRZ5F8Mz3W02OCIoHlcSZg0=";
-+    hash = "sha256-Md2MGj0MB8O3o5KjDhYQzeeu6XH6R7JowaCQA6gF3rk=";
-   };
- 
-   outputs = [ "out" ];
+  :white_check_mark: 1 package built:
+
+- darkly
