@@ -1,19 +1,15 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains.updater: cleanup 'ruff' diagnostics
-Date: Tue, 13 Oct 2026 10:51:36 +0000
-Message-ID: <573005.c6143919832@nixpkgs.nixlore.dev>
-In-Reply-To: <573005@nixpkgs.nixlore.dev>
-References: <573005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jetbrains.updater: refactor `Ide` & `VersionInfo` methods
+Date: Tue, 13 Oct 2026 10:57:36 +0000
+Message-ID: <573006.c6144022432@nixpkgs.nixlore.dev>
+In-Reply-To: <573006@nixpkgs.nixlore.dev>
+References: <573006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573005#issuecomment-6143919832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573006#issuecomment-6144022432
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a couple fixes found by [typechecking](https://github.com/astral-sh/ty):
-- [`7aa5660` handle missing component in `kotlin_jps_plugin_info` & `requested_kotlinc_version`](https://github.com/NixOS/nixpkgs/pull/573005/changes/7aa5660b3d031b0c4e58a1305cb1f9a78484088f)
-- [`ad32471` generalize `run_command` parameter types](https://github.com/NixOS/nixpkgs/pull/573005/changes/ad3247189e6178419d4d724b5656dc62a05dcca4)
-
-I also noticed that `kotlin_jps_plugin_info` & `requested_kotlinc_version` are doing essentially the same thing; if `kotlin_jps_plugin_info` included the `version` in its return value then `requested_kotlinc_version` would not be needed. I'm not going to address that in this PR.
+The `HashedUrl` commit was glossing over handling of None-values in the `urls` dict, so I added an [earlier commit](https://github.com/NixOS/nixpkgs/pull/573006/changes/40afcb2c4df8951e4387d610a4ed778dc216ee9a) to refactor that explicitly. Other than a [tweak](https://github.com/NixOS/nixpkgs/pull/573006/changes/40afcb2c4df8951e4387d610a4ed778dc216ee9a#diff-2a4af2e6c083d55e36aa35d65544de545e7a681340416de885811ed477f80476R84-R86) to `latest_version_info`, this doesn't affect the final diff.
