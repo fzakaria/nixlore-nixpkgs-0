@@ -1,29 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildPythonPackage: remove deprecated `stdenv` argument compatibility layer
-Date: Tue, 13 Oct 2026 10:21:50 +0000
-Message-ID: <570872.rc4257449247@nixpkgs.nixlore.dev>
-In-Reply-To: <570872.rc4257050853@nixpkgs.nixlore.dev>
-References: <570872@nixpkgs.nixlore.dev> <570872.rc4257050853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.buildRPackage: don't depend on pname for stripping
+Date: Tue, 13 Oct 2026 10:23:17 +0000
+Message-ID: <570833.merged.1791886997@nixpkgs.nixlore.dev>
+In-Reply-To: <570833@nixpkgs.nixlore.dev>
+References: <570833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570872#discussion_r4257449247
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570833
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -449,12 +449,17 @@ lib.extendMkDerivation {
-> [...]
->              ${if disabled' then "unsupportedPython" else null} = meta.problems.unsupportedPython or { } // {
->                kind = "broken";
->                message =
->                  meta.problems.unsupportedPython.message
->                    or "${removePrefix namePrefix finalAttrs.name} not supported for interpreter ${python.executable}";
->              };
-> +
-> +            ## Implementation details, subject to changes
-
-I moved this diff hunk to commit 3.
-
-Regarding the release note, we should join commit 2 and 3 into one.
+Merged into master as bb2a5d6ea73b8dedd4fb3fa90bac6f84cda00de4.
