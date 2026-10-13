@@ -1,15 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lk-jwt-service: 0.4.4 -> 0.7.0
-Date: Tue, 13 Oct 2026 00:16:54 +0000
-Message-ID: <527590.closed.1791850614@nixpkgs.nixlore.dev>
-In-Reply-To: <527590@nixpkgs.nixlore.dev>
-References: <527590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] goredo: 2.6.0 -> 2.10.0, modernize, update homepage and source URL
+Date: Tue, 13 Oct 2026 00:53:16 +0000
+Message-ID: <527897.c6135641614@nixpkgs.nixlore.dev>
+In-Reply-To: <527897@nixpkgs.nixlore.dev>
+References: <527897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527590
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527897#issuecomment-6135641614
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527897`
+Commit: `2465193d030cb6e9c9b026cb8cbb248657f18c0b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goredo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goredo
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- goredo
