@@ -1,42 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.markdown: 3.10.3 -> 3.11.0
-Date: Tue, 13 Oct 2026 16:46:54 +0000
-Message-ID: <573658.patch.4613744af464@nixpkgs.nixlore.dev>
-In-Reply-To: <573658@nixpkgs.nixlore.dev>
-References: <573658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.idna: 3.18 -> 3.20
+Date: Tue, 13 Oct 2026 16:46:58 +0000
+Message-ID: <573659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573658/commits/4613744af46442adb4f6a7b39c3458b78c1d849d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573659
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Python-Markdown/markdown/compare/3.10.3...3.11.0
+Diff: https://github.com/kjd/idna/compare/v3.18...v3.20
 
-Changelog: https://github.com/Python-Markdown/markdown/blob/3.11.0/docs/changelog.md
+Changelog: https://github.com/kjd/idna/blob/v3.20/HISTORY.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/markdown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/markdown/default.nix b/pkgs/development/python-modules/markdown/default.nix
-index 91024f7208e9..ef9f0a727a9b 100644
---- a/pkgs/development/python-modules/markdown/default.nix
-+++ b/pkgs/development/python-modules/markdown/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "markdown";
--  version = "3.10.3";
-+  version = "3.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Python-Markdown";
-     repo = "markdown";
-     tag = finalAttrs.version;
--    hash = "sha256-itRigH1234C6hwtGRon4AiDAKafscmhMn22V5J9WtvI=";
-+    hash = "sha256-EARGwp33cD7bBSaGv/4LtgdI6GQqR+AFkcT2QFo6hWo=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/573659
+base-commit: ffe58ed82a1f540fa3b18801bee551d5eb952d01
