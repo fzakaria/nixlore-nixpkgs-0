@@ -1,63 +1,27 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] k3s: update all packages
-Date: Tue, 13 Oct 2026 16:13:03 +0000
-Message-ID: <573358.r5506588584@nixpkgs.nixlore.dev>
-In-Reply-To: <573358@nixpkgs.nixlore.dev>
-References: <573358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update license metadata section with modern practices
+Date: Tue, 13 Oct 2026 16:13:45 +0000
+Message-ID: <573331.rc4261125777@nixpkgs.nixlore.dev>
+In-Reply-To: <573331.patch.c720148d60fc@nixpkgs.nixlore.dev>
+References: <573331@nixpkgs.nixlore.dev> <573331.patch.c720148d60fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573358#pullrequestreview-5506588584
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573331#discussion_r4261125777
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -77,15 +77,18 @@ A link or a list of links to the location of Changelog for a package. A link may
+> [...]
+> +- Multiple licenses covering different parts of the package: `with lib.licenses; [ asl20 free ofl ]`.
+> +- Multiple licenses covering the same part of a package, where users can select which to use: `with lib.licenses; OR [ mit asl20 ]`.
+> +- Multiple licenses covering the same part of a package, where users are bound by the obligations of all (rare): `with lib.licenses; AND [ bsd3 gpl2Only ]`.
+>  
+> -For details, see [Licenses](#sec-meta-license).
+> +The list of valid licenses is defined in [`nixpkgs/lib/licenses/licenses.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix).
+> +See [Licenses](#sec-meta-license) for additional generic values.
+> +Custom licenses may be specified directly in the `license` field, using the same format as in the license list.
 
-Thank you!
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 573358 --additional-package nixosTests.k3s.all`
-Commit: `8a17d94c5de3475a129d05849dccbd163e0b3e47`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 24 tests built:
-
-- nixosTests.k3s.all.auto-deploy-k3s_1_34
-- nixosTests.k3s.all.auto-deploy-k3s_1_35
-- nixosTests.k3s.all.auto-deploy-k3s_1_36
-- nixosTests.k3s.all.auto-deploy-k3s_1_37
-- nixosTests.k3s.all.configuration-k3s_1_34
-- nixosTests.k3s.all.configuration-k3s_1_35
-- nixosTests.k3s.all.configuration-k3s_1_36
-- nixosTests.k3s.all.configuration-k3s_1_37
-- nixosTests.k3s.all.etcd-k3s_1_34
-- nixosTests.k3s.all.etcd-k3s_1_35
-- nixosTests.k3s.all.etcd-k3s_1_36
-- nixosTests.k3s.all.etcd-k3s_1_37
-- nixosTests.k3s.all.image-upgrade-k3s_1_34
-- nixosTests.k3s.all.image-upgrade-k3s_1_35
-- nixosTests.k3s.all.image-upgrade-k3s_1_36
-- nixosTests.k3s.all.image-upgrade-k3s_1_37
-- nixosTests.k3s.all.multi-node-k3s_1_34
-- nixosTests.k3s.all.multi-node-k3s_1_35
-- nixosTests.k3s.all.multi-node-k3s_1_36
-- nixosTests.k3s.all.multi-node-k3s_1_37
-- nixosTests.k3s.all.single-node-k3s_1_34
-- nixosTests.k3s.all.single-node-k3s_1_35
-- nixosTests.k3s.all.single-node-k3s_1_36
-- nixosTests.k3s.all.single-node-k3s_1_37
-
-  :white_check_mark: 4 packages built:
-
-- k3s (k3s_1_36)
-- k3s_1_34
-- k3s_1_35
-- k3s_1_37
-
-Reviewed-by: rorosen <rorosen@users.noreply.github.com>
+We want to use `mkLicense` for custom licenses and not ad-hoc attr sets
