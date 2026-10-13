@@ -1,13 +1,13 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dbus: add check for invalid configuration
-Date: Tue, 13 Oct 2026 13:44:03 +0000
-Message-ID: <546421.rc4259402854@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 15:19:16 +0000
+Message-ID: <546421.rc4260519214@nixpkgs.nixlore.dev>
 In-Reply-To: <546421.rc3660643655@nixpkgs.nixlore.dev>
 References: <546421@nixpkgs.nixlore.dev> <546421.rc3660643655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546421#discussion_r4259402854
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546421#discussion_r4260519214
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              check_path () {
 > +                for path in $1/*.conf; do
 
-> Include all files in <includedir>foo.d</includedir> at this point. Files in the directory are included in undefined order. Only files ending in ".conf" are included.
-
-https://dbus.freedesktop.org/doc/dbus-daemon.1.html
-
-Looks like its not recursive, but .conf files themselves can also `<includedir>`.
-But I'm not sure how that can be reasonably supported.
+For now the current approach is probably enough.
