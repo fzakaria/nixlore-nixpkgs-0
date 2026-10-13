@@ -1,17 +1,19 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] varnish,varnishPackages: drop as EOL
-Date: Tue, 13 Oct 2026 06:44:16 +0000
-Message-ID: <573506.r5499740724@nixpkgs.nixlore.dev>
-In-Reply-To: <573506@nixpkgs.nixlore.dev>
-References: <573506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hibpwned: fix license
+Date: Tue, 13 Oct 2026 06:44:25 +0000
+Message-ID: <573240.r5499741885@nixpkgs.nixlore.dev>
+In-Reply-To: <573240@nixpkgs.nixlore.dev>
+References: <573240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573506#pullrequestreview-5499740724
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573240#pullrequestreview-5499741885
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
