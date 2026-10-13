@@ -1,27 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prpll: add riscv64-linux support
-Date: Tue, 13 Oct 2026 14:33:45 +0000
-Message-ID: <573550.c6147970744@nixpkgs.nixlore.dev>
-In-Reply-To: <573550@nixpkgs.nixlore.dev>
-References: <573550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-artifact: 0.20.0 -> 0.23.1
+Date: Tue, 13 Oct 2026 14:48:10 +0000
+Message-ID: <573430.c6148262282@nixpkgs.nixlore.dev>
+In-Reply-To: <573430@nixpkgs.nixlore.dev>
+References: <573430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573550#issuecomment-6147970744
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573430#issuecomment-6148262282
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 573550 --package prpll`
-Commit: `4990bf8ec2a3f67cc57fc4352cf002d87b2afd6b`
-
----
-### `loongarch64-linux`
-
-  ✅ 1 package built:
-
-- prpll
+Successfully created backport PR for `release-26.05`:
+- #573621
