@@ -1,52 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.flash-attn: 2.8.3.post1 -> 2.8.3.post2
-Date: Tue, 13 Oct 2026 12:52:32 +0000
-Message-ID: <573590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.flash-attn: 2.8.3.post1 -> 2.8.3.post2
+Date: Tue, 13 Oct 2026 12:52:33 +0000
+Message-ID: <573590.patch.df3cd7eb9024@nixpkgs.nixlore.dev>
+In-Reply-To: <573590@nixpkgs.nixlore.dev>
+References: <573590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573590/commits/df3cd7eb902482450e1730d9065a260b1c61582d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/Dao-AILab/flash-attention/compare/v2.8.3.post1...v2.8.3.post2
+
 Changelog: https://github.com/Dao-AILab/flash-attention/releases/tag/v2.8.3.post2
-
-cc @NixOS/cuda-maintainers 
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573590
-base-commit: bcb86632e08612aed58edf77d8567169657ae905
+ pkgs/development/python-modules/flash-attn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flash-attn/default.nix b/pkgs/development/python-modules/flash-attn/default.nix
+index 60ff02175341..501b504d7e22 100644
+--- a/pkgs/development/python-modules/flash-attn/default.nix
++++ b/pkgs/development/python-modules/flash-attn/default.nix
+@@ -27,7 +27,7 @@ let
+ in
+ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+   pname = "flash-attn";
+-  version = "2.8.3.post1";
++  version = "2.8.3.post2";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -36,7 +36,7 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+     repo = "flash-attention";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-IgK517JorAf9ERcimusF20HgnuETBNKgnGaOxWBuV/M=";
++    hash = "sha256-bMFvcVpOMSM0YrU7pmtwNWDubhdbWVqiu9DsPF3J1Hg=";
+   };
+ 
+   # Avoid that MAX_JOBS could be ignored with future updates
