@@ -1,136 +1,28 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.cuco: init at 0-unstable-2026-07-02
-Date: Tue, 13 Oct 2026 03:59:18 +0000
-Message-ID: <573480.patch.ca9552e24ace@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cuco: init at 0-unstable-2026-07-02
+Date: Tue, 13 Oct 2026 04:00:42 +0000
+Message-ID: <573480.c6137934329@nixpkgs.nixlore.dev>
 In-Reply-To: <573480@nixpkgs.nixlore.dev>
 References: <573480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573480/commits/ca9552e24ace85c8cdb12841ea7d629786096086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573480#issuecomment-6137934329
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for libcuvs
+## `nixpkgs-review` result
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573480 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --tests --package cudaPackages.cuco.gpuCheck --package cudaPackages.cuco`
+Commit: `95c3829de0c0f68c98a1de0b69db73deee6a6df7`
+
 ---
- .../cuda-modules/packages/cuco.nix            | 108 ++++++++++++++++++
- 1 file changed, 108 insertions(+)
- create mode 100644 pkgs/development/cuda-modules/packages/cuco.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/development/cuda-modules/packages/cuco.nix b/pkgs/development/cuda-modules/packages/cuco.nix
-new file mode 100644
-index 000000000000..78e98661143e
---- /dev/null
-+++ b/pkgs/development/cuda-modules/packages/cuco.nix
-@@ -0,0 +1,108 @@
-+{
-+  _cuda,
-+  addDriverRunpath,
-+  backendStdenv,
-+  catch2_3,
-+  cmake,
-+  cuda_cudart,
-+  cuda_nvcc,
-+  cudaAtLeast,
-+  cudaMajorMinorVersion,
-+  cudaNamePrefix,
-+  fetchFromGitHub,
-+  flags,
-+  lib,
-+  ninja,
-+  rapids-cmake,
-+  unstableGitUpdater,
-+}:
-+backendStdenv.mkDerivation (finalAttrs: {
-+  name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
-+  pname = "cuco";
-+  version = "0-unstable-2026-07-02"; # no tags :(
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "NVIDIA";
-+    repo = "cuCollections";
-+    rev = "0883368d39296f3bef3a058033141bcc642c5c54";
-+    hash = "sha256-fK7jpF4V5djX/drGabq8YePVm0AevM8W0jvPFtXXKZQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    cuda_nvcc
-+    rapids-cmake
-+  ];
-+
-+  buildInputs = [
-+    cuda_cudart
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail \
-+        "\''${CMAKE_CURRENT_BINARY_DIR}/CUCO_RAPIDS.cmake" \
-+        "${rapids-cmake}/share/rapids-cmake/RAPIDS.cmake"
-+  '';
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" flags.cmakeCudaArchitecturesString)
-+    (lib.cmakeBool "INSTALL_CUCO" true)
-+    (lib.cmakeBool "BUILD_BENCHMARKS" false)
-+    (lib.cmakeBool "BUILD_EXAMPLES" false)
-+    (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-+    (lib.cmakeFeature "CPM_Catch2_SOURCE" catch2_3.src.outPath)
-+    (lib.cmakeBool "CUCO_DOWNLOAD_ROARING_TESTDATA" false)
-+  ];
-+
-+  doCheck = false; # needs gpu
-+
-+  # stolen from cutlass
-+  # NOTE: Because the test cases immediately create and try to run the binaries, we don't have an opportunity
-+  # to patch them with autoAddDriverRunpath. To get around this, we add the driver runpath to the environment.
-+  # TODO: This would break Jetson when using cuda_compat, as it must come first.
-+  preCheck = lib.optionalString finalAttrs.finalPackage.doCheck ''
-+    export LD_LIBRARY_PATH="$(readlink -mnv "${addDriverRunpath.driverLink}/lib")"
-+  '';
-+
-+  passthru = {
-+    gpuCheck = finalAttrs.finalPackage.overrideAttrs {
-+      requiredSystemFeatures = [
-+        "big-parallel"
-+        "cuda"
-+      ];
-+      doCheck = true;
-+      enableParallelChecking = false; # 500+ tests
-+    };
-+
-+    updateScript = unstableGitUpdater { branch = "dev"; };
-+    platformAssertions = [
-+      {
-+        message = "cuCollections requires CCCL 3.4.3, first shipped with CUDA 13.4 (found ${cudaMajorMinorVersion})";
-+        assertion = cudaAtLeast "13.4";
-+      }
-+      # https://github.com/NVIDIA/cuCollections#requirements
-+      {
-+        message = "cuCollections supports CUDA compute capabilities 7.0 and newer (found ${builtins.toJSON backendStdenv.cudaCapabilities})";
-+        assertion = lib.all (lib.flip lib.versionAtLeast "7.0") backendStdenv.cudaCapabilities;
-+      }
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Header-only library of GPU-accelerated, concurrent data structures";
-+    homepage = "https://github.com/NVIDIA/cuCollections";
-+    license = lib.licenses.asl20;
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+    badPlatforms = _cuda.lib._mkMetaBadPlatforms finalAttrs;
-+    maintainers = with lib.maintainers; [ ethancedwards8 ];
-+    teams = [ lib.teams.cuda ];
-+  };
-+})
+  ✅ 2 packages built:
+
+- cudaPackages.cuco
+- cudaPackages.cuco.gpuCheck
