@@ -1,23 +1,23 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sockseek: 3.0.5 -> 3.0.6
+Subject: [PATCH 0/2] apvlv: fix license, small refactor
 Date: Tue, 13 Oct 2026 20:01:10 +0000
-Message-ID: <573742@nixpkgs.nixlore.dev>
+Message-ID: <573743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573742
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573743
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This correctly sets the runtime .NET to be ASP.NET Core runtime. In review, it was brought up that the runtime comes from SDK by default, but seems that it is not the case for ASP.NET Core, as before this commit, sockseek was crashing with "No frameworks were found". This was overlooked during catfeeding because removal of ASP.NET Core from the original PR was done at the last second. Oopsie!
+https://github.com/naihe2010/apvlv/blob/v0.7.0-final/src/main.cc
 
-cc @NixOS/dotnet
+Related to https://github.com/NixOS/nixpkgs/issues/564638
 
 ## Things done
 
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -25,14 +25,14 @@ cc @NixOS/dotnet
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -47,5 +47,5 @@ cc @NixOS/dotnet
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573742
-base-commit: 74d058e7481fab7d07a8d6c524d1991b939bef8d
+GitHub: https://github.com/NixOS/nixpkgs/pull/573743
+base-commit: d4293f7ed51c051d3ef2be71cb42875169673138
