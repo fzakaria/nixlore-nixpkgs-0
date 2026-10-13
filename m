@@ -1,104 +1,15 @@
-From: "Brancen Gregory" <brancengregory@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rv: init at 0.23.1
-Date: Tue, 13 Oct 2026 08:35:45 +0000
-Message-ID: <573525.patch.980d49c4d77f@nixpkgs.nixlore.dev>
-In-Reply-To: <573525@nixpkgs.nixlore.dev>
-References: <573525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btcpayserver: 2.4.2 -> 2.4.5
+Date: Tue, 13 Oct 2026 08:37:16 +0000
+Message-ID: <573332.merged.1791880636@nixpkgs.nixlore.dev>
+In-Reply-To: <573332@nixpkgs.nixlore.dev>
+References: <573332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573525/commits/980d49c4d77f43cccfd220498ab5b883cfefe8c6
-X-GitHub-Login: brancengregory
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573332
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rv/rv/package.nix | 79 ++++++++++++++++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/rv/rv/package.nix
-
-diff --git a/pkgs/by-name/rv/rv/package.nix b/pkgs/by-name/rv/rv/package.nix
-new file mode 100644
-index 000000000000..fa37c553a49f
---- /dev/null
-+++ b/pkgs/by-name/rv/rv/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  openssl,
-+  pkg-config,
-+  git,
-+  R,
-+  writableTmpDirAsHomeHook,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rv";
-+  version = "0.23.1";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "A2-ai";
-+    repo = "rv";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JH5FaNoKCj0q5x1YmnqgOfq6t1lOBZ1bmDKteWVS918=";
-+  };
-+
-+  cargoHash = "sha256-p94UXGR5dsfL11QcRytiryAAxYIt96sjXOCDIl/ym0A=";
-+
-+  buildFeatures = [ "cli" ];
-+
-+  # `R` in `buildInputs` lets its setup hook populate `R_LIBS_SITE`; `R` in
-+  # `nativeCheckInputs` puts `R` on `PATH` for the `rv run` tests.
-+  buildInputs = [
-+    openssl
-+    R
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  nativeCheckInputs = [
-+    git
-+    R
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  cargoTestFlags = [ "--no-fail-fast" ];
-+
-+  # These integration tests download a CRAN/Posit package index or clone a git
-+  # repository, which the build sandbox disallows.
-+  checkFlags = [
-+    "--skip=run_self_contained_ignores_ambient_project"
-+    "--skip=run_self_contained_works"
-+    "--skip=test_cache_with_global_set"
-+    "--skip=test_invalid_global_cache_path"
-+    "--skip=test_summary_with_global_set"
-+  ];
-+
-+  preCheck = ''
-+    export TERM=xterm-256color
-+    export LANG=C.UTF-8
-+    export LC_ALL=C.UTF-8
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Reproducible R package manager written in Rust";
-+    homepage = "https://github.com/A2-ai/rv";
-+    changelog = "https://github.com/A2-ai/rv/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    mainProgram = "rv";
-+    maintainers = [ lib.maintainers.brancengregory ];
-+  };
-+})
+Merged into master as e1d668ab3c321ff24446e1b7a32fb0a471931e11.
