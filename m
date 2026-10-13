@@ -1,22 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "podman, docker: use systemdLibs with compression support"
-Date: Tue, 13 Oct 2026 08:59:56 +0000
-Message-ID: <573367.rc4256673373@nixpkgs.nixlore.dev>
-In-Reply-To: <573367.rc4255314346@nixpkgs.nixlore.dev>
-References: <573367@nixpkgs.nixlore.dev> <573367.rc4255314346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] domination: 1.3.5 -> 1.3.6
+Date: Tue, 13 Oct 2026 09:00:09 +0000
+Message-ID: <573446.merged.1791882009@nixpkgs.nixlore.dev>
+In-Reply-To: <573446@nixpkgs.nixlore.dev>
+References: <573446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573367#discussion_r4256673373
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573446
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
-> @@ -11,6 +11,7 @@
->    libapparmor,
->    libseccomp,
->    libselinux,
-> +  # TODO: investigate why changing from `systemd` to `systemdMinimal` breaks `podman logs`
-
-Done, thanks!
+Merged into master as 0aeed3aae24ff7471e6c67674b35f2f0823c29e4.
