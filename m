@@ -1,112 +1,64 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rust: build script overrides
-Date: Tue, 13 Oct 2026 20:53:05 +0000
-Message-ID: <573765.patch.29c02978b957@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cargo-c: test build-script overrides
+Date: Tue, 13 Oct 2026 20:53:06 +0000
+Message-ID: <573765.patch.2c280f1e0b87@nixpkgs.nixlore.dev>
 In-Reply-To: <573765@nixpkgs.nixlore.dev>
 References: <573765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573765/commits/29c02978b957fd6463d8105238408e10f4034760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573765/commits/2c280f1e0b8759b7cfd2a3bf97297881bea1d7bb
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rust/hooks/cargo-setup-hook.sh            | 22 ++++++++++++++++++-
- pkgs/build-support/rust/hooks/default.nix     |  7 ++++++
- pkgs/build-support/rust/native.nix            | 10 +++++++++
- .../compilers/rust/make-rust-platform.nix     |  2 ++
- 4 files changed, 40 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/build-support/rust/native.nix
+ pkgs/build-support/rust/native.nix  |  9 ++++++++-
+ pkgs/by-name/ca/cargo-c/package.nix | 11 +++++++++++
+ 2 files changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-index 4ba6760a1a23..2ec2ac576c8c 100644
---- a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-@@ -86,10 +86,30 @@ cargoSetupPostPatchHook() {
-     echo "Finished cargoSetupPostPatchHook"
- }
- 
-+cargoBuildScriptOverrides() {
-+  if [[ -n "$__structuredAttrs" ]]; then
-+    if jq -e '. | has("rustNativeDeps")' "$NIX_ATTRS_JSON_FILE" > /dev/null; then
-+      echo "cargoBuildScriptOverrides"
-+    else
-+      return 0
-+    fi
-+  fi
-+
-+  mkdir -p .cargo
-+
-+  jq \
-+    --arg target '@rustcTargetSpec@' \
-+    '.rustNativeDeps | { target: { $target: . } }' \
-+    "$NIX_ATTRS_JSON_FILE" > .cargo/config.json
-+
-+  cat .cargo/config.json
-+  cat .cargo/config.json | jsontoml > .cargo/config.toml
-+}
-+
- if [ -z "${dontCargoSetupPostUnpack-}" ]; then
-   postUnpackHooks+=(cargoSetupPostUnpackHook)
- fi
- 
- if [ -z ${cargoVendorDir-} ]; then
--  postPatchHooks+=(cargoSetupPostPatchHook)
-+  postPatchHooks+=(cargoSetupPostPatchHook cargoBuildScriptOverrides)
- fi
-diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
-index d17c6c0b4a12..b7064d593919 100644
---- a/pkgs/build-support/rust/hooks/default.nix
-+++ b/pkgs/build-support/rust/hooks/default.nix
-@@ -1,5 +1,7 @@
- {
-   cargo-nextest,
-+  jq,
-+  go-toml,
-   clang,
-   diffutils,
-   lib,
-@@ -75,7 +77,12 @@
- 
-   cargoSetupHook = makeSetupHook {
-     name = "cargo-setup-hook.sh";
-+    propagatedBuildInputs = [
-+      jq
-+      go-toml
-+    ];
-     substitutions = {
-+      inherit (stdenv.targetPlatform.rust) rustcTargetSpec;
-       defaultConfig = ../fetchcargo-default-config.toml;
- 
-       # Specify the stdenv's `diff` by abspath to ensure that the user's build
 diff --git a/pkgs/build-support/rust/native.nix b/pkgs/build-support/rust/native.nix
-new file mode 100644
-index 000000000000..62c5352f5901
---- /dev/null
+index 62c5352f5901..217453021487 100644
+--- a/pkgs/build-support/rust/native.nix
 +++ b/pkgs/build-support/rust/native.nix
-@@ -0,0 +1,10 @@
-+{
-+  lib,
-+  libgit2,
-+}:
-+{
-+  libgit2-sys = {
-+    rustc-link-lib = [ "git2" ];
-+    rustc-link-search = [ "${libgit2.lib}/lib" ];
-+  };
-+}
-diff --git a/pkgs/development/compilers/rust/make-rust-platform.nix b/pkgs/development/compilers/rust/make-rust-platform.nix
-index 254ae918bbf6..249b84646fff 100644
---- a/pkgs/development/compilers/rust/make-rust-platform.nix
-+++ b/pkgs/development/compilers/rust/make-rust-platform.nix
-@@ -57,6 +57,8 @@
-         inherit runCommand rustc;
-       };
- 
-+      native = callPackage ../../../build-support/rust/native.nix { };
+@@ -3,8 +3,15 @@
+   libgit2,
+ }:
+ {
+-  libgit2-sys = {
++  # Attr name must be the unprefixed library name
++  # libgit2 -> git2
++  # The crate name does not matter.
++  git2 = {
++    # Unprefixed name to link `-lgit2`
+     rustc-link-lib = [ "git2" ];
++    # Linker search path to add
+     rustc-link-search = [ "${libgit2.lib}/lib" ];
 +
-       # Hooks
-       inherit
-         (callPackages ../../../build-support/rust/hooks {
++    # There are other attriibutes avaliable in the cargo manual.
+   };
+ }
+diff --git a/pkgs/by-name/ca/cargo-c/package.nix b/pkgs/by-name/ca/cargo-c/package.nix
+index 159334080752..31989e67aa20 100644
+--- a/pkgs/by-name/ca/cargo-c/package.nix
++++ b/pkgs/by-name/ca/cargo-c/package.nix
+@@ -24,8 +24,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-yqSrpBZUa0NmsPawYKKgywmbbG4zgguwfDF667s7zdo=";
+   };
+ 
++  __structuredAttrs = true;
+   cargoHash = "sha256-yeJWZtkgCRB0ipyTslsGcJi9Fi/XoWziuv74exRhAIk=";
+ 
++  # Not required, I just added it so it would yell at me
++  # if it didn't work.
++  env = {
++    LIBGIT2_NO_VENDOR = true;
++  };
++
++  rustNativeDeps = {
++    inherit (rustPlatform.native) git2;
++  };
++
+   nativeBuildInputs = [
+     pkg-config
+     (lib.getDev curl)
