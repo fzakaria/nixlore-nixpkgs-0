@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.graphite-web:_1.1.10-unstable-2?= =?utf-8?q?025-02-24_->_1.1.10-un=E2=80=A6?=
-Date: Tue, 13 Oct 2026 20:33:49 +0000
-Message-ID: <572826.c6154650296@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 20:44:26 +0000
+Message-ID: <572826.c6154831062@nixpkgs.nixlore.dev>
 In-Reply-To: <572826@nixpkgs.nixlore.dev>
 References: <572826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572826#issuecomment-6154650296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572826#issuecomment-6154831062
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Commit: [`2f201d33328ad0b1adb4290008d060137f6eedaf`](https://github.com/NixOS/ni
 Merge: [`180309371a6a1430f69c595ad6b4b4a0e5eb55b9`](https://github.com/NixOS/nixpkgs/commit/180309371a6a1430f69c595ad6b4b4a0e5eb55b9)
 
 Triggered by @Letgamer (62446107)
-Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/38463323783/attempts/1
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/38463323783/attempts/2
 
 ---
 ### `x86_64-linux`
