@@ -1,23 +1,30 @@
-From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] chicken: Run egg tests in installCheckPhase
-Date: Tue, 13 Oct 2026 11:01:00 +0000
-Message-ID: <573155.c6144077482@nixpkgs.nixlore.dev>
-In-Reply-To: <573155@nixpkgs.nixlore.dev>
-References: <573155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium-hsts-preload-list: 156.0.8068.1 -> 157.0.8103.0
+Date: Tue, 13 Oct 2026 11:01:49 +0000
+Message-ID: <573538.c6144091197@nixpkgs.nixlore.dev>
+In-Reply-To: <573538@nixpkgs.nixlore.dev>
+References: <573538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573155#issuecomment-6144077482
-X-GitHub-Login: DerGuteMoritz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573538#issuecomment-6144091197
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is great. I wanted to do this for a long time. Thank you. 
+@schembriaiden wants to merge this PR.
 
-Gladly!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: schembriaiden is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: schembriaiden is a maintainer of all touched packages on the master branch.
 
-> If we could find another way around that `installationHelper` though that would be great.
-
-Just had a shower thought which I think makes for a nicer appraoch. See the second commit I just pushed. Also note that we now no longer use `chicken-install` to run the tests since it's not possible to do that without also building the egg again. Instead, we now basically do it [how salmonella does it, too](https://github.com/mario-goulart/salmonella/blob/5458ae7cbe7840c41ca283462e19fd1f300cfb49/salmonella.scm#L639-L654). WDYT?
-
-`nixpkgs-review` is still running, will update the report as soon as it has finished.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
