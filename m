@@ -1,15 +1,26 @@
-From: "DeimElias" <DeimElias@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 3.32.1 -> 3.32.2
-Date: Tue, 13 Oct 2026 03:44:03 +0000
-Message-ID: <573474.c6137736429@nixpkgs.nixlore.dev>
-In-Reply-To: <573474@nixpkgs.nixlore.dev>
-References: <573474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add ECH options and config gen support
+Date: Tue, 13 Oct 2026 03:48:46 +0000
+Message-ID: <573085.rc4254513366@nixpkgs.nixlore.dev>
+In-Reply-To: <573085.patch.42ee16ffa292@nixpkgs.nixlore.dev>
+References: <573085@nixpkgs.nixlore.dev> <573085.patch.42ee16ffa292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573474#issuecomment-6137736429
-X-GitHub-Login: DeimElias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573085#discussion_r4254513366
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -1595,6 +1657,9 @@ in
+>            # Logs directory and mode
+>            LogsDirectory = "nginx";
+>            LogsDirectoryMode = "0750";
+> +          # State directory and mode
+> +          StateDirectory = "nginx";
+> +          StateDirectorMode = "0750";
+
+```suggestion
+          StateDirectoryMode = "0750";
+```
