@@ -1,47 +1,51 @@
-From: "Dmitry Skibitsky" <dmitryskibitsky@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotifast: 0.12.0 -> 0.13.0
-Date: Tue, 13 Oct 2026 16:24:14 +0000
-Message-ID: <573650.patch.03a5fdc129de@nixpkgs.nixlore.dev>
-In-Reply-To: <573650@nixpkgs.nixlore.dev>
-References: <573650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.coverage: 7.15.4 -> 7.16.2
+Date: Tue, 13 Oct 2026 16:27:34 +0000
+Message-ID: <573651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573650/commits/03a5fdc129de0bbb99783a4a27764437c8868ab8
-X-GitHub-Login: DmitrySkibitsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573651
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/crmne/spotifast/releases/tag/v0.13.0
+Diff: https://github.com/coveragepy/coveragepy/compare/7.15.4...7.16.2
 
-Assisted-by: Claude Sonnet 5.5 <noreply@anthropic.com>
+Changelog: https://github.com/coveragepy/coveragepy/blob/7.16.2/CHANGES.rst
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/sp/spotifast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sp/spotifast/package.nix b/pkgs/by-name/sp/spotifast/package.nix
-index 0ce6b2714e6f..6c69c57b8d70 100644
---- a/pkgs/by-name/sp/spotifast/package.nix
-+++ b/pkgs/by-name/sp/spotifast/package.nix
-@@ -37,7 +37,7 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "spotifast";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   __structuredAttrs = true;
- 
-@@ -45,10 +45,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "crmne";
-     repo = "spotifast";
-     tag = "v${version}";
--    hash = "sha256-+LSrPWmgQZLpIbJxbQbJuN3etG9DHcygzUKDLvRijwo=";
-+    hash = "sha256-Jy/9CN++s8SN0Tg/LS6QjEbnxrczebNhGmtKj6Txgl8=";
-   };
- 
--  cargoHash = "sha256-2thLwV0G3+DoKeZF7+xP7v8jgzeTpkamDYey/QBj0E0=";
-+  cargoHash = "sha256-tOBb0ur8HPvjZJQJs2NeDWnQABZpYyRt6sqKcYujzUw=";
- 
-   # projectm-sys only searches lib, while CMake may otherwise install to lib64.
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/573651
+base-commit: 3b583d8aa01b952a9a9cf7ee189af5f85e272b57
