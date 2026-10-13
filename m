@@ -1,26 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: load tcp_diag kernel module if tcpstat node collector is enabled
-Date: Thu, 08 Oct 2026 09:26:38 +0000
-Message-ID: <535387.rc4217218518@nixpkgs.nixlore.dev>
-In-Reply-To: <535387.rc3797054495@nixpkgs.nixlore.dev>
-References: <535387@nixpkgs.nixlore.dev> <535387.rc3797054495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Tue, 13 Oct 2026 05:44:02 +0000
+Message-ID: <535319.rc4255130433@nixpkgs.nixlore.dev>
+In-Reply-To: <535319.rc4069740493@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev> <535319.rc4069740493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535387#discussion_r4217218518
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r4255130433
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-> @@ -577,6 +577,18 @@ in
->          hardware.rtl-sdr.enable = mkDefault true;
->        })
->      ]
-> +    ++ [
-> +      (mkIf config.services.prometheus.exporters.node.enable {
-> +        # tcpstat depends on tcp_diag kernel module.
-> +        # If security.lockKernelModules is enabled, this module can't be loaded at runtime despite being required.
-> +        # Fix: load the kernel module if tcpstat is enabled.
+> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
+> @@ -496,490 +666,347 @@ in
+> [...]
+> 
+>        warnings =
+>          [ ]
+> -        ++ lib.optionals (cfg.localConfig.profiles == [ ]) [
+> -          "By not specifying profiles in services.crowdsec.localConfig.profiles, CrowdSec will not react to any alert by default."
+> +        ++ lib.optionals (cfg.showDataDirBreakingChange) [
+> +          "BREAKING CHANGE: If there are any errors from `crowdsec-setup`, please remove its data directory (`rm -rf /var/lib/crowdsec`) and try rebuilding your nixos config then."
+> +        ]
 
-@SuperSandro2000 friendly ping
+This is not yet resolved, the warning is still there, while IMO not providing benefit.
