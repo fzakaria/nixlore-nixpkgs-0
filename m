@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] netbsd: Upgrade to 11, and switch to GCC NG
-Date: Tue, 13 Oct 2026 19:27:01 +0000
-Message-ID: <573715.c6153447184@nixpkgs.nixlore.dev>
-In-Reply-To: <573715@nixpkgs.nixlore.dev>
-References: <573715@nixpkgs.nixlore.dev>
+Subject: Re: DigiDoc improper signature verification
+Date: Tue, 13 Oct 2026 19:27:26 +0000
+Message-ID: <573669.c6153454617@nixpkgs.nixlore.dev>
+In-Reply-To: <573669@nixpkgs.nixlore.dev>
+References: <573669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573715#issuecomment-6153447184
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573669#issuecomment-6153454617
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can all the `compat` fixes be squashed into one nixpkgs commit (after separating the version)?
+https://github.com/open-eid/libdigidocpp/pull/735 got released in https://github.com/open-eid/libdigidocpp/releases/tag/v4.5.0, which bumped in nixpkgs in https://github.com/NixOS/nixpkgs/pull/554324.
+
+26.05 uses libdigidocpp 4.4.0. Let's backport that version bump.
