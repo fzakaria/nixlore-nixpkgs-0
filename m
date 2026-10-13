@@ -1,27 +1,22 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] linuxPackages.nvidiaPackages: build each driver in a scope, expose the userspace tools without a kernel
-Date: Tue, 13 Oct 2026 15:57:45 +0000
-Message-ID: <570177.rc4260954840@nixpkgs.nixlore.dev>
-In-Reply-To: <570177.patch.390d119e83f5@nixpkgs.nixlore.dev>
-References: <570177@nixpkgs.nixlore.dev> <570177.patch.390d119e83f5@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 16:24:43 +0000
+Message-ID: <570177.r5504770573@nixpkgs.nixlore.dev>
+In-Reply-To: <570177@nixpkgs.nixlore.dev>
+References: <570177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#discussion_r4260954840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#pullrequestreview-5504770573
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -568,12 +601,12 @@ in
-> [...]
-> -              assertion = cfg.gsp.enable -> (cfg.package ? firmware);
-> +              assertion = cfg.gsp.enable -> (nvidia_x11 ? firmware);
->                message = "This version of NVIDIA driver does not provide a GSP firmware.";
->              }
->  
->              {
-> -              assertion = useOpenModules -> (cfg.package ? open);
-> +              assertion = useOpenModules -> (nvidiaPackages.${cfg.package.branch or "stable"}.open != null);
+Changes requested.
 
-This is going to break with `mkDriver` and an old driver version, since `branch` then defaults to the version so it checks `stable` which always has an open module.
+Ok some thoughts:
+- Overall the changes look sensible, although this PR also contains a bunch of changes unrelated to the PR itself. Even if those changes make sense.
+- The same feedback from #519313 applies here, why is #566223 part of this change?
+- I'm curious what the reasoning behind this change is. Because from my POV this doesn't really improve the maintainability of the code. Especially since it has to try and maintain compatibility.
+  - I'll add that I'm personally starting to lean towards the "burn it down and start over sensibly" camp with regards to the implementation. But that needs to be prototyped out-of-tree.
+- It does highlight a number of other packages that really shouldn't be depending on the specific nvidia driver. I'm honestly not sure there are any non-kernel package that would need to directly link with the nvidia driver directly....
