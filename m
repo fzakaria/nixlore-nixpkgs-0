@@ -1,15 +1,17 @@
-From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] chicken: Run egg tests in installCheckPhase
-Date: Tue, 13 Oct 2026 13:13:15 +0000
-Message-ID: <573155.c6146359820@nixpkgs.nixlore.dev>
-In-Reply-To: <573155@nixpkgs.nixlore.dev>
-References: <573155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivan: 059-unstable-2025-02-20 -> 059-unstable-2026-10-15
+Date: Tue, 13 Oct 2026 13:15:05 +0000
+Message-ID: <573510.c6146393465@nixpkgs.nixlore.dev>
+In-Reply-To: <573510@nixpkgs.nixlore.dev>
+References: <573510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573155#issuecomment-6146359820
-X-GitHub-Login: DerGuteMoritz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573510#issuecomment-6146393465
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, this needed a few more iterations :sweat_smile: Turns out that some eggs' tests expect the source directory to also contain the built artifacts still. Solved this via multiple outputs now, hope it makes sense! Oh yeah, for some reason, `s48-modules`' tests don't pass anymore now but [they also don't in salmonella with the same error](http://salmonella-linux-x86.call-cc.org/chicken-5/clang/linux/x86/2026/10/11/salmonella-report/test/s48-modules.html) so there's that :shrug:
+@GrimmTheShrimp uhh i missed that where did you see that warning? (I don't think `nix-build -A ivan` printed that for me)
+
+Updated!
