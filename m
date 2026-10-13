@@ -1,15 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] corsix-th: 0.69.2 -> 0.70.1, use Lua 5.5
-Date: Tue, 13 Oct 2026 07:46:22 +0000
-Message-ID: <571365.merged.1791877582@nixpkgs.nixlore.dev>
-In-Reply-To: <571365@nixpkgs.nixlore.dev>
-References: <571365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: fix mingw build target
+Date: Tue, 13 Oct 2026 08:41:30 +0000
+Message-ID: <571545.r5500939765@nixpkgs.nixlore.dev>
+In-Reply-To: <571545@nixpkgs.nixlore.dev>
+References: <571545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571365
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571545#pullrequestreview-5500939765
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddd170e7f178e312849ec940aedd5c913b1f5daa.
+Approved.
+
+LGTM. Let's give @artemist  a few days to see this.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
