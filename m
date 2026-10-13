@@ -1,30 +1,25 @@
-From: "ndgigliotti" <ndgigliotti@users.noreply.github.com>
+From: "brsvh" <brsvh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Tracking:_End=E2=80=90to=E2=80=90end_NixOS_boot_security?=
-Date: Tue, 13 Oct 2026 03:29:36 +0000
-Message-ID: <549372.c6137555257@nixpkgs.nixlore.dev>
-In-Reply-To: <549372@nixpkgs.nixlore.dev>
-References: <549372@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_onlyoffice-documentserver:_all_conversions_to_PDF_fail_?= =?utf-8?q?=E2=80=94_font=5Fselection.bin_is_not_next_to_the_x2t_binary?=
+Date: Tue, 13 Oct 2026 08:32:31 +0000
+Message-ID: <549280.c6141578256@nixpkgs.nixlore.dev>
+In-Reply-To: <549280@nixpkgs.nixlore.dev>
+References: <549280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549372#issuecomment-6137555257
-X-GitHub-Login: ndgigliotti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549280#issuecomment-6141578256
+X-GitHub-Login: brsvh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @emilazy and @ElvishJerricco, I wanted to check how this fits with your work before opening any PRs.
+I hit two issues with ONLYOFFICE 9.3.1. PDF export was failing because `x2t` couldn't find `font_selection.bin`. I also had crashes when exporting presentations with SVG images to either PPTX or PDF. Fixing the font path didn't fix that second problem. This was on x86_64-linux with nixpkgs `151fa4e8ddfd`.
 
-I had trouble getting Secure Boot working on my Surface Laptop Studio 2. Limine went to a black screen without ever showing its menu. Lanzaboote boots fine from a USB stick, but hangs on a black screen right after the systemd-boot menu when booting from the internal SSD. A plain systemd-stub UKI boots fine from the same disk.
+The font workaround described above worked for me. I set `FileConverter.converter.fontDir` to `${x2t-with-fonts-and-themes}/converter` in `production-linux.json`.
 
-I built a UKI installer into the stock systemd-boot module with a lot of help from Codex and Claude Code. It builds one UKI per generation with systemd-stub and ukify, and can sign them with a db key kept on the machine. I reviewed the code and run it daily. It's been my laptop's only boot path for a couple of weeks, with Secure Boot on and a TPM-unlocked LUKS root, through systemd updates and rollbacks. I also had help writing this comment, which I reviewed too.
+The SVG crash turned out to be a C++ runtime issue. The flags in `Common/base.pri` gave `x2t` and `libgraphics.so` their own statically linked copies of libstdc++. During regex cleanup, a vtable resolved to the copy in `x2t`, and its runtime tried to free the other copy's static classic locale. That ended with `free(): invalid size` and exit 134. Both components were built with the same GCC version.
 
-The working branch includes NixOS VM tests: https://github.com/NixOS/nixpkgs/compare/master...ndgigliotti:nixpkgs:systemd-boot-uki-signed-managers
+I've put my local fix in [brsvh/infix@d44f88d](https://github.com/brsvh/infix/commit/d44f88df4563195ce139a2eecff5fc8d6c4822c9). It removes the forced `-static-libstdc++ -static-libgcc` flags across the converter components and includes the font directory workaround.
 
-I could submit it in four parts:
+With both changes, the conversions I tried through the FHS wrapper completed successfully. It works.
 
-1. Unsigned UKIs
-2. Signing UKIs
-3. Keeping old generations' images across systemd updates
-4. Signing systemd-boot itself
-
-Install-time signing conflicts with your build-time approach, so I don't want to push 2 and 4 as a competing design. Would 1 and 3 be useful, or do your plans already cover UKIs? If nothing fits, I'll keep it out of tree and switch to yours when it lands.
+I'd like to follow up with a fix PR to nixpkgs. For the font issue, I'd put `font_selection.bin` beside `x2t`, as suggested here. If anyone else is hitting either problem, could you try this fix and let me know how it goes? It'd be helpful to hear whether it works on other setups before I open the PR.
