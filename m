@@ -1,47 +1,32 @@
-From: "womeier" <womeier@users.noreply.github.com>
+From: "Wolfgang Meier" <womeier@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocqPackages.CertiRocq fix dependency
-Date: Tue, 13 Oct 2026 11:09:33 +0000
-Message-ID: <573561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocqPackages.CertiRocq: fix wasmcert dependency version
+Date: Tue, 13 Oct 2026 11:09:34 +0000
+Message-ID: <573561.patch.626dc3491686@nixpkgs.nixlore.dev>
+In-Reply-To: <573561@nixpkgs.nixlore.dev>
+References: <573561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573561/commits/626dc349168698d87dc9640a1d0f716874720283
 X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Pierre Roux <pierre.roux@onera.fr>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573561
-base-commit: 22579286c995d89feb17f46089dc7e67573e7123
+ pkgs/development/rocq-modules/wasmcert/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/rocq-modules/wasmcert/default.nix b/pkgs/development/rocq-modules/wasmcert/default.nix
+index 1fdb6666b239..505720ee17eb 100644
+--- a/pkgs/development/rocq-modules/wasmcert/default.nix
++++ b/pkgs/development/rocq-modules/wasmcert/default.nix
+@@ -30,7 +30,7 @@ mkCoqDerivation {
+     lib.switch
+       [ coq.coq-version mathcomp-boot.version ]
+       [
+-        (case (lib.versions.range "9.0" "9.2") (lib.versions.range "2.4" "2.6") "2.2.1")
++        (case (lib.versions.range "9.2" "9.2") (lib.versions.range "2.4" "2.6") "2.2.1") # wasmcert 2.2.1 also supports Rocq 9.1 but would break CertiRocq
+         (case (lib.versions.range "8.20" "9.1") (lib.versions.range "2.4" "2.5") "2.2.0")
+       ]
+       null;
