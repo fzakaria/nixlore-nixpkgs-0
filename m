@@ -1,46 +1,43 @@
 From: "ginkogruen" <jasper@wolter-koeln.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gleam: 1.19.1 -> 1.19.2
-Date: Tue, 13 Oct 2026 17:53:49 +0000
-Message-ID: <573704.patch.beb6bc569cc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gleam: build against `rustPackages_1_98`
+Date: Tue, 13 Oct 2026 17:53:50 +0000
+Message-ID: <573704.patch.0c35b950b466@nixpkgs.nixlore.dev>
 In-Reply-To: <573704@nixpkgs.nixlore.dev>
 References: <573704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573704/commits/beb6bc569cc9793df04c61cfab9af63edf071dc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573704/commits/0c35b950b4664358583b9b0814fb519b6ca3b577
 X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-
-https://github.com/gleam-lang/gleam/blob/v1.19.2/CHANGELOG.md
-(cherry picked from commit 9d0c7c5fc7aa5ebfee70bf030b1dce6c13bfc86d)
+This is part of the backport to fix [CVE-2026-103061](https://tracker.security.nixos.org/suggestions/by-id/51725)
+in the `release-26.05` branch and is needed to get
+`gleam` to build successfully.
 ---
- pkgs/by-name/gl/gleam/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gl/gleam/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
-index c98839bb0e50..6b13d0c75c91 100644
+index 6b13d0c75c91..43bc591a2a1d 100644
 --- a/pkgs/by-name/gl/gleam/package.nix
 +++ b/pkgs/by-name/gl/gleam/package.nix
-@@ -17,16 +17,16 @@
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  rustPlatform,
++  rustPackages_1_98,
  
- rustPlatform.buildRustPackage (finalAttrs: {
+   fetchFromGitHub,
+   git,
+@@ -15,7 +15,7 @@
+   writableTmpDirAsHomeHook,
+ }:
+ 
+-rustPlatform.buildRustPackage (finalAttrs: {
++rustPackages_1_98.rustPlatform.buildRustPackage (finalAttrs: {
    pname = "gleam";
--  version = "1.19.1";
-+  version = "1.19.2";
+   version = "1.19.2";
  
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = "gleam";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hgi/t4xqQknvx2i1ulcs1pc7iQUP0TQHuRksNyc4F88=";
-+    hash = "sha256-L7M1/nGDiB4D+yX1cjQ7mqNQ7YuC1BctLXEvnNjPz7A=";
-   };
- 
--  cargoHash = "sha256-XazhZxqFS+XZhynWH20H5c4yCHQUhi0fcwBrK00sHaM=";
-+  cargoHash = "sha256-ZyxYe7O+XDcSuWGBACv3F8FNmdCfHwVUrwx34E1a5es=";
- 
-   nativeBuildInputs = [
-     pkg-config
