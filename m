@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] mongodb-compass: 1.49.7 -> 1.49.12
-Date: Mon, 12 Oct 2026 22:22:56 +0000
-Message-ID: <568170.merged.1791843776@nixpkgs.nixlore.dev>
-In-Reply-To: <568170@nixpkgs.nixlore.dev>
-References: <568170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mojave-gtk-theme: reinit at 2024-11-15
+Date: Tue, 13 Oct 2026 01:51:58 +0000
+Message-ID: <568456.c6136337678@nixpkgs.nixlore.dev>
+In-Reply-To: <568456@nixpkgs.nixlore.dev>
+References: <568456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568170
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568456#issuecomment-6136337678
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 0af7da2023a5ffdbf8bfbdaa6ca1b72dca00b4d0.
+Rebased onto master to fix the `aliases.nix` conflict, a new alias had landed next to the one this removes. The expression itself is unchanged.
