@@ -1,15 +1,24 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.libnvshmem: 3.7.2-0 -> 3.8.0-0
-Date: Tue, 13 Oct 2026 14:47:06 +0000
-Message-ID: <573571.merged.1791902826@nixpkgs.nixlore.dev>
-In-Reply-To: <573571@nixpkgs.nixlore.dev>
-References: <573571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] radicle-artifact: 0.20.0 -> 0.23.1
+Date: Tue, 13 Oct 2026 14:48:08 +0000
+Message-ID: <573621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573571
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20b0f299c8bb46cb1d1dbb77d6c39b01406c1181.
+Bot-based backport to `release-26.05`, triggered by a label in #573430.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573621
+base-commit: bc3da0322e84810e0c422b53d69f67b72fcaeb02
