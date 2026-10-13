@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "DeimElias" <DeimElias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cudaPackages.nvpl_*: fix CMake and pkg-config files with split outputs
-Date: Tue, 13 Oct 2026 03:43:06 +0000
-Message-ID: <573071.c6137724350@nixpkgs.nixlore.dev>
-In-Reply-To: <573071@nixpkgs.nixlore.dev>
-References: <573071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 3.32.1 -> 3.32.2
+Date: Tue, 13 Oct 2026 03:44:03 +0000
+Message-ID: <573474.c6137736429@nixpkgs.nixlore.dev>
+In-Reply-To: <573474@nixpkgs.nixlore.dev>
+References: <573474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573071#issuecomment-6137724350
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573474#issuecomment-6137736429
+X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-potentially relevant https://github.com/NixOS/nixpkgs/pull/570754
+@NixOS/nixpkgs-merge-bot merge
