@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wowup-cf: 2.23.1 -> 2.24.0
-Date: Tue, 13 Oct 2026 07:21:28 +0000
-Message-ID: <573502.merged.1791876088@nixpkgs.nixlore.dev>
-In-Reply-To: <573502@nixpkgs.nixlore.dev>
-References: <573502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-artwork.wallpapers: render simple-blue and simple-dark-gray at 5120x2880
+Date: Tue, 13 Oct 2026 07:22:00 +0000
+Message-ID: <573404.c6140468484@nixpkgs.nixlore.dev>
+In-Reply-To: <573404@nixpkgs.nixlore.dev>
+References: <573404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573502
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573404#issuecomment-6140468484
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da544a65e6a370048a17f568061648238e2d7167.
+Oh also, GNOME can render the SVG as-is. In theory there's no need to convert it to a bitmap, however it's blurry...
