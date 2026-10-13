@@ -1,28 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [release-26.05] codechecker: 6.28.0 -> 6.28.3
-Date: Tue, 13 Oct 2026 22:00:44 +0000
-Message-ID: <572554.c6156102471@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 22:07:27 +0000
+Message-ID: <572554.merged.1791929247@nixpkgs.nixlore.dev>
 In-Reply-To: <572554@nixpkgs.nixlore.dev>
 References: <572554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572554#issuecomment-6156102471
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572554
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 572554`
-Commit: `e94bdf7ebda37ca6a55a491b8bb095a0142059e2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- codechecker
-- codechecker.dist
+Merged into release-26.05 as 57520fa76b2aa8022ab4db342a10129b4b9fdac1.
