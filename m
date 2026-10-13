@@ -1,48 +1,49 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "gquetel" <gquetel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.29.4 -> 0.29.5
-Date: Tue, 13 Oct 2026 15:10:55 +0000
-Message-ID: <573611.r5505775097@nixpkgs.nixlore.dev>
-In-Reply-To: <573611@nixpkgs.nixlore.dev>
-References: <573611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.{mlflow,mlflow-skinny,mlflow-tracing}: 3.17.0 -> 3.17.1
+Date: Tue, 13 Oct 2026 15:10:56 +0000
+Message-ID: <573628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573611#pullrequestreview-5505775097
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573628
+X-GitHub-Login: gquetel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/mlflow/mlflow/releases/tag/v3.17.1
 
-## :white_check_mark: `nixpkgs-review` result for [#573611](https://github.com/NixOS/nixpkgs/pull/573611)
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 573611`
-Commit: [`a987b88d2318fb7e03914e7bf2dcdf69c2216874`](https://github.com/NixOS/nixpkgs/commit/a987b88d2318fb7e03914e7bf2dcdf69c2216874) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a987b88d2318fb7e03914e7bf2dcdf69c2216874..pull/573611/head))
-Merge: [`6ceb64f54b0b1ce145764bee8c5a831c6779300b`](https://github.com/NixOS/nixpkgs/commit/6ceb64f54b0b1ce145764bee8c5a831c6779300b)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/38418019274/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- headscale
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- headscale
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- headscale
-
-Reviewed-by: debtquity <debtquity@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/573628
+base-commit: b78ec6ee455e457c6f14fbefb324cab2e48e20a4
