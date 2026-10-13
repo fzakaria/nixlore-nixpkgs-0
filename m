@@ -1,49 +1,47 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.ICU: use a linker script on Linux instead of a dummy .so
-Date: Tue, 13 Oct 2026 01:41:17 +0000
-Message-ID: <573445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.ICU: use a linker script on Linux instead of a dummy .so
+Date: Tue, 13 Oct 2026 01:41:18 +0000
+Message-ID: <573445.patch.35c402766085@nixpkgs.nixlore.dev>
+In-Reply-To: <573445@nixpkgs.nixlore.dev>
+References: <573445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573445/commits/35c402766085eb4243d2b1fb379771d85abf3913
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems more idiomatic for Linux compared to generating a dummy shared library.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573445
-base-commit: 69bdfefd9d44b37afb7ad8ebc9a4ca2048b4d83e
+ .../darwin/by-name/ic/ICU/package.nix          | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/by-name/ic/ICU/package.nix b/pkgs/os-specific/darwin/by-name/ic/ICU/package.nix
+index 80c8fe633e16..ecd337708c72 100644
+--- a/pkgs/os-specific/darwin/by-name/ic/ICU/package.nix
++++ b/pkgs/os-specific/darwin/by-name/ic/ICU/package.nix
+@@ -195,14 +195,16 @@ let
+                 ln -s libicucore.A.dylib "$out/lib/libicucore.dylib"
+               ''
+               + lib.optionalString stdenv.hostPlatform.isLinux ''
+-                ${stdenv.cc.targetPrefix}cc -shared \
+-                  -L "$out/lib" \
+-                  -Wl,--no-as-needed \
+-                  -licuuc \
+-                  -licudata \
+-                  -licui18n \
+-                  -licuio \
+-                  -o "$out/lib/libicucore.so.A"
++                cat <<EOF > "$out/lib/libicucore.so.A"
++                INPUT(
++                  AS_NEEDED (
++                    $out/lib/libicuuc.so
++                    $out/lib/libicudata.so
++                    $out/lib/libicui18n.so
++                    $out/lib/libicuio.so
++                  )
++                )
++                EOF
+                 ln -s libicucore.so.A "$out/lib/libicucore.so"
+               ''
+             )
