@@ -1,17 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinchflat-ngx: init at 2026.10.15
-Date: Tue, 13 Oct 2026 17:38:58 +0000
-Message-ID: <573009.c6151500865@nixpkgs.nixlore.dev>
-In-Reply-To: <573009@nixpkgs.nixlore.dev>
-References: <573009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: fix Python discovery when cross compiling
+Date: Tue, 13 Oct 2026 17:43:33 +0000
+Message-ID: <572620.c6151581467@nixpkgs.nixlore.dev>
+In-Reply-To: <572620@nixpkgs.nixlore.dev>
+References: <572620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573009#issuecomment-6151500865
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572620#issuecomment-6151581467
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't currently have plans on extending the module for PG support. I'd be open to reviewing a PR that does so, but I'm personally ok with the sqlite db for now.
+It doesn't seem there's any real use of pyverbs outside of academic research projects, but your point makes sense.
 
-If someone is touching the module though, I'd encourage renaming extraConfig -> settings. :)
+I've taken your advice, but used `pythonOnBuildForHost` instead which seems more idiomatic. I've also set it unconditionally: if it breaks somehow, I'd like both regular & cross builds to break the same way, in the spirit of "fail fast and loud."
