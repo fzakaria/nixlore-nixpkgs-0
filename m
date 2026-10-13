@@ -1,21 +1,28 @@
-From: "Panakotta00" <Panakotta00@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] magicq: 1.9.7.3 -> 1.9.9.0
-Date: Tue, 13 Oct 2026 21:54:33 +0000
-Message-ID: <572437.r5510469427@nixpkgs.nixlore.dev>
-In-Reply-To: <572437@nixpkgs.nixlore.dev>
-References: <572437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] codechecker: 6.28.0 -> 6.28.3
+Date: Tue, 13 Oct 2026 22:00:44 +0000
+Message-ID: <572554.c6156102471@nixpkgs.nixlore.dev>
+In-Reply-To: <572554@nixpkgs.nixlore.dev>
+References: <572554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572437#pullrequestreview-5510469427
-X-GitHub-Login: Panakotta00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572554#issuecomment-6156102471
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Yes I checked, version, Wayland and XWayland do be working for be aswell. I do not need QT_STYLE_OVERRIDE or anything.
-Actually, before I had some Rendering artifacts when using Wayland, overriding with QT_QPA_PLATFORM=xcb solved that. I don't have to do that anymore, so improvemnt.
-So... lgtm
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Panakotta00 <Panakotta00@users.noreply.github.com>
+Command: `nixpkgs-review pr 572554`
+Commit: `e94bdf7ebda37ca6a55a491b8bb095a0142059e2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- codechecker
+- codechecker.dist
