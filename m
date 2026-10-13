@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: simplify cargo dependency logic
-Date: Tue, 13 Oct 2026 09:07:18 +0000
-Message-ID: <573282.c6142168705@nixpkgs.nixlore.dev>
-In-Reply-To: <573282@nixpkgs.nixlore.dev>
-References: <573282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-tuwunel: 1.9.3 -> 1.9.4
+Date: Tue, 13 Oct 2026 09:08:14 +0000
+Message-ID: <573422.merged.1791882494@nixpkgs.nixlore.dev>
+In-Reply-To: <573422@nixpkgs.nixlore.dev>
+References: <573422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573282#issuecomment-6142168705
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573422
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, you can check the FOD of a ruby package still works by doing
-`nix-build -A gitlab.rubyEnv.gems.<name>.cargoDeps.vendorStaging --check`
+Merged into release-26.05 as 567d369f24ac7bab80eafd1e99df906a591ff8ba.
