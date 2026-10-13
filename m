@@ -1,67 +1,43 @@
 From: "fsagbuya" <fa@m-labs.ph>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/flarum: raise PHP memory_limit for Flarum 2
-Date: Tue, 13 Oct 2026 09:28:10 +0000
-Message-ID: <573541.patch.06b605c82c15@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] flarum: rename to flarum_1
+Date: Tue, 13 Oct 2026 09:28:11 +0000
+Message-ID: <573541.patch.cbab75cd5edb@nixpkgs.nixlore.dev>
 In-Reply-To: <573541@nixpkgs.nixlore.dev>
 References: <573541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573541/commits/06b605c82c15217147bf662d16b305ac67d28d97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573541/commits/cbab75cd5edb09b7d4bb52ab656944b2ae93afc0
 X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/flarum.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ .../manual/release-notes/rl-2611.section.md   |    6 +
+ nixos/modules/services/web-apps/flarum.nix    |   19 +-
+ nixos/tests/all-tests.nix                     |    9 +-
+ nixos/tests/flarum.nix                        |    5 +-
+ pkgs/by-name/fl/flarum/composer.lock          | 9483 -----------------
+ pkgs/by-name/fl/flarum/package.nix            |   36 -
+ pkgs/by-name/fl/flarum_1/composer.lock        | 9483 +++++++++++++++++
+ pkgs/by-name/fl/flarum_1/package.nix          |   38 +
+ pkgs/top-level/aliases.nix                    |    1 +
+ 9 files changed, 9557 insertions(+), 9523 deletions(-)
+ delete mode 100644 pkgs/by-name/fl/flarum/composer.lock
+ delete mode 100644 pkgs/by-name/fl/flarum/package.nix
+ create mode 100644 pkgs/by-name/fl/flarum_1/composer.lock
+ create mode 100644 pkgs/by-name/fl/flarum_1/package.nix
 
+[nixlore: this patch is 725389 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
 diff --git a/nixos/modules/services/web-apps/flarum.nix b/nixos/modules/services/web-apps/flarum.nix
-index abc4d8de8633..ad5e093486ec 100644
---- a/nixos/modules/services/web-apps/flarum.nix
-+++ b/nixos/modules/services/web-apps/flarum.nix
-@@ -38,6 +38,11 @@ let
-     }
-   );
- 
-+  # Flarum 2's cache:clear rebuilds all compiled assets, which needs more
-+  # than PHP's default 128M memory limit.
-+  memoryLimit = "512M";
-+  flarumCli = "php -d memory_limit=${memoryLimit} flarum";
-+
-   phpFormat = pkgs.formats.php { };
- 
-   configPhpFile = phpFormat.generate "flarum-config.php" {
-@@ -288,9 +293,11 @@ in
-         "pm.min_spare_servers" = mkDefault 1;
-         "pm.max_spare_servers" = mkDefault 3;
-       };
--      phpOptions = ''
-+      # mkBefore so the pool's own phpOptions can override these
-+      phpOptions = mkBefore ''
-         error_log = syslog
-         log_errors = on
-+        memory_limit = ${memoryLimit}
-       '';
-     };
- 
-@@ -383,7 +390,7 @@ in
-               ${pkgs.replace-secret}/bin/replace-secret '@databasePassword@' \
-                 ${escapeShellArg cfg.databasePasswordFile} /tmp/flarum-install.json
-             ''}
--            php flarum install --file=/tmp/flarum-install.json
-+            ${flarumCli} install --file=/tmp/flarum-install.json
-           fi
-           touch .flarum-installed
-         fi
-@@ -398,8 +405,8 @@ in
-         fi
- 
-         if [ -f config.php ]; then
--          php flarum migrate
--          php flarum cache:clear
-+          ${flarumCli} migrate
-+          ${flarumCli} cache:clear
-         fi
-       '';
-     };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+diff --git a/nixos/tests/flarum.nix b/nixos/tests/flarum.nix
+diff --git a/pkgs/by-name/fl/flarum/composer.lock b/pkgs/by-name/fl/flarum/composer.lock
+diff --git a/pkgs/by-name/fl/flarum/package.nix b/pkgs/by-name/fl/flarum/package.nix
+diff --git a/pkgs/by-name/fl/flarum_1/composer.lock b/pkgs/by-name/fl/flarum_1/composer.lock
+diff --git a/pkgs/by-name/fl/flarum_1/package.nix b/pkgs/by-name/fl/flarum_1/package.nix
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/cbab75cd5edb09b7d4bb52ab656944b2ae93afc0.patch
