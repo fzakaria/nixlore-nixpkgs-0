@@ -1,41 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ollama Pull API name.go IsValid server-side request forgery
-Date: Tue, 13 Oct 2026 16:52:53 +0000
-Message-ID: <573662@nixpkgs.nixlore.dev>
+Subject: siyuan: security issues < 3.8.6
+Date: Tue, 13 Oct 2026 16:53:32 +0000
+Message-ID: <573663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573663
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2994)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2995)
 
-## [CVE-2026-108836](https://tracker.security.nixos.org/suggestions/by-id/51427) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-108836))
+## [CVE-2026-109309](https://tracker.security.nixos.org/suggestions/by-id/51459) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-109309))
 
-**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
+- User Interaction (UI): Active (A)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified User Interaction (MUI): Active (A)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -48,60 +47,73 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Ollama Pull API name.go IsValid server-side request forgery**
-A vulnerability has been found in Ollama up to 0.34.1. The affected element is the function IsValid of the file types/model/name.go of the component Pull API. The manipulation leads to server-side request forgery. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 0.34.2 is sufficient to fix this issue. The identifier of the patch is dfabde4539e42ba1e1eab50a3a50b88aea7958a0. It is suggested to upgrade the affected component.
+**SiYuan v3.7.0 before v3.8.6 Arbitrary File Read via Plugin ResponseFile.Path**
+SiYuan v3.7.0 before v3.8.6 contains an absolute path traversal vulnerability in the kernel's private plugin HTTP server, which passes a kernel plugin handler's ResponseFile.Path to gin's Context.File without validation. Attackers supplying a malicious kernel plugin can return an absolute path to read any file readable by the SiYuan process, including the API token and conf.json.
 
 ### References
 
-- [VDB-416610 | Ollama Pull API name.go IsValid server-side request forgery](https://vuldb.com/vuln/416610) (`vdb-entry`, `technical-description`)
-- [VDB-416610 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/416610/cti) (`signature`, `permissions-required`)
-- [CVE-2026-108836 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-108836) (`third-party-advisory`)
-- [Submit #972855 | ollama Ollama 0.34 7PK Input Validation and Representation](https://vuldb.com/submit/972855) (`third-party-advisory`)
-- https://github.com/aLtEr6/test.git (`related`)
-- https://github.com/ollama/ollama/pull/18512 (`issue-tracking`, `patch`)
-- https://github.com/aLtEr6/test/blob/main/test.pdf (`exploit`)
-- https://github.com/ollama/ollama/commit/dfabde4539e42ba1e1eab50a3a50b88aea7958a0 (`patch`)
-- https://github.com/ollama/ollama/releases/tag/v0.34.2 (`patch`)
-- https://github.com/ollama/ollama/ (`product`)
+- [GitHub Security Advisory (GHSA-phmw-4rgv-r4xv)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-phmw-4rgv-r4xv) (`vendor-advisory`)
+- [Patch Commit](https://github.com/siyuan-note/siyuan/commit/c6494375ea40ee973f430f0e85d50f1862a30d81) (`patch`)
+- [VulnCheck Advisory: SiYuan v3.7.0 before v3.8.6 Arbitrary File Read via Plugin ResponseFile.Path](https://www.vulncheck.com/advisories/siyuan-3.7.0-before-3.8.6-arbitrary-file-read-via-plugin-responsefile-path) (`third-party-advisory`)
 
-### Additional comment
-```
-Needs something for stable
-```
+## [CVE-2026-109310](https://tracker.security.nixos.org/suggestions/by-id/51745) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-109310))
+
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**SiYuan v3.1.12 before v3.8.6 Denial of Service via getDynamicIcon Template**
+SiYuan v3.1.12 before v3.8.6 fails to restrict the Sprig template function map in the /api/icon/getDynamicIcon content parameter, allowing resource exhaustion. A publish reader, or anyone when publish auth is disabled, can use uncapped functions like until to OOM-kill the kernel with one request.
+
+### References
+
+- [GitHub Security Advisory (GHSA-cxwr-r7cq-xw52)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-cxwr-r7cq-xw52) (`vendor-advisory`)
+- [VulnCheck Advisory: SiYuan v3.1.12 before v3.8.6 Denial of Service via getDynamicIcon Template](https://www.vulncheck.com/advisories/siyuan-3.1.12-before-3.8.6-denial-of-service-via-getdynamicicon-template) (`third-party-advisory`)
+
 ## Affected packages
 
-- `ollama` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ollama+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40.2@master
-  - 0.11.10@release-25.05
-  - 0.21.1@release-25.11
-  - 0.32.3@release-26.05
-- `ollama-cpu` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ollama-cpu+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40.2@master
-  - 0.21.1@release-25.11
-  - 0.32.3@release-26.05
-- `ollama-cuda` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ollama-cuda+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40.2@master
-  - 0.11.10@release-25.05
-  - 0.21.1@release-25.11
-  - 0.32.3@release-26.05
-- `ollama-rocm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ollama-rocm+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40.2@master
-  - 0.11.10@release-25.05
-  - 0.21.1@release-25.11
-  - 0.32.3@release-26.05
-- `ollama-vulkan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ollama-vulkan+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40.2@master
-  - 0.21.1@release-25.11
-  - 0.32.3@release-26.05
-- `pkgsRocm.ollama` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.ollama+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40.2@master
-  - 0.21.1@release-25.11
-  - 0.32.3@release-26.05
+- `siyuan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+siyuan+in%3Atitle+-%3E+in%3Atitle))
+  - 3.8.2@master
+  - 3.1.28@release-25.05
+  - 3.6.5@release-25.11
+  - 3.7.3@release-26.05
 
 ## Affected package maintainers
 
-@prusnak
+@mtul0729, @L-Trump, @TomaSajt
 
 # Next steps
 
@@ -109,4 +121,4 @@ Needs something for stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573662
+GitHub: https://github.com/NixOS/nixpkgs/issues/573663
