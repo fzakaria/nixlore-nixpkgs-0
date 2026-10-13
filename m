@@ -1,15 +1,15 @@
 From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/29] Merge release-26.05 into staging-nixos-26.05
-Date: Tue, 13 Oct 2026 18:22:58 +0000
-Message-ID: <573708.patch.75f0702d9ec6@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/29] Merge release-26.05 into staging-nixos-26.05
+Date: Tue, 13 Oct 2026 18:22:59 +0000
+Message-ID: <573708.patch.b08461419a19@nixpkgs.nixlore.dev>
 In-Reply-To: <573708@nixpkgs.nixlore.dev>
 References: <573708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573708/commits/75f0702d9ec671f0a2d41567cbddd9abd23d2a7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573708/commits/b08461419a1957271b0036d5b32d7cf368fd0bfe
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 75f0702d9ec671f0a2d41567cbddd9abd23d2a7c is a merge and has no patch of its own.]
+[nixlore: commit b08461419a1957271b0036d5b32d7cf368fd0bfe is a merge and has no patch of its own.]
