@@ -1,31 +1,35 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] xen: patch with XSA-514
-Date: Tue, 13 Oct 2026 12:48:00 +0000
-Message-ID: <573586.patch.8d2ed275c4cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] xen: patch with XSA-515
+Date: Tue, 13 Oct 2026 12:48:01 +0000
+Message-ID: <573586.patch.25bdf0cbd4de@nixpkgs.nixlore.dev>
 In-Reply-To: <573586@nixpkgs.nixlore.dev>
 References: <573586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573586/commits/8d2ed275c4cd78fd1bd482d81388a6ac99629d0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573586/commits/25bdf0cbd4de3bf8dd8bb7d7274ce368a7ccd853
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-            Xen Security Advisory CVE-2026-79607 / XSA-514
+            Xen Security Advisory CVE-2026-79608 / XSA-515
 
-        Xenstore: Guests can crash xenstored during Live Update
+               x86/AMD: ineffectual Zenbleed workaround
 
-During Xenstore live update the state record for a Xenstore watch with
-specified watch depth is written with two bytes missing.  This results
-in an inconsistent state when reading the state back in the new Xenstore,
-causing a crash of Xenstore or wrong Xenstore data.
+The workaround for XSA-433 (Zenbleed, CVE-2023-20593) was later
+re-worked to better integrate with other manipulations of the same MSR.
+In this rework an inverted conditional was introduced, resulting in the
+workaround to not be applied when needed and vice versa.
 
-An unprivileged guest can cause the Xenstore service to crash or to get
-corrupted during a live update of Xenstore, causing a DoS of the host
-regarding further domain administration actions.
+For more details, see:
+  http://xenbits.xen.org/xsa/advisory-433.html
 
-https://xenbits.xenproject.org/xsa/advisory-514.html
+An attacker can exploit this bug to read data from different contexts on
+the same core.  Examples of such data includes key material, cypher and
+plaintext from the AES-NI instructions, or the contents of REP-MOVS
+instructions, commonly used to implement memcpy().
+
+https://xenbits.xenproject.org/xsa/advisory-515.html
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
@@ -33,17 +37,17 @@ Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
  1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 5013a7e21484..69caeba6c954 100644
+index 69caeba6c954..42c49761cd96 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -225,6 +225,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xenproject.org/xsa/xsa512-2.patch";
-       hash = "sha256-4LgqC1F22kFjiVWgiSb1hZazbBF2Fziiif0Scv+ynho=";
+@@ -230,6 +230,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://xenbits.xenproject.org/xsa/xsa514.patch";
+       hash = "sha256-Ez4IaQbsb27nmyfbrdUeuqaCLJY5YfkYS2Mh+Crlf2Q=";
      })
 +
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa514.patch";
-+      hash = "sha256-Ez4IaQbsb27nmyfbrdUeuqaCLJY5YfkYS2Mh+Crlf2Q=";
++      url = "https://xenbits.xenproject.org/xsa/xsa515.patch";
++      hash = "sha256-p4/eNfnR/KL1QZ+6Ml4eWyMibXr1DEcBzhQ6XrKVVhM=";
 +    })
    ]
    ++ optionals (versionOlder finalAttrs.version "4.21") [
