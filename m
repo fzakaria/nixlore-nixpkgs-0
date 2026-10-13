@@ -1,27 +1,27 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] linuxPackages.nvidiaPackages: build each driver in a scope, expose the userspace tools without a kernel
-Date: Tue, 13 Oct 2026 15:01:19 +0000
-Message-ID: <570177.rc4260311383@nixpkgs.nixlore.dev>
-In-Reply-To: <570177.rc4258070410@nixpkgs.nixlore.dev>
-References: <570177@nixpkgs.nixlore.dev> <570177.rc4258070410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] structurizr-cli: fix static site export
+Date: Tue, 13 Oct 2026 15:02:24 +0000
+Message-ID: <570268.rc4260324458@nixpkgs.nixlore.dev>
+In-Reply-To: <570268.patch.1b3de3422458@nixpkgs.nixlore.dev>
+References: <570268@nixpkgs.nixlore.dev> <570268.patch.1b3de3422458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#discussion_r4260311383
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570268#discussion_r4260324458
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-> @@ -362,23 +362,31 @@ in
+> diff --git a/pkgs/by-name/st/structurizr-cli/package.nix b/pkgs/by-name/st/structurizr-cli/package.nix
+> @@ -69,12 +87,36 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +        nvidiaPackages = callPackage ../os-specific/linux/nvidia-x11 {
-> +          inherit kernel kernelModuleMakeFlags;
-> +        };
-> +
-> +        # These name the driver of the corresponding branch. They cannot
-> +        # deprecate themselves: this set is merged into `pkgs`, the release
-> +        # walk reads the output path of every attribute, and the eval job
-> +        # treats a warning as a failure.
+> +             structurizr-tooltip.js structurizr-embed.js; do
+> +      cp ${ui}/src/js/"$f" static/js/
+> +    done
+> +    for f in bootstrap-3.3.7.min.css joint-3.6.5.css structurizr-diagram.css \
+> +             structurizr-static.css structurizr-static-dark.css; do
+> +      cp ${ui}/src/css/"$f" static/css/
+> +    done
+> +    cp ${ui}/src/static.html static/index.html
 
-Correction: these aliases can carry a deprecation notice after all. They moved into the `config.allowAliases` block inside `packagesFor`, which the release and eval configs do not see, and they use `lib.warnOnInstantiate` to point at `linuxPackages.nvidiaPackages.<branch>.driver` and `.open`.
+How do we want to this list in sync?
