@@ -1,33 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.hediet.vscode-drawio: 1.15.0 -> 1.17.0
-Date: Tue, 13 Oct 2026 21:07:05 +0000
-Message-ID: <573771.patch.f21962335df6@nixpkgs.nixlore.dev>
-In-Reply-To: <573771@nixpkgs.nixlore.dev>
-References: <573771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparsehash: modernize
+Date: Tue, 13 Oct 2026 21:10:48 +0000
+Message-ID: <573763.c6155269589@nixpkgs.nixlore.dev>
+In-Reply-To: <573763@nixpkgs.nixlore.dev>
+References: <573763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573771/commits/f21962335df6b0cd12f6ccd21ada05d4f114ea54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573763#issuecomment-6155269589
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 185969659cfe..4fd5bfb9bafb 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2246,8 +2246,8 @@ let
-         mktplcRef = {
-           name = "vscode-drawio";
-           publisher = "hediet";
--          version = "1.15.0";
--          hash = "sha256-4tRtVxdDYAtkgMu0rpgDnTNqfN4j7JoIpAWYUcfJVRA=";
-+          version = "1.17.0";
-+          hash = "sha256-KYVxvE5/kVMcWCdEDcl3DA8sj0k/41flMi/Pro/11Kw=";
-         };
-         meta = {
-           description = "This unofficial extension integrates Draw.io into VS Code";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573763 --tests`
+Commit: `dc6d0d69ff5ebe08be49f493b07d610f09ebaf32`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- sparsehash.tests.pkg-config
+- kagen.tests.cmake-config
+
+  ✅ 9 packages built:
+
+- sparsehash
+- kagen
+- kaminpar
+- strawberry
+- heaptrack
+- clementine
+- mapnik
+- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
+- perlPackages.Tirex (perl5Packages.Tirex)
