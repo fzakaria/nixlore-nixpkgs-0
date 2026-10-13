@@ -1,19 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildJavaPackage: init
-Date: Mon, 12 Oct 2026 23:39:32 +0000
-Message-ID: <571763.r5488238967@nixpkgs.nixlore.dev>
-In-Reply-To: <571763@nixpkgs.nixlore.dev>
-References: <571763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyperfine: 1.21.0 -> 2.0.0
+Date: Tue, 13 Oct 2026 00:48:52 +0000
+Message-ID: <571609.c6135561491@nixpkgs.nixlore.dev>
+In-Reply-To: <571609@nixpkgs.nixlore.dev>
+References: <571609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571763#pullrequestreview-5488238967
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571609#issuecomment-6135561491
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Overall a good addition, thank you :)
-
-My main concern is with `--release`'s default, plus a nitpick about `all-packages.nix`
+anything blocking a merge?
