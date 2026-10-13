@@ -1,62 +1,24 @@
-From: "Adam Thompson-Sharpe" <hi@adamts.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ki: fix build with anki 26.09
-Date: Tue, 13 Oct 2026 22:20:47 +0000
-Message-ID: <573799.patch.884de875bd3d@nixpkgs.nixlore.dev>
-In-Reply-To: <573799@nixpkgs.nixlore.dev>
-References: <573799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] materialgram: mark knownVulnerabilities CVE-2026-107181
+Date: Tue, 13 Oct 2026 22:23:58 +0000
+Message-ID: <573800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573799/commits/884de875bd3dffc87f5f79a1bd7d85e0cbc89a89
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573800
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/ki/ki/package.nix                |  1 +
- .../ki/ki/replace-removed-note-importer.patch | 23 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/by-name/ki/ki/replace-removed-note-importer.patch
+Bot-based backport to `release-26.05`, triggered by a label in #572228.
 
-diff --git a/pkgs/by-name/ki/ki/package.nix b/pkgs/by-name/ki/ki/package.nix
-index 5905cedee601..3e8eb657e9b9 100644
---- a/pkgs/by-name/ki/ki/package.nix
-+++ b/pkgs/by-name/ki/ki/package.nix
-@@ -23,6 +23,7 @@ python3Packages.buildPythonApplication {
-     ./replace-deprecated-distutils-with-setuptools.patch
-     ./update-to-newer-anki-versions.patch
-     ./fix-gitpython-remote-url-type.patch
-+    ./replace-removed-note-importer.patch
-   ];
- 
-   build-system = with python3Packages; [
-diff --git a/pkgs/by-name/ki/ki/replace-removed-note-importer.patch b/pkgs/by-name/ki/ki/replace-removed-note-importer.patch
-new file mode 100644
-index 000000000000..6c65f1a4e072
---- /dev/null
-+++ b/pkgs/by-name/ki/ki/replace-removed-note-importer.patch
-@@ -0,0 +1,23 @@
-+diff --git a/ki/__init__.py b/ki/__init__.py
-+index e8739e8..e59c88c 100644
-+--- a/ki/__init__.py
-++++ b/ki/__init__.py
-+@@ -44,7 +44,6 @@ from anki.utils import ids2str
-+ from anki.models import NotetypeDict
-+ from anki.errors import NotFoundError
-+ from anki.collection import Collection, Note, OpChangesWithId
-+-from anki.importing.noteimp import NoteImporter
-+ 
-+ from beartype import beartype
-+ from beartype.typing import (
-+@@ -623,8 +622,8 @@ def add_db_note(
-+     data: str,
-+ ) -> Note:
-+     """Add a note to the database directly, with a SQL INSERT."""
-+-    importer = NoteImporter(col, "")
-+-    importer.addNew(
-++    col.db.executemany(
-++        "insert or replace into notes values (?,?,?,?,?,?,?,?,?,?,?)",
-+         [
-+             (
-+                 nid,
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573800
+base-commit: c80300590ba60a0405342abe6f8b1feb8a84d736
