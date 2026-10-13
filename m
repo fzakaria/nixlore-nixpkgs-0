@@ -1,8 +1,8 @@
 From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vllm-project vLLM Jinja Template Rendering completions resource consumption
-Date: Tue, 13 Oct 2026 19:13:25 +0000
-Message-ID: <563857.closed.1791918805@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 19:14:46 +0000
+Message-ID: <563857.reopened.1791918886@nixpkgs.nixlore.dev>
 In-Reply-To: <563857@nixpkgs.nixlore.dev>
 References: <563857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
