@@ -1,15 +1,27 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.text2digits: fix build, modernize
-Date: Tue, 13 Oct 2026 14:31:04 +0000
-Message-ID: <573495.merged.1791901864@nixpkgs.nixlore.dev>
-In-Reply-To: <573495@nixpkgs.nixlore.dev>
-References: <573495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prpll: add riscv64-linux support
+Date: Tue, 13 Oct 2026 14:33:45 +0000
+Message-ID: <573550.c6147970744@nixpkgs.nixlore.dev>
+In-Reply-To: <573550@nixpkgs.nixlore.dev>
+References: <573550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573495
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573550#issuecomment-6147970744
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 942865f089f6afc4c48cdb6b0d31b958877f3a4e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573550 --package prpll`
+Commit: `4990bf8ec2a3f67cc57fc4352cf002d87b2afd6b`
+
+---
+### `loongarch64-linux`
+
+  ✅ 1 package built:
+
+- prpll
