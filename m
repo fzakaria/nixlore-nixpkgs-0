@@ -2,11 +2,11 @@ From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] treewide: Package `fennel` separately from luarocks packages, replacing `luaPackages.fennel`
 Date: Tue, 13 Oct 2026 23:49:52 +0000
-Message-ID: <572037.rc4265287282@nixpkgs.nixlore.dev>
+Message-ID: <572037.rc4265287290@nixpkgs.nixlore.dev>
 In-Reply-To: <572037.patch.db662a4a3f74@nixpkgs.nixlore.dev>
 References: <572037@nixpkgs.nixlore.dev> <572037.patch.db662a4a3f74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572037#discussion_r4265287282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572037#discussion_r4265287290
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/fe/fennel/package.nix b/pkgs/by-name/fe/fennel/package.nix
 > @@ -0,0 +1,65 @@
 > [...]
-> +  ];
 > +
-> +  makeFlags = [
-> +    "LUA=${luaVersion}/bin/lua"
-> +    "PREFIX=$(out)"
-> +  ];
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
 > +
-> +  doCheck = true;
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A lisp that compiles to Lua";
 
-issue (non-blocking): The release note's `fennel.override { luaVersion = luajit; }` fails `test-cli` and `test-lua-plugin`. On Lua 5.1-compatible runtimes those tests call the interpreter by name, and with `strictDeps` it isn't on `PATH`.
+nitpick (non-blocking): [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/07099d1fecb35ce2b6724e12eb2187e0fa4f616c/pkgs/README.md#L502) asks that `meta.description` not start with an article.
 
 ```suggestion
-  doCheck = true;
-  # test/cli.fnl calls the interpreter by name on Lua 5.1-compatible runtimes
-  nativeCheckInputs = [ luaVersion ];
+    description = "Lisp that compiles to Lua";
 ```
-
-With this, the luajit override passes all 152 tests. lua5_1 still fails because nixpkgs has no `lua5.1` binary.
