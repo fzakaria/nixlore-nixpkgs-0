@@ -1,20 +1,17 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] magicq: 1.9.7.3 -> 1.9.9.0
-Date: Tue, 13 Oct 2026 20:13:55 +0000
-Message-ID: <572437.c6154291695@nixpkgs.nixlore.dev>
-In-Reply-To: <572437@nixpkgs.nixlore.dev>
-References: <572437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zotero: fix build by reviving prebuilt Firefox 140 ESR
+Date: Tue, 13 Oct 2026 21:21:29 +0000
+Message-ID: <572466.c6155456040@nixpkgs.nixlore.dev>
+In-Reply-To: <572466@nixpkgs.nixlore.dev>
+References: <572466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572437#issuecomment-6154291695
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572466#issuecomment-6155456040
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine for me, although I have to override the style like that:
-```bash
-QT_STYLE_OVERRIDE=Fusion ./result/bin/magicq
-```
-Because otherwise I get a QT ABI version mismatch.
-It also works with Wayland and X11/XWayland for me
+> The in-development Zotero version 11 will add support for Firefox ESR 153, at which point we can drop this code again.
+
+Is there a patch that we can pull to use this release? I don't know that reintroducing an EOL Firefox is the best way forward here.
