@@ -1,15 +1,17 @@
-From: "quinn-dougherty" <quinn-dougherty@users.noreply.github.com>
+From: "arcuru" <arcuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_`wowup-cf`_2.23.1_=E2=86=92_2.24.0?=
-Date: Tue, 13 Oct 2026 14:52:14 +0000
-Message-ID: <572867.closed.1791903134@nixpkgs.nixlore.dev>
-In-Reply-To: <572867@nixpkgs.nixlore.dev>
-References: <572867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-ninja: 0.2.0.2-unstable-2026-05-10 -> 0.2.0.2-unstable-2026-10-04
+Date: Tue, 13 Oct 2026 15:24:40 +0000
+Message-ID: <572654.r5505964194@nixpkgs.nixlore.dev>
+In-Reply-To: <572654@nixpkgs.nixlore.dev>
+References: <572654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572867
-X-GitHub-Login: quinn-dougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572654#pullrequestreview-5505964194
+X-GitHub-Login: arcuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: arcuru <arcuru@users.noreply.github.com>
