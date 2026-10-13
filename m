@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.vultr_vultr: 2.32.0 -> 2.33.1
-Date: Tue, 13 Oct 2026 23:26:27 +0000
-Message-ID: <573823.patch.c9ee8bb12d35@nixpkgs.nixlore.dev>
-In-Reply-To: <573823@nixpkgs.nixlore.dev>
-References: <573823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cuda-bindings: fix incorrect hash for CUDA 13.4
+Date: Tue, 13 Oct 2026 23:27:11 +0000
+Message-ID: <573779.c6157357371@nixpkgs.nixlore.dev>
+In-Reply-To: <573779@nixpkgs.nixlore.dev>
+References: <573779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573823/commits/c9ee8bb12d35d6f94129e1edc60833a59718dd57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573779#issuecomment-6157357371
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Trying to find out why the hash changed:
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 97802b3ee0c1..ecadefd79871 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1535,13 +1535,13 @@
-     "vendorHash": "sha256-fbFpENa1/8Qs6RnTUMi0LDATho8+WuKhj4i8S/dG3Yg="
-   },
-   "vultr_vultr": {
--    "hash": "sha256-hK4/Pzj0UtWDLQS3cRMC73ZRr20HCWqI+jUlTUHcHaw=",
-+    "hash": "sha256-y76HGl3SDYlgyr4j4pa5DYfqM7OVfYCbxgYUxqtuiG8=",
-     "homepage": "https://registry.terraform.io/providers/vultr/vultr",
-     "owner": "vultr",
-     "repo": "terraform-provider-vultr",
--    "rev": "v2.32.0",
-+    "rev": "v2.33.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-av/hIjHWw64WIJv3LVyVDu6IMUKCsM4VOLFZKB0IXjU="
-+    "vendorHash": "sha256-mqiAWh4XM6mvze90/pMgM40X5SHcJOeSjOMWqEaVfUw="
-   },
-   "wgebis_mailgun": {
-     "hash": "sha256-cz+KSvlm1mFe+NXn4IhiWYWT0/U+UAAA8SCNJgXvIKc=",
+> The repo marks .git_archival.txt as export-subst, so GitHub fills it in each time it generates the archive. One of its lines, ref-names, lists every branch and tag that currently points at the commit.
+> -- Claude, probably
+
+So as the branches and refs change it will continue to invalidate. This happens for a few other repos as well, so I'm looking at how we can address/fix that without breaking builds (for example, where templated files are used for version strings, etc.).
+
+Also relevant:
+
+- #84312
+- #428377
