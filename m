@@ -1,71 +1,49 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "1H0" <1H0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comfyui: remove cudaPackages_13 override as it is now the default
-Date: Tue, 13 Oct 2026 20:35:27 +0000
-Message-ID: <573759.patch.aacb8b7afb29@nixpkgs.nixlore.dev>
-In-Reply-To: <573759@nixpkgs.nixlore.dev>
-References: <573759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] server-mono: init at 0.1.0
+Date: Tue, 13 Oct 2026 20:35:53 +0000
+Message-ID: <573760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573759/commits/aacb8b7afb2908218aed803e0308eeb09191aa14
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573760
+X-GitHub-Login: 1H0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now `cudaPackages = cudaPackages_13_4` (since
-641c46ad838d590cf3ea4dc2aaff0fa7c1bf03f6), so there is no need for this.
-Replace it with a broken marker when cudaPackages is too old.
----
- pkgs/by-name/co/comfyui/package.nix | 25 +++----------------------
- 1 file changed, 3 insertions(+), 22 deletions(-)
+This adds the [Server Mono](https://servermono.com/) font at version [`0.1.0`](https://github.com/internet-development/www-server-mono/releases/tag/v0.1.0).
 
-diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
-index 327004db4017..f109a5ad5b15 100644
---- a/pkgs/by-name/co/comfyui/package.nix
-+++ b/pkgs/by-name/co/comfyui/package.nix
-@@ -1,8 +1,8 @@
- {
-   lib,
-   callPackage,
--  cudaPackages_13,
-   common-updater-scripts,
-+  cudaPackages,
-   fetchFromGitHub,
-   gnutar,
-   gzip,
-@@ -18,27 +18,7 @@
- let
-   # Using overrideScope does not work when using `withPackages appDependencies`
-   # and creates a an env without those overrides
--  python = python3.override (
--    {
--      packageOverrides ? (_: _: { }),
--      ...
--    }:
--    {
--      self = python;
--      packageOverrides = lib.composeExtensions packageOverrides (
--        final: prev: {
--          # older cudaPackages are not supported and actively disabled
--          # https://github.com/Comfy-Org/ComfyUI/blob/v0.27.0/comfy/quant_ops.py#L25
--          torch = prev.torch.override {
--            cudaPackages = cudaPackages_13;
--          };
--          triton = prev.triton.override {
--            cudaPackages = cudaPackages_13;
--          };
--        }
--      );
--    }
--  );
-+  python = python3;
- 
-   appDependencies =
-     ps:
-@@ -191,5 +171,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       SuperSandro2000
-     ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    broken = cudaPackages.cudaOlder "13";
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573760
+base-commit: 6751e54cd93f1cad6def846e4bb2829026874e21
