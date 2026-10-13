@@ -1,17 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildPythonPackage: remove deprecated `stdenv` argument compatibility layer
-Date: Tue, 13 Oct 2026 09:54:15 +0000
-Message-ID: <570872.r5501613013@nixpkgs.nixlore.dev>
-In-Reply-To: <570872@nixpkgs.nixlore.dev>
-References: <570872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.buildRPackage: don't depend on pname for stripping
+Date: Tue, 13 Oct 2026 10:16:36 +0000
+Message-ID: <570833.rc4257400971@nixpkgs.nixlore.dev>
+In-Reply-To: <570833.rc4252123274@nixpkgs.nixlore.dev>
+References: <570833@nixpkgs.nixlore.dev> <570833.rc4252123274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570872#pullrequestreview-5501613013
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570833#discussion_r4257400971
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
+> @@ -102,11 +102,14 @@ stdenv.mkDerivation (
+> [...]
+> -      "library/${attrs.pname}/libs"
+> -      # Note: this is non-standard, but some packages do place binaries here via custom install logic (e.g. via install.libs.R)
+> -      "library/${attrs.pname}/bin"
+> -    ];
+> +    preFixup = ''
+> +      for path in "$out"/library/*; do
+> +        pkg_name="$(basename "$path")"
+> +        stripDebugList+=("library/$pkg_name/libs" "library/$pkg_name/bin")
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+My mistake, it is working fine.
