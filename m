@@ -1,40 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] commandergenius: 3.5.2 -> 3.6.4, modernize
-Date: Tue, 13 Oct 2026 01:37:19 +0000
-Message-ID: <573441.c6136181414@nixpkgs.nixlore.dev>
-In-Reply-To: <573441@nixpkgs.nixlore.dev>
-References: <573441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin.ICU: use a linker script on Linux instead of a dummy .so
+Date: Tue, 13 Oct 2026 01:41:17 +0000
+Message-ID: <573445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573441#issuecomment-6136181414
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573445
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+This seems more idiomatic for Linux compared to generating a dummy shared library.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+## Things done
 
-Command: `nixpkgs-review pr 573441`
-Commit: [`df22aa0d07b43cf74b1d5ccf742f7d3f6fd1cdee`](https://github.com/NixOS/nixpkgs/commit/df22aa0d07b43cf74b1d5ccf742f7d3f6fd1cdee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df22aa0d07b43cf74b1d5ccf742f7d3f6fd1cdee..pull/573441/head))
-Merge: [`9407066edb5508e1418e8764c802665859be599b`](https://github.com/NixOS/nixpkgs/commit/9407066edb5508e1418e8764c802665859be599b)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/38332314104/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- commandergenius
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- commandergenius
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/573445
+base-commit: 69bdfefd9d44b37afb7ad8ebc9a4ca2048b4d83e
