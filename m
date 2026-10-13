@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-tabulate: 0.10.0.20260508 -> 0.10.0.20261006
-Date: Tue, 13 Oct 2026 20:00:30 +0000
-Message-ID: <573351.r5509229830@nixpkgs.nixlore.dev>
-In-Reply-To: <573351@nixpkgs.nixlore.dev>
-References: <573351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-chat-exporter: 0.13.0 -> 0.13.1
+Date: Tue, 13 Oct 2026 20:01:15 +0000
+Message-ID: <573353.r5509238264@nixpkgs.nixlore.dev>
+In-Reply-To: <573353@nixpkgs.nixlore.dev>
+References: <573353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573351#pullrequestreview-5509229830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573353#pullrequestreview-5509238264
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
