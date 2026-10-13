@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?VeraCrypt_1.26.29_(FUSE-T_build)_on_macOS_sometimes_allows_unin?= =?utf-8?q?tended_access_=E2=80=A6?=
-Date: Tue, 13 Oct 2026 16:57:17 +0000
-Message-ID: <573683@nixpkgs.nixlore.dev>
+Subject: HoloViz Panel from 1.2.2 before 1.9.0 Open Redirect via next Parameter
+Date: Tue, 13 Oct 2026 16:57:23 +0000
+Message-ID: <573684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573684
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3012)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3013)
 
-## [CVE-2026-108982](https://tracker.security.nixos.org/suggestions/by-id/51982) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-108982))
+## [CVE-2024-58389](https://tracker.security.nixos.org/suggestions/by-id/51963) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2024-58389))
 
-**7.2 HIGH** | CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
+**5.1 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Active (A)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Confidentiality (SC): Low (L)
+- Subsequent System Impact Integrity (SI): Low (L)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Active (A)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,27 +49,30 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**VeraCrypt 1.26.29 (FUSE-T build) on macOS sometimes allows unintended access …**
-VeraCrypt 1.26.29 (FUSE-T build) on macOS sometimes allows unintended access to decrypted data. It does not terminate the FUSE-T auxiliary service (go-nfsv4) and its associated VeraCrypt core-service helper processes when a volume is dismounted. After VeraCrypt reports the volume as dismounted, the auxiliary mount continues to serve the decrypted volume image (volume.dmg) over a loopback SMB session, and the leaked processes retain an open handle to the underlying raw device. A local user or process can therefore remount and access the decrypted volume without the passphrase, e.g., by reopening a previously accessed path (such as through a macOS Open Recent menu) or by attaching volume.dmg from the stale auxiliary mount. (The macFUSE build of VeraCrypt is not affected.)
+**HoloViz Panel from 1.2.2 before 1.9.0 Open Redirect via next Parameter**
+HoloViz Panel from 1.2.2 before 1.9.0 contains an open redirect vulnerability in panel/auth.py that allows remote attackers to redirect users by supplying an unvalidated next query parameter. BasicLoginHandler and PasswordLoginHandler store the parameter in a next_url cookie, so crafted login links send victims to attacker-controlled external sites after successful login.
 
 ### References
 
-- [Original public report (June 2026) with maintainer acknowledgment and diagnosis](https://github.com/veracrypt/VeraCrypt/issues/1779)
-- [Independent report with first process-level diagnosis and maintainer reply (June 2026)](https://sourceforge.net/p/veracrypt/discussion/general/thread/57f938df8b/)
-- [Consolidated issue: reproductions, lsof evidence, kernel panic analysis, status](https://github.com/veracrypt/VeraCrypt/issues/1845)
-- [Community fix: terminate auxiliary FUSE-T service on dismount](https://github.com/veracrypt/VeraCrypt/pull/1866)
-- [Affected release 1.26.29](https://github.com/veracrypt/VeraCrypt/releases/tag/VeraCrypt_1.26.29) (`product`)
+- [GitHub Issue #6782](https://github.com/holoviz/panel/issues/6782) (`issue-tracking`)
+- [Patch Commit](https://github.com/holoviz/panel/commit/a6a8b2cb9592a014cf6a7b0d3d5fc9cbf59bb2ed) (`patch`)
+- [Vulnerable code in panel/auth.py](https://github.com/holoviz/panel/blob/v1.8.10/panel/auth.py#L866-L900) (`technical-description`)
+- https://github.com/holoviz/panel (`product`)
+- [VulnCheck Advisory: HoloViz Panel from 1.2.2 before 1.9.0 Open Redirect via next Parameter](https://www.vulncheck.com/advisories/holoviz-panel-from-1.2.2-before-1.9.0-open-redirect-via-next-parameter) (`third-party-advisory`)
 
 ## Affected packages
 
-- `veracrypt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+veracrypt+in%3Atitle+-%3E+in%3Atitle))
-  - 1.26.29@master
-  - 1.26.29@release-25.11
-  - 1.26.29@release-26.05
+- `python313Packages.panel` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.panel+in%3Atitle+-%3E+in%3Atitle))
+  - 1.8.5@master
+  - 1.7.5@release-25.11
+  - 1.8.5@release-26.05
+- `python314Packages.panel` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.panel+in%3Atitle+-%3E+in%3Atitle))
+  - 1.8.5@master
+  - 1.8.5@release-26.05
 
 ## Affected package maintainers
 
-@ryand56
+@locnide
 
 # Next steps
 
@@ -77,4 +80,4 @@ VeraCrypt 1.26.29 (FUSE-T build) on macOS sometimes allows unintended access to 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573683
+GitHub: https://github.com/NixOS/nixpkgs/issues/573684
