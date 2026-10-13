@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop caniko
-Date: Tue, 13 Oct 2026 21:35:58 +0000
-Message-ID: <573772.c6155705068@nixpkgs.nixlore.dev>
-In-Reply-To: <573772@nixpkgs.nixlore.dev>
-References: <573772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] solaar: add libnotify dependency
+Date: Tue, 13 Oct 2026 21:38:18 +0000
+Message-ID: <573782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573772#issuecomment-6155705068
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573782
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md), this should be a draft for a week (unless caniko confirms that they would like to be removed as maintainer). If caniko would like to remain a maintainer, they should follow https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation to get an invitation to the team.
+Bot-based backport to `release-26.05`, triggered by a label in #569595.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573782
+base-commit: a784d6335e1edac667a7758ace8c274ba9019a9f
