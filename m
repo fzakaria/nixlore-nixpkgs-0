@@ -1,15 +1,61 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "levihuayuzhang" <levihuayuzhang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] emacs: patch CVE-2026-108976
-Date: Tue, 13 Oct 2026 03:18:09 +0000
-Message-ID: <573455.c6137427568@nixpkgs.nixlore.dev>
-In-Reply-To: <573455@nixpkgs.nixlore.dev>
-References: <573455@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vmware-workstation_25H2u1_=E2=86=92_26H1u1?=
+Date: Tue, 13 Oct 2026 03:22:25 +0000
+Message-ID: <573468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573455#issuecomment-6137427568
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573468
+X-GitHub-Login: levihuayuzhang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated merge-base to `release-26.05`, as per https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#manually-backporting-changes, and force-pushed.
+### Nixpkgs version
+
+- Unstable (26.11)
+
+### Package name
+
+vmware-workstation
+
+### Upstream version
+
+26H1u1
+
+### Nixpkgs version
+
+25H2u1
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@cawilliamson @deinferno @vifino
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/573468
