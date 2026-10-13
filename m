@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma: 2.14.5 -> 3.0.1
-Date: Tue, 13 Oct 2026 20:23:36 +0000
-Message-ID: <573754.patch.ab3da4454486@nixpkgs.nixlore.dev>
-In-Reply-To: <573754@nixpkgs.nixlore.dev>
-References: <573754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onnxruntime: build the LLM CUDA sources for SM120+ real architectures
+Date: Tue, 13 Oct 2026 20:24:32 +0000
+Message-ID: <573755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573754/commits/ab3da4454486544782a4915cd1ceb2b4c1e81572
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573755
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kuma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Problem
 
-diff --git a/pkgs/by-name/ku/kuma/package.nix b/pkgs/by-name/ku/kuma/package.nix
-index 7ded7a09d89d..b3f634f1e4ee 100644
---- a/pkgs/by-name/ku/kuma/package.nix
-+++ b/pkgs/by-name/ku/kuma/package.nix
-@@ -17,17 +17,17 @@
- 
- buildGo127Module rec {
-   inherit pname;
--  version = "2.14.5";
-+  version = "3.0.1";
-   tags = lib.optionals enableGateway [ "gateway" ];
- 
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
-     tag = "v${version}";
--    hash = "sha256-vMoCH/lGqJBmzDzAc0S5K/ubxeiWC1PVlQ0q2XLO5FA=";
-+    hash = "sha256-tZGmywuMWBK1LgOmhDalhrBEcd16QpgvM12bzDhtqek=";
-   };
- 
--  vendorHash = "sha256-RdJ1eLlYSaKrbVguAWu/tXjExIbNlBWKjSKfheegxsk=";
-+  vendorHash = "sha256-RH9ZYy3NVyX7gl7Cyj6K9UuQ1hkebcqL8MnZqMCM1Jw=";
- 
-   # no test files
-   doCheck = false;
+With `cudaCapabilities` containing only SM120+ real architectures (e.g. `[ "12.1a" ]` for DGX Spark / GB10), onnxruntime builds but `libonnxruntime_providers_cuda.so` has undefined `MoeGemmRunner` symbols, so the CUDA (and TensorRT) execution providers fail to load.
+
+`cmake/external/cuda_configuration.cmake` rewrites `121a` to `121a-real`, and the general LLM CUDA sources are filtered with `onnxruntime_filter_cuda_archs(... MIN_SM 75 EXCLUDE_SM120_REAL)`. That leaves an empty architecture list, so `onnxruntime_providers_cuda_llm` is never built.
+
+## Fix
+
+Only apply `EXCLUDE_SM120_REAL` on MSVC, which is the same change upstream made in microsoft/onnxruntime@f1d07f0d15d91ba4be889b7f0b02f304329bed89. That commit is included in 1.30.0, so this patch can be dropped by #569116. It doesn't apply to 1.27.1 (4 of 6 hunks fail), so this is a minimal local patch rather than a `fetchpatch`.
+
+This is pre-existing on master and not caused by any recent CUDA bump.
+
+## Testing
+
+- aarch64-linux, `cudaCapabilities = [ "12.1a" ]` (GB10):
+  - `Built target onnxruntime_providers_cuda_llm`
+  - 0 undefined `MoeGemmRunner` symbols
+  - sessions run on the TensorRT and CUDA execution providers; output matches the CPU provider within 5.6e-3 max abs error
+- x86_64-linux, `cudaCapabilities = [ "8.9" "12.0" ]`:
+  - `python3Packages.onnxruntime` builds
+  - `onnxruntime_providers_cuda_llm` is built
+  - 0 undefined `MoeGemmRunner` symbols
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573755
+base-commit: 756e72cb44cdc334d5379299ec350eaa05acd522
