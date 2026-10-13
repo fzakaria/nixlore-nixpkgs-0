@@ -1,38 +1,99 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sydbox: 3.51.2 -> 3.59.0
-Date: Tue, 13 Oct 2026 17:56:54 +0000
-Message-ID: <573693.c6151819748@nixpkgs.nixlore.dev>
-In-Reply-To: <573693@nixpkgs.nixlore.dev>
-References: <573693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] beamPackages.hex: 2.5.1 -> 2.5.2
+Date: Tue, 13 Oct 2026 18:00:31 +0000
+Message-ID: <573696.c6151884488@nixpkgs.nixlore.dev>
+In-Reply-To: <573696@nixpkgs.nixlore.dev>
+References: <573696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573693#issuecomment-6151819748
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573696#issuecomment-6151884488
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 573693 -a pkgsStatic.sydbox`
-Commit: [`d1416dd85bd0596f5493c13d15fdbb4b8aae7d96`](https://github.com/NixOS/nixpkgs/commit/d1416dd85bd0596f5493c13d15fdbb4b8aae7d96) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1416dd85bd0596f5493c13d15fdbb4b8aae7d96..pull/573693/head))
-Merge: [`87264c55270a1ec99da3f6c831e848b81a6f2b70`](https://github.com/NixOS/nixpkgs/commit/87264c55270a1ec99da3f6c831e848b81a6f2b70)
-
-Triggered by @hmenke (1903556)
-Logs: https://github.com/hmenke/nixpkgs-review-gha/actions/runs/38437789732/attempts/1
+Command: `nixpkgs-review pr 573696`
+Commit: `4fd1a4f4fc9542d806793c0c4395592c750287d4`
 
 ---
 ### `x86_64-linux`
-:x: 2 packages failed to build:
 
-- sydbox
-- pkgsStatic.sydbox
+  ⏩ 4 packages marked as broken and skipped:
+
+- firezone-server
+- firezone-server-api
+- firezone-server-domain
+- firezone-server-web
+
+  ✅ 30 packages built:
+
+- ex_doc (beam27Packages.ex_doc)
+- beam27Packages.hex
+- beam27Packages.livebook
+- beam28Packages.ex_doc
+- beam28Packages.expert
+- beam28Packages.hex
+- beam28Packages.livebook
+- beam29Packages.ex_doc
+- akkoma
+- beam27Packages.expert
+- beam29Packages.livebook
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beamMinimal27Packages.hex
+- beamMinimal27Packages.livebook
+- beam29Packages.expert
+- beamMinimal28Packages.hex
+- beamMinimal28Packages.ex_doc
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.hex
+- beamMinimal29Packages.livebook
+- livebook (beamMinimal28Packages.livebook)
+- plausible
+- beam29Packages.hex
+- beamMinimal28Packages.expert
+- pinchflat
+- protoc-gen-elixir
+- pleroma
+- mobilizon
 
 ---
-### `aarch64-linux`
-:x: 2 packages failed to build:
+### `aarch64-darwin`
 
-- sydbox
-- pkgsStatic.sydbox
+  ✅ 30 packages built:
+
+- beam27Packages.hex
+- akkoma
+- beam27Packages.expert
+- beam28Packages.hex
+- ex_doc (beam27Packages.ex_doc)
+- beam29Packages.ex_doc
+- beam29Packages.expert
+- beam29Packages.hex
+- beam29Packages.livebook
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beamMinimal27Packages.hex
+- beam28Packages.ex_doc
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.expert
+- beamMinimal28Packages.hex
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.hex
+- beamMinimal29Packages.livebook
+- beamMinimal27Packages.livebook
+- beam28Packages.expert
+- beam28Packages.livebook
+- plausible
+- protoc-gen-elixir
+- beam27Packages.livebook
+- pinchflat
+- pleroma
+- mobilizon
