@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] keycloak: 26.7.5 -> 26.8.0
-Date: Tue, 13 Oct 2026 00:14:27 +0000
-Message-ID: <573418.merged.1791850467@nixpkgs.nixlore.dev>
-In-Reply-To: <573418@nixpkgs.nixlore.dev>
-References: <573418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digidrie: add riscv64-linux support
+Date: Tue, 13 Oct 2026 00:21:26 +0000
+Message-ID: <573137.c6135188553@nixpkgs.nixlore.dev>
+In-Reply-To: <573137@nixpkgs.nixlore.dev>
+References: <573137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573418
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573137#issuecomment-6135188553
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 53fd9a099f4c0d9e32c129127da641448de7d15a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573137 --package digidrie`
+Commit: `4b2fd398c88070623901644f44999e63c7b65ece`
+
+---
+### `loongarch64-linux`
+
+  ✅ 1 package built:
+
+- digidrie
