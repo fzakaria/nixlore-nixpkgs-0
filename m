@@ -1,29 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stash: add riscv64-linux support
-Date: Tue, 13 Oct 2026 06:58:22 +0000
-Message-ID: <572830.rc4255629828@nixpkgs.nixlore.dev>
-In-Reply-To: <572830.patch.624c28e65b81@nixpkgs.nixlore.dev>
-References: <572830@nixpkgs.nixlore.dev> <572830.patch.624c28e65b81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kew: 4.3.8 -> 4.4.0
+Date: Tue, 13 Oct 2026 07:39:44 +0000
+Message-ID: <572965.r5500264824@nixpkgs.nixlore.dev>
+In-Reply-To: <572965@nixpkgs.nixlore.dev>
+References: <572965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572830#discussion_r4255629828
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572965#pullrequestreview-5500264824
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stash/package.nix b/pkgs/by-name/st/stash/package.nix
-> @@ -131,11 +133,7 @@ buildGoModule (
-> [...]
->          DrakeTDL
->        ];
-> -      platforms = [
-> -        "x86_64-linux"
-> -        "aarch64-linux"
-> -        "aarch64-darwin"
-> -      ];
-> +      platforms = lib.platforms.linux;
+Approved.
 
-```suggestion
-      platforms = lib.platforms.linux ++ lib.platforms.darwin;
-```
+LGTM
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
