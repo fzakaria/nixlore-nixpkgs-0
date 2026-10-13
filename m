@@ -1,25 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.requirements-detector: 1.3.2 -> 1.6.0, unbreak
-Date: Tue, 13 Oct 2026 18:53:19 +0000
-Message-ID: <573285.rc4262726159@nixpkgs.nixlore.dev>
-In-Reply-To: <573285.patch.dd5589325cf9@nixpkgs.nixlore.dev>
-References: <573285@nixpkgs.nixlore.dev> <573285.patch.dd5589325cf9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcsxcad: fix license
+Date: Tue, 13 Oct 2026 18:54:54 +0000
+Message-ID: <573254.r5508478430@nixpkgs.nixlore.dev>
+In-Reply-To: <573254@nixpkgs.nixlore.dev>
+References: <573254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573285#discussion_r4262726159
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573254#pullrequestreview-5508478430
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/requirements-detector/default.nix b/pkgs/development/python-modules/requirements-detector/default.nix
-> @@ -50,11 +42,11 @@ buildPythonPackage rec {
->    meta = {
->      description = "Python tool to find and list requirements of a Python project";
->      homepage = "https://github.com/landscapeio/requirements-detector";
-> -    changelog = "https://github.com/landscapeio/requirements-detector/releases/tag/${version}";
-> +    changelog = "https://github.com/landscapeio/requirements-detector/releases/tag/${finalAttrs.version}";
+Approved.
 
-```suggestion
-    changelog = "https://github.com/landscapeio/requirements-detector/releases/tag/${finalAttrs.src.tag}";
-```
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
