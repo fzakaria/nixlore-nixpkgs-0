@@ -1,15 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-unstable: 1.17.0-unstable-2026-10-02 -> 1.17.0-unstable-2026-10-12
-Date: Tue, 13 Oct 2026 22:12:40 +0000
-Message-ID: <573767.c6156297890@nixpkgs.nixlore.dev>
-In-Reply-To: <573767@nixpkgs.nixlore.dev>
-References: <573767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.60.2 -> 1.61.0
+Date: Tue, 13 Oct 2026 22:13:32 +0000
+Message-ID: <573622.merged.1791929612@nixpkgs.nixlore.dev>
+In-Reply-To: <573622@nixpkgs.nixlore.dev>
+References: <573622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573767#issuecomment-6156297890
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573622
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao, can you ask for the failed CI jobs to rerun because it was a GitHub failure, not a package failure?
+Merged into master as abcd943d307499f2cf75fb55c163cb2fb2ae5584.
