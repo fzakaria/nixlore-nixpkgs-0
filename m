@@ -1,58 +1,73 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Moonlight Qt: Remote heap buffer overflow in Moonlight Qt H.264 SPS fixup path via crafted seq_parameter_set_id
-Date: Tue, 13 Oct 2026 16:55:45 +0000
-Message-ID: <573672@nixpkgs.nixlore.dev>
+Subject: Adminer before 6.1.1 RCE via UTF-8 BOM SQLite ATTACH Bypass
+Date: Tue, 13 Oct 2026 16:55:50 +0000
+Message-ID: <573673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573673
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3002)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3003)
 
-## [CVE-2026-41210](https://tracker.security.nixos.org/suggestions/by-id/51768) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-41210))
+## [CVE-2026-109347](https://tracker.security.nixos.org/suggestions/by-id/51782) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-109347))
 
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
+**8.6 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Moonlight Qt: Remote heap buffer overflow in Moonlight Qt H.264 SPS fixup path via crafted seq_parameter_set_id**
-Moonlight Qt is a GameStream client for Windows, macOS, Linux, and Steam Link. In version 6.1.0 and earlier, after a victim initiates a streaming session to a malicious host, the host can send a crafted H.264 SPS NAL when Moonlight selects a decoder path that does not advertise CAPABILITY_REFERENCE_FRAME_INVALIDATION_AVC. The SPS fixup path in app/streaming/video/ffmpeg.cpp parses the server-provided data with h264bitstream, where attacker-controlled seq_parameter_set_id is used to index the 32-entry sps_table without validation. A value of 32 or greater causes an out-of-bounds write and remote heap corruption in the Moonlight client. The demonstrated impact is a reliable client crash, while code execution is not established. This issue is fixed in version 6.2.0.
+**Adminer before 6.1.1 RCE via UTF-8 BOM SQLite ATTACH Bypass**
+Adminer before 6.1.1 contains a remote code execution vulnerability that allows authenticated SQLite users to bypass ATTACH and VACUUM INTO restrictions by prefixing statements with a UTF-8 byte-order mark. Attackers can attach a database file at a PHP-served path and create a table named with PHP code to execute it as the web server user.
 
 ### References
 
-- [https://github.com/moonlight-stream/moonlight-qt/security/advisories/GHSA-5rvh-v25g-vrgv](https://github.com/moonlight-stream/moonlight-qt/security/advisories/GHSA-5rvh-v25g-vrgv) (`x_refsource_CONFIRM`)
-- [https://github.com/moonlight-stream/moonlight-qt/commit/3e24a7a1a5369163482ce5a76d5232536e03c53f](https://github.com/moonlight-stream/moonlight-qt/commit/3e24a7a1a5369163482ce5a76d5232536e03c53f) (`x_refsource_MISC`)
-- [https://github.com/moonlight-stream/moonlight-qt/commit/b7adc70ea474f7448c6185081ad9fc87b0b47cf0](https://github.com/moonlight-stream/moonlight-qt/commit/b7adc70ea474f7448c6185081ad9fc87b0b47cf0) (`x_refsource_MISC`)
-- [https://github.com/moonlight-stream/moonlight-qt/releases/tag/v6.2.0](https://github.com/moonlight-stream/moonlight-qt/releases/tag/v6.2.0) (`x_refsource_MISC`)
+- [GitHub Security Advisory (GHSA-r9r5-j5q8-8c59)](https://github.com/vrana/adminer/security/advisories/GHSA-r9r5-j5q8-8c59) (`vendor-advisory`)
+- [VulnCheck Advisory: Adminer before 6.1.1 RCE via UTF-8 BOM SQLite ATTACH Bypass](https://www.vulncheck.com/advisories/adminer-before-6.1.1-rce-via-utf-8-bom-sqlite-attach-bypass) (`third-party-advisory`)
 
 ## Affected packages
 
-- `moonlight-qt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+moonlight-qt+in%3Atitle+-%3E+in%3Atitle))
-  - 6.1.0@master
-  - 6.1.0@release-25.11
-  - 6.1.0@release-26.05
+- `adminer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+adminer+in%3Atitle+-%3E+in%3Atitle))
+  - 5.5.1@master
+  - 5.3.0@release-25.05
+  - 5.4.2@release-25.11
+  - 5.4.2@release-26.05
 
 ## Affected package maintainers
 
-@azuwis, @zmitchell
+@jtojnar, @haskelious
 
 # Next steps
 
@@ -60,4 +75,4 @@ Moonlight Qt is a GameStream client for Windows, macOS, Linux, and Steam Link. I
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573672
+GitHub: https://github.com/NixOS/nixpkgs/issues/573673
