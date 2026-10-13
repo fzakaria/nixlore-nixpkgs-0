@@ -1,17 +1,26 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akku: 1.1.0-unstable-2026-09-13 -> 1.2.0-unstable-2026-10-25
-Date: Tue, 13 Oct 2026 06:55:17 +0000
-Message-ID: <573464.r5499838694@nixpkgs.nixlore.dev>
-In-Reply-To: <573464@nixpkgs.nixlore.dev>
-References: <573464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: switch default ABI to C++20
+Date: Tue, 13 Oct 2026 06:55:23 +0000
+Message-ID: <573511.r5499839606@nixpkgs.nixlore.dev>
+In-Reply-To: <573511@nixpkgs.nixlore.dev>
+References: <573511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573464#pullrequestreview-5499838694
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573511#pullrequestreview-5499839606
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation.
 
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
