@@ -1,28 +1,25 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "womeier" <womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: simplify cargo dependency logic
-Date: Tue, 13 Oct 2026 08:14:13 +0000
-Message-ID: <573282.c6141282379@nixpkgs.nixlore.dev>
-In-Reply-To: <573282@nixpkgs.nixlore.dev>
-References: <573282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.wasmcert: release 2.2.1
+Date: Tue, 13 Oct 2026 08:15:04 +0000
+Message-ID: <573363.rc4256260286@nixpkgs.nixlore.dev>
+In-Reply-To: <573363.rc4255548907@nixpkgs.nixlore.dev>
+References: <573363@nixpkgs.nixlore.dev> <573363.rc4255548907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573282#issuecomment-6141282379
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573363#discussion_r4256260286
+X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/rocq-modules/wasmcert/default.nix b/pkgs/development/rocq-modules/wasmcert/default.nix
+> @@ -31,11 +31,13 @@ mkCoqDerivation {
+>        [ coq.coq-version mathcomp-boot.version ]
+>        [
+>          (case (lib.versions.range "8.20" "9.1") (lib.versions.range "2.4" "2.5") "2.2.0")
+> +        (case (lib.versions.range "9.0" "9.2") (lib.versions.range "2.4" "2.6") "2.2.1")
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+That wasn't intended, fixed.
+Reran the updated coq-nix-toolbox, green again: https://github.com/rocq-community/coq-nix-toolbox/pull/522
 
-Command: `nixpkgs-review pr 573282`
-Commit: `4215a96f5d605e114be1fea017ddc4a2eb6173e6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gitlab
-- gitlab-ee
+thanks.
