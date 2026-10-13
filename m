@@ -1,27 +1,31 @@
 From: "fsagbuya" <fa@m-labs.ph>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] flarum_2: init at 2.0.0
-Date: Tue, 13 Oct 2026 09:28:08 +0000
-Message-ID: <573541.patch.578593da2d0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/flarum: create storage/logs
+Date: Tue, 13 Oct 2026 09:28:09 +0000
+Message-ID: <573541.patch.309ef8f054ca@nixpkgs.nixlore.dev>
 In-Reply-To: <573541@nixpkgs.nixlore.dev>
 References: <573541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573541/commits/578593da2d0d825bba6330f4049068f05d2f8bb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573541/commits/309ef8f054ca13ed99085fd31495bfe1995eb99c
 X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flarum_2/composer.lock | 11997 +++++++++++++++++++++++
- pkgs/by-name/fl/flarum_2/package.nix   |    38 +
- 2 files changed, 12035 insertions(+)
- create mode 100644 pkgs/by-name/fl/flarum_2/composer.lock
- create mode 100644 pkgs/by-name/fl/flarum_2/package.nix
+ nixos/modules/services/web-apps/flarum.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[nixlore: this patch is 455412 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/fl/flarum_2/composer.lock b/pkgs/by-name/fl/flarum_2/composer.lock
-diff --git a/pkgs/by-name/fl/flarum_2/package.nix b/pkgs/by-name/fl/flarum_2/package.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/578593da2d0d825bba6330f4049068f05d2f8bb0.patch
+diff --git a/nixos/modules/services/web-apps/flarum.nix b/nixos/modules/services/web-apps/flarum.nix
+index b75e7a4fd2ae..abc4d8de8633 100644
+--- a/nixos/modules/services/web-apps/flarum.nix
++++ b/nixos/modules/services/web-apps/flarum.nix
+@@ -355,7 +355,7 @@ in
+       path = [ config.services.phpfpm.phpPackage ];
+       script = ''
+         mkdir -p ${cfg.stateDir}/{extensions,public/assets/avatars}
+-        mkdir -p ${cfg.stateDir}/storage/{cache,formatter,sessions,views}
++        mkdir -p ${cfg.stateDir}/storage/{cache,formatter,logs,sessions,views}
+         cd ${cfg.stateDir}
+         cp -f ${cfg.package}/share/php/flarum/{extend.php,site.php,flarum} .
+         ln -sf ${cfg.package}/share/php/flarum/vendor .
