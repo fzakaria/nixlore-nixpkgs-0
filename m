@@ -1,148 +1,117 @@
 From: "Chris Portela" <chris@chrisportela.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rolldown: 1.0.0 -> 1.2.9
-Date: Tue, 13 Oct 2026 21:30:31 +0000
-Message-ID: <573781.patch.bfe95a3e8bbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openclaw: 2026.6.33 -> 2026.10.3
+Date: Tue, 13 Oct 2026 21:30:32 +0000
+Message-ID: <573781.patch.8d1f4993db23@nixpkgs.nixlore.dev>
 In-Reply-To: <573781@nixpkgs.nixlore.dev>
 References: <573781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573781/commits/bfe95a3e8bbb42ce097cab8e7d450df3e218c038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573781/commits/8d1f4993db233912d3cffef3ee88fee9e106e7bd
 X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rolldown/rolldown/blob/v1.2.9/CHANGELOG.md
+https://github.com/openclaw/openclaw/releases/tag/v2026.10.3
 
-@rolldown/pluginutils is no longer part of the rolldown monorepo and is
-now consumed from npm, so install it from node_modules instead of
-building it from packages/pluginutils.
-
-On darwin, @napi-rs/cli now probes process identity by running /bin/ps
-(and ioreg/sysctl). The Nix sandbox makes spawn throw EPERM
-synchronously, which escapes the CLI's null fallback and aborts the
-build before the native binding is written. Patch the CLI so a failed
-probe returns null; it then skips its cross-process lock with a
-warning, as it already does on Linux in the sandbox.
-
-Also:
-- Switch to nodejs-slim_24, matching openclaw.
-- Move the pnpm deps to fetcherVersion 4.
-- Add an updateScript using nix-update-script.
+- Switch to Node.js 24, as upstream now requires node >=24.16.0.
+- Set OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB, since the build refuses to pick
+  a heap size when it cannot see a cgroup memory limit (as in the Nix
+  sandbox).
+- Fetch pnpm deps with --package-import-method=hardlink. Upstream now
+  sets packageImportMethod = clone-or-copy, which copies every package
+  out of the store on filesystems without reflinks and exhausts build
+  space. This does not affect the fetched store contents.
+- Install the packages/ workspace directory, which node_modules/@openclaw/*
+  now symlinks into (e.g. @openclaw/ai is needed at runtime).
+- Remove the dangling @openclaw/example-ai-chat workspace link.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/ro/rolldown/package.nix | 46 +++++++++++++++++++---------
- 1 file changed, 31 insertions(+), 15 deletions(-)
+ pkgs/by-name/op/openclaw/package.nix | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ro/rolldown/package.nix b/pkgs/by-name/ro/rolldown/package.nix
-index 213eac10c693..5256136a085c 100644
---- a/pkgs/by-name/ro/rolldown/package.nix
-+++ b/pkgs/by-name/ro/rolldown/package.nix
-@@ -5,13 +5,17 @@
+diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
+index 5311c50cb236..1d528aa553d8 100644
+--- a/pkgs/by-name/op/openclaw/package.nix
++++ b/pkgs/by-name/op/openclaw/package.nix
+@@ -6,15 +6,15 @@
    fetchPnpmDeps,
    pnpmConfigHook,
-   pnpm_10,
--  nodejs_22,
+   pnpm_11,
+-  nodejs-slim_22,
 +  nodejs-slim_24,
-   rustPlatform,
-   cargo,
-   rustc,
-   cmake,
--  version ? "1.0.0",
-+  nix-update-script,
-+  version ? "1.2.9",
+   makeWrapper,
+   versionCheckHook,
+   rolldown,
+   installShellFiles,
+-  version ? "2026.6.33",
++  version ? "2026.10.3",
  }:
-+let
-+  pnpm = pnpm_10.override { nodejs-slim = nodejs-slim_24; };
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rolldown";
-   # Default from top-level; .override { version = "..." } replaces this via merge, and src/cargoDeps/pnpmDeps use finalAttrs.version below.
-@@ -22,21 +26,21 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "rolldown";
-     repo = "rolldown";
+ let
+-  pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_22; };
++  pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_24; };
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "openclaw";
+@@ -24,24 +24,31 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "openclaw";
+     repo = "openclaw";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-EbxZe2JBj69F6bpPn4X7BTRE/dTb/mUIvvqw7oqhAe8=";
-+    hash = "sha256-r6O+W5oduMkLNYWc+3dHOJRM0NvPuuMvE2ddJZXOeM8=";
+-    hash = "sha256-OdH5olBLDGQYCtR2ElbzcQ2+Hgy3cZDixkIwmSPh9Xw=";
++    hash = "sha256-eNcTYmHZyPiVKOsqdafGBJ//XFQXfsS+2sRsIJ733/o=";
    };
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     pname = "rolldown";
-     version = finalAttrs.version;
-     src = finalAttrs.src;
--    hash = "sha256-VDDbS45Lefs/4x0fU1rULgBtjzZJgL1t2lYwENPknEE=";
-+    hash = "sha256-79cKISF/hp8ouUKap39yqhnr+tLg8QtRt0PF39zjAfs=";
-   };
+ 
+-  pnpmDepsHash = "sha256-eVyR8SVp0SyjflFomvgn9dgAqvXIUgjCYc5NICxxIg8=";
++  pnpmDepsHash = "sha256-BeFsc1+hvLA4ic+q4Bv4OZu4Py8efvzcRH8xmjHafUE=";
+ 
    pnpmDeps = fetchPnpmDeps {
-     pname = "rolldown";
-     version = finalAttrs.version;
-     src = finalAttrs.src;
--    pnpm = pnpm_10;
--    fetcherVersion = 3;
--    hash = "sha256-pq94ZI0WW9XJFzecdiM/PaOUp7DSSOWWjRO91rd8Xs4=";
-+    inherit pnpm;
-+    fetcherVersion = 4;
-+    hash = "sha256-sMMdFPLkHNNEKO1S9DoyHdpYO33XxElPBGMXXW74m2c=";
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
++    # Fetch-only: hardlink instead of upstream's clone-or-copy, which copies every
++    # platform's packages and needs >18G of scratch space. Store output is unchanged.
++    pnpmInstallFlags = [ "--package-import-method=hardlink" ];
+     hash = finalAttrs.pnpmDepsHash;
    };
  
-   # cmake is only needed for Rust build (mimalloc-sys), not for a top-level configure
-@@ -44,18 +48,29 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [ rolldown ];
  
++  # The build refuses to pick a heap size when it cannot see a cgroup memory
++  # limit, which is the case in the Nix sandbox.
++  env.OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB = "8192";
++
    nativeBuildInputs = [
      pnpmConfigHook
--    pnpm_10
--    nodejs_22
-+    pnpm
+     pnpm
+-    nodejs-slim_22
 +    nodejs-slim_24
-     rustPlatform.cargoSetupHook
-     cargo
-     rustc
-     cmake
+     makeWrapper
+     installShellFiles
    ];
+@@ -75,20 +82,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
-+  preBuild = ''
-+    # On darwin, @napi-rs/cli probes process identity via /bin/ps, ioreg and sysctl.
-+    # The sandbox makes spawn throw EPERM synchronously, bypassing its null fallback.
-+    for f in node_modules/.pnpm/@napi-rs+cli@*/node_modules/@napi-rs/cli/dist/{index.js,index.cjs,cli.js}; do
-+      chmod u+w "$f"
-+      substituteInPlace "$f" --replace-fail \
-+        'function executeProcessIncarnationCommand(' \
-+        'function executeProcessIncarnationCommand(...a) { return executeProcessIncarnationCommandUnsafe(...a).catch(() => null); }
-+    function executeProcessIncarnationCommandUnsafe('
-+    done
-+  '';
-+
-   buildPhase = ''
-     runHook preBuild
  
--    pnpm run --filter "@rolldown/pluginutils" build
-     pnpm run --filter rolldown build-native:release
+     cp --reflink=auto -r package.json dist node_modules $libdir/
+-    cp --reflink=auto -r docs skills patches extensions qa $libdir/
++    cp --reflink=auto -r docs skills patches extensions packages qa $libdir/
+     mkdir -p $libdir/src
+     cp --reflink=auto -r src/agents $libdir/src/
  
-     runHook postBuild
-@@ -78,20 +93,21 @@ stdenv.mkDerivation (finalAttrs: {
-     cp packages/rolldown/dist/*.node "$outPath/dist/" 2>/dev/null || true
-     cp packages/rolldown/src/rolldown-binding.*.node "$outPath/dist/" 2>/dev/null || true
+     rm -f $libdir/node_modules/.pnpm/node_modules/clawdbot \
+       $libdir/node_modules/.pnpm/node_modules/moltbot \
+-      $libdir/node_modules/.pnpm/node_modules/openclaw-control-ui
++      $libdir/node_modules/.pnpm/node_modules/openclaw-control-ui \
++      $libdir/node_modules/.pnpm/node_modules/@openclaw/example-ai-chat
  
--    # Install @rolldown/pluginutils (rolldown's runtime dependency; only built output, no node_modules)
--    mkdir -p "$nodeModules/@rolldown/pluginutils"
--    cp packages/pluginutils/package.json "$nodeModules/@rolldown/pluginutils/"
--    [[ -d packages/pluginutils/dist ]] && cp -r packages/pluginutils/dist "$nodeModules/@rolldown/pluginutils/"
-+    # Install @rolldown/pluginutils (rolldown's runtime dependency, now published separately on npm)
-+    mkdir -p "$nodeModules/@rolldown"
-+    cp -rL packages/rolldown/node_modules/@rolldown/pluginutils "$nodeModules/@rolldown/pluginutils"
+     # Remove broken symlinks created by pnpm workspace linking in extensions
+-    find $libdir/extensions -xtype l -delete
++    find $libdir/extensions $libdir/packages -xtype l -delete
+     # Remove symlinks pointing back to the build sandbox
+     find $libdir/dist/extensions -type l -lname "$NIX_BUILD_TOP/*" -delete
  
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     changelog = "https://github.com/rolldown/rolldown/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Fast Rust-based bundler for JavaScript";
-     homepage = "https://github.com/rolldown/rolldown";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.chrisportela ];
--    inherit (nodejs_22.meta) platforms;
-+    inherit (nodejs-slim_24.meta) platforms;
-   };
- })
+-    makeWrapper ${lib.getExe nodejs-slim_22} $out/bin/openclaw \
++    makeWrapper ${lib.getExe nodejs-slim_24} $out/bin/openclaw \
+       --add-flags "$libdir/dist/index.js" \
+       --set NODE_PATH "$libdir/node_modules"
+     ln -s $out/bin/openclaw $out/bin/moltbot
