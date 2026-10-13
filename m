@@ -1,21 +1,34 @@
-From: "metakunt" <metakunt@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] openshell-vm-driver: Add at 0.0.116
-Date: Tue, 13 Oct 2026 12:26:58 +0000
-Message-ID: <573533.c6145518510@nixpkgs.nixlore.dev>
-In-Reply-To: <573533@nixpkgs.nixlore.dev>
-References: <573533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update license metadata section with modern practices
+Date: Tue, 13 Oct 2026 12:27:30 +0000
+Message-ID: <573331.rc4258598843@nixpkgs.nixlore.dev>
+In-Reply-To: <573331.patch.c720148d60fc@nixpkgs.nixlore.dev>
+References: <573331@nixpkgs.nixlore.dev> <573331.patch.c720148d60fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573533#issuecomment-6145518510
-X-GitHub-Login: metakunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573331#discussion_r4258598843
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so quick summary. openshell-vm-driver needs the openshell binaries to build itself, that's why I overrided attr to get all the context inside it as that is part of my flake. Reading the README's this is apparently a discouraged pattern.
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -220,7 +223,7 @@ If this list is not empty, the package is marked as "insecure", meaning that it
+>  
+>  ## Licenses {#sec-meta-license}
+>  
+> -The `meta.license` attribute should preferably contain a value from `lib.licenses` defined in [`nixpkgs/lib/licenses/licenses.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix), or in-place license description of the same format if the license is unlikely to be useful in another expression.
+> +The `meta.license` attribute should preferably contain a value from `lib.licenses` defined in [`nixpkgs/lib/licenses/licenses.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix).
 
-So here are following questions:
-- What pattern should I use to get openshell-vm-driver?
-- How do I handle the tests, adding the server and the gateway pulls more tests and some are flaky.
+No vagueness please.  Cut:
+'should preferably' 
 
-@wishstudio @MiniHarinn @bcdarwin
+Just say directly, what to do.
+
+Like: 
+
+Use the license from lib. 
+If none is available see how to specify a custom license.
+
+
+But I'm not a license guy. Just noticed that the language doesn't make a clear statement which is required by the styleguide.
