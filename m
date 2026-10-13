@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcad: add riscv64-linux support
-Date: Tue, 13 Oct 2026 00:36:16 +0000
-Message-ID: <573407.c6135371359@nixpkgs.nixlore.dev>
-In-Reply-To: <573407@nixpkgs.nixlore.dev>
-References: <573407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] ubports-click: fix build with __structuredAttrs
+Date: Tue, 13 Oct 2026 00:36:23 +0000
+Message-ID: <573388.r5497454534@nixpkgs.nixlore.dev>
+In-Reply-To: <573388@nixpkgs.nixlore.dev>
+References: <573388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573407#issuecomment-6135371359
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573388#pullrequestreview-5497454534
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Can confirm this fixes it, thanks!
 
-Command: `nixpkgs-review pr 573407 --package microcad`
-Commit: `dc3822008906544e6a818b10705f3571e63bfd48`
-
----
-### `loongarch64-linux`
-
-  ✅ 1 package built:
-
-- microcad
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
