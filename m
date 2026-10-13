@@ -1,68 +1,90 @@
 From: "Greg Hellings" <greg.hellings@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] openssl: fix mingw + llvm builds
-Date: Tue, 13 Oct 2026 15:51:09 +0000
-Message-ID: <573638.patch.c3ca9b0d61a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] bintools-wrapper: fix llvm windres support
+Date: Tue, 13 Oct 2026 15:51:10 +0000
+Message-ID: <573638.patch.d9151d5076cd@nixpkgs.nixlore.dev>
 In-Reply-To: <573638@nixpkgs.nixlore.dev>
 References: <573638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573638/commits/c3ca9b0d61a2d482fac6fe5ffb4e7364158ca35b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573638/commits/d9151d5076cd9722167a39bbd3d491c942835710
 X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting in openssl 3.6 and later, support for targeting mingw builds
-for Windows on Arm was introduced. Add support for targeting that
-configure setting when appropriate.
+windres when running with LLVM compilers was improperly selecting an
+unwrapped version of clang to execute and was thus unable to locate
+MinGW headers during cross compiling. This introduces a wrapper which
+identifies the prefixed clang wrapper properly while allowing an
+override escape hatch when necessary
 
-The ucrtAarch64 cross toolchain is LLVM-based, so aarch64-w64-mingw32-windres is a symlink to llvm-rc. In windres mode, llvm-rc finds a preprocessor by resolving its own real path (the llvm package’s bin/, where there’s no clang) and then falling back to searching PATH for an unprefixed clang. That finds the unwrapped clang-21.1.8/bin/clang, which has no mingw-w64 include paths — hence winver.h missing. It never tries aarch64-w64-mingw32-clang on PATH.
-
-This fixes the issue here at the presenting location. A more proper fix
-ought to modify the binutils wrapper for LLVM to understand MinGW paths.
-However, doing so would introduce a much more fundamental and risky
-change to the pipeline possibly necessitating a rebuild of a huge number of
-packages. This fix is preferred, for the time being, to address the
-fundamental issue.
+Fixes #573471
 ---
- pkgs/development/libraries/openssl/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ .../bintools-wrapper/default.nix              | 14 ++++++++
+ .../bintools-wrapper/llvm-windres-wrapper.sh  | 32 +++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/build-support/bintools-wrapper/llvm-windres-wrapper.sh
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 83f8bc57ee5a..3018f0c415ff 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -161,7 +161,7 @@ let
-             else
-               "./Configure BSD-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
-           else if stdenv.hostPlatform.isMinGW then
--            "./Configure mingw${
-+            "./Configure mingw${lib.optionalString stdenv.hostPlatform.isAarch64 "arm"}${
-               lib.optionalString (stdenv.hostPlatform.parsed.cpu.bits != 32) (
-                 toString stdenv.hostPlatform.parsed.cpu.bits
-               )
-@@ -251,6 +251,13 @@ let
-         # conflicting flags.
-         "CFLAGS=-march=${stdenv.hostPlatform.gcc.arch}"
-       ]
-+      # llvm-rc (acting as windres) searches PATH for an unprefixed `clang` to
-+      # preprocess .rc files, which finds the unwrapped compiler lacking the
-+      # mingw-w64 include paths. Point it at the wrapped cross compiler instead.
-+      ++ lib.optional (stdenv.hostPlatform.isMinGW && stdenv.cc.bintools.isLLVM) (
-+        "RCFLAGS=--preprocessor=${stdenv.cc.targetPrefix}clang"
-+        + " --preprocessor-arg=-E --preprocessor-arg=-xc --preprocessor-arg=-DRC_INVOKED"
-+      )
-       # tests are not being installed, it makes no sense
-       # to build them if check is disabled, e.g. on cross.
-       ++ lib.optional (!finalAttrs.finalPackage.doCheck) "disable-tests";
-@@ -398,6 +405,10 @@ let
-         ];
-         platforms = lib.platforms.all;
-         identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "openssl" finalAttrs.version;
-+        # Windows on ARM support was added in 3.6 and not backported to the 3.5 LTS
-+        broken = (
-+          lib.versionOlder version "3.6" && stdenv.hostPlatform.isMinGW && stdenv.hostPlatform.isAarch64
-+        );
-       }
-       // extraMeta;
-     });
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 69dc6afc9f93..3ed7bf6b3a17 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -440,6 +440,20 @@ stdenvNoCC.mkDerivation {
+         "${bintools_bin}/bin/${targetPrefix}ranlib"
+     ''
+ 
++    ##
++    ## llvm-rc acting as windres can't find the wrapped compiler to
++    ## preprocess resource files with, so point it at the right one.
++    ##
++
++    + optionalString (isLLVM && targetPlatform.isWindows) ''
++      if [ -e $out/bin/${targetPrefix}windres ]; then
++        rm $out/bin/${targetPrefix}windres
++        wrap \
++          ${targetPrefix}windres ${./llvm-windres-wrapper.sh} \
++          "${bintools_bin}/bin/${targetPrefix}windres"
++      fi
++    ''
++
+     ##
+     ## Extra custom steps
+     ##
+diff --git a/pkgs/build-support/bintools-wrapper/llvm-windres-wrapper.sh b/pkgs/build-support/bintools-wrapper/llvm-windres-wrapper.sh
+new file mode 100644
+index 000000000000..5d3abbcf3b0c
+--- /dev/null
++++ b/pkgs/build-support/bintools-wrapper/llvm-windres-wrapper.sh
+@@ -0,0 +1,32 @@
++#! @shell@
++# shellcheck shell=bash
++
++# llvm-rc, when invoked as windres, preprocesses .rc files with the first
++# unprefixed `clang` it finds on PATH. In nixpkgs that is the unwrapped
++# compiler, which lacks the include paths for the target's Windows headers.
++# Unless the caller chose a preprocessor, use the wrapped compiler instead.
++# It can only be located on PATH at run time, since the cc wrapper depends
++# on this wrapper and not the other way around.
++
++for p in "$@"; do
++    case "$p" in
++        --preprocessor|--preprocessor=*|--no-preprocess)
++            exec @prog@ "$@"
++            ;;
++    esac
++done
++
++for cc in @targetPrefix@clang @targetPrefix@cc; do
++    if ccPath=$(command -v "$cc" 2>/dev/null); then
++        # --preprocessor replaces llvm-rc's whole default command, so its
++        # default preprocessor flags have to be passed again explicitly.
++        exec @prog@ \
++            --preprocessor="$ccPath" \
++            --preprocessor-arg=-E \
++            --preprocessor-arg=-xc \
++            --preprocessor-arg=-DRC_INVOKED \
++            "$@"
++    fi
++done
++
++exec @prog@ "$@"
