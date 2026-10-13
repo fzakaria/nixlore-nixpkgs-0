@@ -1,40 +1,30 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinxHook: fix sphinxBuilders with __structuredAttrs
-Date: Tue, 13 Oct 2026 03:58:50 +0000
-Message-ID: <573479.patch.0608057d5727@nixpkgs.nixlore.dev>
-In-Reply-To: <573479@nixpkgs.nixlore.dev>
-References: <573479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 3.32.1 -> 3.32.2
+Date: Tue, 13 Oct 2026 03:59:09 +0000
+Message-ID: <573474.c6137915896@nixpkgs.nixlore.dev>
+In-Reply-To: <573474@nixpkgs.nixlore.dev>
+References: <573474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573479/commits/0608057d5727a5629f5d9056042ef5d6504d187b
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573474#issuecomment-6137915896
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when `__structuredAttrs` is true and `sphinxBuilders` has multiple
-entries (e.g. `sphinxBuilders = [ "html" "man" ]`), the current code
-just ignores all but the first. this is currently observed with
-`borgbackup`. to deal with this, simply port to `concatTo`, the
-primitive explicitly designed to handle arrays and strings in this way.
----
- pkgs/development/interpreters/python/hooks/sphinx-hook.sh | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+@DeimElias wants to merge this PR.
 
-diff --git a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-index b077438323dd..2d72d3d96caf 100644
---- a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-@@ -30,11 +30,7 @@ buildSphinxPhase() {
-         exit 1
-     fi
- 
--    if [ -n "${sphinxBuilders-}" ]; then
--        eval "__sphinxBuilders=($sphinxBuilders)"
--    else
--        __sphinxBuilders=(html)
--    fi
-+    concatTo __sphinxBuilders sphinxBuilders=html
- 
-     for __builder in "${__sphinxBuilders[@]}"; do
-         echo "Executing sphinx-build with ${__builder} builder"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: DeimElias is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: DeimElias is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
