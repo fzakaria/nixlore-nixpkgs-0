@@ -1,48 +1,66 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sparsehash: modernize
-Date: Tue, 13 Oct 2026 20:45:09 +0000
-Message-ID: <573763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sparsehash: modernize
+Date: Tue, 13 Oct 2026 20:45:10 +0000
+Message-ID: <573763.patch.dc6d0d69ff5e@nixpkgs.nixlore.dev>
+In-Reply-To: <573763@nixpkgs.nixlore.dev>
+References: <573763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573763/commits/dc6d0d69ff5ebe08be49f493b07d610f09ebaf32
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573763
-base-commit: 2e8442a0a35e859ef7e7f8cc71a1c41cc634d2bb
+ pkgs/by-name/sp/sparsehash/package.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sp/sparsehash/package.nix b/pkgs/by-name/sp/sparsehash/package.nix
+index 5be59bdf8f8c..b3f42cf50dba 100644
+--- a/pkgs/by-name/sp/sparsehash/package.nix
++++ b/pkgs/by-name/sp/sparsehash/package.nix
+@@ -2,17 +2,21 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sparsehash";
+   version = "2.0.4";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "sparsehash";
+     repo = "sparsehash";
+-    rev = "sparsehash-${finalAttrs.version}";
+-    sha256 = "1pf1cjvcjdmb9cd6gcazz64x0cd2ndpwh6ql2hqpypjv725xwxy7";
++    tag = "sparsehash-${finalAttrs.version}";
++    hash = "sha256-x3feizhbXn8xFBQbyG+zojHQiflfsWcaS6s2ybZkwd0=";
+   };
+ 
+   # C++20 (default with GCC 16) removed many members of std::allocator. This
+@@ -20,11 +24,18 @@ stdenv.mkDerivation (finalAttrs: {
+   # https://github.com/sparsehash/sparsehash/pull/165
+   patches = [ ./c++-20-std-allocator.patch ];
+ 
++  passthru.tests = {
++    pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++    };
++  };
++
+   meta = {
+     homepage = "https://github.com/sparsehash/sparsehash";
+     description = "Extremely memory-efficient hash_map implementation";
+     platforms = lib.platforms.all;
+     license = lib.licenses.bsd3;
++    pkgConfigModules = [ "libsparsehash" ];
+     maintainers = with lib.maintainers; [ pSub ];
+   };
+ })
