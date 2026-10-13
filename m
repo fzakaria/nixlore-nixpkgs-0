@@ -1,35 +1,31 @@
 From: "Nader Hajlaoui" <hajlaoui.nader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add naderhaj
-Date: Tue, 13 Oct 2026 17:24:37 +0000
-Message-ID: <573695.patch.d40a3b763628@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] z-lua: add naderhaj to maintainers
+Date: Tue, 13 Oct 2026 17:24:38 +0000
+Message-ID: <573695.patch.38d66b1f2a63@nixpkgs.nixlore.dev>
 In-Reply-To: <573695@nixpkgs.nixlore.dev>
 References: <573695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573695/commits/d40a3b763628942c2630646284b0ef8fddc99846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573695/commits/38d66b1f2a632db699f2f4ec4a5fb0920c4b2512
 X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/z-/z-lua/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8e7cdae759fd..e7962eb86665 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20436,6 +20436,12 @@
-     githubId = 1234956;
-     "keys" = [ { "fingerprint" = "F21A 6194 C9DB 9899 CD09 E24E 434B 2C14 B8C3 3422"; } ];
+diff --git a/pkgs/by-name/z-/z-lua/package.nix b/pkgs/by-name/z-/z-lua/package.nix
+index 320c14109c56..f131dd1c28e6 100644
+--- a/pkgs/by-name/z-/z-lua/package.nix
++++ b/pkgs/by-name/z-/z-lua/package.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/skywind3000/z.lua";
+     description = "New cd command that helps you navigate faster by learning your habits";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ naderhaj ];
+     mainProgram = "z.lua";
    };
-+  naderhaj = {
-+    name = "naderhaj";
-+    email = "hajlaoui.nader@gmail.com";
-+    github = "naderhaj";
-+    githubId = 1637444;
-+  };
-   nadiaholmquist = {
-     name = "Nadia Holmquist Pedersen";
-     email = "nadia@nhp.sh";
+ })
