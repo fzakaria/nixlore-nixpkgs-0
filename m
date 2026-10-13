@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlnavigator: 0.6.3 -> 0.8.20
-Date: Tue, 13 Oct 2026 21:57:21 +0000
-Message-ID: <571307.merged.1791928641@nixpkgs.nixlore.dev>
-In-Reply-To: <571307@nixpkgs.nixlore.dev>
-References: <571307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage: use system-libs instead of bundled-libs
+Date: Tue, 13 Oct 2026 23:43:30 +0000
+Message-ID: <571119.c6157559345@nixpkgs.nixlore.dev>
+In-Reply-To: <571119@nixpkgs.nixlore.dev>
+References: <571119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571307
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571119#issuecomment-6157559345
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae589bafe112f43b958705ef3e9ef27fc2ac810a.
+I've now added a commit that applies the openssl build input drop myself so that these changes can be merged in a bundled fashion. I hope that's okay.
