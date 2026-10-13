@@ -1,15 +1,17 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomachine-client: 9.5.7 -> 10.2.3
-Date: Tue, 13 Oct 2026 17:05:04 +0000
-Message-ID: <573400.c6150894634@nixpkgs.nixlore.dev>
-In-Reply-To: <573400@nixpkgs.nixlore.dev>
-References: <573400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-nymta: 0.4.1 -> 0.4.2
+Date: Tue, 13 Oct 2026 17:11:17 +0000
+Message-ID: <573547.r5507266670@nixpkgs.nixlore.dev>
+In-Reply-To: <573547@nixpkgs.nixlore.dev>
+References: <573547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573400#issuecomment-6150894634
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573547#pullrequestreview-5507266670
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work, but I can't test it, since I don't have an account. I'm not really interested in maintaining it going forward for this reason, so if you want it to live on in nixpkgs, feel free to take over as maintainer.
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
