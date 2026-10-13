@@ -1,8 +1,8 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.urlextract: 1.9.0 -> 1.10.0
-Date: Tue, 13 Oct 2026 09:36:23 +0000
-Message-ID: <573475.closed.1791884183@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 09:36:27 +0000
+Message-ID: <573475.reopened.1791884187@nixpkgs.nixlore.dev>
 In-Reply-To: <573475@nixpkgs.nixlore.dev>
 References: <573475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
