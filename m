@@ -1,48 +1,50 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 155.0.8059.39 -> 155.0.8059.79
-Date: Tue, 13 Oct 2026 21:28:27 +0000
-Message-ID: <573775.c6155583629@nixpkgs.nixlore.dev>
-In-Reply-To: <573775@nixpkgs.nixlore.dev>
-References: <573775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant-custom-components.localthings: 0.32.0 -> 0.34.0
+Date: Tue, 13 Oct 2026 21:29:12 +0000
+Message-ID: <573780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573775#issuecomment-6155583629
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573780
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · ca587152e5d85213e48b4f07400c87082b367838 → 8d7ee2fe0879be151f614b1c49f01e9024d81c23
+- **python3Packages.smartthings-local: 0.1.23 -> 0.1.24**
+- **home-assistant-custom-components.localthings: 0.32.0 -> 0.34.0**
 
-Expand this for a reproducible command.
-```sh
-npb --base ca587152e5d85213e48b4f07400c87082b367838 --head 96e1dd2b48a9402096ddacbe926757b62a3b36b7 --patch 96e1dd2b48a9402096ddacbe926757b62a3b36b7...8d7ee2fe0879be151f614b1c49f01e9024d81c23 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+## Things done
 
-### `x86_64-linux`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-✅ → ✅ · 3 packages
-- `google-chrome.tests.version`
-- `google-chrome`
-- `netflix`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### `aarch64-linux`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-✅ → ✅ · 3 packages
-- `google-chrome.tests.version`
-- `google-chrome`
-- `netflix`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 3 packages
-- `google-chrome.tests.version`
-- `google-chrome`
-- `netflix`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573780
+base-commit: f2f6a0c604f04d103796cb431781663bdd011e15
