@@ -1,36 +1,41 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.05] lixPackageSets.lix_2_94.lix: 2.94.2 -> 2.94.3, lixPackageSets.lix_2_95.lix: 2.95.2 -> 2.95.4
-Date: Tue, 13 Oct 2026 14:28:32 +0000
-Message-ID: <573612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lixPackageSets.lix_2_94.lix: 2.94.2 -> 2.94.3
+Date: Tue, 13 Oct 2026 14:28:33 +0000
+Message-ID: <573612.patch.6949890cba25@nixpkgs.nixlore.dev>
+In-Reply-To: <573612@nixpkgs.nixlore.dev>
+References: <573612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573612/commits/6949890cba25c5130b54bcd1555a2548fbeefcde
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://lix.systems/blog/2026-10-13-lix-cves/
-
-## Things done
-
-This change has followed under-embargo QA.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573612
-base-commit: bc3da0322e84810e0c422b53d69f67b72fcaeb02
+ pkgs/tools/package-management/lix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+index b5ae38f161d3..1e9255e31206 100644
+--- a/pkgs/tools/package-management/lix/default.nix
++++ b/pkgs/tools/package-management/lix/default.nix
+@@ -185,14 +185,14 @@ lib.makeExtensible (
+       attrName = "lix_2_94";
+ 
+       lix-args = rec {
+-        version = "2.94.2";
++        version = "2.94.3";
+ 
+         src = fetchFromGitea {
+           domain = "git.lix.systems";
+           owner = "lix-project";
+           repo = "lix";
+           rev = version;
+-          hash = "sha256-Nmqsl/YCnBW5U3TUfFWHGVUbyS2/Ll655BAE3qZilC4=";
++          hash = "sha256-fcKSUzRV1++m23C7nW3bjLlvwYs7hkIla2m11RsQ3/M=";
+         };
+ 
+         cargoDeps = rustPlatform.fetchCargoVendor {
