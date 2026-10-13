@@ -1,27 +1,27 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] navidrome: Do not rebuild Navidrome when using plugins, to plugin selector
-Date: Tue, 13 Oct 2026 20:32:05 +0000
-Message-ID: <570661.rc4263702910@nixpkgs.nixlore.dev>
-In-Reply-To: <570661.patch.6085ae918de1@nixpkgs.nixlore.dev>
-References: <570661@nixpkgs.nixlore.dev> <570661.patch.6085ae918de1@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 20:34:21 +0000
+Message-ID: <570661.rc4263724214@nixpkgs.nixlore.dev>
+In-Reply-To: <570661.patch.1e3a4fdb3585@nixpkgs.nixlore.dev>
+References: <570661@nixpkgs.nixlore.dev> <570661.patch.1e3a4fdb3585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570661#discussion_r4263702910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570661#discussion_r4263724214
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/navidrome.nix b/nixos/tests/navidrome.nix
-> @@ -1,26 +1,23 @@
+> diff --git a/pkgs/by-name/na/navidrome-unwrapped/package.nix b/pkgs/by-name/na/navidrome-unwrapped/package.nix
+> @@ -0,0 +1,119 @@
 > [...]
-> -        settings = {
-> -          # Disables all external network connections
-> -          EnableExternalServices = "false";
-> -        };
-> +  nodes.machine = {
-> +    services.navidrome = {
-> +      enable = true;
-> +      withPlugins = p: [
+> +
+> +  excludedPackages = [
+> +    "plugins"
+> +  ];
+> +
+> +  ldflags = [
+> +    "-X"
+> +    "github.com/navidrome/navidrome/consts.gitSha=${finalAttrs.src.rev}"
 
-does it make sense to add a test with `plugins` set to test the backwards compat?
+this already was a problem before the unwrapped but just wanted to note if you had thoughts: this isn't a `gitSha` it's a tag. I think other packages just leave it as undefined. Fine to leave as is just wanted to note.
