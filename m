@@ -1,17 +1,15 @@
-From: "sascha8a" <sascha8a@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxglove-studio: fix update script
-Date: Mon, 12 Oct 2026 13:06:13 +0000
-Message-ID: <555852.r5491196226@nixpkgs.nixlore.dev>
-In-Reply-To: <555852@nixpkgs.nixlore.dev>
-References: <555852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_22: fix riscv64-linux build
+Date: Tue, 13 Oct 2026 10:30:35 +0000
+Message-ID: <555658.c6143575938@nixpkgs.nixlore.dev>
+In-Reply-To: <555658@nixpkgs.nixlore.dev>
+References: <555658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555852#pullrequestreview-5491196226
-X-GitHub-Login: sascha8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555658#issuecomment-6143575938
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sascha8a <sascha8a@users.noreply.github.com>
+Fix : https://github.com/NixOS/nixpkgs/issues/374456
