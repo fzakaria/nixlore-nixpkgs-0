@@ -1,22 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flarum_2: init at 2.0.0
-Date: Tue, 13 Oct 2026 10:24:42 +0000
-Message-ID: <573541.rc4257475830@nixpkgs.nixlore.dev>
-In-Reply-To: <573541.patch.cbab75cd5edb@nixpkgs.nixlore.dev>
-References: <573541@nixpkgs.nixlore.dev> <573541.patch.cbab75cd5edb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iozone: add riscv64-linux support
+Date: Tue, 13 Oct 2026 10:24:56 +0000
+Message-ID: <573553.c6143483722@nixpkgs.nixlore.dev>
+In-Reply-To: <573553@nixpkgs.nixlore.dev>
+References: <573553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573541#discussion_r4257475830
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573553#issuecomment-6143483722
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -876,6 +876,7 @@ mapAliases {
->    fishy = throw "'fishy' has been removed because it was unmaintained upstream"; # Added 2026-08-18
->    fit-trackee = throw "'fit-trackee' has been renamed to/replaced by 'fittrackee'"; # Converted to throw 2025-10-27
->    fixup_yarn_lock = throw "`fixup_yarn_lock` has been removed, please use `fixup-yarn-lock` instead."; # Added 2026-04-25
-> +  flarum = throw "'flarum' has been split into 'flarum_1' and 'flarum_2'. Upgrading from 1.x to 2.x migrates the database irreversibly, so pick one explicitly, e.g. 'services.flarum.package = pkgs.flarum_1;'."; # Added 2026-10-13
+## `nixpkgs-review` result
 
-should we keep flarum attribute that points to "reasonable" version at the time ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573553 --package iozone`
+Commit: `c5d7affdd6d2618a2fc3121b6ddb84c7bb83de7e`
+
+---
+### `riscv64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iozone
