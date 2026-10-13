@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtags: add riscv64-linux support
-Date: Tue, 13 Oct 2026 00:09:05 +0000
-Message-ID: <573352.c6135046593@nixpkgs.nixlore.dev>
-In-Reply-To: <573352@nixpkgs.nixlore.dev>
-References: <573352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimp3: add riscv64-linux support
+Date: Tue, 13 Oct 2026 00:10:27 +0000
+Message-ID: <573169.c6135064686@nixpkgs.nixlore.dev>
+In-Reply-To: <573169@nixpkgs.nixlore.dev>
+References: <573169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573352#issuecomment-6135046593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573169#issuecomment-6135064686
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 573352 --package rtags`
-Commit: `16681bbfa3cb733d492e8f55f44aaa3d3cbb5705`
+Command: `nixpkgs-review pr 573169 --package minimp3`
+Commit: `c3843ec6f5cde25ac45bb6f0f3e3f242200a39c0`
 
 ---
 ### `loongarch64-linux`
 
   ✅ 1 package built:
 
-- rtags
+- minimp3
