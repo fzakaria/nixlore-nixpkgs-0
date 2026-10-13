@@ -1,10 +1,12 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "ginkogruen" <jasper@wolter-koeln.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gleam: 1.19.1 -> 1.19.2
-Date: Tue, 13 Oct 2026 12:37:53 +0000
-Message-ID: <573581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gleam: 1.19.1 -> 1.19.2
+Date: Tue, 13 Oct 2026 12:37:54 +0000
+Message-ID: <573581.patch.9d0c7c5fc7aa@nixpkgs.nixlore.dev>
+In-Reply-To: <573581@nixpkgs.nixlore.dev>
+References: <573581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573581/commits/9d0c7c5fc7aa5ebfee70bf030b1dce6c13bfc86d
 X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,31 @@ Content-Transfer-Encoding: 8bit
 Changelog:
 
 https://github.com/gleam-lang/gleam/blob/v1.19.2/CHANGELOG.md
-
-I've tested gleam run & gleam test and they worked fine as expected.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573581
-base-commit: 22e9c29798a1c1bcc8ee1d7cde62880daa7fe79c
+ pkgs/by-name/gl/gleam/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
+index 3b55370832e5..989be3a944d6 100644
+--- a/pkgs/by-name/gl/gleam/package.nix
++++ b/pkgs/by-name/gl/gleam/package.nix
+@@ -17,16 +17,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gleam";
+-  version = "1.19.1";
++  version = "1.19.2";
+ 
+   src = fetchFromGitHub {
+     owner = "gleam-lang";
+     repo = "gleam";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hgi/t4xqQknvx2i1ulcs1pc7iQUP0TQHuRksNyc4F88=";
++    hash = "sha256-L7M1/nGDiB4D+yX1cjQ7mqNQ7YuC1BctLXEvnNjPz7A=";
+   };
+ 
+-  cargoHash = "sha256-XazhZxqFS+XZhynWH20H5c4yCHQUhi0fcwBrK00sHaM=";
++  cargoHash = "sha256-ZyxYe7O+XDcSuWGBACv3F8FNmdCfHwVUrwx34E1a5es=";
+ 
+   nativeBuildInputs = [
+     pkg-config
