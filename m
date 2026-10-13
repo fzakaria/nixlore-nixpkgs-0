@@ -1,17 +1,26 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DigiDoc improper signature verification
-Date: Tue, 13 Oct 2026 19:27:26 +0000
-Message-ID: <573669.c6153454617@nixpkgs.nixlore.dev>
-In-Reply-To: <573669@nixpkgs.nixlore.dev>
-References: <573669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libdigidocpp: 4.4.0 -> 4.5.0
+Date: Tue, 13 Oct 2026 19:27:27 +0000
+Message-ID: <573731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573669#issuecomment-6153454617
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573731
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/open-eid/libdigidocpp/pull/735 got released in https://github.com/open-eid/libdigidocpp/releases/tag/v4.5.0, which bumped in nixpkgs in https://github.com/NixOS/nixpkgs/pull/554324.
+Bot-based backport to `release-26.05`, triggered by a label in #554324.
 
-26.05 uses libdigidocpp 4.4.0. Let's backport that version bump.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+Closes https://github.com/NixOS/nixpkgs/issues/573669.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573731
+base-commit: cd9fbb9e4a0c7cb3b0fe46e1e9c5ec5173b54d04
