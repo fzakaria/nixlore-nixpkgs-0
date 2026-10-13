@@ -1,23 +1,26 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dbus: add check for invalid configuration
-Date: Tue, 13 Oct 2026 17:31:16 +0000
-Message-ID: <546421.rc4261912744@nixpkgs.nixlore.dev>
-In-Reply-To: <546421.rc3660645658@nixpkgs.nixlore.dev>
-References: <546421@nixpkgs.nixlore.dev> <546421.rc3660645658@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 17:36:00 +0000
+Message-ID: <546421.r5507560406@nixpkgs.nixlore.dev>
+In-Reply-To: <546421@nixpkgs.nixlore.dev>
+References: <546421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546421#discussion_r4261912744
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546421#pullrequestreview-5507560406
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
-> @@ -59,6 +59,10 @@ in
->          '';
->        };
->  
-> +      enableConfigCheck = lib.mkEnableOption "checking the config during build time" // {
-> +        default = true;
+Thanks for contributing to the documentation.
 
-Its not really backwards incompatibly, but it might surface weird legacy issues. I'll put it under `Other Notable Changes`
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
