@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust-cbindgen: enable structuredAttrs
-Date: Tue, 13 Oct 2026 22:59:06 +0000
-Message-ID: <573815.closed.1791932346@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 22:59:08 +0000
+Message-ID: <573815.reopened.1791932348@nixpkgs.nixlore.dev>
 In-Reply-To: <573815@nixpkgs.nixlore.dev>
 References: <573815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
