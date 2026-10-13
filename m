@@ -1,64 +1,101 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/54] swift/update.sh: drop swift-tools-protocols version parameter
-Date: Tue, 13 Oct 2026 03:49:58 +0000
-Message-ID: <573476.patch.a36aaa0fc170@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/54] swiftPackages: add `createToolchainStubsHook`
+Date: Tue, 13 Oct 2026 03:49:59 +0000
+Message-ID: <573476.patch.fa1c0525d429@nixpkgs.nixlore.dev>
 In-Reply-To: <573476@nixpkgs.nixlore.dev>
 References: <573476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573476/commits/a36aaa0fc170e4a248b9b424ecc4c8c6573fe1c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573476/commits/fa1c0525d429f1116b05c06e511b9406bd24e93d
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that Swift Tools Protocols is versioned with the toolchain, it can
-default to using that version instead of taking one explicitly.
+The Swift 6.4 update will create stubs and symlinks in the expected
+locations for dynamic libraries to make supporting Swift Build easier.
+Since this process is the same for each toolchain package, it can go in
+a hook. On Darwin, it creates text-based stubs. On Linux, it just
+symlinks because there’s no real equivalent.
 ---
- pkgs/development/compilers/swift/update.sh | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/top-level/swift-packages.nix | 51 ++++++++++++++++++++++++++++++-
+ 1 file changed, 50 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/swift/update.sh b/pkgs/development/compilers/swift/update.sh
-index 9c359ae5e2aa..331f2effaaa3 100755
---- a/pkgs/development/compilers/swift/update.sh
-+++ b/pkgs/development/compilers/swift/update.sh
-@@ -4,17 +4,16 @@
- set -eu -o pipefail
+diff --git a/pkgs/top-level/swift-packages.nix b/pkgs/top-level/swift-packages.nix
+index 5bfebf059d07..6b1571fa1919 100644
+--- a/pkgs/top-level/swift-packages.nix
++++ b/pkgs/top-level/swift-packages.nix
+@@ -61,8 +61,10 @@ in
+   generateSplicesForMkScope,
+   llvmPackages,
+   makeScopeWithSplicing',
++  makeSetupHook,
+   stdenvNoCC,
+   swiftPackages,
++  writeShellScript,
+   otherSplices ? generateSplicesForMkScope "swiftPackages",
+ }:
  
- function usage() {
--    echo "Usage: update.sh <swift version> <swift-docc-render rev> <swift-tools-protocols version>" >&2
-+    echo "Usage: update.sh <swift version> <swift-docc-render rev>" >&2
-     exit 1
- }
+@@ -117,6 +119,47 @@ makeScopeWithSplicing' {
+         '';
+       };
  
--if [[ -z "${1:-}" || -z "${2:-}" || -z "${3:-}" ]]; then
-+if [[ -z "${1:-}" || -z "${2:-}" ]]; then
-     usage
- fi
++      llvm_readtapi = stdenvNoCC.mkDerivation {
++        pname = "llvm-readtapi";
++        version = lib.getVersion llvmPackages.llvm;
++
++        buildCommand = ''
++          mkdir -p "$out/bin"
++          ln -s ${lib.getExe' llvmPackages.llvm "llvm-readtapi"} "$out/bin/llvm-readtapi"
++        '';
++      };
++
++      createToolchainStubsHook =
++        makeSetupHook
++          {
++            name = "create-toolchain-stubs-hook";
++            substitutions = {
++              swiftPlatform = stdenvNoCC.hostPlatform.swift.platform;
++            };
++          }
++          (
++            # The Swift toolchain expects shared libraries to be found in `lib/swift/<platform>`, but we want them in
++            # just `lib`. Trying to patch them out is difficult, so we create text-based stubs on Darwin and use linker
++            # scripts on Linux to forward to the real sharded libraries.
++            writeShellScript "create-toolchain-stubs-hook" ''
++              function createToolchainStubsHook() {
++                local dylib
++                for dylib in "''${!outputLib}/lib"/*; do
++                  if isMachO "$dylib"; then
++                    echo "generating text-based stubs for $dylib"
++                    ${lib.getExe' llvm_readtapi "llvm-readtapi"} --filetype=tbd-v4 \
++                      "$dylib" -o "''${!outputDev}/lib/swift/@swiftPlatform@/$(basename "$dylib" .dylib).tbd"
++                  elif isELF "$dylib"; then
++                    echo "symlinking $dylib into the standard location"
++                    ln -s "$dylib" "''${!outputDev}/lib/swift/@swiftPlatform@/$(basename "$dylib")"
++                  fi
++                done
++              }
++
++              postInstallHooks+=(createToolchainStubsHook)
++            ''
++          );
++
+       /**
+         Provides a list of patches for the specified major.minor version.
  
- SWIFT_VERSION=$1
- SWIFT_DOCC_RENDER_REV=$2
--SWIFT_TOOLS_PROTOCOLS_VERSION=$3
+@@ -174,7 +217,13 @@ makeScopeWithSplicing' {
  
- SCRIPT_DIR=$(dirname "$(realpath $0)")
+       buildSwiftPackages = bootstrapStage1SwiftPackages;
  
-@@ -53,9 +52,6 @@ function get_rev() {
-         swift-docc-render)
-             echo "$SWIFT_DOCC_RENDER_REV"
-             ;;
--        swift-tools-protocols)
--            echo "$SWIFT_TOOLS_PROTOCOLS_VERSION"
--            ;;
-         *)
-             jq -r --arg pkg "$1" --arg swift_version "$SWIFT_VERSION" \
-                 '.[$pkg].rev // .[$pkg].version // "swift-" + $swift_version + "-RELEASE"' "$SOURCES"
-@@ -124,9 +120,6 @@ for package in "${packages[@]}"; do
-         swift-docc-render)
-             pkg=$(jq --arg rev "$SWIFT_DOCC_RENDER_REV" '. * {"swift-docc-render": {"rev": $rev}}' <<< "$pkg")
-             ;;
--        swift-tools-protocols)
--            pkg=$(jq --arg version "$SWIFT_TOOLS_PROTOCOLS_VERSION" '. * {"swift-tools-protocols": {"version": $version}}' <<< "$pkg")
--            ;;
-     esac
+-      inherit llvm_libtool patchesForVersion swift_sources;
++      inherit
++        llvm_libtool
++        patchesForVersion
++        swift_sources
++        # Hooks to make it easier to deal with Swift packaging
++        createToolchainStubsHook
++        ;
  
-     updatedPackages=$(jq --argjson pkg "$pkg" -S '. * $pkg' <<< "$updatedPackages")
+       llvmPackages_upstream = llvmPackages;
+ 
