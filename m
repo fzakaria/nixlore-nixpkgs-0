@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvino: disable LTO on aarch64
-Date: Tue, 13 Oct 2026 22:15:03 +0000
-Message-ID: <573300.c6156341893@nixpkgs.nixlore.dev>
-In-Reply-To: <573300@nixpkgs.nixlore.dev>
-References: <573300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enroll: 1.2.8 -> 1.2.9
+Date: Tue, 13 Oct 2026 22:15:09 +0000
+Message-ID: <573543.merged.1791929709@nixpkgs.nixlore.dev>
+In-Reply-To: <573543@nixpkgs.nixlore.dev>
+References: <573543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573300#issuecomment-6156341893
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573543
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, one more thing. You are saying is SVE related, but I haven't seen any indication for that diagnosis yet. And disabling LTO as a workaround is a pretty blunt workaround.
-
-Can you capture the exact instruction at the program counter when you hit the SIGILL?
+Merged into master as 3b61e66cc3ef03d258995432bbd912d220b64eb7.
