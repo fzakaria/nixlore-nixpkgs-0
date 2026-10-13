@@ -1,59 +1,51 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] woodpecker-{agent,cli,server}: 3.18.0 -> 3.19.0
-Date: Tue, 13 Oct 2026 15:28:14 +0000
-Message-ID: <573609.c6149072697@nixpkgs.nixlore.dev>
-In-Reply-To: <573609@nixpkgs.nixlore.dev>
-References: <573609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paperless-ngx: 3.3.0 -> 3.3.1
+Date: Tue, 13 Oct 2026 15:28:22 +0000
+Message-ID: <573634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573609#issuecomment-6149072697
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573634
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/paperless-ngx/paperless-ngx/compare/v3.3.0...v3.3.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+Changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.3.1
 
-Command: `nixpkgs-review pr 573609`
-Commit: [`0cfd294e392a0f45d42d1bbbcc61dffaf9159c42`](https://github.com/NixOS/nixpkgs/commit/0cfd294e392a0f45d42d1bbbcc61dffaf9159c42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0cfd294e392a0f45d42d1bbbcc61dffaf9159c42..pull/573609/head))
-Merge: [`703e51eb6e59e40f5c4801a3a1747ba0094d585b`](https://github.com/NixOS/nixpkgs/commit/703e51eb6e59e40f5c4801a3a1747ba0094d585b)
+## Things done
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38417328725/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- woodpecker-cli
-- woodpecker-agent
-- woodpecker-server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- woodpecker-agent
-- woodpecker-cli
-- woodpecker-server
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- woodpecker-agent
-- woodpecker-cli
-- woodpecker-server
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- woodpecker-agent
-- woodpecker-cli
-- woodpecker-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/573634
+base-commit: 22579286c995d89feb17f46089dc7e67573e7123
