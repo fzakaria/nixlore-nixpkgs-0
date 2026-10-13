@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] buildah: avoid empty segment in PATH
-Date: Tue, 13 Oct 2026 14:04:34 +0000
-Message-ID: <546719.c6147368209@nixpkgs.nixlore.dev>
-In-Reply-To: <546719@nixpkgs.nixlore.dev>
-References: <546719@nixpkgs.nixlore.dev>
+Subject: Re: locate: services.locate.output not working
+Date: Tue, 13 Oct 2026 15:42:17 +0000
+Message-ID: <546702.c6149346163@nixpkgs.nixlore.dev>
+In-Reply-To: <546702@nixpkgs.nixlore.dev>
+References: <546702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546719#issuecomment-6147368209
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546702#issuecomment-6149346163
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/security-advisory-makebinarywrapper-empty-path-segments-enable-current-directory-hijacking/80546/1
+No idea, maybe something about https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/misc/locate.nix#L305 is not working for you. If you happen to find a fix, please open a PR.
