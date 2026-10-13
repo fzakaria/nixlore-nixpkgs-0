@@ -1,49 +1,32 @@
 From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] sydbox: use versionCheckHook
-Date: Tue, 13 Oct 2026 17:18:58 +0000
-Message-ID: <573693.patch.1371ed9be7c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] sydbox: fix license
+Date: Tue, 13 Oct 2026 17:18:59 +0000
+Message-ID: <573693.patch.f3a577b1e383@nixpkgs.nixlore.dev>
 In-Reply-To: <573693@nixpkgs.nixlore.dev>
 References: <573693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573693/commits/1371ed9be7c08ce0fa5ba1d9fe7cc999d7b15d7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573693/commits/f3a577b1e38302df722aa12715a3cf3cb1a40a19
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream changed the license from GPL-3.0-or-later to GPL-3.0-only.
 ---
- pkgs/by-name/sy/sydbox/package.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/by-name/sy/sydbox/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sy/sydbox/package.nix b/pkgs/by-name/sy/sydbox/package.nix
-index 80f23f7927eb..0e9258f6558d 100644
+index 0e9258f6558d..cfdfc83dff2c 100644
 --- a/pkgs/by-name/sy/sydbox/package.nix
 +++ b/pkgs/by-name/sy/sydbox/package.nix
-@@ -7,7 +7,7 @@
-   pkg-config,
-   rustPlatform,
-   scdoc,
--  testers,
-+  versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -66,14 +66,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     make $makeFlags install-{man,vim}
-   '';
- 
--  passthru = {
--    tests.version = testers.testVersion {
--      package = finalAttrs.finalPackage;
--      command = "syd -V";
--    };
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
- 
--    updateScript = nix-update-script { };
--  };
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
+@@ -75,7 +75,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
      description = "Seccomp-based application sandbox";
+     homepage = "https://gitlab.exherbo.org/sydbox/sydbox";
+     changelog = "https://gitlab.exherbo.org/sydbox/sydbox/-/blob/${finalAttrs.src.tag}/ChangeLog.md";
+-    license = lib.licenses.gpl3Plus;
++    license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ getchoo ];
+     mainProgram = "syd";
+     platforms = lib.platforms.linux;
