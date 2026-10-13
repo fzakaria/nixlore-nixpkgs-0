@@ -1,143 +1,39 @@
-From: "cakeforcat" <julia@cakeforcat.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solidcraft: init at 0.51.2
+Subject: [PATCH 1/1] python3Packages.beets-alternatives: 0.14.4 -> 0.14.5
 Date: Tue, 13 Oct 2026 22:35:02 +0000
-Message-ID: <573809.patch.ac4c597e2812@nixpkgs.nixlore.dev>
-In-Reply-To: <573809@nixpkgs.nixlore.dev>
-References: <573809@nixpkgs.nixlore.dev>
+Message-ID: <573810.patch.2ead2fb5d6b7@nixpkgs.nixlore.dev>
+In-Reply-To: <573810@nixpkgs.nixlore.dev>
+References: <573810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809/commits/ac4c597e281213795c7db36e97f7ec9e2a375a87
-X-GitHub-Login: cakeforcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573810/commits/2ead2fb5d6b775cdc198c36ed0df7b505d57693c
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/solidcraft/package.nix | 118 +++++++++++++++++++++++++
- 1 file changed, 118 insertions(+)
- create mode 100644 pkgs/by-name/so/solidcraft/package.nix
+ .../development/python-modules/beets-alternatives/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/so/solidcraft/package.nix b/pkgs/by-name/so/solidcraft/package.nix
-new file mode 100644
-index 000000000000..d8febfe3fdcb
---- /dev/null
-+++ b/pkgs/by-name/so/solidcraft/package.nix
-@@ -0,0 +1,118 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenv,
-+  pkg-config,
-+  makeWrapper,
-+  autoPatchelfHook,
-+  nix-update-script,
-+  versionCheckHook,
-+  rustPlatform,
-+  wayland,
-+  libxkbcommon,
-+  libglvnd,
-+  vulkan-loader,
-+  dbus,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  libxrandr,
-+  libxrender,
-+  libxext,
-+  libxcb,
-+  zenity,
-+  zstd,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "solidcraft";
-+  version = "0.51.2";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tangency-labs";
-+    repo = "solidcraft";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-nZjv/4FoUeEh8wygN6rF+8m+BMkszxNiLWd/ONqAMvk=";
-+  };
-+
-+  cargoHash = "sha256-DXLv9sUBsjWQ8VJooDws1kpV71PPokPdYODee48e35g=";
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "solidcraft"
-+    "-p"
-+    "solidcraft-cli"
-+  ];
-+  cargoInstallFlags = [
-+    "-p"
-+    "solidcraft"
-+    "-p"
-+    "solidcraft-cli"
-+  ];
-+  # running tests requires a GPU
-+  doCheck = false;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    wayland
-+    libxkbcommon
-+    libglvnd
-+    vulkan-loader
-+    dbus
-+    stdenv.cc.cc.lib
-+    libx11
-+    libxcursor
-+    libxi
-+    libxrandr
-+    libxrender
-+    libxext
-+    libxcb
-+    zstd
-+  ];
-+
-+  appendRunpaths = [ (lib.makeLibraryPath finalAttrs.buildInputs) ];
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    install -Dm644 assets/platforms/linux/io.tangencylabs.solidcraft.desktop \
-+      $out/share/applications/io.tangencylabs.solidcraft.desktop
-+    install -Dm644 assets/platforms/linux/io.tangencylabs.solidcraft.workshop-links.desktop \
-+      $out/share/applications/io.tangencylabs.solidcraft.workshop-links.desktop
-+    install -Dm644 assets/platforms/linux/io.tangencylabs.solidcraft.mime.xml \
-+      $out/share/mime/packages/io.tangencylabs.solidcraft.xml
-+    for size in 16 24 32 48 64 128 256 512; do
-+      icon=$out/share/icons/hicolor/''${size}x''${size}/apps/io.tangencylabs.solidcraft.png
-+      mkdir -p "$(dirname "$icon")"
-+      cp assets/icons/app/linux/exports/hicolor/''${size}x''${size}/apps/io.tangencylabs.solidcraft.png "$icon" >/dev/null
-+    done
-+  '';
-+
-+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    wrapProgram $out/bin/solidcraft \
-+      --suffix PATH : "${lib.makeBinPath [ zenity ]}"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Rust-native parametric 3D CAD app";
-+    homepage = "https://github.com/tangency-labs/solidcraft";
-+    changelog = "https://github.com/tangency-labs/solidcraft/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    mainProgram = "solidcraft";
-+    maintainers = with lib.maintainers; [ cakeforcat ];
-+    platforms = lib.platforms.unix;
-+  };
-+
-+})
+diff --git a/pkgs/development/python-modules/beets-alternatives/default.nix b/pkgs/development/python-modules/beets-alternatives/default.nix
+index 29fbb34be214..b5f74ecbb922 100644
+--- a/pkgs/development/python-modules/beets-alternatives/default.nix
++++ b/pkgs/development/python-modules/beets-alternatives/default.nix
+@@ -21,14 +21,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "beets-alternatives";
+-  version = "0.14.4";
++  version = "0.14.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     repo = "beets-alternatives";
+     owner = "geigerzaehler";
+     tag = "v${version}";
+-    hash = "sha256-jRVzKqvGvAKn3D3s1KEqF7uh9S28Yw4TarMRVRBB6ug=";
++    hash = "sha256-PcaEvQRZoJ+iKlnCGoxz2ikJ2QAJKFDVKF29GSgDp/U=";
+   };
+ 
+   build-system = [
