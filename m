@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alemonmk" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtags: add riscv64-linux support
-Date: Tue, 13 Oct 2026 07:02:55 +0000
-Message-ID: <573352.merged.1791874975@nixpkgs.nixlore.dev>
-In-Reply-To: <573352@nixpkgs.nixlore.dev>
-References: <573352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warpgate: 0.29.1 -> 0.29.2
+Date: Tue, 13 Oct 2026 07:03:22 +0000
+Message-ID: <573392.c6140192712@nixpkgs.nixlore.dev>
+In-Reply-To: <573392@nixpkgs.nixlore.dev>
+References: <573392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573352
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573392#issuecomment-6140192712
+X-GitHub-Login: alemonmk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 140a7b182e47e2d11cf123ac357d0d0006b95da6.
+Tiny bug fix release.
+
+@NixOS/nixpkgs-merge-bot merge
