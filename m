@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: swift: linking packages with c++ interop fails with both gnu ld and lld
-Date: Tue, 13 Oct 2026 00:00:11 +0000
-Message-ID: <570491.c6134938780@nixpkgs.nixlore.dev>
-In-Reply-To: <570491@nixpkgs.nixlore.dev>
-References: <570491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "nixos/wrappers: enforce target executable is ELF"
+Date: Tue, 13 Oct 2026 06:15:49 +0000
+Message-ID: <570085.c6139510653@nixpkgs.nixlore.dev>
+In-Reply-To: <570085@nixpkgs.nixlore.dev>
+References: <570085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570491#issuecomment-6134938780
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570085#issuecomment-6139510653
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick change of plans. I am going to start landing some of the cleanups and fixes ahead of my Swift 6.4 branch. I still want to get Swift 6.4 into 26.11, but these can go straight to master and not have to wait on a staging cycle.
+@Ma27 ^ FYI in case you still use it: this change makes `nixos/iotop` module not to work out of the box and might require adaptation.
