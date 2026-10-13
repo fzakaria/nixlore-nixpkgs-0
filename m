@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: avoid setting empty path segments into PATH
-Date: Tue, 13 Oct 2026 14:04:28 +0000
-Message-ID: <545560.c6147366426@nixpkgs.nixlore.dev>
-In-Reply-To: <545560@nixpkgs.nixlore.dev>
-References: <545560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] docker: avoid setting empty path segments into PATH
+Date: Tue, 13 Oct 2026 14:04:30 +0000
+Message-ID: <545611.c6147367043@nixpkgs.nixlore.dev>
+In-Reply-To: <545611@nixpkgs.nixlore.dev>
+References: <545611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545560#issuecomment-6147366426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545611#issuecomment-6147367043
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
