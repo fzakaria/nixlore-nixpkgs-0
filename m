@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agevault: 1.1.2 -> 1.2.0
-Date: Tue, 13 Oct 2026 20:51:35 +0000
-Message-ID: <573012.merged.1791924695@nixpkgs.nixlore.dev>
-In-Reply-To: <573012@nixpkgs.nixlore.dev>
-References: <573012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode_2: init at 2.0.26
+Date: Tue, 13 Oct 2026 21:00:55 +0000
+Message-ID: <572946.c6155108484@nixpkgs.nixlore.dev>
+In-Reply-To: <572946@nixpkgs.nixlore.dev>
+References: <572946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573012
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572946#issuecomment-6155108484
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64fef1f5e294782e0dba0add3a43d6a545474425.
+Superseded by #569770.
