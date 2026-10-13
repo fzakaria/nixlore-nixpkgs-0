@@ -1,17 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bird2: 2.19.3 -> 2.20.0, bird3: 3.3.3 -> 3.4.0
-Date: Tue, 13 Oct 2026 08:26:32 +0000
-Message-ID: <573378.c6141481537@nixpkgs.nixlore.dev>
-In-Reply-To: <573378@nixpkgs.nixlore.dev>
-References: <573378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] android-mic: 2.2.9 -> 2.2.10
+Date: Tue, 13 Oct 2026 08:28:25 +0000
+Message-ID: <573524.c6141511529@nixpkgs.nixlore.dev>
+In-Reply-To: <573524@nixpkgs.nixlore.dev>
+References: <573524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573378#issuecomment-6141481537
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573524#issuecomment-6141511529
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-its still a mystery to me that how fast you updated bird 🤣
-
-literally a PR 2min after mailing list announcement
+@NixOS/nixpkgs-merge-bot merge
