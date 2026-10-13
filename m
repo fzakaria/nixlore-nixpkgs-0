@@ -1,27 +1,29 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildPythonPackage: remove deprecated `stdenv` argument compatibility layer
-Date: Tue, 13 Oct 2026 10:24:03 +0000
-Message-ID: <570872.rc4257470297@nixpkgs.nixlore.dev>
-In-Reply-To: <570872.rc4257050853@nixpkgs.nixlore.dev>
-References: <570872@nixpkgs.nixlore.dev> <570872.rc4257050853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle_9: add riscv64-linux support
+Date: Tue, 13 Oct 2026 11:06:34 +0000
+Message-ID: <570825.rc4257841366@nixpkgs.nixlore.dev>
+In-Reply-To: <570825.rc4252981950@nixpkgs.nixlore.dev>
+References: <570825@nixpkgs.nixlore.dev> <570825.rc4252981950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570872#discussion_r4257470297
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570825#discussion_r4257841366
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -449,12 +449,17 @@ lib.extendMkDerivation {
-> [...]
->              ${if disabled' then "unsupportedPython" else null} = meta.problems.unsupportedPython or { } // {
->                kind = "broken";
->                message =
->                  meta.problems.unsupportedPython.message
->                    or "${removePrefix namePrefix finalAttrs.name} not supported for interpreter ${python.executable}";
->              };
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -369,6 +370,20 @@ let
+>  
+>    # Calls the generated Gradle package with default arguments.
+>    mkGradle = args: callPackage (mkGradle' args) { };
 > +
-> +            ## Implementation details, subject to changes
+> +  # gradle 9 ships native-platform 0.22-milestone-29
 
-Joined.
+Hi, @wegank 
+
+I’ve already answered this question and stated that I could do it, but it isn't the goal of my current PR.
+I still need to do some work on gradle and run various additional validations before making it unconditional; it will take time to verify that there are no regressions across all architectures.
+However, I did mention that I would likely look into it once my riscv ports are finished.
+
+Best Regards
