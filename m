@@ -1,21 +1,15 @@
-From: "louwers" <louwers@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-artwork.wallpapers: render simple-blue and simple-dark-gray at 5120x2880
-Date: Tue, 13 Oct 2026 07:23:52 +0000
-Message-ID: <573404.c6140497547@nixpkgs.nixlore.dev>
-In-Reply-To: <573404@nixpkgs.nixlore.dev>
-References: <573404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.gitlab.runner: fix after removing podman runner
+Date: Tue, 13 Oct 2026 07:26:51 +0000
+Message-ID: <573093.merged.1791876411@nixpkgs.nixlore.dev>
+In-Reply-To: <573093@nixpkgs.nixlore.dev>
+References: <573093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573404#issuecomment-6140497547
-X-GitHub-Login: louwers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573093
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree. Having a NixOS wallpaper available in GNOME is not essential, but it is a really nice touch. Let's see if we can get it in `NixOS/branding`. Makes more sense to maintain it there than here in Nixpkgs.
-
-> Oh also, GNOME can render the SVG as-is. In theory there's no need to convert it to a bitmap, however it's blurry...
-
-I'll try that out! I wonder why it's blurry...
-
-Edit: when I add `width="5120" height="2880"` to the SVG, I can add it as a wallpaper without bluriness. So that's an option as well. Although ideally GNOME would render SVG screenshots at the resolution of the screen, not at some resolution embedded in the SVG.
+Merged into master as 6c647ffa863198856646261f91e823e2d52f0fa1.
