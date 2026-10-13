@@ -1,76 +1,148 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "Chris Portela" <chris@chrisportela.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openclaw: 2026.6.33 -> 2026.10.3, rolldown: 1.0.0 -> 1.2.9
-Date: Tue, 13 Oct 2026 21:30:30 +0000
-Message-ID: <573781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rolldown: 1.0.0 -> 1.2.9
+Date: Tue, 13 Oct 2026 21:30:31 +0000
+Message-ID: <573781.patch.bfe95a3e8bbb@nixpkgs.nixlore.dev>
+In-Reply-To: <573781@nixpkgs.nixlore.dev>
+References: <573781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573781/commits/bfe95a3e8bbb42ce097cab8e7d450df3e218c038
 X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update OpenClaw from 2026.6.33 to 2026.10.3, and rolldown (which openclaw's build swaps in for the npm-installed one) from 1.0.0 to 1.2.9.
+https://github.com/rolldown/rolldown/blob/v1.2.9/CHANGELOG.md
 
-- openclaw changelog: https://github.com/openclaw/openclaw/releases/tag/v2026.10.3
-- rolldown changelog: https://github.com/rolldown/rolldown/blob/v1.2.9/CHANGELOG.md
+@rolldown/pluginutils is no longer part of the rolldown monorepo and is
+now consumed from npm, so install it from node_modules instead of
+building it from packages/pluginutils.
 
-Fixes: #567648 #567650 #567653 #567654 #568629
+On darwin, @napi-rs/cli now probes process identity by running /bin/ps
+(and ioreg/sysctl). The Nix sandbox makes spawn throw EPERM
+synchronously, which escapes the CLI's null fallback and aborts the
+build before the native binding is written. Patch the CLI so a failed
+probe returns null; it then skips its cross-process lock with a
+warning, as it already does on Linux in the sandbox.
 
-### rolldown
+Also:
+- Switch to nodejs-slim_24, matching openclaw.
+- Move the pnpm deps to fetcherVersion 4.
+- Add an updateScript using nix-update-script.
 
-- `@rolldown/pluginutils` is no longer in the rolldown monorepo and is now consumed from npm, so it's installed from `node_modules` instead of built from `packages/pluginutils`. The output layout (`lib/node_modules/@rolldown/pluginutils`) is unchanged.
-- Add `passthru.updateScript = nix-update-script { };`
-- openclaw is the only consumer of this package in nixpkgs.
-
-### openclaw
-
-- Switch to Node.js 24: upstream now requires `node >=24.16.0`.
-- Set `OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB = "8192"`: the build script now aborts when it can't see a cgroup memory limit (as in the Nix sandbox) rather than guessing a heap size. 8192 matches what upstream's own Dockerfiles use.
-- Fetch pnpm deps with `--package-import-method=hardlink`. Upstream now sets `packageImportMethod: clone-or-copy`, and since `fetchPnpmDeps` installs packages for every platform (including multi-hundred-MB Codex and claude-agent-sdk binaries), filesystems without reflink support end up with a full second copy of all 1725 packages. In my testing the fetch failed with `ERR_PNPM_ENOSPC` after using more than 18G of scratch space; with hardlinks it fits in under 16G.
-  - This only affects the fetcher, whose `node_modules` is discarded, so the fetched store and its hash are unchanged. The build phase keeps `pnpmConfigHook`'s `clone-or-copy`, which is needed there because the store is in `/nix/store` (see #426636). Openclaw is a bit of an exception, because of how many packages it depends on, but it may make sense to have `fetchPnpmDeps` set it by default in other packages as well.
-- Install `packages/`: `node_modules/@openclaw/*` workspace packages (e.g. `@openclaw/ai`, needed at runtime) now symlink into it.
-- Remove the dangling `@openclaw/example-ai-chat` workspace link.
-
-### Testing
-
-- `nix-build -A rolldown --check` reproduces bit-for-bit; bundled a small module with the built rolldown as a smoke test.
-- `nix-build -A openclaw` succeeds; `versionCheckHook` passes (`OpenClaw 2026.10.3`), `openclaw --help` runs, and bash/fish/zsh completions are generated.
-
-AI disclosure: the investigation, package changes, commit messages and this PR description were drafted with Claude Code (Claude Opus 5.5), and I reviewed and tested them. Both commits carry an `Assisted-by:` trailer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573781
-base-commit: 55bfb4d7437bd4e09ab7cba58a43bd68eb310044
+ pkgs/by-name/ro/rolldown/package.nix | 46 +++++++++++++++++++---------
+ 1 file changed, 31 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/ro/rolldown/package.nix b/pkgs/by-name/ro/rolldown/package.nix
+index 213eac10c693..5256136a085c 100644
+--- a/pkgs/by-name/ro/rolldown/package.nix
++++ b/pkgs/by-name/ro/rolldown/package.nix
+@@ -5,13 +5,17 @@
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   pnpm_10,
+-  nodejs_22,
++  nodejs-slim_24,
+   rustPlatform,
+   cargo,
+   rustc,
+   cmake,
+-  version ? "1.0.0",
++  nix-update-script,
++  version ? "1.2.9",
+ }:
++let
++  pnpm = pnpm_10.override { nodejs-slim = nodejs-slim_24; };
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rolldown";
+   # Default from top-level; .override { version = "..." } replaces this via merge, and src/cargoDeps/pnpmDeps use finalAttrs.version below.
+@@ -22,21 +26,21 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "rolldown";
+     repo = "rolldown";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EbxZe2JBj69F6bpPn4X7BTRE/dTb/mUIvvqw7oqhAe8=";
++    hash = "sha256-r6O+W5oduMkLNYWc+3dHOJRM0NvPuuMvE2ddJZXOeM8=";
+   };
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     pname = "rolldown";
+     version = finalAttrs.version;
+     src = finalAttrs.src;
+-    hash = "sha256-VDDbS45Lefs/4x0fU1rULgBtjzZJgL1t2lYwENPknEE=";
++    hash = "sha256-79cKISF/hp8ouUKap39yqhnr+tLg8QtRt0PF39zjAfs=";
+   };
+   pnpmDeps = fetchPnpmDeps {
+     pname = "rolldown";
+     version = finalAttrs.version;
+     src = finalAttrs.src;
+-    pnpm = pnpm_10;
+-    fetcherVersion = 3;
+-    hash = "sha256-pq94ZI0WW9XJFzecdiM/PaOUp7DSSOWWjRO91rd8Xs4=";
++    inherit pnpm;
++    fetcherVersion = 4;
++    hash = "sha256-sMMdFPLkHNNEKO1S9DoyHdpYO33XxElPBGMXXW74m2c=";
+   };
+ 
+   # cmake is only needed for Rust build (mimalloc-sys), not for a top-level configure
+@@ -44,18 +48,29 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     pnpmConfigHook
+-    pnpm_10
+-    nodejs_22
++    pnpm
++    nodejs-slim_24
+     rustPlatform.cargoSetupHook
+     cargo
+     rustc
+     cmake
+   ];
+ 
++  preBuild = ''
++    # On darwin, @napi-rs/cli probes process identity via /bin/ps, ioreg and sysctl.
++    # The sandbox makes spawn throw EPERM synchronously, bypassing its null fallback.
++    for f in node_modules/.pnpm/@napi-rs+cli@*/node_modules/@napi-rs/cli/dist/{index.js,index.cjs,cli.js}; do
++      chmod u+w "$f"
++      substituteInPlace "$f" --replace-fail \
++        'function executeProcessIncarnationCommand(' \
++        'function executeProcessIncarnationCommand(...a) { return executeProcessIncarnationCommandUnsafe(...a).catch(() => null); }
++    function executeProcessIncarnationCommandUnsafe('
++    done
++  '';
++
+   buildPhase = ''
+     runHook preBuild
+ 
+-    pnpm run --filter "@rolldown/pluginutils" build
+     pnpm run --filter rolldown build-native:release
+ 
+     runHook postBuild
+@@ -78,20 +93,21 @@ stdenv.mkDerivation (finalAttrs: {
+     cp packages/rolldown/dist/*.node "$outPath/dist/" 2>/dev/null || true
+     cp packages/rolldown/src/rolldown-binding.*.node "$outPath/dist/" 2>/dev/null || true
+ 
+-    # Install @rolldown/pluginutils (rolldown's runtime dependency; only built output, no node_modules)
+-    mkdir -p "$nodeModules/@rolldown/pluginutils"
+-    cp packages/pluginutils/package.json "$nodeModules/@rolldown/pluginutils/"
+-    [[ -d packages/pluginutils/dist ]] && cp -r packages/pluginutils/dist "$nodeModules/@rolldown/pluginutils/"
++    # Install @rolldown/pluginutils (rolldown's runtime dependency, now published separately on npm)
++    mkdir -p "$nodeModules/@rolldown"
++    cp -rL packages/rolldown/node_modules/@rolldown/pluginutils "$nodeModules/@rolldown/pluginutils"
+ 
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     changelog = "https://github.com/rolldown/rolldown/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Fast Rust-based bundler for JavaScript";
+     homepage = "https://github.com/rolldown/rolldown";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.chrisportela ];
+-    inherit (nodejs_22.meta) platforms;
++    inherit (nodejs-slim_24.meta) platforms;
+   };
+ })
