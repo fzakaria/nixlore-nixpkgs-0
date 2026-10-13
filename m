@@ -1,12 +1,12 @@
 From: "georgkrause" <georgkrause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/docker-rootless: add option to autoprune on schedule
-Date: Tue, 13 Oct 2026 09:20:54 +0000
-Message-ID: <445757.rc4256872371@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 09:32:41 +0000
+Message-ID: <445757.rc4256984454@nixpkgs.nixlore.dev>
 In-Reply-To: <445757.rc4186758325@nixpkgs.nixlore.dev>
 References: <445757@nixpkgs.nixlore.dev> <445757.rc4186758325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445757#discussion_r4256872371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445757#discussion_r4256984454
 X-GitHub-Login: georgkrause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      description = "Prune docker resources";
 > +
 
-I can remember doing it, but I was even more a beginner than I am now, so lets redo that exercise now!
+Since I am running into an error that is fixed by that line I probably did not tested it properly back in the day. I am sorry for the overhead I created for you, @aaravrav, by not doing proper testing on my own in the first place. That's usually not my style.
