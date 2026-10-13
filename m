@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: HoloViz Panel from 1.2.2 before 1.9.0 Open Redirect via next Parameter
-Date: Tue, 13 Oct 2026 16:57:23 +0000
-Message-ID: <573684@nixpkgs.nixlore.dev>
+Subject: Flower before 2.2.0 CSRF via Worker and Task Control API Endpoints
+Date: Tue, 13 Oct 2026 16:57:27 +0000
+Message-ID: <573685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573685
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3013)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3014)
 
-## [CVE-2024-58389](https://tracker.security.nixos.org/suggestions/by-id/51963) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2024-58389))
+## [CVE-2022-51020](https://tracker.security.nixos.org/suggestions/by-id/51984) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2022-51020))
 
-**5.1 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N
+**6.0 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
+- User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): Low (L)
-- Subsequent System Impact Integrity (SI): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
+- Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
-- Modified Subsequent System Impact Integrity (MSI): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,30 +49,27 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**HoloViz Panel from 1.2.2 before 1.9.0 Open Redirect via next Parameter**
-HoloViz Panel from 1.2.2 before 1.9.0 contains an open redirect vulnerability in panel/auth.py that allows remote attackers to redirect users by supplying an unvalidated next query parameter. BasicLoginHandler and PasswordLoginHandler store the parameter in a next_url cookie, so crafted login links send victims to attacker-controlled external sites after successful login.
+**Flower before 2.2.0 CSRF via Worker and Task Control API Endpoints**
+Flower before 2.2.0 contains a cross-site request forgery vulnerability because Tornado xsrf_cookies is disabled and the OAuth session cookie lacks SameSite. Attackers can lure authenticated users to malicious pages that POST to /api/worker/shutdown, /api/worker/pool/restart, or /api/task/revoke to shut down Celery workers, resize pools, and revoke tasks.
 
 ### References
 
-- [GitHub Issue #6782](https://github.com/holoviz/panel/issues/6782) (`issue-tracking`)
-- [Patch Commit](https://github.com/holoviz/panel/commit/a6a8b2cb9592a014cf6a7b0d3d5fc9cbf59bb2ed) (`patch`)
-- [Vulnerable code in panel/auth.py](https://github.com/holoviz/panel/blob/v1.8.10/panel/auth.py#L866-L900) (`technical-description`)
-- https://github.com/holoviz/panel (`product`)
-- [VulnCheck Advisory: HoloViz Panel from 1.2.2 before 1.9.0 Open Redirect via next Parameter](https://www.vulncheck.com/advisories/holoviz-panel-from-1.2.2-before-1.9.0-open-redirect-via-next-parameter) (`third-party-advisory`)
+- [GitHub Issue #1217](https://github.com/mher/flower/issues/1217) (`issue-tracking`)
+- [Patch Commit](https://github.com/mher/flower/commit/a14408b16cc3d2877d36659005ce0d72b6162629) (`patch`)
+- [Patch Commit](https://github.com/mher/flower/commit/3b2115af7f9c42bd2da2fbcbd919f77013e9ec51) (`patch`)
+- [Vulnerable code in flower/api/control.py](https://github.com/mher/flower/blob/v2.1.0/flower/api/control.py#L25-L27) (`technical-description`)
+- https://github.com/mher/flower (`product`)
+- [VulnCheck Advisory: Flower before 2.2.0 CSRF via Worker and Task Control API Endpoints](https://www.vulncheck.com/advisories/flower-before-2.2.0-csrf-via-worker-and-task-control-api-endpoints) (`third-party-advisory`)
 
 ## Affected packages
 
-- `python313Packages.panel` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.panel+in%3Atitle+-%3E+in%3Atitle))
-  - 1.8.5@master
-  - 1.7.5@release-25.11
-  - 1.8.5@release-26.05
-- `python314Packages.panel` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.panel+in%3Atitle+-%3E+in%3Atitle))
-  - 1.8.5@master
-  - 1.8.5@release-26.05
-
-## Affected package maintainers
-
-@locnide
+- `python313Packages.flower` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.flower+in%3Atitle+-%3E+in%3Atitle))
+  - 2.0.1@master
+  - 2.0.1@release-25.11
+  - 2.0.1@release-26.05
+- `python314Packages.flower` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.flower+in%3Atitle+-%3E+in%3Atitle))
+  - 2.0.1@master
+  - 2.0.1@release-26.05
 
 # Next steps
 
@@ -80,4 +77,4 @@ HoloViz Panel from 1.2.2 before 1.9.0 contains an open redirect vulnerability in
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573684
+GitHub: https://github.com/NixOS/nixpkgs/issues/573685
