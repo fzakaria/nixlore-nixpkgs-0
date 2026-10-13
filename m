@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.9.0
-Date: Mon, 12 Oct 2026 23:11:17 +0000
-Message-ID: <557198.c6134383526@nixpkgs.nixlore.dev>
-In-Reply-To: <557198@nixpkgs.nixlore.dev>
-References: <557198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnetCorePackages: add riscv64-linux support
+Date: Tue, 13 Oct 2026 15:37:27 +0000
+Message-ID: <557475.rc4260729676@nixpkgs.nixlore.dev>
+In-Reply-To: <557475.patch.6f5ef0998ecc@nixpkgs.nixlore.dev>
+References: <557475@nixpkgs.nixlore.dev> <557475.patch.6f5ef0998ecc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557198#issuecomment-6134383526
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557475#discussion_r4260729676
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/compilers/dotnet/10.0/releases.nix b/pkgs/development/compilers/dotnet/10.0/releases.nix
+> @@ -468,6 +470,10 @@ rec {
+>    aspnetcore_10_0 = buildAspNetCore {
+>      version = "10.0.12";
+>      srcs = {
+> +      linux-riscv64 = {
+> +        url = "https://github.com/liberodark/dotnet_riscv/releases/download/10.0.111/dotnet-sdk-10.0.111-linux-riscv64.tar.gz";
 
-https://discourse.nixos.org/t/proton-drive-cli/80519/4
+the other things here link to `aspnetcore-runtime-10.0.12` whereas this is `dotnet-sdk-10.0.111`?
