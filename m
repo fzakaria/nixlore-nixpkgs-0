@@ -1,15 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gcal-sync: 9.1.1 -> 9.2.0
-Date: Tue, 13 Oct 2026 16:32:15 +0000
-Message-ID: <566824.closed.1791909135@nixpkgs.nixlore.dev>
-In-Reply-To: <566824@nixpkgs.nixlore.dev>
-References: <566824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7zz: speculatively try unpacking any file
+Date: Tue, 13 Oct 2026 17:54:25 +0000
+Message-ID: <566897.rc4262145465@nixpkgs.nixlore.dev>
+In-Reply-To: <566897.rc4243724277@nixpkgs.nixlore.dev>
+References: <566897@nixpkgs.nixlore.dev> <566897.rc4243724277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566824
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566897#discussion_r4262145465
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/_7/_7zz/setup-hook.sh b/pkgs/by-name/_7/_7zz/setup-hook.sh
+> @@ -1,5 +1,17 @@
+> [...]
+> +    # recursively unpack. So it would just leave a .tar file in
+> +    # the build directory
+> +    return 1;
+> +  fi
+> +  # Disble stdout, progress, and error messages
+> +  # yes to all
+> +  # ignore NTFS streams
+> +  # extract to symlinks rather than hardlinks
+
+I see now 
+https://github.com/ip7z/7zip/blob/9128b80e3a471108678e2b3ec3c985861c8d7b0f/CPP/7zip/UI/Common/ArchiveExtractCallback.cpp#L2304-L2330
