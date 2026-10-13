@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] log4shib: 1.0.9 -> 2.0.1
-Date: Mon, 12 Oct 2026 22:04:52 +0000
-Message-ID: <566838.merged.1791842692@nixpkgs.nixlore.dev>
-In-Reply-To: <566838@nixpkgs.nixlore.dev>
-References: <566838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] miniupnpd: require nftables, drop iptables support
+Date: Tue, 13 Oct 2026 01:09:24 +0000
+Message-ID: <566944.rc4253755810@nixpkgs.nixlore.dev>
+In-Reply-To: <566944.rc4239886212@nixpkgs.nixlore.dev>
+References: <566944@nixpkgs.nixlore.dev> <566944.rc4239886212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566838
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566944#discussion_r4253755810
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7de2d23baad526691b3ed69a9f5904abac3b92ce.
+> diff --git a/nixos/tests/bittorrent.nix b/nixos/tests/bittorrent.nix
+
+Oh wow. Thanks for the link, it's an interesting bug. I will adjust the test as suggested and add a link to the bug explaining why we do it.
