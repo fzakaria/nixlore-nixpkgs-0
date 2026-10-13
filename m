@@ -1,23 +1,27 @@
 From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: read system config from /etc on Darwin
-Date: Tue, 13 Oct 2026 06:32:26 +0000
-Message-ID: <571580.rc4255440649@nixpkgs.nixlore.dev>
-In-Reply-To: <571580.rc4251896574@nixpkgs.nixlore.dev>
-References: <571580@nixpkgs.nixlore.dev> <571580.rc4251896574@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 06:33:09 +0000
+Message-ID: <571580.rc4255445399@nixpkgs.nixlore.dev>
+In-Reply-To: <571580.rc4251931096@nixpkgs.nixlore.dev>
+References: <571580@nixpkgs.nixlore.dev> <571580.rc4251931096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#discussion_r4255440649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#discussion_r4255445399
 X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-> @@ -632,11 +637,20 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+> @@ -63,13 +63,6 @@
+> [...]
 >  
->    passthru = {
->      shellPath = "/bin/git-shell";
-> +    defaultSystemConfig =
-> +      if osxkeychainSupport then "${finalAttrs.finalPackage}/etc/gitconfig" else null;
+> -  As a result, git on Darwin no longer stores credentials in the macOS keychain unless you configure it. Users can edit {file}`/etc/gitconfig` or {file}`~/.gitconfig`:
+> -
+> -  ```ini
+> -  [credential]
+> -    helper = osxkeychain
+> -  ```
+> -
 
-yes, actually I found a cleaner way with `[include]`
+I can't reply to the other comment but I've updated this to callout that `osxkeychain` can be disabled
