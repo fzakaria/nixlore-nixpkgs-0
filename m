@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "74k1" <git.t@betsumei.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] waytator: 1.2.4 -> 1.2.5
-Date: Tue, 13 Oct 2026 11:04:18 +0000
-Message-ID: <573560.patch.f3580436e039@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] waytator: add wl-clipboard as runtime dependency
+Date: Tue, 13 Oct 2026 11:04:19 +0000
+Message-ID: <573560.patch.3c9a726eb832@nixpkgs.nixlore.dev>
 In-Reply-To: <573560@nixpkgs.nixlore.dev>
 References: <573560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573560/commits/f3580436e0399bca19f9e19b1ec2ad63fd6a2a93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573560/commits/3c9a726eb8324dc37bcfebb7fdae6c7efdb53d78
 X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/waytator/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wa/waytator/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/wa/waytator/package.nix b/pkgs/by-name/wa/waytator/package.nix
-index 6a2775c72726..c5d0de462f26 100644
+index c5d0de462f26..c394d80da3e0 100644
 --- a/pkgs/by-name/wa/waytator/package.nix
 +++ b/pkgs/by-name/wa/waytator/package.nix
-@@ -12,7 +12,7 @@
+@@ -8,6 +8,7 @@
+   pkg-config,
+   libadwaita,
+   makeWrapper,
++  wl-clipboard,
+   fetchFromGitHub,
  }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "waytator";
--  version = "1.2.4";
-+  version = "1.2.5";
+@@ -38,7 +39,12 @@ stdenv.mkDerivation (finalAttrs: {
  
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "faetalize";
-     repo = "waytator";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/Tq4fVrgss/v/+ugAueWCx1mbQlsyQ0LE4jRtIhT4qU=";
-+    hash = "sha256-sv7UwNsW+UTIGLDIz4JwRpPU6t5bolsz/n4bO68dDi0=";
-   };
+   postFixup = ''
+     wrapProgram $out/bin/waytator \
+-      --prefix PATH : ${lib.makeBinPath [ tesseract ]}
++      --prefix PATH : ${
++        lib.makeBinPath [
++          tesseract
++          wl-clipboard
++        ]
++      }
+   '';
  
-   nativeBuildInputs = [
+   mesonBuildType = "release";
