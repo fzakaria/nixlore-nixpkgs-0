@@ -1,27 +1,15 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rhine: init at 0.4.1, river-channel: init at 0.4.1
-Date: Mon, 12 Oct 2026 23:10:27 +0000
-Message-ID: <563730.rc4253131345@nixpkgs.nixlore.dev>
-In-Reply-To: <563730.rc4076341122@nixpkgs.nixlore.dev>
-References: <563730@nixpkgs.nixlore.dev> <563730.rc4076341122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tuya-device-handlers: 0.0.27 -> 0.0.31
+Date: Tue, 13 Oct 2026 03:07:36 +0000
+Message-ID: <563803.c6137310969@nixpkgs.nixlore.dev>
+In-Reply-To: <563803@nixpkgs.nixlore.dev>
+References: <563803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563730#discussion_r4253131345
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563803#issuecomment-6137310969
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rh/rhine/package.nix b/pkgs/by-name/rh/rhine/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +    maintainers = with lib.maintainers; [ OulipianSummer ];
-> +    license = with lib.licenses; [
-> +      # rhine
-> +      gpl3Only
-> +
-> +      # wayland protocols
-> +      mit
-> +    ];
-
-OK, sounds like we're safe to just move forward with a single license then since I can't imagine rhine would be duplicating that work. Always open to @Sivecano correcting me, however.
+Superseded by https://github.com/NixOS/nixpkgs/commit/d640573a8a76475486943328ab8cb49054e75adf
