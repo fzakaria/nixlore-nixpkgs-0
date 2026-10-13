@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: 4.2.1 -> 4.2.2
-Date: Tue, 13 Oct 2026 20:07:36 +0000
-Message-ID: <573406.merged.1791922056@nixpkgs.nixlore.dev>
-In-Reply-To: <573406@nixpkgs.nixlore.dev>
-References: <573406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyroaring: 1.1.0 -> 1.2.0
+Date: Tue, 13 Oct 2026 20:09:10 +0000
+Message-ID: <573531.r5509329212@nixpkgs.nixlore.dev>
+In-Reply-To: <573531@nixpkgs.nixlore.dev>
+References: <573531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573406
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573531#pullrequestreview-5509329212
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ba5f917b59ec6273677fd7342435f7c8f73dec5.
+Approved.
+
+Most package rebuilds are fine, but I think the failed one needs further investigation.
+
+I think this is OK to merge.
+
+Reviewed-by: shymega <shymega@users.noreply.github.com>
