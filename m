@@ -1,33 +1,28 @@
-From: "Alexander A. Klimov" <alexander.klimov@icinga.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] icinga2: add al2klimov to maintainers
-Date: Tue, 13 Oct 2026 09:52:46 +0000
-Message-ID: <573548.patch.f293958dfc2b@nixpkgs.nixlore.dev>
-In-Reply-To: <573548@nixpkgs.nixlore.dev>
-References: <573548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.urlextract: 1.9.0 -> 1.10.0
+Date: Tue, 13 Oct 2026 09:53:38 +0000
+Message-ID: <573475.c6142954815@nixpkgs.nixlore.dev>
+In-Reply-To: <573475@nixpkgs.nixlore.dev>
+References: <573475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573548/commits/f293958dfc2b90d4943c7337a68927b67ec2a488
-X-GitHub-Login: Al2Klimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573475#issuecomment-6142954815
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ic/icinga2/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ic/icinga2/package.nix b/pkgs/by-name/ic/icinga2/package.nix
-index 812ba81ee48c..9d2961cd0460 100644
---- a/pkgs/by-name/ic/icinga2/package.nix
-+++ b/pkgs/by-name/ic/icinga2/package.nix
-@@ -143,6 +143,9 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.icinga.com";
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ helsinki-Jo ];
-+    maintainers = with lib.maintainers; [
-+      helsinki-Jo
-+      al2klimov
-+    ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573475`
+Commit: `3bfa20535f4698e637886348d6aeaa5d4a82dea8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.urlextract
+- python314Packages.urlextract
