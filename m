@@ -1,15 +1,15 @@
-From: "schrobingus" <schrobingus@users.noreply.github.com>
+From: "arntanguy" <arntanguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openloco: 26.04 -> 26.09, modernize
-Date: Tue, 13 Oct 2026 17:44:31 +0000
-Message-ID: <571556.c6151598611@nixpkgs.nixlore.dev>
-In-Reply-To: <571556@nixpkgs.nixlore.dev>
-References: <571556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfort: init at 0.5.2
+Date: Tue, 13 Oct 2026 21:07:34 +0000
+Message-ID: <571773.c6155218185@nixpkgs.nixlore.dev>
+In-Reply-To: <571773@nixpkgs.nixlore.dev>
+References: <571773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571556#issuecomment-6151598611
-X-GitHub-Login: schrobingus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571773#issuecomment-6155218185
+X-GitHub-Login: arntanguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me! I'm down for being included in regards to co-authoring if need be. o7
+0.5.2 was released, I updated and squashed the PR to remove the now unnecessary patch
