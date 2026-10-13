@@ -1,59 +1,35 @@
 From: "stevelr" <stevelr.git@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] extra-container: 0.14 -> 0.17, new repo
-Date: Tue, 13 Oct 2026 21:55:52 +0000
-Message-ID: <573790.patch.0573f5b6c859@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/programs/extra-container: add package option
+Date: Tue, 13 Oct 2026 21:55:53 +0000
+Message-ID: <573790.patch.8378b5af6db0@nixpkgs.nixlore.dev>
 In-Reply-To: <573790@nixpkgs.nixlore.dev>
 References: <573790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573790/commits/0573f5b6c859a32deb3cf6e3bbcafab811544a26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573790/commits/8378b5af6db0977059579a46978a46de402cecc8
 X-GitHub-Login: stevelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- moved to new org/repo: extra-container/extra-container
-- update: 0.14 → 0.17
-	- Compatible with nixos-26.05; and nixos-unstable (as of 2026-10-10)
-	- assertions and warnings checked when building containers (previously silently ignored)
-	- Dropped i686-linux from supportedSystems
-- backport to 26.05
-
 Signed-off-by: stevelr <stevelr.git@pm.me>
 ---
- pkgs/by-name/ex/extra-container/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ nixos/modules/programs/extra-container.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ex/extra-container/package.nix b/pkgs/by-name/ex/extra-container/package.nix
-index f9d44f813e7d..528149ff527c 100644
---- a/pkgs/by-name/ex/extra-container/package.nix
-+++ b/pkgs/by-name/ex/extra-container/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "extra-container";
--  version = "0.14";
-+  version = "0.17";
- 
-   src = fetchFromGitHub {
--    owner = "erikarvstedt";
-+    owner = "extra-container";
-     repo = "extra-container";
--    rev = finalAttrs.version;
--    hash = "sha256-XGp4HHH6D6ZKiO5RnMzqYJYnZB538EnEflvlTsOKpvo=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-fLE3qALPTc9audJ/r1IXMd8eva4mpTYyKW50iJJcDxA=";
+diff --git a/nixos/modules/programs/extra-container.nix b/nixos/modules/programs/extra-container.nix
+index 30b0785ad47f..1cb0c9b9bbd8 100644
+--- a/nixos/modules/programs/extra-container.nix
++++ b/nixos/modules/programs/extra-container.nix
+@@ -14,9 +14,10 @@ in
+       extra-container, a tool for running declarative NixOS containers
+       without host system rebuilds
+     '';
++    programs.extra-container.package = lib.mkPackageOption pkgs "extra-container" { };
    };
- 
-   buildCommand = ''
-@@ -37,8 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Run declarative containers without full system rebuilds";
--    homepage = "https://github.com/erikarvstedt/extra-container";
--    changelog = "https://github.com/erikarvstedt/extra-container/blob/${finalAttrs.version}/CHANGELOG.md";
-+    homepage = "https://github.com/extra-container/extra-container";
-+    changelog = "https://github.com/extra-container/extra-container/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
-     maintainers = [ lib.maintainers.stevelr ];
+   config = lib.mkIf cfg.enable {
+-    environment.systemPackages = [ pkgs.extra-container ];
++    environment.systemPackages = [ cfg.package ];
+     boot.extraSystemdUnitPaths = [ "/etc/systemd-mutable/system" ];
+   };
+ }
