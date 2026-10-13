@@ -1,16 +1,15 @@
-From: "Frajul" <Frajul@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smath-studio: init at 1.5.0.9678
-Date: Sun, 11 Oct 2026 17:30:47 +0000
-Message-ID: <553276.c6111728574@nixpkgs.nixlore.dev>
-In-Reply-To: <553276@nixpkgs.nixlore.dev>
-References: <553276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ergochat: 2.17.0 -> 2.19.1
+Date: Tue, 13 Oct 2026 13:13:11 +0000
+Message-ID: <553229.c6146358765@nixpkgs.nixlore.dev>
+In-Reply-To: <553229@nixpkgs.nixlore.dev>
+References: <553229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553276#issuecomment-6111728574
-X-GitHub-Login: Frajul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553229#issuecomment-6146358765
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just writing here so the pull request wont be forgotten.
-Hopefully some reviewer can find the time?
+2.20 still hasn't been released
