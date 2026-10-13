@@ -1,77 +1,49 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromium: unvendor libxslt again, now that our libxslt is no longer vulnerable thanks to df8291e
-Date: Tue, 13 Oct 2026 18:35:06 +0000
-Message-ID: <573710.patch.135fa7342cbe@nixpkgs.nixlore.dev>
-In-Reply-To: <573710@nixpkgs.nixlore.dev>
-References: <573710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/containers: add GraysonTinker as maintainer
+Date: Tue, 13 Oct 2026 18:35:19 +0000
+Message-ID: <573711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573710/commits/135fa7342cbe61bf85789b26fab3e6716cd83074
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573711
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 27bbdf453d73770f3739cd1e4951bdf9bc66546f.
----
- .../networking/browsers/chromium/common.nix   | 20 -------------------
- 1 file changed, 20 deletions(-)
+I've done some reviews/PRs for this recently, and feel like I have a somewhat okay-ish understanding of the module, so I figure I might as well add myself as a point of contact.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index eb14bacaf473..64c200657925 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -156,14 +156,6 @@ let
-     in
-     attrs: lib.concatStringsSep " " (lib.attrValues (lib.mapAttrs toFlag attrs));
- 
--  # Our libxslt is vulnerable to [CVE-2026-125350] (zero-day) and other CVEs the vendored
--  # version in chromium carries [patches] for. Exclude electron for now to spare us some
--  # rebuilds and because electon did not backport and release the fix for CVE-2026-125350 yet.
--  #
--  # [CVE-2026-125350]: https://chromium-review.googlesource.com/c/chromium/src/+/8762073
--  # [patches]: https://chromium.googlesource.com/chromium/src/+/refs/tags/157.0.8103.50/third_party/libxslt/chromium/
--  withSystemXslt = isElectron;
--
-   # https://source.chromium.org/chromium/chromium/src/+/master:build/linux/unbundle/replace_gn_files.py
-   gnSystemLibraries = [
-     # TODO:
-@@ -177,12 +169,8 @@ let
-     # //third_party/libavif:libavif_enc(//build/toolchain/linux/unbundle:default)
-     #   needs //third_party/libwebp:libwebp_sharpyuv(//build/toolchain/linux/unbundle:default)
-     # "libwebp"
--  ]
--  ++ lib.optionals withSystemXslt [
-     "libxml"
-     "libxslt" # depends on libxml, always remove or re-add as a pair
--  ]
--  ++ [
-     # "opus"
-   ];
- 
-@@ -525,12 +513,8 @@ let
-       libusb1
-       re2
-       ffmpeg
--    ]
--    ++ lib.optionals withSystemXslt [
-       libxslt
-       libxml2
--    ]
--    ++ [
-       nasm
-       nspr
-       nss
-@@ -583,12 +567,8 @@ let
-       libusb1
-       re2
-       ffmpeg
--    ]
--    ++ lib.optionals withSystemXslt [
-       libxslt
-       libxml2
--    ]
--    ++ [
-       nasm
-       nspr
-       nss
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573711
+base-commit: 78d60f5d80f67fb5eb47818c42a3093dc278789a
