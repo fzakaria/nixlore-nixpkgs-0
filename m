@@ -1,31 +1,30 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cuda-bindings: fix incorrect hash for CUDA 13.4
-Date: Tue, 13 Oct 2026 21:24:50 +0000
-Message-ID: <573779.patch.864474f51902@nixpkgs.nixlore.dev>
-In-Reply-To: <573779@nixpkgs.nixlore.dev>
-References: <573779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulwark: 1.13.0 -> 1.14.2
+Date: Tue, 13 Oct 2026 21:25:49 +0000
+Message-ID: <573694.c6155535855@nixpkgs.nixlore.dev>
+In-Reply-To: <573694@nixpkgs.nixlore.dev>
+References: <573694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573779/commits/864474f519027e38651e9c1ecc4d97c270ea28fa
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573694#issuecomment-6155535855
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cuda-bindings/13_4.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@Cameo007 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/cuda-bindings/13_4.nix b/pkgs/development/python-modules/cuda-bindings/13_4.nix
-index 2f9be95c805e..da6994670947 100644
---- a/pkgs/development/python-modules/cuda-bindings/13_4.nix
-+++ b/pkgs/development/python-modules/cuda-bindings/13_4.nix
-@@ -4,7 +4,7 @@
- }:
- {
-   version = "13.4.3";
--  sourceHash = "sha256-U6n4qBnL3Nvd6BuTqeshpkLh9alPlkbuyuaJR3J/UPk=";
-+  sourceHash = "sha256-16NibQw7HZT+Kh7tM3ovi/MQybfmU3vQ30tI8h3gKsc=";
- 
-   nvidiaLibsPatch = replaceVars ./patch-nvidia-libs-paths_13_4.patch {
-     inherit (cudaLibPaths)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Cameo007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Cameo007 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
