@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: solaar: missing libnotify typelib, desktop notifications unavailable
-Date: Tue, 13 Oct 2026 21:37:37 +0000
-Message-ID: <569407.closed.1791927457@nixpkgs.nixlore.dev>
-In-Reply-To: <569407@nixpkgs.nixlore.dev>
-References: <569407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: fix static build
+Date: Tue, 13 Oct 2026 22:10:48 +0000
+Message-ID: <569515.c6156263667@nixpkgs.nixlore.dev>
+In-Reply-To: <569515@nixpkgs.nixlore.dev>
+References: <569515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569407
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569515#issuecomment-6156263667
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+#562537 is in master, and I believe the aforementioned PRs are present in the new version. Can this be closed now?
