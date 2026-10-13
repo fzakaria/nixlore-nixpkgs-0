@@ -1,66 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openrct2: 0.5.5 -> 0.5.6
-Date: Tue, 13 Oct 2026 06:26:49 +0000
-Message-ID: <573505.patch.588e5bc95d07@nixpkgs.nixlore.dev>
-In-Reply-To: <573505@nixpkgs.nixlore.dev>
-References: <573505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] varnish,varnishPackages: drop as EOL
+Date: Tue, 13 Oct 2026 06:27:23 +0000
+Message-ID: <573506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573505/commits/588e5bc95d075869fb6aac1795ce3f10637216f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573506
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openrct2/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/op/openrct2/package.nix b/pkgs/by-name/op/openrct2/package.nix
-index a814b0a15a32..8a83ac744b6c 100644
---- a/pkgs/by-name/op/openrct2/package.nix
-+++ b/pkgs/by-name/op/openrct2/package.nix
-@@ -44,7 +44,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openrct2";
--  version = "0.5.5";
-+  version = "0.5.6";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -53,21 +53,21 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "OpenRCT2";
-     repo = "OpenRCT2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FcZVBhiKLoxVX7rhJEfBqGy+yA8w8twGsVSitVuxbWQ=";
-+    hash = "sha256-tEwTrk0iYBco/N4fa7HEwDKRo/WJihQEzVevzul/nKg=";
-   };
- 
-   passthru = {
-     updateScript = ./update.sh;
- 
--    objects-version = "1.7.11";
-+    objects-version = "1.8.0";
-     openmusic-version = "1.6.1";
-     opensfx-version = "1.0.6";
--    title-sequences-version = "0.4.26";
-+    title-sequences-version = "0.5.6";
- 
-     assets = {
-       objects = fetchurl {
-         url = "https://github.com/OpenRCT2/objects/releases/download/v${finalAttrs.passthru.objects-version}/objects.zip";
--        hash = "sha256-dOc7vQEjOVEbs1ndD7sUj9qJl5CuN9fWmGHYgYOxlFI=";
-+        hash = "sha256-lJvuXKyelBvmO7kjt5JzilB8FVpv6nPtqwsjvt4h0wI=";
-       };
-       openmusic = fetchurl {
-         url = "https://github.com/OpenRCT2/OpenMusic/releases/download/v${finalAttrs.passthru.openmusic-version}/openmusic.zip";
-@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-       };
-       title-sequences = fetchurl {
-         url = "https://github.com/OpenRCT2/title-sequences/releases/download/v${finalAttrs.passthru.title-sequences-version}/title-sequences.zip";
--        hash = "sha256-2ruXh7FXY0L8pN2fZLP4z6BKfmzpwruWEPR7dikFyFg=";
-+        hash = "sha256-N6womFuvGDuuJ69ycQYTWV9oPcJIksBZiftr/QFr210=";
-       };
-     };
-   };
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573506
+base-commit: e64233166e674d8b220c79db84383877eabb28f2
