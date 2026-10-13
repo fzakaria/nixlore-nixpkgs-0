@@ -1,15 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: fix static build
-Date: Tue, 13 Oct 2026 22:10:48 +0000
-Message-ID: <569515.c6156263667@nixpkgs.nixlore.dev>
-In-Reply-To: <569515@nixpkgs.nixlore.dev>
-References: <569515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kanidm: cleanup versions before 1.10 and improve release process
+Date: Tue, 13 Oct 2026 22:50:21 +0000
+Message-ID: <569150.c6156874484@nixpkgs.nixlore.dev>
+In-Reply-To: <569150@nixpkgs.nixlore.dev>
+References: <569150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569515#issuecomment-6156263667
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569150#issuecomment-6156874484
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#562537 is in master, and I believe the aforementioned PRs are present in the new version. Can this be closed now?
+I've just successfully ran another `nixpkgs-review pr 569150 -a kanidm_1_11.passthru.tests` on aarch64-linux and looked through the changes again.
+
+Let's try this fancy new green button i'm seeing here :D
