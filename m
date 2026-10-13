@@ -1,17 +1,18 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ginkogruen" <ginkogruen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-text-splitters: 1.1.2 -> 1.1.3
-Date: Tue, 13 Oct 2026 17:55:06 +0000
-Message-ID: <573635.r5507781499@nixpkgs.nixlore.dev>
-In-Reply-To: <573635@nixpkgs.nixlore.dev>
-References: <573635@nixpkgs.nixlore.dev>
+Subject: Re: Path traversal in Gleam via unvalidated package application names
+Date: Tue, 13 Oct 2026 17:56:08 +0000
+Message-ID: <573670.c6151806192@nixpkgs.nixlore.dev>
+In-Reply-To: <573670@nixpkgs.nixlore.dev>
+References: <573670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573635#pullrequestreview-5507781499
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573670#issuecomment-6151806192
+X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> We need to backport all of 1.19.x to 26.05.
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+I've opened a PR (#573704) and tried following how you did it for #573691. 
+As this is my first time back-porting I hope I did everything correctly.
