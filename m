@@ -1,53 +1,108 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/54] swiftPackages.swift-foundation: migrate to `createToolchainStubsHook`
-Date: Tue, 13 Oct 2026 03:50:23 +0000
-Message-ID: <573476.patch.4027cac8aa5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/54] swiftPackages.swift-foundation: migrate to `fixUnhelpfulCmakeRpathsHook`
+Date: Tue, 13 Oct 2026 03:50:24 +0000
+Message-ID: <573476.patch.f7aab8eb98fc@nixpkgs.nixlore.dev>
 In-Reply-To: <573476@nixpkgs.nixlore.dev>
 References: <573476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573476/commits/4027cac8aa5b7700f6752b039a164295987ce540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573476/commits/f7aab8eb98fc007f35ac25433b0b01b8ac7c671f
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/swift/by-name/sw/swift-foundation/package.nix   | 4 ++++
- pkgs/development/compilers/swift/by-name/sw/swift/package.nix | 1 -
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ .../by-name/sw/swift-foundation/package.nix   | 57 +++++++++----------
+ 1 file changed, 26 insertions(+), 31 deletions(-)
 
 diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/package.nix
-index a4ae45aaf401..3b2bc93a6368 100644
+index 3b2bc93a6368..d56241469469 100644
 --- a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/package.nix
 +++ b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/package.nix
-@@ -1,6 +1,7 @@
- {
+@@ -2,7 +2,9 @@
    lib,
    cmake,
-+  createToolchainStubsHook,
+   createToolchainStubsHook,
++  darwin,
    fetchFromGitHub,
++  fixUnhelpfulCmakeRpathsHook,
    ninja,
    patchesForVersion,
-@@ -54,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
+   stdenv,
+@@ -14,6 +16,10 @@
+   swift_sources,
+ }:
+ 
++let
++  swiftPlatform = stdenv.hostPlatform.swift.platform;
++in
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "swift-foundation";
+   version = swift_release;
+@@ -53,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
      cmake
++    fixUnhelpfulCmakeRpathsHook
      ninja
      swift-minimal
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isElf [
-+    createToolchainStubsHook # Darwin only builds FoundationMacros, so it doesn’t need stubs.
-   ];
+   ]
+@@ -85,37 +92,25 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   buildInputs = [
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift/package.nix
-index 8b15b663e3c4..3c23cdd70224 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift/package.nix
-@@ -68,7 +68,6 @@ let
-         swift-corelibs-foundation.dev
-         swift-foundation-icu.out
-         swift-foundation.dev
--        swift-foundation.out
-       ]
-     );
-   };
+-  postInstall = (
+-    lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-      moveToOutput lib/swift/host "''${!outputDev}"
+-      moveToOutput lib/swift/_FoundationCShims "''${!outputDev}"
+-
+-      rmdir "''${!outputDev}/include"
+-
+-      # Install CMake config file for the Swift Foundation library.
+-      mkdir -p "''${!outputDev}/lib/cmake/SwiftFoundation"
+-      substitute ${./files/SwiftFoundationConfig.cmake} "''${!outputDev}/lib/cmake/SwiftFoundation/SwiftFoundationConfig.cmake" \
+-        --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
+-        --replace-fail '@dev@' "''${!outputDev}" \
+-        --replace-fail '@lib@' "''${!outputLib}" \
+-        --replace-fail '@swiftPlatform@' ${stdenv.hostPlatform.swift.platform}
+-
+-      # Copy the _FoundationCollections module. It’s not installed by default.
+-      moduleDir=''${!outputDev}/lib/swift/${stdenv.hostPlatform.swift.platform}/_FoundationCollections.swiftmodule
+-      mkdir -p "$moduleDir"
+-      cp swift/_FoundationCollections.swiftmodule "$moduleDir/${stdenv.hostPlatform.swift.triple}.swiftmodule"
+-    ''
+-    + lib.optionalString (stdenv.hostPlatform.isElf && !stdenv.hostPlatform.isStatic) ''
+-      # Make sure Swift Foundation has an rpath pointing at the stdlib (since it is installed outside of it).
+-      for so in FoundationEssentials FoundationInternationalization; do
+-        patchelf --add-rpath ${
+-          lib.escapeShellArg (
+-            lib.makeSearchPathOutput "out" "lib/swift/${stdenv.hostPlatform.swift.platform}" [ swift-minimal ]
+-          )
+-        } "$out/lib/lib$so${stdenv.hostPlatform.extensions.sharedLibrary}"
+-      done
+-    ''
+-  );
++  postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++    moveToOutput lib/swift/host "''${!outputDev}"
++    moveToOutput lib/swift/_FoundationCShims "''${!outputDev}"
++
++    rmdir "''${!outputDev}/include"
++
++    # Install CMake config file for the Swift Foundation library.
++    mkdir -p "''${!outputDev}/lib/cmake/SwiftFoundation"
++    substitute ${./files/SwiftFoundationConfig.cmake} "''${!outputDev}/lib/cmake/SwiftFoundation/SwiftFoundationConfig.cmake" \
++      --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
++      --replace-fail '@dev@' "''${!outputDev}" \
++      --replace-fail '@swiftPlatform@' ${swiftPlatform}
++
++    moveToOutput lib/swift/${swiftPlatform} "''${!outputDev}"
++
++    # In spite of fixUnhelpfulCmakeRpathsHook, CMake still strips the ICU rpath.
++    patchelf "$out/lib/libFoundationInternationalization.so" \
++      --add-rpath ${lib.escapeShellArg (lib.getLib darwin.ICU)}/lib
++  '';
+ 
+   __structuredAttrs = true;
+ 
