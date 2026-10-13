@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma-cp: 2.14.5 -> 3.0.1
-Date: Tue, 13 Oct 2026 20:20:24 +0000
-Message-ID: <573750.patch.c31bee4976a6@nixpkgs.nixlore.dev>
-In-Reply-To: <573750@nixpkgs.nixlore.dev>
-References: <573750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algolia-cli: 1.17.0 -> 1.17.1
+Date: Tue, 13 Oct 2026 20:20:29 +0000
+Message-ID: <573702.r5509463776@nixpkgs.nixlore.dev>
+In-Reply-To: <573702@nixpkgs.nixlore.dev>
+References: <573702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573750/commits/c31bee4976a6c83a0641639f94a717ee61ffa210
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573702#pullrequestreview-5509463776
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kuma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ku/kuma/package.nix b/pkgs/by-name/ku/kuma/package.nix
-index 7ded7a09d89d..b3f634f1e4ee 100644
---- a/pkgs/by-name/ku/kuma/package.nix
-+++ b/pkgs/by-name/ku/kuma/package.nix
-@@ -17,17 +17,17 @@
- 
- buildGo127Module rec {
-   inherit pname;
--  version = "2.14.5";
-+  version = "3.0.1";
-   tags = lib.optionals enableGateway [ "gateway" ];
- 
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
-     tag = "v${version}";
--    hash = "sha256-vMoCH/lGqJBmzDzAc0S5K/ubxeiWC1PVlQ0q2XLO5FA=";
-+    hash = "sha256-tZGmywuMWBK1LgOmhDalhrBEcd16QpgvM12bzDhtqek=";
-   };
- 
--  vendorHash = "sha256-RdJ1eLlYSaKrbVguAWu/tXjExIbNlBWKjSKfheegxsk=";
-+  vendorHash = "sha256-RH9ZYy3NVyX7gl7Cyj6K9UuQ1hkebcqL8MnZqMCM1Jw=";
- 
-   # no test files
-   doCheck = false;
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
