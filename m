@@ -1,10 +1,12 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.aw-core: 0.5.17 -> 0.5.18
-Date: Tue, 13 Oct 2026 02:26:21 +0000
-Message-ID: <573451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aw-core: 0.5.17 -> 0.5.18
+Date: Tue, 13 Oct 2026 02:26:22 +0000
+Message-ID: <573451.patch.433b0fb0b004@nixpkgs.nixlore.dev>
+In-Reply-To: <573451@nixpkgs.nixlore.dev>
+References: <573451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573451/commits/433b0fb0b004652c7a97b22050fee57b719ab65e
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,65 @@ Content-Transfer-Encoding: 8bit
 changelog: https://github.com/ActivityWatch/aw-core/releases/tag/v0.5.18
 diff: https://github.com/ActivityWatch/aw-core/compare/v0.5.17...v0.5.18
 
-fixes build with peewee v4, which is currently on staging-next. failing build logs: https://hydra.nixos.org/build/348961350/log
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+fixes build with peewee v4.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573451
-base-commit: ebbcc0393f8bc32a873e85f20451723c9e2aa4ea
+ .../python-modules/aw-core/default.nix          | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aw-core/default.nix b/pkgs/development/python-modules/aw-core/default.nix
+index 4bad16b4d458..df2e45e030f5 100644
+--- a/pkgs/development/python-modules/aw-core/default.nix
++++ b/pkgs/development/python-modules/aw-core/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   poetry-core,
+   jsonschema,
+   peewee,
+@@ -12,13 +13,14 @@
+   tomlkit,
+   deprecation,
+   timeslot,
++  click,
+   pytestCheckHook,
+   gitUpdater,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aw-core";
+-  version = "0.5.17";
++  version = "0.5.18";
+ 
+   pyproject = true;
+ 
+@@ -27,9 +29,19 @@ buildPythonPackage rec {
+     owner = "ActivityWatch";
+     repo = "aw-core";
+     rev = "v${version}";
+-    hash = "sha256-bKxf+fqm+6V3JgDluKVpqq5hRL3Z+x8SHMRQmNe8vUA=";
++    hash = "sha256-v5cCV3NFk7oz04WjbHgxQr4I72/gOUQRcARIcz6zXjo=";
+   };
+ 
++  patches = [
++    # Fixes many ParseErrors in tests:
++    # "iso8601.iso8601.ParseError: expected string or bytes-like object, got 'datetime.datetime'"
++    (fetchpatch {
++      name = "datastore-serialize-native-bucket-datetimes.patch";
++      url = "https://github.com/ActivityWatch/aw-core/commit/35a48676069e730684421d6ca56e214b163e1fd9.patch";
++      hash = "sha256-KTMMdTC2kSZ0+8l5zmf+rDGFwyHJvdPzO7eYevCJUpM=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     poetry-core
+   ];
+@@ -44,6 +56,7 @@ buildPythonPackage rec {
+     tomlkit
+     deprecation
+     timeslot
++    click
+   ];
+ 
+   pythonRelaxDeps = [
