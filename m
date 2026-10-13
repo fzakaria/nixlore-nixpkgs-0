@@ -1,82 +1,30 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] gleam: 1.18.1-> 1.19.2
-Date: Tue, 13 Oct 2026 18:08:15 +0000
-Message-ID: <573704.c6152022937@nixpkgs.nixlore.dev>
-In-Reply-To: <573704@nixpkgs.nixlore.dev>
-References: <573704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vm-curator: 1.4.0 -> 1.5.0
+Date: Tue, 13 Oct 2026 18:08:54 +0000
+Message-ID: <573690.c6152034259@nixpkgs.nixlore.dev>
+In-Reply-To: <573690@nixpkgs.nixlore.dev>
+References: <573690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573704#issuecomment-6152022937
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573690#issuecomment-6152034259
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@rachalaraj wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rachalaraj is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: rachalaraj is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 573704`
-Commit: `beb6bc569cc9793df04c61cfab9af63edf071dc2`
-
----
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- gleam
-
----
-### `aarch64-darwin`
-
-  ❌ 1 package failed to build:
-
-- gleam
-
----
-
-gleam
-<pre>   Compiling gleam v1.19.2 (/build/source/gleam-bin)
-   Compiling wasm-bindgen-macro v0.2.127
-   Compiling src-span v1.0.0 (/build/source/src-span)
-   Compiling erlang-generation v1.0.0 (/build/source/erlang-generation)
-   Compiling js-sys v0.3.104
-   Compiling console_error_panic_hook v0.1.7
-   Compiling tracing-wasm v0.2.1
-   Compiling gleam-core v1.19.2 (/build/source/compiler-core)
-error[E0658]: use of unstable library feature `result_option_map_or_default`
-  --&gt; compiler-core/src/config.rs:82:30
-   |
-82 | ...                   .map_or_default(|suggestion| format!(&quot;\n\nHint: {suggestion}&quot;))
-   |                        ^^^^^^^^^^^^^^
-   |
-   = note: see issue #138099 &lt;https://github.com/rust-lang/rust/issues/138099&gt; for more information
-
-   Compiling serde-wasm-bindgen v0.6.5
-For more information about this error, try `rustc --explain E0658`.
-error: could not compile `gleam-core` (lib) due to 1 previous error
-warning: build failed, waiting for other jobs to finish...</pre>
-
----
-
-gleam
-<pre>   Compiling fslock v0.2.1
-   Compiling hostname v0.4.2
-   Compiling zip v8.6.0
-   Compiling opener v0.8.5
-   Compiling test-project-compiler v1.19.2 (/nix/var/nix/builds/nix-7362-3405617230/source/test-project-compiler)
-   Compiling gleam v1.19.2 (/nix/var/nix/builds/nix-7362-3405617230/source/gleam-bin)
-error[E0658]: use of unstable library feature `result_option_map_or_default`
-  --&gt; compiler-core/src/config.rs:82:30
-   |
-82 | ...                   .map_or_default(|suggestion| format!(&quot;\n\nHint: {suggestion}&quot;))
-   |                        ^^^^^^^^^^^^^^
-   |
-   = note: see issue #138099 &lt;https://github.com/rust-lang/rust/issues/138099&gt; for more information
-
-   Compiling js-sys v0.3.104
-   Compiling console_error_panic_hook v0.1.7
-   Compiling tracing-wasm v0.2.1
-For more information about this error, try `rustc --explain E0658`.
-error: could not compile `gleam-core` (lib) due to 1 previous error
-warning: build failed, waiting for other jobs to finish...</pre>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
