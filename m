@@ -1,15 +1,15 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jupyterhub: 5.5.0 -> 6.0.1
-Date: Tue, 13 Oct 2026 16:23:32 +0000
-Message-ID: <573357.c6150136712@nixpkgs.nixlore.dev>
-In-Reply-To: <573357@nixpkgs.nixlore.dev>
-References: <573357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] emacs: patch CVE-2026-108976
+Date: Tue, 13 Oct 2026 16:24:56 +0000
+Message-ID: <573455.merged.1791908696@nixpkgs.nixlore.dev>
+In-Reply-To: <573455@nixpkgs.nixlore.dev>
+References: <573455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573357#issuecomment-6150136712
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573455
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue that failed the test was fixed with https://github.com/jupyterhub/oauthenticator/pull/841 but this is not part of the release.
+Merged into release-26.05 as 6024b78437400b504b83c5c9feda24ae000cdaf2.
