@@ -1,51 +1,69 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localsend: Font rendering broken on aarch64 machines, may affect all flutter apps
+Subject: [PATCH 0/1] cudaPackages.cccl: backport cuda::make_tma_descriptor fix
 Date: Tue, 13 Oct 2026 05:09:34 +0000
-Message-ID: <573374.c6138707158@nixpkgs.nixlore.dev>
-In-Reply-To: <573374@nixpkgs.nixlore.dev>
-References: <573374@nixpkgs.nixlore.dev>
+Message-ID: <573489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573374#issuecomment-6138707158
-X-GitHub-Login: johbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573489
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 3\. Is this related to aarch64? It works on my x86_64 system.
+Backports NVIDIA/cccl#10546 (`c95095c8`, in CCCL 3.5.0) to CUDA 13.4's CCCL 3.3.4.
 
-Yes, this is only happening on `aarch64-linux`. There seems to be a difference in the Flutter engine about font handling which causes this and depends on the path `/usr/share/fonts` to be present.
+`cuda::make_tma_descriptor` (`<cuda/tma>`) reverses the box sizes into driver order (innermost first), then checks `__box_sizes_output[__rank - 1]`, the *outermost* dimension, against the 16-byte requirement of `tma_interleave_layout::none`. So it:
+- rejects valid descriptors whose outermost box dimension isn't a multiple of 16 bytes, for example float32 box `(1, 2, 2, 2, 8)`: `tma_interleave_layout::none requires box_sizes innermost dimension (box_sizes[__rank - 1]) in bytes to be a multiple of 16`;
+- accepts invalid descriptors whose innermost dimension isn't.
 
-My x86_64-linux machines are all fine, they respect the fontconfig configuration files.
+I found this enabling cuda-core's CCCL-based TMA path (see #573466, which ends up disabling that path, as upstream did). The upstream commit also turns a device-accessibility check into an assertion and adds a check that the innermost stride is 1.
 
-Maybe a useful detail, I got the insight after the following attempts to examine the binaries on x86_64 vs aarch64 via LLM based tooling:
-```
-  ENG=$(find /nix/store/*localsend*/ -name libflutter_linux_gtk.so | head -1)
+**Scope:**
+- The commit applies cleanly only to CUDA 13.4's CCCL, so the patch is limited to `cudaAtLeast "13.4" && cudaOlder "13.5"`.
+- On CUDA 13.2 and 13.3, the first hunk doesn't apply (`std::` vs `::std::`) and the second needs fuzz 2, so I left those package sets alone.
+- CUDA 13.0 and 13.1 don't ship `make_tma_descriptor`.
 
-  # undefined fontconfig symbols: nonzero = engine built WITH fontconfig
-  nix shell nixpkgs#elfutils --command eu-readelf --dyn-syms "$ENG" \
-    | grep UNDEF | grep -cE '\bFc[A-Z]'
+This changes CCCL's output, so it rebuilds everything that uses CCCL.
 
-  nm works equally well, it just needs nix shell, not nix run:
+## Things done
 
-  nix shell nixpkgs#binutils --command nm -D --undefined-only "$ENG" | grep -cE ' Fc[A-Z]'
+- Built on platform:
+  - [x] x86_64-linux (`config.cudaSupport = true;`, on a remote builder: `cccl` only)
+  - [x] aarch64-linux (`config.cudaSupport = true;`: `cudaPackages_13_2.cccl`, `cudaPackages_13_3.cccl`, `cudaPackages_13_4.cccl`)
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - On a GB10 (SM 12.1, driver 615.71.09), a small program calling `cuda::make_tma_descriptor`:
+    - a float32 5-D tensor `(2, 4, 4, 4, 8)` with box `(1, 2, 2, 2, 8)`: rejected with the error above against the unpatched 13.4 headers, accepted with this change;
+    - a 2-D box `(8, 2)`, whose innermost dimension is 8 bytes: rejected with this change.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-  The corroborating check, which is what actually named the hardcoded path:
+This change and PR description were prepared with Claude Code (Claude Opus 5.5).
 
-  grep -aoE '/usr/(share|local/share)/fonts[a-zA-Z/._-]*' "$ENG" | sort -u
-  grep -ac 'fontconfig' "$ENG"
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  On aarch64 that prints /usr/share/fonts/ and 0; on x86_64, nothing and 2.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-  To run the whole comparison on any Flutter app:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-  for ENG in <engine-a> <engine-b>; do
-    echo "== $ENG"
-    echo -n "  UNDEF Fc*: "
-    nix shell nixpkgs#elfutils --command eu-readelf --dyn-syms "$ENG" \
-      | grep UNDEF | grep -cE '\bFc[A-Z]'
-    echo -n "  hardcoded font dir: "
-    grep -aoE '/usr/share/fonts[a-zA-Z/._-]*' "$ENG" | sort -u | tr '\n' ' '; echo
-  done
-```
-The conclusion was that the x86_64 version has fontconfig compiled in and the aarch64 version does not, and then falls back to the hardcoded path `/usr/share/fonts` which does usually not exist on NixOS. I am not fully sure though if the conclusion is really correct. The workaround from the description does make it work on my aarch64 systems though.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573489
+base-commit: 6b60f9a36961645ff43059bcd8ab220153ef5e6f
