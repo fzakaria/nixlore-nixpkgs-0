@@ -1,21 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyroaring: 1.1.0 -> 1.2.0
-Date: Tue, 13 Oct 2026 20:09:10 +0000
-Message-ID: <573531.r5509329212@nixpkgs.nixlore.dev>
-In-Reply-To: <573531@nixpkgs.nixlore.dev>
-References: <573531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-vandelay: 1.0.10 -> 1.0.12
+Date: Tue, 13 Oct 2026 20:10:17 +0000
+Message-ID: <573412.merged.1791922217@nixpkgs.nixlore.dev>
+In-Reply-To: <573412@nixpkgs.nixlore.dev>
+References: <573412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573531#pullrequestreview-5509329212
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573412
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Most package rebuilds are fine, but I think the failed one needs further investigation.
-
-I think this is OK to merge.
-
-Reviewed-by: shymega <shymega@users.noreply.github.com>
+Merged into master as 8518be005197846cdb055a68ed514069e918052d.
