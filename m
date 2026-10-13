@@ -1,28 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] _7zz: speculatively try unpacking any file
-Date: Tue, 13 Oct 2026 17:54:25 +0000
-Message-ID: <566897.rc4262145465@nixpkgs.nixlore.dev>
-In-Reply-To: <566897.rc4243724277@nixpkgs.nixlore.dev>
-References: <566897@nixpkgs.nixlore.dev> <566897.rc4243724277@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 18:28:44 +0000
+Message-ID: <566897.r5508162843@nixpkgs.nixlore.dev>
+In-Reply-To: <566897@nixpkgs.nixlore.dev>
+References: <566897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566897#discussion_r4262145465
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566897#pullrequestreview-5508162843
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_7/_7zz/setup-hook.sh b/pkgs/by-name/_7/_7zz/setup-hook.sh
-> @@ -1,5 +1,17 @@
-> [...]
-> +    # recursively unpack. So it would just leave a .tar file in
-> +    # the build directory
-> +    return 1;
-> +  fi
-> +  # Disble stdout, progress, and error messages
-> +  # yes to all
-> +  # ignore NTFS streams
-> +  # extract to symlinks rather than hardlinks
+Approved.
 
-I see now 
-https://github.com/ip7z/7zip/blob/9128b80e3a471108678e2b3ec3c985861c8d7b0f/CPP/7zip/UI/Common/ArchiveExtractCallback.cpp#L2304-L2330
+Thank you. This is really nice.
+
+Reviewed-by: booxter <booxter@users.noreply.github.com>
