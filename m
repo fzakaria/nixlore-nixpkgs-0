@@ -1,17 +1,29 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "greyxp1" <greyxp1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/vellum: fix missing attribute on empty settings
-Date: Tue, 13 Oct 2026 04:57:49 +0000
-Message-ID: <555427.r5498988281@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 05:42:00 +0000
+Message-ID: <555427.c6139089592@nixpkgs.nixlore.dev>
 In-Reply-To: <555427@nixpkgs.nixlore.dev>
 References: <555427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555427#pullrequestreview-5498988281
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555427#issuecomment-6139089592
+X-GitHub-Login: greyxp1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I’d also appreciate a few more changes since I just released v1.0.0:
 
-tested on my x86_64-linux machine, seems to work fine.
+- Make the restart trigger conditional on the generated config. The fixed `/etc` string doesn’t track content changes:
+  ```nix
+  restartTriggers = lib.optionals (cfg.settings != { }) [
+    config.environment.etc."xdg/vellum/config.toml".source
+  ];
+  ```
+- Set `Type = "exec"`
+- Update the configuration link to [default-config.toml](https://github.com/greyxp1/vellum/blob/master/default-config.toml)
+- Add `fontconfig` to `buildInputs` for the new text stack
+- Install the generated shell completions and default config
+- Use the Vulkan RPATH addition in `postFixup` instead of the `LD_LIBRARY_PATH` wrapper, and enable `strictDeps`
+
+The [upstream package](https://github.com/greyxp1/vellum/blob/v1.0.0/nix/package.nix) and [NixOS module](https://github.com/greyxp1/vellum/blob/v1.0.0/nix/nixos.nix) have these changes for reference. Thank you for your work on this!
