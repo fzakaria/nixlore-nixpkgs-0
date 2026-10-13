@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_yaziPlugins.clipboard:_0-unstable-2026-09-25_?= =?utf-8?q?=E2=86=92_0-unstable-2026-10-13?=
-Date: Tue, 13 Oct 2026 17:08:00 +0000
-Message-ID: <573656.merged.1791911280@nixpkgs.nixlore.dev>
-In-Reply-To: <573656@nixpkgs.nixlore.dev>
-References: <573656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flit-gettext: 1.0.2 -> 1.1.0
+Date: Tue, 13 Oct 2026 17:08:18 +0000
+Message-ID: <573667.merged.1791911298@nixpkgs.nixlore.dev>
+In-Reply-To: <573667@nixpkgs.nixlore.dev>
+References: <573667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573656
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573667
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9773beddc663b5c13fac9e806b7015451deff458.
+Merged into master as f37241e600f684ec6b5a38eaf862413637370e62.
