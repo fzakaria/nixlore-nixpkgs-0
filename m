@@ -1,23 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle_9: add riscv64-linux support
-Date: Mon, 12 Oct 2026 23:47:46 +0000
-Message-ID: <570825.rc4253331190@nixpkgs.nixlore.dev>
-In-Reply-To: <570825.rc4252981950@nixpkgs.nixlore.dev>
-References: <570825@nixpkgs.nixlore.dev> <570825.rc4252981950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] expat: 2.8.5 -> 2.9.0
+Date: Tue, 13 Oct 2026 07:16:42 +0000
+Message-ID: <570640.merged.1791875802@nixpkgs.nixlore.dev>
+In-Reply-To: <570640@nixpkgs.nixlore.dev>
+References: <570640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570825#discussion_r4253331190
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570640
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-> @@ -369,6 +370,20 @@ let
->  
->    # Calls the generated Gradle package with default arguments.
->    mkGradle = args: callPackage (mkGradle' args) { };
-> +
-> +  # gradle 9 ships native-platform 0.22-milestone-29
-
-Of course one might wonder if we can make it unconditional. I'd prefer to make this a future task.
+Merged into staging-26.05 as 2b8d077d72fbdeffa54eb864d8080753d17d7518.
