@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crates-lsp: add riscv64-linux support
-Date: Tue, 13 Oct 2026 00:43:06 +0000
-Message-ID: <572957.c6135466210@nixpkgs.nixlore.dev>
-In-Reply-To: <572957@nixpkgs.nixlore.dev>
-References: <572957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 34.7.0 -> 34.9.0
+Date: Tue, 13 Oct 2026 00:50:36 +0000
+Message-ID: <572924.r5497571571@nixpkgs.nixlore.dev>
+In-Reply-To: <572924@nixpkgs.nixlore.dev>
+References: <572924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572957#issuecomment-6135466210
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572924#pullrequestreview-5497571571
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 572957 --package crates-lsp`
-Commit: `63c6046d7b7798505d147c0b574615699eec8402`
-
----
-### `loongarch64-linux`
-
-  ✅ 1 package built:
-
-- crates-lsp
+Independently of this PR, we should add the release page as `meta.changelog`, they actually have decent release notes over there (https://github.com/be5invis/Iosevka/releases/tag/v34.9.0)
