@@ -1,53 +1,145 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "Adam Thompson-Sharpe" <hi@adamts.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] arduino-ide: add darwin support
-Date: Tue, 13 Oct 2026 16:54:31 +0000
-Message-ID: <573664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] arduino-ide: add darwin support
+Date: Tue, 13 Oct 2026 16:54:32 +0000
+Message-ID: <573664.patch.d5260ea9dd1a@nixpkgs.nixlore.dev>
+In-Reply-To: <573664@nixpkgs.nixlore.dev>
+References: <573664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573664/commits/d5260ea9dd1a55278c4eb3cf7c7699d01131ea41
 X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds support for macOS to the `arduino-ide` package.
-
-Also introduces an update script to update hashes for both Linux and Darwin. I've also added myself as a maintainer.
-
-AI was used specifically to write the update script. I used osu-lazer-bin as an example since it has a similar OS split setup. I manually verified that the update script actually works for both platforms.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Adds a Darwin derivation to arduino-ide that uses the macOS binaries
+from the Arduino GitHub releases, like what the Linux AppImage does.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573664
-base-commit: cb81da63f7e5d60cd0e8b3b51a69921e4f2296cb
+ pkgs/by-name/ar/arduino-ide/package.nix | 103 +++++++++++++++++++-----
+ 1 file changed, 83 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/by-name/ar/arduino-ide/package.nix b/pkgs/by-name/ar/arduino-ide/package.nix
+index 8494a6b2d2ab..d152d764221b 100644
+--- a/pkgs/by-name/ar/arduino-ide/package.nix
++++ b/pkgs/by-name/ar/arduino-ide/package.nix
+@@ -2,37 +2,100 @@
+   appimageTools,
+   fetchurl,
+   lib,
++  makeBinaryWrapper,
+   python3,
++  stdenvNoCC,
++  unzip,
+ }:
+ 
+-appimageTools.wrapType2 (finalAttrs: {
++let
+   pname = "arduino-ide";
+   version = "2.3.10";
+-  src = fetchurl {
+-    url = "https://github.com/arduino/arduino-ide/releases/download/${finalAttrs.version}/arduino-ide_${finalAttrs.version}_Linux_64bit.AppImage";
+-    hash = "sha256-echZChdEwiDXLL7Q6pHG4qf0WUKSaZsvszZOvXE81WY=";
+-  };
+ 
+-  extraInstallCommands = ''
+-    install -Dm444 ${finalAttrs.contents}/arduino-ide.desktop -t $out/share/applications/
+-    install -Dm444 ${finalAttrs.contents}/arduino-ide.png -t $out/share/icons/hicolor/512x512/apps
+-    substituteInPlace $out/share/applications/arduino-ide.desktop --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=arduino-ide %U'
+-  '';
++  inherit (stdenvNoCC.hostPlatform) system;
+ 
+-  extraPkgs = pkgs: [
+-    pkgs.libsecret
+-    (python3.withPackages (ps: [
+-      ps.pyserial # for esptool
+-    ]))
+-  ];
++  src =
++    {
++      x86_64-linux = fetchurl {
++        url = "https://github.com/arduino/arduino-ide/releases/download/${version}/arduino-ide_${version}_Linux_64bit.AppImage";
++        hash = "sha256-echZChdEwiDXLL7Q6pHG4qf0WUKSaZsvszZOvXE81WY=";
++      };
++      aarch64-darwin = fetchurl {
++        url = "https://github.com/arduino/arduino-ide/releases/download/${version}/arduino-ide_${version}_macOS_arm64.zip";
++        hash = "sha256-GU2Vlv93kAhCrA3UHgfARv5ZtHU/IZaZb0OrLiKRZ90=";
++      };
++    }
++    .${system} or (throw "arduino-ide: ${system} is unsupported.");
+ 
+   meta = {
+     description = "Open-source electronics prototyping platform";
+     homepage = "https://www.arduino.cc/en/software";
+-    changelog = "https://github.com/arduino/arduino-ide/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/arduino/arduino-ide/releases/tag/${version}";
+     license = lib.licenses.agpl3Only;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     mainProgram = "arduino-ide";
+-    maintainers = with lib.maintainers; [ clerie ];
+-    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [
++      clerie
++      MysteryBlokHed
++    ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-darwin"
++    ];
+   };
+-})
++
++  linux = appimageTools.wrapType2 (finalAttrs: {
++    inherit
++      pname
++      version
++      src
++      meta
++      ;
++
++    extraInstallCommands = ''
++      install -Dm444 ${finalAttrs.contents}/arduino-ide.desktop -t $out/share/applications/
++      install -Dm444 ${finalAttrs.contents}/arduino-ide.png -t $out/share/icons/hicolor/512x512/apps
++      substituteInPlace $out/share/applications/arduino-ide.desktop --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=arduino-ide %U'
++    '';
++
++    extraPkgs = pkgs: [
++      pkgs.libsecret
++      (python3.withPackages (ps: [
++        ps.pyserial # for esptool
++      ]))
++    ];
++  });
++
++  darwin = stdenvNoCC.mkDerivation (finalAttrs: {
++    inherit
++      pname
++      version
++      src
++      ;
++
++    meta = meta // {
++      mainDarwinApp = "Arduino IDE.app";
++    };
++
++    nativeBuildInputs = [
++      makeBinaryWrapper
++      unzip
++    ];
++
++    sourceRoot = ".";
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/Applications $out/bin
++      cp -R 'Arduino IDE.app' $out/Applications/
++      makeWrapper "$out/Applications/Arduino IDE.app/Contents/MacOS/Arduino IDE" "$out/bin/${finalAttrs.meta.mainProgram}"
++
++      runHook postInstall
++    '';
++
++    # Avoid invalidating signature
++    dontFixup = true;
++  });
++in
++if stdenvNoCC.hostPlatform.isDarwin then darwin else linux
