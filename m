@@ -1,19 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetty: 12.1.13 -> 12.1.14
-Date: Tue, 13 Oct 2026 18:32:35 +0000
-Message-ID: <572658.r5508208014@nixpkgs.nixlore.dev>
-In-Reply-To: <572658@nixpkgs.nixlore.dev>
-References: <572658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiomelcloudhome: 0.2.4 -> 0.3.0
+Date: Tue, 13 Oct 2026 18:44:04 +0000
+Message-ID: <572958.c6152664644@nixpkgs.nixlore.dev>
+In-Reply-To: <572958@nixpkgs.nixlore.dev>
+References: <572958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572658#pullrequestreview-5508208014
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572958#issuecomment-6152664644
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested successfully with JDK 21
-
-Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
+Blocked waiting on https://github.com/home-assistant/core/pull/185769
