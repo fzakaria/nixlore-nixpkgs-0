@@ -1,8 +1,8 @@
 From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.opytimark: 1.0.8 -> 3.0.2, unbreak
-Date: Tue, 13 Oct 2026 20:28:33 +0000
-Message-ID: <573255.closed.1791923313@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 20:28:39 +0000
+Message-ID: <573255.reopened.1791923319@nixpkgs.nixlore.dev>
 In-Reply-To: <573255@nixpkgs.nixlore.dev>
 References: <573255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
