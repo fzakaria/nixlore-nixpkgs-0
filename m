@@ -1,26 +1,27 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "jwygoda-netsome" <jwygoda-netsome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/atlantis: init
-Date: Sun, 11 Oct 2026 23:01:32 +0000
-Message-ID: <438725.rc4243616525@nixpkgs.nixlore.dev>
-In-Reply-To: <438725.patch.7fb299e9ba6d@nixpkgs.nixlore.dev>
-References: <438725@nixpkgs.nixlore.dev> <438725.patch.7fb299e9ba6d@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 20:52:59 +0000
+Message-ID: <438725.rc4263897192@nixpkgs.nixlore.dev>
+In-Reply-To: <438725.rc4243610772@nixpkgs.nixlore.dev>
+References: <438725@nixpkgs.nixlore.dev> <438725.rc4243610772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438725#discussion_r4243616525
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438725#discussion_r4263897192
+X-GitHub-Login: jwygoda-netsome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atlantis/package.nix b/pkgs/by-name/at/atlantis/package.nix
-> @@ -27,9 +31,23 @@ buildGo127Module (finalAttrs: {
->  
->    doInstallCheck = true;
->    nativeInstallCheckInputs = [ versionCheckHook ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  postFixup = ''
-> +    wrapProgram $out/bin/atlantis \
-> +      --prefix PATH : ${
-> +        lib.makeBinPath [
+> diff --git a/nixos/modules/services/web-apps/atlantis.nix b/nixos/modules/services/web-apps/atlantis.nix
+> @@ -0,0 +1,217 @@
+> [...]
+> +          WorkingDirectory = cfg.dataDir;
+> +          User = cfg.user;
+> +          Group = cfg.group;
+> +          PrivateTmp = true;
+> +          RestartSec = "5s";
+> +          EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+> +          LoadCredential = lib.mapAttrsToList (name: path: "${name}:${path}") cfg.credentials;
+> +          ExecStart = utils.escapeSystemdExecArgs (
 
-I think we should instead add these to the systemd services's `path` attribute instead of wrapping the binary as that gives users more flexibility, right?
+yes, some arguments may need escaping. paths can contain spaces and users may use env vars with `$`.
