@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfcraft: init at 0.14.0
-Date: Tue, 13 Oct 2026 11:41:40 +0000
-Message-ID: <571437.c6144745134@nixpkgs.nixlore.dev>
-In-Reply-To: <571437@nixpkgs.nixlore.dev>
-References: <571437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] htb-toolkit: init at 1.0.0
+Date: Tue, 13 Oct 2026 12:56:35 +0000
+Message-ID: <571504.r5503839856@nixpkgs.nixlore.dev>
+In-Reply-To: <571504@nixpkgs.nixlore.dev>
+References: <571504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571437#issuecomment-6144745134
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571504#pullrequestreview-5503839856
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version 0.7.1 released ;)
+Approved.
+
+I'm not sure if both commits should be kept or squashed but overall this looks good to me
+
+Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
