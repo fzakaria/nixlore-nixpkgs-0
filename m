@@ -1,15 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.types-toml: migrate to pyproject
-Date: Fri, 09 Oct 2026 13:51:10 +0000
-Message-ID: <540367.closed.1791553870@nixpkgs.nixlore.dev>
-In-Reply-To: <540367@nixpkgs.nixlore.dev>
-References: <540367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/music-assistant: add ports for spotify_connect, improve documentation
+Date: Tue, 13 Oct 2026 13:59:31 +0000
+Message-ID: <540462.c6147266261@nixpkgs.nixlore.dev>
+In-Reply-To: <540462@nixpkgs.nixlore.dev>
+References: <540462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540367
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540462#issuecomment-6147266261
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I really do not fancy going completely against upstreams ideas and since I took over maintainership of music assistant we are going to open a shit ton of ports and add a proper documentation for that
+
+https://github.com/music-assistant/server/pull/6109#issuecomment-5477993619
