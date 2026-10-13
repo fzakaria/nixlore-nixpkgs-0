@@ -1,27 +1,23 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dbus: add check for invalid configuration
-Date: Tue, 13 Oct 2026 15:19:16 +0000
-Message-ID: <546421.rc4260519214@nixpkgs.nixlore.dev>
-In-Reply-To: <546421.rc3660643655@nixpkgs.nixlore.dev>
-References: <546421@nixpkgs.nixlore.dev> <546421.rc3660643655@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 17:31:16 +0000
+Message-ID: <546421.rc4261912744@nixpkgs.nixlore.dev>
+In-Reply-To: <546421.rc3660645658@nixpkgs.nixlore.dev>
+References: <546421@nixpkgs.nixlore.dev> <546421.rc3660645658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546421#discussion_r4260519214
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546421#discussion_r4261912744
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
-> @@ -153,6 +157,34 @@ in
-> [...]
-> +        let
-> +          dbusConfigCheck =
-> +            path:
-> +            pkgs.runCommand "check-dbus-config-${path.name}" { } ''
-> +              shopt -s nullglob
-> +
-> +              check_path () {
-> +                for path in $1/*.conf; do
+> @@ -59,6 +59,10 @@ in
+>          '';
+>        };
+>  
+> +      enableConfigCheck = lib.mkEnableOption "checking the config during build time" // {
+> +        default = true;
 
-For now the current approach is probably enough.
+Its not really backwards incompatibly, but it might surface weird legacy issues. I'll put it under `Other Notable Changes`
