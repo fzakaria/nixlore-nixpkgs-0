@@ -1,19 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.gitlab.runner: fix after removing podman runner
-Date: Tue, 13 Oct 2026 07:19:54 +0000
-Message-ID: <573093.r5500068896@nixpkgs.nixlore.dev>
-In-Reply-To: <573093@nixpkgs.nixlore.dev>
-References: <573093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wowup-cf: 2.23.1 -> 2.24.0
+Date: Tue, 13 Oct 2026 07:21:28 +0000
+Message-ID: <573502.merged.1791876088@nixpkgs.nixlore.dev>
+In-Reply-To: <573502@nixpkgs.nixlore.dev>
+References: <573502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573093#pullrequestreview-5500068896
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573502
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-thanks!
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+Merged into master as da544a65e6a370048a17f568061648238e2d7167.
