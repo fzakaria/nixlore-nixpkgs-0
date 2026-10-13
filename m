@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] go_1_{26,27}: stop misusing build script environment variables
-Date: Tue, 13 Oct 2026 20:29:11 +0000
-Message-ID: <565635.rc4263675181@nixpkgs.nixlore.dev>
-In-Reply-To: <565635.patch.fee211b582c3@nixpkgs.nixlore.dev>
-References: <565635@nixpkgs.nixlore.dev> <565635.patch.fee211b582c3@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 20:33:08 +0000
+Message-ID: <565635.rc4263712625@nixpkgs.nixlore.dev>
+In-Reply-To: <565635.rc4263675181@nixpkgs.nixlore.dev>
+References: <565635@nixpkgs.nixlore.dev> <565635.rc4263675181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635#discussion_r4263675181
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635#discussion_r4263712625
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    CC_FOR_TARGET = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
 > +    CXX_FOR_TARGET = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
 
-This looks wrong to me, `targetCC` was correct here
+From [make.bash](https://go.dev/src/make.bash):
+```
+# GOARCH: The target architecture for installed packages and tools.
+...
+# CC_FOR_TARGET: Command line to run to compile C code for GOARCH.
+```
+In this case "target" is what Nixpkgs would call the hostPlatform, it's a mismatch in terminologies which creates confusion. (Note specifically that it's the target for "tools", i.e. the toolchain, and the go stdenv packages which come with it.)
