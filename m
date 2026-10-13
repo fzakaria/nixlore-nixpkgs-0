@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libimagequant: enable structuredAttrs
-Date: Tue, 13 Oct 2026 22:59:24 +0000
-Message-ID: <573817.closed.1791932364@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 22:59:26 +0000
+Message-ID: <573817.reopened.1791932366@nixpkgs.nixlore.dev>
 In-Reply-To: <573817@nixpkgs.nixlore.dev>
 References: <573817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
