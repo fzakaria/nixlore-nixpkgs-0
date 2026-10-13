@@ -1,27 +1,27 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] emacs: patch CVE-2026-108976
-Date: Tue, 13 Oct 2026 16:25:10 +0000
-Message-ID: <573455.c6150167025@nixpkgs.nixlore.dev>
-In-Reply-To: <573455@nixpkgs.nixlore.dev>
-References: <573455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: run tests without the network-access disable patch
+Date: Tue, 13 Oct 2026 16:26:21 +0000
+Message-ID: <573523.rc4261254917@nixpkgs.nixlore.dev>
+In-Reply-To: <573523.patch.4cdc4ddac303@nixpkgs.nixlore.dev>
+References: <573523@nixpkgs.nixlore.dev> <573523.patch.4cdc4ddac303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573455#issuecomment-6150167025
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573523#discussion_r4261254917
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `emacs` builds fine. Merging.
-> 
-> Thanks for the clarification.
-> 
-> > Possibly the doing of mergiraf in my setup.
-> 
-> This tool seems useful. I can confirm that git cherry-pick succeeds with this tool.
-> 
-> > a piece of silicon running linear algebra functions
-> 
-> non-linear functions, I think. :)
+> diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
+> @@ -49,6 +48,23 @@ stdenv.mkDerivation (finalAttrs: {
+>    ]
+>    ++ lib.optional stdenv.hostPlatform.isDarwin ./0002-Disable-segfaulting-test-on-Darwin.patch;
+>  
+> +  # gtest_add_tests registers every gtest case as its own ctest test, and a few
+> +  # test binaries bind a hardcoded port, so running those cases concurrently makes them fight over the port.
+> +  # Use a ctest resource lock per port to serialise only the affected binaries
+> +  postPatch = ''
 
-My perceptron is fine, thanks xD. But you are right, I wasn't aware of the necessity for non-linear algebra in LLMs. :pray: TIL.
+Would it make sense to upstream this?
+
+Appending to the CMakeLists.txt is fine IMO, but I wonder if a patch wouldn't be better since it would allow us to detect and remove it when upstream applied the change (*if* we upstream it).
