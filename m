@@ -1,80 +1,58 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tobychui zoraxy Path Exception Matcher authProviders.go handleBasicAuth improper authorization
-Date: Tue, 13 Oct 2026 16:55:43 +0000
-Message-ID: <573671@nixpkgs.nixlore.dev>
+Subject: Moonlight Qt: Remote heap buffer overflow in Moonlight Qt H.264 SPS fixup path via crafted seq_parameter_set_id
+Date: Tue, 13 Oct 2026 16:55:45 +0000
+Message-ID: <573672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573672
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3001)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3002)
 
-## [CVE-2026-108899](https://tracker.security.nixos.org/suggestions/by-id/51765) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-108899))
+## [CVE-2026-41210](https://tracker.security.nixos.org/suggestions/by-id/51768) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-41210))
 
-**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
-- CVSS version (CVSS): 4.0
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-**tobychui zoraxy Path Exception Matcher authProviders.go handleBasicAuth improper authorization**
-A flaw has been found in tobychui zoraxy up to 3.3.4. This impacts the function handleBasicAuth of the file mod/dynamicproxy/authProviders.go of the component Path Exception Matcher. This manipulation of the argument PathPrefix causes improper authorization. It is possible to initiate the attack remotely. The exploit has been published and may be used. Upgrading to version 3.3.5-rc1 will fix this issue. Patch name: 37cd0f27b17cd15cfa4af409bfec943146f5fdfe. Upgrading the affected component is advised.
+**Moonlight Qt: Remote heap buffer overflow in Moonlight Qt H.264 SPS fixup path via crafted seq_parameter_set_id**
+Moonlight Qt is a GameStream client for Windows, macOS, Linux, and Steam Link. In version 6.1.0 and earlier, after a victim initiates a streaming session to a malicious host, the host can send a crafted H.264 SPS NAL when Moonlight selects a decoder path that does not advertise CAPABILITY_REFERENCE_FRAME_INVALIDATION_AVC. The SPS fixup path in app/streaming/video/ffmpeg.cpp parses the server-provided data with h264bitstream, where attacker-controlled seq_parameter_set_id is used to index the 32-entry sps_table without validation. A value of 32 or greater causes an out-of-bounds write and remote heap corruption in the Moonlight client. The demonstrated impact is a reliable client crash, while code execution is not established. This issue is fixed in version 6.2.0.
 
 ### References
 
-- [VDB-416690 | tobychui zoraxy Path Exception Matcher authProviders.go handleBasicAuth improper authorization](https://vuldb.com/vuln/416690) (`vdb-entry`, `technical-description`)
-- [VDB-416690 | CTI Indicators (IOB, IOC, TTP, IOA)](https://vuldb.com/vuln/416690/cti) (`signature`, `permissions-required`)
-- [CVE-2026-108899 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-108899) (`third-party-advisory`)
-- [Submit #976047 | https://github.com/tobychui/ zoraxy <= 3.3.4 Improper Input Validation](https://vuldb.com/submit/976047) (`third-party-advisory`)
-- https://github.com/carfeii/oss/blob/main/zoraxy.md#finding-1-path-exception-rules-for-basic-auth-zorxauth-and-captcha-match-on-raw-string-prefix-not-a-path-boundary (`exploit`)
-- https://github.com/tobychui/zoraxy/pull/1291 (`issue-tracking`, `patch`)
-- https://github.com/tobychui/zoraxy/commit/37cd0f27b17cd15cfa4af409bfec943146f5fdfe (`patch`)
-- https://github.com/tobychui/zoraxy/releases/tag/v3.3.5-rc1 (`patch`)
-- https://github.com/tobychui/zoraxy/ (`product`)
+- [https://github.com/moonlight-stream/moonlight-qt/security/advisories/GHSA-5rvh-v25g-vrgv](https://github.com/moonlight-stream/moonlight-qt/security/advisories/GHSA-5rvh-v25g-vrgv) (`x_refsource_CONFIRM`)
+- [https://github.com/moonlight-stream/moonlight-qt/commit/3e24a7a1a5369163482ce5a76d5232536e03c53f](https://github.com/moonlight-stream/moonlight-qt/commit/3e24a7a1a5369163482ce5a76d5232536e03c53f) (`x_refsource_MISC`)
+- [https://github.com/moonlight-stream/moonlight-qt/commit/b7adc70ea474f7448c6185081ad9fc87b0b47cf0](https://github.com/moonlight-stream/moonlight-qt/commit/b7adc70ea474f7448c6185081ad9fc87b0b47cf0) (`x_refsource_MISC`)
+- [https://github.com/moonlight-stream/moonlight-qt/releases/tag/v6.2.0](https://github.com/moonlight-stream/moonlight-qt/releases/tag/v6.2.0) (`x_refsource_MISC`)
 
 ## Affected packages
 
-- `zoraxy` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+zoraxy+in%3Atitle+-%3E+in%3Atitle))
-  - 3.3.1@master
-  - 3.1.9@release-25.05
-  - 3.2.5r2@release-25.11
-  - 3.3.1@release-26.05
+- `moonlight-qt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+moonlight-qt+in%3Atitle+-%3E+in%3Atitle))
+  - 6.1.0@master
+  - 6.1.0@release-25.11
+  - 6.1.0@release-26.05
 
 ## Affected package maintainers
 
-@luftmensch-luftmensch
+@azuwis, @zmitchell
 
 # Next steps
 
@@ -82,4 +60,4 @@ A flaw has been found in tobychui zoraxy up to 3.3.4. This impacts the function 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573671
+GitHub: https://github.com/NixOS/nixpkgs/issues/573672
