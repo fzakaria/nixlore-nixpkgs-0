@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inotify-tools: 4.25.9.0 -> 4.26.270
-Date: Tue, 13 Oct 2026 20:26:55 +0000
-Message-ID: <573758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inotify-tools: 4.25.9.0 -> 4.26.270
+Date: Tue, 13 Oct 2026 20:26:56 +0000
+Message-ID: <573758.patch.f7fd92f68d63@nixpkgs.nixlore.dev>
+In-Reply-To: <573758@nixpkgs.nixlore.dev>
+References: <573758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573758/commits/f7fd92f68d63240814e010b155defeee7708b6d9
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/inotify-tools/inotify-tools/releases/tag/4.26.270
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Peder Bergebakken Sundt <pbsds@hotmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573758
-base-commit: f90fe9c8e5f774238c31a0241d3b2d84273e9d76
+ pkgs/by-name/in/inotify-tools/package.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/in/inotify-tools/package.nix b/pkgs/by-name/in/inotify-tools/package.nix
+index 2a574a789d8e..35b3e3f2ee52 100644
+--- a/pkgs/by-name/in/inotify-tools/package.nix
++++ b/pkgs/by-name/in/inotify-tools/package.nix
+@@ -1,28 +1,22 @@
+ {
+   lib,
+-  stdenv,
+-  autoreconfHook,
++  rustPlatform,
+   fetchFromGitHub,
+   nix-update-script,
+-  fanotifySupport ? true,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "inotify-tools";
+-  version = "4.25.9.0";
++  version = "4.26.270";
+ 
+   src = fetchFromGitHub {
+     repo = "inotify-tools";
+     owner = "inotify-tools";
+     rev = finalAttrs.version;
+-    hash = "sha256-u7bnFmSEXNGVZTJ71kOTscQLymbjJblJCIY9Uj7/3mM=";
++    hash = "sha256-89EMtoJgfL7mzTXs5G5u5dZ4wrFK3MyIQaI9gI8eUgU=";
+   };
+ 
+-  configureFlags = [
+-    (lib.enableFeature fanotifySupport "fanotify")
+-  ];
+-
+-  nativeBuildInputs = [ autoreconfHook ];
++  cargoHash = "sha256-KPbnEx2QmHBHMpwrT6MJkjfKldWqEEfiLDiHlbiGMD4=";
+ 
+   passthru = {
+     updateScript = nix-update-script { };
