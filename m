@@ -1,17 +1,17 @@
-From: "adam-tj" <adam-tj@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam-art-manager: 3.19.2 -> 3.23.0
-Date: Tue, 13 Oct 2026 22:09:33 +0000
-Message-ID: <572844.r5510609967@nixpkgs.nixlore.dev>
-In-Reply-To: <572844@nixpkgs.nixlore.dev>
-References: <572844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] groestlcoin: fix build with boost 1.91
+Date: Tue, 13 Oct 2026 22:15:05 +0000
+Message-ID: <572971.c6156342549@nixpkgs.nixlore.dev>
+In-Reply-To: <572971@nixpkgs.nixlore.dev>
+References: <572971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572844#pullrequestreview-5510609967
-X-GitHub-Login: adam-tj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572971#issuecomment-6156342549
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@gruve-p maybe my comment is not clear enough. If I update; the "upstreamed"-patch has to be applied, never the less.
 
-Reviewed-by: adam-tj <adam-tj@users.noreply.github.com>
+I will push the bump, see for yourself. I wanted to make only small changes.
