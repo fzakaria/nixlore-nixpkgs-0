@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-cl: avoid empty path segments in prefixed env variables
-Date: Tue, 13 Oct 2026 14:04:36 +0000
-Message-ID: <545580.c6147368863@nixpkgs.nixlore.dev>
-In-Reply-To: <545580@nixpkgs.nixlore.dev>
-References: <545580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-with-addons: avoid empty path segment in `LD_LIBRARY_PATH`
+Date: Tue, 13 Oct 2026 14:04:40 +0000
+Message-ID: <545592.c6147370177@nixpkgs.nixlore.dev>
+In-Reply-To: <545592@nixpkgs.nixlore.dev>
+References: <545592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545580#issuecomment-6147368863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545592#issuecomment-6147370177
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
