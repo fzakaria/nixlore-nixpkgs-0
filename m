@@ -1,15 +1,15 @@
 From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gnome-themes-extra: disable the GTK2 engine
-Date: Tue, 13 Oct 2026 01:34:16 +0000
-Message-ID: <568480.c6136148282@nixpkgs.nixlore.dev>
-In-Reply-To: <568480@nixpkgs.nixlore.dev>
-References: <568480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zuki-themes: reinit at 4.0-unstable-2026-10-01
+Date: Tue, 13 Oct 2026 01:51:59 +0000
+Message-ID: <568463.c6136337904@nixpkgs.nixlore.dev>
+In-Reply-To: <568463@nixpkgs.nixlore.dev>
+References: <568463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568480#issuecomment-6136148282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568463#issuecomment-6136337904
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Would you mind merging this?
+Rebased onto master to fix the `aliases.nix` conflict, a new alias had landed next to the one this removes. The expression itself is unchanged.
