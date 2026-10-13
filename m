@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] netbsd: Upgrade to 11, and switch to GCC NG
-Date: Tue, 13 Oct 2026 20:44:02 +0000
-Message-ID: <573715.merged.1791924242@nixpkgs.nixlore.dev>
-In-Reply-To: <573715@nixpkgs.nixlore.dev>
-References: <573715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-powerline: 1.32.1 -> 1.32.3
+Date: Tue, 13 Oct 2026 20:44:26 +0000
+Message-ID: <573692.merged.1791924266@nixpkgs.nixlore.dev>
+In-Reply-To: <573692@nixpkgs.nixlore.dev>
+References: <573692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573715
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573692
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a870c0a31ac75bddb5a19853f6f8099a82241678.
+Merged into master as ed047f3a1e0ba27acf8c101eff020bfc24b0b367.
