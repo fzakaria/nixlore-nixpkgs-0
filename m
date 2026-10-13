@@ -1,44 +1,47 @@
-From: "74k1" <git.t@betsumei.com>
+From: "womeier" <womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] waytator: add wl-clipboard as runtime dependency
-Date: Tue, 13 Oct 2026 11:04:19 +0000
-Message-ID: <573560.patch.3c9a726eb832@nixpkgs.nixlore.dev>
-In-Reply-To: <573560@nixpkgs.nixlore.dev>
-References: <573560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocqPackages.CertiRocq fix dependency
+Date: Tue, 13 Oct 2026 11:09:33 +0000
+Message-ID: <573561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573560/commits/3c9a726eb8324dc37bcfebb7fdae6c7efdb53d78
-X-GitHub-Login: 74k1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573561
+X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waytator/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/wa/waytator/package.nix b/pkgs/by-name/wa/waytator/package.nix
-index c5d0de462f26..c394d80da3e0 100644
---- a/pkgs/by-name/wa/waytator/package.nix
-+++ b/pkgs/by-name/wa/waytator/package.nix
-@@ -8,6 +8,7 @@
-   pkg-config,
-   libadwaita,
-   makeWrapper,
-+  wl-clipboard,
-   fetchFromGitHub,
- }:
- stdenv.mkDerivation (finalAttrs: {
-@@ -38,7 +39,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postFixup = ''
-     wrapProgram $out/bin/waytator \
--      --prefix PATH : ${lib.makeBinPath [ tesseract ]}
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          tesseract
-+          wl-clipboard
-+        ]
-+      }
-   '';
- 
-   mesonBuildType = "release";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573561
+base-commit: 22579286c995d89feb17f46089dc7e67573e7123
