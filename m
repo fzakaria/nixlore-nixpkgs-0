@@ -1,243 +1,483 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/54] swiftPackages: exclude the REPL from toolchain builds
-Date: Tue, 13 Oct 2026 03:49:52 +0000
-Message-ID: <573476.patch.a37006ae2228@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/54] swiftPackages.llvmPackages.lldb: only carry patches for latest release
+Date: Tue, 13 Oct 2026 03:49:53 +0000
+Message-ID: <573476.patch.8e5cd9d47e26@nixpkgs.nixlore.dev>
 In-Reply-To: <573476@nixpkgs.nixlore.dev>
 References: <573476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573476/commits/a37006ae2228537352020c93bd551531fa567b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573476/commits/8e5cd9d47e26ee94b24a7be9cd1fa172eefef804
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While including the REPL is harmless, it’s not needed in toolchain
-builds. Disabling also allows us to avoid building LLDB for the
-bootstrap toolchain’s LLVM, which will allow simplifying its patches.
+Because LLDB is not built as part of the bootstrap toolchain, carrying
+patches for it is unnecessary.
 ---
- .../compilers/swift/by-name/sw/swift-asn1/package.nix     | 8 +++++++-
- .../compilers/swift/by-name/sw/swift-build/package.nix    | 6 +++++-
- .../swift/by-name/sw/swift-certificates/package.nix       | 8 +++++++-
- .../compilers/swift/by-name/sw/swift-crypto/package.nix   | 6 +++++-
- .../compilers/swift/by-name/sw/swift-syntax/package.nix   | 6 +++++-
- .../compilers/swift/by-name/sw/swift-system/package.nix   | 8 +++++++-
- .../compilers/swift/by-name/sw/swift-testing/package.nix  | 5 ++++-
- .../swift/by-name/sw/swift-tools-protocols/package.nix    | 6 +++++-
- .../compilers/swift/by-name/sw/swiftpm/package.nix        | 6 +++++-
- 9 files changed, 50 insertions(+), 9 deletions(-)
+ .../swift/by-name/ll/llvmPackages/package.nix |  4 +-
+ .../0002-Link-lldb-server-to-swiftCore.patch  | 28 ------
+ ...follow-symlinks-when-finding-liblldb.patch | 92 -------------------
+ .../0002-Link-lldb-server-to-swiftCore.patch  | 28 ------
+ ...follow-symlinks-when-finding-liblldb.patch | 91 ------------------
+ ...B-executable-path-to-find-the-stdlib.patch | 33 -------
+ .../0002-Link-lldb-server-to-swiftCore.patch  | 28 ++++++
+ ...follow-symlinks-when-finding-liblldb.patch | 91 ++++++++++++++++++
+ 8 files changed, 121 insertions(+), 274 deletions(-)
+ delete mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0002-Link-lldb-server-to-swiftCore.patch
+ delete mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
+ delete mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0002-Link-lldb-server-to-swiftCore.patch
+ delete mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
+ delete mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0004-Use-the-LLDB-executable-path-to-find-the-stdlib.patch
+ create mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0002-Link-lldb-server-to-swiftCore.patch
+ create mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-asn1/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-asn1/package.nix
-index eddec9f79f3c..73373ecd3999 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-asn1/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-asn1/package.nix
-@@ -8,6 +8,12 @@
-   swift,
- }:
- 
-+let
-+  swift' = swift.override {
-+    enableRepl = false;
-+  };
-+in
+diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix
+index 1690c7846acd..d3f633ac7222 100644
+--- a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix
++++ b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix
+@@ -163,9 +163,9 @@ let
+                   # consists of only one path (and is not a list). It needs to point to the stdlib.
+                   ./patches/lldb/0001-Set-stdlib-path-on-Linux.patch
+                   # Otherwise, linking `lldb-server` fails with a missing symbol error on Linux.
+-                  ./patches/${lib.versions.major final.release_version}/lldb/0002-Link-lldb-server-to-swiftCore.patch
++                  ./patches/lldb/0002-Link-lldb-server-to-swiftCore.patch
+                   # Don’t resolve the liblldb symlink to help it find the Swift toolchain that it’s linked into.
+-                  ./patches/${lib.versions.major final.release_version}/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
++                  ./patches/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
+                   # Darwin needs to find the path to LLDB via the main executable because dyld always resolves symlinks
+                   # when loading dylibs from disk.
+                   ./patches/lldb/0004-Use-the-LLDB-executable-path-to-find-the-stdlib.patch
+diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0002-Link-lldb-server-to-swiftCore.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0002-Link-lldb-server-to-swiftCore.patch
+deleted file mode 100644
+index a058fb4b327e..000000000000
+--- a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0002-Link-lldb-server-to-swiftCore.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Randy Eckenrode <randy@largeandhighquality.com>
+-Date: Wed, 22 Jul 2026 21:02:05 -0400
+-Subject: [PATCH 2/4] Link lldb-server to swiftCore
+-
+-Fixes a missing symbol error when linking lldb-server on Linux:
+-
+-    ld.bfd: <swift^compilerLibs>/lib/libswiftASTGen.a(LexicalLookup.swift.o): undefined reference to symbol '$ss10SetAlgebraP9formUnionyyxnFTq'
+-    ld.bfd: <stdlib>/lib/libswiftCore.so: error adding symbols: DSO missing from command line
+----
+- tools/lldb-server/CMakeLists.txt | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/tools/lldb-server/CMakeLists.txt b/tools/lldb-server/CMakeLists.txt
+-index 4ac3fddf2b53..6c2603626e44 100644
+---- a/tools/lldb-server/CMakeLists.txt
+-+++ b/tools/lldb-server/CMakeLists.txt
+-@@ -55,6 +55,7 @@ add_lldb_tool(lldb-server
+-       lldbPluginInstructionMIPS64
+-       lldbPluginInstructionRISCV
+-       ${LLDB_SYSTEM_LIBS}
+-+      swiftCore
+- 
+-     LINK_COMPONENTS
+-       Option
+--- 
+-2.54.0
+-
+diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
+deleted file mode 100644
+index 2bd1bb7172af..000000000000
+--- a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
++++ /dev/null
+@@ -1,92 +0,0 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Randy Eckenrode <randy@largeandhighquality.com>
+-Date: Wed, 5 Aug 2026 07:36:33 -0400
+-Subject: [PATCH 3/4] =?UTF-8?q?Don=E2=80=99t=20follow=20symlinks=20when=20?=
+- =?UTF-8?q?finding=20liblldb?=
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-Various dependencies are symlinked together into the Swift toolchain in
+-Nixpkgs. If LLDB resolves the location of liblldb, it will always find
+-it in the LLDB derivation’s output, which prevents finding the Swift
+-toolchain when running the Swift REPL.
+----
+- include/lldb/Host/Host.h            | 2 +-
+- source/Host/common/Host.cpp         | 6 ++++--
+- source/Host/common/HostInfoBase.cpp | 6 +++++-
+- source/Host/windows/Host.cpp        | 2 +-
+- 4 files changed, 11 insertions(+), 5 deletions(-)
+-
+-diff --git a/include/lldb/Host/Host.h b/include/lldb/Host/Host.h
+-index 23d5383163ff..4a17900be75d 100644
+---- a/include/lldb/Host/Host.h
+-+++ b/include/lldb/Host/Host.h
+-@@ -120,7 +120,7 @@ public:
+-   ///     \b A file spec with the module that contains \a host_addr,
+-   ///     which may be invalid if \a host_addr doesn't fall into
+-   ///     any valid module address range.
+--  static FileSpec GetModuleFileSpecForHostAddress(const void *host_addr);
+-+  static FileSpec GetModuleFileSpecForHostAddress(const void *host_addr, bool resolvePath = true);
+- 
+-   /// If you have an executable that is in a bundle and want to get back to
+-   /// the bundle directory from the path itself, this function will change a
+-diff --git a/source/Host/common/Host.cpp b/source/Host/common/Host.cpp
+-index 04380c6255f1..2510f2d7b54e 100644
+---- a/source/Host/common/Host.cpp
+-+++ b/source/Host/common/Host.cpp
+-@@ -344,14 +344,16 @@ bool Host::ResolveExecutableInBundle(FileSpec &file) { return false; }
+- 
+- #ifndef _WIN32
+- 
+--FileSpec Host::GetModuleFileSpecForHostAddress(const void *host_addr) {
+-+FileSpec Host::GetModuleFileSpecForHostAddress(const void *host_addr, bool resolvePath) {
+-   FileSpec module_filespec;
+- #if !defined(__ANDROID__)
+-   Dl_info info;
+-   if (::dladdr(host_addr, &info)) {
+-     if (info.dli_fname) {
+-       module_filespec.SetFile(info.dli_fname, FileSpec::Style::native);
+--      FileSystem::Instance().Resolve(module_filespec);
+-+      if (resolvePath) {
+-+        FileSystem::Instance().Resolve(module_filespec);
+-+      }
+-     }
+-   }
+- #endif
+-diff --git a/source/Host/common/HostInfoBase.cpp b/source/Host/common/HostInfoBase.cpp
+-index 5c44c2f38b28..cb10bded1470 100644
+---- a/source/Host/common/HostInfoBase.cpp
+-+++ b/source/Host/common/HostInfoBase.cpp
+-@@ -249,10 +249,14 @@ bool HostInfoBase::ComputeSharedLibraryDirectory(FileSpec &file_spec) {
+-   // On other posix systems, we will get .../lib(64|32)?/liblldb.so.
+- 
+-   FileSpec lldb_file_spec(Host::GetModuleFileSpecForHostAddress(
+--      reinterpret_cast<void *>(HostInfoBase::ComputeSharedLibraryDirectory)));
+-+      reinterpret_cast<void *>(HostInfoBase::ComputeSharedLibraryDirectory), /* resolvePath */ false));
+- 
+-+// If g_shlib_dir_helper is set on Linux, it will resolve the symlink, which we don’t want.
+-+// Getting the shared library where it is saves ~280 MiB of toolchain closure size.
+-+#ifdef _WIN32
+-   if (g_shlib_dir_helper)
+-     g_shlib_dir_helper(lldb_file_spec);
+-+#endif
+- 
+-   // Remove the filename so that this FileSpec only represents the directory.
+-   file_spec.SetDirectory(lldb_file_spec.GetDirectory());
+-diff --git a/source/Host/windows/Host.cpp b/source/Host/windows/Host.cpp
+-index e8973a3fb937..5955cf742059 100644
+---- a/source/Host/windows/Host.cpp
+-+++ b/source/Host/windows/Host.cpp
+-@@ -113,7 +113,7 @@ void Host::Kill(lldb::pid_t pid, int signo) {
+- 
+- const char *Host::GetSignalAsCString(int signo) { return NULL; }
+- 
+--FileSpec Host::GetModuleFileSpecForHostAddress(const void *host_addr) {
+-+FileSpec Host::GetModuleFileSpecForHostAddress(const void *host_addr, bool resolvePath) {
+-   FileSpec module_filespec;
+- 
+-   HMODULE hmodule = NULL;
+--- 
+-2.54.0
+-
+diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0002-Link-lldb-server-to-swiftCore.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0002-Link-lldb-server-to-swiftCore.patch
+deleted file mode 100644
+index c3f28dc62cf2..000000000000
+--- a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0002-Link-lldb-server-to-swiftCore.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Randy Eckenrode <randy@largeandhighquality.com>
+-Date: Wed, 22 Jul 2026 21:02:05 -0400
+-Subject: [PATCH 2/5] Link lldb-server to swiftCore
+-
+-Fixes a missing symbol error when linking lldb-server on Linux:
+-
+-    ld.bfd: <swift^compilerLibs>/lib/libswiftASTGen.a(LexicalLookup.swift.o): undefined reference to symbol '$ss10SetAlgebraP9formUnionyyxnFTq'
+-    ld.bfd: <stdlib>/lib/libswiftCore.so: error adding symbols: DSO missing from command line
+----
+- tools/lldb-server/CMakeLists.txt | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/tools/lldb-server/CMakeLists.txt b/tools/lldb-server/CMakeLists.txt
+-index 37476470daf9..d703ec736930 100644
+---- a/tools/lldb-server/CMakeLists.txt
+-+++ b/tools/lldb-server/CMakeLists.txt
+-@@ -63,6 +63,7 @@ add_lldb_tool(lldb-server
+-       lldbPluginInstructionMIPS64
+-       lldbPluginInstructionRISCV
+-       ${LLDB_SYSTEM_LIBS}
+-+      swiftCore
+- )
+- 
+- add_dependencies(lldb-server
+--- 
+-2.54.0
+-
+diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
+deleted file mode 100644
+index bb09f8b714d4..000000000000
+--- a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
++++ /dev/null
+@@ -1,91 +0,0 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Randy Eckenrode <randy@largeandhighquality.com>
+-Date: Wed, 5 Aug 2026 07:36:33 -0400
+-Subject: [PATCH 3/5] =?UTF-8?q?Don=E2=80=99t=20follow=20symlinks=20when=20?=
+- =?UTF-8?q?finding=20liblldb?=
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-Various dependencies are symlinked together into the Swift toolchain in
+-Nixpkgs. If LLDB resolves the location of liblldb, it will always find
+-it in the LLDB derivation’s output, which prevents finding the Swift
+-toolchain when running the Swift REPL.
+----
+- include/lldb/Host/Host.h            | 2 +-
+- source/Host/common/Host.cpp         | 6 ++++--
+- source/Host/common/HostInfoBase.cpp | 6 +++++-
+- source/Host/windows/Host.cpp        | 2 +-
+- 4 files changed, 11 insertions(+), 5 deletions(-)
+-
+-diff --git a/include/lldb/Host/Host.h b/include/lldb/Host/Host.h
+-index 4e19d15b0674..60ff13617e0f 100644
+---- a/include/lldb/Host/Host.h
+-+++ b/include/lldb/Host/Host.h
+-@@ -139,7 +139,7 @@ public:
+-   ///     \b A file spec with the module that contains \a host_addr,
+-   ///     which may be invalid if \a host_addr doesn't fall into
+-   ///     any valid module address range.
+--  static FileSpec GetModuleFileSpecForHostAddress(const void *host_addr);
+-+  static FileSpec GetModuleFileSpecForHostAddress(const void *host_addr, bool resolvePath = true);
+- 
+-   /// If you have an executable that is in a bundle and want to get back to
+-   /// the bundle directory from the path itself, this function will change a
+-diff --git a/source/Host/common/Host.cpp b/source/Host/common/Host.cpp
+-index 5992b54318f7..ef2f0d994b7a 100644
+---- a/source/Host/common/Host.cpp
+-+++ b/source/Host/common/Host.cpp
+-@@ -343,13 +343,15 @@ bool Host::ResolveExecutableInBundle(FileSpec &file) { return false; }
+- 
+- #ifndef _WIN32
+- 
+--FileSpec Host::GetModuleFileSpecForHostAddress(const void *host_addr) {
+-+FileSpec Host::GetModuleFileSpecForHostAddress(const void *host_addr, bool resolvePath) {
+-   FileSpec module_filespec;
+-   Dl_info info;
+-   if (::dladdr(host_addr, &info)) {
+-     if (info.dli_fname) {
+-       module_filespec.SetFile(info.dli_fname, FileSpec::Style::native);
+--      FileSystem::Instance().Resolve(module_filespec);
+-+      if (resolvePath) {
+-+        FileSystem::Instance().Resolve(module_filespec);
+-+      }
+-     }
+-   }
+-   return module_filespec;
+-diff --git a/source/Host/common/HostInfoBase.cpp b/source/Host/common/HostInfoBase.cpp
+-index 89dfe4a9e9ba..fc1e9926717e 100644
+---- a/source/Host/common/HostInfoBase.cpp
+-+++ b/source/Host/common/HostInfoBase.cpp
+-@@ -251,10 +251,14 @@ bool HostInfoBase::ComputeSharedLibraryDirectory(FileSpec &file_spec) {
+-   // On other posix systems, we will get .../lib(64|32)?/liblldb.so.
+- 
+-   FileSpec lldb_file_spec(Host::GetModuleFileSpecForHostAddress(
+--      reinterpret_cast<void *>(HostInfoBase::ComputeSharedLibraryDirectory)));
+-+      reinterpret_cast<void *>(HostInfoBase::ComputeSharedLibraryDirectory), /* resolvePath */ false));
+- 
+-+// If g_shlib_dir_helper is set on Linux, it will resolve the symlink, which we don’t want.
+-+// Getting the shared library where it is saves ~280 MiB of toolchain closure size.
+-+#ifdef _WIN32
+-   if (g_shlib_dir_helper)
+-     g_shlib_dir_helper(lldb_file_spec);
+-+#endif
+- 
+-   // Remove the filename so that this FileSpec only represents the directory.
+-   file_spec.SetDirectory(lldb_file_spec.GetDirectory());
+-diff --git a/source/Host/windows/Host.cpp b/source/Host/windows/Host.cpp
+-index a7369e7eade3..455514366380 100644
+---- a/source/Host/windows/Host.cpp
+-+++ b/source/Host/windows/Host.cpp
+-@@ -110,7 +110,7 @@ void Host::Kill(lldb::pid_t pid, int signo) {
+- 
+- const char *Host::GetSignalAsCString(int signo) { return NULL; }
+- 
+--FileSpec Host::GetModuleFileSpecForHostAddress(const void *host_addr) {
+-+FileSpec Host::GetModuleFileSpecForHostAddress(const void *host_addr, bool resolvePath) {
+-   FileSpec module_filespec;
+- 
+-   HMODULE hmodule = NULL;
+--- 
+-2.54.0
+-
+diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0004-Use-the-LLDB-executable-path-to-find-the-stdlib.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0004-Use-the-LLDB-executable-path-to-find-the-stdlib.patch
+deleted file mode 100644
+index c80b9baf31f7..000000000000
+--- a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0004-Use-the-LLDB-executable-path-to-find-the-stdlib.patch
++++ /dev/null
+@@ -1,33 +0,0 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Randy Eckenrode <randy@largeandhighquality.com>
+-Date: Sat, 5 Sep 2026 08:24:48 -0400
+-Subject: [PATCH 4/5] Use the LLDB executable path to find the stdlib
+-
+-dyld always resolves symlinks when loading an image, which prevents
+-`GetModuleFileSpecForHostAddress` from returning the unresolved path to
+-`liblldb.dylib`. We could break the symlink by copying the dylib, but
+-that would make the closure much larger. Fortunately, we can use the
+-path of the LLDB executable, which will need to be copied into the
+-toolchain anyway for other reasons.
+----
+- source/Host/macosx/objcxx/HostInfoMacOSXSwift.cpp | 4 ++--
+- 1 file changed, 2 insertions(+), 2 deletions(-)
+-
+-diff --git a/source/Host/macosx/objcxx/HostInfoMacOSXSwift.cpp b/source/Host/macosx/objcxx/HostInfoMacOSXSwift.cpp
+-index 243ca53aa080..080bc9c49d7a 100644
+---- a/source/Host/macosx/objcxx/HostInfoMacOSXSwift.cpp
+-+++ b/source/Host/macosx/objcxx/HostInfoMacOSXSwift.cpp
+-@@ -79,8 +79,8 @@ FileSpec HostInfoMacOSX::GetSwiftResourceDir() {
+-   static std::once_flag g_once_flag;
+-   static FileSpec g_swift_resource_dir;
+-   std::call_once(g_once_flag, []() {
+--    FileSpec lldb_file_spec = HostInfo::GetShlibDir();
+--    ComputeSwiftResourceDirectory(lldb_file_spec, g_swift_resource_dir, true);
+-+    auto exe_path = HostInfoMacOSX::GetProgramFileSpec().CopyByRemovingLastPathComponent();
+-+    ComputeSwiftResourceDirectory(exe_path, g_swift_resource_dir, true);
+-     Log *log = GetLog(LLDBLog::Host);
+-     LLDB_LOG(log, "swift dir -> '{0}'", g_swift_resource_dir);
+-   });
+--- 
+-2.54.0
+-
+diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0002-Link-lldb-server-to-swiftCore.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0002-Link-lldb-server-to-swiftCore.patch
+new file mode 100644
+index 000000000000..c3f28dc62cf2
+--- /dev/null
++++ b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0002-Link-lldb-server-to-swiftCore.patch
+@@ -0,0 +1,28 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Randy Eckenrode <randy@largeandhighquality.com>
++Date: Wed, 22 Jul 2026 21:02:05 -0400
++Subject: [PATCH 2/5] Link lldb-server to swiftCore
 +
- # Swift-ASN1 is a dependency of SwiftPM. It must be built with CMake to avoid dependency cycles.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "swift-asn1";
-@@ -42,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     ninja
--    swift
-+    swift'
-   ];
- 
-   postInstall = ''
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
-index fc8f658dbf12..3f29008aa839 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
-@@ -29,6 +29,10 @@
- 
- let
-   swiftPlatform = stdenv.hostPlatform.swift.platform;
++Fixes a missing symbol error when linking lldb-server on Linux:
 +
-+  swift' = swift.override {
-+    enableRepl = false;
-+  };
- in
- 
- # Swift Build is a dependency of SwiftPM. It must be built with CMake to avoid dependency cycles.
-@@ -100,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     ninja
--    swift
-+    swift'
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-certificates/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-certificates/package.nix
-index 7ea70f784983..4343503f21b6 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-certificates/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-certificates/package.nix
-@@ -10,6 +10,12 @@
-   swift-crypto,
- }:
- 
-+let
-+  swift' = swift.override {
-+    enableRepl = false;
-+  };
-+in
++    ld.bfd: <swift^compilerLibs>/lib/libswiftASTGen.a(LexicalLookup.swift.o): undefined reference to symbol '$ss10SetAlgebraP9formUnionyyxnFTq'
++    ld.bfd: <stdlib>/lib/libswiftCore.so: error adding symbols: DSO missing from command line
++---
++ tools/lldb-server/CMakeLists.txt | 1 +
++ 1 file changed, 1 insertion(+)
 +
- stdenv.mkDerivation (finalAttrs: {
-   pname = "swift-certificates";
-   version = "1.19.4";
-@@ -44,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     ninja
--    swift
-+    swift'
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-crypto/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-crypto/package.nix
-index 40478e348535..28fb2e0a28db 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-crypto/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-crypto/package.nix
-@@ -11,6 +11,10 @@
- 
- let
-   swiftPlatform = stdenv.hostPlatform.swift.platform;
++diff --git a/tools/lldb-server/CMakeLists.txt b/tools/lldb-server/CMakeLists.txt
++index 37476470daf9..d703ec736930 100644
++--- a/tools/lldb-server/CMakeLists.txt
+++++ b/tools/lldb-server/CMakeLists.txt
++@@ -63,6 +63,7 @@ add_lldb_tool(lldb-server
++       lldbPluginInstructionMIPS64
++       lldbPluginInstructionRISCV
++       ${LLDB_SYSTEM_LIBS}
+++      swiftCore
++ )
++ 
++ add_dependencies(lldb-server
++-- 
++2.54.0
 +
-+  swift' = swift.override {
-+    enableRepl = false;
-+  };
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -55,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     ninja
--    swift
-+    swift'
-   ];
- 
-   buildInputs = [ (lib.getInclude swift-asn1) ];
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix
-index 46bb7cbd06eb..977284fcd748 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix
-@@ -30,6 +30,10 @@ let
-     "SwiftSyntaxMacros"
-   ]
-   ++ lib.optionals (lib.versionAtLeast swift_release "6.3") [ "SwiftRefactor" ];
+diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
+new file mode 100644
+index 000000000000..bb09f8b714d4
+--- /dev/null
++++ b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
+@@ -0,0 +1,91 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Randy Eckenrode <randy@largeandhighquality.com>
++Date: Wed, 5 Aug 2026 07:36:33 -0400
++Subject: [PATCH 3/5] =?UTF-8?q?Don=E2=80=99t=20follow=20symlinks=20when=20?=
++ =?UTF-8?q?finding=20liblldb?=
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
 +
-+  swift' = swift.override {
-+    enableRepl = false;
-+  };
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -59,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = lib.optionals (!useToolchainLibraries) [
-     cmake
-     ninja
--    swift
-+    swift'
-   ];
- 
-   dontConfigure = useToolchainLibraries;
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-system/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-system/package.nix
-index 86b008c41746..b050bd716a9a 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-system/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-system/package.nix
-@@ -8,6 +8,12 @@
-   swift,
- }:
- 
-+let
-+  swift' = swift.override {
-+    enableRepl = false;
-+  };
-+in
++Various dependencies are symlinked together into the Swift toolchain in
++Nixpkgs. If LLDB resolves the location of liblldb, it will always find
++it in the LLDB derivation’s output, which prevents finding the Swift
++toolchain when running the Swift REPL.
++---
++ include/lldb/Host/Host.h            | 2 +-
++ source/Host/common/Host.cpp         | 6 ++++--
++ source/Host/common/HostInfoBase.cpp | 6 +++++-
++ source/Host/windows/Host.cpp        | 2 +-
++ 4 files changed, 11 insertions(+), 5 deletions(-)
 +
- stdenv.mkDerivation (finalAttrs: {
-   pname = "swift-system";
-   version = "1.8.1";
-@@ -36,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     ninja
--    swift
-+    swift'
-   ];
- 
-   postInstall = ''
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-testing/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-testing/package.nix
-index 8b52585f905c..a78c960c8ce2 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-testing/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-testing/package.nix
-@@ -16,7 +16,10 @@ let
- 
-   # Can’t use `swift-minimal`. Swift Testing fails to build using the classic Swift frontend.
-   # It requires the new Swift compiler driver.
--  swift' = swift.override { swift-testing = null; };
-+  swift' = swift.override {
-+    swift-testing = null;
-+    enableRepl = false;
-+  };
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-tools-protocols/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-tools-protocols/package.nix
-index 29848cc8ba47..9d0d2b5efb2e 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-tools-protocols/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-tools-protocols/package.nix
-@@ -12,6 +12,10 @@
- 
- let
-   swiftPlatform = stdenv.hostPlatform.swift.platform;
++diff --git a/include/lldb/Host/Host.h b/include/lldb/Host/Host.h
++index 4e19d15b0674..60ff13617e0f 100644
++--- a/include/lldb/Host/Host.h
+++++ b/include/lldb/Host/Host.h
++@@ -139,7 +139,7 @@ public:
++   ///     \b A file spec with the module that contains \a host_addr,
++   ///     which may be invalid if \a host_addr doesn't fall into
++   ///     any valid module address range.
++-  static FileSpec GetModuleFileSpecForHostAddress(const void *host_addr);
+++  static FileSpec GetModuleFileSpecForHostAddress(const void *host_addr, bool resolvePath = true);
++ 
++   /// If you have an executable that is in a bundle and want to get back to
++   /// the bundle directory from the path itself, this function will change a
++diff --git a/source/Host/common/Host.cpp b/source/Host/common/Host.cpp
++index 5992b54318f7..ef2f0d994b7a 100644
++--- a/source/Host/common/Host.cpp
+++++ b/source/Host/common/Host.cpp
++@@ -343,13 +343,15 @@ bool Host::ResolveExecutableInBundle(FileSpec &file) { return false; }
++ 
++ #ifndef _WIN32
++ 
++-FileSpec Host::GetModuleFileSpecForHostAddress(const void *host_addr) {
+++FileSpec Host::GetModuleFileSpecForHostAddress(const void *host_addr, bool resolvePath) {
++   FileSpec module_filespec;
++   Dl_info info;
++   if (::dladdr(host_addr, &info)) {
++     if (info.dli_fname) {
++       module_filespec.SetFile(info.dli_fname, FileSpec::Style::native);
++-      FileSystem::Instance().Resolve(module_filespec);
+++      if (resolvePath) {
+++        FileSystem::Instance().Resolve(module_filespec);
+++      }
++     }
++   }
++   return module_filespec;
++diff --git a/source/Host/common/HostInfoBase.cpp b/source/Host/common/HostInfoBase.cpp
++index 89dfe4a9e9ba..fc1e9926717e 100644
++--- a/source/Host/common/HostInfoBase.cpp
+++++ b/source/Host/common/HostInfoBase.cpp
++@@ -251,10 +251,14 @@ bool HostInfoBase::ComputeSharedLibraryDirectory(FileSpec &file_spec) {
++   // On other posix systems, we will get .../lib(64|32)?/liblldb.so.
++ 
++   FileSpec lldb_file_spec(Host::GetModuleFileSpecForHostAddress(
++-      reinterpret_cast<void *>(HostInfoBase::ComputeSharedLibraryDirectory)));
+++      reinterpret_cast<void *>(HostInfoBase::ComputeSharedLibraryDirectory), /* resolvePath */ false));
++ 
+++// If g_shlib_dir_helper is set on Linux, it will resolve the symlink, which we don’t want.
+++// Getting the shared library where it is saves ~280 MiB of toolchain closure size.
+++#ifdef _WIN32
++   if (g_shlib_dir_helper)
++     g_shlib_dir_helper(lldb_file_spec);
+++#endif
++ 
++   // Remove the filename so that this FileSpec only represents the directory.
++   file_spec.SetDirectory(lldb_file_spec.GetDirectory());
++diff --git a/source/Host/windows/Host.cpp b/source/Host/windows/Host.cpp
++index a7369e7eade3..455514366380 100644
++--- a/source/Host/windows/Host.cpp
+++++ b/source/Host/windows/Host.cpp
++@@ -110,7 +110,7 @@ void Host::Kill(lldb::pid_t pid, int signo) {
++ 
++ const char *Host::GetSignalAsCString(int signo) { return NULL; }
++ 
++-FileSpec Host::GetModuleFileSpecForHostAddress(const void *host_addr) {
+++FileSpec Host::GetModuleFileSpecForHostAddress(const void *host_addr, bool resolvePath) {
++   FileSpec module_filespec;
++ 
++   HMODULE hmodule = NULL;
++-- 
++2.54.0
 +
-+  swift' = swift.override {
-+    enableRepl = false;
-+  };
- in
- 
- # The version of swift-tools-protocols comes from Swift’s `update_checkout` script. It is unfortunately not tagged
-@@ -49,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     ninja
--    swift
-+    swift'
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvm_libtool ];
- 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftpm/package.nix
-index 12c91307b5b5..6d6cc2be089d 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swiftpm/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swiftpm/package.nix
-@@ -45,6 +45,10 @@ let
-     swift-tools-protocols
-     swift-tools-support-core
-   ];
-+
-+  swift' = swift.override {
-+    enableRepl = false;
-+  };
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -122,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     ninja
--    swift
-+    swift'
-   ];
- 
-   propagatedBuildInputs = [ swiftpmHook ];
