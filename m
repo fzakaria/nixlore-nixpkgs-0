@@ -2,40 +2,38 @@ From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] treewide: Package `fennel` separately from luarocks packages, replacing `luaPackages.fennel`
 Date: Tue, 13 Oct 2026 23:49:51 +0000
-Message-ID: <572037.rc4265287238@nixpkgs.nixlore.dev>
-In-Reply-To: <572037.patch.f492fd6c9dd5@nixpkgs.nixlore.dev>
-References: <572037@nixpkgs.nixlore.dev> <572037.patch.f492fd6c9dd5@nixpkgs.nixlore.dev>
+Message-ID: <572037.rc4265287254@nixpkgs.nixlore.dev>
+In-Reply-To: <572037.patch.76d884422ce3@nixpkgs.nixlore.dev>
+References: <572037@nixpkgs.nixlore.dev> <572037.patch.76d884422ce3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572037#discussion_r4265287238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572037#discussion_r4265287254
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-> @@ -111,6 +111,10 @@ rec {
->      }
->    ) { };
+> diff --git a/pkgs/by-name/fn/fnlfmt/package.nix b/pkgs/by-name/fn/fnlfmt/package.nix
+> @@ -21,13 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-wbeWAv4xhxh7M6tRd9qpgBRtg1/fqg0AUPvh2M5f60Q=";
+>    };
 >  
-> +  fennel = lib.dontDistribute (
-> +    lib.warnOnInstantiate "`luaPackages.fennel` was moved to `fennel`. Specifying a lua version for the compiler should not be necessary" pkgs.fennel
-> +  ); # Added 2026-10-08
+> -  nativeBuildInputs = [ luaPackages.fennel ];
+> -
+> -  buildInputs = [ lua ];
+> +  buildInputs = [ fennel ];
 
-issue (blocking): `pkgs.fennel` has no `luaModule` attribute, so `lua.withPackages` silently drops this alias and the warning never fires. `require("fennel")` now fails in lua5_1, luajit and lua5_5 `withPackages` envs and in Neovim with `extraLuaPackages = ps: [ ps.fennel ]`. All of these worked before.
-
-Could we keep it as a thin Lua module around the new package?
+issue (blocking): Without the propagated `lua`, this fails with `lua: command not found` and then `/usr/bin/env: bad interpreter`. Restoring `lua` alone isn't enough: the build bundles the first `fennel.lua` it finds, which would be the source's own 1.3.0 copy instead of the nixpkgs 1.6.1.
 
 ```suggestion
-  # fennel.lua runs on every supported Lua version, so expose the standalone
-  # compiler and its library to each package set without rebuilding it.
-  fennel = toLuaModule (
-    pkgs.runCommand "lua${lua.luaversion}-fennel-${pkgs.fennel.version}" { inherit (pkgs.fennel) meta; }
-      ''
-        mkdir -p $out/share/lua/${lua.luaversion}
-        ln -s ${pkgs.fennel}/bin $out/bin
-        ln -s ${pkgs.fennel}/share/lua/*/fennel.lua $out/share/lua/${lua.luaversion}/
-      ''
-  );
+  # The build bundles the first fennel.lua it finds; remove the vendored
+  # 1.3.0 copy so it uses the one from nixpkgs.
+  postPatch = ''
+    rm fennel fennel.lua
+  '';
+
+  nativeBuildInputs = [ fennel ];
+
+  buildInputs = [ lua5_5 ];
 ```
 
-With this, `require("fennel")` works in those envs (and lua5_4) and in Neovim, and the `fennel` command still works, running on Lua 5.5. If you'd rather drop the attribute, a `throw` would at least fail at evaluation. Either way, the release note needs a tweak.
+Needs `lua5_5` from the line 5 suggestion. With both, it builds, passes the install check, bundles 1.6.1 again and formats a test file correctly.
