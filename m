@@ -1,49 +1,47 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] swiftPackages.swiftpmHook: enable Swift Testing on Darwin
-Date: Tue, 13 Oct 2026 01:24:51 +0000
-Message-ID: <573436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] swift.tests.swift-testing: enable on Darwin
+Date: Tue, 13 Oct 2026 01:24:52 +0000
+Message-ID: <573436.patch.55f06b5a7eaa@nixpkgs.nixlore.dev>
+In-Reply-To: <573436@nixpkgs.nixlore.dev>
+References: <573436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573436/commits/55f06b5a7eaa11e2a339a90060550c1f797f9081
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is split out from my Swift 6.4 branch as a follow-up to https://github.com/NixOS/nixpkgs/pull/573273.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Swift Testing requires at least macOS 10.15, which is well below our
+required deployment target, so we can hardcode it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573436
-base-commit: 69bdfefd9d44b37afb7ad8ebc9a4ca2048b4d83e
+ .../swift/by-name/sw/swift/tests/swift-testing/package.nix   | 5 -----
+ .../by-name/sw/swift/tests/swift-testing/src/Package.swift   | 1 +
+ 2 files changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/package.nix
+index a320da544018..62b756b79f61 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/package.nix
+@@ -24,9 +24,4 @@ stdenv.mkDerivation {
+   '';
+ 
+   __structuredAttrs = true;
+-
+-  meta.badPlatforms = [
+-    # This test won’t work on Darwin until XCTest is modified to work on Darwin without requiring Xcode.
+-    lib.systems.inspect.patterns.isDarwin
+-  ];
+ }
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/src/Package.swift b/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/src/Package.swift
+index e707f58c6b29..d7ff6623a0e6 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/src/Package.swift
++++ b/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/src/Package.swift
+@@ -4,6 +4,7 @@ import PackageDescription
+ 
+ let package = Package(
+     name: "test-swift-testing",
++    platforms: [.macOS("10.15")],
+     products: [
+         .library(name: "test-swift-testing", type: .dynamic, targets: ["test-swift-testing"])
+     ],
