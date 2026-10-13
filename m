@@ -1,34 +1,15 @@
-From: "yvnth" <yashupress@gmail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lua-language-server: add yvnth as maintainer
-Date: Tue, 13 Oct 2026 10:40:37 +0000
-Message-ID: <573554.patch.fc61cc8a5f88@nixpkgs.nixlore.dev>
-In-Reply-To: <573554@nixpkgs.nixlore.dev>
-References: <573554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-alembic: 3.2.0 -> 3.3.0
+Date: Tue, 13 Oct 2026 10:41:15 +0000
+Message-ID: <573493.merged.1791888075@nixpkgs.nixlore.dev>
+In-Reply-To: <573493@nixpkgs.nixlore.dev>
+References: <573493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573554/commits/fc61cc8a5f883cad98f46d3d3a8fb689a9e6475c
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573493
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lua-language-server/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/lu/lua-language-server/package.nix b/pkgs/by-name/lu/lua-language-server/package.nix
-index a3a2d0b21690..8298087b0a9d 100644
---- a/pkgs/by-name/lu/lua-language-server/package.nix
-+++ b/pkgs/by-name/lu/lua-language-server/package.nix
-@@ -156,7 +156,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/luals/lua-language-server";
-     changelog = "https://github.com/LuaLS/lua-language-server/blob/${finalAttrs.version}/changelog.md";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ gepbird ];
-+    maintainers = with lib.maintainers; [
-+      gepbird
-+      yvnth
-+    ];
-     mainProgram = "lua-language-server";
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
+Merged into master as 1f4c563e0090f96a675bf1806c3c7ea3ae797bb5.
