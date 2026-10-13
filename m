@@ -1,34 +1,21 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino-ide: add darwin support
-Date: Tue, 13 Oct 2026 17:01:35 +0000
-Message-ID: <573664.c6150831317@nixpkgs.nixlore.dev>
-In-Reply-To: <573664@nixpkgs.nixlore.dev>
-References: <573664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: isolate launcher utilities from application PATH
+Date: Tue, 13 Oct 2026 17:03:24 +0000
+Message-ID: <573644.c6150863554@nixpkgs.nixlore.dev>
+In-Reply-To: <573644@nixpkgs.nixlore.dev>
+References: <573644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573664#issuecomment-6150831317
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573644#issuecomment-6150863554
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for the effort, but I don't really see a concrete problem this PR solves.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Using nix-provided `coreutils` in the launcher is intentional and perfectly fine. I don't think the extra complexity here is justified just to change `PATH` precedence. If there's a good reason to prefer the user's coreutils, that can be discussed in #573415 instead.
 
-Command: `nixpkgs-review pr 573664`
-Commit: [`fff92dfbe75987caae52a8e1ff0704aae7ad0927`](https://github.com/NixOS/nixpkgs/commit/fff92dfbe75987caae52a8e1ff0704aae7ad0927) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fff92dfbe75987caae52a8e1ff0704aae7ad0927..pull/573664/head))
-Merge: [`6a62441621bf390884ff2e11d71bee09ad49fb99`](https://github.com/NixOS/nixpkgs/commit/6a62441621bf390884ff2e11d71bee09ad49fb99)
+Also, since this is AI-assisted, please keep in mind that ***being the responsible human in the loop*** means evaluating whether a change is actually **worth** making before opening a PR, not just whether it can be implemented and tested.
 
-Logs: https://github.com/MysteryBlokHed/nixpkgs-review-gha/actions/runs/38434457879/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- arduino-ide
+I'm going to close this one.
