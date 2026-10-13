@@ -1,33 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DeimElias" <DeimElias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charles: 5.2.1 -> 5.2.2
-Date: Tue, 13 Oct 2026 03:34:39 +0000
-Message-ID: <573473.patch.8bb7bd77f523@nixpkgs.nixlore.dev>
-In-Reply-To: <573473@nixpkgs.nixlore.dev>
-References: <573473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freerdp: 3.32.1 -> 3.32.2
+Date: Tue, 13 Oct 2026 03:35:51 +0000
+Message-ID: <573474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573473/commits/8bb7bd77f523d04b2138017faeeb3d62f527462c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573474
+X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/charles/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update version.
 
-diff --git a/pkgs/applications/networking/charles/default.nix b/pkgs/applications/networking/charles/default.nix
-index 944787fef4e6..df5cc8ee7a9c 100644
---- a/pkgs/applications/networking/charles/default.nix
-+++ b/pkgs/applications/networking/charles/default.nix
-@@ -114,8 +114,8 @@ in
- {
-   charles5 = (
-     generic {
--      version = "5.2.1";
--      hash = "sha256-li08tpPDumfXnjeVkkNdO7kRhxqyrGIaWCWU2rV1fu8=";
-+      version = "5.2.2";
-+      hash = "sha256-oj6yCojocVHUzia8Hy+D36r8OB+cESUYHfAqMIniUok=";
-       platform = "_x86_64";
-       jdk = jdk25;
- 
+changes: https://github.com/FreeRDP/FreeRDP/releases/tag/3.32.2
+
+## Things done
+
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573474
+base-commit: 14d9cf4ddb2f6be278348451456139da2a5193ca
