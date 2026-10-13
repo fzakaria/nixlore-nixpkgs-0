@@ -1,22 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.wasmcert: release 2.2.1
-Date: Tue, 13 Oct 2026 06:48:04 +0000
-Message-ID: <573363.rc4255548907@nixpkgs.nixlore.dev>
-In-Reply-To: <573363.patch.a787c5838383@nixpkgs.nixlore.dev>
-References: <573363@nixpkgs.nixlore.dev> <573363.patch.a787c5838383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-workflows: 2.25.0 -> 2.26.0
+Date: Tue, 13 Oct 2026 06:48:54 +0000
+Message-ID: <573484.merged.1791874134@nixpkgs.nixlore.dev>
+In-Reply-To: <573484@nixpkgs.nixlore.dev>
+References: <573484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573363#discussion_r4255548907
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573484
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocq-modules/wasmcert/default.nix b/pkgs/development/rocq-modules/wasmcert/default.nix
-> @@ -31,11 +31,13 @@ mkCoqDerivation {
->        [ coq.coq-version mathcomp-boot.version ]
->        [
->          (case (lib.versions.range "8.20" "9.1") (lib.versions.range "2.4" "2.5") "2.2.0")
-> +        (case (lib.versions.range "9.0" "9.2") (lib.versions.range "2.4" "2.6") "2.2.1")
-
-Is the order here chosen on purpose?
+Merged into master as 9ea2514906e45d08b40b7d2fe1ed5f702fa36e4c.
