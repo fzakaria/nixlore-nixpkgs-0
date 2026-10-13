@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gifsicle: 1.96 -> 1.98
-Date: Tue, 13 Oct 2026 01:08:42 +0000
-Message-ID: <573432.patch.96b363248488@nixpkgs.nixlore.dev>
-In-Reply-To: <573432@nixpkgs.nixlore.dev>
-References: <573432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishu-cli: 1.41.0 -> 1.43.0
+Date: Tue, 13 Oct 2026 01:12:13 +0000
+Message-ID: <573258.c6135906717@nixpkgs.nixlore.dev>
+In-Reply-To: <573258@nixpkgs.nixlore.dev>
+References: <573258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573432/commits/96b3632484880b387045c5f6387e6196f281047c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573258#issuecomment-6135906717
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gifsicle/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@chillcicada wants to merge this PR.
 
-diff --git a/pkgs/by-name/gi/gifsicle/package.nix b/pkgs/by-name/gi/gifsicle/package.nix
-index 2c9c51181013..afd41deec654 100644
---- a/pkgs/by-name/gi/gifsicle/package.nix
-+++ b/pkgs/by-name/gi/gifsicle/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gifsicle";
--  version = "1.96";
-+  version = "1.98";
- 
-   src = fetchurl {
-     url = "https://www.lcdf.org/gifsicle/gifsicle-${finalAttrs.version}.tar.gz";
--    hash = "sha256-/SPSeWgabf48FSZOM/NEBFs7pHPaTRn0nmelCZSwd/s=";
-+    hash = "sha256-6dTMCBbblcZNMuefd4g22w8ffrFYaEkL0zAQTlFGtm4=";
-   };
- 
-   buildInputs = lib.optionals gifview [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
