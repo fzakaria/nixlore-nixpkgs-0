@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] telegram-desktop.unwrapped: 7.2.9 -> 7.3.1
-Date: Tue, 13 Oct 2026 00:41:12 +0000
-Message-ID: <573040.c6135439037@nixpkgs.nixlore.dev>
-In-Reply-To: <573040@nixpkgs.nixlore.dev>
-References: <573040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crates-lsp: add riscv64-linux support
+Date: Tue, 13 Oct 2026 00:43:06 +0000
+Message-ID: <572957.c6135466210@nixpkgs.nixlore.dev>
+In-Reply-To: <572957@nixpkgs.nixlore.dev>
+References: <572957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573040#issuecomment-6135439037
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572957#issuecomment-6135466210
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 7.3.0 is also the first version supporting X11 embedding with webkitgtk 6.0 so it's preferred in all cases now.
+## `nixpkgs-review` result
 
-Do we want to add another conditional for this or wait for the forks to catch up?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572957 --package crates-lsp`
+Commit: `63c6046d7b7798505d147c0b574615699eec8402`
+
+---
+### `loongarch64-linux`
+
+  ✅ 1 package built:
+
+- crates-lsp
