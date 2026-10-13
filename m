@@ -1,17 +1,19 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bird2: 2.19.3 -> 2.20.0, bird3: 3.3.3 -> 3.4.0
-Date: Tue, 13 Oct 2026 08:24:55 +0000
-Message-ID: <573378.r5500759219@nixpkgs.nixlore.dev>
-In-Reply-To: <573378@nixpkgs.nixlore.dev>
-References: <573378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_mixer: 1.2.12-unstable-2026-09-29 -> 1.2.12-unstable-2026-10-10
+Date: Tue, 13 Oct 2026 08:25:29 +0000
+Message-ID: <573478.r5500765165@nixpkgs.nixlore.dev>
+In-Reply-To: <573478@nixpkgs.nixlore.dev>
+References: <573478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573378#pullrequestreview-5500759219
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573478#pullrequestreview-5500765165
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+Only changes to vendored libmikmod which we don't use
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
