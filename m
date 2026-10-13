@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wideriver: 1.3.1 -> 1.4.0
-Date: Tue, 13 Oct 2026 19:45:31 +0000
-Message-ID: <573497.r5509057016@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 19:45:37 +0000
+Message-ID: <573497.r5509058035@nixpkgs.nixlore.dev>
 In-Reply-To: <573497@nixpkgs.nixlore.dev>
 References: <573497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573497#pullrequestreview-5509057016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573497#pullrequestreview-5509058035
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
