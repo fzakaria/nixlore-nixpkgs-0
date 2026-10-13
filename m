@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cupti-python: init at 13.4.0
-Date: Tue, 13 Oct 2026 14:58:04 +0000
-Message-ID: <573385.c6148464417@nixpkgs.nixlore.dev>
-In-Reply-To: <573385@nixpkgs.nixlore.dev>
-References: <573385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: use gitMinimal as fallback
+Date: Tue, 13 Oct 2026 15:03:14 +0000
+Message-ID: <573415.c6148569460@nixpkgs.nixlore.dev>
+In-Reply-To: <573415@nixpkgs.nixlore.dev>
+References: <573415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573385#issuecomment-6148464417
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573415#issuecomment-6148569460
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for splitting out the license! Sorry I forgot to do that.
+Squash the commits and change commit message to something simpler like "chatgpt: use gitMinimal as fallback".
+
+Also, if there is a responsible person, please read relevant documentation as listed in the PR description.  If not, please indicate so in a new comment.
