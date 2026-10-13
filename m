@@ -1,15 +1,15 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] binutils-wrapper: fix windres workaround with wrapper
-Date: Tue, 13 Oct 2026 15:53:20 +0000
-Message-ID: <573638.c6149560419@nixpkgs.nixlore.dev>
-In-Reply-To: <573638@nixpkgs.nixlore.dev>
-References: <573638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.41.1 -> 1.42.0
+Date: Tue, 13 Oct 2026 15:54:00 +0000
+Message-ID: <573632.c6149573278@nixpkgs.nixlore.dev>
+In-Reply-To: <573632@nixpkgs.nixlore.dev>
+References: <573632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573638#issuecomment-6149560419
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573632#issuecomment-6149573278
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This stacks on top of #571534 and fixes #573471 which that PR raised.
+@NixOS/nixpkgs-merge-bot merge
