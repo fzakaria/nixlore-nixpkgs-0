@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "asiantuntija" <asiantuntija@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: fix node-pty C++ runtime lookup on Linux
-Date: Tue, 13 Oct 2026 15:52:53 +0000
-Message-ID: <569702.merged.1791906773@nixpkgs.nixlore.dev>
-In-Reply-To: <569702@nixpkgs.nixlore.dev>
-References: <569702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goose-cli, goose-desktop: 1.49.0 -> 1.55.0
+Date: Tue, 13 Oct 2026 20:03:05 +0000
+Message-ID: <569940.c6154095404@nixpkgs.nixlore.dev>
+In-Reply-To: <569940@nixpkgs.nixlore.dev>
+References: <569940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569702
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569940#issuecomment-6154095404
+X-GitHub-Login: asiantuntija
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2537b62787c6ccbae89c809371bb003d89d98ab9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review rev HEAD -r upstream -b master`
+Commit: `2f06590a409b405da86bf53fd4db86f192335b9f`
+
+---
+
+### `x86_64-linux`
+
+2 packages updated: `goose-cli` (1.49.0 → 1.55.0), `goose-desktop` (1.49.0 → 1.55.0)
+
+  :white_check_mark: 2 packages built:
+
+- goose-cli
+- goose-desktop
