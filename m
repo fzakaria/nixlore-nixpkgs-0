@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotatui: 0.43.0 -> 0.45.0
-Date: Tue, 13 Oct 2026 09:02:31 +0000
-Message-ID: <573456.c6142087246@nixpkgs.nixlore.dev>
-In-Reply-To: <573456@nixpkgs.nixlore.dev>
-References: <573456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waywall: 0.2026.06.13 -> 0.2026.10.12
+Date: Tue, 13 Oct 2026 09:02:32 +0000
+Message-ID: <573503.c6142087505@nixpkgs.nixlore.dev>
+In-Reply-To: <573503@nixpkgs.nixlore.dev>
+References: <573503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573456#issuecomment-6142087246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573503#issuecomment-6142087505
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LordMZTE wants to merge this PR.
+@uku3lig wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: LordMZTE is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: LordMZTE is a maintainer of all touched packages on the master branch.
+- :white_check_mark: uku3lig is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: uku3lig is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
