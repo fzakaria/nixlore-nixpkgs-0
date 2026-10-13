@@ -1,43 +1,27 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prpll: add riscv64-linux support
-Date: Tue, 13 Oct 2026 10:07:41 +0000
-Message-ID: <573550.patch.5993b3d6d80c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prpll: add riscv64-linux support
+Date: Tue, 13 Oct 2026 10:08:56 +0000
+Message-ID: <573550.c6143212630@nixpkgs.nixlore.dev>
 In-Reply-To: <573550@nixpkgs.nixlore.dev>
 References: <573550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573550/commits/5993b3d6d80ce156da69a9f581c7a61ca67d30e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573550#issuecomment-6143212630
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prpll/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prpll/package.nix b/pkgs/by-name/pr/prpll/package.nix
-index 75d0bb73a53c..1eca2f6aedfe 100644
---- a/pkgs/by-name/pr/prpll/package.nix
-+++ b/pkgs/by-name/pr/prpll/package.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  # Fix stricter compilation rules on aarch64
-+  # Fix stricter compilation rules on aarch64 and riscv64
-   postPatch = ''
-     substituteInPlace src/common.h \
-       --replace-fail "__float128" "_Float128"
-@@ -51,10 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/preda/gpuowl";
-     maintainers = with lib.maintainers; [ dstremur ];
-     license = lib.licenses.gpl3Only;
--    platforms = [
--      "aarch64-linux"
--      "x86_64-linux"
--    ];
-+    platforms = lib.platforms.linux;
-     mainProgram = "prpll";
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573550 --package prpll`
+Commit: `4990bf8ec2a3f67cc57fc4352cf002d87b2afd6b`
+
+---
+### `riscv64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prpll
