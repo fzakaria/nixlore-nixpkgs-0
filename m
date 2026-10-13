@@ -1,190 +1,267 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/54] swiftPackages.indexstore-db: init at 6.4.0
-Date: Tue, 13 Oct 2026 03:50:38 +0000
-Message-ID: <573476.patch.bff61b684be6@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/54] swiftPackages.sourcekit-lsp: switch build to CMake
+Date: Tue, 13 Oct 2026 03:50:39 +0000
+Message-ID: <573476.patch.4f51ee41a9c6@nixpkgs.nixlore.dev>
 In-Reply-To: <573476@nixpkgs.nixlore.dev>
 References: <573476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573476/commits/bff61b684be6a1a62706bf43e3f324913f7cdcde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573476/commits/4f51ee41a9c6bfe6ae77e5c249aea9d367a743ef
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../files/IndexStoreDBConfig.cmake            |   7 ++
- .../by-name/in/indexstore-db/package.nix      | 101 ++++++++++++++++++
- .../patches/0001-gnu-install-dirs.patch       |  28 +++++
- pkgs/development/compilers/swift/sources.json |   3 +
- 4 files changed, 139 insertions(+)
- create mode 100644 pkgs/development/compilers/swift/by-name/in/indexstore-db/files/IndexStoreDBConfig.cmake
- create mode 100644 pkgs/development/compilers/swift/by-name/in/indexstore-db/package.nix
- create mode 100644 pkgs/development/compilers/swift/by-name/in/indexstore-db/patches/0001-gnu-install-dirs.patch
+ .../by-name/so/sourcekit-lsp/package.nix      | 102 ++++++++++--------
+ ...sing-swift-corelibs-xctest-on-Darwin.patch |   4 +-
+ .../0002-Load-IndexStore-from-the-store.patch |  48 ---------
+ .../patches/0002-add-missing-libraries.patch  |  27 +++++
+ 4 files changed, 88 insertions(+), 93 deletions(-)
+ delete mode 100644 pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0002-Load-IndexStore-from-the-store.patch
+ create mode 100644 pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0002-add-missing-libraries.patch
 
-diff --git a/pkgs/development/compilers/swift/by-name/in/indexstore-db/files/IndexStoreDBConfig.cmake b/pkgs/development/compilers/swift/by-name/in/indexstore-db/files/IndexStoreDBConfig.cmake
-new file mode 100644
-index 000000000000..c755f6384fb5
---- /dev/null
-+++ b/pkgs/development/compilers/swift/by-name/in/indexstore-db/files/IndexStoreDBConfig.cmake
-@@ -0,0 +1,7 @@
-+if (NOT TARGET IndexStoreDB)
-+    add_library(IndexStoreDB @buildType@ IMPORTED)
-+    set_target_properties(IndexStoreDB PROPERTIES
-+            IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}IndexStoreDB${CMAKE_@buildType@_LIBRARY_SUFFIX}"
-+            INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift/@swiftPlatform@"
-+    )
-+endif ()
-diff --git a/pkgs/development/compilers/swift/by-name/in/indexstore-db/package.nix b/pkgs/development/compilers/swift/by-name/in/indexstore-db/package.nix
-new file mode 100644
-index 000000000000..b9b6480c89f0
---- /dev/null
-+++ b/pkgs/development/compilers/swift/by-name/in/indexstore-db/package.nix
-@@ -0,0 +1,101 @@
-+{
-+  lib,
+diff --git a/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/package.nix b/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/package.nix
+index 3ceac0465b0a..21b596145b85 100644
+--- a/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/package.nix
++++ b/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/package.nix
+@@ -1,20 +1,37 @@
+ {
+   lib,
 +  cmake,
-+  fetchFromGitHub,
-+  fixUnhelpfulCmakeRpathsHook,
+   fetchFromGitHub,
+-  fetchSwiftPMDeps,
+-  llvmPackages,
+-  ncurses,
+-  pkg-config,
+-  replaceVars,
+-  sqlite,
++  indexstore-db,
 +  ninja,
-+  stdenv,
-+  swift,
+   stdenv,
+   swift,
++  swift-argument-parser,
++  swift-asn1,
 +  swift-collections,
 +  swift-corelibs-foundation,
-+  swift-corelibs-libdispatch,
+   swift-corelibs-libdispatch,
++  swift-crypto,
 +  swift-foundation,
 +  swift-foundation-icu,
++  swift-llbuild,
 +  swift-lmdb,
-+  swift_sources,
-+  swift_release,
-+}:
-+
++  swift-syntax,
++  swift-tools-protocols,
++  swift-tools-support-core,
+   swiftpm,
+   swift_release,
+   swift_sources,
+ }:
+ 
 +let
-+  swiftPlatform = stdenv.hostPlatform.swift.platform;
++  swift-syntax-no-toolchain = swift-syntax.override { useToolchainLibraries = false; };
 +
 +  swift' = swift.override {
 +    enableRepl = false;
-+    enableSourceKitLSP = false;
 +  };
 +in
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "indexstore-db";
-+  version = swift_release;
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "swiftlang";
-+    repo = "indexstore-db";
-+    tag = "swift-${finalAttrs.version}-RELEASE";
-+    inherit (swift_sources.indexstore-db) hash;
-+  };
-+
-+  patches = [ ./patches/0001-gnu-install-dirs.patch ];
-+
-+  strictDeps = true;
-+
-+  cmakeFlags = [ (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic)) ];
-+
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sourcekit-lsp";
+   version = swift_release;
+@@ -30,55 +47,54 @@ stdenv.mkDerivation (finalAttrs: {
+     # We can’t use the XCTest framework on Darwin and have to use swift-corelibs-xctest. Patch the `PerfTestCase`
+     # base class to build with it on Darwin.
+     ./patches/0001-Fix-for-using-swift-corelibs-xctest-on-Darwin.patch
+-    # SourceKit-LSP tries to load IndexStore from the toolchain, but we want to load it from the store directly instead.
+-    (replaceVars ./patches/0002-Load-IndexStore-from-the-store.patch {
+-      libclang = lib.getLib llvmPackages.libclang;
+-    })
++    # A couple of required libraries are missing from the `CMakeLists.txt` files.
++    ./patches/0002-add-missing-libraries.patch
+   ];
+ 
+-  # The SwiftPM patches can’t be included in the swiftpmDeps FOD because they reference store paths.
+-  swiftpmPatches = swiftpm.patches;
+-
+-  postPatch = ''
+-    packagesPath=$(readlink -f Packages)
+-
+-    rm Packages
+-    cp -r "$packagesPath" Packages
+-    chmod -R u+w Packages/swift-package-manager
+-
+-    for p in "''${swiftpmPatches[@]}"; do
+-      # Don’t apply the backdeploy patch because it creates a link to the Swift toolchain,
+-      # which bloats up the SourceKit-LSP closure quite significantly.
+-      if ! [[ $p =~ fix-backdeploy-rpath\.patch ]]; then
+-        echo "applying patch $p"
+-        patch -d Packages/swift-package-manager -p1 < "$p"
+-      fi
+-    done
+-  '';
+-
+-  swiftpmDeps = fetchSwiftPMDeps {
+-    inherit (finalAttrs) pname version src;
+-    inherit (swift_sources.sourcekit-lsp.swiftpmDeps) hash;
++  postPatch =
++    # Make the build complain loudly when a dependency is not available.
++    ''
++      substituteInPlace CMakeLists.txt \
++        --replace-fail QUIET REQUIRED \
+ 
+-    # Upstream doesn’t provide `Package.resolved`.
+-    postPatch = ''
+-      ln -s ${./Package.resolved} Package.resolved
++      # Except for dispatch and Foundation, which are part of the SDK on Darwin.
++      substituteInPlace CMakeLists.txt \
++        --replace-fail 'dispatch REQUIRED' 'dispatch QUIET' \
++        --replace-fail 'Foundation REQUIRED' 'Foundation QUIET'
+     '';
+-  };
+ 
+   strictDeps = true;
+ 
 +  preConfigure = ''
 +    appendToVar cmakeFlags -DCMAKE_Swift_COMPILER_TARGET=${stdenv.hostPlatform.swift.triple}
 +    appendToVar cmakeFlags -DCMAKE_Swift_FLAGS=-module-cache-path\ "$NIX_BUILD_TOP/module-cache"
 +  '';
 +
-+  nativeBuildInputs = [
+   nativeBuildInputs = [
+-    pkg-config
+-    swift
+-    swiftpm
 +    cmake
 +    ninja
 +    swift'
-+    fixUnhelpfulCmakeRpathsHook
-+  ];
-+
-+  buildInputs = [
+   ];
+ 
+   buildInputs = [
+-    ncurses
+-    sqlite
++    indexstore-db
++    swift-argument-parser
++    swift-asn1
 +    swift-collections
++    swift-crypto
++    swift-llbuild
 +    swift-lmdb
-+  ]
++    swift-syntax-no-toolchain
++    swift-tools-protocols
++    swift-tools-support-core
++    swiftpm
+   ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ swift-corelibs-libdispatch ];
 +  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
 +    swift-corelibs-foundation
 +    swift-corelibs-libdispatch
 +    swift-foundation
++    swift-foundation-icu
 +  ];
-+
-+  postInstall =
-+    lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      mv "$out/lib/swift/darwin" "$out/lib/swift/${swiftPlatform}"
-+    ''
-+    + ''
-+      moveToOutput lib/swift/${swiftPlatform} "$dev"
-+
-+      # Install CMake config file for the IndexStoreDB library.
-+      mkdir -p "''${!outputDev}/lib/cmake/IndexStoreDB"
-+      substitute ${./files/IndexStoreDBConfig.cmake} "''${!outputDev}/lib/cmake/IndexStoreDB/IndexStoreDBConfig.cmake" \
-+        --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
-+        --replace-fail '@dev@' "''${!outputDev}" \
-+        --replace-fail '@lib@' "''${!outputLib}" \
-+        --replace-fail '@swiftPlatform@' ${swiftPlatform}
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isElf ''
-+      patchelf "''${!outputLib}/lib/libIndexStoreDB.so" \
-+        --add-rpath ${lib.escapeShellArg (lib.makeLibraryPath [ swift-lmdb ])}
-+    '';
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    homepage = "https://github.com/swiftlang/swift-tools-protocols";
-+    description = "Support types used by the Swift toolchain";
-+    platforms = lib.platforms.darwin ++ lib.platforms.linux;
-+    license = lib.licenses.asl20;
-+    teams = [ lib.teams.swift ];
-+  };
-+})
-diff --git a/pkgs/development/compilers/swift/by-name/in/indexstore-db/patches/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift/by-name/in/indexstore-db/patches/0001-gnu-install-dirs.patch
+ 
+   # Tests crash with `*** bit out of range 0 - FD_SETSIZE on fd_set ***: terminated`
+   doCheck = false; # !stdenv.hostPlatform.isDarwin;
+diff --git a/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0001-Fix-for-using-swift-corelibs-xctest-on-Darwin.patch b/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0001-Fix-for-using-swift-corelibs-xctest-on-Darwin.patch
+index c137baa63833..4b06a82e1634 100644
+--- a/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0001-Fix-for-using-swift-corelibs-xctest-on-Darwin.patch
++++ b/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0001-Fix-for-using-swift-corelibs-xctest-on-Darwin.patch
+@@ -10,10 +10,10 @@ logic as other platforms to define the base class for performance tests.
+  1 file changed, 1 insertion(+), 1 deletion(-)
+ 
+ diff --git a/Sources/SKTestSupport/PerfTestCase.swift b/Sources/SKTestSupport/PerfTestCase.swift
+-index ba716c49..5b5cfccc 100644
++index ad08c346..256dea1b 100644
+ --- a/Sources/SKTestSupport/PerfTestCase.swift
+ +++ b/Sources/SKTestSupport/PerfTestCase.swift
+-@@ -23,7 +23,7 @@ open class PerfTestCase: XCTestCase {
++@@ -23,7 +23,7 @@ open class PerfTestCase: SourceKitLSPTestCase {
+  
+    #if !ENABLE_PERF_TESTS
+  
+diff --git a/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0002-Load-IndexStore-from-the-store.patch b/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0002-Load-IndexStore-from-the-store.patch
+deleted file mode 100644
+index 6db9a823c638..000000000000
+--- a/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0002-Load-IndexStore-from-the-store.patch
++++ /dev/null
+@@ -1,48 +0,0 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Randy Eckenrode <randy@largeandhighquality.com>
+-Date: Sat, 11 Jul 2026 16:07:13 -0400
+-Subject: [PATCH 2/2] Load IndexStore from the store
+-
+----
+- Sources/ToolchainRegistry/Toolchain.swift                 | 7 ++-----
+- Tests/ToolchainRegistryTests/ToolchainRegistryTests.swift | 7 +------
+- 2 files changed, 3 insertions(+), 11 deletions(-)
+-
+-diff --git a/Sources/ToolchainRegistry/Toolchain.swift b/Sources/ToolchainRegistry/Toolchain.swift
+-index f726ebfe..a3a6fb44 100644
+---- a/Sources/ToolchainRegistry/Toolchain.swift
+-+++ b/Sources/ToolchainRegistry/Toolchain.swift
+-@@ -395,11 +395,8 @@ public final class Toolchain: Sendable {
+-         foundAny = true
+-       }
+- 
+--      #if os(Windows)
+--      let libIndexStorePath = binPath.appending(component: "libIndexStore\(dylibExtension)")
+--      #else
+--      let libIndexStorePath = libPath.appending(component: "libIndexStore\(dylibExtension)")
+--      #endif
+-+      let libIndexStorePath = URL(filePath: "@libclang@").appending(components: "lib", "libIndexStore\(dylibExtension)")
+-+
+-       if FileManager.default.isFile(at: libIndexStorePath) {
+-         libIndexStore = libIndexStorePath
+-         foundAny = true
+-diff --git a/Tests/ToolchainRegistryTests/ToolchainRegistryTests.swift b/Tests/ToolchainRegistryTests/ToolchainRegistryTests.swift
+-index 25e07743..b240b53a 100644
+---- a/Tests/ToolchainRegistryTests/ToolchainRegistryTests.swift
+-+++ b/Tests/ToolchainRegistryTests/ToolchainRegistryTests.swift
+-@@ -747,11 +747,6 @@ private func makeToolchain(
+-     #endif
+-   }
+-   if libIndexStore {
+--    #if os(Windows)
+--    // Windows has a prefix of `lib` on this particular library ...
+--    try Data().write(to: binPath.appending(component: "libIndexStore\(dylibSuffix)"))
+--    #else
+--    try Data().write(to: libPath.appending(component: "libIndexStore\(dylibSuffix)"))
+--    #endif
+-+    try Data().write(to: URL(filePath: "@libclang@").appending(components: "lib", "libIndexStore\(dylibSuffix)"))
+-   }
+- }
+--- 
+-2.54.0
+-
+diff --git a/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0002-add-missing-libraries.patch b/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0002-add-missing-libraries.patch
 new file mode 100644
-index 000000000000..1ab9898f458c
+index 000000000000..7271b3817118
 --- /dev/null
-+++ b/pkgs/development/compilers/swift/by-name/in/indexstore-db/patches/0001-gnu-install-dirs.patch
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0002-add-missing-libraries.patch
+@@ -0,0 +1,27 @@
 +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 +From: Randy Eckenrode <randy@largeandhighquality.com>
-+Date: Fri, 9 Oct 2026 14:37:23 -0400
-+Subject: [PATCH] gnu-install-dirs
++Date: Fri, 9 Oct 2026 16:15:54 -0400
++Subject: [PATCH 2/2] add-missing-libraries
 +
 +---
-+ Sources/IndexStoreDB/CMakeLists.txt | 6 +++---
-+ 1 file changed, 3 insertions(+), 3 deletions(-)
++ Sources/BuildServerIntegration/CMakeLists.txt | 4 ++++
++ 1 file changed, 4 insertions(+)
 +
-+diff --git a/Sources/IndexStoreDB/CMakeLists.txt b/Sources/IndexStoreDB/CMakeLists.txt
-+index cdc008c..86e65a8 100644
-+--- a/Sources/IndexStoreDB/CMakeLists.txt
-++++ b/Sources/IndexStoreDB/CMakeLists.txt
-+@@ -25,8 +25,8 @@ if(NOT CMAKE_SYSTEM_NAME STREQUAL Darwin)
-+ endif()
-+ 
-+ install(TARGETS IndexStoreDB
-+-  ARCHIVE DESTINATION lib/swift$<$<NOT:$<BOOL:${BUILD_SHARED_LIBS}>>:_static>/$<LOWER_CASE:${CMAKE_SYSTEM_NAME}>
-+-  LIBRARY DESTINATION lib/swift$<$<NOT:$<BOOL:${BUILD_SHARED_LIBS}>>:_static>/$<LOWER_CASE:${CMAKE_SYSTEM_NAME}>
-+-  RUNTIME DESTINATION bin)
-++  ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-++  LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-++  RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
-+ install_swiftmodule(IndexStoreDB)
-+ set_property(GLOBAL APPEND PROPERTY IndexStoreDB_EXPORTS IndexStoreDB)
++diff --git a/Sources/BuildServerIntegration/CMakeLists.txt b/Sources/BuildServerIntegration/CMakeLists.txt
++index b3ab347d..4cac13f1 100644
++--- a/Sources/BuildServerIntegration/CMakeLists.txt
+++++ b/Sources/BuildServerIntegration/CMakeLists.txt
++@@ -29,6 +29,10 @@ target_link_libraries(BuildServerIntegration PUBLIC
++   SwiftToolsProtocols::LanguageServerProtocol
++   SwiftToolsProtocols::LanguageServerProtocolTransport
++   SwiftToolsProtocols::SKLogging
+++  SwiftCollections::DequeModule
+++  SwiftCollections::OrderedCollections
+++  llbuild
+++  llbuildSwift
++   SKOptions
++   LanguageServerProtocolExtensions
++   SourceKitD
 +-- 
 +2.54.0
 +
-diff --git a/pkgs/development/compilers/swift/sources.json b/pkgs/development/compilers/swift/sources.json
-index 77a81fd300aa..d1e4fd8847e8 100644
---- a/pkgs/development/compilers/swift/sources.json
-+++ b/pkgs/development/compilers/swift/sources.json
-@@ -1,4 +1,7 @@
- {
-+  "indexstore-db": {
-+    "hash": "sha256-okJrYhn2LmRNV+Wn/QM1W6yxbt/s1X7L2kmUccxD74o="
-+  },
-   "llvm-project": {
-     "hash": "sha256-EzSgVCdEYtrrC9fjqUVu4ALp8FmtwgLfLzL/pMQKb/4="
-   },
