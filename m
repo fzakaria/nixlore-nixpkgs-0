@@ -1,87 +1,64 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opentelemetry-cpp: switch default ABI to C++20
-Date: Tue, 13 Oct 2026 06:54:42 +0000
-Message-ID: <573511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opentelemetry-cpp: switch default ABI to C++20
+Date: Tue, 13 Oct 2026 06:54:43 +0000
+Message-ID: <573511.patch.a7b80ea1018e@nixpkgs.nixlore.dev>
+In-Reply-To: <573511@nixpkgs.nixlore.dev>
+References: <573511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573511/commits/a7b80ea1018e8756521ac889d3ab83bc47f19db9
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* ~Disable a flaky test to make `passthru.tests` pass~ will be dealt with by #573523
-* Switch the default ABI compatibility to C++20. Downstream packages must be compatible with C++20. If they are not (no such pkg exists in nixpkgs), override `cxxStandard = null` for the old behaviour or set an older C++ standard.
-
-Closes #500088
-
-Also relevant for #492506
-
-Ping @tobim
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-    - The change is not strictly breaking, but affects a default and pkgs outside of nixpkgs may be affected
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-## `nixpkgs-review` result
+ doc/release-notes/rl-2611.section.md          | 2 ++
+ pkgs/by-name/op/opentelemetry-cpp/package.nix | 7 +++++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `dd4dcaa976b013fcacd176d8fab15d913da0a7db`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 12 packages built:
-
-- azure-sdk-for-cpp.core-tracing-opentelemetry
-- nginxModules.otel
-- nixpkgs-manual
-- opentelemetry-cpp
-- python313Packages.pluto
-- python313Packages.pytango
-- python313Packages.quango
-- python314Packages.pluto
-- python314Packages.pytango
-- python314Packages.quango
-- tango-cpp
-- tango-database
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/573511
-base-commit: 24e679d1b55c39fa88b3d58974790ea449f8fff5
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index b9a8378c0617..974ae4f737e5 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -388,6 +388,8 @@
+ 
+ - `nixos-version` now supports `--kernel-version` to show the configured kernel version and `--specialisations` to list specialisation names separated by spaces. Its `--json` output also includes this information when available.
+ 
++- `opentelemetry-cpp` has been changed to use the C++20 ABI by default. If C++20 is too new for a downstream package, override `cxxStandard = null` for the old behaviour.
++
+ - Emacs loads the `early-default` library after `early-init.el`.
+   Users can add `early-init.el` via `emacs.pkgs.withPackages`
+   by packaging `early-init.el` into a library named `early-default`.
+diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
+index 34fb9ae7027f..42ac67f62ac8 100644
+--- a/pkgs/by-name/op/opentelemetry-cpp/package.nix
++++ b/pkgs/by-name/op/opentelemetry-cpp/package.nix
+@@ -11,7 +11,7 @@
+   prometheus-cpp,
+   nlohmann_json,
+   nix-update-script,
+-  cxxStandard ? null,
++  cxxStandard ? "20",
+   enableHttp ? false,
+   enableGrpc ? false,
+   enablePrometheus ? false,
+@@ -67,6 +67,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
++  # TODO remove when https://github.com/NixOS/nixpkgs/pull/573523 is fixed
++  enableParallelChecking = false;
++
+   checkInputs = [
+     gtest
+   ];
+@@ -85,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals (cxxStandard != null) [
+     (lib.cmakeFeature "CMAKE_CXX_STANDARD" cxxStandard)
+-    (lib.cmakeFeature "WITH_STL" "CXX${cxxStandard}")
++    (lib.cmakeFeature "OTELCPP_WITH_STL" "CXX${cxxStandard}")
+   ];
+ 
+   outputs = [
