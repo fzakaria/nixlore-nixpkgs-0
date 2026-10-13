@@ -1,80 +1,55 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GoatCounter through 2.7.0 Privilege Escalation via /user/pref Mass Assignment
-Date: Tue, 13 Oct 2026 11:34:34 +0000
-Message-ID: <573569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swiftpm: update helper patch for SwiftPM 6.3
+Date: Tue, 13 Oct 2026 11:35:04 +0000
+Message-ID: <573570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573569
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573570
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2991)
+Fixes SwiftPM build on staging-next https://github.com/NixOS/nixpkgs/pull/571813.
 
-## [CVE-2026-108740](https://tracker.security.nixos.org/suggestions/by-id/51384) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-108740))
+- https://hydra.nixos.org/build/349111470
 
-**7.2 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+I updated the patch to apply with `git am` to help with future maintenance and now apply it unconditionally.
 
-**GoatCounter through 2.7.0 Privilege Escalation via /user/pref Mass Assignment**
-GoatCounter through 2.7.0 contains a mass assignment privilege escalation vulnerability in the userPrefSave handler that allows logged-in users to modify protected account fields via form-encoded requests. Attackers with read-only access can POST user.access[all]=* and user.email_verified=true to /user/pref, bypassing readonly tags to gain superuser or admin access.
+(Yes, I built it on Linux even though swiftc-bootstrap 6.3.3 is failing to build on Hydra. For some reason, it builds locally.)
 
-### References
+## Things done
 
-- https://hackmd.io/@haind03/goatcounter-user-pref-access-mass-assignment-20261011 (`third-party-advisory`)
-- https://github.com/arp242/goatcounter/blob/7e91d8a9bdbb0dd48496e498c5680f8f3477a1b4/handlers/settings_user.go#L33-L99 (`technical-description`)
-- https://github.com/arp242/goatcounter/blob/7e91d8a9bdbb0dd48496e498c5680f8f3477a1b4/user.go#L191-L218 (`technical-description`)
-- https://github.com/arp242/goatcounter (`product`)
-- [VulnCheck Advisory: GoatCounter through 2.7.0 Privilege Escalation via /user/pref Mass Assignment](https://www.vulncheck.com/advisories/goatcounter-through-2.7.0-privilege-escalation-via-user-pref-mass-assignment) (`third-party-advisory`)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-## Affected packages
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `goatcounter` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+goatcounter+in%3Atitle+-%3E+in%3Atitle))
-  - 2.7.0@master
-  - 2.6.0@release-25.11
-  - 2.7.0@release-26.05
-
-## Affected package maintainers
-
-@tylerjl
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/573569
+GitHub: https://github.com/NixOS/nixpkgs/pull/573570
+base-commit: 099d384cca525c8b0bdec4d9b82200b406b31474
