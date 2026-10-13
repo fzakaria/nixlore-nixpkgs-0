@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openttd-jgrpp: 0.73.3 -> 0.73.4
-Date: Tue, 13 Oct 2026 01:36:03 +0000
-Message-ID: <573444.patch.6b05b11ccf24@nixpkgs.nixlore.dev>
-In-Reply-To: <573444@nixpkgs.nixlore.dev>
-References: <573444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] commandergenius: 3.5.2 -> 3.6.4, modernize
+Date: Tue, 13 Oct 2026 01:37:19 +0000
+Message-ID: <573441.c6136181414@nixpkgs.nixlore.dev>
+In-Reply-To: <573441@nixpkgs.nixlore.dev>
+References: <573441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573444/commits/6b05b11ccf24bd748373ba7f6e1aa7b111388ded
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573441#issuecomment-6136181414
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openttd-jgrpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openttd-jgrpp/package.nix b/pkgs/by-name/op/openttd-jgrpp/package.nix
-index eb24fd55cfc4..d741fca0ee4c 100644
---- a/pkgs/by-name/op/openttd-jgrpp/package.nix
-+++ b/pkgs/by-name/op/openttd-jgrpp/package.nix
-@@ -7,13 +7,13 @@
- 
- openttd.overrideAttrs (oldAttrs: rec {
-   pname = "openttd-jgrpp";
--  version = "0.73.3";
-+  version = "0.73.4";
- 
-   src = fetchFromGitHub {
-     owner = "JGRennison";
-     repo = "OpenTTD-patches";
-     rev = "jgrpp-${version}";
--    hash = "sha256-iGEYQ5VpEpaMqrXm3tvvuQXv7m47x0aAHUvyWTUv5dE=";
-+    hash = "sha256-9vHFDGT0d96jfTkIjYqE79Y/SgubuFkGSrystfWWhTE=";
-   };
-   patches = [ ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573441`
+Commit: [`df22aa0d07b43cf74b1d5ccf742f7d3f6fd1cdee`](https://github.com/NixOS/nixpkgs/commit/df22aa0d07b43cf74b1d5ccf742f7d3f6fd1cdee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df22aa0d07b43cf74b1d5ccf742f7d3f6fd1cdee..pull/573441/head))
+Merge: [`9407066edb5508e1418e8764c802665859be599b`](https://github.com/NixOS/nixpkgs/commit/9407066edb5508e1418e8764c802665859be599b)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/38332314104/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- commandergenius
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- commandergenius
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
