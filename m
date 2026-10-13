@@ -1,36 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naps2: 8.3.2 -> 8.5.1
-Date: Mon, 12 Oct 2026 23:44:36 +0000
-Message-ID: <570310.c6134767774@nixpkgs.nixlore.dev>
-In-Reply-To: <570310@nixpkgs.nixlore.dev>
-References: <570310@nixpkgs.nixlore.dev>
+Subject: Re: swift: linking packages with c++ interop fails with both gnu ld and lld
+Date: Tue, 13 Oct 2026 00:00:11 +0000
+Message-ID: <570491.c6134938780@nixpkgs.nixlore.dev>
+In-Reply-To: <570491@nixpkgs.nixlore.dev>
+References: <570491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570310#issuecomment-6134767774
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570491#issuecomment-6134938780
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
-
-Command: `nixpkgs-review pr 570310`
-Commit: [`6bb032eac8f20678a9de8e351903b840bc323e7a`](https://github.com/NixOS/nixpkgs/commit/6bb032eac8f20678a9de8e351903b840bc323e7a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6bb032eac8f20678a9de8e351903b840bc323e7a..pull/570310/head))
-Merge: [`b3ca20f6aa89ca7e6d29d1cf6d68379069d453d5`](https://github.com/NixOS/nixpkgs/commit/b3ca20f6aa89ca7e6d29d1cf6d68379069d453d5)
-
-Triggered by @magicquark (198001825)
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/38323394664/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- naps2
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- naps2
+Quick change of plans. I am going to start landing some of the cleanups and fixes ahead of my Swift 6.4 branch. I still want to get Swift 6.4 into 26.11, but these can go straight to master and not have to wait on a staging cycle.
