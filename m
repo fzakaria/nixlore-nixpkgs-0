@@ -1,120 +1,56 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: `llvm_21`
-Date: Tue, 13 Oct 2026 09:37:01 +0000
-Message-ID: <573544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nvidia-cutlass-dsl: 4.7.1 -> 4.8.0
+Date: Tue, 13 Oct 2026 09:41:01 +0000
+Message-ID: <573349.c6142740688@nixpkgs.nixlore.dev>
+In-Reply-To: <573349@nixpkgs.nixlore.dev>
+References: <573349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573544
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573349#issuecomment-6142740688
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
-
-On branch `staging`, commit 384846ef5c5738e98100c9379e6019e1021e6c9b , `nix build -f. llvm_21`.
-
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-FAIL: LLVM :: tools/llvm-objcopy/MachO/symbol-table.test (55855 of 59389)
-******************** TEST 'LLVM :: tools/llvm-objcopy/MachO/symbol-table.test' FAILED ********************
-Exit Code: 1
-
-Command Output (stdout):
---
-/build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp.copy differ: char 625, line 1
-
---
-Command Output (stderr):
---
-/build/llvm-src-21.1.8/llvm/build/bin/yaml2obj /build/llvm-src-21.1.8/llvm/test/tools/llvm-objcopy/MachO/symbol-table.test -o /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp # RUN: at line 18
-+ /build/llvm-src-21.1.8/llvm/build/bin/yaml2obj /build/llvm-src-21.1.8/llvm/test/tools/llvm-objcopy/MachO/symbol-table.test -o /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp
-/build/llvm-src-21.1.8/llvm/build/bin/llvm-objcopy /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp.copy # RUN: at line 19
-+ /build/llvm-src-21.1.8/llvm/build/bin/llvm-objcopy /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp.copy
-cmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp.copy # RUN: at line 20
-+ cmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp.copy
-
---
-
-********************
-
-...
-...
-
-FAIL: LLVM :: tools/llvm-objcopy/MachO/symbol-table.test (55855 of 59389)
-******************** TEST 'LLVM :: tools/llvm-objcopy/MachO/symbol-table.test' FAILED ********************
-Exit Code: 1
-
-Command Output (stdout):
---
-/build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp.copy differ: char 625, line 1
-
---
-Command Output (stderr):
---
-/build/llvm-src-21.1.8/llvm/build/bin/yaml2obj /build/llvm-src-21.1.8/llvm/test/tools/llvm-objcopy/MachO/symbol-table.test -o /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp # RUN: at line 18
-+ /build/llvm-src-21.1.8/llvm/build/bin/yaml2obj /build/llvm-src-21.1.8/llvm/test/tools/llvm-objcopy/MachO/symbol-table.test -o /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp
-/build/llvm-src-21.1.8/llvm/build/bin/llvm-objcopy /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp.copy # RUN: at line 19
-+ /build/llvm-src-21.1.8/llvm/build/bin/llvm-objcopy /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp.copy
-cmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp.copy # RUN: at line 20
-+ cmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp /build/llvm-src-21.1.8/llvm/build/test/tools/llvm-objcopy/MachO/Output/symbol-table.test.tmp.copy
-
---
-
-********************
-```
-
-### Additional context
-
-Full log:
-
-https://gist.github.com/doronbehar/5336cb21219bc263680f1a60077f7f01
-
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.33.2-microsoft-standard-WSL2, NixOS, 26.11 (Zokor), 26.11.20261005.ca4ebd7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/wha05h02h82px8388whp8yk4zc8gxnis-source`
-
-### Notify maintainers
-
-@NixOS/llvm 
+Command: `nixpkgs-review pr 573349 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `5eeca8855ef385f9d0938564a6ec8b5f72710ea6`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  ⏩ 7 packages marked as broken and skipped:
 
+- python313Packages.vllm
+- python313Packages.vllm-tt-plugin
+- python314Packages.vllm
+- vllm
+- python313Packages.kserve
+- python314Packages.kserve
+- python313Packages.torchrl
 
-### I assert that this issue is relevant for Nixpkgs
+  ✅ 20 packages built:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/573544
+- python313Packages.nccl4py
+- python314Packages.nvidia-cutlass-dsl
+- python314Packages.nvidia-cutlass-dsl-libs-base
+- python314Packages.nccl4py
+- python313Packages.flash-attn-4
+- python314Packages.quack-kernels
+- python314Packages.tokenspeed-mla-bin
+- python313Packages.nvidia-cutlass-dsl-libs-base
+- python314Packages.tokenspeed-mla
+- python314Packages.transformer-engine-pytorch
+- python313Packages.transformer-engine-pytorch
+- python313Packages.nvidia-cutlass-dsl
+- python314Packages.nvidia-cudnn-frontend
+- python314Packages.flash-attn-4
+- python313Packages.quack-kernels
+- python313Packages.tokenspeed-mla
+- python313Packages.nvidia-cudnn-frontend
+- python313Packages.transformer-engine
+- python313Packages.transformer-engine-jax
+- python313Packages.tokenspeed-mla-bin
