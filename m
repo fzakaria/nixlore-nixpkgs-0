@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] solaar: add libnotify dependency
-Date: Tue, 13 Oct 2026 21:38:18 +0000
-Message-ID: <573782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solaar: add libnotify dependency
+Date: Tue, 13 Oct 2026 21:38:19 +0000
+Message-ID: <573782.patch.2a584df77cbb@nixpkgs.nixlore.dev>
+In-Reply-To: <573782@nixpkgs.nixlore.dev>
+References: <573782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573782/commits/2a584df77cbb6d96a1a3c185da650e03c7e1d9a8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #569595.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e40ccc53c53e1644e9e10de76b9f0bd6f9744688)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573782
-base-commit: a784d6335e1edac667a7758ace8c274ba9019a9f
+ pkgs/by-name/so/solaar/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/so/solaar/package.nix b/pkgs/by-name/so/solaar/package.nix
+index 2bd83cb0d174..9dc5210eaf1c 100644
+--- a/pkgs/by-name/so/solaar/package.nix
++++ b/pkgs/by-name/so/solaar/package.nix
+@@ -8,9 +8,11 @@
+   gdk-pixbuf,
+   libappindicator,
+   librsvg,
++  libnotify,
+   upower,
+   udevCheckHook,
+   acl,
++  xvfb,
+ }:
+ 
+ # Although we copy in the udev rules here, you probably just want to use
+@@ -44,6 +46,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     libappindicator
+     librsvg
+     upower
++    libnotify
+   ];
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -63,6 +66,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     pytestCheckHook
+     pytest-mock
+     pytest-cov-stub
++    pytest-xvfb
++    xvfb
+   ];
+ 
+   preConfigure = ''
