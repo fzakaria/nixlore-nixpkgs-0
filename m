@@ -1,44 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] confluent-cli: 4.78.0 -> 4.79.0
-Date: Tue, 13 Oct 2026 18:33:57 +0000
-Message-ID: <573709.patch.9598bfa67fe1@nixpkgs.nixlore.dev>
-In-Reply-To: <573709@nixpkgs.nixlore.dev>
-References: <573709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chromium: remove unused libgcrypt dependency
+Date: Tue, 13 Oct 2026 18:35:04 +0000
+Message-ID: <573710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573709/commits/9598bfa67fe1c3e5f00f9760bffd8b288d221cf9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573710
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/confluent-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The libgcrypt library is nolonger used in chromium.
+The dependency was introduced in 2010 here: https://github.com/NixOS/nixpkgs/commit/ac26c3bee16b04be802205ea52f511fe08b4bc79
+And declared as needed for CUPS 2012 here: https://github.com/NixOS/nixpkgs/commit/d8e95364988768d21dfe443eb71668873a4be4c7
 
-diff --git a/pkgs/by-name/co/confluent-cli/package.nix b/pkgs/by-name/co/confluent-cli/package.nix
-index 6e999cd01dc7..304e9d131057 100644
---- a/pkgs/by-name/co/confluent-cli/package.nix
-+++ b/pkgs/by-name/co/confluent-cli/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "confluent-cli";
--  version = "4.78.0";
-+  version = "4.79.0";
- 
-   # To get the latest version:
-   # curl -L https://cnfl.io/cli | sh -s -- -l | grep -v latest | sort -V | tail -n1
-@@ -25,9 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchurl {
-       url = "https://s3-us-west-2.amazonaws.com/confluent.cloud/confluent-cli/archives/${finalAttrs.version}/confluent_${finalAttrs.version}_${system}.tar.gz";
-       hash = selectSystem {
--        x86_64-linux = "sha256-qucQOGtmjkJV9+kTUOcA69J8AnMYxzdNaML5NnHEkiA=";
--        aarch64-linux = "sha256-mFJeF4IGPpkpvA+nKBGmVrFuavsqOm1QZEKzY2Q9PbM=";
--        aarch64-darwin = "sha256-uezaNQ+ZRTbcYxQmwGWMR9yjD3vdvFAYRR4b4mnYH6g=";
-+        x86_64-linux = "sha256-uoKgpl0VSvoxvXfOKWjIZslgDVQg32n46mOVzB6RnTg=";
-+        aarch64-linux = "sha256-9XeK9e+Xhz11tKD778fnW6e+MiJo+tcBllME1AcFTe8=";
-+        aarch64-darwin = "sha256-WgAO+m55fNXWRxQwAtm4LeaziZx13IO3uF42WqbUOb0=";
-       };
-     };
- 
+There is also this issue confirming that it is nolonger used: https://issues.chromium.org/issues/40090583
+
+CUPS also doesn't use/need libgcrypt since 2017: https://github.com/OpenPrinting/cups/commit/0728c89bcf3d3f32f588aaa645eac3cfbc7e02e2
+
+The chromium source code currently has two mentions of libgcrypt, one via `third_party/libxslt`, which we override with our own version in https://github.com/NixOS/nixpkgs/blob/9b3da2f0e7e0e96d3fe0f17bff26a8cbc9e8fa11/pkgs/applications/networking/browsers/chromium/common.nix#L174
+
+The other mention is in `third_party/ffmpg`, which seems okay, as we also don't have the libcrypt dependency in our ffmpeg package.
+
+Let me know what you guys think! @emilylange @networkException
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573710
+base-commit: 88f7c263c5d8cb0e9e0505ac77e74c537a6943ce
