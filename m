@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyqt3d: drop
+Subject: Re: [PATCH 0/1] treefmt: sha256 -> hash for fetchFromBitbucket
 Date: Tue, 13 Oct 2026 21:10:41 +0000
-Message-ID: <573142.merged.1791925841@nixpkgs.nixlore.dev>
-In-Reply-To: <573142@nixpkgs.nixlore.dev>
-References: <573142@nixpkgs.nixlore.dev>
+Message-ID: <573427.merged.1791925841@nixpkgs.nixlore.dev>
+In-Reply-To: <573427@nixpkgs.nixlore.dev>
+References: <573427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573142
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573427
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dd77d47d4ba474dd35943b1cc472306f0cc52e0.
+Merged into master as 6c5d358a8f709359bef664d5196c2a2c7e7eaa78.
