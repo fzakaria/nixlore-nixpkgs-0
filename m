@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] varnish,varnishPackages: drop as EOL
-Date: Tue, 13 Oct 2026 13:37:19 +0000
-Message-ID: <573506.r5504379090@nixpkgs.nixlore.dev>
-In-Reply-To: <573506@nixpkgs.nixlore.dev>
-References: <573506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 3.32.1 -> 3.32.2
+Date: Tue, 13 Oct 2026 13:37:25 +0000
+Message-ID: <573474.merged.1791898645@nixpkgs.nixlore.dev>
+In-Reply-To: <573474@nixpkgs.nixlore.dev>
+References: <573474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573506#pullrequestreview-5504379090
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573474
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Merged into master as 2bca0b689ade26ccd6ab4f3ed0a7af220816dbf3.
