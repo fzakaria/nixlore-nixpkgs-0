@@ -1,33 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccid: 1.7.1 -> 1.8.4
-Date: Mon, 12 Oct 2026 23:15:12 +0000
-Message-ID: <570586.rc4253156852@nixpkgs.nixlore.dev>
-In-Reply-To: <570586.patch.00ce93b8aeed@nixpkgs.nixlore.dev>
-References: <570586@nixpkgs.nixlore.dev> <570586.patch.00ce93b8aeed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meld: 3.24.0 -> 3.24.1
+Date: Tue, 13 Oct 2026 02:50:45 +0000
+Message-ID: <570611.merged.1791859845@nixpkgs.nixlore.dev>
+In-Reply-To: <570611@nixpkgs.nixlore.dev>
+References: <570611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570586#discussion_r4253156852
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570611
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cc/ccid/package.nix b/pkgs/by-name/cc/ccid/package.nix
-> @@ -15,20 +15,23 @@
-> [...]
->    postPatch = ''
->      patchShebangs .
->      substituteInPlace meson.build --replace-fail \
->        "pcsc_dep.get_variable('usbdropdir')" \
->        "'$out/pcsc/drivers'"
-> +    substituteInPlace meson.build --replace-fail \
-> +      "pcsc_dep.get_variable('serialconfdir')" \
-> +      "'$out/etc/reader.conf.d'"
-
-```suggestion
-   substituteInPlace meson.build \
-     --replace-fail "pcsc_dep.get_variable('usbdropdir')" "'$out/pcsc/drivers'" \
-     --replace-fail "pcsc_dep.get_variable('serialconfdir')" "'$out/etc/reader.conf.d'"
-```
-Just a minor style nit, would you mind changing this?
-Otherwise the PR is good to go.
+Merged into master as 07709b97e45480da219ec1809f68ce3768244572.
