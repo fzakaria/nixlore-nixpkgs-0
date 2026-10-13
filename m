@@ -1,49 +1,90 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "Bryan Honof" <bryanhonof@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.torch: add withCusparselt and withCufile options
-Date: Tue, 13 Oct 2026 12:18:04 +0000
-Message-ID: <573577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.torch: add withCusparselt and withCufile options
+Date: Tue, 13 Oct 2026 12:18:05 +0000
+Message-ID: <573577.patch.5b3d6760757b@nixpkgs.nixlore.dev>
+In-Reply-To: <573577@nixpkgs.nixlore.dev>
+References: <573577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573577/commits/5b3d6760757b8d1695cdf58dcec2d3c4e65eb86b
 X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of the configurable options of PyTorch were not exposed to the Nix package. This exposes a few of the CUDA ones, but far from all.
+Add withCusparselt and withCufile, both enabled when the library is
+available. They set USE_CUSPARSELT and USE_CUFILE, and libcusparse_lt
+and libcufile are only added to buildInputs when enabled. Also set
+USE_CUDSS=0 explicitly on CUDA builds.
 
-## Things done
+PyTorch enables cuSPARSELt, cuDSS and cuFile by default on CUDA builds,
+and silently turns each one off when the library is not found. Until
+now they were only picked up implicitly through buildInputs, with no way
+to control them.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+cuDSS is disabled because torch's cuDSS backend still uses the pre-0.8
+cudssMatrixCreateCsr API and fails to compile against cuDSS 0.8.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+The CPU and ROCm derivations are unchanged.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573577
-base-commit: 2aff0468ae9ba86d216bdc41427acc164216d932
+ .../python-modules/torch/source/default.nix        | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+index d462c1cd428b..3586dc3750c5 100644
+--- a/pkgs/development/python-modules/torch/source/default.nix
++++ b/pkgs/development/python-modules/torch/source/default.nix
+@@ -26,6 +26,8 @@
+   # Use the system NCCL as long as we're targeting CUDA on a supported platform.
+   useSystemNccl ? (cudaSupport && cudaPackages.nccl.meta.available || rocmSupport),
+   withNvshmem ? (cudaSupport && cudaPackages.libnvshmem.meta.available),
++  withCusparselt ? (cudaSupport && cudaPackages.libcusparse_lt.meta.available),
++  withCufile ? (cudaSupport && cudaPackages.libcufile.meta.available),
+   withTensorboard ? false,
+   MPISupport ? false,
+   mpi,
+@@ -507,6 +509,12 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+     );
+     USE_VULKAN = setBool vulkanSupport;
+   }
++  // lib.optionalAttrs cudaSupport {
++    USE_CUSPARSELT = setBool withCusparselt;
++    # torch's cuDSS backend doesn't build against cuDSS >= 0.8
++    USE_CUDSS = setBool false;
++    USE_CUFILE = setBool withCufile;
++  }
+   // lib.optionalAttrs vulkanSupport {
+     VULKAN_SDK = shaderc.bin;
+   }
+@@ -598,11 +606,9 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+       cuda_nvtx # -llibNVToolsExt
+       libcublas
+       libcufft
+-      libcufile
+       libcurand
+       libcusolver
+       libcusparse
+-      libcusparse_lt
+     ]
+     ++ lists.optionals (cudaPackages ? cudnn) [ cudnn ]
+     ++ lists.optionals useSystemNccl [
+@@ -613,6 +619,8 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+     ++ lists.optionals withNvshmem [
+       cudaPackages.libnvshmem
+     ]
++    ++ lists.optionals withCufile [ cudaPackages.libcufile ]
++    ++ lists.optionals withCusparselt [ cudaPackages.libcusparse_lt ]
+     ++ [
+       cuda_profiler_api # <cuda_profiler_api.h>
+     ]
+@@ -772,6 +780,8 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+       unroll-src
+       gpuTargetString
+       rocmtoolkit_joined
++      withCusparselt
++      withCufile
+       ;
+     cudaCapabilities = if cudaSupport then supportedCudaCapabilities else [ ];
+     # At least for 1.10.2 `torch.fft` is unavailable unless BLAS provider is MKL. This attribute allows for easy detection of its availability.
