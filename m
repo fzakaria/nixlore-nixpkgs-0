@@ -1,64 +1,65 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/54] swiftPackages.swift-collections: only define targets once
-Date: Tue, 13 Oct 2026 03:50:10 +0000
-Message-ID: <573476.patch.7ea44ba21d9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/54] swiftPackages.swift-corelibs-foundation: only define targets once
+Date: Tue, 13 Oct 2026 03:50:11 +0000
+Message-ID: <573476.patch.3407ad0b8b2c@nixpkgs.nixlore.dev>
 In-Reply-To: <573476@nixpkgs.nixlore.dev>
 References: <573476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573476/commits/7ea44ba21d9afb9bd56f73d7b6f926b63c394227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573476/commits/3407ad0b8b2c0f3dd8cfcf76e31d3b4522f1baa0
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../files/SwiftCollectionsConfig.cmake        | 38 ++++++++++---------
- 1 file changed, 20 insertions(+), 18 deletions(-)
+ .../files/FoundationConfig.cmake              | 40 ++++++++-----------
+ 1 file changed, 17 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-collections/files/SwiftCollectionsConfig.cmake b/pkgs/development/compilers/swift/by-name/sw/swift-collections/files/SwiftCollectionsConfig.cmake
-index 6847ed976e5c..31bb4118181b 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-collections/files/SwiftCollectionsConfig.cmake
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-collections/files/SwiftCollectionsConfig.cmake
-@@ -1,21 +1,23 @@
- set(CollectionModules
--    _RopeModule
--    BasicContainers
--    BitCollections
--    Collections
--    ContainersPreview
--    DequeModule
--    HashTreeCollections
--    HeapModule
--    InternalCollectionsUtilities
--    OrderedCollections
--    TrailingElementsModule
-+        _RopeModule
-+        BasicContainers
-+        BitCollections
-+        Collections
-+        ContainersPreview
-+        DequeModule
-+        HashTreeCollections
-+        HeapModule
-+        InternalCollectionsUtilities
-+        OrderedCollections
-+        TrailingElementsModule
- )
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/files/FoundationConfig.cmake b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/files/FoundationConfig.cmake
+index 159354b71c3e..f96c1153e4a1 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/files/FoundationConfig.cmake
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/files/FoundationConfig.cmake
+@@ -1,25 +1,19 @@
+-if (NOT TARGET _FoundationICU)
+-    find_package(_FoundationICU)
+-endif ()
+-
+-if (NOT TARGET SwiftCollections::_RopeModule)
+-    find_package(SwiftCollections)
+-endif ()
++find_package(_FoundationICU)
++find_package(SwiftCollections)
++find_package(SwiftFoundation)
  
--foreach(CollectionModule ${CollectionModules})
--    add_library(SwiftCollections::${CollectionModule} @buildType@ IMPORTED)
--    set_target_properties(SwiftCollections::${CollectionModule} PROPERTIES
--        IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}${CollectionModule}${CMAKE_@buildType@_LIBRARY_SUFFIX}"
--        INTERFACE_INCLUDE_DIRECTORIES "@include@/lib/swift/@swiftPlatform@"
--    )
--endforeach()
-+foreach (CollectionModule ${CollectionModules})
-+    if (NOT TARGET SwiftCollections::${CollectionModule})
-+        add_library(SwiftCollections::${CollectionModule} @buildType@ IMPORTED)
-+        set_target_properties(SwiftCollections::${CollectionModule} PROPERTIES
-+                IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}${CollectionModule}${CMAKE_@buildType@_LIBRARY_SUFFIX}"
-+                INTERFACE_INCLUDE_DIRECTORIES "@include@/lib/swift/@swiftPlatform@"
-+        )
-+    endif ()
-+endforeach ()
+-if (NOT TARGET FoundationEssentials)
+-    find_package(SwiftFoundation)
++if (NOT TARGET Foundation)
++    add_library(Foundation @buildType@ IMPORTED)
++    set_target_properties(Foundation PROPERTIES
++            IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}Foundation${CMAKE_@buildType@_LIBRARY_SUFFIX}"
++            INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift;@dev@/lib/swift/@swiftPlatform@"
++    )
++    target_link_libraries(FoundationEssentials INTERFACE
++            _FoundationICU
++            FoundationEssentials
++            FoundationInternationalization
++            SwiftCollections::_RopeModule
++            SwiftCollections::InternalCollectionsUtilities
++            SwiftCollections::OrderedCollections
++    )
+ endif ()
+-
+-add_library(Foundation @buildType@ IMPORTED)
+-set_target_properties(Foundation PROPERTIES
+-        IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}Foundation${CMAKE_@buildType@_LIBRARY_SUFFIX}"
+-        INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift;@dev@/lib/swift/@swiftPlatform@"
+-)
+-target_link_libraries(FoundationEssentials INTERFACE
+-        _FoundationICU
+-        FoundationEssentials
+-        FoundationInternationalization
+-        SwiftCollections::_RopeModule
+-        SwiftCollections::InternalCollectionsUtilities
+-        SwiftCollections::OrderedCollections
+-)
