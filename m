@@ -1,41 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zwave-js-ui: 11.24.2 -> 11.24.3
-Date: Tue, 13 Oct 2026 23:08:44 +0000
-Message-ID: <573819.patch.6578b4582b06@nixpkgs.nixlore.dev>
-In-Reply-To: <573819@nixpkgs.nixlore.dev>
-References: <573819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlabform: init at 6.2.4
+Date: Tue, 13 Oct 2026 23:08:55 +0000
+Message-ID: <573811.c6157122003@nixpkgs.nixlore.dev>
+In-Reply-To: <573811@nixpkgs.nixlore.dev>
+References: <573811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573819/commits/6578b4582b06c108e5b6efbe20abe8aa493f1b22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573811#issuecomment-6157122003
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zw/zwave-js-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zw/zwave-js-ui/package.nix b/pkgs/by-name/zw/zwave-js-ui/package.nix
-index 8f6133d733da..41e82b10d473 100644
---- a/pkgs/by-name/zw/zwave-js-ui/package.nix
-+++ b/pkgs/by-name/zw/zwave-js-ui/package.nix
-@@ -7,15 +7,15 @@
- 
- buildNpmPackage rec {
-   pname = "zwave-js-ui";
--  version = "11.24.2";
-+  version = "11.24.3";
- 
-   src = fetchFromGitHub {
-     owner = "zwave-js";
-     repo = "zwave-js-ui";
-     tag = "v${version}";
--    hash = "sha256-DRjos1Ay1UylUvJJojDAFB8+B5gW9DgjKSfAUp1WamY=";
-+    hash = "sha256-Td93QUARvZHK1FZEB4ard6Lo43TgMKpz129/Knu4OQI=";
-   };
--  npmDepsHash = "sha256-vFRRZxzKWoqNvrvXD1LKGs5oBqsF12yB4YoxdjPZQoI=";
-+  npmDepsHash = "sha256-VS//DmkU/wP595PMslQIioAoOnW52kl8m5VX2qd+Geo=";
- 
-   passthru.tests.zwave-js-ui = nixosTests.zwave-js-ui;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573811`
+Commit: [`b6202cbe4f50d9af03860bb0bfd3fe7aad27e584`](https://github.com/NixOS/nixpkgs/commit/b6202cbe4f50d9af03860bb0bfd3fe7aad27e584) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b6202cbe4f50d9af03860bb0bfd3fe7aad27e584..pull/573811/head))
+Merge: [`76cb8cbd61adc4316b1663e0f9a4f1c6ce24ee81`](https://github.com/NixOS/nixpkgs/commit/76cb8cbd61adc4316b1663e0f9a4f1c6ce24ee81)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/38481729579/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- hiera-eyaml
+- yamlpath
+- gitlabform
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- hiera-eyaml
+- yamlpath
+- gitlabform
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- gitlabform
+- hiera-eyaml
+- yamlpath
