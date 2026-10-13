@@ -1,17 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 1.0.160 -> 1.0.161
-Date: Tue, 13 Oct 2026 20:16:56 +0000
-Message-ID: <573339.r5509424191@nixpkgs.nixlore.dev>
-In-Reply-To: <573339@nixpkgs.nixlore.dev>
-References: <573339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-chat-exporter: 0.13.0 -> 0.13.1
+Date: Tue, 13 Oct 2026 20:18:00 +0000
+Message-ID: <573353.merged.1791922680@nixpkgs.nixlore.dev>
+In-Reply-To: <573353@nixpkgs.nixlore.dev>
+References: <573353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573339#pullrequestreview-5509424191
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573353
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
+Merged into master as e5315415fa242b4f1f4a7e56f5801837acfc7fe7.
