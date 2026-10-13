@@ -1,27 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update license metadata section with modern practices
-Date: Tue, 13 Oct 2026 16:14:27 +0000
-Message-ID: <573331.rc4261132932@nixpkgs.nixlore.dev>
-In-Reply-To: <573331.patch.c720148d60fc@nixpkgs.nixlore.dev>
-References: <573331@nixpkgs.nixlore.dev> <573331.patch.c720148d60fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] emacs: patch CVE-2026-108976
+Date: Tue, 13 Oct 2026 16:18:41 +0000
+Message-ID: <573455.c6150046377@nixpkgs.nixlore.dev>
+In-Reply-To: <573455@nixpkgs.nixlore.dev>
+References: <573455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573331#discussion_r4261132932
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573455#issuecomment-6150046377
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -77,15 +77,18 @@ A link or a list of links to the location of Changelog for a package. A link may
-> [...]
-> +- Multiple licenses covering the same part of a package, where users can select which to use: `with lib.licenses; OR [ mit asl20 ]`.
-> +- Multiple licenses covering the same part of a package, where users are bound by the obligations of all (rare): `with lib.licenses; AND [ bsd3 gpl2Only ]`.
->  
-> -For details, see [Licenses](#sec-meta-license).
-> +The list of valid licenses is defined in [`nixpkgs/lib/licenses/licenses.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix).
-> +See [Licenses](#sec-meta-license) for additional generic values.
-> +Custom licenses may be specified directly in the `license` field, using the same format as in the license list.
-> +This should only be done when the license is unlikely to be useful for other packages.
+`emacs` builds fine.  Merging.
 
-Also for anything that has an spdxId
+---
+
+Thanks for the clarification.
+
+> Possibly the doing of mergiraf in my setup.
+
+This tool seems useful.  I can confirm that git cherry-pick succeeds with this tool.
+
+> a piece of silicon running linear algebra functions
+
+non-linear functions, I think. :)
