@@ -1,51 +1,50 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] moltenvk: use a custom namespace for SPIRV-Cross
-Date: Wed, 14 Oct 2026 13:56:44 +0000
-Message-ID: <574016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spirv-cross: allow the C++ namespace to be overridden
+Date: Wed, 14 Oct 2026 13:56:45 +0000
+Message-ID: <574016.patch.c4c03fde0ffe@nixpkgs.nixlore.dev>
+In-Reply-To: <574016@nixpkgs.nixlore.dev>
+References: <574016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574016/commits/c4c03fde0ffe49d53716873bc72fc575c192d6b6
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replacement PR for https://github.com/NixOS/nixpkgs/pull/573645.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/485083
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+SPIRV-Cross is linked statically. Some applications may vendor their own
+version of SPIRV-Cross, which can cause crashes due to ODR violations
+and conflicting symbols. This is needed primarily by MoltenVK.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574016
-base-commit: a7d9cda44667742f4a535c9c1bc05fd7b18927f4
+ pkgs/by-name/sp/spirv-cross/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spirv-cross/package.nix b/pkgs/by-name/sp/spirv-cross/package.nix
+index 8e2e91c3d527..ee7fa53a9116 100644
+--- a/pkgs/by-name/sp/spirv-cross/package.nix
++++ b/pkgs/by-name/sp/spirv-cross/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   python3,
++  withSpirvCrossNamespaceOverride ? null,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -22,9 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
+     python3
+   ];
+ 
+-  cmakeFlags = lib.optionals stdenv.hostPlatform.isUnix [
+-    (lib.cmakeBool "SPIRV_CROSS_SHARED" true)
+-  ];
++  cmakeFlags =
++    lib.optionals stdenv.hostPlatform.isUnix [
++      (lib.cmakeBool "SPIRV_CROSS_SHARED" true)
++    ]
++    ++ lib.optionals (withSpirvCrossNamespaceOverride != null) [
++      (lib.cmakeFeature "SPIRV_CROSS_NAMESPACE_OVERRIDE" withSpirvCrossNamespaceOverride)
++    ];
+ 
+   postFixup = ''
+     substituteInPlace $out/lib/pkgconfig/*.pc \
