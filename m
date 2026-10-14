@@ -1,15 +1,15 @@
-From: "twassman" <twassman@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-beta: drop; firefox-devedition: remove me as maintainer
-Date: Wed, 14 Oct 2026 09:03:24 +0000
-Message-ID: <567849.c6164793538@nixpkgs.nixlore.dev>
-In-Reply-To: <567849@nixpkgs.nixlore.dev>
-References: <567849@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: composefs
+Date: Wed, 14 Oct 2026 11:36:25 +0000
+Message-ID: <567933.c6167425792@nixpkgs.nixlore.dev>
+In-Reply-To: <567933@nixpkgs.nixlore.dev>
+References: <567933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567849#issuecomment-6164793538
-X-GitHub-Login: twassman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567933#issuecomment-6167425792
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be willing to maintain Firefox Beta, if that would be reasonable? I don't have previous Nixpkgs maintainer experience, but am vaguely familiar with its Firefox packaging & contributed a few updates a few months ago (#518948, #523181, #537915).
+@burgerdev https://github.com/NixOS/nixpkgs/pull/573977 Should fix these issues, if you could test them
