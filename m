@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
-Date: Wed, 14 Oct 2026 09:08:12 +0000
-Message-ID: <573943.c6164878951@nixpkgs.nixlore.dev>
-In-Reply-To: <573943@nixpkgs.nixlore.dev>
-References: <573943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lixPackageSets.lix_2_95.lix: drop unsupported option mimalloc
+Date: Wed, 14 Oct 2026 09:09:52 +0000
+Message-ID: <573942.merged.1791968992@nixpkgs.nixlore.dev>
+In-Reply-To: <573942@nixpkgs.nixlore.dev>
+References: <573942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943#issuecomment-6164878951
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573942
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only one commit here is actually llm-assisted, because I cherry-picked it from https://github.com/NixOS/nixpkgs/pull/571158. I double-checked that commit against my own query using nix-index.
+Merged into master as 982cb8808385d73a10d9b79d7af8829b40d84cdb.
