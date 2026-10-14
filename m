@@ -1,34 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "justanoobcoder" <justanoobcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] cudaPackages.nvtx: add GaetanLepage to maintainers
-Date: Wed, 14 Oct 2026 00:56:21 +0000
-Message-ID: <573836.patch.7f7bd476cef5@nixpkgs.nixlore.dev>
-In-Reply-To: <573836@nixpkgs.nixlore.dev>
-References: <573836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcitx5-lotus: 5.0.0 -> 5.0.2
+Date: Wed, 14 Oct 2026 00:57:03 +0000
+Message-ID: <573837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573836/commits/7f7bd476cef53c5f50d266b31f614d1926bce0b6
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573837
+X-GitHub-Login: justanoobcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/packages/nvtx/source.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Changes:
+- Update hash
+- Drop `go` dependency
 
-diff --git a/pkgs/development/cuda-modules/packages/nvtx/source.nix b/pkgs/development/cuda-modules/packages/nvtx/source.nix
-index 98a6f3d85bec..544b2be3beaa 100644
---- a/pkgs/development/cuda-modules/packages/nvtx/source.nix
-+++ b/pkgs/development/cuda-modules/packages/nvtx/source.nix
-@@ -136,7 +136,10 @@ stdenv.mkDerivation (finalAttrs: {
-       "aarch64-linux"
-       "x86_64-linux"
-     ];
--    maintainers = [ lib.maintainers.connorbaker ];
-+    maintainers = with lib.maintainers; [
-+      GaetanLepage
-+      connorbaker
-+    ];
-     teams = [ lib.teams.cuda ];
-   };
- })
+Changelog: https://github.com/LotusInputMethod/fcitx5-lotus/compare/v5.0.0...v5.0.2
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573837
+base-commit: e6da1f9db6d0c209655096bf772569219022cbf8
