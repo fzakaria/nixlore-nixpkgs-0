@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscontrol: 5.3.1 -> 5.4.0
-Date: Wed, 14 Oct 2026 21:10:20 +0000
-Message-ID: <574079.merged.1792012220@nixpkgs.nixlore.dev>
-In-Reply-To: <574079@nixpkgs.nixlore.dev>
-References: <574079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygobject3: avoid leaking native python when cross compiling
+Date: Wed, 14 Oct 2026 21:13:46 +0000
+Message-ID: <574145.r5524737375@nixpkgs.nixlore.dev>
+In-Reply-To: <574145@nixpkgs.nixlore.dev>
+References: <574145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574079
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574145#pullrequestreview-5524737375
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4188bc73038d3717792f4989834d6dc41a561efc.
+The PR's base branch is set to `master`, but this PR causes 11425 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
