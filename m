@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wuyoli" <wuyoli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mint-x-icons: 1.7.9 -> 1.8.0
-Date: Wed, 14 Oct 2026 19:25:43 +0000
-Message-ID: <573766.merged.1792005943@nixpkgs.nixlore.dev>
-In-Reply-To: <573766@nixpkgs.nixlore.dev>
-References: <573766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wxpython_4_3: init at 4.3.2, kicad: use wxwidgets_3_3
+Date: Wed, 14 Oct 2026 19:26:05 +0000
+Message-ID: <573953.r5523483109@nixpkgs.nixlore.dev>
+In-Reply-To: <573953@nixpkgs.nixlore.dev>
+References: <573953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573766
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573953#pullrequestreview-5523483109
+X-GitHub-Login: wuyoli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 185267e08bf02204a0b0604b3a138a8500929784.
+Approved.
+
+lgtm, tested kicad and interactive-html-bom
+
+Reviewed-by: wuyoli <wuyoli@users.noreply.github.com>
