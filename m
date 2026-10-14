@@ -1,39 +1,33 @@
 From: "glyph" <mail@apophenic.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/56] nixos/fluxer: do not add fluxer.target unconditionally
-Date: Wed, 14 Oct 2026 17:11:11 +0000
-Message-ID: <574069.patch.4cb6ac50b17e@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/56] nixos/fluxer: fluxer.target: wantedBy multi-user.target, after network-online.target
+Date: Wed, 14 Oct 2026 17:11:12 +0000
+Message-ID: <574069.patch.d3ec62a8f021@nixpkgs.nixlore.dev>
 In-Reply-To: <574069@nixpkgs.nixlore.dev>
 References: <574069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/4cb6ac50b17e251bc5c186ddc964100088f2f8bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/d3ec62a8f02151dc69c22d70475dd4108cd35196
 X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/fluxer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/web-apps/fluxer/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/web-apps/fluxer/default.nix b/nixos/modules/services/web-apps/fluxer/default.nix
-index 67dbb903c12c..42930c42d667 100644
+index 42930c42d667..4c3fc57da724 100644
 --- a/nixos/modules/services/web-apps/fluxer/default.nix
 +++ b/nixos/modules/services/web-apps/fluxer/default.nix
-@@ -640,12 +640,12 @@ in
-   };
- 
+@@ -642,7 +642,9 @@ in
    config = {
--    systemd.targets."fluxer" = {
--      enable = cfg.enable;
-+    systemd.targets."fluxer" = mkIf cfg.enable {
-+      enable = true;
-       wantedBy = [ "network-online.target" ];
+     systemd.targets."fluxer" = mkIf cfg.enable {
+       enable = true;
+-      wantedBy = [ "network-online.target" ];
++      wantedBy = [ "multi-user.target" ];
++      wants = [ "network-online.target" ];
++      after = [ "network-online.target" ];
      };
--    systemd.targets."fluxer-svc" = {
--      enable = cfg.enable;
-+    systemd.targets."fluxer-svc" = mkIf cfg.enable {
-+      enable = true;
-       wantedBy = [ "fluxer.target" ];
-     };
- 
+     systemd.targets."fluxer-svc" = mkIf cfg.enable {
+       enable = true;
