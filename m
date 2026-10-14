@@ -1,22 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pkgConfigCheckHook: init
-Date: Wed, 14 Oct 2026 06:59:10 +0000
-Message-ID: <573917.rc4267707468@nixpkgs.nixlore.dev>
-In-Reply-To: <573917.patch.51ea1624cb27@nixpkgs.nixlore.dev>
-References: <573917@nixpkgs.nixlore.dev> <573917.patch.51ea1624cb27@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 07:00:47 +0000
+Message-ID: <573917.rc4267719217@nixpkgs.nixlore.dev>
+In-Reply-To: <573917.patch.efbb5cc99ed0@nixpkgs.nixlore.dev>
+References: <573917@nixpkgs.nixlore.dev> <573917.patch.efbb5cc99ed0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573917#discussion_r4267707468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573917#discussion_r4267719217
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lunasvg/package.nix b/pkgs/by-name/lu/lunasvg/package.nix
-> @@ -54,7 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
->      license = lib.licenses.mit;
->      maintainers = [ lib.maintainers.eymeric ];
->      platforms = lib.platforms.all;
-> -    pkgConfigModules = [ "lunasvg" ];
+> diff --git a/pkgs/by-name/pk/pkgConfigCheckHook/package.nix b/pkgs/by-name/pk/pkgConfigCheckHook/package.nix
+> @@ -0,0 +1,15 @@
+> [...]
+> +makeSetupHook {
+> +  name = "pkg-config-check-hook";
+> +
+> +  propagatedNativeBuildInputs = [ pkg-config ];
+> +
+> +  substitutions = {
+> +    pkgconfig = lib.getExe pkg-config;
+> +  };
 
-should we have norms for this? do we value this kind of metadata being in `.meta`? or are we fine with it just being `pkgConfigModules`?
+TODO: add tests like https://github.com/NixOS/nixpkgs/pull/558216
