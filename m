@@ -1,46 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.272 -> 0.0.280
-Date: Wed, 14 Oct 2026 14:17:40 +0000
-Message-ID: <573952.c6170491257@nixpkgs.nixlore.dev>
-In-Reply-To: <573952@nixpkgs.nixlore.dev>
-References: <573952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/labwc: add withUWSM setting
+Date: Wed, 14 Oct 2026 14:19:55 +0000
+Message-ID: <574018.rc4271996744@nixpkgs.nixlore.dev>
+In-Reply-To: <574018.patch.98b228f19334@nixpkgs.nixlore.dev>
+References: <574018@nixpkgs.nixlore.dev> <574018.patch.98b228f19334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573952#issuecomment-6170491257
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574018#discussion_r4271996744
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/programs/wayland/labwc.nix b/nixos/modules/programs/wayland/labwc.nix
+> @@ -14,6 +14,17 @@ in
+> [...]
+>      package = lib.mkPackageOption pkgs "labwc" { };
+> +
+> +    withUWSM = lib.mkEnableOption null // {
+> +      default = false;
+> +      example = true;
+> +      description = ''
+> +        Launch labwc with the UWSM (Universal Wayland Session Manager) session manager.
+> +        This has improved systemd support and is recommended for most users.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 573952`
-Commit: `74269cd48f2ef1870cc796950103c07bd02fd4e6`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python313Packages.disposable-email-domains
-- python314Packages.disposable-email-domains
-- weblate
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- python313Packages.disposable-email-domains
-- python314Packages.disposable-email-domains
-- weblate
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python313Packages.disposable-email-domains
-- python314Packages.disposable-email-domains
+If this is recommended for most users then why is off by default
