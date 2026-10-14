@@ -1,51 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.django-ipware: use finalAttrs
-Date: Wed, 14 Oct 2026 20:54:49 +0000
-Message-ID: <574142.patch.2626a41e100a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] paperless-ngx: unpin python-ipware
+Date: Wed, 14 Oct 2026 20:54:50 +0000
+Message-ID: <574142.patch.47370d2fc20c@nixpkgs.nixlore.dev>
 In-Reply-To: <574142@nixpkgs.nixlore.dev>
 References: <574142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574142/commits/2626a41e100ab8ded85543bcefcde8da941bba75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574142/commits/47370d2fc20c2cc7453dcca0199a55bed9a40aac
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-ipware/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/pa/paperless-ngx/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/django-ipware/default.nix b/pkgs/development/python-modules/django-ipware/default.nix
-index c1378139d125..64e7c33af5f0 100644
---- a/pkgs/development/python-modules/django-ipware/default.nix
-+++ b/pkgs/development/python-modules/django-ipware/default.nix
-@@ -9,7 +9,7 @@
-   pytest-django,
- }:
+diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+index e71a5c48f2a2..c6e7f8fde58b 100644
+--- a/pkgs/by-name/pa/paperless-ngx/package.nix
++++ b/pkgs/by-name/pa/paperless-ngx/package.nix
+@@ -84,6 +84,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "django-ipware";
-   version = "8.0.0";
-   pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "un33k";
-     repo = "django-ipware";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-T+9AUpxe7VrB6UzS9sWYaMtti6cz35S0nKJbYWLSF2c=";
-   };
- 
-@@ -40,8 +40,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Django application to retrieve user's IP address";
-     homepage = "https://github.com/un33k/django-ipware";
--    changelog = "https://github.com/un33k/django-ipware/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/un33k/django-ipware/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+   pythonRelaxDeps = [
+     "django-allauth"
++    "python-ipware"
+     "redis"
+     "regex"
+     "turbohtml"
