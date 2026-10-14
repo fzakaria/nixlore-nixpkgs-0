@@ -1,71 +1,227 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cudaPackages.nvcomp: 5.3.0 -> 6.0.0, add gpuCheck
-Date: Wed, 14 Oct 2026 20:45:29 +0000
-Message-ID: <574138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cudaPackages.nvcomp: 5.3.0 -> 6.0.0
+Date: Wed, 14 Oct 2026 20:45:30 +0000
+Message-ID: <574138.patch.66d6a3f2d032@nixpkgs.nixlore.dev>
+In-Reply-To: <574138@nixpkgs.nixlore.dev>
+References: <574138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574138/commits/66d6a3f2d0329e5a88c62cbf3e8cf5537dd352ef
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvCOMP [6.0.0](https://docs.nvidia.com/cuda/nvcomp/release_notes.html) (2026-10-13) for every package set; the manifest has the same platforms and CUDA 12/13 variants as 5.3.0 (no linux-aarch64).
+Changelog: https://docs.nvidia.com/cuda/nvcomp/release_notes.html
 
-Compatibility ([requirements](https://docs.nvidia.com/cuda/nvcomp/installation.html), and `cuobjdump` of the libraries):
-
-| | CUDA 12 variant | CUDA 13 variant |
-|---|---|---|
-| CUDA (dynamic / static) | ≥ 12.0 / ≥ 12.5 | ≥ 13.0 / ≥ 13.1 |
-| SASS | sm_70–sm_120, including sm_87 (Orin) | sm_75–sm_120, including sm_110 (Thor) |
-| PTX | compute_120 | compute_120 |
-
-So every package set is covered, except that NVIDIA lists CUDA 13.1 as the minimum for the static library, which `cudaPackages_13_0` ships (as it did with 5.3.0). The existing compute capability ≥ 7.0 assertion still holds. Availability is unchanged in every set on x86_64-linux and aarch64-linux, for Orin (8.7) and Thor (11.0).
-
-**Breaking:** the soname is now `libnvcomp.so.6`, and the C API changed (e.g. `*GetTempSizeAsync` → `*GetTempSize`, now taking a `cudaStream_t`; reworked Cascaded options). nvCOMP 6.0 can't decompress HLIF or low-level Cascaded data from earlier releases, and the ANS format changed. Nothing in Nixpkgs depends on `nvcomp`. 6.0 also ships `bin/nvlzcat`.
-
-The second commit adds `passthru.gpuCheck`, which compresses and decompresses a batch with the batched LZ4 C API on the GPU and checks the result (moving the expression to `nvcomp/package.nix` next to its source).
-
-## Testing
-
-- Builds (all outputs) for all eight package sets on x86_64-linux, and for CUDA 12.9, 13.0, and 13.4 on aarch64-linux.
-- `gpuCheck` passes on a GB10 (SM 12.1) with CUDA 12.9, 13.0, and 13.4 (8 × 64 KiB, all chunks successful, identical output); `nvlzcat` decompresses a gzip stream.
-- The move leaves the `nvcomp` derivations unchanged.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574138
-base-commit: 27df333df15c891c464f53590d190a6f38ef0063
+ .../manifests/nvcomp/redistrib_5.3.0.json     | 57 -------------------
+ .../manifests/nvcomp/redistrib_6.0.0.json     | 57 +++++++++++++++++++
+ pkgs/top-level/cuda-packages.nix              | 16 +++---
+ 3 files changed, 65 insertions(+), 65 deletions(-)
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/manifests/nvcomp/redistrib_5.3.0.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/nvcomp/redistrib_6.0.0.json
+
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/nvcomp/redistrib_5.3.0.json b/pkgs/development/cuda-modules/_cuda/manifests/nvcomp/redistrib_5.3.0.json
+deleted file mode 100644
+index 42ef1333c7c9..000000000000
+--- a/pkgs/development/cuda-modules/_cuda/manifests/nvcomp/redistrib_5.3.0.json
++++ /dev/null
+@@ -1,57 +0,0 @@
+-{
+-    "release_date": "2026-07-14",
+-    "release_label": "5.3.0",
+-    "release_product": "nvcomp",
+-    "nvcomp": {
+-        "version": "5.3.0.16",
+-        "linux-x86_64": {
+-            "cuda12": {
+-                "relative_path": "nvcomp/linux-x86_64/nvcomp-linux-x86_64-5.3.0.16_cuda12-archive.tar.xz",
+-                "sha256": "1def6bb0fa51d8ea3fe0c43ae1c58df2f63808ced7444267e14245583ec23f6f",
+-                "md5": "a87829a014089f7201bd1a84f6bb2888",
+-                "size": "54327468"
+-            },
+-            "cuda13": {
+-                "relative_path": "nvcomp/linux-x86_64/nvcomp-linux-x86_64-5.3.0.16_cuda13-archive.tar.xz",
+-                "sha256": "2c36f5af63c37e4afe13d14f912e84130e6a05f07b066547b3e028c4ca54c866",
+-                "md5": "f78f5a98b24baff58e0c98487221e155",
+-                "size": "46696884"
+-            }
+-        },
+-        "cuda_variant": [
+-            "12",
+-            "13"
+-        ],
+-        "linux-sbsa": {
+-            "cuda12": {
+-                "relative_path": "nvcomp/linux-sbsa/nvcomp-linux-sbsa-5.3.0.16_cuda12-archive.tar.xz",
+-                "sha256": "1c982830d3c0c4b9e6fc55822cfe4f26b56347ddfa29725ee14e1605291bf772",
+-                "md5": "b5a2684579a5184a1bfe269bce72a27c",
+-                "size": "53616944"
+-            },
+-            "cuda13": {
+-                "relative_path": "nvcomp/linux-sbsa/nvcomp-linux-sbsa-5.3.0.16_cuda13-archive.tar.xz",
+-                "sha256": "d0b42d81db2eed6725058359e6eb287b5d4748dcccc95c93f337bce15fc8c3bf",
+-                "md5": "c50c53d76ab07686a86c387953b8db4e",
+-                "size": "46521748"
+-            }
+-        },
+-        "name": "NVIDIA nvCOMP library",
+-        "license": "nvCOMP library",
+-        "license_path": "nvcomp/LICENSE.txt",
+-        "windows-x86_64": {
+-            "cuda12": {
+-                "relative_path": "nvcomp/windows-x86_64/nvcomp-windows-x86_64-5.3.0.16_cuda12-archive.zip",
+-                "sha256": "8549b0815770dcbf4d8496dc988fc118f9b9eb58e99a1f74b5b8f31b0e452151",
+-                "md5": "d93f44cbee8b27a06fa3a5137c30a8ae",
+-                "size": "66899053"
+-            },
+-            "cuda13": {
+-                "relative_path": "nvcomp/windows-x86_64/nvcomp-windows-x86_64-5.3.0.16_cuda13-archive.zip",
+-                "sha256": "f5d8573d6dd48f40c394d19a26bb96fc3b94cd3a6f74fff43dd32e6df141c70d",
+-                "md5": "7b3cdff063b2258564764f9fa3bcfaf3",
+-                "size": "47340769"
+-            }
+-        }
+-    }
+-}
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/nvcomp/redistrib_6.0.0.json b/pkgs/development/cuda-modules/_cuda/manifests/nvcomp/redistrib_6.0.0.json
+new file mode 100644
+index 000000000000..71cde70aed9b
+--- /dev/null
++++ b/pkgs/development/cuda-modules/_cuda/manifests/nvcomp/redistrib_6.0.0.json
+@@ -0,0 +1,57 @@
++{
++    "release_date": "2026-10-13",
++    "release_label": "6.0.0",
++    "release_product": "nvcomp",
++    "nvcomp": {
++        "name": "NVIDIA nvCOMP library",
++        "version": "6.0.0.12",
++        "linux-x86_64": {
++            "cuda12": {
++                "relative_path": "nvcomp/linux-x86_64/nvcomp-linux-x86_64-6.0.0.12_cuda12-archive.tar.xz",
++                "sha256": "0c8d03cd9689f8c29e7d3863ffe2acc8c7ebd2cabe4a32f5a13b67c168801491",
++                "md5": "7aa5835ab46c5982e47ea82cfb6574c8",
++                "size": "60136160"
++            },
++            "cuda13": {
++                "relative_path": "nvcomp/linux-x86_64/nvcomp-linux-x86_64-6.0.0.12_cuda13-archive.tar.xz",
++                "sha256": "fc46eb005b1ad4d9ff6ee5b7c5b1892021adbe1b8db0ed12e9ded0df102e3611",
++                "md5": "7e59ae4a40655b5142acd479624ac108",
++                "size": "50168640"
++            }
++        },
++        "cuda_variant": [
++            "12",
++            "13"
++        ],
++        "linux-sbsa": {
++            "cuda12": {
++                "relative_path": "nvcomp/linux-sbsa/nvcomp-linux-sbsa-6.0.0.12_cuda12-archive.tar.xz",
++                "sha256": "f60479156f2bd7423f701f462f8526bd3003e5f1f0cdfa9e67b59e506a39776f",
++                "md5": "c7509d99d65edf974a2f559c38eb826c",
++                "size": "61322088"
++            },
++            "cuda13": {
++                "relative_path": "nvcomp/linux-sbsa/nvcomp-linux-sbsa-6.0.0.12_cuda13-archive.tar.xz",
++                "sha256": "4ec203f46630a0333b02b54ef81da1d3904542acd06ce78bb832f2c2ee7c24d1",
++                "md5": "4d88da4522439109f951544f49bbb7b2",
++                "size": "56406160"
++            }
++        },
++        "license": "nvCOMP library",
++        "license_path": "nvcomp/LICENSE.txt",
++        "windows-x86_64": {
++            "cuda12": {
++                "relative_path": "nvcomp/windows-x86_64/nvcomp-windows-x86_64-6.0.0.12_cuda12-archive.zip",
++                "sha256": "2ac99c4b5bc72ba091054bae6bd3a67d03cb723b1d24b47edf6f4fc06806c57a",
++                "md5": "f689e73719bc21caa08007becc8b1bec",
++                "size": "74704407"
++            },
++            "cuda13": {
++                "relative_path": "nvcomp/windows-x86_64/nvcomp-windows-x86_64-6.0.0.12_cuda13-archive.zip",
++                "sha256": "9887573b47667c1c3daabb4618c3428afc91cd719d8abc0c6f4e9dccd0889ed5",
++                "md5": "2de2fba9da2dbcda9c4bda8b50a91b25",
++                "size": "52992345"
++            }
++        }
++    }
++}
+diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+index 70a88ff5c547..f2db82794ee8 100644
+--- a/pkgs/top-level/cuda-packages.nix
++++ b/pkgs/top-level/cuda-packages.nix
+@@ -52,7 +52,7 @@ let
+     cusparselt = "0.6.3";
+     cutensor = "2.8.1";
+     nppplus = "0.10.0";
+-    nvcomp = "5.3.0";
++    nvcomp = "6.0.0";
+     nvjpeg2000 = "0.11.0";
+     nvpl = "26.5";
+     nvtiff = "0.8.0";
+@@ -75,7 +75,7 @@ let
+     cusparselt = "0.7.1";
+     cutensor = "2.8.1";
+     nppplus = "0.10.0";
+-    nvcomp = "5.3.0";
++    nvcomp = "6.0.0";
+     nvjpeg2000 = "0.11.0";
+     nvpl = "26.5";
+     nvtiff = "0.8.0";
+@@ -98,7 +98,7 @@ let
+     cusparselt = "0.8.1";
+     cutensor = "2.8.1";
+     nppplus = "0.10.0";
+-    nvcomp = "5.3.0";
++    nvcomp = "6.0.0";
+     nvjpeg2000 = "0.11.0";
+     nvpl = "26.5";
+     nvtiff = "0.8.0";
+@@ -121,7 +121,7 @@ let
+     cusparselt = "0.10.0";
+     cutensor = "2.8.1";
+     nppplus = "0.10.0";
+-    nvcomp = "5.3.0";
++    nvcomp = "6.0.0";
+     nvjpeg2000 = "0.11.0";
+     nvpl = "26.5";
+     nvtiff = "0.8.0";
+@@ -138,7 +138,7 @@ let
+     cusparselt = "0.10.0";
+     cutensor = "2.8.1";
+     nppplus = "0.10.0";
+-    nvcomp = "5.3.0";
++    nvcomp = "6.0.0";
+     nvjpeg2000 = "0.11.0";
+     nvpl = "26.5";
+     nvtiff = "0.8.0";
+@@ -155,7 +155,7 @@ let
+     cusparselt = "0.10.0";
+     cutensor = "2.8.1";
+     nppplus = "0.10.0";
+-    nvcomp = "5.3.0";
++    nvcomp = "6.0.0";
+     nvjpeg2000 = "0.11.0";
+     nvpl = "26.5";
+     nvtiff = "0.8.0";
+@@ -172,7 +172,7 @@ let
+     cusparselt = "0.10.0";
+     cutensor = "2.8.1";
+     nppplus = "0.10.0";
+-    nvcomp = "5.3.0";
++    nvcomp = "6.0.0";
+     nvjpeg2000 = "0.11.0";
+     nvpl = "26.5";
+     nvtiff = "0.8.0";
+@@ -189,7 +189,7 @@ let
+     cusparselt = "0.10.0";
+     cutensor = "2.8.1";
+     nppplus = "0.10.0";
+-    nvcomp = "5.3.0";
++    nvcomp = "6.0.0";
+     nvjpeg2000 = "0.11.0";
+     nvpl = "26.5";
+     nvtiff = "0.8.0";
