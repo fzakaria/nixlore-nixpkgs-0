@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-keyvault-certificates: 4.11.2 -> 4.11.3
-Date: Tue, 13 Oct 2026 20:05:44 +0000
-Message-ID: <570055.merged.1791921944@nixpkgs.nixlore.dev>
-In-Reply-To: <570055@nixpkgs.nixlore.dev>
-References: <570055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam-reattach: modernize
+Date: Wed, 14 Oct 2026 12:16:10 +0000
+Message-ID: <570049.r5517708577@nixpkgs.nixlore.dev>
+In-Reply-To: <570049@nixpkgs.nixlore.dev>
+References: <570049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570055
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570049#pullrequestreview-5517708577
+X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adf3265b8e1dc8e6812d12edc307d80d050a5d56.
+Approved.
+
+I'm not up to date with the current convention prefs. Anyway, after a little bit of research I don't see any blockers. 👍
+
+Reviewed-by: lockejan <lockejan@users.noreply.github.com>
