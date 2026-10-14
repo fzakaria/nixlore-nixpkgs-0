@@ -1,48 +1,95 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mujoco: 3.15.0 -> 3.16.0
-Date: Wed, 14 Oct 2026 12:17:27 +0000
-Message-ID: <573986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mujoco: 3.15.0 -> 3.16.0
+Date: Wed, 14 Oct 2026 12:17:28 +0000
+Message-ID: <573986.patch.af4949dbd1eb@nixpkgs.nixlore.dev>
+In-Reply-To: <573986@nixpkgs.nixlore.dev>
+References: <573986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573986/commits/af4949dbd1eb106d655d0467ba133d1c3102b314
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/google-deepmind/mujoco/compare/3.15.0...3.16.0
 
-## Things done
+Changelog: https://mujoco.readthedocs.io/en/3.16.0/changelog.html
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573986
-base-commit: eac8737132a68a87aac83f18889c98b9e2cc8fc0
+ pkgs/by-name/mu/mujoco/package.nix                   | 12 ++++++------
+ .../python-modules/mujoco-warp/default.nix           |  2 +-
+ pkgs/development/python-modules/mujoco/default.nix   |  2 +-
+ 3 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/mu/mujoco/package.nix b/pkgs/by-name/mu/mujoco/package.nix
+index 651669fcdb8f..d09bfc40f004 100644
+--- a/pkgs/by-name/mu/mujoco/package.nix
++++ b/pkgs/by-name/mu/mujoco/package.nix
+@@ -38,8 +38,8 @@ let
+     eigen3 = fetchFromGitLab {
+       owner = "libeigen";
+       repo = "eigen";
+-      rev = "087757ad50159b5bd86ab73e4df34e6b4ea74258";
+-      hash = "sha256-TkL3tRL+hw7zHO3NUviaKDNUsrZQJJ+LqeQWaFl5TpU=";
++      rev = "b1f8b0c3b8db9c3711349144acf951226700ddb4";
++      hash = "sha256-R8VxOEjJvkBCcQRWpTi9oWI3Mhxp31wrOcQ2IQN3GIw=";
+     };
+     googletest = fetchFromGitHub {
+       owner = "google";
+@@ -50,8 +50,8 @@ let
+     miniz = fetchFromGitHub {
+       owner = "richgel999";
+       repo = "miniz";
+-      rev = "d10b03cc73475af673df40f06e5cefd1d5f940d9";
+-      hash = "sha256-hRB/0TVVQjr4VwjozfRnYKUJfeqO+1PNfdvP/rrOCR4=";
++      rev = "77d0dce8627735138c51770d1799a1ef48f2117d";
++      hash = "sha256-/MAJWZXZ+pbelFduGE75rK/x9qEzxSFEj8RJWe3JUv0=";
+     };
+     qhull = fetchFromGitHub {
+       owner = "qhull";
+@@ -90,7 +90,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mujoco";
+-  version = "3.15.0";
++  version = "3.16.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "google-deepmind";
+     repo = "mujoco";
+     tag = finalAttrs.version;
+-    hash = "sha256-o3WtBj64YZ3oqqOih5lMtdL8jxLj+1Hwu0GfMbOOYfg=";
++    hash = "sha256-pL4wtmbsRuOWsS1vfThThxvIU8EFtYU9ITaMSrSjA3I=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/python-modules/mujoco-warp/default.nix b/pkgs/development/python-modules/mujoco-warp/default.nix
+index 91e23db165b8..ba5689ce70fe 100644
+--- a/pkgs/development/python-modules/mujoco-warp/default.nix
++++ b/pkgs/development/python-modules/mujoco-warp/default.nix
+@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "google-deepmind";
+     repo = "mujoco_warp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BIKz7k7r9TPzbP7V6CxbJdHW1C3wJnL6R4Olmx3CGIA=";
++    hash = "sha256-oERRAW6Y5EmI5xoRqLBi11te7idx0rh6YRvcrxsJIlM=";
+   };
+ 
+   build-system = [
+diff --git a/pkgs/development/python-modules/mujoco/default.nix b/pkgs/development/python-modules/mujoco/default.nix
+index 129452ef6db2..2fa6471e1a78 100644
+--- a/pkgs/development/python-modules/mujoco/default.nix
++++ b/pkgs/development/python-modules/mujoco/default.nix
+@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
+   # in the project's CI.
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-JqgL8mwxzFkiGrIHT5NkmnvuDbh/hkYgKZXcIGWiHn4=";
++    hash = "sha256-dqXof4nGjmYWUZkUzYrAbcC2DNkQjvSu+S4+UG9Z3FM=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
