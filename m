@@ -1,49 +1,45 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/82] swiftPackages.swiftly: add swiftpmDepsUpdater to update-script
-Date: Wed, 14 Oct 2026 12:58:26 +0000
-Message-ID: <574002.patch.401ce8a8c613@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/82] swiftPackages.swiftly: 1.1.3 -> 1.2.0
+Date: Wed, 14 Oct 2026 12:58:27 +0000
+Message-ID: <574002.patch.ec440a3acdb8@nixpkgs.nixlore.dev>
 In-Reply-To: <574002@nixpkgs.nixlore.dev>
 References: <574002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/401ce8a8c613d661a74b6119164cd9c88617aa6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/ec440a3acdb8aef906dacc87fb7e7f48c3cf9f98
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/swiftlang/swiftly/releases/tag/1.2.0
 ---
- .../compilers/swift/by-name/sw/swiftly/package.nix         | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../compilers/swift/by-name/sw/swiftly/package.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftly/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftly/package.nix
-index 4afebbb30b05..641701129e2c 100644
+index 641701129e2c..acb195956417 100644
 --- a/pkgs/development/compilers/swift/by-name/sw/swiftly/package.nix
 +++ b/pkgs/development/compilers/swift/by-name/sw/swiftly/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  _experimental-update-script-combinators,
-   fetchFromGitHub,
-   fetchSwiftPMDeps,
-   gitUpdater,
-@@ -8,6 +9,7 @@
-   stdenv,
-   swift,
-   swiftpm,
-+  swiftpmDepsUpdater,
-   zlib,
- }:
+@@ -15,18 +15,18 @@
  
-@@ -46,7 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "swiftly";
+-  version = "1.1.3";
++  version = "1.2.0";
  
-   __structuredAttrs = true;
+   src = fetchFromGitHub {
+     owner = "swiftlang";
+     repo = "swiftly";
+     tag = finalAttrs.version;
+-    hash = "sha256-VFgmgo69Q4Y8Je0SMdB3jKGt9lNoVYAaUhSuK3RUkFE=";
++    hash = "sha256-ijBwS74sR/gY2KXO20av8OCk40318vB1W2tm1HzOlbE=";
+   };
  
--  passthru.updateScript = gitUpdater { };
-+  passthru.updateScript = _experimental-update-script-combinators.sequence [
-+    (gitUpdater { })
-+    (swiftpmDepsUpdater { })
-+  ];
+   swiftpmDeps = fetchSwiftPMDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-1KfyrQXE1HaO9WsuskzgiiEZxM/oelp40Jwzr8xJEL4=";
++    hash = "sha256-YjhqIt3e808GYEgH81dh2Uq8/2BpMQ6kjY9JAwEahe0=";
+   };
  
-   meta = {
-     description = "Swift toolchain installer and manager";
+   strictDeps = true;
