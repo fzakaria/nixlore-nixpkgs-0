@@ -1,33 +1,26 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustls-ffi: 0.15.4 -> 0.15.5
-Date: Wed, 14 Oct 2026 18:06:01 +0000
-Message-ID: <574029.r5522408580@nixpkgs.nixlore.dev>
-In-Reply-To: <574029@nixpkgs.nixlore.dev>
-References: <574029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
+Date: Wed, 14 Oct 2026 18:06:31 +0000
+Message-ID: <573943.rc4274464997@nixpkgs.nixlore.dev>
+In-Reply-To: <573943.patch.55b061d1a9ff@nixpkgs.nixlore.dev>
+References: <573943@nixpkgs.nixlore.dev> <573943.patch.55b061d1a9ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574029#pullrequestreview-5522408580
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943#discussion_r4274464997
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
+> @@ -91,6 +98,11 @@ in
+>            {file}`«pkg»/etc/dbus-1/session.d`
+>            {file}`«pkg»/share/dbus-1/session.d`
+>            {file}`«pkg»/share/dbus-1/services`
+> +
+> +          The system bus only reads system services and policy from these
+> +          packages. Session services are found through
+> +          {env}`XDG_DATA_DIRS`, so they also work when installed through
+> +          {option}`environment.systemPackages` or a user profile.
 
-Looks good. curl built with Rustls seems to work just fine. Thanks!
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574029`
-Commit: `ef1eccfa55cafafcb519beb0c01b21fcc383c2b8`
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- rustls-ffi
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Do we prefer using `environment.systemPackages` to install session services? That’s what this comment makes me think. But could this give the impression that `services.dbus.packages` does not work?
