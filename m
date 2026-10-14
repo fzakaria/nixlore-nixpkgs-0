@@ -1,70 +1,154 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nzbhydra2: 8.9.0 -> 9.1.1
-Date: Wed, 14 Oct 2026 15:04:29 +0000
-Message-ID: <574030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nzbhydra2: 8.9.0 -> 9.1.1
+Date: Wed, 14 Oct 2026 15:04:30 +0000
+Message-ID: <574030.patch.327474cf0b7d@nixpkgs.nixlore.dev>
+In-Reply-To: <574030@nixpkgs.nixlore.dev>
+References: <574030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574030/commits/327474cf0b7db48cfaad80ec7fb5203cafc0b4eb
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps nzbhydra2 to 9.1.1.
-Changelog: https://github.com/theotherp/nzbhydra2/releases (9.0.0 to 9.1.1)
+Changelog: https://github.com/theotherp/nzbhydra2/releases/tag/v9.1.1
 
-The main packaging change is that 9.x ships a new React web UI. It is built by a separate `nzbhydra2.frontend` derivation (`buildNpmPackage`, Node 26) and copied into the Maven build in `preBuild`, following the pattern used by pocket-id and commafeed. The upstream exec plugin, which would run `npm ci` with network access, is skipped. `nix-update` updates the frontend hash via `--subpackage frontend`.
+The web UI is now a React app. It is built by a separate
+`nzbhydra2.frontend` npm derivation (Node 26) and copied into the Maven
+build. The exec plugin, which would run `npm ci`, is skipped.
 
-Worth knowing for users:
-- On first start the H2 database is migrated once (2.1 to 2.4); the old file is kept as `nzbhydra.mv.db.old.bak.<ts>`.
-- CSRF protection is now enforced on `/internalapi`; `/api`, `/torznab/api` and `/rss` are unaffected.
-- New external API at `/externalapi/v1`.
-
-The NixOS test now also checks that the UI bundle is served, the Newznab and external APIs answer, the database is created, and state survives a restart.
-
-I also tested the upgrade on a copy of my own 8.9.0 data (6 indexers, 151 MB database), with networking disabled. Migration went through, config and indexers loaded, and the APIs answered:
-```
-2026-10-14 16:00:53.113  INFO o.nzbhydra.database.DatabaseRecreation: Migrating database from H2 2.1 to 2.4, this is done once and may take several minutes for large databases
-2026-10-14 16:01:06.772  INFO o.nzbhydra.database.DatabaseRecreation: Verified row counts of 19 tables in migrated database
-2026-10-14 16:01:06.826  INFO o.nzbhydra.database.DatabaseRecreation: Database migration to H2 2.4 finished successfully
-2026-10-14 16:01:07.112  INFO o.f.core.internal.command.DbMigrate: Current version of schema "PUBLIC": 3
-2026-10-14 16:01:15.456  INFO o.f.core.internal.command.DbMigrate: Successfully applied 6 migrations to schema "PUBLIC", now at version v9 (execution time 00:08.300s)
-2026-10-14 16:01:16.778  INFO org.nzbhydra.update.UpdateManager: Running version 9.1.1
-2026-10-14 16:01:18.997  INFO org.nzbhydra.NzbHydra: Started NzbHydra in 28.792 seconds (process running for 29.996)
-2026-10-14 16:01:35.586  INFO o.n.database.DatabaseCompactOnShutdown: H2 database compacted successfully on shutdown. File after: 78 MB
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574030
-base-commit: 40bfa3449625318cf4c0ab2655e44843acd736d1
+ pkgs/by-name/nz/nzbhydra2/package.nix | 75 +++++++++++++++++++++------
+ 1 file changed, 58 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/nz/nzbhydra2/package.nix b/pkgs/by-name/nz/nzbhydra2/package.nix
+index 85abe34f4081..d8de4d5238af 100644
+--- a/pkgs/by-name/nz/nzbhydra2/package.nix
++++ b/pkgs/by-name/nz/nzbhydra2/package.nix
+@@ -5,14 +5,25 @@
+   nixosTests,
+   maven,
+   fetchFromGitHub,
++  buildNpmPackage,
+   jdk,
++  nodejs_26,
+   nix-update-script,
+   xmlstarlet,
+ }:
+ 
+-# Skip some plugins not required for NixOS packaging to reduce required dependencies.
+-# Also skip the integration tests because they don't work in the sandbox.
+ let
++  version = "9.1.1";
++
++  src = fetchFromGitHub {
++    owner = "theotherp";
++    repo = "nzbhydra2";
++    tag = "v${version}";
++    hash = "sha256-z1qyT6B//skWFGKysvOauZcFAJyul6ouAL2uwSANFqk=";
++  };
++
++  # Skip some plugins not required for NixOS packaging to reduce required dependencies.
++  # Also skip the integration tests because they don't work in the sandbox.
+   projectFilter = "--projects ${
+     lib.concatMapStringsSep "," (x: "!org.nzbhydra:${x}") [
+       "github-release-plugin"
+@@ -28,27 +39,49 @@ let
+ 
+   timestampParameter = "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z";
+ 
++  # The UI is built by the `frontend` derivation; the exec plugin would run `npm ci`, which needs network access.
+   parameters = lib.concatStringsSep " " [
+     projectFilter
+     timestampParameter
++    "-Dexec.skip=true"
+   ];
+-in
+-maven.buildMavenPackage rec {
+-  pname = "nzbhydra2";
+-  version = "8.9.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "theotherp";
+-    repo = "nzbhydra2";
+-    tag = "v${version}";
+-    hash = "sha256-c8rQ53YROPx+YZo/YdaKs/51ZZQpwwbSLk/bMGY0m2c=";
++  frontend = buildNpmPackage {
++    pname = "nzbhydra2-frontend";
++    inherit version src;
++
++    sourceRoot = "${src.name}/core/ui-react";
++
++    nodejs = nodejs_26;
++
++    npmDepsHash = "sha256-WwjJ6hDfl/aQWQ4yQNB+H6hD78k5iKuGB/rdqx7PQxk=";
++
++    installPhase = ''
++      runHook preInstall
++
++      cp -r dist $out
++
++      runHook postInstall
++    '';
+   };
+ 
+-  mvnHash = "sha256-MsgggsSjsy1fTW15guL4E0g7Au15WCJqmv1f/UXdSCo=";
++  copyFrontend = ''
++    mkdir -p core/target/classes/static
++    cp -r ${frontend} core/target/classes/static/react
++    chmod -R u+w core/target/classes/static/react
++  '';
++in
++maven.buildMavenPackage {
++  pname = "nzbhydra2";
++  inherit version src;
++
++  mvnHash = "sha256-J/yRwJIfonXFOMCuQAQyaDoggpAqSCQ90E0VNb8Cx0k=";
+ 
++  # The fetch runs core's tests too, and WebConfigurationTest needs the UI bundle on the classpath.
+   mvnFetchExtraArgs.preBuild = ''
+     mvn -nsu "${timestampParameter}" --projects org.nzbhydra:github-release-plugin "-Dmaven.repo.local=$out/.m2" clean install
+-  '';
++  ''
++  + copyFrontend;
+ 
+   mvnFetchExtraArgs.postInstall = ''
+     ${lib.getExe xmlstarlet} ed -L -u "/metadata/versioning/lastUpdated" -v "0" $out/.m2/org/nzbhydra/github-release-plugin/maven-metadata-local.xml
+@@ -65,12 +98,14 @@ maven.buildMavenPackage rec {
+     makeWrapper
+   ];
+ 
++  preBuild = copyFrontend;
++
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -d -m 755 "$out/lib/${pname}/lib"
+-    cp -rt "$out/lib/${pname}/lib" core/target/*-exec.jar
+-    touch "$out/lib/${pname}/readme.md"
++    install -d -m 755 "$out/lib/nzbhydra2/lib"
++    cp -rt "$out/lib/nzbhydra2/lib" core/target/*-exec.jar
++    touch "$out/lib/nzbhydra2/readme.md"
+     install -D -m 755 "other/wrapper/nzbhydra2wrapperPy3.py" "$out/lib/nzbhydra2/nzbhydra2wrapperPy3.py"
+ 
+     makeWrapper ${lib.getExe python3} "$out/bin/nzbhydra2" \
+@@ -81,10 +116,16 @@ maven.buildMavenPackage rec {
+   '';
+ 
+   passthru = {
++    inherit frontend;
+     tests = {
+       inherit (nixosTests) nzbhydra2;
+     };
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "frontend"
++      ];
++    };
+   };
+ 
+   meta = {
