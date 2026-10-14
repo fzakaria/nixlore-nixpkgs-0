@@ -1,82 +1,57 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "korken89" <korken89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.21.4 -> 2.21.5
-Date: Wed, 14 Oct 2026 09:32:13 +0000
-Message-ID: <573713.c6165297244@nixpkgs.nixlore.dev>
-In-Reply-To: <573713@nixpkgs.nixlore.dev>
-References: <573713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.wxpython_4_3: init at 4.3.2, kicad: use wxwidgets_3_3
+Date: Wed, 14 Oct 2026 09:34:19 +0000
+Message-ID: <573953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573713#issuecomment-6165297244
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573953
+X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Supersedes #560801. Switching KiCad to wxwidgets_3_3 alone breaks Python plugins, since wxPython was built against wxwidgets_3_2 (as found by @lorenz). As wxWidgets 3.3.x is a development series, this adds `python3Packages.wxpython_4_3` (4.3.2, targets wxWidgets 3.3.4) and leaves `wxpython` on 3.2. KiCad moves over together with kikit and interactive-html-bom, as they load wxPython alongside KiCad's pcbnew.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`wxpython_4_3` skips the `dox etg sip` steps. Regenerating with our sip 6.16.1 fails to compile, while the sdist ships bindings generated with sip 6.17.1 from the wx v3.3.4 tag.
 
-Command: `nixpkgs-review pr 573713`
-Commit: `09e1ab21f27b6c3b4d4d31dfa3e585e340808772`
+Tested on x86_64-linux: KiCad loads Python plugins, wxPython smoke test on Python 3.13 and 3.14, kikit and interactive-html-bom build and run against the new wxPython.
 
----
-### `x86_64-linux`
+Claude Code (Claude Opus 5.5) was used to investigate, write the changes and draft this description. I have reviewed the changes and the test results.
 
-  ❌ 2 packages failed to build:
+cc @mjoerg @AH-Hammi @wegank
 
-- python313Packages.ansible-kernel
-- python313Packages.ansible-runner
+## Things done
 
-  ✅ 27 packages built:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- ansible
-- ansible-doctor
-- ansible-lint
-- bbot
-- molecule
-- pyinfra
-- python313Packages.ansible-compat
-- python313Packages.ansible-core
-- ansible-navigator
-- python313Packages.ansible-vault
-- python313Packages.dynaconf
-- python313Packages.molecule
-- python313Packages.pyinfra
-- python313Packages.pytest-ansible
-- python313Packages.pytest-testinfra
-- python314Packages.ansible-compat
-- python314Packages.ansible-core
-- python314Packages.ansible-kernel
-- python314Packages.ansible-runner
-- python314Packages.ansible-vault
-- python314Packages.dynaconf
-- python314Packages.molecule
-- python314Packages.pyinfra
-- python314Packages.pytest-ansible
-- python314Packages.pytest-testinfra
-- tft-cli
-- scap-security-guide
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-python313Packages.ansible-runner
-<pre>test/integration/test_transmit_worker_process.py: 9 warnings
-  /nix/store/3gzjs8czrk47y7cpmr44jc568vqpb2p5-python3-3.13.15/lib/python3.13/pty.py:95: DeprecationWarning: This process (pid=348) is multi-threaded, use of forkpty() may lead to deadlocks in the child.
-    pid, fd = os.forkpty()
-
-test/integration/test___main__.py: 2 warnings
-test/integration/test_config.py: 3 warnings
-test/integration/test_display_callback.py: 10 warnings
-  /nix/store/3gzjs8czrk47y7cpmr44jc568vqpb2p5-python3-3.13.15/lib/python3.13/pty.py:95: DeprecationWarning: This process (pid=342) is multi-threaded, use of forkpty() may lead to deadlocks in the child.
-    pid, fd = os.forkpty()
-
-test/integration/test_main.py::test_role_start
-test/integration/test_main.py::test_playbook_start
-  /nix/store/3gzjs8czrk47y7cpmr44jc568vqpb2p5-python3-3.13.15/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=348) is multi-threaded, use of fork() may lead to deadlocks in the child.
-    self.pid = os.fork()
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/integration/test_transmit_worker_process.py::TestStreamingUsage::test_keepalive_setting[1] - assert 21 &lt; 15
-FAILED test/integration/test_transmit_worker_process.py::TestStreamingUsage::test_keepalive_setting[None] - assert 22 &lt; 15
-===== 2 failed, 2042 passed, 62 skipped, 270 warnings in 555.64s (0:09:15) =====</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/573953
+base-commit: 3f5995693ea45d8cee6ceae0f8a72b46ebcfcca0
