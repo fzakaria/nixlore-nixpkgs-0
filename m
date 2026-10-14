@@ -1,204 +1,218 @@
 From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/36] rocmPackages.rocm-runtime: drop patches upstreamed in ROCr 1.21
-Date: Wed, 14 Oct 2026 04:43:53 +0000
-Message-ID: <573885.patch.b64936631557@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/36] rocmPackages.amdsmi: adapt to 27.0.0 ABI
+Date: Wed, 14 Oct 2026 04:43:54 +0000
+Message-ID: <573885.patch.c6c3a29a5a2b@nixpkgs.nixlore.dev>
 In-Reply-To: <573885@nixpkgs.nixlore.dev>
 References: <573885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/b64936631557f066fa1a052e0297728a78a97b9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/c6c3a29a5a2bc5982d319e23be5b1509047285aa
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ROCm 10 ships ROCr 1.21, which carries the queue-failure fix (PR #2850),
-the kfd_ioctl 1<<31 UB fix, and refactors aqlprofile to a runtime dlopen
-(removing the build-time circular dependency). Drop the three now-obsolete
-patches and add python3 for the new trap_handler find_package(Python3).
+amdsmi 27.0.0 (SONAME libamd_smi.so.27) requires libnl-3/libnl-genl-3 and
+libmnl; add them and rebase drm-struct-redefinition-fix.patch.
+
+py-interface/CMakeLists.txt now FATAL_ERRORs at configure time if it cannot
+locate a system python3 (it probes /usr/bin/python3 and
+/usr/libexec/platform-python, neither in the sandbox) unless
+AMDSMI_SYSTEM_PYTHON_SITELIB is set. The install it guards is DESTDIR-gated
+(nix uses CMAKE_INSTALL_PREFIX) and thus skipped anyway, so pass nix's
+sitePackages to satisfy the guard.
 
 Assisted-by: Claude Code (Claude Opus 4.8, Claude Fable 5.1)
 ---
- .../rocm-modules/rocm-runtime/default.nix     | 20 ++----
- .../rocm-runtime/queue-failure.patch          | 71 -------------------
- .../remove-hsa-aqlprofile-dep.patch           | 27 -------
- 3 files changed, 5 insertions(+), 113 deletions(-)
- delete mode 100644 pkgs/development/rocm-modules/rocm-runtime/queue-failure.patch
- delete mode 100644 pkgs/development/rocm-modules/rocm-runtime/remove-hsa-aqlprofile-dep.patch
+ .../rocm-modules/amdsmi/default.nix           | 41 ++++++++++++-------
+ .../drm-mode-remove-color-ctm-3x4.patch       | 37 +++++++++++++++++
+ .../amdsmi/drm-struct-redefinition-fix.patch  | 35 ----------------
+ 3 files changed, 64 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/development/rocm-modules/amdsmi/drm-mode-remove-color-ctm-3x4.patch
+ delete mode 100644 pkgs/development/rocm-modules/amdsmi/drm-struct-redefinition-fix.patch
 
-diff --git a/pkgs/development/rocm-modules/rocm-runtime/default.nix b/pkgs/development/rocm-modules/rocm-runtime/default.nix
-index 255fce0eb24e..2e600bd7ea9f 100644
---- a/pkgs/development/rocm-modules/rocm-runtime/default.nix
-+++ b/pkgs/development/rocm-modules/rocm-runtime/default.nix
-@@ -6,6 +6,7 @@
-   rocmUpdateScript,
-   pkg-config,
+diff --git a/pkgs/development/rocm-modules/amdsmi/default.nix b/pkgs/development/rocm-modules/amdsmi/default.nix
+index d483dde8b6e8..c30523b26484 100644
+--- a/pkgs/development/rocm-modules/amdsmi/default.nix
++++ b/pkgs/development/rocm-modules/amdsmi/default.nix
+@@ -6,42 +6,42 @@
    cmake,
-+  python3,
-   xxd,
-   rocm-device-libs,
-   rocprofiler-register,
-@@ -17,17 +18,17 @@
+   pkg-config,
+   libdrm,
++  libnl,
++  libmnl,
+   python,
+   wrapPython,
+   autoPatchelfHook,
++  binutils,
+ }:
  
+ let
+   esmi_ib_src = fetchFromGitHub {
+     owner = "amd";
+     repo = "esmi_ib_library";
+-    tag = "esmi_pkg_ver-4.2";
+-    hash = "sha256-czF9ezkAO0PuDkXh8y639AcOZH+KVcWiXPX74H5W/nw=";
++    # amdsmi 27 pins esmi commit d494a319 = tag esmi_pkg_ver-5.2.1.1
++    tag = "esmi_pkg_ver-5.2.1.1";
++    hash = "sha256-StSYzyIujaH8UJIRpfJC0lf+oVT9fWflJgQONvRqu70=";
+   };
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocm-runtime";
+   pname = "amdsmi";
 -  version = "7.2.4";
 +  version = "10.1.0";
- 
    src = fetchFromGitHub {
      owner = "ROCm";
      repo = "rocm-systems";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${lib.versions.majorMinor finalAttrs.version}";
      sparseCheckout = [
-       "projects/rocr-runtime"
+       "projects/amdsmi"
        "shared"
      ];
--    hash = "sha256-hcyjOLMtoBX/p6r6R9Bl9635DuvI6rTn1KziHMeyYM0=";
-+    hash = "sha256-fY6/ofaZe94ZK7An6bSHcLj0T92OCQCflnBk5onVzzo=";
+-    hash = "sha256-TFi+3txemvV6K827e8S3hZOd9jcj4Qzop6V9CdKrpLg=";
++    hash = "sha256-CmCVPmqgU0HtqIBuJUs+Nr7LRKtngOaNNsWFek9Nino=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocr-runtime";
- 
-@@ -39,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     pkg-config
-     cmake
-+    python3 # trap_handler/CMakeLists.txt: find_package(Python3 Interpreter)
-     xxd # used by create_hsaco_ascii_file.sh
-     llvm.rocm-toolchain
-   ];
-@@ -60,24 +62,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   patches = [
--    # Vendored upstream PR for fix for segfault when queue allocation fails
--    # https://github.com/ROCm/rocm-systems/pull/2850
--    ./queue-failure.patch
-     (fetchpatch {
-       # [PATCH] rocr: Extend HIP ISA compatibility check
-       hash = "sha256-8r2Lb5lBfFaZC3knCxfXGcnkzNv6JxOKyJn2rD5gus4=";
-       url = "https://github.com/GZGavinZhao/rocm-systems/commit/dcef23cf896f4dcbc7ed81abeaa4ec2208dcdd8c.patch";
-       relative = "projects/rocr-runtime";
-     })
--    (fetchpatch {
--      # [PATCH] kfd_ioctl: fix UB due to 1 << 31
--      url = "https://github.com/ROCm/ROCR-Runtime/commit/41bfc66aef437a5b349f71105fa4b907cc7e17d5.patch";
--      hash = "sha256-A7VhPR3eSsmjq2cTBSjBIz9i//WiNjoXm0EsRKtF+ns=";
--    })
--    # This causes a circular dependency, aqlprofile relies on hsa-runtime64
--    # which is part of rocm-runtime
--    # Worked around by having rocprofiler load aqlprofile directly
--    ./remove-hsa-aqlprofile-dep.patch
-   ];
+   sourceRoot = "${finalAttrs.src.name}/projects/amdsmi";
  
    postPatch = ''
-diff --git a/pkgs/development/rocm-modules/rocm-runtime/queue-failure.patch b/pkgs/development/rocm-modules/rocm-runtime/queue-failure.patch
+-    substituteInPlace goamdsmi_shim/CMakeLists.txt \
+-      --replace-fail "amd_smi)" ${"'"}''${AMD_SMI_TARGET})' \
+-      --replace-fail 'target_link_libraries(''${GOAMDSMI_SHIM_TARGET} -L' '#'
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail "if(NOT latest_esmi_tag STREQUAL current_esmi_tag)" "if(OFF)"
+-
+-    # Manually unpack esmi_ib_src and add amd_hsmp.h so execute-process git clone doesn't run
++    # Provide esmi_ib_library locally so CMake's FetchContent branch
++    # (if NOT EXISTS esmi_ib_library/src/e_smi.c) is never taken. The source has
++    # no .git, so the pin-hash check is skipped and CMake copies amd_hsmp.h itself.
+     cp -rf --no-preserve=mode ${esmi_ib_src} ./esmi_ib_library
+     mkdir -p ./esmi_ib_library/include/asm
+     cp ./include/amd_smi/impl/amd_hsmp.h ./esmi_ib_library/include/asm/amd_hsmp.h
+@@ -49,8 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     # Fix error: redefinition of 'struct drm_color_ctm_3x4'
+-    # https://github.com/ROCm/amdsmi/pull/165
+-    ./drm-struct-redefinition-fix.patch
++    # Based on https://github.com/ROCm/amdsmi/pull/165
++    ./drm-mode-remove-color-ctm-3x4.patch
+   ];
+ 
+   nativeBuildInputs = [
+@@ -58,10 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     wrapPython
+     autoPatchelfHook
++    binutils # CMake resolves link-lib SONAMEs via `objdump -p`
+   ];
+ 
+   buildInputs = [
+     libdrm
++    libnl # pkg_check_modules libnl-3.0 + libnl-genl-3.0
++    libmnl # pkg_check_modules libmnl
+   ];
+ 
+   cmakeFlags = [
+@@ -70,6 +73,16 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DCMAKE_INSTALL_BINDIR=bin"
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    # amdsmi's py-interface/CMakeLists.txt FATAL_ERRORs at
++    # configure time if it cannot locate a system python3 (it probes
++    # /usr/bin/python3 and /usr/libexec/platform-python, neither of which exists
++    # in the sandbox) unless AMDSMI_SYSTEM_PYTHON_SITELIB is set explicitly. The
++    # actual site-packages install it guards is DESTDIR-gated (nix uses
++    # CMAKE_INSTALL_PREFIX, not DESTDIR) and thus skipped; the module is always
++    # staged under share/amd_smi, which the postInstall symlink below exposes on
++    # sys.path. So this value only satisfies the guard — point it at nix's
++    # sitePackages for correctness.
++    "-DAMDSMI_SYSTEM_PYTHON_SITELIB=${placeholder "out"}/${python.sitePackages}"
+   ];
+ 
+   postInstall = ''
+diff --git a/pkgs/development/rocm-modules/amdsmi/drm-mode-remove-color-ctm-3x4.patch b/pkgs/development/rocm-modules/amdsmi/drm-mode-remove-color-ctm-3x4.patch
+new file mode 100644
+index 000000000000..436220c6f040
+--- /dev/null
++++ b/pkgs/development/rocm-modules/amdsmi/drm-mode-remove-color-ctm-3x4.patch
+@@ -0,0 +1,37 @@
++From: randomizedcoder <dave.seddon.ca@gmail.com>
++Subject: [PATCH] libdrm: drop bundled struct drm_color_ctm_3x4
++
++Recent kernel/libdrm headers define struct drm_color_ctm_3x4, so the copy in
++amdsmi's bundled include/libdrm/drm_mode.h fails with "redefinition of
++'struct drm_color_ctm_3x4'". The struct is unused and not part of the amdsmi
++public interface.
++
++Same fix as https://github.com/ROCm/amdsmi/pull/165, redone for ROCm 10,
++where the bundled header moved from include/amd_smi/impl/amdgpu_drm.h to
++include/libdrm/drm_mode.h.
++---
++ include/libdrm/drm_mode.h | 14 --------------
++ 1 file changed, 14 deletions(-)
++--- a/include/libdrm/drm_mode.h
+++++ b/include/libdrm/drm_mode.h
++@@ -825,20 +825,6 @@
++   __u64 matrix[9];
++ };
++ 
++-struct drm_color_ctm_3x4 {
++-  /*
++-   * Conversion matrix with 3x4 dimensions in S31.32 sign-magnitude
++-   * (not two's complement!) format.
++-   *
++-   * out   matrix          in
++-   * |R|   |0  1  2  3 |   | R |
++-   * |G| = |4  5  6  7 | x | G |
++-   * |B|   |8  9  10 11|   | B |
++-   *                       |1.0|
++-   */
++-  __u64 matrix[12];
++-};
++-
++ struct drm_color_lut {
++   /*
++    * Values are mapped linearly to 0.0 - 1.0 range, with 0x0 == 0.0 and
+diff --git a/pkgs/development/rocm-modules/amdsmi/drm-struct-redefinition-fix.patch b/pkgs/development/rocm-modules/amdsmi/drm-struct-redefinition-fix.patch
 deleted file mode 100644
-index f9087144bc22..000000000000
---- a/pkgs/development/rocm-modules/rocm-runtime/queue-failure.patch
+index caf23edcef57..000000000000
+--- a/pkgs/development/rocm-modules/amdsmi/drm-struct-redefinition-fix.patch
 +++ /dev/null
-@@ -1,71 +0,0 @@
--From b7717446c85d08b2d7c0c60ba3ac0eff11ee6120 Mon Sep 17 00:00:00 2001
--From: Luna Nova <git@lunnova.dev>
--Date: Tue, 20 Jan 2026 12:55:45 -0800
--Subject: [PATCH 1/2] rocm-runtime: fix crash in QueueCreate due to trying to
-- free non allocated scratch
+@@ -1,35 +0,0 @@
+-From b8b4a6bcfe35ba9539a120cfd16573123ddd9241 Mon Sep 17 00:00:00 2001
+-From: "Sv. Lockal" <lockalsash@gmail.com>
+-Date: Mon, 15 Dec 2025 03:46:35 +0800
+-Subject: [PATCH] Fix compilation with libdrm-2.4.130
 -
--if (scratch.main_queue_base != nullptr) before calling ReleaseQueueMainScratch
--because ReleaseQueueMainScratch is only valid if main_queue_base is set
--and the scope guard can fire for an error allocating the queue.
+-Fix error: redefinition of 'struct drm_color_ctm_3x4'.
+-
+-drm_color_ctm_3x4 structure is now defined in https://github.com/torvalds/linux/commit/e5719e7f19009d4fbedf685fc22eec9cd8de154f#diff-4c51fb416ec7cc69566cd7b795ee57eb070aa1006ad65d6962081f039ffb2718
+-
+-As this structure is unused and not a part of amdsmi public interface,
+-it is safe to remove it.
 ----
-- .../runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp        | 4 +++-
-- 1 file changed, 3 insertions(+), 1 deletion(-)
+- include/amd_smi/impl/amdgpu_drm.h | 9 ---------
+- 1 file changed, 9 deletions(-)
 -
--diff --git a/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp b/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp
--index 01b01fe869..83db40dacc 100644
----- a/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp
--+++ b/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp
--@@ -1792,7 +1792,9 @@ hsa_status_t GpuAgent::QueueCreate(size_t size, hsa_queue_type32_t queue_type, u
--   scratch.main_queue_base = nullptr;
--   scratch.main_queue_process_offset = 0;
+-diff --git a/include/amd_smi/impl/amdgpu_drm.h b/include/amd_smi/impl/amdgpu_drm.h
+-index b56a5ac4b..0e483d13b 100644
+---- a/include/amd_smi/impl/amdgpu_drm.h
+-+++ b/include/amd_smi/impl/amdgpu_drm.h
+-@@ -1625,15 +1625,6 @@ struct drm_amdgpu_info_uq_metadata {
+- #define AMDGPU_FAMILY_GC_11_5_0			150 /* GC 11.5.0 */
+- #define AMDGPU_FAMILY_GC_12_0_0			152 /* GC 12.0.0 */
 - 
---  MAKE_NAMED_SCOPE_GUARD(scratchGuard, [&]() { ReleaseQueueMainScratch(scratch); });
--+  MAKE_NAMED_SCOPE_GUARD(scratchGuard, [&]() {
--+    if (scratch.main_queue_base != nullptr) ReleaseQueueMainScratch(scratch);
--+  });
-- 
--   if (scratch.main_size != 0) {
--     AcquireQueueMainScratch(scratch);
---- 
--2.52.0
--
--
--From 9c1746cd76a703e4d2321dc2ffe85fc61bfd2f21 Mon Sep 17 00:00:00 2001
--From: Luna Nova <git@lunnova.dev>
--Date: Tue, 20 Jan 2026 13:00:32 -0800
--Subject: [PATCH 2/2] rocm-runtime: log for errors in QueueCreate
--
-----
-- .../runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp   | 9 ++++++++-
-- 1 file changed, 8 insertions(+), 1 deletion(-)
--
--diff --git a/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp b/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp
--index 83db40dacc..ae68732eb5 100644
----- a/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp
--+++ b/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp
--@@ -1799,6 +1799,9 @@ hsa_status_t GpuAgent::QueueCreate(size_t size, hsa_queue_type32_t queue_type, u
--   if (scratch.main_size != 0) {
--     AcquireQueueMainScratch(scratch);
--     if (scratch.main_queue_base == nullptr) {
--+      LogPrint(HSA_AMD_LOG_FLAG_INFO,
--+               "Failed to allocate scratch memory for queue, size=%zu, node=%u",
--+               scratch.main_size, node_id());
--       return HSA_STATUS_ERROR_OUT_OF_RESOURCES;
--     }
--   }
--@@ -1827,7 +1830,11 @@ hsa_status_t GpuAgent::QueueCreate(size_t size, hsa_queue_type32_t queue_type, u
--             node_id()));
--   }
-- 
---  if (!shared_queue) return HSA_STATUS_ERROR_OUT_OF_RESOURCES;
--+  if (!shared_queue) {
--+    LogPrint(HSA_AMD_LOG_FLAG_INFO,
--+             "Failed to allocate shared queue descriptor memory, node=%u", node_id());
--+    return HSA_STATUS_ERROR_OUT_OF_RESOURCES;
--+  }
-- 
--   auto aql_queue = new AqlQueue(shared_queue, this, size, node_id(), scratch, event_callback, data,
--                                 flags);
---- 
--2.52.0
--
-diff --git a/pkgs/development/rocm-modules/rocm-runtime/remove-hsa-aqlprofile-dep.patch b/pkgs/development/rocm-modules/rocm-runtime/remove-hsa-aqlprofile-dep.patch
-deleted file mode 100644
-index b8ed57d049bc..000000000000
---- a/pkgs/development/rocm-modules/rocm-runtime/remove-hsa-aqlprofile-dep.patch
-+++ /dev/null
-@@ -1,27 +0,0 @@
--libhsa-amd-aqlprofile64 library is unfree
--Bug: https://github.com/ROCm/ROCm/issues/1781
----- a/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp
--+++ b/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp
--@@ -1333,11 +1333,6 @@ hsa_status_t GpuAgent::GetInfo(hsa_agent_info_t attribute, void* value) const {
--         setFlag(HSA_EXTENSION_AMD_PC_SAMPLING);
--       }
-- 
---      if (os::LibHandle lib = os::LoadLib(kAqlProfileLib)) {
---        os::CloseLib(lib);
---        setFlag(HSA_EXTENSION_AMD_AQLPROFILE);
---      }
+--/* FIXME wrong namespace! */
+--struct drm_color_ctm_3x4 {
+--	/*
+--	 * Conversion matrix with 3x4 dimensions in S31.32 sign-magnitude
+--	 * (not two's complement!) format.
+--	 */
+--	__u64 matrix[12];
+--};
 --
--       setFlag(HSA_EXTENSION_AMD_PROFILER);
-- 
--       break;
----- a/runtime/hsa-runtime/core/runtime/hsa.cpp
--+++ b/runtime/hsa-runtime/core/runtime/hsa.cpp
--@@ -490,7 +490,7 @@ hsa_status_t hsa_system_get_major_extension_table(uint16_t extension, uint16_t v
--     return HSA_STATUS_SUCCESS;
--   }
-- 
---  if (extension == HSA_EXTENSION_AMD_AQLPROFILE) {
--+  if (0) {
--     if (version_major != hsa_ven_amd_aqlprofile_VERSION_MAJOR) {
--       debug_print("aqlprofile API incompatible ver %d, current ver %d\n",
--         version_major, hsa_ven_amd_aqlprofile_VERSION_MAJOR);
+- #if defined(__cplusplus)
+- }
+- #endif
