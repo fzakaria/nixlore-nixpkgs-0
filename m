@@ -1,227 +1,116 @@
-From: "mood" <mood.dev@pm.me>
+From: "legymhueck" <legymhueck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] epic-games-launcher: init at 0.121.0
-Date: Wed, 14 Oct 2026 20:50:18 +0000
-Message-ID: <574139.patch.f69656dd89fb@nixpkgs.nixlore.dev>
-In-Reply-To: <574139@nixpkgs.nixlore.dev>
-References: <574139@nixpkgs.nixlore.dev>
+Subject: veracrypt: xpm icon does not render in noctalia launcher
+Date: Wed, 14 Oct 2026 20:51:39 +0000
+Message-ID: <574140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574139/commits/f69656dd89fb440ee2f290dd7f197db5a0724734
-X-GitHub-Login: no-mood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574140
+X-GitHub-Login: legymhueck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- .../ep/epic-games-launcher/package.nix        | 167 ++++++++++++++++++
- pkgs/by-name/ep/epic-games-launcher/update.sh |  26 +++
- 2 files changed, 193 insertions(+)
- create mode 100644 pkgs/by-name/ep/epic-games-launcher/package.nix
- create mode 100755 pkgs/by-name/ep/epic-games-launcher/update.sh
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ep/epic-games-launcher/package.nix b/pkgs/by-name/ep/epic-games-launcher/package.nix
-new file mode 100644
-index 000000000000..7d68704c4848
---- /dev/null
-+++ b/pkgs/by-name/ep/epic-games-launcher/package.nix
-@@ -0,0 +1,167 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  dpkg,
-+  autoPatchelfHook,
-+  wrapGAppsHook3,
-+  steam,
-+  webkitgtk_4_1,
-+  libsoup_3,
-+  gtk3,
-+  glib,
-+  glib-networking,
-+  cairo,
-+  gdk-pixbuf,
-+  libx11,
-+  libxi,
-+  dbus,
-+  libGL,
-+  libayatana-appindicator,
-+  gsettings-desktop-schemas,
-+  gst_all_1,
-+  extraPkgs ? pkgs: [ ],
-+  extraLibraries ? pkgs: [ ],
-+  extraEnv ? { },
-+}:
-+
-+let
-+  pname = "epic-games-launcher";
-+  version = "0.121.0";
-+  # Build identifier that upstream appends to the version in the download path
-+  build = "g81137b1";
-+
-+  src = fetchurl {
-+    url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${version}%2B${build}/Linux/EpicGamesLauncher-x86_64.deb";
-+    hash = "sha256-3qWM3eoBiEL47qbJVJ/qnJt3i89Fh13gBfaN7Bdekok=";
-+  };
-+
-+  # The EOS SDK can't be packaged separately, as it's only downloadable behind a login.
-+  unwrapped = stdenv.mkDerivation {
-+    pname = "${pname}-unwrapped";
-+    inherit version;
-+
-+    inherit src;
-+
-+    nativeBuildInputs = [
-+      dpkg
-+      autoPatchelfHook
-+      wrapGAppsHook3
-+    ];
-+
-+    buildInputs = [
-+      webkitgtk_4_1
-+      libsoup_3
-+      gtk3
-+      glib
-+      glib-networking
-+      cairo
-+      gdk-pixbuf
-+      libx11
-+      dbus
-+      gsettings-desktop-schemas
-+      stdenv.cc.cc.lib
-+    ]
-+    ++ (with gst_all_1; [
-+      gst-plugins-base
-+      gst-plugins-good
-+      gst-plugins-bad
-+      gst-libav
-+    ]);
-+
-+    # Loaded with dlopen
-+    runtimeDependencies = [
-+      libayatana-appindicator
-+      libGL
-+      libxi
-+    ];
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp -r usr/{bin,lib,share} $out/
-+      rm -r $out/share/doc
-+      substituteInPlace $out/share/applications/epic-games-launcher.desktop \
-+        --replace-fail 'Exec=EpicGamesLauncher' 'Exec=epic-games-launcher'
-+
-+      runHook postInstall
-+    '';
-+  };
-+in
-+# Windows games run through GE-Proton, which the launcher downloads itself.
-+# Its `proton` script is `#!/usr/bin/env python3` and needs the same
-+# multiarch FHS as Steam, so use Steam's runtime env like `heroic` does.
-+steam.buildRuntimeEnv {
-+  inherit pname version;
-+
-+  # A subset of the env `heroic` used before switching to `umu-run`.
-+  # Only 64-bit, since PROTON_USE_WOW64 is set below.
-+  extraPkgs =
-+    pkgs:
-+    with pkgs;
-+    [
-+      python3
-+      xrandr
-+      gamemode
-+      mangohud
-+      SDL2
-+      libxcomposite
-+      libxxf86vm
-+      libgcrypt
-+    ]
-+    ++ extraPkgs pkgs;
-+  inherit extraLibraries;
-+
-+  extraEnv = {
-+    EGL_DISABLE_SELF_UPDATE = "1";
-+    # The env only provides 64-bit libraries, which is all Wine's new WoW64 mode needs.
-+    # The launcher doesn't always enable it by itself.
-+    PROTON_USE_WOW64 = "1";
-+  }
-+  // extraEnv;
-+
-+  runScript = "${unwrapped}/bin/EpicGamesLauncher";
-+
-+  privateTmp = false;
-+
-+  extraInstallCommands = ''
-+    mkdir -p $out/share
-+    ln -s ${unwrapped}/share/applications $out/share
-+    ln -s ${unwrapped}/share/icons $out/share
-+  '';
-+
-+  passthru = {
-+    inherit src unwrapped;
-+    updateScript = ./update.sh;
-+  };
-+
-+  meta = {
-+    description = "Desktop client for the Epic Games Store";
-+    longDescription = ''
-+      Extra packages can be added to the runtime env games run in, for less common
-+      GE-Proton features or native Linux games:
-+      ```nix
-+      pkgs.epic-games-launcher.override {
-+        extraPkgs = pkgs: with pkgs; [
-+          samba4 # ntlm_auth, netapi
-+          unixODBC
-+          cabextract unzip p7zip # winetricks
-+        ];
-+        # To let the launcher decide whether to use WoW64, which then needs
-+        # 32-bit libraries through `extraLibraries`:
-+        # extraEnv.PROTON_USE_WOW64 = "0";
-+      }
-+      ```
-+      For a broader set, see the env `heroic` used before switching to `umu-run`
-+      (its `multiPkgs` go in `extraLibraries`):
-+      https://github.com/NixOS/nixpkgs/blob/55432fae0e465683ea71bc18bd43334471ca0e0f/pkgs/by-name/he/heroic/package.nix
-+    '';
-+    homepage = "https://launcher.epicgames.com/";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ no-mood ];
-+    mainProgram = "epic-games-launcher";
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+}
-diff --git a/pkgs/by-name/ep/epic-games-launcher/update.sh b/pkgs/by-name/ep/epic-games-launcher/update.sh
-new file mode 100755
-index 000000000000..5bba6a898cd0
---- /dev/null
-+++ b/pkgs/by-name/ep/epic-games-launcher/update.sh
-@@ -0,0 +1,26 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl common-updater-scripts
-+
-+set -euo pipefail
-+
-+# The public download link always points to the latest build and redirects
-+# to a versioned URL like .../Builds/EGLv2/<version>%2B<build>/Linux/...
-+location=$(curl -sI https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.deb \
-+  | grep -i '^location:' | tr -d '\r')
-+
-+if [[ ! $location =~ /Builds/EGLv2/([^/]+)%2B([^/]+)/Linux/ ]]; then
-+  echo "unexpected redirect: $location" >&2
-+  exit 1
-+fi
-+version=${BASH_REMATCH[1]}
-+build=${BASH_REMATCH[2]}
-+
-+current=$(nix-instantiate --eval --raw -A epic-games-launcher.version)
-+if [[ $version == "$current" ]]; then
-+  echo "epic-games-launcher is already up to date ($version)"
-+  exit 0
-+fi
-+
-+file=$(dirname "${BASH_SOURCE[0]}")/package.nix
-+sed -i "s/build = \"[^\"]*\";/build = \"$build\";/" "$file"
-+update-source-version epic-games-launcher "$version"
+- Unstable (26.11)
+
+### Describe the bug
+
+Hi.
+Noctalia launcher does not support xpm icon files and therefore does not show a proper launch icon.
+The original veracrypt package has proper svg/png assets but they seem to be discarded during build.
+
+Could you please include these svg/png app icons during build so that launchers render them?
+
+Thanks
+MicLeh
+
+### Steps to reproduce
+
+Install the stock veracrypt package and launch noctalia launcher
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+Show correct package icon in launcher instead of generic no-icon
+
+My fix:
+# nixpkgs only ships a 256x256 .xpm and points the desktop entry at
+# "veracrypt.xpm". Noctalia's icon resolver only handles .svg/.png, so the
+# icon never resolves.
+# To fix, I installed the upstream PNG/SVG set into hicolor and
+# referenced the icon by name.
+# I appended it to installPhase (not postInstall):
+    # VeraCrypt overrides installPhase, which bypasses the postInstall hook.
+    (
+      veracrypt.overrideAttrs (old: {
+        installPhase = (old.installPhase or "") + ''
+          for size in 16 22 24 32 48 64 128 256 512; do
+            install -Dm444 "Resources/Icons/VeraCrypt-''${size}x''${size}.png" \
+              "$out/share/icons/hicolor/''${size}x''${size}/apps/veracrypt.png"
+          done
+          install -Dm444 "Resources/Icons/VeraCrypt.svg" \
+            "$out/share/icons/hicolor/scalable/apps/veracrypt.svg"
+          install -Dm444 "Resources/Icons/VeraCrypt-symbolic.svg" \
+            "$out/share/icons/hicolor/symbolic/apps/veracrypt-symbolic.svg"
+          substituteInPlace "$out/share/applications/veracrypt.desktop" \
+            --replace-fail "Icon=veracrypt.xpm" "Icon=veracrypt"
+        '';
+      })
+    )
+
+I'm not adept at writing good code, but this fixed the issue.
+
+### Screenshots
+
+Look at expected behavior
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.18.55, NixOS, 26.11 (Zokor), 26.11.20261011.7fd4004`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/r5l65vg4gi4dnx54zkwagfb8jmlqniy5-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/574140
