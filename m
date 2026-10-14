@@ -1,17 +1,16 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
-Date: Wed, 14 Oct 2026 17:27:55 +0000
-Message-ID: <573943.c6174282795@nixpkgs.nixlore.dev>
-In-Reply-To: <573943@nixpkgs.nixlore.dev>
-References: <573943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-bot-api: 10.2 -> 10.3
+Date: Wed, 14 Oct 2026 17:28:50 +0000
+Message-ID: <574034.c6174299914@nixpkgs.nixlore.dev>
+In-Reply-To: <574034@nixpkgs.nixlore.dev>
+References: <574034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943#issuecomment-6174282795
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574034#issuecomment-6174299914
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It keeps user profiles working. Removing /share/dbus-1 from pathsToLink also removed it from the per-user profiles, which broke session services of users.users.<name>.packages and HM packages.
-
-That’s the main reason. I’ve thought about it carefully, and your approach is probably the best option.
+Successfully created backport PR for `release-26.05`:
+- #574074
