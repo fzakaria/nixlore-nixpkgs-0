@@ -1,19 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems: add accelerators
-Date: Wed, 14 Oct 2026 15:21:35 +0000
-Message-ID: <573890.c6171789308@nixpkgs.nixlore.dev>
-In-Reply-To: <573890@nixpkgs.nixlore.dev>
-References: <573890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pragtical: build ppm with Lua 5.5
+Date: Wed, 14 Oct 2026 15:23:28 +0000
+Message-ID: <574008.c6171828024@nixpkgs.nixlore.dev>
+In-Reply-To: <574008@nixpkgs.nixlore.dev>
+References: <574008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573890#issuecomment-6171789308
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574008#issuecomment-6171828024
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-YES! YES! HA HA!
-
-I’ve wanted this for *years*. Excited to take a look (time permitting). There’s a lot of stuff to encode/reason about with respect to accelerators more generally as well; I think GPUs are a specific instance of this more general pattern of hardware accelerators.
-
-CC @RossComputerGuy for other accelerator/FPGA stuff since he probably has an idea of some of the stdenv/toolchain stuff that would benefit from this.
+Thank you :)
