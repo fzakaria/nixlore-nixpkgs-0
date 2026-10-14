@@ -1,23 +1,23 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "avlnoir" <avlnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npins: add skopeo
-Date: Wed, 14 Oct 2026 11:53:50 +0000
-Message-ID: <573969.r5517450923@nixpkgs.nixlore.dev>
-In-Reply-To: <573969@nixpkgs.nixlore.dev>
-References: <573969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] x1ctl: init at 0.3.0; nixos/x1ctl: init
+Date: Wed, 14 Oct 2026 11:56:43 +0000
+Message-ID: <573971.c6167780133@nixpkgs.nixlore.dev>
+In-Reply-To: <573971@nixpkgs.nixlore.dev>
+References: <573971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573969#pullrequestreview-5517450923
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573971#issuecomment-6167780133
+X-GitHub-Login: avlnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tested on x86_64-linux. PR failed to build due to a source hash mismatch:
 
-👋
+```text
+specified: sha256-Uu0niAcpBn6eqIjV1DE87LadBvsFMW7vv7IRqU94Pcw=
+got:       sha256-MtwbJfJm0jjPn2Tm7U7AT4NzEbbjfnvISVB1yGRbejA=
+```
 
-- Diff LGTM; upstream [does the same](https://github.com/andir/npins/blob/0.5.1/npins.nix#L57)
-- Verified that the package builds on all 3 major platforms
-- Verified that this resolves https://github.com/andir/npins/issues/267 on `x86_64-linux`
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+After correcting the source hash locally, the build succeeds and all tests were passed. The GUI also ran natively on Hyprland Wayland after supplying Nix Mesa driver paths on my Arch.
+Looks good . Thanks for the contribution :)
