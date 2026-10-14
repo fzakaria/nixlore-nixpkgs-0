@@ -1,116 +1,65 @@
-From: "legymhueck" <legymhueck@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: veracrypt: xpm icon does not render in noctalia launcher
-Date: Wed, 14 Oct 2026 20:51:39 +0000
-Message-ID: <574140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [release-26.05] zoneminder: 1.36.38 -> 1.36.39+git20260703_cfac136 + fix CVE-2026-102296
+Date: Wed, 14 Oct 2026 20:53:44 +0000
+Message-ID: <574141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574140
-X-GitHub-Login: legymhueck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574141
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+zoneminder: 1.36.38 -> 1.36.39+git20260703_cfac136 + fix CVE-2026-102296
 
-- Unstable (26.11)
+ZoneMinder has quietly released version 1.36.39 under 1.36.x series to
+fix a number of security fixes. However, because NixOS unstable/26.11
+has already moved to 1.38.x series and 1.36.x is now under "best-effort
+security fixes" [^1], this will likely be the last update I get to do
+for 1.36.x in NixOS 26.05 before it goes EoL in Dec 2026. So I've
+decided to go ahead and bring in the tip of `release-1.36` branch, which
+contains a few more security fixes, without waiting for another release.
 
-### Describe the bug
+For "changelog", see:
 
-Hi.
-Noctalia launcher does not support xpm icon files and therefore does not show a proper launch icon.
-The original veracrypt package has proper svg/png assets but they seem to be discarded during build.
+https://github.com/ZoneMinder/zoneminder/compare/1.36.38...41b48ee145b4012d173759210bd46e9deca7b821
 
-Could you please include these svg/png app icons during build so that launchers render them?
+[^1]: https://github.com/ZoneMinder/zoneminder/blob/master/SECURITY.md
 
-Thanks
-MicLeh
+Not-cherry-picked-because: unstable has advanced to 1.38.x series
 
-### Steps to reproduce
+## Things done
 
-Install the stock veracrypt package and launch noctalia launcher
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### Minimal reproducer
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```nix
-
-```
-
-### Expected behaviour
-
-Show correct package icon in launcher instead of generic no-icon
-
-My fix:
-# nixpkgs only ships a 256x256 .xpm and points the desktop entry at
-# "veracrypt.xpm". Noctalia's icon resolver only handles .svg/.png, so the
-# icon never resolves.
-# To fix, I installed the upstream PNG/SVG set into hicolor and
-# referenced the icon by name.
-# I appended it to installPhase (not postInstall):
-    # VeraCrypt overrides installPhase, which bypasses the postInstall hook.
-    (
-      veracrypt.overrideAttrs (old: {
-        installPhase = (old.installPhase or "") + ''
-          for size in 16 22 24 32 48 64 128 256 512; do
-            install -Dm444 "Resources/Icons/VeraCrypt-''${size}x''${size}.png" \
-              "$out/share/icons/hicolor/''${size}x''${size}/apps/veracrypt.png"
-          done
-          install -Dm444 "Resources/Icons/VeraCrypt.svg" \
-            "$out/share/icons/hicolor/scalable/apps/veracrypt.svg"
-          install -Dm444 "Resources/Icons/VeraCrypt-symbolic.svg" \
-            "$out/share/icons/hicolor/symbolic/apps/veracrypt-symbolic.svg"
-          substituteInPlace "$out/share/applications/veracrypt.desktop" \
-            --replace-fail "Icon=veracrypt.xpm" "Icon=veracrypt"
-        '';
-      })
-    )
-
-I'm not adept at writing good code, but this fixed the issue.
-
-### Screenshots
-
-Look at expected behavior
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 6.18.55, NixOS, 26.11 (Zokor), 26.11.20261011.7fd4004`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/r5l65vg4gi4dnx54zkwagfb8jmlqniy5-source`
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/574140
+GitHub: https://github.com/NixOS/nixpkgs/pull/574141
+base-commit: 7529d323f8f9926b38df356da2483c2a4e759d00
