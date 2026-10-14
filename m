@@ -1,70 +1,57 @@
-From: "Matthias Berndt" <matthias.berndt@ttmzero.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcp-grafana: 1.2.0 -> 2.0.2
-Date: Wed, 14 Oct 2026 13:57:38 +0000
-Message-ID: <574017.patch.175c760e842b@nixpkgs.nixlore.dev>
-In-Reply-To: <574017@nixpkgs.nixlore.dev>
-References: <574017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] chromium,chromedriver: 155.0.8059.39 -> 155.0.8059.79
+Date: Wed, 14 Oct 2026 13:59:33 +0000
+Message-ID: <573832.r5519130499@nixpkgs.nixlore.dev>
+In-Reply-To: <573832@nixpkgs.nixlore.dev>
+References: <573832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574017/commits/175c760e842b7d4eda2cca134c43786fe5a4da00
-X-GitHub-Login: mberndt123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573832#pullrequestreview-5519130499
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/grafana/mcp-grafana/releases/tag/v2.0.2
+Approved.
 
-- set the version via ldflags, as upstream's goreleaser config does
-- remove the internal openapi linter binary that is now built as well
-- add versionCheckHook
+## `nixpkgs-review` result
 
-Assisted-by: Claude Code (claude-opus-5-5)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573832 --additional-package nixosTests.chromium`
+Commit: `dfa08cad8789bb8417ce8bd1cac801c7c66f3f1b`
+
 ---
- pkgs/by-name/mc/mcp-grafana/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mc/mcp-grafana/package.nix b/pkgs/by-name/mc/mcp-grafana/package.nix
-index bbce9e64b220..c6e7ce8f6745 100644
---- a/pkgs/by-name/mc/mcp-grafana/package.nix
-+++ b/pkgs/by-name/mc/mcp-grafana/package.nix
-@@ -2,30 +2,35 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "mcp-grafana";
--  version = "1.2.0";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "mcp-grafana";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BEQCVxCfSnbGpPTjyK+Cxbi+9uPw3mNLQFEvId3nRAA=";
-+    hash = "sha256-e05lKLThUsg9+IWr47GfX0Pf1cjE9tE6Nk6gcsfrSkY=";
-   };
- 
--  vendorHash = "sha256-pEDEZNmXPF2ZnyQfJVFe+M3QPoQHeKaqQ7LwvYD6JbM=";
-+  vendorHash = "sha256-V3BA9sOYuiT4BYf/iJ5GSdCGEbPmuDo2fVFfLss2Gko=";
- 
-   ldflags = [
-     "-s"
-     "-w"
-+    "-X github.com/grafana/mcp-grafana/v2.version=${finalAttrs.version}"
-   ];
- 
-   postInstall = ''
--    rm $out/bin/jsonschema
-+    rm $out/bin/{jsonschema,openapi}
-   '';
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   meta = {
+  ✅ 1 test built:
+
+- nixosTests.chromium
+
+  ✅ 23 packages built:
+
+- chromedriver
+- chromium
+- grafana-kiosk
+- html2pdf
+- gotenberg
+- decktape
+- flaresolverr
+- percollate
+- google-lighthouse
+- mermaid-cli
+- mermaid-filter
+- puppeteer-cli
+- aws-azure-login
+- repath-studio
+- selenium-server-standalone
+- selendroid
+- single-file-cli
+- authentik
+- wayback
+- vhs
+- undetected-chromedriver
+- sitespeed-io
+- sharedown
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
