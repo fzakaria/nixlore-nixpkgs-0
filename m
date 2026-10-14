@@ -1,33 +1,49 @@
-From: "yvnth" <yashupress@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plemoljp: add yvnth as maintainer
-Date: Wed, 14 Oct 2026 17:48:01 +0000
-Message-ID: <574080.patch.43f0471b5b47@nixpkgs.nixlore.dev>
-In-Reply-To: <574080@nixpkgs.nixlore.dev>
-References: <574080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lvm2: 2.03.41 -> 2.03.43
+Date: Wed, 14 Oct 2026 17:53:33 +0000
+Message-ID: <574081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574080/commits/43f0471b5b47c7421251851d1d4784e8e8033c15
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574081
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plemoljp/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Things done
+https://github.com/lvmteam/lvm2/releases/tag/v2_03_42
+https://github.com/lvmteam/lvm2/releases/tag/v2_03_43
 
-diff --git a/pkgs/by-name/pl/plemoljp/package.nix b/pkgs/by-name/pl/plemoljp/package.nix
-index a6ac509dbe1b..a1c5a6108378 100644
---- a/pkgs/by-name/pl/plemoljp/package.nix
-+++ b/pkgs/by-name/pl/plemoljp/package.nix
-@@ -46,6 +46,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/yuru7/PlemolJP";
-     license = lib.licenses.ofl;
-     platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ kachick ];
-+    maintainers = with lib.maintainers; [
-+      kachick
-+      yvnth
-+    ];
-   };
- })
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574081
+base-commit: 12481ff50a7c4204994dbaa7ba1afa16a1e13c41
