@@ -1,32 +1,18 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/41] devpod-desktop: install AppStream metainfo
-Date: Wed, 14 Oct 2026 21:22:53 +0000
-Message-ID: <574150.patch.e33ccee521fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] treewide: install upstream AppStream metainfo (Rust packages)
+Date: Wed, 14 Oct 2026 21:58:14 +0000
+Message-ID: <574150.c6179399066@nixpkgs.nixlore.dev>
 In-Reply-To: <574150@nixpkgs.nixlore.dev>
 References: <574150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/e33ccee521fcd9a2983ea8603513bdf920a50778
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150#issuecomment-6179399066
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261014215814.JdMA2iJ6PTtVtoZOnOuuwWE9YJWJXwGpikf7iMTFliU@z>
 
-Assisted-by: Claude:claude-opus-5-5
----
- pkgs/development/tools/devpod/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/tools/devpod/default.nix b/pkgs/development/tools/devpod/default.nix
-index 9151e64806a9..4f80ecb18eb0 100644
---- a/pkgs/development/tools/devpod/default.nix
-+++ b/pkgs/development/tools/devpod/default.nix
-@@ -164,6 +164,8 @@ let
-         for dir in "$out"/share/icons/hicolor/*/apps; do
-           mv "$dir/DevPod Desktop.png" "$dir/DevPod-Desktop.png"
-         done
-+
-+        install -Dm644 flatpak/DevPod.metainfo.xml $out/share/metainfo/sh.loft.devpod.metainfo.xml
-       ''
-       + ''
-         # propagate the `devpod` command
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7759
