@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] batman-adv, kanidm, garage: add herbetom as maintainer
-Date: Wed, 14 Oct 2026 23:21:16 +0000
-Message-ID: <574190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] batman-adv: add herbetom as maintainer
+Date: Wed, 14 Oct 2026 23:21:17 +0000
+Message-ID: <574190.patch.668f554ed2f0@nixpkgs.nixlore.dev>
+In-Reply-To: <574190@nixpkgs.nixlore.dev>
+References: <574190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574190/commits/668f554ed2f038671212de246bbbbd4cd3d1162e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #569975.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1f0cf6c7e042cac93b393028732e6cb926630596)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574190
-base-commit: d6391a770682f39d7f2f2b1d41f97b721f61870f
+ pkgs/os-specific/linux/batman-adv/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/batman-adv/default.nix b/pkgs/os-specific/linux/batman-adv/default.nix
+index 97bd265fb667..974b4f81dbc8 100644
+--- a/pkgs/os-specific/linux/batman-adv/default.nix
++++ b/pkgs/os-specific/linux/batman-adv/default.nix
+@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [
+       fpletz
++      herbetom
+       philiptaron
+     ];
+     platforms = with lib.platforms; linux;
