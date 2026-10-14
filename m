@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mupdf, python3Packages.pymupdf: update to 1.28.x
-Date: Wed, 14 Oct 2026 22:20:45 +0000
-Message-ID: <573327.c6179786418@nixpkgs.nixlore.dev>
-In-Reply-To: <573327@nixpkgs.nixlore.dev>
-References: <573327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esptool: 5.4.0 -> 5.5.0
+Date: Wed, 14 Oct 2026 22:33:41 +0000
+Message-ID: <573394.c6180009128@nixpkgs.nixlore.dev>
+In-Reply-To: <573394@nixpkgs.nixlore.dev>
+References: <573394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573327#issuecomment-6179786418
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573394#issuecomment-6180009128
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,161 +16,55 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 573327 --checkout commit`
-Commit: `e02a7fab6754b2637beab910433063e97a3c7c63`
+Command: `nixpkgs-review pr 573394`
+Commit: `43a11ef31e20b295ff8d53ae787e408bf0c8dd85`
 
 ---
 ### `x86_64-linux`
 
-  ⏩ 1 package marked as broken and skipped:
+  ❌ 1 package failed to build:
 
-- python313Packages.paddleocr
+- esphome-device-builder
 
-  ❌ 2 packages failed to build:
+  ✅ 17 packages built:
 
-- apostrophe
-- tests.texlive.binaries
-
-  ✅ 123 packages built:
-
-- advi
-- cardimpose
-- cat9-wrapped
-- cbconvert
-- cbconvert-gui
-- censor
-- beamerpresenter (beamerpresenter-mupdf)
-- cups-browsed
-- cups-filters
-- apvlv
-- avrdude
-- fastcap
-- fancy-cat
-- foomatic-db
-- foomatic-db-ppds
-- gcs
-- durden-wrapped
-- auto-multiple-choice
-- arcan-wrapped
-- doujinshi-dl
-- k2pdfopt
-- arcan
-- img2pdf
-- foomatic-db-ppds-withNonfreeDb
-- libcupsfilters
-- libppd
-- arcan-all-wrapped
-- kcc
-- llpp
-- librum
-- lue
-- browsr
-- manga-cli
-- mcomix
-- git-sim
-- mupdf
-- mupdf-headless
-- avrdudess
-- manim
-- go-away
-- manim-slides
-- ocsinventory-agent
-- ocrmypdf
-- klipper-firmware
-- pdf-cli
-- klipper-flash
-- ne
-- pdfarranger
-- perlPackages.NetCUPS (perl5Packages.NetCUPS)
-- mmixware
-- plakativ
-- prio-wrapped
-- ptouch-driver
-- pdfalyzer
-- pipeworld-wrapped
-- babeldoc
-- nuweb
-- python313Packages.cardimpose
-- python313Packages.img2pdf
-- opentx
-- pdf-mcp
-- bluespec
-- python313Packages.manim
-- python313Packages.pdf2docx
-- python313Packages.pymupdf
-- python313Packages.pymupdf4llm
-- python313Packages.llm-pdf-to-images
-- convertx
-- python313Packages.pytikz-allefeld
-- python314Packages.cardimpose
-- python314Packages.img2pdf
-- python313Packages.llama-index-readers-file
-- libretranslate
-- python314Packages.llama-index-readers-s3
-- python314Packages.llm-pdf-to-images
-- python314Packages.argos-translate-files
-- python313Packages.ocrmypdf
-- python314Packages.ocrmypdf
-- python314Packages.pdf2docx
-- python314Packages.pymupdf
-- python314Packages.pymupdf4llm
-- python313Packages.manimgl
-- python314Packages.pytikz-allefeld
-- python314Packages.manimgl
-- ravedude
-- qmk
-- python314Packages.manim
-- scantpaper
-- splix
-- rayforge
-- sioyek
-- termpdfpy
-- system-config-printer
-- python314Packages.svgdigitizer
-- python313Packages.svgdigitizer
-- tests.texlive.dvipng.basic
-- tests.texlive.dvisvgm
-- python314Packages.llama-index-readers-file
-- newelle
-- haskellPackages.reanimate
-- tests.texlive.shebangs
-- python313Packages.llama-index-readers-s3
-- texpresso
-- tinygo
-- typ2docx
-- python313Packages.libretranslate
-- xarcan
-- xyce
-- python314Packages.libretranslate
-- xyce-parallel
-- zathura (zathuraPkgs.zathuraWrapper)
-- zathuraPkgs.zathura_pdf_mupdf
-- python313Packages.argos-translate-files
-- zettlr
-- paperless-ngx
-- texliveMedium
-- tests.texlive.allLanguages.etex
-- tests.texlive.allLanguages.latex
-- tests.texlive.allLanguages.luatex
-- tests.texlive.hyphen-base
-- texliveFull
-- yosys-bluespec
-- texliveFullWithDocs
+- esptool
+- nomadnet
+- lxmf
+- python313Packages.lxmf
+- python314Packages.lxmf
+- python313Packages.lxst
+- python314Packages.lxst
+- python314Packages.rns
+- python313Packages.nomadnet
+- rnmon
+- python314Packages.nomadnet
+- rnsapi
+- reticulated
+- python313Packages.rns
+- rns
+- esphome
+- sideband
 
 ---
 
-tests.texlive.binaries
-<pre>failed &#x27;latexminted --version&#x27; (exit code: 1)
-  &gt; Traceback (most recent call last):
-  &gt;   File &quot;/nix/store/dhk25sw18ij357nrarrly0cym1b1wgbp-texlive-binaries/bin/latexminted&quot;, line 373, in &lt;module&gt;
-  &gt;     main()
-  &gt;     ~~~~^^
-  &gt;   File &quot;/nix/store/1h4g9gk2dywwigh2rdchjm3mpdlzm27q-minted-3.7.0-tex/scripts/minted/latexminted-0.6.0-py3-none-any.whl/latexminted/cmdline.py&quot;, line 148, in main
-  &gt;     parser.add_command(&#x27;batch&#x27;, help=&#x27;Batch process highlight, styledef, and clean&#x27;, func=batch)
-  &gt;     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  &gt;   File &quot;/nix/store/1h4g9gk2dywwigh2rdchjm3mpdlzm27q-minted-3.7.0-tex/scripts/minted/latexminted-0.6.0-py3-none-any.whl/latexminted/cmdline.py&quot;, line 41, in add_command
-  &gt;     parser = self._command_subparsers.add_parser(name, help=help)
-  &gt;   File &quot;/nix/store/lb41b0anx1f98y9y5s9mdv97gjgsq740-python3-3.14.7/lib/python3.14/argparse.py&quot;, line 1272, in add_parser
-  &gt;     parser = self._parser_class(**kwargs)
-  &gt; TypeError: ArgParser.__init__() got an unexpected keyword argument &#x27;color&#x27;
-tested 463 binaries: 19 ignored, 2 broken, 1 failed</pre>
+esphome-device-builder
+<pre>      raise BlockingError(func_name)
+  blockbuster.blockbuster.BlockingError: Blocking call to os.path.samestat
+
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/helpers/test_orphan_reaper.py::test_excluded_zombie_is_never_reaped
+tests/helpers/test_orphan_reaper.py::test_reaper_loop_work_carries_pending
+  /build/source/tests/helpers/test_orphan_reaper.py:20: DeprecationWarning: This process (pid=4513) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    pid = os.fork()
+
+tests/helpers/test_orphan_reaper.py::test_reaps_zombie_on_second_scan
+  /build/source/tests/helpers/test_orphan_reaper.py:20: DeprecationWarning: This process (pid=4501) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/helpers/test_standalone_import.py::test_helpers_import_standalone - Failed: Timeout (&gt;30.0s) from pytest-timeout.
+FAILED tests/test_ping_loop_pause.py::test_ping_loop_survives_a_raising_ping_sweep - Failed: timed out waiting for two sweeps
+====== 2 failed, 8652 passed, 19 skipped, 4 warnings in 336.29s (0:05:36) ======</pre>
