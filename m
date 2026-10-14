@@ -1,79 +1,43 @@
 From: "glyph" <mail@apophenic.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/56] fluxer-gateway: include startup script
-Date: Wed, 14 Oct 2026 17:10:50 +0000
-Message-ID: <574069.patch.8c800c28ff4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/56] fluxer-app-proxy: fix install paths
+Date: Wed, 14 Oct 2026 17:10:51 +0000
+Message-ID: <574069.patch.c26cee3a09a3@nixpkgs.nixlore.dev>
 In-Reply-To: <574069@nixpkgs.nixlore.dev>
 References: <574069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/8c800c28ff4be802625b6f0b0849abba64aaf49b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/c26cee3a09a30a3acdec9a83ce155b4f8191b8dc
 X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/fluxer/gateway.nix | 28 ++++++++++++++++++------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ pkgs/servers/web-apps/fluxer/app-proxy.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/fluxer/gateway.nix b/pkgs/servers/web-apps/fluxer/gateway.nix
-index 3eb2a88281e8..5d487ef26ada 100644
---- a/pkgs/servers/web-apps/fluxer/gateway.nix
-+++ b/pkgs/servers/web-apps/fluxer/gateway.nix
-@@ -2,7 +2,10 @@
-   rustPlatform,
-   fetchFromGitHub,
-   runCommand,
-+  makeWrapper,
-   cacert,
-+  coreutils,
-+  gawk,
-   git,
-   beamMinimal28Packages,
-   cargo,
-@@ -68,6 +71,12 @@ beamPackages.rebar3Relx {
-     cargo
-     rustc
-     rustPlatform.cargoSetupHook
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    coreutils
-+    gawk
-   ];
+diff --git a/pkgs/servers/web-apps/fluxer/app-proxy.nix b/pkgs/servers/web-apps/fluxer/app-proxy.nix
+index b86dcaacd794..7442afb95905 100644
+--- a/pkgs/servers/web-apps/fluxer/app-proxy.nix
++++ b/pkgs/servers/web-apps/fluxer/app-proxy.nix
+@@ -133,14 +133,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
  
-   checkouts =
-@@ -119,13 +128,18 @@ beamPackages.rebar3Relx {
-       cp ${zstdStatic.out}/lib/libzstd.a _checkouts/ezstd/_build/deps/zstd/lib
-     '';
+   postInstall = ''
+-    mkdir -p $out/share/fluxer-app-proxy
+-    cp -r fluxer_app/dist/* $out/share/fluxer-app-proxy
++    mkdir -p $out/share/fluxer_app_proxy
++    cp -r fluxer_app/dist/* $out/share/fluxer_app_proxy
  
--  postInstall = ''
--    mv $out/fluxer_gateway $out/fluxer_gateway-unwrapped
-+  postFixup = ''
-+    mv $out/bin/fluxer_gateway $out/bin/fluxer_gateway-unwrapped
+-    mv $out/share/fluxer_app_proxy $out/share/fluxer_app_proxy-unwrapped
++    mv $out/bin/fluxer_app_proxy $out/bin/fluxer_app_proxy-unwrapped
      makeWrapper \
--      $out/fluxer_gateway-unwrapped \
--      $out/fluxer_gateway \
--      --set-default RELX_OUT_FILE_PATH '$(mktemp -d)' \
--      --set-default FLUXER_ERLANG_NODE_NAME fluxer-gateway@127.0.0.1
-+      $out/bin/fluxer_gateway-unwrapped \
-+      $out/bin/fluxer_gateway \
-+      --set-default FLUXER_ERLANG_NODE_NAME fluxer-gateway@127.0.0.1 \
-+      --run 'export RELX_OUT_FILE_PATH="''${RELX_OUT_FILE_PATH:-$(mktemp -d)}"' \
-+
-+    install --mode=0755 scripts/docker_entrypoint.sh $out/bin/fluxer_gateway-entrypoint
-+    substituteInPlace $out/bin/fluxer_gateway-entrypoint \
-+      --replace-fail "#!/usr/bin/env sh" "#!${lib.getExe bash}" \
-+      --replace-fail "/opt/fluxer_gateway/bin/fluxer_gateway" "$out/bin/fluxer_gateway"
+-      $out/share/fluxer_app_proxy-unwrapped \
+-      $out/share/fluxer_app_proxy \
+-      --set-default FLUXER_STATIC_DIR $out/share/fluxer-app-proxy
++      $out/bin/fluxer_app_proxy-unwrapped \
++      $out/bin/fluxer_app_proxy \
++      --set-default FLUXER_STATIC_DIR $out/share/fluxer_app_proxy
    '';
  
    meta = {
-@@ -133,6 +147,6 @@ beamPackages.rebar3Relx {
-     license = lib.licenses.agpl3Plus;
-     homepage = "https://github.com/fluxerapp/fluxer";
-     maintainers = [ lib.maintainers.strangeglyph ];
--    mainProgram = "fluxer_gateway";
-+    mainProgram = "fluxer_gateway-entrypoint";
-   };
- }
