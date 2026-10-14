@@ -1,30 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio6: 6.1.3 -> 6.1.4
-Date: Wed, 14 Oct 2026 02:45:58 +0000
-Message-ID: <573849.c6159737320@nixpkgs.nixlore.dev>
-In-Reply-To: <573849@nixpkgs.nixlore.dev>
-References: <573849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] moonlight-qt: 6.1.0 -> 6.2.0
+Date: Wed, 14 Oct 2026 02:47:15 +0000
+Message-ID: <573852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573849#issuecomment-6159737320
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573852
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Close #552544
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+## Things done
 
-Command: `nixpkgs-review pr 573849`
-Commit: [`f91e679bb1ee154d365e9c300623c90018e24e57`](https://github.com/NixOS/nixpkgs/commit/f91e679bb1ee154d365e9c300623c90018e24e57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f91e679bb1ee154d365e9c300623c90018e24e57..pull/573849/head))
-Merge: [`094ff334110cc6c2cf94290a4951fce70a56ef5f`](https://github.com/NixOS/nixpkgs/commit/094ff334110cc6c2cf94290a4951fce70a56ef5f)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @eleinah (129979592)
-Logs: https://github.com/eleinah/nixpkgs-review-gha/actions/runs/38502510507/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- bitwig-studio (bitwig-studio6)
+GitHub: https://github.com/NixOS/nixpkgs/pull/573852
+base-commit: 1dad67523f8c14eab7428a2fb8ac60ffc3b78a51
