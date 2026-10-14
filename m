@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-runner: can't run actions that contain hashFiles() function
-Date: Wed, 14 Oct 2026 20:05:55 +0000
-Message-ID: <566909.closed.1792008355@nixpkgs.nixlore.dev>
-In-Reply-To: <566909@nixpkgs.nixlore.dev>
-References: <566909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7zz: speculatively try unpacking any file
+Date: Wed, 14 Oct 2026 23:09:16 +0000
+Message-ID: <566897.c6180499097@nixpkgs.nixlore.dev>
+In-Reply-To: <566897@nixpkgs.nixlore.dev>
+References: <566897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566909
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566897#issuecomment-6180499097
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I rebuilt all packages that depended on the _7zz locally for x86_64-linux and aarch64-darwin. There were no failures that can be attributed to this change.
