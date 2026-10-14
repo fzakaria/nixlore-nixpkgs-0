@@ -1,17 +1,17 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.57.3 -> 0.57.4
-Date: Wed, 14 Oct 2026 18:18:46 +0000
-Message-ID: <574078.r5522587531@nixpkgs.nixlore.dev>
-In-Reply-To: <574078@nixpkgs.nixlore.dev>
-References: <574078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rustls-ffi: 0.15.4 -> 0.15.5
+Date: Wed, 14 Oct 2026 18:18:47 +0000
+Message-ID: <574088.r5522587770@nixpkgs.nixlore.dev>
+In-Reply-To: <574088@nixpkgs.nixlore.dev>
+References: <574088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574078#pullrequestreview-5522587531
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574088#pullrequestreview-5522587770
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+Reviewed-by: cpu <cpu@users.noreply.github.com>
