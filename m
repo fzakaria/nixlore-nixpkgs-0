@@ -1,19 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] navidrome: Do not rebuild Navidrome when using plugins, to plugin selector
-Date: Wed, 14 Oct 2026 00:07:31 +0000
-Message-ID: <570661.r5511533321@nixpkgs.nixlore.dev>
-In-Reply-To: <570661@nixpkgs.nixlore.dev>
-References: <570661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: request a minimal flake.nix
+Date: Wed, 14 Oct 2026 05:00:53 +0000
+Message-ID: <570710.rc4266958621@nixpkgs.nixlore.dev>
+In-Reply-To: <570710.rc4191277605@nixpkgs.nixlore.dev>
+References: <570710@nixpkgs.nixlore.dev> <570710.rc4191277605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570661#pullrequestreview-5511533321
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570710#discussion_r4266958621
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/ISSUE_TEMPLATE/04_build_failure.yml b/.github/ISSUE_TEMPLATE/04_build_failure.yml
 
-Thanks for going through the rounds on this I’m excited for this improvement.
-
-Reviewed-by: tebriel <tebriel@users.noreply.github.com>
+fixed!
