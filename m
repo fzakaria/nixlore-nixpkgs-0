@@ -1,12 +1,12 @@
 From: "Muddyblack" <70057554+Muddyblack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixdatifier: init at 2.2.0
-Date: Wed, 14 Oct 2026 21:49:19 +0000
-Message-ID: <574161.patch.2d08c73f55eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixdatifier-cli: init at 2.2.0
+Date: Wed, 14 Oct 2026 21:49:20 +0000
+Message-ID: <574161.patch.ca971b8354b2@nixpkgs.nixlore.dev>
 In-Reply-To: <574161@nixpkgs.nixlore.dev>
 References: <574161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574161/commits/2d08c73f55eb341bd411804b858dc8852e96f508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574161/commits/ca971b8354b2f59a63d71b7dc43cacec227599e0
 X-GitHub-Login: Muddyblack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ni/nixdatifier/package.nix | 102 ++++++++++++++++++++++++
- 1 file changed, 102 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixdatifier/package.nix
+ pkgs/by-name/ni/nixdatifier-cli/package.nix | 105 ++++++++++++++++++++
+ 1 file changed, 105 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nixdatifier-cli/package.nix
 
-diff --git a/pkgs/by-name/ni/nixdatifier/package.nix b/pkgs/by-name/ni/nixdatifier/package.nix
+diff --git a/pkgs/by-name/ni/nixdatifier-cli/package.nix b/pkgs/by-name/ni/nixdatifier-cli/package.nix
 new file mode 100644
-index 000000000000..de366e900fb7
+index 000000000000..21ef372e52bb
 --- /dev/null
-+++ b/pkgs/by-name/ni/nixdatifier/package.nix
-@@ -0,0 +1,102 @@
++++ b/pkgs/by-name/ni/nixdatifier-cli/package.nix
+@@ -0,0 +1,105 @@
 +{
 +  lib,
-+  stdenv,
++  stdenvNoCC,
 +  fetchFromGitHub,
-+  cmake,
-+  qt6,
++  makeWrapper,
 +  installShellFiles,
 +  bash,
 +  nix-update-script,
@@ -42,15 +41,32 @@ index 000000000000..de366e900fb7
 +  gnugrep,
 +  gnused,
 +  gawk,
-+  inotify-tools,
 +  libnotify,
 +  direnv,
 +  fzf,
 +  chafa,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nixdatifier";
++let
++  runtime = [
++    bash
++    jq
++    git
++    curl
++    coreutils
++    util-linux
++    findutils
++    gnugrep
++    gnused
++    gawk
++    libnotify
++    direnv
++    fzf
++    chafa
++  ];
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "nixdatifier-cli";
 +  version = "2.2.0";
 +
 +  src = fetchFromGitHub {
@@ -60,69 +76,56 @@ index 000000000000..de366e900fb7
 +    hash = "sha256-9ALm8Cp7vxlpx3VdT5HgIaoPnD42C86u7SVppFpxi8o=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/standalone";
++  sourceRoot = "${finalAttrs.src.name}/package";
 +
 +  nativeBuildInputs = [
-+    cmake
-+    qt6.wrapQtAppsHook
++    makeWrapper
 +    installShellFiles
 +  ];
 +
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtdeclarative
-+    qt6.qtsvg
-+  ];
++  dontConfigure = true;
++  dontBuild = true;
 +
-+  qtWrapperArgs = [
-+    "--suffix PATH : ${
-+      lib.makeBinPath [
-+        bash
-+        jq
-+        git
-+        curl
-+        coreutils
-+        util-linux
-+        findutils
-+        gnugrep
-+        gnused
-+        gawk
-+        inotify-tools
-+        libnotify
-+        direnv
-+        fzf
-+        chafa
-+      ]
-+    }"
-+  ];
-+
-+  postInstall = ''
++  installPhase = ''
++    runHook preInstall
++    dest="$out/share/nixdatifier/package"
++    mkdir -p "$dest/contents" "$out/bin"
++    cp metadata.json icon-emblem.png icon-emblem.svg "$dest/"
++    install -Dm644 icon-emblem.svg "$out/share/icons/hicolor/scalable/apps/nixdatifier.svg"
++    cp -r contents/tools contents/code contents/icons "$dest/contents/"
 +    for shell in bash zsh fish; do
-+      ${lib.getExe bash} $out/share/nixdatifier/package/contents/tools/sh/nixdatifier completion $shell > nixdatifier.$shell
++      ${lib.getExe bash} contents/tools/sh/nixdatifier completion $shell > nixdatifier.$shell
 +    done
 +    installShellCompletion --cmd nixdatifier \
 +      --bash nixdatifier.bash --zsh nixdatifier.zsh --fish nixdatifier.fish
++    # Appended, so the nix and sudo already on the system always win.
++    for helper in "$dest"/contents/tools/sh/*; do
++      if [[ -x "$helper" ]]; then
++        wrapProgram "$helper" --suffix PATH : ${lib.makeBinPath runtime}
++      fi
++    done
++    ln -s "$dest/contents/tools/sh/nixdatifier" "$out/bin/nixdatifier"
++    runHook postInstall
 +  '';
 +
 +  doInstallCheck = true;
 +  installCheckPhase = ''
 +    runHook preInstallCheck
-+    export HOME=$TMPDIR QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software NIXDATIFIER_SMOKE_TEST=1 XDG_RUNTIME_DIR=$TMPDIR
 +    $out/bin/nixdatifier --version
-+    $out/bin/nixdatifier 2>&1 | tee smoke.log
-+    grep -q NIXDATIFIER_HOST_LOADED smoke.log
 +    runHook postInstallCheck
 +  '';
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "NixOS generations, package diffs, flake updates and dev environments in a tray app, with a terminal view";
++    description = "Command line and terminal view for NixOS generations, flake updates, cleanup and dev environments";
 +    homepage = "https://github.com/Muddyblack/nixdatifier";
-+    changelog = "https://github.com/Muddyblack/nixdatifier/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/Muddyblack/nixdatifier/releases/tag/v${finalAttrs.version}";
 +    license = lib.licenses.mit;
 +    platforms = lib.platforms.linux;
 +    mainProgram = "nixdatifier";
 +    maintainers = with lib.maintainers; [ muddyblack ];
++    # Both packages install bin/nixdatifier; lose the conflict to the window app.
++    priority = 10;
 +  };
 +})
