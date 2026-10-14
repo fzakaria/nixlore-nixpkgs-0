@@ -1,64 +1,53 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/82] swiftPackages.swift-foundation: only define targets once
-Date: Wed, 14 Oct 2026 12:57:47 +0000
-Message-ID: <574002.patch.cb831851bf3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/82] swiftPackages.swift-foundation: migrate to `createToolchainStubsHook`
+Date: Wed, 14 Oct 2026 12:57:48 +0000
+Message-ID: <574002.patch.3769d83baac4@nixpkgs.nixlore.dev>
 In-Reply-To: <574002@nixpkgs.nixlore.dev>
 References: <574002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/cb831851bf3d50fcc8afe7d5a2e87a44314dfa7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/3769d83baac4d08c6add5dce22d81fec9769b9d0
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../files/SwiftFoundationConfig.cmake         | 37 +++++++++----------
- 1 file changed, 18 insertions(+), 19 deletions(-)
+ .../compilers/swift/by-name/sw/swift-foundation/package.nix   | 4 ++++
+ pkgs/development/compilers/swift/by-name/sw/swift/package.nix | 1 -
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/files/SwiftFoundationConfig.cmake b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/files/SwiftFoundationConfig.cmake
-index e7c671a2c516..b3170dbb6d2f 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/files/SwiftFoundationConfig.cmake
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/files/SwiftFoundationConfig.cmake
-@@ -1,23 +1,22 @@
--if (NOT TARGET SwiftCollections::_RopeModule)
--    find_package(SwiftCollections)
--endif()
--
--add_library(FoundationEssentials @buildType@ IMPORTED)
--set_target_properties(FoundationEssentials PROPERTIES
--        IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}FoundationEssentials${CMAKE_@buildType@_LIBRARY_SUFFIX}"
--        INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift;@dev@/lib/swift/@swiftPlatform@"
--)
-+find_package(SwiftCollections)
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/package.nix
+index a4ae45aaf401..3b2bc93a6368 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   cmake,
++  createToolchainStubsHook,
+   fetchFromGitHub,
+   ninja,
+   patchesForVersion,
+@@ -54,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     ninja
+     swift-minimal
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isElf [
++    createToolchainStubsHook # Darwin only builds FoundationMacros, so it doesn’t need stubs.
+   ];
  
--if (NOT TARGET _FoundationICU)
--    find_package(_FoundationICU)
-+if(NOT TARGET FoundationEssentials)
-+    add_library(FoundationEssentials @buildType@ IMPORTED)
-+    set_target_properties(FoundationEssentials PROPERTIES
-+            IMPORTED_LOCATION "@dev@/lib/swift/@swiftPlatform@/${CMAKE_@buildType@_LIBRARY_PREFIX}FoundationEssentials${CMAKE_@buildType@_LIBRARY_SUFFIX}"
-+            INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift;@dev@/lib/swift/@swiftPlatform@"
-+    )
- endif()
- 
--add_library(FoundationInternationalization @buildType@ IMPORTED)
--set_target_properties(FoundationInternationalization PROPERTIES
--        IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}FoundationInternationalization${CMAKE_@buildType@_LIBRARY_SUFFIX}"
--        INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift/@swiftPlatform@"
--)
-+find_package(_FoundationICU)
- 
--target_link_libraries(FoundationEssentials INTERFACE
--        _FoundationICU
--)
-+if(NOT TARGET FoundationInternationalization)
-+    add_library(FoundationInternationalization @buildType@ IMPORTED)
-+    set_target_properties(FoundationInternationalization PROPERTIES
-+            IMPORTED_LOCATION "@dev@/lib/swift/@swiftPlatform@/${CMAKE_@buildType@_LIBRARY_PREFIX}FoundationInternationalization${CMAKE_@buildType@_LIBRARY_SUFFIX}"
-+            INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift/@swiftPlatform@"
-+    )
-+    target_link_libraries(FoundationEssentials INTERFACE
-+            _FoundationICU
-+    )
-+endif()
+   buildInputs = [
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift/package.nix
+index 8b15b663e3c4..3c23cdd70224 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift/package.nix
+@@ -68,7 +68,6 @@ let
+         swift-corelibs-foundation.dev
+         swift-foundation-icu.out
+         swift-foundation.dev
+-        swift-foundation.out
+       ]
+     );
+   };
