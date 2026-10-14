@@ -1,44 +1,31 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nickel.tests.build.nickelWithNix: init
-Date: Wed, 14 Oct 2026 13:19:23 +0000
-Message-ID: <574009.patch.e1df31dd9b59@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nickel: bump nix_2_31 -> nix_2_34
+Date: Wed, 14 Oct 2026 13:19:24 +0000
+Message-ID: <574009.patch.6fcabf49242a@nixpkgs.nixlore.dev>
 In-Reply-To: <574009@nixpkgs.nixlore.dev>
 References: <574009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574009/commits/e1df31dd9b597630d929470569da8df5139d6ce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574009/commits/6fcabf49242a988d72febb9102f65763474d6a51
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nickel/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ni/nickel/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ni/nickel/package.nix b/pkgs/by-name/ni/nickel/package.nix
-index 55da0657f76d..f868367f835d 100644
+index f868367f835d..24c86d39b2a1 100644
 --- a/pkgs/by-name/ni/nickel/package.nix
 +++ b/pkgs/by-name/ni/nickel/package.nix
-@@ -10,6 +10,7 @@
-   nixVersions,
-   nix-update-script,
-   enableNixImport ? false,
-+  nickel,
- }:
+@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
  
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -87,6 +88,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   doInstallCheck = true;
+   buildInputs = lib.optionals enableNixImport [
+-    nixVersions.nix_2_31
++    nixVersions.nix_2_34
+     boost
+   ];
  
-   passthru.updateScript = nix-update-script { };
-+  passthru.tests = {
-+    build = lib.recurseIntoAttrs {
-+      nickelWithNix = nickel.override {
-+        enableNixImport = true;
-+      };
-+    };
-+  };
- 
-   meta = {
-     homepage = "https://nickel-lang.org/";
