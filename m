@@ -1,23 +1,31 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] redocly: 2.17.0 -> 2.46.0
-Date: Sun, 11 Oct 2026 15:15:52 +0000
-Message-ID: <550221.r5483809773@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 17:08:47 +0000
+Message-ID: <550221.c6173920521@nixpkgs.nixlore.dev>
 In-Reply-To: <550221@nixpkgs.nixlore.dev>
 References: <550221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550221#pullrequestreview-5483809773
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550221#issuecomment-6173920521
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested on darwin, LGTM.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@jspdown We did actually name this package `redocly-cli` initially. Only renamed to align with repology at the time as that was the most up to date source. I didn't realize we could also do this with a custom version regex. That sounds like a good idea. Feel free to open a PR.
+Command: `nixpkgs-review pr 550221`
+Commit: `e2b5b3aa05afc6c6a615bf2b7125497ad16bdeee`
 
-Also I don't really use this anymore so if anyone wants to help maintain, you can also add yourself to `maintainers`.
+---
+### `x86_64-linux`
 
-Reviewed-by: szlend <szlend@users.noreply.github.com>
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
+
+- tests.config-nix-unit
+
+  ✅ 1 package built:
+
+- redocly
