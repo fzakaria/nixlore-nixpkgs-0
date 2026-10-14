@@ -1,47 +1,63 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sub-store: 2.22.26 -> 2.42.3
-Date: Wed, 14 Oct 2026 06:38:38 +0000
-Message-ID: <573913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sub-store: 2.22.26 -> 2.42.3
+Date: Wed, 14 Oct 2026 06:38:39 +0000
+Message-ID: <573913.patch.253184ffae8f@nixpkgs.nixlore.dev>
+In-Reply-To: <573913@nixpkgs.nixlore.dev>
+References: <573913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573913/commits/253184ffae8f232ae3c3a2eaaba2fc831337ddcd
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573913
-base-commit: 9a3300c4fc1b9e8d80bf1671db1d5eb37677d129
+ pkgs/by-name/su/sub-store/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/su/sub-store/package.nix b/pkgs/by-name/su/sub-store/package.nix
+index e292d67e7de5..a8cdf01be38e 100644
+--- a/pkgs/by-name/su/sub-store/package.nix
++++ b/pkgs/by-name/su/sub-store/package.nix
+@@ -3,7 +3,7 @@
+   buildNpmPackage,
+   fetchFromGitHub,
+ 
+-  pnpm_10,
++  pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   makeBinaryWrapper,
+@@ -12,17 +12,17 @@
+   nodejs,
+ }:
+ let
+-  pnpm = pnpm_10;
++  pnpm = pnpm_11;
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "sub-store";
+-  version = "2.22.26";
++  version = "2.42.3";
+ 
+   src = fetchFromGitHub {
+     owner = "sub-store-org";
+     repo = "Sub-Store";
+     tag = finalAttrs.version;
+-    hash = "sha256-EDYPDLB4oKAcArim9xIeyH4ijrRa4tTa2elfDaOpBfk=";
++    hash = "sha256-xiWmZ3iCmMUqY7v6Vbs6ksKTZVpKNkWK7Z5o6nTrfsE=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/backend";
+@@ -41,8 +41,8 @@ buildNpmPackage (finalAttrs: {
+       sourceRoot
+       ;
+     inherit pnpm;
+-    fetcherVersion = 3;
+-    hash = "sha256-4RFzky/KaRSNvBizH717KtiwavO+KB69AwPKAAnTmh4=";
++    fetcherVersion = 4;
++    hash = "sha256-EhLZOQGjc3A3wLsJyeV9P0woAewK8GWpQnyIRIYVgB8=";
+   };
+ 
+   npmConfigHook = pnpmConfigHook;
