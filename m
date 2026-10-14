@@ -1,17 +1,15 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libblkio: init at 1.5.0 & use with fio
-Date: Tue, 13 Oct 2026 04:34:01 +0000
-Message-ID: <558085.r5498854647@nixpkgs.nixlore.dev>
-In-Reply-To: <558085@nixpkgs.nixlore.dev>
-References: <558085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins: fix invalid unstable version scheme
+Date: Wed, 14 Oct 2026 09:29:33 +0000
+Message-ID: <558068.merged.1791970173@nixpkgs.nixlore.dev>
+In-Reply-To: <558068@nixpkgs.nixlore.dev>
+References: <558068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558085#pullrequestreview-5498854647
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558068
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: al3xtjames <al3xtjames@users.noreply.github.com>
+Merged into master as 6fc3919f19d2b17e14e4f017adbd7811e86d9bda.
