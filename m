@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pragtical: build ppm with Lua 5.5
+Subject: Re: [PATCH 0/1] antigravity-cli: 1.2.16 -> 1.3.5
 Date: Wed, 14 Oct 2026 15:30:58 +0000
-Message-ID: <574008.merged.1791991858@nixpkgs.nixlore.dev>
-In-Reply-To: <574008@nixpkgs.nixlore.dev>
-References: <574008@nixpkgs.nixlore.dev>
+Message-ID: <574023.merged.1791991858@nixpkgs.nixlore.dev>
+In-Reply-To: <574023@nixpkgs.nixlore.dev>
+References: <574023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574008
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574023
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8d911e8f31d0442ef5bc65ee30feeb997a59b82.
+Merged into master as 2d447c76cf5f228e46851515f3727894b59789b5.
