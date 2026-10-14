@@ -1,92 +1,118 @@
 From: "epwv" <281472559+epwv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.discord-py-self: init at 2.1.0-unstable-2026-10-10
-Date: Wed, 14 Oct 2026 16:46:55 +0000
-Message-ID: <574061.patch.e56fa184a640@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] uncord: init at 0.75b
+Date: Wed, 14 Oct 2026 16:46:56 +0000
+Message-ID: <574061.patch.4a9c6a8a8eba@nixpkgs.nixlore.dev>
 In-Reply-To: <574061@nixpkgs.nixlore.dev>
 References: <574061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574061/commits/e56fa184a64069224f58a3990d270a67ffff9f65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574061/commits/4a9c6a8a8ebaea57bb3fbe517f1e54a4445aec4f
 X-GitHub-Login: owainxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../discord-py-self/default.nix               | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/discord-py-self/default.nix
+ pkgs/by-name/un/uncord/package.nix | 93 ++++++++++++++++++++++++++++++
+ 1 file changed, 93 insertions(+)
+ create mode 100644 pkgs/by-name/un/uncord/package.nix
 
-diff --git a/pkgs/development/python-modules/discord-py-self/default.nix b/pkgs/development/python-modules/discord-py-self/default.nix
+diff --git a/pkgs/by-name/un/uncord/package.nix b/pkgs/by-name/un/uncord/package.nix
 new file mode 100644
-index 000000000000..64a99b391df5
+index 000000000000..d6cb6e383fa6
 --- /dev/null
-+++ b/pkgs/development/python-modules/discord-py-self/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/un/uncord/package.nix
+@@ -0,0 +1,93 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  pythonAtLeast,
-+  setuptools,
-+  aiohttp,
-+  audioop-lts,
-+  curl-cffi,
-+  davey,
-+  discord-protos,
-+  pynacl,
-+  tzlocal,
++  chafa,
++  ffmpeg,
++  libopus,
++  mpv,
++  pipewire,
++  wl-clipboard,
++  nix-update-script,
 +}:
 +
-+buildPythonPackage {
-+  pname = "discord-py-self";
-+  version = "2.1.0-unstable-2026-10-10";
++python3Packages.buildPythonApplication rec {
++  pname = "uncord";
++  version = "0.75b";
 +  pyproject = true;
++  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "dolfies";
-+    repo = "discord.py-self";
-+    rev = "2ba64a9a997e151a9c259984e0a179b1fdf4aff4";
-+    hash = "sha256-3SzDET0R+x79pmzPL8FEWYHfKG43ySEZlmQ+3spErhg=";
++    owner = "epwv";
++    repo = "uncord";
++    tag = "v${version}";
++    hash = "sha256-dmX2YlZRWpkJ0IxNfiXXhZsJc6W1y5hn0bkhsZyffV8=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ python3Packages.setuptools ];
 +
-+  dependencies = [
-+    aiohttp
-+    curl-cffi
-+    discord-protos
-+    tzlocal
-+  ]
-+  ++ lib.optional (pythonAtLeast "3.13") audioop-lts;
++  dependencies =
++    with python3Packages;
++    [
++      cryptography
++      davey
++      discord-py-self
++      jeepney
++      pillow
++      pynacl
++      rich
++      segno
++      textual
++      textual-image
++    ]
++    ++ discord-py-self.optional-dependencies.voice
++    ++ lib.optional (pythonAtLeast "3.13") audioop-lts;
 +
-+  optional-dependencies.voice = [
-+    davey
-+    pynacl
++  # upstream pins discord.py-self to a git commit, which is packaged above
++  pythonRemoveDeps = [ "discord.py-self" ];
++  pythonRelaxDeps = [ "textual" ];
++
++  makeWrapperArgs = [
++    # after the system path so setcap wrappers such as programs.gpu-screen-recorder win
++    "--suffix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [
++      ffmpeg
++      mpv
++      pipewire
++      wl-clipboard
++    ])
++    "--set-default"
++    "UNCORD_FFMPEG"
++    (lib.getExe ffmpeg)
++    "--set-default"
++    "UNCORD_OPUS"
++    "${lib.getLib libopus}/lib/libopus.so.0"
++    "--set-default"
++    "UNCORD_CHAFA"
++    "${lib.getLib chafa}/lib/libchafa.so.0"
 +  ];
 +
-+  pythonRelaxDeps = [ "curl_cffi" ];
++  postInstall = ''
++    install -Dm644 assets/icon.svg $out/share/icons/hicolor/scalable/apps/uncord.svg
++    install -Dm644 packaging/uncord.desktop $out/share/applications/uncord.desktop
++  '';
 +
-+  pythonImportsCheck = [ "discord" ];
++  pythonImportsCheck = [
++    "uncord"
++    "uncord._native"
++  ];
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Python wrapper for the Discord user API";
-+    homepage = "https://github.com/dolfies/discord.py-self";
++    description = "Discord client for the terminal with voice calls, inline images and screen sharing";
++    homepage = "https://github.com/epwv/uncord";
++    changelog = "https://github.com/epwv/uncord/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ epwv ];
++    mainProgram = "uncord";
++    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 75f9b64eaefb..dcffe8e90b7c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4452,6 +4452,8 @@ self: super: with self; {
- 
-   discord-protos = callPackage ../development/python-modules/discord-protos { };
- 
-+  discord-py-self = callPackage ../development/python-modules/discord-py-self { };
-+
-   discord-webhook = callPackage ../development/python-modules/discord-webhook { };
- 
-   discordpy = callPackage ../development/python-modules/discordpy { };
