@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nlohmann_json_schema_validator: 2.4.0 -> 2.4.1
-Date: Wed, 14 Oct 2026 03:50:08 +0000
-Message-ID: <573871.patch.77493c86afed@nixpkgs.nixlore.dev>
-In-Reply-To: <573871@nixpkgs.nixlore.dev>
-References: <573871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pywillow: init at 0.1.2
+Date: Wed, 14 Oct 2026 03:50:49 +0000
+Message-ID: <573869.c6160472179@nixpkgs.nixlore.dev>
+In-Reply-To: <573869@nixpkgs.nixlore.dev>
+References: <573869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573871/commits/77493c86afedcef7d9654a5dd481088a73ab23b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573869#issuecomment-6160472179
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix b/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
-index c8f8b78d0240..c4316941ccda 100644
---- a/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
-+++ b/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
-@@ -7,7 +7,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nlohmann_json_schema_validator";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   outputs = [
-     "out"
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "pboettch";
-     repo = "json-schema-validator";
-     rev = finalAttrs.version;
--    hash = "sha256-VTRnlkcSPMCRQiu5H2P44nHG1JMV9gl04xYjppstsk4=";
-+    hash = "sha256-gA4KqlskJYNtrFRiVPaJEzo8Kk4rGqgN/MWACj+InP8=";
-   };
- 
-   buildInputs = [ nlohmann_json ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573869`
+Commit: [`d83a7bfa2e1223235fab2baae532084270e20f66`](https://github.com/NixOS/nixpkgs/commit/d83a7bfa2e1223235fab2baae532084270e20f66) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d83a7bfa2e1223235fab2baae532084270e20f66..pull/573869/head))
+Merge: [`79d6324444594afaf2deb2ef833b5bdf83b2bfc8`](https://github.com/NixOS/nixpkgs/commit/79d6324444594afaf2deb2ef833b5bdf83b2bfc8)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/38507785092/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.pywillow
+- python314Packages.pywillow
+- tests.home-assistant-components.willow
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.pywillow
+- python314Packages.pywillow
+- tests.home-assistant-components.willow
