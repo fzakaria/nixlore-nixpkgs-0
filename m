@@ -1,21 +1,28 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
-Date: Wed, 14 Oct 2026 17:50:25 +0000
-Message-ID: <573943.rc4274303291@nixpkgs.nixlore.dev>
-In-Reply-To: <573943.patch.55b061d1a9ff@nixpkgs.nixlore.dev>
-References: <573943@nixpkgs.nixlore.dev> <573943.patch.55b061d1a9ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygo: 0.42.0 -> 0.43.0
+Date: Wed, 14 Oct 2026 17:50:34 +0000
+Message-ID: <574004.c6174715853@nixpkgs.nixlore.dev>
+In-Reply-To: <574004@nixpkgs.nixlore.dev>
+References: <574004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943#discussion_r4274303291
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574004#issuecomment-6174715853
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
-> @@ -91,6 +98,11 @@ in
->            {file}`«pkg»/etc/dbus-1/session.d`
->            {file}`«pkg»/share/dbus-1/session.d`
->            {file}`«pkg»/share/dbus-1/services`
+## `nixpkgs-review` result
 
-I think we should remove this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574004`
+Commit: `d86ffd9607032f522eb157eb3e6e0ef002865bbf`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- tinygo
+- go-away
