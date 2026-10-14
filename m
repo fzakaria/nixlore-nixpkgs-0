@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ansible-builder: 3.1.1 -> 3.2.0
-Date: Wed, 14 Oct 2026 01:09:43 +0000
-Message-ID: <573841.patch.fb5105988cb7@nixpkgs.nixlore.dev>
-In-Reply-To: <573841@nixpkgs.nixlore.dev>
-References: <573841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-lotus: 5.0.0 -> 5.0.2
+Date: Wed, 14 Oct 2026 01:09:53 +0000
+Message-ID: <573837.c6158612277@nixpkgs.nixlore.dev>
+In-Reply-To: <573837@nixpkgs.nixlore.dev>
+References: <573837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573841/commits/fb5105988cb7f06662470883c9e36f03171909ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573837#issuecomment-6158612277
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible-builder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ansible-builder/default.nix b/pkgs/development/python-modules/ansible-builder/default.nix
-index 8c124ac58914..c5bad2f4f63e 100644
---- a/pkgs/development/python-modules/ansible-builder/default.nix
-+++ b/pkgs/development/python-modules/ansible-builder/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-builder";
--  version = "3.1.1";
-+  version = "3.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "ansible_builder";
-     inherit version;
--    hash = "sha256-nYi8FazH0xBW0MUZFKYQLayOWtc/ny01upg3jIlxTtI=";
-+    hash = "sha256-jNhjkBESeqpQRv1g5WrnU+tZkGG/ST7KLGt1xUz8YhI=";
-   };
- 
-   patchPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573837`
+Commit: [`0de452df0fc79224e68550a3ad6f3977de0a2690`](https://github.com/NixOS/nixpkgs/commit/0de452df0fc79224e68550a3ad6f3977de0a2690) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0de452df0fc79224e68550a3ad6f3977de0a2690..pull/573837/head))
+Merge: [`c14a6176b4cd8f519c872e9935a31d123bf9b306`](https://github.com/NixOS/nixpkgs/commit/c14a6176b4cd8f519c872e9935a31d123bf9b306)
+
+Triggered by @justanoobcoder (57614330)
+Logs: https://github.com/justanoobcoder/nixpkgs-review-gha/actions/runs/38493935818/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fcitx5-lotus
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fcitx5-lotus
