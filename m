@@ -1,36 +1,141 @@
 From: "Frederick Price" <fprice@pricemail.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add rickprice
-Date: Wed, 14 Oct 2026 01:19:50 +0000
-Message-ID: <573844.patch.d987d03838f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] non-mixer-xt: init at 2.0.15
+Date: Wed, 14 Oct 2026 01:19:51 +0000
+Message-ID: <573844.patch.f6706e1fa41f@nixpkgs.nixlore.dev>
 In-Reply-To: <573844@nixpkgs.nixlore.dev>
 References: <573844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573844/commits/d987d03838f06c07326b31888ded595bebcb0e71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573844/commits/f6706e1fa41f81ce48fdaf160048174d1784d474
 X-GitHub-Login: rickprice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-sonnet-5)
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/no/non-mixer-xt/package.nix | 114 +++++++++++++++++++++++
+ 1 file changed, 114 insertions(+)
+ create mode 100644 pkgs/by-name/no/non-mixer-xt/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e0522839d331..22de7749521f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25145,6 +25145,12 @@
-     githubId = 42619;
-     name = "Wei-Ming Yang";
-   };
-+  rickprice = {
-+    email = "fprice@pricemail.ca";
-+    github = "rickprice";
-+    githubId = 1013454;
-+    name = "Frederick Price";
+diff --git a/pkgs/by-name/no/non-mixer-xt/package.nix b/pkgs/by-name/no/non-mixer-xt/package.nix
+new file mode 100644
+index 000000000000..fdec69e65475
+--- /dev/null
++++ b/pkgs/by-name/no/non-mixer-xt/package.nix
+@@ -0,0 +1,114 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  versionCheckHook,
++  cmake,
++  pkg-config,
++  fltk,
++  libjack2,
++  liblo,
++  lilv,
++  suil,
++  lv2,
++  serd,
++  zix,
++  clap,
++  ladspa-header,
++  lrdf,
++  pango,
++  cairo,
++  libjpeg,
++  libpng,
++  fontconfig,
++  libxfixes,
++  libxinerama,
++  libxcursor,
++  libxext,
++  libx11,
++  libxft,
++  libxrender,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "non-mixer-xt";
++  version = "2.0.15";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Stazed";
++    repo = "non-mixer-xt";
++    tag = finalAttrs.version;
++    # Includes the nonlib/FL submodules this needs, plus the ~24 MB
++    # Steinberg VST3 SDK submodules this doesn't (EnableVST3Support is off
++    # below) -- not worth hand-fetching nonlib/FL separately and splicing
++    # them in just to dodge that extra download.
++    fetchSubmodules = true;
++    hash = "sha256-Snsk0PCwpjU8w0DmNsjOhgZlrFBrmlCLVBS5NC8/oNM=";
 +  };
-   rickvanprim = {
-     email = "me@rickvanprim.com";
-     github = "rickvanprim";
++
++  # nixpkgs' fltk splits cairo support into a separate static lib that
++  # upstream's CMakeLists doesn't know to link against.
++  postPatch = ''
++    substituteInPlace mixer/CMakeLists.txt \
++      --replace-fail \
++        ' ''${FLTK_STATIC} ''${FLTK_STATIC_IMAGES} ''${ExternLibraries})' \
++        ' ''${FLTK_STATIC} ''${FLTK_STATIC_IMAGES} fltk_cairo ''${ExternLibraries})'
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    # provides the `fluid` binary that find_package(FLTK) looks for
++    fltk
++  ];
++
++  buildInputs = [
++    fltk
++    libjack2
++    liblo
++    lilv
++    suil
++    lv2
++    serd
++    zix
++    clap
++    ladspa-header
++    lrdf
++    pango
++    cairo
++    libjpeg
++    libpng
++    fontconfig
++    libxfixes
++    libxinerama
++    libxcursor
++    libxext
++    libx11
++    libxft
++    libxrender
++  ];
++
++  # Bundling Steinberg's VST3 SDK submodule just for this is unnecessary;
++  # VST2/LV2/CLAP/LADSPA cover plugin needs without it.
++  cmakeFlags = [
++    (lib.cmakeBool "EnableVST3Support" false)
++    (lib.cmakeBool "NativeOptimizations" false)
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgramArg = "--help";
++
++  meta = {
++    description = "Modular JACK audio mixer with extended LV2, CLAP, VST(2) support (reboot of Non-Mixer)";
++    homepage = "https://github.com/Stazed/non-mixer-xt";
++    changelog = "https://github.com/Stazed/non-mixer-xt/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.rickprice ];
++    mainProgram = "non-mixer-xt";
++  };
++})
