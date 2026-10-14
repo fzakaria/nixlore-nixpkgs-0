@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lxmf: 1.2.0 -> 1.2.1
-Date: Wed, 14 Oct 2026 08:39:50 +0000
-Message-ID: <573847.r5515234499@nixpkgs.nixlore.dev>
-In-Reply-To: <573847@nixpkgs.nixlore.dev>
-References: <573847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tombi: 1.7.1 -> 1.8.4
+Date: Wed, 14 Oct 2026 08:40:10 +0000
+Message-ID: <573926.merged.1791967210@nixpkgs.nixlore.dev>
+In-Reply-To: <573926@nixpkgs.nixlore.dev>
+References: <573926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573847#pullrequestreview-5515234499
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573926
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as edf4ab23e1a08cfcdf58dc06db61e3a230b97b6e.
