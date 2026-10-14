@@ -1,33 +1,15 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: 24.21.0 -> 24.22.0
-Date: Wed, 14 Oct 2026 16:12:10 +0000
-Message-ID: <574050.patch.89782e63c4ec@nixpkgs.nixlore.dev>
-In-Reply-To: <574050@nixpkgs.nixlore.dev>
-References: <574050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepseek-harness: 0.2.0-rc.2 -> 0.2.1-alpha.2
+Date: Wed, 14 Oct 2026 16:16:07 +0000
+Message-ID: <573598.merged.1791994567@nixpkgs.nixlore.dev>
+In-Reply-To: <573598@nixpkgs.nixlore.dev>
+References: <573598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574050/commits/89782e63c4ec2a1d510097ed9af86d72abbf110e
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573598
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 5fee25ab2f17..8c2a0317359a 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -29,8 +29,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "24.21.0";
--  sha256 = "a6f54defb6fd7c84f41dba13d61e78e9b4e0961712cf61f29715c05f5ced94fc";
-+  version = "24.22.0";
-+  sha256 = "41f97cff2c666f1f8293dc5f85c65e8dd605c16b43fd9febd49ede32ee1e0329";
-   patches =
-     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
-       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
+Merged into master as e037ee1e4e278b001f9ca2a183cd8e01bfa673cf.
