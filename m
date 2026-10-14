@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minify: 2.24.17 -> 2.24.19
-Date: Wed, 14 Oct 2026 19:43:46 +0000
-Message-ID: <573834.merged.1792007026@nixpkgs.nixlore.dev>
-In-Reply-To: <573834@nixpkgs.nixlore.dev>
-References: <573834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valeronoi: add riscv64-linux support
+Date: Wed, 14 Oct 2026 19:44:11 +0000
+Message-ID: <573905.merged.1792007051@nixpkgs.nixlore.dev>
+In-Reply-To: <573905@nixpkgs.nixlore.dev>
+References: <573905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573905
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d444bc05e10deeeb53865f833ab13eb4190651f5.
+Merged into master as 383d1418e0f043e02889c35a671aec22ea92cc0d.
