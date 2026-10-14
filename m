@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartgit: use copyDesktopItems for desktop entry installation
-Date: Wed, 14 Oct 2026 18:59:49 +0000
-Message-ID: <566799.merged.1792004389@nixpkgs.nixlore.dev>
-In-Reply-To: <566799@nixpkgs.nixlore.dev>
-References: <566799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-scanner: use buildGo127Module
+Date: Wed, 14 Oct 2026 19:12:19 +0000
+Message-ID: <566833.c6176258208@nixpkgs.nixlore.dev>
+In-Reply-To: <566833@nixpkgs.nixlore.dev>
+References: <566833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566799
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566833#issuecomment-6176258208
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8623111d2b7caf3e07d154603253bc77ed52311.
+Successfully created backport PR for `release-26.05`:
+- #574107
