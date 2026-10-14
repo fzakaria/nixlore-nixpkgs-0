@@ -1,32 +1,50 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/42] devpod-desktop: install AppStream metainfo
-Date: Wed, 14 Oct 2026 21:22:54 +0000
-Message-ID: <574150.patch.5ab6af96eed8@nixpkgs.nixlore.dev>
-In-Reply-To: <574150@nixpkgs.nixlore.dev>
-References: <574150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] omp: 18.10.4 -> 18.11.0
+Date: Wed, 14 Oct 2026 21:24:39 +0000
+Message-ID: <574152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/5ab6af96eed841ccf567ffa17c985b558b8c071c
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574152
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:claude-opus-5-5
----
- pkgs/development/tools/devpod/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changelog: https://github.com/can1357/oh-my-pi/compare/v18.10.4...v18.11.0
 
-diff --git a/pkgs/development/tools/devpod/default.nix b/pkgs/development/tools/devpod/default.nix
-index 9151e64806a9..4f80ecb18eb0 100644
---- a/pkgs/development/tools/devpod/default.nix
-+++ b/pkgs/development/tools/devpod/default.nix
-@@ -164,6 +164,8 @@ let
-         for dir in "$out"/share/icons/hicolor/*/apps; do
-           mv "$dir/DevPod Desktop.png" "$dir/DevPod-Desktop.png"
-         done
-+
-+        install -Dm644 flatpak/DevPod.metainfo.xml $out/share/metainfo/sh.loft.devpod.metainfo.xml
-       ''
-       + ''
-         # propagate the `devpod` command
+Assisted-By: OpenAI Codex GPT-6 Luna in omp
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574152
+base-commit: d5bc1cee853d807ae425851c84c225098ed07d45
