@@ -1,48 +1,47 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] findent: add riscv64-linux support
-Date: Wed, 14 Oct 2026 05:35:14 +0000
-Message-ID: <573897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] findent: add riscv64-linux support
+Date: Wed, 14 Oct 2026 05:35:15 +0000
+Message-ID: <573897.patch.283f75434e6c@nixpkgs.nixlore.dev>
+In-Reply-To: <573897@nixpkgs.nixlore.dev>
+References: <573897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573897/commits/283f75434e6c3a1ac9447b14765126b00c4fd48f
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] riscv64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573897
-base-commit: b248b2fcab8224ba4a924b9edc96cb6f26dfe7dc
+ pkgs/by-name/fi/findent/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fi/findent/package.nix b/pkgs/by-name/fi/findent/package.nix
+index b78ee6bf4029..b5f64b2d1f41 100644
+--- a/pkgs/by-name/fi/findent/package.nix
++++ b/pkgs/by-name/fi/findent/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchurl,
++  buildPackages,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -13,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-4tqLjAwZYbK8nc5MbKp5ytCSRdNjiL6h/ALE7B/YuZg=";
+   };
+ 
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++
+   enableParallelBuilding = true;
+ 
+   doCheck = true;
+@@ -25,6 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd3;
+     mainProgram = "findent";
+     maintainers = with lib.maintainers; [ sheepforce ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = lib.platforms.linux;
+   };
+ })
