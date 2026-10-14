@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-lotus: 5.0.0 -> 5.0.2
-Date: Wed, 14 Oct 2026 15:45:24 +0000
-Message-ID: <573837.merged.1791992724@nixpkgs.nixlore.dev>
-In-Reply-To: <573837@nixpkgs.nixlore.dev>
-References: <573837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoprism: 260919-28c46a116 -> 261007-65faaae5d
+Date: Wed, 14 Oct 2026 15:46:52 +0000
+Message-ID: <573721.c6172308463@nixpkgs.nixlore.dev>
+In-Reply-To: <573721@nixpkgs.nixlore.dev>
+References: <573721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573837
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573721#issuecomment-6172308463
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0340a54f8da27096b7af6627c880442b2d073740.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573721`
+Commit: `6b2e018e627e6c5262a4f8ae67a17721217a8f5a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- photoprism
