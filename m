@@ -1,221 +1,190 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] cudaPackages.cuda_nvtx: rename to nvtx
-Date: Wed, 14 Oct 2026 00:56:17 +0000
-Message-ID: <573836.patch.d630516d3283@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] cudaPackages.nvtx: build from source for CUDA 12.9 and later
+Date: Wed, 14 Oct 2026 00:56:18 +0000
+Message-ID: <573836.patch.a4bfd850a862@nixpkgs.nixlore.dev>
 In-Reply-To: <573836@nixpkgs.nixlore.dev>
 References: <573836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573836/commits/d630516d328323b5440895ffcd3b273de93d88e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573836/commits/a4bfd850a862720a5cad63dcb0285c8b46c4d421
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NVTX is to be built from source where possible, so it is no longer named after the redistributable. The
-redistributable build moves to nvtx/redist.nix, and cuda_nvtx becomes a deprecated alias.
+From CUDA 12.9, the redistributable contains only the NVTX v3 headers and libnvtx3interop. Build them from
+https://github.com/NVIDIA/NVTX at 3.6.0 instead, along with the CMake package configuration and the NVTXW loader.
+libnvtx3interop is built from the upstream test exporting the C API and exports the same symbols as the
+redistributable's.
 
-No rebuilds: the redistributable keeps its pname.
+Earlier releases also contain the NVTX v2 headers and library (libnvToolsExt), which are not open source, so they
+continue to use the redistributable.
+
+Nothing in the build depends on the CUDA release, so it uses stdenv and no CUDA name prefix, and every CUDA package
+set from 12.9 on shares one derivation.
+
+passthru.pythonVersion records the version of the Python package in python/ (versioned independently of the C/C++
+API), which the update script keeps in sync, for python3Packages.nvtx.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/oc/octopus/package.nix           |  2 +-
- pkgs/by-name/si/sirius/package.nix            |  2 +-
- pkgs/by-name/xl/xla/cuda-local.nix            |  2 +-
- pkgs/development/cuda-modules/aliases.nix     |  6 +++++
- .../cuda-modules/packages/cuda-samples.nix    |  4 ++--
- .../cuda-modules/packages/cuda_nvtx.nix       | 23 ------------------
- .../cuda-modules/packages/cudatoolkit.nix     |  4 ++--
- .../cuda-modules/packages/libnvshmem.nix      |  4 ++--
- .../cuda-modules/packages/nvtx/package.nix    |  2 ++
- .../cuda-modules/packages/nvtx/redist.nix     | 24 +++++++++++++++++++
- .../python-modules/cupy/default.nix           |  2 +-
- .../python-modules/jaxlib/default.nix         |  2 +-
- .../python-modules/torch/bin/default.nix      |  2 +-
- .../python-modules/torch/source/default.nix   |  2 +-
- .../python-modules/torchaudio/bin.nix         |  2 +-
- .../transformer-engine/default.nix            |  2 +-
- .../python-modules/vllm/default.nix           |  2 +-
- 17 files changed, 48 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/development/cuda-modules/packages/cuda_nvtx.nix
- create mode 100644 pkgs/development/cuda-modules/packages/nvtx/package.nix
- create mode 100644 pkgs/development/cuda-modules/packages/nvtx/redist.nix
+ .../cuda-modules/packages/nvtx/package.nix    |   6 +-
+ .../cuda-modules/packages/nvtx/source.nix     | 142 ++++++++++++++++++
+ .../packages/nvtx/tests/cmake.nix             |  50 ++++++
+ .../packages/nvtx/tests/cmake/CMakeLists.txt  |  21 +++
+ .../packages/nvtx/tests/cmake/injection.c     |  38 +++++
+ .../packages/nvtx/tests/cmake/interop.c       |  10 ++
+ .../packages/nvtx/tests/cmake/range.cpp       |   7 +
+ .../packages/nvtx/tests/upstream.nix          |  34 +++++
+ 8 files changed, 306 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/cuda-modules/packages/nvtx/source.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/nvtx/tests/cmake.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/nvtx/tests/cmake/CMakeLists.txt
+ create mode 100644 pkgs/development/cuda-modules/packages/nvtx/tests/cmake/injection.c
+ create mode 100644 pkgs/development/cuda-modules/packages/nvtx/tests/cmake/interop.c
+ create mode 100644 pkgs/development/cuda-modules/packages/nvtx/tests/cmake/range.cpp
+ create mode 100644 pkgs/development/cuda-modules/packages/nvtx/tests/upstream.nix
 
-diff --git a/pkgs/by-name/oc/octopus/package.nix b/pkgs/by-name/oc/octopus/package.nix
-index 43dbae7d83fe..233bcb5d194e 100644
---- a/pkgs/by-name/oc/octopus/package.nix
-+++ b/pkgs/by-name/oc/octopus/package.nix
-@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cudaPackages.libcublas
-     cudaPackages.libcufft
-     cudaPackages.cuda_nvrtc
--    cudaPackages.cuda_nvtx
-+    cudaPackages.nvtx
-   ]
-   ++ lib.optionals enableHip [
-     rocmPackages.clr
-diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
-index 6481ed441105..cd02c2b2ac4f 100644
---- a/pkgs/by-name/si/sirius/package.nix
-+++ b/pkgs/by-name/si/sirius/package.nix
-@@ -123,7 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals (gpuBackend == "cuda") [
-     cudaPackages.cuda_cudart
-     cudaPackages.cuda_profiler_api
--    cudaPackages.cuda_nvtx
-+    cudaPackages.nvtx
-     cudaPackages.libcufft
-     cudaPackages.libcusolver
-     cudaPackages.libcublas
-diff --git a/pkgs/by-name/xl/xla/cuda-local.nix b/pkgs/by-name/xl/xla/cuda-local.nix
-index d59095b906cb..bb49747e88c7 100644
---- a/pkgs/by-name/xl/xla/cuda-local.nix
-+++ b/pkgs/by-name/xl/xla/cuda-local.nix
-@@ -29,7 +29,7 @@ let
-       cuda_nvdisasm
-       cuda_nvprune
-       cuda_profiler_api
--      cuda_nvtx
-+      nvtx
-     ]
-     ++ lib.optional (lib.versionAtLeast cudaPackages.cuda_nvcc.version "13") cudaPackages.cuda_crt;
-   cudaRoots = lib.unique (
-diff --git a/pkgs/development/cuda-modules/aliases.nix b/pkgs/development/cuda-modules/aliases.nix
-index df3832ef952c..bf8057b8fadc 100644
---- a/pkgs/development/cuda-modules/aliases.nix
-+++ b/pkgs/development/cuda-modules/aliases.nix
-@@ -16,4 +16,10 @@ builtins.mapAttrs mkRenamed {
-     path = "cccl";
-     package = final.cccl;
-   };
-+
-+  # NVTX is built from source when possible, so it is no longer named after the redistributable.
-+  cuda_nvtx = {
-+    path = "nvtx";
-+    package = final.nvtx;
-+  };
- }
-diff --git a/pkgs/development/cuda-modules/packages/cuda-samples.nix b/pkgs/development/cuda-modules/packages/cuda-samples.nix
-index c4a02b2c4317..09d7773674a0 100644
---- a/pkgs/development/cuda-modules/packages/cuda-samples.nix
-+++ b/pkgs/development/cuda-modules/packages/cuda-samples.nix
-@@ -8,7 +8,7 @@
-   cuda_cudart,
-   cuda_nvcc,
-   cuda_nvrtc,
--  cuda_nvtx,
-+  nvtx,
-   cuda_profiler_api,
-   cudaAtLeast,
-   cudaNamePrefix,
-@@ -187,7 +187,7 @@ backendStdenv.mkDerivation (finalAttrs: {
-     cccl
-     cuda_cudart
-     cuda_nvrtc
--    cuda_nvtx
-+    nvtx
-     cuda_profiler_api
-     libcublas
-     libcufft
-diff --git a/pkgs/development/cuda-modules/packages/cuda_nvtx.nix b/pkgs/development/cuda-modules/packages/cuda_nvtx.nix
-deleted file mode 100644
-index ef079fe0110d..000000000000
---- a/pkgs/development/cuda-modules/packages/cuda_nvtx.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{ buildRedist }:
--buildRedist {
--  redistName = "cuda";
--  pname = "cuda_nvtx";
--
--  outputs = [
--    "out"
--    "dev"
--    "include"
--    "lib"
--  ];
--
--  meta = {
--    description = "C-based Application Programming Interface (API) for annotating events, code ranges, and resources in your applications";
--    longDescription = ''
--      NVTX is a cross-platform API for annotating source code to provide contextual information to developer tools.
--
--      The NVTX API is written in C, with wrappers provided for C++ and Python.
--    '';
--    homepage = "https://github.com/NVIDIA/NVTX";
--    changelog = "https://github.com/NVIDIA/NVTX/releases";
--  };
--}
-diff --git a/pkgs/development/cuda-modules/packages/cudatoolkit.nix b/pkgs/development/cuda-modules/packages/cudatoolkit.nix
-index 488247d7da3b..63e32c93d09d 100644
---- a/pkgs/development/cuda-modules/packages/cudatoolkit.nix
-+++ b/pkgs/development/cuda-modules/packages/cudatoolkit.nix
-@@ -16,7 +16,7 @@
-   cuda_nvml_dev ? null,
-   cuda_nvprune ? null,
-   cuda_nvrtc ? null,
--  cuda_nvtx ? null,
-+  nvtx ? null,
-   cuda_profiler_api ? null,
-   cuda_sanitizer_api ? null,
-   libcublas ? null,
-@@ -46,7 +46,7 @@ let
-     cuda_cuxxfilt
-     cuda_nvml_dev
-     cuda_nvrtc
--    cuda_nvtx
-+    nvtx
-     cuda_profiler_api
-     cuda_sanitizer_api
-     libcublas
-diff --git a/pkgs/development/cuda-modules/packages/libnvshmem.nix b/pkgs/development/cuda-modules/packages/libnvshmem.nix
-index 4457c997990e..778096301ed3 100644
---- a/pkgs/development/cuda-modules/packages/libnvshmem.nix
-+++ b/pkgs/development/cuda-modules/packages/libnvshmem.nix
-@@ -9,7 +9,7 @@
-   cuda_nvcc,
-   cuda_nvml_dev,
-   cuda_nvrtc,
--  cuda_nvtx,
-+  nvtx,
-   cudaAtLeast,
-   cudaMajorMinorVersion,
-   cudaNamePrefix,
-@@ -125,7 +125,7 @@ backendStdenv.mkDerivation (finalAttrs: {
-     cuda_cudart
-     cuda_nvml_dev
-     cuda_nvrtc
--    cuda_nvtx
-+    nvtx
-     libnvjitlink
-     rdma-core
-   ]
 diff --git a/pkgs/development/cuda-modules/packages/nvtx/package.nix b/pkgs/development/cuda-modules/packages/nvtx/package.nix
-new file mode 100644
-index 000000000000..f068c403eafb
---- /dev/null
+index f068c403eafb..eaf28d0a4c9f 100644
+--- a/pkgs/development/cuda-modules/packages/nvtx/package.nix
 +++ b/pkgs/development/cuda-modules/packages/nvtx/package.nix
-@@ -0,0 +1,2 @@
-+{ callPackage }:
-+callPackage ./redist.nix { }
-diff --git a/pkgs/development/cuda-modules/packages/nvtx/redist.nix b/pkgs/development/cuda-modules/packages/nvtx/redist.nix
+@@ -1,2 +1,4 @@
+-{ callPackage }:
+-callPackage ./redist.nix { }
++{ callPackage, cudaOlder }:
++# From CUDA 12.9, the redistributable contains only the NVTX v3 headers and libnvtx3interop, which are built from
++# source. Earlier releases also contain the NVTX v2 headers and library (libnvToolsExt), which are not open source.
++if cudaOlder "12.9" then callPackage ./redist.nix { } else callPackage ./source.nix { }
+diff --git a/pkgs/development/cuda-modules/packages/nvtx/source.nix b/pkgs/development/cuda-modules/packages/nvtx/source.nix
 new file mode 100644
-index 000000000000..a320923c95a8
+index 000000000000..98a6f3d85bec
 --- /dev/null
-+++ b/pkgs/development/cuda-modules/packages/nvtx/redist.nix
-@@ -0,0 +1,24 @@
-+{ buildRedist }:
-+buildRedist {
-+  redistName = "cuda";
-+  # NOTE: The redistributable is named cuda_nvtx in the manifests.
-+  pname = "cuda_nvtx";
++++ b/pkgs/development/cuda-modules/packages/nvtx/source.nix
+@@ -0,0 +1,142 @@
++{
++  callPackage,
++  cmake,
++  common-updater-scripts,
++  curl,
++  fetchFromGitHub,
++  gnused,
++  lib,
++  markForCudatoolkitRootHook,
++  nix,
++  nix-update,
++  stdenv,
++  writeShellApplication,
++}:
++let
++  inherit (lib.strings) cmakeBool;
++in
++# NOTE: Nothing here depends on the CUDA release (markForCudatoolkitRootHook is the same in every package set), so this
++# is built with stdenv and without the CUDA name prefix: every CUDA package set from 12.9 on shares the same derivation.
++stdenv.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++  strictDeps = true;
 +
++  pname = "nvtx";
++  version = "3.6.0";
++
++  src = fetchFromGitHub {
++    owner = "NVIDIA";
++    repo = "NVTX";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-YyGZlP5rhU6bfViv3tSyXfak6fuE7zEzxVimzwS3IoI=";
++  };
++
++  # NOTE: The include output matches the layout of the redistributable.
 +  outputs = [
 +    "out"
 +    "dev"
 +    "include"
 +    "lib"
 +  ];
++
++  outputInclude = "include";
++
++  nativeBuildInputs = [
++    cmake
++    markForCudatoolkitRootHook
++  ];
++
++  cmakeFlags = [ (cmakeBool "NVTX3_INSTALL" true) ];
++
++  # The C and C++ APIs are header-only. The redistributable also ships libnvtx3interop, a library exporting the C API
++  # for use from other languages (https://github.com/NVIDIA/NVTX#other-languages), which NVTX doesn't build. Build it
++  # from the upstream test exporting the API; the test supplies minimal CUDA and OpenCL headers for the types used by
++  # the naming functions.
++  postBuild = ''
++    nixLog "building libnvtx3interop"
++    cat > libnvtx3interop.map <<'EOF'
++    libnvtx3interop.so.1 {
++      global: nvtx*;
++      local: *;
++    };
++    EOF
++    $CC -shared -fPIC -O2 \
++      -DSUPPORT_EXTENSIONS \
++      -I"$NIX_BUILD_TOP/$sourceRoot/c/include" \
++      -I"$NIX_BUILD_TOP/$sourceRoot/tests/src/Imports/cuda_lite" \
++      -I"$NIX_BUILD_TOP/$sourceRoot/tests/src/Imports/opencl_lite" \
++      -Wl,-soname,libnvtx3interop.so.1 \
++      -Wl,--version-script=libnvtx3interop.map \
++      "$NIX_BUILD_TOP/$sourceRoot/tests/src/ExportApi.c" \
++      -o libnvtx3interop.so.1.1.0
++  '';
++
++  # Named as in the CUDA 13 redistributables.
++  postInstall = ''
++    nixLog "installing libnvtx3interop"
++    install -Dm755 libnvtx3interop.so.1.1.0 --target-directory="''${!outputLib:?}/lib"
++    ln -sv libnvtx3interop.so.1.1.0 "''${!outputLib:?}/lib/libnvtx3interop.so.1"
++    ln -sv libnvtx3interop.so.1 "''${!outputLib:?}/lib/libnvtx3interop.so"
++  '';
++
++  passthru = {
++    # The Python package (python3Packages.nvtx) is built from python/ in the same source. It is versioned independently
++    # of the C/C++ API; its version is in python/pyproject.toml.
++    pythonVersion = "0.2.16";
++
++    tests = {
++      upstream = callPackage ./tests/upstream.nix { nvtx = finalAttrs.finalPackage; };
++      cmake = callPackage ./tests/cmake.nix { nvtx = finalAttrs.finalPackage; };
++    };
++
++    updateScript = lib.getExe (writeShellApplication {
++      name = "nvtx-update";
++      runtimeInputs = [
++        common-updater-scripts
++        curl
++        gnused
++        nix
++        nix-update
++      ];
++      text = ''
++        # Releases are tagged both v<version> and v<version>-c-cpp.
++        nix-update "$UPDATE_NIX_ATTR_PATH" --version-regex '^v([0-9]+\.[0-9]+\.[0-9]+)$'
++
++        version=$(nix --extra-experimental-features nix-command eval --raw --file . "$UPDATE_NIX_ATTR_PATH.version")
++        pythonVersion=$(
++          curl -fsSL "https://raw.githubusercontent.com/NVIDIA/NVTX/v$version/python/pyproject.toml" |
++            sed -nE 's/^version = "([^"]+)"$/\1/p'
++        )
++        if [[ -z "$pythonVersion" ]]; then
++          echo "Could not determine the Python package version for NVTX $version" >&2
++          exit 1
++        fi
++
++        update-source-version \
++          "$UPDATE_NIX_ATTR_PATH" \
++          "$pythonVersion" \
++          --version-key=pythonVersion \
++          --ignore-same-hash \
++          --ignore-same-version
++      '';
++    });
++  };
 +
 +  meta = {
 +    description = "C-based Application Programming Interface (API) for annotating events, code ranges, and resources in your applications";
@@ -225,97 +194,209 @@ index 000000000000..a320923c95a8
 +      The NVTX API is written in C, with wrappers provided for C++ and Python.
 +    '';
 +    homepage = "https://github.com/NVIDIA/NVTX";
-+    changelog = "https://github.com/NVIDIA/NVTX/releases";
++    changelog = "https://github.com/NVIDIA/NVTX/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; WITH asl20 llvm-exception;
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++    maintainers = [ lib.maintainers.connorbaker ];
++    teams = [ lib.teams.cuda ];
 +  };
-+}
-diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-index 4f69dcf291f3..c30d2e54a70f 100644
---- a/pkgs/development/python-modules/cupy/default.nix
-+++ b/pkgs/development/python-modules/cupy/default.nix
-@@ -141,7 +141,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
-     cuda_cudart # cuda.h, cuda_runtime.h, libcudart_static.a
-     cuda_cuxxfilt # nv_decode.h
-     cuda_nvrtc # nvrtc.h
--    cuda_nvtx # nvToolsExt.h
-+    nvtx # nvToolsExt.h
-     cuda_profiler_api # cuda_profiler_api.h
-     libcublas # cublas_v2.h
-     libcufft # cufft.h
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index 27631cde8599..767d8f5a1aee 100644
---- a/pkgs/development/python-modules/jaxlib/default.nix
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -121,7 +121,7 @@ let
-       (lib.getDev cuda_cupti) # cupti.h
-       (lib.getDev cuda_nvcc) # See https://github.com/google/jax/issues/19811
-       (lib.getDev cuda_nvml_dev) # nvml.h
--      (lib.getDev cuda_nvtx) # nvToolsExt.h
-+      (lib.getDev nvtx) # nvToolsExt.h
-       (lib.getDev libcublas) # cublas_api.h
-       (lib.getDev libcufft) # cufft.h
-       (lib.getDev libcurand) # curand.h
-diff --git a/pkgs/development/python-modules/torch/bin/default.nix b/pkgs/development/python-modules/torch/bin/default.nix
-index 6d5720c45b4e..52bbf0a7ee03 100644
---- a/pkgs/development/python-modules/torch/bin/default.nix
-+++ b/pkgs/development/python-modules/torch/bin/default.nix
-@@ -74,7 +74,7 @@ buildPythonPackage {
-     [
-       # $out/${sitePackages}/nvfuser/_C*.so wants libnvToolsExt.so.1 but torch/lib only ships
-       # libnvToolsExt-$hash.so.1
--      cuda_nvtx
-+      nvtx
- 
-       cuda_cudart
-       cuda_cupti
-diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index a7bca6b0b8d4..1ea655b267d9 100644
---- a/pkgs/development/python-modules/torch/source/default.nix
-+++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -609,7 +609,7 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-       cuda_nvcc # crt/host_config.h; even though we include this in nativeBuildInputs, it's needed here too
-       cuda_nvml_dev # <nvml.h>
-       cuda_nvrtc
--      cuda_nvtx # -llibNVToolsExt
-+      nvtx # -llibNVToolsExt
-       libcublas
-       libcufft
-       libcurand
-diff --git a/pkgs/development/python-modules/torchaudio/bin.nix b/pkgs/development/python-modules/torchaudio/bin.nix
-index 3d6cd7c08ff7..a37115a63c68 100644
---- a/pkgs/development/python-modules/torchaudio/bin.nix
-+++ b/pkgs/development/python-modules/torchaudio/bin.nix
-@@ -49,7 +49,7 @@ buildPythonPackage (finalAttrs: {
- 
-       # $out/${sitePackages}/torchaudio/lib/libtorchaudio*.so wants libnvToolsExt.so.2 but torch/lib only ships
-       # libnvToolsExt-$hash.so.1
--      cuda_nvtx
-+      nvtx
-     ]
-   );
- 
-diff --git a/pkgs/development/python-modules/transformer-engine/default.nix b/pkgs/development/python-modules/transformer-engine/default.nix
-index 8aa88ea1484c..6777531f5e40 100644
---- a/pkgs/development/python-modules/transformer-engine/default.nix
-+++ b/pkgs/development/python-modules/transformer-engine/default.nix
-@@ -222,7 +222,7 @@ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
-     cudaPackages.cuda_nvcc # crt/host_config.h; even though we include this in nativeBuildInputs, it's needed here too
-     cudaPackages.cuda_nvml_dev # nvml.h
-     cudaPackages.cuda_nvrtc # nvrtc.h
--    cudaPackages.cuda_nvtx # nvToolsExt.h
-+    cudaPackages.nvtx # nvToolsExt.h
-     cudaPackages.cuda_profiler_api # cuda_profiler_api.h
-     cudaPackages.cudnn # cudnn.h
-     cudaPackages.libcublas
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index 54f7c55f8ad6..af1d6664ee95 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -360,7 +360,7 @@ let
-     libcurand # curand_kernel.h
-     libcusparse # cusparse.h
-     libcusolver # cusolverDn.h
--    cuda_nvtx
++})
+diff --git a/pkgs/development/cuda-modules/packages/nvtx/tests/cmake.nix b/pkgs/development/cuda-modules/packages/nvtx/tests/cmake.nix
+new file mode 100644
+index 000000000000..22a3ecde6b23
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/nvtx/tests/cmake.nix
+@@ -0,0 +1,50 @@
++{
++  backendStdenv,
++  cmake,
++  cuda_cudart,
++  cuda_nvcc,
++  nvtx,
++}:
++# Builds programs using NVTX through its CMake package configuration and through FindCUDAToolkit, then runs them with
++# an injection library to check the annotations reach the tool.
++backendStdenv.mkDerivation {
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  name = "${nvtx.name}-cmake-test";
++
++  src = ./cmake;
++
++  nativeBuildInputs = [
++    cmake
++    cuda_nvcc
++  ];
++
++  buildInputs = [
++    cuda_cudart
 +    nvtx
-     cuda_nvrtc
-     # cusparselt # cusparseLt.h
-     libcublas
++  ];
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    checkRange() {
++      local -r expected="$1"
++      local -r program="$2"
++      local output
++      output="$(NVTX_INJECTION64_PATH="$out/lib/libinjection.so" "$out/bin/$program")"
++      if [[ $output != "$expected" ]]; then
++        nixErrorLog "$program: expected '$expected', got '$output'"
++        exit 1
++      fi
++      nixLog "$program: $output"
++    }
++
++    checkRange "nvtxRangePushA: interop" interop
++    checkRange "nvtxDomainRangePushEx: range" package-config
++    checkRange "nvtxDomainRangePushEx: range" cuda-toolkit
++
++    runHook postInstallCheck
++  '';
++}
+diff --git a/pkgs/development/cuda-modules/packages/nvtx/tests/cmake/CMakeLists.txt b/pkgs/development/cuda-modules/packages/nvtx/tests/cmake/CMakeLists.txt
+new file mode 100644
+index 000000000000..fe9e2da84879
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/nvtx/tests/cmake/CMakeLists.txt
+@@ -0,0 +1,21 @@
++cmake_minimum_required(VERSION 3.24)
++project(nvtx-cmake-test LANGUAGES C CXX)
++
++find_package(nvtx3 REQUIRED CONFIG)
++find_package(CUDAToolkit REQUIRED)
++
++# A tool printing the names of the ranges pushed by the application.
++add_library(injection SHARED injection.c)
++target_link_libraries(injection PRIVATE nvtx3::nvtx3-c)
++
++# The C API exported by libnvtx3interop, as provided by FindCUDAToolkit.
++add_executable(interop interop.c)
++target_link_libraries(interop PRIVATE CUDA::nvtx3_interop)
++
++# The header-only C++ API, as provided by the NVTX package configuration and by FindCUDAToolkit.
++add_executable(package-config range.cpp)
++target_link_libraries(package-config PRIVATE nvtx3::nvtx3-cpp)
++add_executable(cuda-toolkit range.cpp)
++target_link_libraries(cuda-toolkit PRIVATE CUDA::nvtx3)
++
++install(TARGETS injection interop package-config cuda-toolkit)
+diff --git a/pkgs/development/cuda-modules/packages/nvtx/tests/cmake/injection.c b/pkgs/development/cuda-modules/packages/nvtx/tests/cmake/injection.c
+new file mode 100644
+index 000000000000..41315e265382
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/nvtx/tests/cmake/injection.c
+@@ -0,0 +1,38 @@
++#include <nvtx3/nvToolsExt.h>
++
++#include <stdio.h>
++
++static int NVTX_API rangePushA(const char* message)
++{
++    printf("nvtxRangePushA: %s\n", message);
++    return 0;
++}
++
++static int NVTX_API domainRangePushEx(nvtxDomainHandle_t domain, const nvtxEventAttributes_t* attributes)
++{
++    (void)domain;
++    printf("nvtxDomainRangePushEx: %s\n", attributes->message.ascii);
++    return 0;
++}
++
++static int setSlot(NvtxGetExportTableFunc_t getExportTable, NvtxCallbackModule module, unsigned int id,
++                   NvtxFunctionPointer function)
++{
++    const NvtxExportTableCallbacks* callbacks =
++        (const NvtxExportTableCallbacks*)getExportTable(NVTX_ETID_CALLBACKS);
++    NvtxFunctionTable table = 0;
++    unsigned int size = 0;
++    if (!callbacks || !callbacks->GetModuleFunctionTable(module, &table, &size) || id >= size)
++    {
++        return 0;
++    }
++    *table[id] = function;
++    return 1;
++}
++
++int NVTX_API InitializeInjectionNvtx2(NvtxGetExportTableFunc_t getExportTable)
++{
++    return setSlot(getExportTable, NVTX_CB_MODULE_CORE, NVTX_CBID_CORE_RangePushA, (NvtxFunctionPointer)rangePushA)
++        && setSlot(getExportTable, NVTX_CB_MODULE_CORE2, NVTX_CBID_CORE2_DomainRangePushEx,
++                   (NvtxFunctionPointer)domainRangePushEx);
++}
+diff --git a/pkgs/development/cuda-modules/packages/nvtx/tests/cmake/interop.c b/pkgs/development/cuda-modules/packages/nvtx/tests/cmake/interop.c
+new file mode 100644
+index 000000000000..cd3c90806ccc
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/nvtx/tests/cmake/interop.c
+@@ -0,0 +1,10 @@
++/* Declare the C API without the header implementation so the calls resolve to libnvtx3interop. */
++#define NVTX_NO_IMPL
++#include <nvtx3/nvToolsExt.h>
++
++int main(void)
++{
++    nvtxRangePushA("interop");
++    nvtxRangePop();
++    return 0;
++}
+diff --git a/pkgs/development/cuda-modules/packages/nvtx/tests/cmake/range.cpp b/pkgs/development/cuda-modules/packages/nvtx/tests/cmake/range.cpp
+new file mode 100644
+index 000000000000..636512b0bd22
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/nvtx/tests/cmake/range.cpp
+@@ -0,0 +1,7 @@
++#include <nvtx3/nvtx3.hpp>
++
++int main()
++{
++    nvtx3::scoped_range range{"range"};
++    return 0;
++}
+diff --git a/pkgs/development/cuda-modules/packages/nvtx/tests/upstream.nix b/pkgs/development/cuda-modules/packages/nvtx/tests/upstream.nix
+new file mode 100644
+index 000000000000..f54c62a5e12d
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/nvtx/tests/upstream.nix
+@@ -0,0 +1,34 @@
++{
++  cmake,
++  lib,
++  nvtx,
++  stdenv,
++}:
++let
++  inherit (lib.strings) cmakeBool;
++in
++# Runs the upstream test suite, which covers the C and C++ APIs, injection, and the exported API. It builds against
++# NVTX's sources rather than the installed package (tests.cmake checks that), so it checks the release being packaged.
++stdenv.mkDerivation {
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  name = "${nvtx.name}-upstream-tests";
++
++  inherit (nvtx) src;
++
++  sourceRoot = "${nvtx.src.name}/tests";
++
++  nativeBuildInputs = [ cmake ];
++
++  # The tests of the CUDA APIs require a GPU and are not run.
++  cmakeFlags = [ (cmakeBool "ENABLE_CUDA" false) ];
++
++  doCheck = true;
++
++  installPhase = ''
++    runHook preInstall
++    touch "$out"
++    runHook postInstall
++  '';
++}
