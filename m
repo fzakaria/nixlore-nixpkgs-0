@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shipwright: 9.2.3 -> 9.3.0, fix darwin
-Date: Wed, 14 Oct 2026 13:51:24 +0000
-Message-ID: <571564.merged.1791985884@nixpkgs.nixlore.dev>
-In-Reply-To: <571564@nixpkgs.nixlore.dev>
-References: <571564@nixpkgs.nixlore.dev>
+Subject: Re: containers of NixOS tests cannot ssh into another container
+Date: Wed, 14 Oct 2026 14:17:38 +0000
+Message-ID: <571668.c6170490546@nixpkgs.nixlore.dev>
+In-Reply-To: <571668@nixpkgs.nixlore.dev>
+References: <571668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571564
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571668#issuecomment-6170490546
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aef33761154b227a5d49bf5d6696b34ef9eb30b0.
+Got it. I'm pretty swamped and not currently affected by this, so I'm not going to investigate this. Improvements to make debugging easier when these containers fail to start are always appreciated, though!
