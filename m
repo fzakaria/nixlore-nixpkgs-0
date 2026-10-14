@@ -1,49 +1,55 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btrfs-assistant: 2.3.1 -> 2.3.2
-Date: Wed, 14 Oct 2026 19:19:49 +0000
-Message-ID: <574110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btrfs-assistant: 2.3.1 -> 2.3.2
+Date: Wed, 14 Oct 2026 19:19:50 +0000
+Message-ID: <574110.patch.c53927b1a090@nixpkgs.nixlore.dev>
+In-Reply-To: <574110@nixpkgs.nixlore.dev>
+References: <574110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574110/commits/c53927b1a09068b0d92edbb384fe8ecd300c9e9b
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Drop the unprivileged CLI crash patch, which is included in 2.3.2.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574110
-base-commit: 83afa244aa6c6125d294ee618ee2322c1abd14a6
+ pkgs/by-name/bt/btrfs-assistant/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/bt/btrfs-assistant/package.nix b/pkgs/by-name/bt/btrfs-assistant/package.nix
+index d30e76613ecd..82306e4dff3a 100644
+--- a/pkgs/by-name/bt/btrfs-assistant/package.nix
++++ b/pkgs/by-name/bt/btrfs-assistant/package.nix
+@@ -12,29 +12,19 @@
+   util-linux,
+   enableSnapper ? true,
+   nix-update-script,
+-  fetchpatch,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "btrfs-assistant";
+-  version = "2.3.1";
++  version = "2.3.2";
+ 
+   src = fetchFromGitLab {
+     owner = "btrfs-assistant";
+     repo = "btrfs-assistant";
+     rev = finalAttrs.version;
+-    hash = "sha256-sjqLmpiLdoV9wUxNqeBTzw4gkj5o0/guXzqp1uYhYnA=";
++    hash = "sha256-dug56EbUp2Bn84MFSDN3+EWPm+e9CZm//BFNqLA65xE=";
+   };
+ 
+-  patches = [
+-    # Avoid unprivileged crashes before command-line arguments are processed.
+-    # https://gitlab.com/btrfs-assistant/btrfs-assistant/-/merge_requests/98
+-    (fetchpatch {
+-      url = "https://gitlab.com/btrfs-assistant/btrfs-assistant/-/commit/5fb306c7871e5be63a8adf6fbce31c50fce7512b.diff";
+-      hash = "sha256-JU9l611OoSOqKMI1cGRoFY9rnf1MC58DeMnI5vmAhKo=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     git
