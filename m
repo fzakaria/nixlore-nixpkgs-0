@@ -1,50 +1,35 @@
-From: "strangeglyph" <strangeglyph@users.noreply.github.com>
+From: "glyph" <mail@apophenic.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/56] nixos/fluxer: init module
-Date: Wed, 14 Oct 2026 17:10:28 +0000
-Message-ID: <574069@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/56] maintainers: add strangeglyph
+Date: Wed, 14 Oct 2026 17:10:29 +0000
+Message-ID: <574069.patch.d468f300d1d9@nixpkgs.nixlore.dev>
+In-Reply-To: <574069@nixpkgs.nixlore.dev>
+References: <574069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/d468f300d1d9bac666c8941c4aeee8164c016d06
 X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(blocked by #569846)
-
-## Things done
-
-Create a module for Fluxer, a chat and voip platform similar to discord. I tried to follow upstream's docker-compose setup as closely as possible.
-
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-  - As in the packages PR, used for debugging and a first-pass review, but no code generation
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [X] [NixOS tests] in [nixos/tests].
-  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [X] Module dogfooding :)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574069
-base-commit: 008803b23d0ec64a02f70fc5fbf1bf75db7b9782
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1ef1df672596..466557e26424 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28440,6 +28440,12 @@
+     githubId = 62220780;
+     email = "git@murphy.science";
+   };
++  strangeglyph = {
++    email = "github@mail.apophenic.net";
++    github = "strangeglyph";
++    githubId = 974869;
++    name = "strangeglyph";
++  };
+   strawbee = {
+     email = "henigingames@gmail.com";
+     github = "StillToad";
