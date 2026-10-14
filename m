@@ -1,15 +1,15 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reitti: init at 4.0.5
-Date: Tue, 13 Oct 2026 13:32:46 +0000
-Message-ID: <516461.c6146733780@nixpkgs.nixlore.dev>
-In-Reply-To: <516461@nixpkgs.nixlore.dev>
-References: <516461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] various: fix `meta.changelog` in orphaned packages, batch 2
+Date: Wed, 14 Oct 2026 16:15:15 +0000
+Message-ID: <516067.merged.1791994515@nixpkgs.nixlore.dev>
+In-Reply-To: <516067@nixpkgs.nixlore.dev>
+References: <516067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516461#issuecomment-6146733780
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516067
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for packaging, they already released `v5.6.1`, do you want to update to that?
+Merged into master as 791566ea2c4c4151c83ce6b07a47d3e090698875.
