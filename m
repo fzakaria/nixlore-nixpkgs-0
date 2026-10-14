@@ -1,52 +1,63 @@
-From: "aleclearmind" <aleclearmind@users.noreply.github.com>
+From: "Alessandro Di Federico" <ale.nix@clearmind.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uclibc-ng: switch to GitHub
-Date: Wed, 14 Oct 2026 22:13:08 +0000
-Message-ID: <574175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uclibc-ng: switch to GitHub
+Date: Wed, 14 Oct 2026 22:13:09 +0000
+Message-ID: <574175.patch.810afc3eaf94@nixpkgs.nixlore.dev>
+In-Reply-To: <574175@nixpkgs.nixlore.dev>
+References: <574175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574175/commits/810afc3eaf942f0636163dfd8ab901c8d4e122b5
 X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Recently uclibc-ng.org has had issues.
-The maintainer, Waldemar Brodkorb <wbx@openadk.org>, suggest to use the official GitHub mirror.
+The maintainer, Waldemar Brodkorb <wbx@openadk.org>, suggest to use the
+official GitHub mirror.
 
 Fixes uclibc-ng part of #565384.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574175
-base-commit: ad3be1cb55a6ee1e5eca7795593f48ed52e27337
+ pkgs/by-name/uc/uclibc-ng/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/uc/uclibc-ng/package.nix b/pkgs/by-name/uc/uclibc-ng/package.nix
+index d6ab5867b81d..bb7ec4230d17 100644
+--- a/pkgs/by-name/uc/uclibc-ng/package.nix
++++ b/pkgs/by-name/uc/uclibc-ng/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenvNoLibc,
+   buildPackages,
+-  fetchurl,
++  fetchFromGitHub,
+   gitUpdater,
+   linuxHeaders,
+   libiconvReal,
+@@ -71,9 +71,11 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "uclibc-ng";
+   version = "1.0.59";
+ 
+-  src = fetchurl {
+-    url = "https://downloads.uclibc-ng.org/releases/${finalAttrs.version}/uClibc-ng-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-hsbxWXG/sUFWhQ8uNpBtrFpp33s+aIIW0a6gnS21QXQ=";
++  src = fetchFromGitHub {
++    owner = "wbx-github";
++    repo = "uclibc-ng";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-x5uQlzxkO+sRBYQCYX016iGT0VgjYu0U1vHlnS3it50=";
+   };
+ 
+   configurePhase = ''
+@@ -124,10 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # link to.
+     libiconv = libiconvReal;
+ 
+-    updateScript = gitUpdater {
+-      url = "https://git.uclibc-ng.org/git/uclibc-ng.git";
+-      rev-prefix = "v";
+-    };
++    updateScript = gitUpdater { rev-prefix = "v"; };
+   };
+ 
+   meta = {
