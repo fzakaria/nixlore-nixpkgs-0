@@ -1,30 +1,62 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmeters: 1.15.2-2 -> 1.16.0
-Date: Wed, 14 Oct 2026 19:56:23 +0000
-Message-ID: <574118.c6177092668@nixpkgs.nixlore.dev>
-In-Reply-To: <574118@nixpkgs.nixlore.dev>
-References: <574118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.XMLTwig: fix cross-compiled xml_grep interpreter
+Date: Wed, 14 Oct 2026 19:56:25 +0000
+Message-ID: <574123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574118#issuecomment-6177092668
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574123
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bitbloxhub wants to merge this PR.
+Cross-compiling XMLTwig can leave the installed `xml_grep` script pointing to build-machine miniperl. The source script is patched for build use, then copied into the output; automatic shebang fixup preserves that existing store path. The installed utility therefore uses the wrong interpreter for host-platform Perl modules.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: bitbloxhub is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: bitbloxhub is a maintainer of all touched packages on the master branch.
+Refresh the shebang immediately after copying the script with `patchShebangs --host --update`, only when the build platform cannot execute the host platform. A shell-only passthru check reads the installed first line and verifies the host Perl path and original `-w` flag without executing target code. The change stays within the existing XMLTwig declaration.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Validation:
+
+- Evaluated native and AArch64 cross derivations with import-from-derivation disabled. The native derivation and `postInstall` bytes are identical to the original package.
+- Ran the evaluated cross `postInstall` and actual automatic shebang hook against an existing cross-installed script. The shell check rejects build miniperl, accepts the corrected host path, and rejects a missing `-w` flag. All script bytes after the first line remain unchanged.
+- Ran the same shell check against an existing native output successfully. No target interpreter was executed.
+- Nix formatting and whitespace checks pass. The AArch64 cross package build and both native and AArch64 cross `passthru.tests.runtimeInterpreter` builds pass. Native `xml_grep` XML selection passes. `nixpkgs-review` remains pending.
+
+[PR #95623](https://github.com/NixOS/nixpkgs/pull/95623) addressed an earlier Perl output/path issue; this change refreshes the copied executable's interpreter.
+
+AI assistance: OpenAI Codex, GPT-6, was used for research, implementation, focused regression checks, independent source review and this description. The contributor has reviewed this revision.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574123
+base-commit: 94a5d51b53ed6fade7b8c20a7d07d4559da815ac
