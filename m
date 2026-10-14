@@ -1,72 +1,45 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] treewide: reduce runtime closures of CUDA packages
-Date: Wed, 14 Oct 2026 12:35:00 +0000
-Message-ID: <573995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] libnvidia-container: move debug symbols to a separate output
+Date: Wed, 14 Oct 2026 12:35:01 +0000
+Message-ID: <573995.patch.62a2647fc4e5@nixpkgs.nixlore.dev>
+In-Reply-To: <573995@nixpkgs.nixlore.dev>
+References: <573995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573995/commits/62a2647fc4e5acb61c5a5a3c8a2d53bf80598294
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **libnvidia-container: move debug symbols to a separate output**
-- **python3Packages.onnxruntime: symlink bundled libraries to onnxruntime**
-- **ucc: remove cuda_nvcc reference**
-- **cudaPackages.nccl-ep: remove cuda_nvcc reference**
-- **python3Packages.torch: remove cuda_nvcc reference from lib output**
-- **python3Packages.bitsandbytes: remove cuda_nvcc reference**
-- **suitesparse: remove cuda_nvcc and compiler references**
+Drops gcc and five -dev outputs from the runtime closure (430MB -> 82MB).
 
-| Package (x86_64-linux, CUDA) | Before | After | Δ |
-|---|---|---|---|
-| `libnvidia-container` | 430 MB | 82 MB | −348 MB |
-| `python3Packages.onnxruntime` | 6.75 GB | 6.37 GB | −380 MB |
-| `ucc` | 1.25 GB | 0.57 GB | −680 MB |
-| `openmpi` (via ucc) | 1.44 GB | 0.76 GB | −680 MB |
-| `suitesparse` | 2.16 GB | 1.82 GB | −340 MB |
-| `cudaPackages.nccl-ep`¹ | 1.62 GB | 0.65 GB | −970 MB |
-| `python3Packages.torch` (`lib` output)¹ | 11.88 GB | 10.96 GB | −920 MB |
-| `python3Packages.torch`¹ | 12.26 GB | 11.64 GB | −620 MB |
-
-Closure sizes from NAR sizes on cache.nixos-cuda.org, CUDA 13.4 at master. ¹
-CUDA 12.9 at 55b64f6f, because master's builds of these aren't cached yet. A
-Python environment that includes triton still pulls in `cuda_nvcc` through
-triton, which needs ptxas at runtime. For the same reason the `bitsandbytes`
-change doesn't shrink its closure today.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude:claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573995
-base-commit: 1c89083e451e891152365b799595cf7790a43325
+ pkgs/by-name/li/libnvidia-container/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/li/libnvidia-container/package.nix b/pkgs/by-name/li/libnvidia-container/package.nix
+index 734eeecac985..570518cf0089 100644
+--- a/pkgs/by-name/li/libnvidia-container/package.nix
++++ b/pkgs/by-name/li/libnvidia-container/package.nix
+@@ -41,6 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-FlHMGMyKkqqtIAl/T5nGkfZNsurcoltKwxn2lSIOq7g=";
+   };
+ 
++  outputs = [
++    "out"
++    "debug"
++  ];
++
+   patches = [
+     # Locations of nvidia driver libraries are not resolved via ldconfig which
+     # doesn't get used on NixOS.
+@@ -160,6 +165,7 @@ stdenv.mkDerivation (finalAttrs: {
+     in
+     ''
+       remove-references-to -t "${go}" $out/lib/libnvidia-container-go.so.${finalAttrs.version}
++      moveToOutput lib/debug "$debug"
+       wrapProgram $out/bin/nvidia-container-cli --prefix LD_LIBRARY_PATH : ${libraryPath}
+     '';
+   disallowedReferences = [ go ];
