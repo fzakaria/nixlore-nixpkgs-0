@@ -1,31 +1,18 @@
-From: "pmakholm" <pmakholm@users.noreply.github.com>
+From: "rseichter" <rseichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/labwc: add withUWSM setting
-Date: Wed, 14 Oct 2026 14:35:51 +0000
-Message-ID: <574018.rc4272184901@nixpkgs.nixlore.dev>
-In-Reply-To: <574018.rc4271996744@nixpkgs.nixlore.dev>
-References: <574018@nixpkgs.nixlore.dev> <574018.rc4271996744@nixpkgs.nixlore.dev>
+Subject: Gitea service module proposal: Add "openFirewall" support
+Date: Wed, 14 Oct 2026 14:36:20 +0000
+Message-ID: <574024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574018#discussion_r4272184901
-X-GitHub-Login: pmakholm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574024
+X-GitHub-Login: rseichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/labwc.nix b/nixos/modules/programs/wayland/labwc.nix
-> @@ -14,6 +14,17 @@ in
-> [...]
->      package = lib.mkPackageOption pkgs "labwc" { };
-> +
-> +    withUWSM = lib.mkEnableOption null // {
-> +      default = false;
-> +      example = true;
-> +      description = ''
-> +        Launch labwc with the UWSM (Universal Wayland Session Manager) session manager.
-> +        This has improved systemd support and is recommended for most users.
+Certain NixOS services provide a convenient option to open firewall ports without the need to explicitly specify the port numbers. One example is `services.calibre-web.openFirewall = true;`. I propose adding a similar functionality to Gitea, via a new boolean option `services.gitea.openFirewall`.
 
-The default value was mainly chosen to match the two existing withUWSM options (i.e. `programs.pinnacle.withUWSM` and `programs.hyprland.withUWSM`) with the description partly taken from hyprland.
+@techknowlogick @SuperSandro2000 Is this something you consider worthwhile, or is it just me? I don't expect the Gitea HTTP or SSH ports to change frequently, given that this affects Git remote URLs for all users, but both HTTP_PORT and SSH_PORT are user-configurable options.
 
-The hyprland options indicates that some configuration changes might be needed if enabling withUWSM. this might explain why it is off by default. Pinnacle has had the option since first commit.
-
-I'm fine with either way, but enabling it by default would be a change for existing users.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/574024
