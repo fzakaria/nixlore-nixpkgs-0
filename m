@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/misc/cups/drivers/*: convert all sha256 to hash in fetchurl
-Date: Wed, 14 Oct 2026 20:41:59 +0000
-Message-ID: <574019.merged.1792010519@nixpkgs.nixlore.dev>
-In-Reply-To: <574019@nixpkgs.nixlore.dev>
-References: <574019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] solaar: add libnotify dependency
+Date: Wed, 14 Oct 2026 20:49:32 +0000
+Message-ID: <573782.merged.1792010972@nixpkgs.nixlore.dev>
+In-Reply-To: <573782@nixpkgs.nixlore.dev>
+References: <573782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573782
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df9c14a3aa28103ab540825216ab0d72648b946a.
+Merged into release-26.05 as 0e8422911dbbe5276206ea6c04bb36b656173d60.
