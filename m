@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.filelock: 3.32.4 -> 4.1.2
-Date: Wed, 14 Oct 2026 20:02:02 +0000
-Message-ID: <574125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.filelock: 3.32.4 -> 4.1.2
+Date: Wed, 14 Oct 2026 20:02:03 +0000
+Message-ID: <574125.patch.f52cd0fba00f@nixpkgs.nixlore.dev>
+In-Reply-To: <574125@nixpkgs.nixlore.dev>
+References: <574125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574125/commits/f52cd0fba00f866cfe97dbb701c3e2d73bec9efb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,37 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/tox-dev/filelock/compare/3.32.4...4.1.2
 
 Changelog: https://github.com/tox-dev/filelock/blob/4.1.2/docs/changelog.rst
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574125
-base-commit: e17ee6983be9a8b649b74f2ebe12cbca9669dd5b
+ pkgs/development/python-modules/filelock/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
+index dea52117c354..21b91a3beb4e 100644
+--- a/pkgs/development/python-modules/filelock/default.nix
++++ b/pkgs/development/python-modules/filelock/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "filelock";
+-  version = "3.32.4";
++  version = "4.1.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tox-dev";
+     repo = "filelock";
+     tag = finalAttrs.version;
+-    hash = "sha256-pYtfPduGEkE1cbyDn72SqAnLIg63+BwARpI10agdTIc=";
++    hash = "sha256-0JHYz1HSr8oZcJ6/70mmO74vvlG0LvmalG8MZ9rGn7M=";
+   };
+ 
+   build-system = [
+@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/tox-dev/filelock/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/tox-dev/filelock/blob/${finalAttrs.src.tag}/docs/changelog.rst";
+     description = "Platform independent file lock for Python";
+     homepage = "https://github.com/benediktschmitt/py-filelock";
+     license = lib.licenses.mit;
