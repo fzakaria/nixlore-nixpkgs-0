@@ -1,15 +1,19 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vllm: CVE-2026-93592 and CVE-2026-93840
-Date: Tue, 13 Oct 2026 19:11:03 +0000
-Message-ID: <564858.closed.1791918663@nixpkgs.nixlore.dev>
-In-Reply-To: <564858@nixpkgs.nixlore.dev>
-References: <564858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigtool: move to an updated nix-community fork
+Date: Wed, 14 Oct 2026 01:52:21 +0000
+Message-ID: <564939.r5512147044@nixpkgs.nixlore.dev>
+In-Reply-To: <564939@nixpkgs.nixlore.dev>
+References: <564939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564858
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564939#pullrequestreview-5512147044
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Let’s do this. Swift Build _requires_ DER entitlement support for debug builds, which will make SwiftPM in Swift 6.4 of limited use for users.
+
+Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
