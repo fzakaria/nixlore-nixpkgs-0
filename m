@@ -1,51 +1,37 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <gliczy.h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] teamspeak6-client: 6.0.0-beta4.1 -> 6.0.0-beta5
-Date: Wed, 14 Oct 2026 01:04:45 +0000
-Message-ID: <573839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teamspeak6-client: 6.0.0-beta4.1 -> 6.0.0-beta5
+Date: Wed, 14 Oct 2026 01:04:46 +0000
+Message-ID: <573839.patch.802ae4996160@nixpkgs.nixlore.dev>
+In-Reply-To: <573839@nixpkgs.nixlore.dev>
+References: <573839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573839/commits/802ae49961608e24466611d27ffe43728d00fba3
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.teamspeak.com/t/teamspeak-6-0-0-beta5-foundation-iii-update/65513
-
-Tarballs are now compressed with xz, so I updated the URL and update script accordingly.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573839
-base-commit: 5e59cd3d8110a2a3aed6d74a425d912276fafaf4
+ pkgs/by-name/te/teamspeak6-client/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/te/teamspeak6-client/package.nix b/pkgs/by-name/te/teamspeak6-client/package.nix
+index 3eaafa1a4201..f2fcdcc63353 100644
+--- a/pkgs/by-name/te/teamspeak6-client/package.nix
++++ b/pkgs/by-name/te/teamspeak6-client/package.nix
+@@ -36,11 +36,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "teamspeak6-client";
+-  version = "6.0.0-beta4.1";
++  version = "6.0.0-beta5";
+ 
+   src = fetchurl {
+-    url = "https://files.teamspeak-services.com/pre_releases/client/${finalAttrs.version}/teamspeak-client.tar.gz";
+-    hash = "sha256-7f0VQQLa4Gg7qgXMVfoPYPazPRA9uYeX251j3mHaSLo=";
++    url = "https://files.teamspeak-services.com/pre_releases/client/${finalAttrs.version}/teamspeak-client.tar.xz";
++    hash = "sha256-OURyol7pwkGcRKXnGkAcIb/+zy/csn++IXPQ//0YdaQ=";
+   };
+ 
+   sourceRoot = ".";
