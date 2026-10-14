@@ -1,16 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "DmitrySkibitsky" <DmitrySkibitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.ImageScale: fix build
-Date: Wed, 14 Oct 2026 08:05:58 +0000
-Message-ID: <573783.c6163828210@nixpkgs.nixlore.dev>
-In-Reply-To: <573783@nixpkgs.nixlore.dev>
-References: <573783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: 0.12.0 -> 0.13.0
+Date: Wed, 14 Oct 2026 08:06:43 +0000
+Message-ID: <573650.c6163839935@nixpkgs.nixlore.dev>
+In-Reply-To: <573650@nixpkgs.nixlore.dev>
+References: <573650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573783#issuecomment-6163828210
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573650#issuecomment-6163839935
+X-GitHub-Login: DmitrySkibitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, would be useful to know which platforms this is supposed to fix perlPackages.ImageScale build on. Builds fine for me on master with x86 linux
-*edit* I see, this is fallout from gcc 16 being merged. Thanks, can reproduce the failure in master.
+> please have your harness use the actual pr template instead writing something kinda like it in the future
+
+Thanks for the review. I fixed the custom command that updates the app version, and it now uses the correct PR template. I tested it on a new PR: https://github.com/NixOS/nixpkgs/pull/573924
