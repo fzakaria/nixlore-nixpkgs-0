@@ -1,17 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusd: 3.3.0 -> 3.3.1
-Date: Wed, 14 Oct 2026 09:19:16 +0000
-Message-ID: <573935.r5515700194@nixpkgs.nixlore.dev>
-In-Reply-To: <573935@nixpkgs.nixlore.dev>
-References: <573935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.ImageScale: fix build
+Date: Wed, 14 Oct 2026 09:20:23 +0000
+Message-ID: <573783.c6165089119@nixpkgs.nixlore.dev>
+In-Reply-To: <573783@nixpkgs.nixlore.dev>
+References: <573783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573935#pullrequestreview-5515700194
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573783#issuecomment-6165089119
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Thanks for the contribution. Kinda curious why the checklist template was modified. 🤔
 
-Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
+wdym? I just manually checked contributing.md, automation/ai policy, built on x86_64 as usual
