@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] python3Packages.litellm: 1.102.1 -> 1.106.2
-Date: Wed, 14 Oct 2026 12:02:05 +0000
-Message-ID: <568832.rc4270473569@nixpkgs.nixlore.dev>
-In-Reply-To: <568832.patch.303374f4ad39@nixpkgs.nixlore.dev>
-References: <568832@nixpkgs.nixlore.dev> <568832.patch.303374f4ad39@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 12:02:45 +0000
+Message-ID: <568832.rc4270479633@nixpkgs.nixlore.dev>
+In-Reply-To: <568832@nixpkgs.nixlore.dev>
+References: <568832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832#discussion_r4270473569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832#discussion_r4270479633
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/litellm/package.nix b/pkgs/by-name/li/litellm/package.nix
-> @@ -1,9 +1,14 @@
+> diff --git a/pkgs/development/python-modules/zensical/default.nix b/pkgs/development/python-modules/zensical/default.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +      mcp = self.mcp_2;
-> +    }
-> +  );
-> +  litellm = pythonPackages.litellm;
->  in
-> -python3Packages.toPythonApplication (
-> +pythonPackages.toPythonApplication (
->    litellm.overridePythonAttrs (oldAttrs: {
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "zensical";
+> +  version = "0.0.62";
+> +  pyproject = true;
+> +
+> +  # We fetch from PyPi, because GitHub repo does not contain all sources.
+> +  # The publish process also copies in assets from zensical/ui.
+> +  # We could combine sources, but then nix-update won't work.
 
-Can we combine these two?
+I don't like this
