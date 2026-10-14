@@ -1,17 +1,24 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] various: use copyDesktopItems for desktop entry installation, use finalAttrs
-Date: Wed, 14 Oct 2026 02:19:53 +0000
-Message-ID: <573090.rc4266100942@nixpkgs.nixlore.dev>
-In-Reply-To: <573090.rc4263856988@nixpkgs.nixlore.dev>
-References: <573090@nixpkgs.nixlore.dev> <573090.rc4263856988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adding wrxvt terminal emulator
+Date: Wed, 14 Oct 2026 03:19:12 +0000
+Message-ID: <573389.c6160113390@nixpkgs.nixlore.dev>
+In-Reply-To: <573389@nixpkgs.nixlore.dev>
+References: <573389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573090#discussion_r4266100942
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573389#issuecomment-6160113390
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
+Welcome to Nixpkgs.
 
-Migrated with https://github.com/NixOS/nixpkgs/pull/573090/changes/d2ab4d43584b586a48126e3715459d5afac35465
+Unfortunately, this package does not currently meet the [criteria for inclusion in Nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package), as there are concerns regarding:
+
+- the maturity of the upstream project
+- whether the package is likely to be used by others
+
+You might want to consider adding the package to the [Nix User Repository (NUR)](https://github.com/nix-community/NUR) instead.
+
+Please feel free to reopen this PR or create a new one if circumstances change or you believe the package merits reconsideration.
