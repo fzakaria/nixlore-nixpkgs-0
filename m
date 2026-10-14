@@ -1,42 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "i-love-lean" <i-love-lean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] z-lua: 1.8.25 -> 1.8.26
-Date: Wed, 14 Oct 2026 02:41:57 +0000
-Message-ID: <573695.c6159691858@nixpkgs.nixlore.dev>
-In-Reply-To: <573695@nixpkgs.nixlore.dev>
-References: <573695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lean4: 4.34.1 -> 4.35.0
+Date: Wed, 14 Oct 2026 02:43:20 +0000
+Message-ID: <573851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573695#issuecomment-6159691858
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573851
+X-GitHub-Login: i-love-lean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://lean-lang.org/doc/reference/latest/releases/v4.35.0/#release-v4___35___0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8d5c5bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/8d5c5bd327a182770c4c97f91d7e5c36455803d4))
+## Things done
 
-Command: `nixpkgs-review pr 573695`
-Commit: [`5de99e1276fff0cfab1c902e9127983febf8a294`](https://github.com/NixOS/nixpkgs/commit/5de99e1276fff0cfab1c902e9127983febf8a294) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5de99e1276fff0cfab1c902e9127983febf8a294..pull/573695/head))
-Merge: [`b2a5e82559369031c52e31a429e435432ae18e5c`](https://github.com/NixOS/nixpkgs/commit/b2a5e82559369031c52e31a429e435432ae18e5c)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x]  Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/38502032070/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- z-lua
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- z-lua
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- z-lua
+GitHub: https://github.com/NixOS/nixpkgs/pull/573851
+base-commit: 218414d9075dc7d1bdf7f840e11869319b50e0df
