@@ -1,31 +1,22 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tela-circle-icon-theme: remove broken symlinks
-Date: Wed, 14 Oct 2026 12:52:20 +0000
-Message-ID: <571518.r5518169181@nixpkgs.nixlore.dev>
-In-Reply-To: <571518@nixpkgs.nixlore.dev>
-References: <571518@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages.lld: LLD 21 (`lld_21`) compiled with GCC 16 (`gcc16`) results in a broken linker during partial linking
+Date: Wed, 14 Oct 2026 12:57:29 +0000
+Message-ID: <571232.c6168871768@nixpkgs.nixlore.dev>
+In-Reply-To: <571232@nixpkgs.nixlore.dev>
+References: <571232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571518#pullrequestreview-5518169181
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571232#issuecomment-6168871768
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Running the repro script with `AFFECTED=github:NixOS/nixpkgs/refs/pull/568680/head` confirmed that PR #568680 addresses this issue.
 
-## `nixpkgs-review` result
+- PR #568680
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+PR #568680 is merged, but lands on the `staging` branch.
+Users and downstream projects will need to wait for it to land onto the `master` branch.
 
-Command: `nixpkgs-review pr 571518`
-Commit: `881e080ba347010149d6bb0b73c6c02cbcfba80d`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- tela-circle-icon-theme
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+Alyssa Ross's pr-tracker: https://nixpk.gs/pr-tracker.html?pr=568680
