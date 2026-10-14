@@ -1,49 +1,32 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tpm2-abrmd: fix meta.homepage, add meta.changelog
-Date: Wed, 14 Oct 2026 03:49:42 +0000
-Message-ID: <573870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tpm2-abrmd: fix meta.homepage, add meta.changelog
+Date: Wed, 14 Oct 2026 03:49:43 +0000
+Message-ID: <573870.patch.48a2d3b7c0b7@nixpkgs.nixlore.dev>
+In-Reply-To: <573870@nixpkgs.nixlore.dev>
+References: <573870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573870/commits/48a2d3b7c0b78ca3f4003f7e0828331cfd1f8d49
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed when I happened upon #573845
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573870
-base-commit: 218414d9075dc7d1bdf7f840e11869319b50e0df
+ pkgs/by-name/tp/tpm2-abrmd/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tp/tpm2-abrmd/package.nix b/pkgs/by-name/tp/tpm2-abrmd/package.nix
+index c869fae1bea9..9ef7e335b0e9 100644
+--- a/pkgs/by-name/tp/tpm2-abrmd/package.nix
++++ b/pkgs/by-name/tp/tpm2-abrmd/package.nix
+@@ -62,7 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "TPM2 resource manager, accessible via D-Bus";
+     mainProgram = "tpm2-abrmd";
+-    homepage = "https://github.com/tpm2-software/tpm2-tools";
++    homepage = "https://github.com/tpm2-software/tpm2-abrmd";
++    changelog = "https://github.com/tpm2-software/tpm2-abrmd/blob/${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [
