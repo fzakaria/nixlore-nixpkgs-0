@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pylance: 12.0.0 -> 13.0.0
-Date: Wed, 14 Oct 2026 15:39:14 +0000
-Message-ID: <574039.patch.bb6559d6faf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.lancedb: 0.39.0 -> 0.40.0
+Date: Wed, 14 Oct 2026 15:39:15 +0000
+Message-ID: <574039.patch.15d498b620b1@nixpkgs.nixlore.dev>
 In-Reply-To: <574039@nixpkgs.nixlore.dev>
 References: <574039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574039/commits/bb6559d6faf7599ab7867f52ca9103e3619f421a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574039/commits/15d498b620b129f40857257993ba7b7e350aa669
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../python-modules/pylance/default.nix        | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ .../python-modules/lancedb/default.nix        | 26 ++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-index 6e3075f0b47f..bc471b9f993c 100644
---- a/pkgs/development/python-modules/pylance/default.nix
-+++ b/pkgs/development/python-modules/pylance/default.nix
-@@ -36,7 +36,7 @@
+diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
+index b02f45815b12..14aafc1da33f 100644
+--- a/pkgs/development/python-modules/lancedb/default.nix
++++ b/pkgs/development/python-modules/lancedb/default.nix
+@@ -40,7 +40,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pylance";
--  version = "12.0.0";
-+  version = "13.0.0";
+   pname = "lancedb";
+-  version = "0.39.0";
++  version = "0.40.0";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -44,7 +44,7 @@ buildPythonPackage (finalAttrs: {
+@@ -48,14 +48,14 @@ buildPythonPackage (finalAttrs: {
      owner = "lancedb";
-     repo = "lance";
+     repo = "lancedb";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-zrwR6JJs2VNIZg53iFsAwu6elqR6GmqXNetDTgb+e2U=";
-+    hash = "sha256-3Z3tTWe60/4RJU/3R7rXH77MSgtyScL3pussNXbXlW0=";
+-    hash = "sha256-4Sa6LIpUI2Gv0kFxX4ylFkXj9qghMWMvdX/2Cqd4AWM=";
++    hash = "sha256-6L6ayJJaL8nhO+ep9Us1zq+bYDaUashVjmzW1ji8yAk=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/python";
-@@ -56,7 +56,7 @@ buildPythonPackage (finalAttrs: {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-4eYZh9Ad1SXqVxExzlMb1tfxyWRoNHYAcAGcmjPLeLw=";
-+    hash = "sha256-xt1VN0Q5Y60SslhppwHaC7nI7DXG75bNDib3nWSyupc=";
+   buildAndTestSubdir = "python";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-CAMygfYyQmg5L/IvBdMnUtJ1BT/o2YVN5rY5IiTxRF8=";
++    hash = "sha256-aNTHrXC8Zheg5NG8Ew+jQNRcNLmZeVznzQqQgzRo9+s=";
    };
  
    # `lance-linalg`'s AVX-512 VNNI u8-distance kernels call `_mm512_dpbusd_epi32` /
-@@ -77,6 +77,18 @@ buildPythonPackage (finalAttrs: {
+@@ -76,6 +76,18 @@ buildPythonPackage (finalAttrs: {
  
      substituteInPlace "$lanceDistance/cosine_u8.rs" \
        --replace-fail "return |a, b| unsafe { x86::cosine_u8_accum_avx512_vnni(a, b) };" ""
@@ -56,7 +55,7 @@ index 6e3075f0b47f..bc471b9f993c 100644
 +  # Same for `lance-index`'s pairwise BQ/SQ kernels: make their AVX-512 VNNI dispatch
 +  # statically false so that the scalar fallbacks are always used.
 +  + ''
-+    lanceVector="../rust/lance-index/src/vector"
++    lanceVector=("$cargoDepsCopy"/source-registry-0/lance-index-*/src/vector)
 +
 +    substituteInPlace "$lanceVector/bq/pairwise.rs" \
 +      --replace-fail "if simd && *x86::HAS_AVX512_VNNI {" "if false {"
@@ -66,14 +65,19 @@ index 6e3075f0b47f..bc471b9f993c 100644
 +      --replace-fail "if self.batched {" "if false {"
    '';
  
-   nativeBuildInputs = [
-@@ -145,9 +157,6 @@ buildPythonPackage (finalAttrs: {
-     # Failed: DID NOT RAISE <class 'RuntimeError'>
-     "test_create_index_progress_callback_error_before_completion_propagates"
+   build-system = [ rustPlatform.maturinBuildHook ];
+@@ -140,6 +152,14 @@ buildPythonPackage (finalAttrs: {
+     # Failed: DID NOT RAISE <class 'Exception'>
+     "test_merge_insert"
  
--    # Hangs indefinitely
--    "test_all_permutations"
--
-     # Writes to read-only build directory
-     "test_add_data_storage_version"
-     "test_fix_data_storage_version"
++    # Flaky: writes a module next to an already-imported one without invalidating the import caches
++    # ModuleNotFoundError: No module named 'fx_uses_local'
++    "test_local_module_outside_code_warns_at_registration"
++
++    # Runs `python -I` in a subprocess, which ignores PYTHONPATH:
++    # ModuleNotFoundError: No module named 'pyarrow'
++    "test_shared_helpers_construct_state_on_every_path"
++
+     # TypeError: FFILanceTableProvider.__datafusion_table_provider__() missing 1 required positional
+     # argument: 'session'
+     "test_sql_query"
