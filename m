@@ -1,34 +1,18 @@
-From: "K900" <me@0upti.me>
+From: "dstengele" <dstengele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.ktnef: fix build, for real this time
-Date: Wed, 14 Oct 2026 12:19:07 +0000
-Message-ID: <573989.patch.e23fbe08f945@nixpkgs.nixlore.dev>
-In-Reply-To: <573989@nixpkgs.nixlore.dev>
-References: <573989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bookorbit: 3.2.0 -> 3.4.0
+Date: Wed, 14 Oct 2026 12:20:51 +0000
+Message-ID: <573797.c6168197968@nixpkgs.nixlore.dev>
+In-Reply-To: <573797@nixpkgs.nixlore.dev>
+References: <573797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573989/commits/e23fbe08f9456a7f3fae69b52bcef1c3ce56850a
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573797#issuecomment-6168197968
+X-GitHub-Login: dstengele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was supposed to be in the Plasma 6.8 PR but I am stupid.
----
- pkgs/kde/gear/ktnef/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+This does not build for me in the sandbox. It hangs after pnpm calls `nest build`.
+I bisected the upstream repo and arrived on this commit after which the build breaks: https://github.com/bookorbit/bookorbit/commit/05a55d6b62181b6b070eec2a181fcc092d04029a
 
-diff --git a/pkgs/kde/gear/ktnef/default.nix b/pkgs/kde/gear/ktnef/default.nix
-index 81bd5c70b616..9d4f0c51afd3 100644
---- a/pkgs/kde/gear/ktnef/default.nix
-+++ b/pkgs/kde/gear/ktnef/default.nix
-@@ -1,4 +1,9 @@
--{ mkKdeDerivation }:
-+{
-+  mkKdeDerivation,
-+  kcalutils,
-+}:
- mkKdeDerivation {
-   pname = "ktnef";
-+
-+  extraBuildInputs = [ kcalutils ];
- }
+It seems that NestJS 12 changed something there. Will investigate further.
