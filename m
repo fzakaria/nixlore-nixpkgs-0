@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stash: 0.29.1 -> 0.31.1
-Date: Tue, 13 Oct 2026 13:20:48 +0000
-Message-ID: <510274.c6146503298@nixpkgs.nixlore.dev>
-In-Reply-To: <510274@nixpkgs.nixlore.dev>
-References: <510274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lain-grub-theme: init at 1.0.1
+Date: Wed, 14 Oct 2026 19:53:09 +0000
+Message-ID: <510267.closed.1792007589@nixpkgs.nixlore.dev>
+In-Reply-To: <510267@nixpkgs.nixlore.dev>
+References: <510267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510274#issuecomment-6146503298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510267
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase 😅
+Closed without merging.
