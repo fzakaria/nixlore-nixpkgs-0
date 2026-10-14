@@ -1,27 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valeronoi: add riscv64-linux support
-Date: Wed, 14 Oct 2026 06:13:56 +0000
-Message-ID: <573905.c6162159257@nixpkgs.nixlore.dev>
-In-Reply-To: <573905@nixpkgs.nixlore.dev>
-References: <573905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-lotus: 5.0.0 -> 5.0.2
+Date: Wed, 14 Oct 2026 06:18:41 +0000
+Message-ID: <573837.r5513817050@nixpkgs.nixlore.dev>
+In-Reply-To: <573837@nixpkgs.nixlore.dev>
+References: <573837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573905#issuecomment-6162159257
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573837#pullrequestreview-5513817050
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 573905`
-Commit: `c3fb2c2b5bdc0ce360adbc1efa023341aac5e4df`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- valeronoi
+Reviewed-by: imcvampire <imcvampire@users.noreply.github.com>
