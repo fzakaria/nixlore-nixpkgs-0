@@ -1,15 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notepad-next: fix build on darwin
-Date: Wed, 14 Oct 2026 15:59:51 +0000
-Message-ID: <573646.merged.1791993591@nixpkgs.nixlore.dev>
-In-Reply-To: <573646@nixpkgs.nixlore.dev>
-References: <573646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: enable strictDeps and __structuredAttrs on unwrapped derivation
+Date: Wed, 14 Oct 2026 16:00:30 +0000
+Message-ID: <574046.r5520847732@nixpkgs.nixlore.dev>
+In-Reply-To: <574046@nixpkgs.nixlore.dev>
+References: <574046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573646
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574046#pullrequestreview-5520847732
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ed134010c7adbfc7e0092cedd1ad0b3ec5b6f5c.
+The PR's base branch is set to `master`, and this PR causes 774 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
