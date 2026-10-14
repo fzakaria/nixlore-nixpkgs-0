@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.337.0 -> 2.338.0
-Date: Wed, 14 Oct 2026 20:06:35 +0000
-Message-ID: <571324.c6177283436@nixpkgs.nixlore.dev>
-In-Reply-To: <571324@nixpkgs.nixlore.dev>
-References: <571324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvme: 1.16.1 -> 1.16.2
+Date: Wed, 14 Oct 2026 20:50:41 +0000
+Message-ID: <571540.r5524489690@nixpkgs.nixlore.dev>
+In-Reply-To: <571540@nixpkgs.nixlore.dev>
+References: <571540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571324#issuecomment-6177283436
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571540#pullrequestreview-5524489690
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #574127
+Approved.
+
+Builds fine on x86_64-linux along with a few direct reverse dependencies (rebased on merge-base as usual)
+
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
