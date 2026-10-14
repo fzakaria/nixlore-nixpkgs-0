@@ -1,55 +1,263 @@
 From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/36] nixos/doc/manual/release-notes: note ROCm 10.1 update
-Date: Wed, 14 Oct 2026 04:44:17 +0000
-Message-ID: <573885.patch.c68c63994746@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/36] rocmPackages.rdc: drop CXXFLAGS patch fixed upstream in therock-10.1
+Date: Wed, 14 Oct 2026 04:44:18 +0000
+Message-ID: <573885.patch.dad7aff0d382@nixpkgs.nixlore.dev>
 In-Reply-To: <573885@nixpkgs.nixlore.dev>
 References: <573885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/c68c6399474699a8b0d7095d060d649b846e9d8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/dad7aff0d38222ada7dd7252e81b85eb03cf2c27
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Document the rocmPackages 7.2.4 -> 10.1.0 bump as a backward
-incompatibility: amdsmi 27 ABI, rocsparse/hipcub API removals, MIOpen
-OpenCL backend dropped, LLVM 24 toolchain, and the loss of gfx900/gfx906
-support in composable_kernel / MIOpen CK solvers / vllm. Point users who
-need the old ROCm at the 26.05 stable channel.
+ROCm/rocm-systems#2423 was closed without merging, but therock-10.1
+fixes the same problem: projects/rdc/CMakeLists.txt now appends to
+CMAKE_CXX_FLAGS instead of overwriting it. fix-cmake-cxxflags.patch no
+longer applies. The libcap pkg-config patch (#2424) is still needed and
+applies with offsets.
 
 Assisted-by: Claude Code (Claude Opus 4.8, Claude Fable 5.1)
 ---
- .../manual/release-notes/rl-2611.section.md   | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/development/rocm-modules/rdc/default.nix |   2 -
+ .../rocm-modules/rdc/fix-cmake-cxxflags.patch | 217 ------------------
+ 2 files changed, 219 deletions(-)
+ delete mode 100644 pkgs/development/rocm-modules/rdc/fix-cmake-cxxflags.patch
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 2f59613ac859..2ab3963dda52 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -188,6 +188,25 @@
-   authentication layer before exposing it to other users.
- - `services.autobrr.secretFile` has been removed, as autobrr no longer uses a session secret since version 1.82.0. Remove the option from your configuration.
+diff --git a/pkgs/development/rocm-modules/rdc/default.nix b/pkgs/development/rocm-modules/rdc/default.nix
+index a5f995bea9e3..2836a7d0070e 100644
+--- a/pkgs/development/rocm-modules/rdc/default.nix
++++ b/pkgs/development/rocm-modules/rdc/default.nix
+@@ -74,8 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
+   sourceRoot = "${finalAttrs.src.name}/projects/rdc";
  
-+- `rocmPackages` has been updated from ROCm 7.2.4 to ROCm 10.1.0. AMD skipped
-+  the 8.x and 9.x series. ROCm 10 breaks ABI and API:
-+  `amdsmi` moves to the 27.0.0 ABI (`libamd_smi.so.27`, several clock/throttle
-+  APIs removed), `rocsparse` drops `rocsparse_indextype_u16`, `hipcub` removes
-+  its deprecated iterators and operators, and `miopen` drops its OpenCL backend.
-+  Update out-of-tree packages that compile against `rocmPackages` for these
-+  changes. The ROCm LLVM toolchain is now LLVM 24.
-+
-+  `rocmPackages.rocmlir` now builds from `ROCm/rocmlirTriton`, the rocMLIR
-+  fork that AMDMIGraphX 10.1 pins, instead of `ROCm/rocMLIR`.
-+
-+  `rocmPackages.rocm-bandwidth-test` has been removed; upstream retired it.
-+
-+  `composable_kernel`, the `miopen` CK solvers, and `vllm` no longer support
-+  `gfx900`/`gfx906` (Vega / MI25 / MI50 / Radeon VII) on ROCm 10.
-+  `rocblas`/`hipblas`-only consumers such as `llama-cpp` and `ollama` still
-+  build for those targets. To stay on ROCm 7.2.x, use the NixOS 26.05
-+  stable channel.
-+
- - Artalk has been updated to 2.10.0. Its default configuration and data
-   directory discovery changed; see the [upstream migration
-   guide](https://artalk.js.org/en/guide/releases/v2.10.0.html) when invoking
+   patches = [
+-    # https://github.com/ROCm/rocm-systems/pull/2423
+-    ./fix-cmake-cxxflags.patch
+     # https://github.com/ROCm/rocm-systems/pull/2424
+     ./fix-libcap-pkgconfig.patch
+   ];
+diff --git a/pkgs/development/rocm-modules/rdc/fix-cmake-cxxflags.patch b/pkgs/development/rocm-modules/rdc/fix-cmake-cxxflags.patch
+deleted file mode 100644
+index bf7f3dbb0eef..000000000000
+--- a/pkgs/development/rocm-modules/rdc/fix-cmake-cxxflags.patch
++++ /dev/null
+@@ -1,217 +0,0 @@
+-From 92f25181dbf722cb749e445851580df4ea779299 Mon Sep 17 00:00:00 2001
+-From: Luna Nova <git@lunnova.dev>
+-Date: Sun, 21 Dec 2025 08:01:08 -0800
+-Subject: [PATCH 1/2] fix(rdc): set CMAKE_CXX_FLAGS after project() to avoid
+- clobbering env
+-
+-CMAKE_CXX_FLAGS' initial value is set from $CXXFLAGS on project() call
+-so the previous location ignored CXXFLAGS from env or CMake toolchain
+-config.
+-
+-Ref: https://cmake.org/cmake/help/v4.2/variable/CMAKE_LANG_FLAGS_INIT.html
+-Fixes: 874a7b438f ("CMAKE - Fix build types")
+----
+- CMakeLists.txt | 48 +++++++++++++++++++------------------
+- 1 file changed, 25 insertions(+), 23 deletions(-)
+-
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 907c9fbff42..8b386c7be3d 100755
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -55,29 +55,6 @@ set_property(
+-     PROPERTY STRINGS "Debug" "Release" "RelWithDebInfo" "MinSizeRel"
+- )
+- 
+--# Set compile flags
+--set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -m64 -msse -msse2")
+--set(CMAKE_CXX_FLAGS_DEBUG
+--    "${CMAKE_CXX_FLAGS_DEBUG} -O0 -ggdb -DDEBUG"
+--    CACHE STRING
+--    "Flags for Debug builds"
+--)
+--set(CMAKE_CXX_FLAGS_RELEASE
+--    "${CMAKE_CXX_FLAGS_RELEASE} -O2 -s -DNDEBUG"
+--    CACHE STRING
+--    "Flags for Release builds"
+--)
+--set(CMAKE_CXX_FLAGS_RELWITHDEBINFO
+--    "${CMAKE_CXX_FLAGS_RELWITHDEBINFO} -O2 -g -DNDEBUG"
+--    CACHE STRING
+--    "Flags for RelWithDebInfo builds"
+--)
+--set(CMAKE_CXX_FLAGS_MINSIZEREL
+--    "${CMAKE_CXX_FLAGS_MINSIZEREL} -Os -DNDEBUG"
+--    CACHE STRING
+--    "Flags for MinSizeRel builds"
+--)
+--
+- set(CMAKE_MODULE_PATH
+-     "${CMAKE_CURRENT_SOURCE_DIR}/cmake_modules/"
+-     CACHE INTERNAL
+-@@ -155,6 +132,31 @@ project(${RDC} VERSION "${VERSION_STRING}" HOMEPAGE_URL "https://github.com/Rade
+- # this must go after project()
+- include(GNUInstallDirs)
+- 
+-+# NB: CMAKE_<LANG>_FLAGS are initialized from environment (CXXFLAGS et al.)
+-+# during project(). Setting them before project() discards env and toolchain
+-+# defaults. Cf. CMAKE_<LANG>_FLAGS_INIT for toolchain overrides.
+-+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -m64 -msse -msse2")
+-+set(CMAKE_CXX_FLAGS_DEBUG
+-+    "${CMAKE_CXX_FLAGS_DEBUG} -O0 -ggdb -DDEBUG"
+-+    CACHE STRING
+-+    "Flags for Debug builds"
+-+)
+-+set(CMAKE_CXX_FLAGS_RELEASE
+-+    "${CMAKE_CXX_FLAGS_RELEASE} -O2 -s -DNDEBUG"
+-+    CACHE STRING
+-+    "Flags for Release builds"
+-+)
+-+set(CMAKE_CXX_FLAGS_RELWITHDEBINFO
+-+    "${CMAKE_CXX_FLAGS_RELWITHDEBINFO} -O2 -g -DNDEBUG"
+-+    CACHE STRING
+-+    "Flags for RelWithDebInfo builds"
+-+)
+-+set(CMAKE_CXX_FLAGS_MINSIZEREL
+-+    "${CMAKE_CXX_FLAGS_MINSIZEREL} -Os -DNDEBUG"
+-+    CACHE STRING
+-+    "Flags for MinSizeRel builds"
+-+)
+-+
+- set(COMMON_DIR "${CMAKE_CURRENT_SOURCE_DIR}/common")
+- 
+- set(GRPC_ROOT_DEFAULT "/usr")
+-
+-From 0c8710c3570963b29c709b1cd1f78b15fd73a950 Mon Sep 17 00:00:00 2001
+-From: Luna Nova <git@lunnova.dev>
+-Date: Sun, 21 Dec 2025 08:13:04 -0800
+-Subject: [PATCH 2/2] fix(rdc): don't reimplement CMake default build type flag
+- logic
+-
+-The previous approach was overly complicated and added nothing. CMake already defaults
+-similar flags for each of the default supported build types.
+-Additionally, the previous flags broke AArch64 as -m64 -msse are incompatible.
+-It's not necessary to explicitly set this with modern toolchains.
+-
+-Fixes: 874a7b438f ("CMAKE - Fix build types")
+-Fixes: bc7f01e992 ("Initial RDC commit")
+----
+- CMakeLists.txt               | 25 +---------------------
+- example/CMakeLists.txt       | 26 ++---------------------
+- tests/example/CMakeLists.txt | 24 +--------------------
+- 3 files changed, 4 insertions(+), 71 deletions(-)
+-
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 8b386c7be3d..251fcddd653 100755
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -132,30 +132,7 @@ project(${RDC} VERSION "${VERSION_STRING}" HOMEPAGE_URL "https://github.com/Rade
+- # this must go after project()
+- include(GNUInstallDirs)
+- 
+--# NB: CMAKE_<LANG>_FLAGS are initialized from environment (CXXFLAGS et al.)
+--# during project(). Setting them before project() discards env and toolchain
+--# defaults. Cf. CMAKE_<LANG>_FLAGS_INIT for toolchain overrides.
+--set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -m64 -msse -msse2")
+--set(CMAKE_CXX_FLAGS_DEBUG
+--    "${CMAKE_CXX_FLAGS_DEBUG} -O0 -ggdb -DDEBUG"
+--    CACHE STRING
+--    "Flags for Debug builds"
+--)
+--set(CMAKE_CXX_FLAGS_RELEASE
+--    "${CMAKE_CXX_FLAGS_RELEASE} -O2 -s -DNDEBUG"
+--    CACHE STRING
+--    "Flags for Release builds"
+--)
+--set(CMAKE_CXX_FLAGS_RELWITHDEBINFO
+--    "${CMAKE_CXX_FLAGS_RELWITHDEBINFO} -O2 -g -DNDEBUG"
+--    CACHE STRING
+--    "Flags for RelWithDebInfo builds"
+--)
+--set(CMAKE_CXX_FLAGS_MINSIZEREL
+--    "${CMAKE_CXX_FLAGS_MINSIZEREL} -Os -DNDEBUG"
+--    CACHE STRING
+--    "Flags for MinSizeRel builds"
+--)
+-+add_compile_options(-Wall -Wextra)
+- 
+- set(COMMON_DIR "${CMAKE_CURRENT_SOURCE_DIR}/common")
+- 
+-diff --git a/example/CMakeLists.txt b/example/CMakeLists.txt
+-index 378a2005818..7c51307ec38 100755
+---- a/example/CMakeLists.txt
+-+++ b/example/CMakeLists.txt
+-@@ -31,30 +31,6 @@ cmake_minimum_required(VERSION 3.15)
+- option(CMAKE_VERBOSE_MAKEFILE "Enable verbose output" ON)
+- option(CMAKE_EXPORT_COMPILE_COMMANDS "Export compile commands for linters and autocompleters" ON)
+- 
+--# Set compile flags
+--set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -m64 -msse -msse2")
+--set(CMAKE_CXX_FLAGS_DEBUG
+--    "${CMAKE_CXX_FLAGS_DEBUG} -O0 -ggdb -DDEBUG"
+--    CACHE STRING
+--    "Flags for Debug builds"
+--)
+--# note: no '-s' here unlike other CMakeLists.txt
+--set(CMAKE_CXX_FLAGS_RELEASE
+--    "${CMAKE_CXX_FLAGS_RELEASE} -O2 -DNDEBUG"
+--    CACHE STRING
+--    "Flags for Release builds"
+--)
+--set(CMAKE_CXX_FLAGS_RELWITHDEBINFO
+--    "${CMAKE_CXX_FLAGS_RELWITHDEBINFO} -O2 -g -DNDEBUG"
+--    CACHE STRING
+--    "Flags for RelWithDebInfo builds"
+--)
+--set(CMAKE_CXX_FLAGS_MINSIZEREL
+--    "${CMAKE_CXX_FLAGS_MINSIZEREL} -Os -DNDEBUG"
+--    CACHE STRING
+--    "Flags for MinSizeRel builds"
+--)
+--
+- set(CMAKE_CXX_STANDARD 17 CACHE STRING "The C++ standard to use")
+- set(CMAKE_CXX_STANDARD_REQUIRED ON)
+- set(CMAKE_CXX_EXTENSIONS OFF)
+-@@ -66,6 +42,8 @@ endif()
+- 
+- project(RDC_example)
+- 
+-+add_compile_options(-Wall -Wextra)
+-+
+- # provides cmake_print_variables(VAR)
+- include(CMakePrintHelpers)
+- 
+-diff --git a/tests/example/CMakeLists.txt b/tests/example/CMakeLists.txt
+-index d5614f387bd..13c2f3857a1 100755
+---- a/tests/example/CMakeLists.txt
+-+++ b/tests/example/CMakeLists.txt
+-@@ -22,29 +22,7 @@ message("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&")
+- message("                       Cmake Example Lib                           ")
+- message("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&")
+- 
+--# Set compile flags
+--set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -m64 -msse -msse2")
+--set(CMAKE_CXX_FLAGS_DEBUG
+--    "${CMAKE_CXX_FLAGS_DEBUG} -O0 -ggdb -DDEBUG"
+--    CACHE STRING
+--    "Flags for Debug builds"
+--)
+--# note: no '-s' here unlike other CMakeLists.txt
+--set(CMAKE_CXX_FLAGS_RELEASE
+--    "${CMAKE_CXX_FLAGS_RELEASE} -O2 -DNDEBUG"
+--    CACHE STRING
+--    "Flags for Release builds"
+--)
+--set(CMAKE_CXX_FLAGS_RELWITHDEBINFO
+--    "${CMAKE_CXX_FLAGS_RELWITHDEBINFO} -O2 -g -DNDEBUG"
+--    CACHE STRING
+--    "Flags for RelWithDebInfo builds"
+--)
+--set(CMAKE_CXX_FLAGS_MINSIZEREL
+--    "${CMAKE_CXX_FLAGS_MINSIZEREL} -Os -DNDEBUG"
+--    CACHE STRING
+--    "Flags for MinSizeRel builds"
+--)
+-+add_compile_options(-Wall -Wextra)
+- 
+- # Required Defines first:
+- 
