@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_26: 26.11.1 -> 26.12.0
-Date: Wed, 14 Oct 2026 22:31:56 +0000
-Message-ID: <574166.merged.1792017116@nixpkgs.nixlore.dev>
-In-Reply-To: <574166@nixpkgs.nixlore.dev>
-References: <574166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-33 -> 7.1.2-34
+Date: Wed, 14 Oct 2026 22:34:31 +0000
+Message-ID: <574170.merged.1792017271@nixpkgs.nixlore.dev>
+In-Reply-To: <574170@nixpkgs.nixlore.dev>
+References: <574170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574166
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574170
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d6391a770682f39d7f2f2b1d41f97b721f61870f.
+Merged into staging-next as cd7d0a0de1fddacea8f7f21c6605ccd08c3f66ac.
