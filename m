@@ -1,157 +1,132 @@
 From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/36] rocmPackages.{hipsolver,rocsolver}: link openblas-backed LAPACK
-Date: Wed, 14 Oct 2026 04:44:02 +0000
-Message-ID: <573885.patch.62570cb7b6c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/36] rocmPackages.rocwmma: rocm_smi -> amd_smi, system googletest
+Date: Wed, 14 Oct 2026 04:44:03 +0000
+Message-ID: <573885.patch.24b423c0038b@nixpkgs.nixlore.dev>
 In-Reply-To: <573885@nixpkgs.nixlore.dev>
 References: <573885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/62570cb7b6c6f0e7ab886a0c56c11bdf11abeca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/24b423c0038b2d081586cd6bb2eb849e36f4733a
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ROCm 10 hipSOLVER/rocSOLVER link a CPU-side BLAS/LAPACK. Upstream
-defaults to git-clone+build a static OpenBLAS at configure (blocked in
-the sandbox), so set HIPSOLVER_INTERNAL_LAPACK_BUILD=OFF and provide the
-openblas-backed 'blas'/'lapack' wrappers (LP64). Deliberately NOT
-lapack-reference: its libblas.so.3 carries ILP64 (_64_) symbols that
-collide with numpy's openblas in one process (e.g. 'import torch' ->
-undefined symbol cherk_64_). Discover LAPACK in CMake MODULE mode, since
-the openblas wrappers ship no LAPACKConfig.cmake.
+ROCm 10 rocWMMA's benchmark tests find_package(amd_smi) (was rocm_smi) and
+replaced the hardcoded FetchContent(googletest) with a
+ROCWMMA_USE_SYSTEM_GOOGLETEST option. Switch to amdsmi, enable the
+system-gtest option, and drop the obsolete 0000-dont-fetch-googletest.patch.
 
 Assisted-by: Claude Code (Claude Opus 4.8, Claude Fable 5.1)
 ---
- .../rocm-modules/hipsolver/default.nix        | 32 +++++++++++++++----
- .../rocm-modules/rocsolver/default.nix        | 14 +++++---
- 2 files changed, 34 insertions(+), 12 deletions(-)
+ .../rocwmma/0000-dont-fetch-googletest.patch  | 35 -------------------
+ .../rocm-modules/rocwmma/default.nix          | 19 +++++-----
+ 2 files changed, 10 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/development/rocm-modules/rocwmma/0000-dont-fetch-googletest.patch
 
-diff --git a/pkgs/development/rocm-modules/hipsolver/default.nix b/pkgs/development/rocm-modules/hipsolver/default.nix
-index c0f548bf7d1e..094a2f55a1ac 100644
---- a/pkgs/development/rocm-modules/hipsolver/default.nix
-+++ b/pkgs/development/rocm-modules/hipsolver/default.nix
-@@ -12,7 +12,8 @@
-   rocsparse,
-   suitesparse,
+diff --git a/pkgs/development/rocm-modules/rocwmma/0000-dont-fetch-googletest.patch b/pkgs/development/rocm-modules/rocwmma/0000-dont-fetch-googletest.patch
+deleted file mode 100644
+index fa47a3c42249..000000000000
+--- a/pkgs/development/rocm-modules/rocwmma/0000-dont-fetch-googletest.patch
++++ /dev/null
+@@ -1,35 +0,0 @@
+-diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
+-index 0d00883..86ce282 100644
+---- a/test/CMakeLists.txt
+-+++ b/test/CMakeLists.txt
+-@@ -30,30 +30,6 @@ cmake_dependent_option( ROCWMMA_BUILD_VALIDATION_TESTS "Build validation tests"
+- cmake_dependent_option( ROCWMMA_BUILD_BENCHMARK_TESTS "Build benchmarking tests" OFF "ROCWMMA_BUILD_TESTS" OFF )
+- cmake_dependent_option( ROCWMMA_BUILD_EXTENDED_TESTS "Build extended test parameter coverage" OFF "ROCWMMA_BUILD_TESTS" OFF )
+- 
+--# Test/benchmark requires additional dependencies
+--include( FetchContent )
+--
+--FetchContent_Declare(
+--  googletest
+--  GIT_REPOSITORY https://github.com/google/googletest.git
+--  GIT_TAG release-1.12.1
+--)
+--FetchContent_GetProperties(googletest)
+--if(NOT googletest_POPULATED)
+--
+--  # Fetch the content using default details
+--  FetchContent_Populate(googletest)
+--  # Save the shared libs setting, then force to static libs
+--  set(BUILD_SHARED_LIBS_OLD ${BUILD_SHARED_LIBS})
+--  set(BUILD_SHARED_LIBS OFF CACHE INTERNAL "Build SHARED libraries" FORCE)
+--  
+--  # Add gtest targets as static libs
+--  add_subdirectory(${googletest_SOURCE_DIR} ${googletest_BINARY_DIR})
+--  
+--  # Restore shared libs setting
+--  set(BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS_OLD} CACHE INTERNAL "Build SHARED libraries" FORCE)
+--endif()
+--
+- set(ROCWMMA_TEST_INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR})
+- set(ROCWMMA_COMMON_TEST_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/hip_device.cpp
+-                                 ${CMAKE_CURRENT_SOURCE_DIR}/rocwmma_gtest_main.cpp)
+diff --git a/pkgs/development/rocm-modules/rocwmma/default.nix b/pkgs/development/rocm-modules/rocwmma/default.nix
+index 454cced2a0fd..dbcf9e10af68 100644
+--- a/pkgs/development/rocm-modules/rocwmma/default.nix
++++ b/pkgs/development/rocm-modules/rocwmma/default.nix
+@@ -5,7 +5,7 @@
+   rocmUpdateScript,
+   cmake,
+   rocm-cmake,
+-  rocm-smi,
++  amdsmi,
+   clr,
+   openmp,
    gtest,
--  lapack-reference,
-+  blas,
-+  lapack,
-   buildTests ? false,
-   buildBenchmarks ? false,
-   buildSamples ? false,
-@@ -21,7 +22,7 @@
- # Can also use cuSOLVER
+@@ -19,7 +19,7 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hipsolver";
+   pname = "rocwmma";
 -  version = "7.2.4";
 +  version = "10.1.0";
  
    outputs = [
      "out"
-@@ -39,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -37,19 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
      repo = "rocm-libraries";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${lib.versions.majorMinor finalAttrs.version}";
      sparseCheckout = [
-       "projects/hipsolver"
+       "projects/rocwmma"
        "shared"
      ];
--    hash = "sha256-ts5wuXHoBFZ1WMAk8Ir5cucP75G0SMOWmn3FEH04ZEQ=";
-+    hash = "sha256-Djncqth/JEH1ko0iVvx3WdvK2UeK/Ywuwca9y4q2Xvg=";
+-    hash = "sha256-eoF8a7zknpgvDOSDzolOrdtszUJ5tC7Ur2sRShiQEO0=";
++    hash = "sha256-RvhZH4VVJLpj9ThF3MuvUPsAC7Y4BBTdIAReq7NyX3A=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/hipsolver";
+   sourceRoot = "${finalAttrs.src.name}/projects/rocwmma";
  
-@@ -60,12 +61,19 @@ stdenv.mkDerivation (finalAttrs: {
-     rocsolver
-     rocsparse
-     suitesparse
-+    # hipSOLVER links a CPU-side LAPACK for geev (until rocSOLVER
-+    # implements it). Upstream defaults to git-cloning+building a static OpenBLAS
-+    # (HIPSOLVER_INTERNAL_LAPACK_BUILD=ON) — a network fetch the Nix sandbox blocks
-+    # — so we set it OFF (below) and provide the openblas-backed system BLAS/LAPACK
-+    # here instead. NB use the `lapack`/`blas` wrappers (openblas, LP64), NOT
-+    # lapack-reference: reference-lapack ships its own libblas.so.3 carrying ILP64
-+    # (`_64_`) symbols that collide with numpy's openblas libblas.so.3 in one
-+    # process (e.g. `import torch`) → `undefined symbol: cherk_64_`.
-+    blas
-+    lapack
-   ]
-   ++ lib.optionals buildTests [
-     gtest
--  ]
--  ++ lib.optionals (buildTests || buildBenchmarks) [
--    lapack-reference
-   ];
- 
-   cmakeFlags = [
-@@ -76,6 +84,16 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
-     "-DBUILD_WITH_SPARSE=OFF" # FIXME: broken - can't find suitesparse/cholmod, looks fixed in master
-+    # Use system LAPACK for geev instead of the upstream default
-+    # (git-clone + build a static OpenBLAS at configure — blocked in the sandbox).
-+    "-DHIPSOLVER_INTERNAL_LAPACK_BUILD=OFF"
-+    # Discover LAPACK in CMake MODULE mode (standard FindLAPACK) rather than
-+    # CONFIG mode (default ON): the openblas-backed `lapack`/`blas` wrappers we
-+    # link (see buildInputs) ship no LAPACKConfig.cmake, only liblapack.so, so
-+    # CONFIG mode fails with "Could not find a package configuration file". Only
-+    # lapack-reference ships that config file, and it is exactly what we are
-+    # avoiding (its ILP64 libblas.so.3 collides with numpy's openblas at runtime).
-+    "-DHIPSOLVER_FIND_PACKAGE_LAPACK_CONFIG=OFF"
-   ]
-   ++ lib.optionals buildTests [
-     "-DBUILD_CLIENTS_TESTS=ON"
-diff --git a/pkgs/development/rocm-modules/rocsolver/default.nix b/pkgs/development/rocm-modules/rocsolver/default.nix
-index a70d06e30efc..2d347862be8d 100644
---- a/pkgs/development/rocm-modules/rocsolver/default.nix
-+++ b/pkgs/development/rocm-modules/rocsolver/default.nix
-@@ -12,7 +12,8 @@
-   fmt,
-   gtest,
-   gfortran,
--  lapack-reference,
-+  blas,
-+  lapack,
-   buildTests ? false,
-   buildBenchmarks ? false,
-   gpuTargets ? (
-@@ -37,7 +38,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocsolver${clr.gpuArchSuffix}";
--  version = "7.2.4";
-+  version = "10.1.0";
- 
-   outputs = [
-     "out"
-@@ -52,12 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ROCm";
-     repo = "rocm-libraries";
--    tag = "rocm-${finalAttrs.version}";
-+    tag = "therock-${lib.versions.majorMinor finalAttrs.version}";
-     sparseCheckout = [
-       "projects/rocsolver"
-       "shared"
-     ];
--    hash = "sha256-n+Y8RheA0UYeSfpvOw5zfwe4VAW5hsKjlCXtBceGhf0=";
-+    hash = "sha256-hqCOQ5frigvHc21MBnjPJff6pQNm+JjzelwO8NR9dXo=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocsolver";
- 
-@@ -84,7 +85,10 @@ stdenv.mkDerivation (finalAttrs: {
-     gtest
+-  patches = lib.optionals (buildTests || buildBenchmarks) [
+-    ./0000-dont-fetch-googletest.patch
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     rocm-cmake
+@@ -60,7 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
+     openmp
    ]
    ++ lib.optionals (buildTests || buildBenchmarks) [
--    lapack-reference
-+    # openblas-backed wrappers, not lapack-reference (avoids the ILP64 libblas.so.3
-+    # soname collision — see hipsolver).
-+    blas
-+    lapack
+-    rocm-smi
++    # rocWMMA's benchmark tests do find_package(amd_smi)
++    amdsmi
+     gtest
+     rocblas
    ];
- 
-   cmakeFlags = [
+@@ -74,6 +71,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
+   ]
++  ++ lib.optionals (buildTests || buildBenchmarks) [
++    # Use nixpkgs gtest instead of the upstream FetchContent googletest download
++    "-DROCWMMA_USE_SYSTEM_GOOGLETEST=ON"
++  ]
+   ++ lib.optionals (gpuTargets != [ ]) [
+     "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
+   ]
