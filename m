@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/41] oculante: install AppStream metainfo
-Date: Wed, 14 Oct 2026 21:22:38 +0000
-Message-ID: <574150.patch.b4e234f9cf40@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/41] oku: install desktop entry and AppStream metainfo
+Date: Wed, 14 Oct 2026 21:22:39 +0000
+Message-ID: <574150.patch.030d2e900ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <574150@nixpkgs.nixlore.dev>
 References: <574150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/b4e234f9cf409dfb2a01887d4b12a691790a6a1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/030d2e900ff0ebf753033abda885c456b3184b38
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- pkgs/by-name/oc/oculante/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ok/oku/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/oc/oculante/package.nix b/pkgs/by-name/oc/oculante/package.nix
-index 690719440bf3..a05d85f96e7a 100644
---- a/pkgs/by-name/oc/oculante/package.nix
-+++ b/pkgs/by-name/oc/oculante/package.nix
-@@ -76,6 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/ok/oku/package.nix b/pkgs/by-name/ok/oku/package.nix
+index 486d1232325b..745dc1b6fdaa 100644
+--- a/pkgs/by-name/ok/oku/package.nix
++++ b/pkgs/by-name/ok/oku/package.nix
+@@ -55,10 +55,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   env.RUSTONIG_SYSTEM_LIBONIG = 1;
+ 
+   # the program expects icons to be installed but the
+-  # program does not install them itself
++  # program does not install them itself, nor its
++  # desktop entry and AppStream metainfo
    postInstall = ''
-     install -Dm444 $src/res/icons/icon.png $out/share/icons/hicolor/128x128/apps/oculante.png
-     install -Dm444 $src/res/oculante.desktop -t $out/share/applications
-+    install -Dm444 $src/res/flathub/io.github.woelper.Oculante.metainfo.xml -t $out/share/metainfo
-     wrapProgram $out/bin/oculante \
-       --prefix LD_LIBRARY_PATH : ${
-         lib.makeLibraryPath (
+     mkdir -p $out/share/icons
+     cp -r ${finalAttrs.src}/data/hicolor $out/share/icons
++    install -Dm644 data/io.github.OkuBrowser.oku.desktop -t $out/share/applications
++    install -Dm644 data/io.github.OkuBrowser.oku.metainfo.xml -t $out/share/metainfo
+   '';
+ 
+   passthru = {
