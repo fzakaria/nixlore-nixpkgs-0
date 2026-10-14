@@ -1,271 +1,77 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "rosscarter154" <rosscarter154@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] erlang: 29.1.1 -> 29.1.2, 28.5.0.7 -> 28.5.0.8, 27.3.4.18 -> 27.3.4.19
-Date: Wed, 14 Oct 2026 21:07:09 +0000
-Message-ID: <574098.c6178522478@nixpkgs.nixlore.dev>
-In-Reply-To: <574098@nixpkgs.nixlore.dev>
-References: <574098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pygobject3: avoid leaking native python when cross compiling
+Date: Wed, 14 Oct 2026 21:07:40 +0000
+Message-ID: <574145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574098#issuecomment-6178522478
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574145
+X-GitHub-Login: rosscarter154
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Declaring a runtime propagated build input on gobject-introspection propagates `glib.dev` based on how the python propagated build inputs get resolved. This means that when we cross compile, the `glib.dev` scripts with a python shebang in them get patched to the native python interpreter rather than the hosts. The result is that a cross compiled pygobject3 will transitively depend on a native python interpreter that cannot be executed on the cross system, causing north of 200MB of wasted closure space.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The fix in this PR is to use the gobject-introspection setup hook in the propagatedNativeSetupHooks to properly build the dependent packages which need the `GI_TYPELIB_PATH` set, but in a way that does not bring a native python into the host closure.
 
-Command: `nixpkgs-review pr 574098`
-Commit: `667ed9a139eca8512bd440fffbe23ea8af313b1a`
+I used Claude Opus 4.7 with root causing this issue and testing the fix.
 
----
-### `x86_64-linux`
+The following is a condensed excerpt from our testing session:
 
-  ✅ 124 packages built:
+```
+  - Native builds of 8 pygobject3 consumers (pygobject3, pydbus, mpris-server,
+    nbxmpp, dasbus, autobahn, urwid, notify2) — all succeed; pythonImportsCheck
+    fires for the ones that have it, including nbxmpp (imports libsoup, a
+    non-GLib typelib).
+  - Cross-closure audit (aarch64) on 7 derivations: all have 0 native-python /
+    0 gobject-introspection refs except nbxmpp, whose remaining 2 native-python
+    / 4 g-i refs come from nbxmpp's own explicit gobject-introspection
+    propagation, not pygobject3. apparmor-utils matches the commit's claimed 74
+    paths exactly.
+  - Cross runtime via qemu-user (clean env, no GI_TYPELIB_PATH set): aarch64
+    python imports GLib, Gio, pydbus under qemu-user.
+  - Synthetic propagation test (buildPythonPackage with
+    propagatedBuildInputs=[pygobject3] + buildInputs=[libnotify]): both native
+    and cross builds correctly populate GI_TYPELIB_PATH from the setup hook;
+    native build imports Notify + exercises MainLoop/Settings/init.
+  - Dead-propagation audit: nixpkgs has 0 gi.repository imports of any typelib
+    shipped by gobject-introspection-the-package (other than GIRepository, used
+    by blivet with its own runtime path injection) — so dropping it from
+    pygobject3's propagation doesn't orphan anyone.
+```
 
-- akkoma
-- beam27Packages.elixir (beam27Packages.elixir_1_18)
-- beam27Packages.elixir_1_20
-- beam27Packages.erlang
-- beam27Packages.erlfmt
-- beam27Packages.elixir-ls
-- beam27Packages.elixir_1_17
-- beam27Packages.hex
-- beam27Packages.ex_doc
-- beam27Packages.elvis-erlang
-- beam27Packages.lfe
-- beam27Packages.rebar
-- beam27Packages.livebook
-- beam27Packages.pc
-- beam27Packages.rebar3
-- beam27Packages.rebar3-proper
-- beam28Packages.elixir (beam28Packages.elixir_1_18)
-- beam27Packages.rebar3-nix
-- beam28Packages.elixir_1_19
-- beam28Packages.elixir_1_20
-- elixir-ls (beam28Packages.elixir-ls)
-- beam28Packages.erlang
-- erlfmt (beam28Packages.erlfmt)
-- beam28Packages.ex_doc
-- beam28Packages.hex
-- elvis-erlang (beam28Packages.elvis-erlang)
-- beam28Packages.lfe
-- beam27Packages.expert
-- beam28Packages.pc
-- rebar3 (beam28Packages.rebar3)
-- rebar (beam28Packages.rebar)
-- beam28Packages.rebar3-nix
-- beam28Packages.rebar3-proper
-- beam29Packages.elixir (beam29Packages.elixir_1_18)
-- beam29Packages.elixir_1_20
-- beam29Packages.elixir-ls
-- beam29Packages.erlang
-- beam29Packages.erlfmt
-- beam29Packages.ex_doc
-- beam29Packages.elvis-erlang
-- beam28Packages.expert
-- beam29Packages.expert
-- beam29Packages.hex
-- beam29Packages.pc
-- beam29Packages.livebook
-- beam29Packages.rebar3
-- beam29Packages.rebar
-- beam29Packages.lfe
-- beam28Packages.livebook
-- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
-- beam29Packages.rebar3-proper
-- beam29Packages.rebar3-nix
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.elixir_1_17
-- beamMinimal27Packages.erlang
-- beamMinimal27Packages.elixir_1_20
-- beamMinimal27Packages.elixir_1_19
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.lfe
-- beamMinimal27Packages.livebook
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar
-- beamMinimal27Packages.pc
-- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal28Packages.elixir_1_20
-- beamMinimal28Packages.elixir-ls
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal28Packages.elixir_1_19
-- beamMinimal28Packages.erlang
-- beamMinimal28Packages.erlfmt
-- beamMinimal28Packages.hex
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.ex_doc
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.rebar
-- beamMinimal28Packages.lfe
-- beamMinimal28Packages.rebar3
-- beamMinimal28Packages.elvis-erlang
-- beamMinimal28Packages.pc
-- beamMinimal29Packages.elixir (beamMinimal29Packages.elixir_1_18)
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal29Packages.elixir-ls
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal29Packages.erlang
-- beamMinimal29Packages.elixir_1_20
-- beamMinimal29Packages.erlfmt
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.elvis-erlang
-- beamMinimal29Packages.lfe
-- beamMinimal29Packages.rebar3
-- beamMinimal29Packages.rebar
-- beamMinimal29Packages.livebook
-- beamMinimal29Packages.pc
-- beamMinimal29Packages.rebar3-nix
-- beamMinimal29Packages.rebar3-proper
-- cl
-- couchdb3
-- firezone-server (firezone-server-domain)
-- firezone-server-api
-- firezone-server-web
-- ejabberd
-- mix2nix
-- mercury
-- gleam
-- paseo-relay
-- notmuch-bower
-- plausible
-- mobilizon
-- protoc-gen-elixir
-- rabbitmq-server
-- infer
-- wings
-- tsung
-- yaws
-- pleroma
-- pinchflat
-- beam27Packages.elixir_1_19
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  ✅ 115 packages built:
-
-- akkoma
-- beam27Packages.elixir_1_19
-- beam27Packages.elixir_1_20
-- beam27Packages.elixir (beam27Packages.elixir_1_18)
-- beam27Packages.erlang
-- beam27Packages.elvis-erlang
-- beam27Packages.erlfmt
-- beam27Packages.ex_doc
-- beam27Packages.hex
-- beam27Packages.lfe
-- beam27Packages.livebook
-- beam27Packages.pc
-- beam27Packages.rebar
-- beam27Packages.rebar3
-- beam27Packages.rebar3-nix
-- beam27Packages.rebar3-proper
-- beam28Packages.elixir (beam28Packages.elixir_1_18)
-- elixir-ls (beam28Packages.elixir-ls)
-- beam28Packages.elixir_1_19
-- beam28Packages.elixir_1_20
-- elvis-erlang (beam28Packages.elvis-erlang)
-- beam28Packages.erlang
-- erlfmt (beam28Packages.erlfmt)
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- beam27Packages.expert
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam28Packages.pc
-- rebar (beam28Packages.rebar)
-- rebar3 (beam28Packages.rebar3)
-- beam28Packages.lfe
-- beam28Packages.rebar3-nix
-- beam29Packages.elixir (beam29Packages.elixir_1_18)
-- beam28Packages.rebar3-proper
-- beam29Packages.elixir-ls
-- beam29Packages.elixir_1_20
-- beam29Packages.erlang
-- beam29Packages.erlfmt
-- beam29Packages.ex_doc
-- beam29Packages.elvis-erlang
-- beam29Packages.hex
-- beam29Packages.expert
-- beam29Packages.lfe
-- beam29Packages.livebook
-- beam29Packages.rebar
-- beam29Packages.rebar3
-- beam29Packages.pc
-- beam29Packages.rebar3-nix
-- beam29Packages.rebar3-proper
-- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
-- beamMinimal27Packages.elixir_1_17
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.elixir_1_19
-- beamMinimal27Packages.elixir_1_20
-- beamMinimal27Packages.erlang
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.lfe
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.pc
-- beamMinimal27Packages.rebar
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
-- beamMinimal27Packages.livebook
-- beamMinimal28Packages.elixir-ls
-- beamMinimal28Packages.elixir_1_19
-- beamMinimal28Packages.elixir_1_20
-- beamMinimal28Packages.erlang
-- beamMinimal28Packages.erlfmt
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.elvis-erlang
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.hex
-- beamMinimal28Packages.lfe
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.rebar
-- beamMinimal28Packages.rebar3
-- beamMinimal28Packages.pc
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal29Packages.elixir (beamMinimal29Packages.elixir_1_18)
-- beamMinimal29Packages.elixir-ls
-- beamMinimal29Packages.elixir_1_20
-- beamMinimal29Packages.erlang
-- beamMinimal29Packages.erlfmt
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.elvis-erlang
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.lfe
-- beamMinimal29Packages.livebook
-- beamMinimal29Packages.pc
-- beamMinimal29Packages.rebar
-- beamMinimal29Packages.rebar3
-- beamMinimal29Packages.rebar3-nix
-- beamMinimal29Packages.rebar3-proper
-- couchdb3
-- mercury
-- mix2nix
-- beam27Packages.elixir_1_17
-- beam27Packages.elixir-ls
-- gleam
-- paseo-relay
-- protoc-gen-elixir
-- rabbitmq-server
-- plausible
-- tsung
-- pleroma
-- mobilizon
-- pinchflat
+GitHub: https://github.com/NixOS/nixpkgs/pull/574145
+base-commit: f14b19bbb7df21de44c76bf2afd4d600a8a361dc
