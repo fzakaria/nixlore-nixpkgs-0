@@ -1,27 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] safe-chain: init at 1.5.25
-Date: Wed, 14 Oct 2026 03:29:56 +0000
-Message-ID: <573150.rc4266470677@nixpkgs.nixlore.dev>
-In-Reply-To: <573150.patch.ef9a1669a189@nixpkgs.nixlore.dev>
-References: <573150@nixpkgs.nixlore.dev> <573150.patch.ef9a1669a189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: preserve and verify the signed Darwin bundle
+Date: Wed, 14 Oct 2026 03:33:16 +0000
+Message-ID: <573413.c6160276538@nixpkgs.nixlore.dev>
+In-Reply-To: <573413@nixpkgs.nixlore.dev>
+References: <573413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573150#discussion_r4266470677
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573413#issuecomment-6160276538
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/safe-chain/package.nix b/pkgs/by-name/sa/safe-chain/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    owner = "AikidoSec";
-> +    repo = finalAttrs.pname;
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-bWSNimc6DERPoHzS7Fr22R2eHhJyEWNo7a95a/qwLVE=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace "packages/safe-chain/package.json" --replace "\"version\": \"1.0.0\"" "\"version\": \"${finalAttrs.version}\""
+#573865
 
-Use `--replace-fail`.
+I tracked down the root cause: running the app during `versionCheck` causes macOS to attach the protected `com.apple.macl` xattr.
+
+Closing this in favor of that approach. Thanks for the inspiration.
