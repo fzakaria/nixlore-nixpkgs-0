@@ -1,263 +1,76 @@
 From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/36] rocmPackages.rdc: drop CXXFLAGS patch fixed upstream in therock-10.1
-Date: Wed, 14 Oct 2026 04:44:18 +0000
-Message-ID: <573885.patch.dad7aff0d382@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/36] rocmPackages.rpp: fix the 10.1.0 build for both backends
+Date: Wed, 14 Oct 2026 04:44:19 +0000
+Message-ID: <573885.patch.468b86aad0bc@nixpkgs.nixlore.dev>
 In-Reply-To: <573885@nixpkgs.nixlore.dev>
 References: <573885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/dad7aff0d38222ada7dd7252e81b85eb03cf2c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/468b86aad0bc336a774ee957342d683c6fe6fb85
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ROCm/rocm-systems#2423 was closed without merging, but therock-10.1
-fixes the same problem: projects/rdc/CMakeLists.txt now appends to
-CMAKE_CXX_FLAGS instead of overwriting it. fix-cmake-cxxflags.patch no
-longer applies. The libcap pkg-config patch (#2424) is still needed and
-applies with offsets.
+Two failures surfaced by building the full rocmPackages set at 10.1.0:
+
+- The new in-tree test (test_rpp_backend_macro) builds against the rpp
+  target, whose public header api/rppdefs.h includes <half.hpp>, but
+  HALF::half is linked PRIVATE, so the test cannot find it. Export it as
+  a PUBLIC dependency.
+
+- CPU backend only: with -fopenmp the clang driver adds
+  `<clang prefix>/../include` as a plain -I to locate omp.h. In the merged
+  rocm-toolchain that directory also holds the glibc headers, so stdlib.h
+  stops being a system header and clang 24 rejects mm_malloc.h's
+  redeclaration of posix_memalign ("missing exception specification
+  'noexcept(true)'" with glibc 2.44). Passing the same directory as
+  -isystem makes clang treat it as a system directory again. The HIP
+  backend compiles through hipcc, whose prefix has no libc headers.
 
 Assisted-by: Claude Code (Claude Opus 4.8, Claude Fable 5.1)
 ---
- pkgs/development/rocm-modules/rdc/default.nix |   2 -
- .../rocm-modules/rdc/fix-cmake-cxxflags.patch | 217 ------------------
- 2 files changed, 219 deletions(-)
- delete mode 100644 pkgs/development/rocm-modules/rdc/fix-cmake-cxxflags.patch
+ pkgs/development/rocm-modules/rpp/default.nix | 30 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/rdc/default.nix b/pkgs/development/rocm-modules/rdc/default.nix
-index a5f995bea9e3..2836a7d0070e 100644
---- a/pkgs/development/rocm-modules/rdc/default.nix
-+++ b/pkgs/development/rocm-modules/rdc/default.nix
-@@ -74,8 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
-   sourceRoot = "${finalAttrs.src.name}/projects/rdc";
- 
-   patches = [
--    # https://github.com/ROCm/rocm-systems/pull/2423
--    ./fix-cmake-cxxflags.patch
-     # https://github.com/ROCm/rocm-systems/pull/2424
-     ./fix-libcap-pkgconfig.patch
+diff --git a/pkgs/development/rocm-modules/rpp/default.nix b/pkgs/development/rocm-modules/rpp/default.nix
+index a2411c589994..b8ed7f5825ea 100644
+--- a/pkgs/development/rocm-modules/rpp/default.nix
++++ b/pkgs/development/rocm-modules/rpp/default.nix
+@@ -61,11 +61,31 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
    ];
-diff --git a/pkgs/development/rocm-modules/rdc/fix-cmake-cxxflags.patch b/pkgs/development/rocm-modules/rdc/fix-cmake-cxxflags.patch
-deleted file mode 100644
-index bf7f3dbb0eef..000000000000
---- a/pkgs/development/rocm-modules/rdc/fix-cmake-cxxflags.patch
-+++ /dev/null
-@@ -1,217 +0,0 @@
--From 92f25181dbf722cb749e445851580df4ea779299 Mon Sep 17 00:00:00 2001
--From: Luna Nova <git@lunnova.dev>
--Date: Sun, 21 Dec 2025 08:01:08 -0800
--Subject: [PATCH 1/2] fix(rdc): set CMAKE_CXX_FLAGS after project() to avoid
-- clobbering env
--
--CMAKE_CXX_FLAGS' initial value is set from $CXXFLAGS on project() call
--so the previous location ignored CXXFLAGS from env or CMake toolchain
--config.
--
--Ref: https://cmake.org/cmake/help/v4.2/variable/CMAKE_LANG_FLAGS_INIT.html
--Fixes: 874a7b438f ("CMAKE - Fix build types")
-----
-- CMakeLists.txt | 48 +++++++++++++++++++------------------
-- 1 file changed, 25 insertions(+), 23 deletions(-)
--
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 907c9fbff42..8b386c7be3d 100755
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -55,29 +55,6 @@ set_property(
--     PROPERTY STRINGS "Debug" "Release" "RelWithDebInfo" "MinSizeRel"
-- )
-- 
---# Set compile flags
---set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -m64 -msse -msse2")
---set(CMAKE_CXX_FLAGS_DEBUG
---    "${CMAKE_CXX_FLAGS_DEBUG} -O0 -ggdb -DDEBUG"
---    CACHE STRING
---    "Flags for Debug builds"
---)
---set(CMAKE_CXX_FLAGS_RELEASE
---    "${CMAKE_CXX_FLAGS_RELEASE} -O2 -s -DNDEBUG"
---    CACHE STRING
---    "Flags for Release builds"
---)
---set(CMAKE_CXX_FLAGS_RELWITHDEBINFO
---    "${CMAKE_CXX_FLAGS_RELWITHDEBINFO} -O2 -g -DNDEBUG"
---    CACHE STRING
---    "Flags for RelWithDebInfo builds"
---)
---set(CMAKE_CXX_FLAGS_MINSIZEREL
---    "${CMAKE_CXX_FLAGS_MINSIZEREL} -Os -DNDEBUG"
---    CACHE STRING
---    "Flags for MinSizeRel builds"
---)
---
-- set(CMAKE_MODULE_PATH
--     "${CMAKE_CURRENT_SOURCE_DIR}/cmake_modules/"
--     CACHE INTERNAL
--@@ -155,6 +132,31 @@ project(${RDC} VERSION "${VERSION_STRING}" HOMEPAGE_URL "https://github.com/Rade
-- # this must go after project()
-- include(GNUInstallDirs)
-- 
--+# NB: CMAKE_<LANG>_FLAGS are initialized from environment (CXXFLAGS et al.)
--+# during project(). Setting them before project() discards env and toolchain
--+# defaults. Cf. CMAKE_<LANG>_FLAGS_INIT for toolchain overrides.
--+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -m64 -msse -msse2")
--+set(CMAKE_CXX_FLAGS_DEBUG
--+    "${CMAKE_CXX_FLAGS_DEBUG} -O0 -ggdb -DDEBUG"
--+    CACHE STRING
--+    "Flags for Debug builds"
--+)
--+set(CMAKE_CXX_FLAGS_RELEASE
--+    "${CMAKE_CXX_FLAGS_RELEASE} -O2 -s -DNDEBUG"
--+    CACHE STRING
--+    "Flags for Release builds"
--+)
--+set(CMAKE_CXX_FLAGS_RELWITHDEBINFO
--+    "${CMAKE_CXX_FLAGS_RELWITHDEBINFO} -O2 -g -DNDEBUG"
--+    CACHE STRING
--+    "Flags for RelWithDebInfo builds"
--+)
--+set(CMAKE_CXX_FLAGS_MINSIZEREL
--+    "${CMAKE_CXX_FLAGS_MINSIZEREL} -Os -DNDEBUG"
--+    CACHE STRING
--+    "Flags for MinSizeRel builds"
--+)
--+
-- set(COMMON_DIR "${CMAKE_CURRENT_SOURCE_DIR}/common")
-- 
-- set(GRPC_ROOT_DEFAULT "/usr")
--
--From 0c8710c3570963b29c709b1cd1f78b15fd73a950 Mon Sep 17 00:00:00 2001
--From: Luna Nova <git@lunnova.dev>
--Date: Sun, 21 Dec 2025 08:13:04 -0800
--Subject: [PATCH 2/2] fix(rdc): don't reimplement CMake default build type flag
-- logic
--
--The previous approach was overly complicated and added nothing. CMake already defaults
--similar flags for each of the default supported build types.
--Additionally, the previous flags broke AArch64 as -m64 -msse are incompatible.
--It's not necessary to explicitly set this with modern toolchains.
--
--Fixes: 874a7b438f ("CMAKE - Fix build types")
--Fixes: bc7f01e992 ("Initial RDC commit")
-----
-- CMakeLists.txt               | 25 +---------------------
-- example/CMakeLists.txt       | 26 ++---------------------
-- tests/example/CMakeLists.txt | 24 +--------------------
-- 3 files changed, 4 insertions(+), 71 deletions(-)
--
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 8b386c7be3d..251fcddd653 100755
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -132,30 +132,7 @@ project(${RDC} VERSION "${VERSION_STRING}" HOMEPAGE_URL "https://github.com/Rade
-- # this must go after project()
-- include(GNUInstallDirs)
-- 
---# NB: CMAKE_<LANG>_FLAGS are initialized from environment (CXXFLAGS et al.)
---# during project(). Setting them before project() discards env and toolchain
---# defaults. Cf. CMAKE_<LANG>_FLAGS_INIT for toolchain overrides.
---set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -m64 -msse -msse2")
---set(CMAKE_CXX_FLAGS_DEBUG
---    "${CMAKE_CXX_FLAGS_DEBUG} -O0 -ggdb -DDEBUG"
---    CACHE STRING
---    "Flags for Debug builds"
---)
---set(CMAKE_CXX_FLAGS_RELEASE
---    "${CMAKE_CXX_FLAGS_RELEASE} -O2 -s -DNDEBUG"
---    CACHE STRING
---    "Flags for Release builds"
---)
---set(CMAKE_CXX_FLAGS_RELWITHDEBINFO
---    "${CMAKE_CXX_FLAGS_RELWITHDEBINFO} -O2 -g -DNDEBUG"
---    CACHE STRING
---    "Flags for RelWithDebInfo builds"
---)
---set(CMAKE_CXX_FLAGS_MINSIZEREL
---    "${CMAKE_CXX_FLAGS_MINSIZEREL} -Os -DNDEBUG"
---    CACHE STRING
---    "Flags for MinSizeRel builds"
---)
--+add_compile_options(-Wall -Wextra)
-- 
-- set(COMMON_DIR "${CMAKE_CURRENT_SOURCE_DIR}/common")
-- 
--diff --git a/example/CMakeLists.txt b/example/CMakeLists.txt
--index 378a2005818..7c51307ec38 100755
----- a/example/CMakeLists.txt
--+++ b/example/CMakeLists.txt
--@@ -31,30 +31,6 @@ cmake_minimum_required(VERSION 3.15)
-- option(CMAKE_VERBOSE_MAKEFILE "Enable verbose output" ON)
-- option(CMAKE_EXPORT_COMPILE_COMMANDS "Export compile commands for linters and autocompleters" ON)
-- 
---# Set compile flags
---set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -m64 -msse -msse2")
---set(CMAKE_CXX_FLAGS_DEBUG
---    "${CMAKE_CXX_FLAGS_DEBUG} -O0 -ggdb -DDEBUG"
---    CACHE STRING
---    "Flags for Debug builds"
---)
---# note: no '-s' here unlike other CMakeLists.txt
---set(CMAKE_CXX_FLAGS_RELEASE
---    "${CMAKE_CXX_FLAGS_RELEASE} -O2 -DNDEBUG"
---    CACHE STRING
---    "Flags for Release builds"
---)
---set(CMAKE_CXX_FLAGS_RELWITHDEBINFO
---    "${CMAKE_CXX_FLAGS_RELWITHDEBINFO} -O2 -g -DNDEBUG"
---    CACHE STRING
---    "Flags for RelWithDebInfo builds"
---)
---set(CMAKE_CXX_FLAGS_MINSIZEREL
---    "${CMAKE_CXX_FLAGS_MINSIZEREL} -Os -DNDEBUG"
---    CACHE STRING
---    "Flags for MinSizeRel builds"
---)
---
-- set(CMAKE_CXX_STANDARD 17 CACHE STRING "The C++ standard to use")
-- set(CMAKE_CXX_STANDARD_REQUIRED ON)
-- set(CMAKE_CXX_EXTENSIONS OFF)
--@@ -66,6 +42,8 @@ endif()
-- 
-- project(RDC_example)
-- 
--+add_compile_options(-Wall -Wextra)
--+
-- # provides cmake_print_variables(VAR)
-- include(CMakePrintHelpers)
-- 
--diff --git a/tests/example/CMakeLists.txt b/tests/example/CMakeLists.txt
--index d5614f387bd..13c2f3857a1 100755
----- a/tests/example/CMakeLists.txt
--+++ b/tests/example/CMakeLists.txt
--@@ -22,29 +22,7 @@ message("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&")
-- message("                       Cmake Example Lib                           ")
-- message("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&")
-- 
---# Set compile flags
---set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -m64 -msse -msse2")
---set(CMAKE_CXX_FLAGS_DEBUG
---    "${CMAKE_CXX_FLAGS_DEBUG} -O0 -ggdb -DDEBUG"
---    CACHE STRING
---    "Flags for Debug builds"
---)
---# note: no '-s' here unlike other CMakeLists.txt
---set(CMAKE_CXX_FLAGS_RELEASE
---    "${CMAKE_CXX_FLAGS_RELEASE} -O2 -DNDEBUG"
---    CACHE STRING
---    "Flags for Release builds"
---)
---set(CMAKE_CXX_FLAGS_RELWITHDEBINFO
---    "${CMAKE_CXX_FLAGS_RELWITHDEBINFO} -O2 -g -DNDEBUG"
---    CACHE STRING
---    "Flags for RelWithDebInfo builds"
---)
---set(CMAKE_CXX_FLAGS_MINSIZEREL
---    "${CMAKE_CXX_FLAGS_MINSIZEREL} -Os -DNDEBUG"
---    CACHE STRING
---    "Flags for MinSizeRel builds"
---)
--+add_compile_options(-Wall -Wextra)
-- 
-- # Required Defines first:
-- 
+ 
+-  postPatch = lib.optionalString (!useCPU) ''
+-    # Bad path
+-    substituteInPlace CMakeLists.txt \
+-      --replace "COMPILER_FOR_HIP \''${ROCM_PATH}/llvm/bin/clang++" "COMPILER_FOR_HIP ${clr}/bin/hipcc"
+-  '';
++  # With -fopenmp the clang driver adds `<clang prefix>/../include` as a plain -I
++  # to find omp.h. In the merged rocm-toolchain that directory also holds the
++  # glibc headers, so stdlib.h is no longer a system header and clang 24 rejects
++  # mm_malloc.h's redeclaration of posix_memalign ("missing exception
++  # specification 'noexcept(true)'", glibc >= 2.44). Listing the same directory
++  # as -isystem makes clang drop the -I and treat it as system again. Only the
++  # CPU backend compiles with the toolchain's clang++ directly; the HIP backend
++  # goes through hipcc, whose prefix does not contain libc headers.
++  env = lib.optionalAttrs useCPU {
++    CXXFLAGS = "-isystem ${stdenv.cc}/include";
++  };
++
++  postPatch =
++    # The public API header api/rppdefs.h includes <half.hpp>, but HALF::half is
++    # linked PRIVATE, so targets built against rpp (the in-tree
++    # test_rpp_backend_macro) cannot find it. Export it as a PUBLIC dependency.
++    ''
++      sed -i 's|^\(set_target_properties(''${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)\)$|target_link_libraries(''${PROJECT_NAME} PUBLIC HALF::half)\n\1|' CMakeLists.txt
++      grep -q 'PUBLIC HALF::half' CMakeLists.txt
++    ''
++    + lib.optionalString (!useCPU) ''
++      # Bad path
++      substituteInPlace CMakeLists.txt \
++        --replace "COMPILER_FOR_HIP \''${ROCM_PATH}/llvm/bin/clang++" "COMPILER_FOR_HIP ${clr}/bin/hipcc"
++    '';
+ 
+   postBuild = lib.optionalString buildDocs ''
+     python3 -m sphinx -T -E -b html -d _build/doctrees -D language=en ../docs _build/html
