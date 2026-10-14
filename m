@@ -1,12 +1,12 @@
 From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoneminder: security issues =< 1.38.4
-Date: Wed, 14 Oct 2026 19:07:51 +0000
-Message-ID: <568129.c6176170444@nixpkgs.nixlore.dev>
-In-Reply-To: <568129@nixpkgs.nixlore.dev>
-References: <568129@nixpkgs.nixlore.dev>
+Subject: Re: ZoneMinder 1.37.x Path Traversal via files view
+Date: Wed, 14 Oct 2026 19:08:50 +0000
+Message-ID: <568128.c6176189060@nixpkgs.nixlore.dev>
+In-Reply-To: <568128@nixpkgs.nixlore.dev>
+References: <568128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568129#issuecomment-6176170444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568128#issuecomment-6176189060
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
