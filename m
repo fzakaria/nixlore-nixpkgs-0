@@ -1,15 +1,21 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] garage: use system-libs instead of bundled-libs
-Date: Wed, 14 Oct 2026 22:10:51 +0000
-Message-ID: <574068.merged.1792015851@nixpkgs.nixlore.dev>
-In-Reply-To: <574068@nixpkgs.nixlore.dev>
-References: <574068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dislocker: 0.7.3-unstable-2025-09-07 -> 0.7.3-unstable-2026-08-31
+Date: Wed, 14 Oct 2026 22:12:35 +0000
+Message-ID: <574132.r5525422915@nixpkgs.nixlore.dev>
+In-Reply-To: <574132@nixpkgs.nixlore.dev>
+References: <574132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574068
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574132#pullrequestreview-5525422915
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a0f0cb1aefe949d31228da7fa1cbe91b830f06b6.
+Approved.
+
+Update looks good to me, can't test it because I lack a Bitlocker partition.
+
+Please consider moving the passthru.updateScript addition to a separate commit next time.
+
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
