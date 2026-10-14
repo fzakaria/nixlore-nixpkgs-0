@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 157.0.1-1 -> 158.0-1
-Date: Wed, 14 Oct 2026 12:06:15 +0000
-Message-ID: <573985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pkgConfigCheckHook: init
+Date: Wed, 14 Oct 2026 12:06:16 +0000
+Message-ID: <573917.rc4270512589@nixpkgs.nixlore.dev>
+In-Reply-To: <573917.patch.efbb5cc99ed0@nixpkgs.nixlore.dev>
+References: <573917@nixpkgs.nixlore.dev> <573917.patch.efbb5cc99ed0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573985
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573917#discussion_r4270512589
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #573941.
+> diff --git a/pkgs/by-name/pk/pkgConfigCheckHook/package.nix b/pkgs/by-name/pk/pkgConfigCheckHook/package.nix
+> @@ -0,0 +1,15 @@
+> [...]
+> +
+> +makeSetupHook {
+> +  name = "pkg-config-check-hook";
+> +
+> +  propagatedNativeBuildInputs = [ pkg-config ];
+> +
+> +  substitutions = {
+> +    pkgconfig = lib.getExe pkg-config;
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/573985
-base-commit: 5b00df4a0973895c8023f2b0227c7942c963d065
+should this come from buildPackages?
