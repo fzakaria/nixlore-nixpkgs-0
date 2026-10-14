@@ -1,22 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored copies of system libraries in Rust crates
-Date: Wed, 14 Oct 2026 21:19:45 +0000
-Message-ID: <570943.c6178744974@nixpkgs.nixlore.dev>
-In-Reply-To: <570943@nixpkgs.nixlore.dev>
-References: <570943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] datadiff: init at 0.4.1
+Date: Wed, 14 Oct 2026 21:35:38 +0000
+Message-ID: <570960.c6179020177@nixpkgs.nixlore.dev>
+In-Reply-To: <570960@nixpkgs.nixlore.dev>
+References: <570960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570943#issuecomment-6178744974
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570960#issuecomment-6179020177
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: After these issues were created I added more forcing variables for jemalloc and libssh2. jemalloc is the weird one out as it is fixed with
-```nix
-{
-  # ...
-  buildInputs = [ rust-jemalloc-sys ];
-  # ...
-}
-```
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7758
