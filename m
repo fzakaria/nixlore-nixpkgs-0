@@ -1,22 +1,15 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flarum_2: init at 2.0.0
-Date: Wed, 14 Oct 2026 07:34:50 +0000
-Message-ID: <573541.rc4267995122@nixpkgs.nixlore.dev>
-In-Reply-To: <573541.rc4257475830@nixpkgs.nixlore.dev>
-References: <573541@nixpkgs.nixlore.dev> <573541.rc4257475830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uosc: fix license
+Date: Wed, 14 Oct 2026 07:42:00 +0000
+Message-ID: <573261.merged.1791963720@nixpkgs.nixlore.dev>
+In-Reply-To: <573261@nixpkgs.nixlore.dev>
+References: <573261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573541#discussion_r4267995122
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573261
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -876,6 +876,7 @@ mapAliases {
->    fishy = throw "'fishy' has been removed because it was unmaintained upstream"; # Added 2026-08-18
->    fit-trackee = throw "'fit-trackee' has been renamed to/replaced by 'fittrackee'"; # Converted to throw 2025-10-27
->    fixup_yarn_lock = throw "`fixup_yarn_lock` has been removed, please use `fixup-yarn-lock` instead."; # Added 2026-04-25
-> +  flarum = throw "'flarum' has been split into 'flarum_1' and 'flarum_2'. Upgrading from 1.x to 2.x migrates the database irreversibly, so pick one explicitly, e.g. 'services.flarum.package = pkgs.flarum_1;'."; # Added 2026-10-13
-
-Good point, made it a `warnAlias` to `flarum_1`.
+Merged into master as ea3028bb47e21fa101852c18b8678b6910b4877d.
