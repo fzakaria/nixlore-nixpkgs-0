@@ -1,39 +1,46 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginxStable: 1.30.5 -> 1.30.6
-Date: Wed, 14 Oct 2026 15:28:50 +0000
-Message-ID: <574037.patch.36ff115a1542@nixpkgs.nixlore.dev>
-In-Reply-To: <574037@nixpkgs.nixlore.dev>
-References: <574037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reflect-cpp: init at 0.25.0
+Date: Wed, 14 Oct 2026 15:29:42 +0000
+Message-ID: <573887.c6171958086@nixpkgs.nixlore.dev>
+In-Reply-To: <573887@nixpkgs.nixlore.dev>
+References: <573887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574037/commits/36ff115a154246ebbc25c6bc417dbef9c8e4d788
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573887#issuecomment-6171958086
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nginx.org/en/CHANGES-1.30
+## :white_check_mark: `nixpkgs-review` result
 
-fixes
-- CVE-2026-15176
-- CVE-2026-93479
-- CVE-2026-95101
-- CVE-2026-97629
-- CVE-2026-97205
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573887`
+Commit: [`46987eea57a6c84ed2e5f9ca80e28e9a5e37314d`](https://github.com/NixOS/nixpkgs/commit/46987eea57a6c84ed2e5f9ca80e28e9a5e37314d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46987eea57a6c84ed2e5f9ca80e28e9a5e37314d..pull/573887/head))
+Merge: [`ebf1ef2ddca4e7c1461374e9047ee181c9fbc085`](https://github.com/NixOS/nixpkgs/commit/ebf1ef2ddca4e7c1461374e9047ee181c9fbc085)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/38588684857/attempts/1
+
 ---
- pkgs/servers/http/nginx/stable.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
-index 389192e96cd3..72e2e43222ad 100644
---- a/pkgs/servers/http/nginx/stable.nix
-+++ b/pkgs/servers/http/nginx/stable.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.30.5";
--  hash = "sha256-bCBWWqIyXLgiFq6AT0pP8YdReQFHWaOBxC3cjhHEkG0=";
-+  version = "1.30.6";
-+  hash = "sha256-PPRvXtdQTUYBJYZre+qZ+zV/MdiH4uY7NVAzEOm4tsg=";
- }
+- reflect-cpp
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- reflect-cpp
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- reflect-cpp
