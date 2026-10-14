@@ -1,74 +1,82 @@
-From: "glyph" <mail@apophenic.net>
+From: "skyeenfys" <skyeenfys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/56] fluxer-app-proxy, fluxer-gateway: wrapper script to set env vars
+Subject: aha: Network Interfaces - Info Center - Not Pre-Installed
 Date: Wed, 14 Oct 2026 17:10:48 +0000
-Message-ID: <574069.patch.63276dba31f1@nixpkgs.nixlore.dev>
-In-Reply-To: <574069@nixpkgs.nixlore.dev>
-References: <574069@nixpkgs.nixlore.dev>
+Message-ID: <574070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/63276dba31f1a1c8e9a2d97ffcafd5361c42f6cc
-X-GitHub-Login: strangeglyph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574070
+X-GitHub-Login: skyeenfys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/fluxer/app-proxy.nix |  8 ++++++--
- pkgs/servers/web-apps/fluxer/gateway.nix   | 13 +++++++++----
- 2 files changed, 15 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/servers/web-apps/fluxer/app-proxy.nix b/pkgs/servers/web-apps/fluxer/app-proxy.nix
-index 84a734855921..b86dcaacd794 100644
---- a/pkgs/servers/web-apps/fluxer/app-proxy.nix
-+++ b/pkgs/servers/web-apps/fluxer/app-proxy.nix
-@@ -135,6 +135,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   postInstall = ''
-     mkdir -p $out/share/fluxer-app-proxy
-     cp -r fluxer_app/dist/* $out/share/fluxer-app-proxy
-+
-+    mv $out/share/fluxer_app_proxy $out/share/fluxer_app_proxy-unwrapped
-+    makeWrapper \
-+      $out/share/fluxer_app_proxy-unwrapped \
-+      $out/share/fluxer_app_proxy \
-+      --set-default FLUXER_STATIC_DIR $out/share/fluxer-app-proxy
-   '';
- 
-   meta = {
-@@ -147,8 +153,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ];
-     homepage = "https://github.com/fluxerapp/fluxer";
-     maintainers = [ lib.maintainers.strangeglyph ];
--    # Execution note:
--    # set FLUXER_STATIC_DIR=$out/share/fluxer-app-proxy
-     mainProgram = "fluxer_app_proxy";
-   };
- })
-diff --git a/pkgs/servers/web-apps/fluxer/gateway.nix b/pkgs/servers/web-apps/fluxer/gateway.nix
-index f35128e4dcbc..3eb2a88281e8 100644
---- a/pkgs/servers/web-apps/fluxer/gateway.nix
-+++ b/pkgs/servers/web-apps/fluxer/gateway.nix
-@@ -119,15 +119,20 @@ beamPackages.rebar3Relx {
-       cp ${zstdStatic.out}/lib/libzstd.a _checkouts/ezstd/_build/deps/zstd/lib
-     '';
- 
-+  postInstall = ''
-+    mv $out/fluxer_gateway $out/fluxer_gateway-unwrapped
-+    makeWrapper \
-+      $out/fluxer_gateway-unwrapped \
-+      $out/fluxer_gateway \
-+      --set-default RELX_OUT_FILE_PATH '$(mktemp -d)' \
-+      --set-default FLUXER_ERLANG_NODE_NAME fluxer-gateway@127.0.0.1
-+  '';
-+
-   meta = {
-     description = "Realtime gateway for Fluxer, a free and open source instant messaging and VoIP chat app";
-     license = lib.licenses.agpl3Plus;
-     homepage = "https://github.com/fluxerapp/fluxer";
-     maintainers = [ lib.maintainers.strangeglyph ];
--    # Execution notes:
--    # The following env vars are required for the program to start with a non-arcane error:
--    # - RELX_OUT_FILE_PATH, some writeable directory
--    # - FLUXER_ERLANG_NODE_NAME, name@fqdn or name@ip
-     mainProgram = "fluxer_gateway";
-   };
- }
+- Stable (26.05)
+
+### Describe the bug
+
+Within the 'Info Center' when navigating to the 'Network Interfaces' panel it states it 'Could Not Load Page Content' as 'The aha tool is required to display this page, but could not be found'.
+
+### Steps to reproduce
+
+1. Boot into a fresh installation of Stable NixOS (26.05)
+2. Navigate to 'Info Center' application
+3. Navigate to 'Network Interfaces' panel
+4. Observe 'Could Not Load Page Content'
+
+### Minimal reproducer
+```nix
+
+```
+### Expected behaviour
+
+The aha tool assuredly would be prompted to load the page as expected however due to my newness I am unable to confirm the expected behavior.
+
+### Screenshots
+
+https://github.com/user-attachments/assets/ab655864-1b2d-4f90-bcc2-f37606a92fe8
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+this path will be fetched (18.7 KiB download, 59.9 KiB unpacked):
+  /nix/store/l325vp92jbs1xz51vrniwq02m6wdnbyi-stdenv-linux
+copying path '/nix/store/l325vp92jbs1xz51vrniwq02m6wdnbyi-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.56, NixOS, 26.05 (Yarara), 26.05.11767.7993f34ee47e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"nixos-26.05"`
+ - nixpkgs: `/nix/store/gfivvf7ps9041ykvalv314p8g3414vcl-nixos-26.05/nixos`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/574070
