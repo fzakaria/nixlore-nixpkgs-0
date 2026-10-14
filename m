@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fcitx5-with-addons: avoid empty path segment in `LD_LIBRARY_PATH`
-Date: Tue, 13 Oct 2026 14:04:41 +0000
-Message-ID: <547495.c6147370724@nixpkgs.nixlore.dev>
-In-Reply-To: <547495@nixpkgs.nixlore.dev>
-References: <547495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] windsend: 1.7.1 -> 1.7.4
+Date: Wed, 14 Oct 2026 12:00:34 +0000
+Message-ID: <547308.c6167843763@nixpkgs.nixlore.dev>
+In-Reply-To: <547308@nixpkgs.nixlore.dev>
+References: <547308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547495#issuecomment-6147370724
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547308#issuecomment-6167843763
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/security-advisory-makebinarywrapper-empty-path-segments-enable-current-directory-hijacking/80546/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547308`
+Commit: `618d0dffc1ebe0f6c519a12cee4b9655bd32596d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- kelivo
+- kelivo.debug
+- kelivo.pubcache
+- windsend
+- windsend.debug
+- windsend.pubcache
