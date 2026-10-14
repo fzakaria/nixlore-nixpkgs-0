@@ -1,132 +1,139 @@
 From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/36] rocmPackages.rocwmma: rocm_smi -> amd_smi, system googletest
-Date: Wed, 14 Oct 2026 04:44:03 +0000
-Message-ID: <573885.patch.24b423c0038b@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/36] rocmPackages.rocmlir: track rocmlirTriton for therock-10.1
+Date: Wed, 14 Oct 2026 04:44:04 +0000
+Message-ID: <573885.patch.7ed4a8406ba8@nixpkgs.nixlore.dev>
 In-Reply-To: <573885@nixpkgs.nixlore.dev>
 References: <573885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/24b423c0038b2d081586cd6bb2eb849e36f4733a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/7ed4a8406ba83854cf2fc333299406a6afee5e99
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ROCm 10 rocWMMA's benchmark tests find_package(amd_smi) (was rocm_smi) and
-replaced the hardcoded FetchContent(googletest) with a
-ROCWMMA_USE_SYSTEM_GOOGLETEST option. Switch to amdsmi, enable the
-system-gtest option, and drop the obsolete 0000-dont-fetch-googletest.patch.
+ROCm 10.1's AMDMIGraphX (rocm-10.1) moved its rocMLIR pin to a new upstream
+repo: requirements.txt pins ROCm/rocmlirTriton@release/rocm-rel-10.1. It
+has no ROCm 10.x tag, so track the branch-head commit directly, as the old
+ROCm/rocMLIR pin did.
+
+Build fixes for the new source:
+- pybind11 for the Rock Python bindings' find_package(pybind11).
+- LLVM_TARGETS_TO_BUILD: append the native target unconditionally. Triton's
+  librockcompiler_deps.cmake bundles host codegen (LLVMX86AsmParser/CodeGen/
+  Desc/Disassembler/Info) into the librockCompiler fat archive, which failed
+  to link with AMDGPU-only.
+- MLIR_INCLUDE_TESTS=false: the check-rocmlir lit suite DEPENDS on
+  ci-performance-scripts, a target only created when MLIR_ENABLE_ROCM_RUNNER
+  is on (off for the rock-compiler build), so Generate failed.
+- preConfigure: give the build a writable HOME and TRITON_CACHE_PATH. Triton's
+  build_helpers.py symlinks the in-tree LLVM into $HOME/.triton at configure
+  time, which failed against the read-only /homeless-shelter.
+- postPatch: patchShebangs the whole external/llvm-project/mlir subtree and
+  drop the BufferDependencyAnalysis.cpp enum-class fix (file no longer ships).
 
 Assisted-by: Claude Code (Claude Opus 4.8, Claude Fable 5.1)
 ---
- .../rocwmma/0000-dont-fetch-googletest.patch  | 35 -------------------
- .../rocm-modules/rocwmma/default.nix          | 19 +++++-----
- 2 files changed, 10 insertions(+), 44 deletions(-)
- delete mode 100644 pkgs/development/rocm-modules/rocwmma/0000-dont-fetch-googletest.patch
+ .../rocm-modules/rocmlir/default.nix          | 49 ++++++++++++++-----
+ 1 file changed, 37 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/rocwmma/0000-dont-fetch-googletest.patch b/pkgs/development/rocm-modules/rocwmma/0000-dont-fetch-googletest.patch
-deleted file mode 100644
-index fa47a3c42249..000000000000
---- a/pkgs/development/rocm-modules/rocwmma/0000-dont-fetch-googletest.patch
-+++ /dev/null
-@@ -1,35 +0,0 @@
--diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
--index 0d00883..86ce282 100644
----- a/test/CMakeLists.txt
--+++ b/test/CMakeLists.txt
--@@ -30,30 +30,6 @@ cmake_dependent_option( ROCWMMA_BUILD_VALIDATION_TESTS "Build validation tests"
-- cmake_dependent_option( ROCWMMA_BUILD_BENCHMARK_TESTS "Build benchmarking tests" OFF "ROCWMMA_BUILD_TESTS" OFF )
-- cmake_dependent_option( ROCWMMA_BUILD_EXTENDED_TESTS "Build extended test parameter coverage" OFF "ROCWMMA_BUILD_TESTS" OFF )
-- 
---# Test/benchmark requires additional dependencies
---include( FetchContent )
---
---FetchContent_Declare(
---  googletest
---  GIT_REPOSITORY https://github.com/google/googletest.git
---  GIT_TAG release-1.12.1
---)
---FetchContent_GetProperties(googletest)
---if(NOT googletest_POPULATED)
---
---  # Fetch the content using default details
---  FetchContent_Populate(googletest)
---  # Save the shared libs setting, then force to static libs
---  set(BUILD_SHARED_LIBS_OLD ${BUILD_SHARED_LIBS})
---  set(BUILD_SHARED_LIBS OFF CACHE INTERNAL "Build SHARED libraries" FORCE)
---  
---  # Add gtest targets as static libs
---  add_subdirectory(${googletest_SOURCE_DIR} ${googletest_BINARY_DIR})
---  
---  # Restore shared libs setting
---  set(BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS_OLD} CACHE INTERNAL "Build SHARED libraries" FORCE)
---endif()
---
-- set(ROCWMMA_TEST_INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR})
-- set(ROCWMMA_COMMON_TEST_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/hip_device.cpp
--                                 ${CMAKE_CURRENT_SOURCE_DIR}/rocwmma_gtest_main.cpp)
-diff --git a/pkgs/development/rocm-modules/rocwmma/default.nix b/pkgs/development/rocm-modules/rocwmma/default.nix
-index 454cced2a0fd..dbcf9e10af68 100644
---- a/pkgs/development/rocm-modules/rocwmma/default.nix
-+++ b/pkgs/development/rocm-modules/rocwmma/default.nix
-@@ -5,7 +5,7 @@
-   rocmUpdateScript,
-   cmake,
-   rocm-cmake,
--  rocm-smi,
-+  amdsmi,
-   clr,
-   openmp,
-   gtest,
-@@ -19,7 +19,7 @@
- 
+diff --git a/pkgs/development/rocm-modules/rocmlir/default.nix b/pkgs/development/rocm-modules/rocmlir/default.nix
+index 5881ec120eaf..fd183b357e48 100644
+--- a/pkgs/development/rocm-modules/rocmlir/default.nix
++++ b/pkgs/development/rocm-modules/rocmlir/default.nix
+@@ -42,7 +42,7 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocwmma";
+   pname = "rocmlir${suffix}";
 -  version = "7.2.4";
 +  version = "10.1.0";
  
    outputs = [
      "out"
-@@ -37,19 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -53,9 +53,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "rocm-libraries";
+-    repo = "rocMLIR";
 -    tag = "rocm-${finalAttrs.version}";
-+    tag = "therock-${lib.versions.majorMinor finalAttrs.version}";
-     sparseCheckout = [
-       "projects/rocwmma"
-       "shared"
-     ];
--    hash = "sha256-eoF8a7zknpgvDOSDzolOrdtszUJ5tC7Ur2sRShiQEO0=";
-+    hash = "sha256-RvhZH4VVJLpj9ThF3MuvUPsAC7Y4BBTdIAReq7NyX3A=";
+-    hash = "sha256-1qADqYI5pilXHr/vrS9SvgmTW6KUWXNpG1G+brwD/HI=";
++    # ROCm 10.1's AMDMIGraphX requirements.txt pins
++    # `ROCm/rocmlirTriton@release/rocm-rel-10.1` (-DBUILD_FAT_LIBROCKCOMPILER=On
++    # -DLLVM_INCLUDE_TESTS=Off ...), which replaces the old ROCm/rocMLIR repo. It
++    # has no ROCm 10.x tag, so track that branch's head commit; `version` above
++    # is the ROCm-set version. passthru.updateScript (page = "tags") cannot bump
++    # this until rocmlirTriton publishes a rocm-10.x tag.
++    repo = "rocmlirTriton";
++    rev = "f347064fea12aa0ab325e1244b65766652a2530c";
++    hash = "sha256-w/eGFiXDfmY9Yog+U037mIG7wEQ9nD/m8z/2sErSuE8=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocwmma";
  
--  patches = lib.optionals (buildTests || buildBenchmarks) [
--    ./0000-dont-fetch-googletest.patch
--  ];
--
    nativeBuildInputs = [
-     cmake
+@@ -64,6 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
      rocm-cmake
-@@ -60,7 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
-     openmp
-   ]
-   ++ lib.optionals (buildTests || buildBenchmarks) [
--    rocm-smi
-+    # rocWMMA's benchmark tests do find_package(amd_smi)
-+    amdsmi
-     gtest
-     rocblas
+     python3Packages.python
+     python3Packages.tomli
++    # mlir/lib/Dialect/Rock/utility/Bindings/CMakeLists.txt does find_package(pybind11);
++    # without this the (buildRockCompiler) configure fails.
++    python3Packages.pybind11
    ];
-@@ -74,6 +71,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
+ 
+   buildInputs = [
+@@ -81,9 +90,12 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
+-    (lib.cmakeFeature "LLVM_TARGETS_TO_BUILD" "AMDGPU${
+-      lib.optionalString (!buildRockCompiler) ";${llvmNativeTarget}"
+-    }")
++    # The rock-compiler build must build the native (host) target too, not only
++    # AMDGPU: rocmlirTriton's librockcompiler_deps.cmake bundles the host codegen
++    # members (LLVMX86AsmParser/CodeGen/Desc/Disassembler/Info; Triton does host
++    # JIT) into the librockCompiler fat archive, so with LLVM_TARGETS_TO_BUILD=AMDGPU
++    # only the archive step fails with `No rule to make target '.../LLVMX86AsmParser'`.
++    (lib.cmakeFeature "LLVM_TARGETS_TO_BUILD" "AMDGPU;${llvmNativeTarget}")
+     (lib.cmakeFeature "LLVM_USE_LINKER" "lld")
+     (lib.cmakeFeature "LLVM_ENABLE_ZSTD" "FORCE_ON")
+     (lib.cmakeFeature "LLVM_ENABLE_ZLIB" "FORCE_ON")
+@@ -100,6 +112,14 @@ stdenv.mkDerivation (finalAttrs: {
    ]
-+  ++ lib.optionals (buildTests || buildBenchmarks) [
-+    # Use nixpkgs gtest instead of the upstream FetchContent googletest download
-+    "-DROCWMMA_USE_SYSTEM_GOOGLETEST=ON"
-+  ]
-   ++ lib.optionals (gpuTargets != [ ]) [
-     "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
+   ++ lib.optionals buildRockCompiler [
+     (lib.cmakeBool "LLVM_INCLUDE_TESTS" false)
++    # mlir/test declares the `check-rocmlir` lit suite with a DEPENDS on
++    # `ci-performance-scripts`, a target only created by mlir/utils/performance,
++    # which is gated behind MLIR_ENABLE_ROCM_RUNNER (= !buildRockCompiler, i.e. OFF
++    # here). With MLIR tests left ON, CMake's Generate step fails with `The
++    # dependency target "ci-performance-scripts" ... does not exist`. The
++    # rock-compiler build only needs librockCompiler, so turn MLIR tests off
++    # (LLVM_INCLUDE_TESTS above governs a different variable).
++    (lib.cmakeBool "MLIR_INCLUDE_TESTS" false)
    ]
+   ++ lib.optionals (!buildRockCompiler) [
+     (lib.cmakeFeature "ROCM_TEST_CHIPSET" "gfx900")
+@@ -107,16 +127,21 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     patchShebangs mlir
+-    patchShebangs external/llvm-project/mlir/lib/Dialect/GPU/AmdDeviceLibsIncGen.py
+-
+-    # Fixes mlir/lib/Analysis/BufferDependencyAnalysis.cpp:41:19: error: redefinition of 'read'
+-    substituteInPlace mlir/lib/Analysis/BufferDependencyAnalysis.cpp \
+-      --replace-fail "enum EffectType { read, write, unknown };" "enum class EffectType { read, write, unknown };"
++    patchShebangs external/llvm-project/mlir
+ 
+     substituteInPlace mlir/utils/performance/common/CMakeLists.txt \
+       --replace-fail " PATHS /opt/rocm" ""
+   '';
+ 
++  # The source bundles Triton, whose external/triton/python/build_helpers.py
++  # symlinks the pinned in-tree LLVM into $TRITON_CACHE_PATH (= $HOME/.triton) at
++  # configure time. The sandbox HOME is the read-only /homeless-shelter, so give
++  # the build a writable HOME (and point TRITON_CACHE_PATH at it explicitly).
++  preConfigure = ''
++    export HOME="$(mktemp -d)"
++    export TRITON_CACHE_PATH="$HOME/.triton"
++  '';
++
+   dontBuild = true;
+   doCheck = true;
+ 
