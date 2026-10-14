@@ -1,45 +1,49 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 79/82] sentry-cli: update for building with Swift Build
-Date: Wed, 14 Oct 2026 12:58:25 +0000
-Message-ID: <574002.patch.fe9b4589e9dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 80/82] swiftPackages.swiftly: add swiftpmDepsUpdater to update-script
+Date: Wed, 14 Oct 2026 12:58:26 +0000
+Message-ID: <574002.patch.401ce8a8c613@nixpkgs.nixlore.dev>
 In-Reply-To: <574002@nixpkgs.nixlore.dev>
 References: <574002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/fe9b4589e9dc807daca057081a4acfb4fdb44670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/401ce8a8c613d661a74b6119164cd9c88617aa6a
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/sentry-cli/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ .../compilers/swift/by-name/sw/swiftly/package.nix         | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/se/sentry-cli/package.nix b/pkgs/by-name/se/sentry-cli/package.nix
-index 272a19a37941..ce923a9aafa6 100644
---- a/pkgs/by-name/se/sentry-cli/package.nix
-+++ b/pkgs/by-name/se/sentry-cli/package.nix
-@@ -32,9 +32,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftly/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftly/package.nix
+index 4afebbb30b05..641701129e2c 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swiftly/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swiftly/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  _experimental-update-script-combinators,
+   fetchFromGitHub,
+   fetchSwiftPMDeps,
+   gitUpdater,
+@@ -8,6 +9,7 @@
+   stdenv,
+   swift,
+   swiftpm,
++  swiftpmDepsUpdater,
+   zlib,
+ }:
  
-   postPatch =
-+    # Swift propagates the 27.0 SDK, which requires a newer deployment target.
-+    # SwiftPM uses Swift Build, which uses a different folder hierarchy for its build artifacts and naming convention
-+    # for compiled object files.
-+    ''
-+      substituteInPlace apple-catalog-parsing/build.rs \
-+        --replace-fail 'apple-macosx10.12' 'apple-macosx${stdenv.hostPlatform.darwinMinVersion}' \
-+        --replace-fail 'swift-scratch/release' 'swift-scratch/out' \
-+        --replace-fail 'AssetCatalogParser.build' 'Intermediates.noindex/AssetCatalogParser.build/Release/AssetCatalogParser-t.build/Objects-normal/${stdenv.hostPlatform.swift.arch}' \
-+        --replace-fail 'ObjcSupport.build' 'Intermediates.noindex/AssetCatalogParser.build/Release/ObjcSupport-t.build/Objects-normal/${stdenv.hostPlatform.swift.arch}' \
-+        --replace-fail '.m.o' '.o' \
-+        --replace-fail '.swift.o' '.o'
-+    ''
-     # The version of libgit2-sys used by sentry-cli doesn’t support the version of libgit2 packaged in Nixpkgs,
-     # but it works, so use it anyway. This can be dropped once sentry-cli updates its dependencies.
--    ''
-+    + ''
-       substituteInPlace ../sentry-*-vendor/source-registry-0/libgit2-sys-*/build.rs \
-         --replace-fail '"1.7.2".."1.8.0"' '"1.7.2"..="${lib.getVersion libgit2}"'
-     '';
+@@ -46,7 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   __structuredAttrs = true;
+ 
+-  passthru.updateScript = gitUpdater { };
++  passthru.updateScript = _experimental-update-script-combinators.sequence [
++    (gitUpdater { })
++    (swiftpmDepsUpdater { })
++  ];
+ 
+   meta = {
+     description = "Swift toolchain installer and manager";
