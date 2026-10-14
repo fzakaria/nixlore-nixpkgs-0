@@ -1,63 +1,139 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dxvk: ask for the `win32` threading model via `threads`
-Date: Wed, 14 Oct 2026 12:22:33 +0000
-Message-ID: <573992.patch.cfd90372cb72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gccNGPackages: install static archives of the runtime libraries
+Date: Wed, 14 Oct 2026 12:22:34 +0000
+Message-ID: <573992.patch.16f8aff37e3c@nixpkgs.nixlore.dev>
 In-Reply-To: <573992@nixpkgs.nixlore.dev>
 References: <573992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573992/commits/cfd90372cb72bd04eaf360955db6b3ab225fedb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573992/commits/16f8aff37e3c415d9978257121a1c8fa8624bd5d
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rather than overriding the monolithic `gcc` with `threadsCross`, set the
-package set's `threads` to `null` in an overlay. Both compilers take
-their threading library from there, so this keeps working if MinGW
-moves to `gccNGPackages`, where `cc` takes no `threadsCross` argument.
+stdenv passes `--disable-static` unless told otherwise, so libstdc++,
+libatomic, libssp, libquadmath, libgfortran, libgomp and libsanitizer
+were shipped without their `.a` files. The monolithic `gcc` sets
+`dontDisableStatic` and installs both; do the same.
 
-The compiler itself is unchanged. The wrapper no longer propagates
-`mcfgthreads`, which the old override left in place though the compiler
-did not use it.
+Without them `-static-libstdc++` quietly links the shared library
+instead. On MinGW that leaves DLLs such as dxvk's depending on
+`libstdc++-6.dll`.
+
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/dx/dxvk/package.nix | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ .../development/compilers/gcc/ng/common/libatomic/default.nix | 4 ++++
+ .../compilers/gcc/ng/common/libgfortran/default.nix           | 4 ++++
+ pkgs/development/compilers/gcc/ng/common/libgomp/default.nix  | 4 ++++
+ .../compilers/gcc/ng/common/libquadmath/default.nix           | 4 ++++
+ .../compilers/gcc/ng/common/libsanitizer/default.nix          | 4 ++++
+ pkgs/development/compilers/gcc/ng/common/libssp/default.nix   | 4 ++++
+ .../development/compilers/gcc/ng/common/libstdcxx/default.nix | 4 ++++
+ 7 files changed, 28 insertions(+)
 
-diff --git a/pkgs/by-name/dx/dxvk/package.nix b/pkgs/by-name/dx/dxvk/package.nix
-index 4232507ea252..b795fcd8a745 100644
---- a/pkgs/by-name/dx/dxvk/package.nix
-+++ b/pkgs/by-name/dx/dxvk/package.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   stdenvNoCC,
--  overrideCC,
-   pkgsCross,
-   bash,
- }:
-@@ -9,18 +8,13 @@
- stdenvNoCC.mkDerivation (
-   finalAttrs:
-   let
--    useWin32ThreadModel =
--      stdenv:
--      overrideCC stdenv (
--        stdenv.cc.override (old: {
--          cc = old.cc.override {
--            threadsCross = null;
--          };
--        })
--      );
-+    # No threading library apart from the libc, which on MinGW means the
-+    # `win32` model. The compiler is built for the package set it targets, so
-+    # this has to be an overlay rather than an override of one package.
-+    useWin32ThreadModel = pkgs: (pkgs.appendOverlays [ (final: prev: { threads = null; }) ]).stdenv;
+diff --git a/pkgs/development/compilers/gcc/ng/common/libatomic/default.nix b/pkgs/development/compilers/gcc/ng/common/libatomic/default.nix
+index 1bfcd1b18fc7..810d2155bd3c 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libatomic/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libatomic/default.nix
+@@ -85,6 +85,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "host"
+   ];
  
--    mingw32Stdenv = useWin32ThreadModel pkgsCross.mingw32.stdenv;
--    mingwW64Stdenv = useWin32ThreadModel pkgsCross.mingwW64.stdenv;
-+    mingw32Stdenv = useWin32ThreadModel pkgsCross.mingw32;
-+    mingwW64Stdenv = useWin32ThreadModel pkgsCross.mingwW64;
++  # Install the static archives as well: `-static-libstdc++`, `-static` and
++  # friends need them, and quietly link the shared libraries without them.
++  dontDisableStatic = true;
++
+   configureFlags = [
+     "--disable-dependency-tracking"
+     "cross_compiling=true"
+diff --git a/pkgs/development/compilers/gcc/ng/common/libgfortran/default.nix b/pkgs/development/compilers/gcc/ng/common/libgfortran/default.nix
+index 7d78cf2eb1a1..62846e00fc03 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libgfortran/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libgfortran/default.nix
+@@ -175,6 +175,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "host"
+   ];
  
-     dxvk32 =
-       if stdenvNoCC.hostPlatform.isDarwin then
++  # Install the static archives as well: `-static-libstdc++`, `-static` and
++  # friends need them, and quietly link the shared libraries without them.
++  dontDisableStatic = true;
++
+   configureFlags = [
+     "--disable-dependency-tracking"
+     "gcc_cv_target_thread_file=single"
+diff --git a/pkgs/development/compilers/gcc/ng/common/libgomp/default.nix b/pkgs/development/compilers/gcc/ng/common/libgomp/default.nix
+index c87ec8b3eff4..70f9a4932687 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libgomp/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libgomp/default.nix
+@@ -73,6 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "host"
+   ];
+ 
++  # Install the static archives as well: `-static-libstdc++`, `-static` and
++  # friends need them, and quietly link the shared libraries without them.
++  dontDisableStatic = true;
++
+   configureFlags = [
+     "--disable-dependency-tracking"
+     "cross_compiling=true"
+diff --git a/pkgs/development/compilers/gcc/ng/common/libquadmath/default.nix b/pkgs/development/compilers/gcc/ng/common/libquadmath/default.nix
+index 21255892d2a0..82abfb7351f9 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libquadmath/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libquadmath/default.nix
+@@ -54,6 +54,10 @@ stdenv.mkDerivation (finalAttrs: {
+     isGNU = true;
+   };
+ 
++  # Install the static archives as well: `-static-libstdc++`, `-static` and
++  # friends need them, and quietly link the shared libraries without them.
++  dontDisableStatic = true;
++
+   meta = gcc_meta // {
+     homepage = "https://gcc.gnu.org/";
+   };
+diff --git a/pkgs/development/compilers/gcc/ng/common/libsanitizer/default.nix b/pkgs/development/compilers/gcc/ng/common/libsanitizer/default.nix
+index c0a3a238e020..4b5b6c9d9d72 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libsanitizer/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libsanitizer/default.nix
+@@ -81,6 +81,10 @@ stdenv.mkDerivation (finalAttrs: {
+     isGNU = true;
+   };
+ 
++  # Install the static archives as well: `-static-libstdc++`, `-static` and
++  # friends need them, and quietly link the shared libraries without them.
++  dontDisableStatic = true;
++
+   meta = gcc_meta // {
+     homepage = "https://gcc.gnu.org/";
+   };
+diff --git a/pkgs/development/compilers/gcc/ng/common/libssp/default.nix b/pkgs/development/compilers/gcc/ng/common/libssp/default.nix
+index 45840d75f3bb..df575f375b6c 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libssp/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libssp/default.nix
+@@ -77,6 +77,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "host"
+   ];
+ 
++  # Install the static archives as well: `-static-libstdc++`, `-static` and
++  # friends need them, and quietly link the shared libraries without them.
++  dontDisableStatic = true;
++
+   configureFlags = [
+     "--disable-dependency-tracking"
+     "cross_compiling=true"
+diff --git a/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix b/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix
+index 8147d3c44aa2..091863d938ea 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix
+@@ -232,6 +232,10 @@ stdenv.mkDerivation (finalAttrs: {
+     postConfigureHooks+=(enableStaticInLibtool)
+   '';
+ 
++  # Install the static archives as well: `-static-libstdc++`, `-static` and
++  # friends need them, and quietly link the shared libraries without them.
++  dontDisableStatic = true;
++
+   configurePlatforms = [
+     "build"
+     "host"
