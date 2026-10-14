@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/42] helix-unwrapped: install AppStream metainfo
-Date: Wed, 14 Oct 2026 21:22:28 +0000
-Message-ID: <574150.patch.bb94f5087152@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/42] intiface-central: install AppStream metainfo
+Date: Wed, 14 Oct 2026 21:22:29 +0000
+Message-ID: <574150.patch.6b5bf740ef63@nixpkgs.nixlore.dev>
 In-Reply-To: <574150@nixpkgs.nixlore.dev>
 References: <574150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/bb94f50871525e869780a466f34da449cd395236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/6b5bf740ef632d407b84dcfbb54e2780bc79cdc0
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- pkgs/by-name/he/helix-unwrapped/package.nix | 1 +
+ pkgs/by-name/in/intiface-central/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/he/helix-unwrapped/package.nix b/pkgs/by-name/he/helix-unwrapped/package.nix
-index fff6eed11b78..a81e74eacdf2 100644
---- a/pkgs/by-name/he/helix-unwrapped/package.nix
-+++ b/pkgs/by-name/he/helix-unwrapped/package.nix
-@@ -64,6 +64,7 @@ rustPlatform.buildRustPackage (
-       installShellCompletion contrib/completion/hx.{bash,fish,zsh}
-       mkdir -p $out/share/{applications,icons/hicolor/256x256/apps}
-       cp contrib/Helix.desktop $out/share/applications/Helix.desktop
-+      install -Dm644 contrib/Helix.appdata.xml $out/share/metainfo/com.helix_editor.Helix.metainfo.xml
-       cp contrib/helix.png $out/share/icons/hicolor/256x256/apps/helix.png
-       mkdir -p $doc/share/doc
-       cp -r ../book-html $doc/share/doc/$name
+diff --git a/pkgs/by-name/in/intiface-central/package.nix b/pkgs/by-name/in/intiface-central/package.nix
+index 258e1472cec2..f5d09dc50694 100644
+--- a/pkgs/by-name/in/intiface-central/package.nix
++++ b/pkgs/by-name/in/intiface-central/package.nix
+@@ -155,6 +155,7 @@ flutter347.buildFlutterApplication {
+ 
+   postInstall = ''
+     install -Dm644 $out/app/intiface-central/data/flutter_assets/assets/icons/intiface_central_icon.png $out/share/icons/hicolor/512x512/apps/intiface-central.png
++    install -Dm644 linux/com.nonpolynomial.intiface_central.metainfo.xml -t $out/share/metainfo
+   '';
+ 
+   desktopItems = [
