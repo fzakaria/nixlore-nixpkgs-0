@@ -1,31 +1,30 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jack-passthrough: add riscv64-linux support
-Date: Wed, 14 Oct 2026 05:57:46 +0000
-Message-ID: <573904.patch.8c7d220d191b@nixpkgs.nixlore.dev>
-In-Reply-To: <573904@nixpkgs.nixlore.dev>
-References: <573904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-abrmd: 3.0.0 -> 3.1.0
+Date: Wed, 14 Oct 2026 05:59:58 +0000
+Message-ID: <573845.c6161981004@nixpkgs.nixlore.dev>
+In-Reply-To: <573845@nixpkgs.nixlore.dev>
+References: <573845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573904/commits/8c7d220d191b799b077f6c88950a953c4d571a63
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573845#issuecomment-6161981004
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jack-passthrough/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/ja/jack-passthrough/package.nix b/pkgs/by-name/ja/jack-passthrough/package.nix
-index 7d2eb2b30b0d..577226818d99 100644
---- a/pkgs/by-name/ja/jack-passthrough/package.nix
-+++ b/pkgs/by-name/ja/jack-passthrough/package.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation {
-       PowerUser64
-       l1npengtul
-     ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = lib.platforms.linux;
-     mainProgram = "jack-passthru";
-   };
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
