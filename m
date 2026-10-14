@@ -1,12 +1,12 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] safe-chain: init at 1.5.25
-Date: Wed, 14 Oct 2026 03:28:31 +0000
-Message-ID: <573150.rc4266463044@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 03:29:02 +0000
+Message-ID: <573150.rc4266465631@nixpkgs.nixlore.dev>
 In-Reply-To: <573150.patch.ef9a1669a189@nixpkgs.nixlore.dev>
 References: <573150@nixpkgs.nixlore.dev> <573150.patch.ef9a1669a189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573150#discussion_r4266463044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573150#discussion_r4266465631
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sa/safe-chain/package.nix b/pkgs/by-name/sa/safe-chain/package.nix
 > @@ -0,0 +1,40 @@
 > [...]
-> +  dontNpmBuild = true;
-> +  npmDepsHash = "sha256-LjuQ31NYepEZBS8PNSEDmRpNMSB+gYM/DbZHDjCBw3s=";
+> +    substituteInPlace "packages/safe-chain/package.json" --replace "\"version\": \"1.0.0\"" "\"version\": \"${finalAttrs.version}\""
+> +  '';
 > +
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "AikidoSec";
-> +    repo = finalAttrs.pname;
+> +  installPhase = ''
+> +    npmWorkspace=packages/safe-chain runHook npmInstallHook
+> +    cp -r "packages" "$out/lib/node_modules/aikido-safe-chain-workspace"
+> +    rm -rf "$out/lib/node_modules/aikido-safe-chain-workspace/node_modules/@aikidosec/safe-chain-e2e-tests"
+> +  '';
 
-This is an anti-pattern.
+Add `runHook` to run pre-install and post-intstall hooks.
 
-```suggestion
-    repo = "safe-chain";
-```
+Also, why would you manually run npmInstallHook?
