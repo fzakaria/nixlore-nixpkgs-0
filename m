@@ -1,27 +1,17 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "stefanboca" <stefanboca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
-Date: Wed, 14 Oct 2026 18:12:10 +0000
-Message-ID: <573943.rc4274521902@nixpkgs.nixlore.dev>
-In-Reply-To: <573943.patch.55b061d1a9ff@nixpkgs.nixlore.dev>
-References: <573943@nixpkgs.nixlore.dev> <573943.patch.55b061d1a9ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kache: 1.1.1 -> 1.2.1
+Date: Wed, 14 Oct 2026 18:14:34 +0000
+Message-ID: <574042.r5522527835@nixpkgs.nixlore.dev>
+In-Reply-To: <574042@nixpkgs.nixlore.dev>
+References: <574042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943#discussion_r4274521902
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574042#pullrequestreview-5522527835
+X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
-> @@ -15,10 +15,17 @@ let
-> [...]
-> -    serviceDirectories = cfg.packages;
-> +    serviceDirectories = map (x: x.pkg) (genericClosure {
-> +      startSet = map (pkg: {
-> +        key = "${pkg}";
-> +        inherit pkg;
-> +      }) cfg.packages;
-> +      operator = _: [ ];
-> +    });
+Approved.
 
-What case is this handling? I don’t understand.
+Reviewed-by: stefanboca <stefanboca@users.noreply.github.com>
