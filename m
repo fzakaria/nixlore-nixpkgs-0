@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] python3Packages.litellm: 1.102.1 -> 1.106.2
-Date: Wed, 14 Oct 2026 21:53:48 +0000
-Message-ID: <568832.r5525199232@nixpkgs.nixlore.dev>
-In-Reply-To: <568832@nixpkgs.nixlore.dev>
-References: <568832@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 21:55:24 +0000
+Message-ID: <568832.rc4276690236@nixpkgs.nixlore.dev>
+In-Reply-To: <568832.rc4270479633@nixpkgs.nixlore.dev>
+References: <568832@nixpkgs.nixlore.dev> <568832.rc4270479633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832#pullrequestreview-5525199232
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832#discussion_r4276690236
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/development/python-modules/zensical/default.nix b/pkgs/development/python-modules/zensical/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "zensical";
+> +  version = "0.0.62";
+> +  pyproject = true;
+> +
+> +  # We fetch from PyPi, because GitHub repo does not contain all sources.
+> +  # The publish process also copies in assets from zensical/ui.
+> +  # We could combine sources, but then nix-update won't work.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+It's from https://github.com/NixOS/nixpkgs/pull/568829, what do you recommend?
