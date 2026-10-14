@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] erlang: 29.1.1 -> 29.1.2, 28.5.0.7 -> 28.5.0.8, 27.3.4.18 -> 27.3.4.19
+Subject: Re: [PATCH 0/1] cosmic-ext-ctl: 1.5.0 -> 1.6.0
 Date: Wed, 14 Oct 2026 20:11:57 +0000
-Message-ID: <574098.merged.1792008717@nixpkgs.nixlore.dev>
-In-Reply-To: <574098@nixpkgs.nixlore.dev>
-References: <574098@nixpkgs.nixlore.dev>
+Message-ID: <574116.merged.1792008717@nixpkgs.nixlore.dev>
+In-Reply-To: <574116@nixpkgs.nixlore.dev>
+References: <574116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574098
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574116
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4e3ac540be108f11cbe621ad851ff983173a415.
+Merged into master as d8c337c14f2478c53f178d2f64c9f30f089f02ce.
