@@ -1,15 +1,31 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vault-launcher: init at 0.1.0
-Date: Wed, 14 Oct 2026 03:26:28 +0000
-Message-ID: <573176.closed.1791948388@nixpkgs.nixlore.dev>
-In-Reply-To: <573176@nixpkgs.nixlore.dev>
-References: <573176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] safe-chain: init at 1.5.25
+Date: Wed, 14 Oct 2026 03:28:31 +0000
+Message-ID: <573150.rc4266463044@nixpkgs.nixlore.dev>
+In-Reply-To: <573150.patch.ef9a1669a189@nixpkgs.nixlore.dev>
+References: <573150@nixpkgs.nixlore.dev> <573150.patch.ef9a1669a189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573150#discussion_r4266463044
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/sa/safe-chain/package.nix b/pkgs/by-name/sa/safe-chain/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  dontNpmBuild = true;
+> +  npmDepsHash = "sha256-LjuQ31NYepEZBS8PNSEDmRpNMSB+gYM/DbZHDjCBw3s=";
+> +
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "AikidoSec";
+> +    repo = finalAttrs.pname;
+
+This is an anti-pattern.
+
+```suggestion
+    repo = "safe-chain";
+```
