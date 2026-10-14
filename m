@@ -1,37 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.python-ipware: 3.0.0 -> 4.1.1
-Date: Wed, 14 Oct 2026 22:18:13 +0000
-Message-ID: <574142.c6179742084@nixpkgs.nixlore.dev>
-In-Reply-To: <574142@nixpkgs.nixlore.dev>
-References: <574142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bcachefs-tools: 1.39.6 -> 1.39.7
+Date: Wed, 14 Oct 2026 22:18:57 +0000
+Message-ID: <574176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574142#issuecomment-6179742084
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574176
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #571100.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 574142`
-Commit: `47370d2fc20c2cc7453dcca0199a55bed9a40aac`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 11 packages built:
-
-- glitchtip
-- inventree
-- python313Packages.django-axes
-- python313Packages.django-ipware
-- python313Packages.python-ipware
-- python314Packages.django-axes
-- python314Packages.django-ipware
-- python314Packages.django-structlog
-- python314Packages.python-ipware
-- python313Packages.django-structlog
-- paperless-ngx
+GitHub: https://github.com/NixOS/nixpkgs/pull/574176
+base-commit: a0f0cb1aefe949d31228da7fa1cbe91b830f06b6
