@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 157.0.1-1 -> 158.0-1
-Date: Wed, 14 Oct 2026 20:25:47 +0000
-Message-ID: <573985.c6177686488@nixpkgs.nixlore.dev>
-In-Reply-To: <573985@nixpkgs.nixlore.dev>
-References: <573985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202610131 -> 0.1.202610141
+Date: Wed, 14 Oct 2026 20:26:00 +0000
+Message-ID: <573918.merged.1792009560@nixpkgs.nixlore.dev>
+In-Reply-To: <573918@nixpkgs.nixlore.dev>
+References: <573918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573985#issuecomment-6177686488
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573918
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 573985`
-Commit: `ef9d9900017688ef29cfa934813a9b2b5fc8ec8e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- librewolf-unwrapped
+Merged into master as c3dd6ad18b0f672d899bef8c468e550fe4640793.
