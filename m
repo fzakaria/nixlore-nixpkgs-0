@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ausweisapp: 2.5.5 -> 2.6.1
-Date: Wed, 14 Oct 2026 07:28:34 +0000
-Message-ID: <573919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ausweisapp: 2.5.5 -> 2.6.1
+Date: Wed, 14 Oct 2026 07:28:35 +0000
+Message-ID: <573919.patch.68a1d223557e@nixpkgs.nixlore.dev>
+In-Reply-To: <573919@nixpkgs.nixlore.dev>
+References: <573919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573919/commits/68a1d223557eb8d75105c02637e952a2dcdf2e81
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Governikus/AusweisApp/releases/tag/2.6.1
 Diff: https://github.com/Governikus/AusweisApp/compare/2.5.5...2.6.1
-
-Supersedes: #571371
-
-Login via smartphone reader worked for me
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573919
-base-commit: 591f287dc3023df9b0f1c270f3416e749752baa8
+ pkgs/by-name/au/ausweisapp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/au/ausweisapp/package.nix b/pkgs/by-name/au/ausweisapp/package.nix
+index ff15ceade5b2..5b050d2e7ab8 100644
+--- a/pkgs/by-name/au/ausweisapp/package.nix
++++ b/pkgs/by-name/au/ausweisapp/package.nix
+@@ -12,13 +12,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ausweisapp";
+-  version = "2.5.5";
++  version = "2.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Governikus";
+     repo = "AusweisApp";
+     rev = finalAttrs.version;
+-    hash = "sha256-rxlJ2+IG0XmZ2Oyfk5n1TGDF76KhLahe8KvJ70QX5tQ=";
++    hash = "sha256-qA3bCzwp0+qlYx2Xr5fK+DTbd0EQOAjMDMWj6yF+Yto=";
+   };
+ 
+   postPatch = ''
