@@ -1,18 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-10-08
-Date: Wed, 14 Oct 2026 07:00:28 +0000
-Message-ID: <571813.c6162801779@nixpkgs.nixlore.dev>
-In-Reply-To: <571813@nixpkgs.nixlore.dev>
-References: <571813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iocaine: fix address family restrictions
+Date: Wed, 14 Oct 2026 08:43:58 +0000
+Message-ID: <571630.r5515282218@nixpkgs.nixlore.dev>
+In-Reply-To: <571630@nixpkgs.nixlore.dev>
+References: <571630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813#issuecomment-6162801779
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571630#pullrequestreview-5515282218
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `rocmPackages` broke, as someone was touching the default LLVM again, and ROCM often breaks during that
-  Log: https://hydra.nixos.org/build/349228116/step/1/log/tail
-  Maintainers: @NixOS/rocm
-  https://github.com/NixOS/nixpkgs/pull/575036
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
