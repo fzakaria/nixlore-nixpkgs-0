@@ -1,22 +1,27 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calamares-nixos-extensions: fetch assets externally and optimize usage
-Date: Wed, 14 Oct 2026 16:52:51 +0000
-Message-ID: <570583.c6173610337@nixpkgs.nixlore.dev>
-In-Reply-To: <570583@nixpkgs.nixlore.dev>
-References: <570583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildPythonPackage: fix <pkg>.overridePythonAttrs correctness regarding meta.problems.unsupportedPython
+Date: Wed, 14 Oct 2026 19:59:16 +0000
+Message-ID: <570621.rc4275606248@nixpkgs.nixlore.dev>
+In-Reply-To: <570621.patch.85831189d6c6@nixpkgs.nixlore.dev>
+References: <570621@nixpkgs.nixlore.dev> <570621.patch.85831189d6c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570583#issuecomment-6173610337
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570621#discussion_r4275606248
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding fetching from an archived repository: I agree that it's not ideal to fetch from the archived repository, but ideally we find a better place to host them anyways. Unfortunately it's not really a perfect fit for the branding or website repositories, but I've pinged some people anyways in the linked issue, perhaps someone has a good idea. Or if you can think of a possible location, please let me know.
-I still think fetching them from there is a better solution than keeping them in nixpkgs proper. We're talking about almost 4% of the tarball being installer screenshots [1], and that is simply not an acceptable resource cost in my opinion.
+> diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
+> @@ -523,6 +608,112 @@ let
+> [...]
+> +                  applyOverridingWith newArgsCandidatesId packageStubs
+> +                )
+> +                // applyOverridingWith newArgsCandidatesId (
+> +                  applyOverridingWith newArgsCandidatesDisabled packageStubs
+> +                )
+> +                // applyOverridingWith newArgsCandidatesDisabled (
+> +                  applyOverridingWith newArgsCandidatesDisabled packageStubs
+> +                )
 
-Also, the archived repository in question is under the NixOS org, so simply not deleting it (at least until there is a proper place for the screenshots) is completely under our control.
-
-Regarding the conversion to smaller pngs, I respectfully don't see how that makes keeping it in Nixpkgs better. Just because they were bigger before doesn't make their current size any better.
-
-[1] I haven't personally verified it with tarball sizes yet, this number is built on the assumption that the JPEGs won't compress well and increase tarball size close to 1:1 compared to other file types.
+Clever way to ensure complete test coverage for different override patterns.
