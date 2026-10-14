@@ -1,44 +1,24 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kache: 1.1.1 -> 1.2.1
-Date: Wed, 14 Oct 2026 15:47:33 +0000
-Message-ID: <574042.patch.adb6d060e2a5@nixpkgs.nixlore.dev>
-In-Reply-To: <574042@nixpkgs.nixlore.dev>
-References: <574042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] rocketchat-desktop: use correct startup WM class in desktop file
+Date: Wed, 14 Oct 2026 15:47:49 +0000
+Message-ID: <574043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574042/commits/adb6d060e2a5ae92e70a23e84e88788ac43ce170
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574043
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kache/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #573923.
 
-diff --git a/pkgs/by-name/ka/kache/package.nix b/pkgs/by-name/ka/kache/package.nix
-index 1c3c741fabcf..62bea41a1fc7 100644
---- a/pkgs/by-name/ka/kache/package.nix
-+++ b/pkgs/by-name/ka/kache/package.nix
-@@ -9,7 +9,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "kache";
--  version = "1.1.1";
-+  version = "1.2.1";
-   __structuredAttrs = true;
- 
-   outputs = [ "out" ] ++ lib.optional stdenv.hostPlatform.isUnix "shims";
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "kunobi-ninja";
-     repo = "kache";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uefeCZ68g4WyG0UNUVp+vZvdFgxfeOQ1eyuG8XBOHuY=";
-+    hash = "sha256-j3ZfQQcWZdPy7FTObe10a8DNaC1nVy1DG5TnErGEK00=";
-   };
- 
--  cargoHash = "sha256-fE5Dvf8f1Gv6QB4nuU1abjpJXFRs4ChYUOR5TKLdmM8=";
-+  cargoHash = "sha256-aGDfVia8sF4tvOh2gedcSar/0o9vOV6cNN531TdTQjk=";
- 
-   nativeCheckInputs = [ cacert ];
-   nativeInstallCheckInputs = [ versionCheckHook ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574043
+base-commit: ec003f9da60ae4336f1acff435ba35247c5ee0e0
