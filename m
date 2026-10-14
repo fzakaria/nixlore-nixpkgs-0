@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ocelot-desktop: avoid putting empty segments in PATH and LD_LIBRARY_PATH
-Date: Tue, 13 Oct 2026 14:04:45 +0000
-Message-ID: <545627.c6147372001@nixpkgs.nixlore.dev>
-In-Reply-To: <545627@nixpkgs.nixlore.dev>
-References: <545627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gx: modernize
+Date: Wed, 14 Oct 2026 17:51:29 +0000
+Message-ID: <546049.c6174733137@nixpkgs.nixlore.dev>
+In-Reply-To: <546049@nixpkgs.nixlore.dev>
+References: <546049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545627#issuecomment-6147372001
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546049#issuecomment-6174733137
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/security-advisory-makebinarywrapper-empty-path-segments-enable-current-directory-hijacking/80546/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546049`
+Commit: `e5a931a03658b516b2a86263cce8ee2d993a8076`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gx
