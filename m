@@ -1,15 +1,22 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfarranger: fix startup with inherited Python environments
-Date: Wed, 14 Oct 2026 07:20:53 +0000
-Message-ID: <573552.closed.1791962453@nixpkgs.nixlore.dev>
-In-Reply-To: <573552@nixpkgs.nixlore.dev>
-References: <573552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flarum_2: init at 2.0.0
+Date: Wed, 14 Oct 2026 07:34:50 +0000
+Message-ID: <573541.rc4267995122@nixpkgs.nixlore.dev>
+In-Reply-To: <573541.rc4257475830@nixpkgs.nixlore.dev>
+References: <573541@nixpkgs.nixlore.dev> <573541.rc4257475830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573552
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573541#discussion_r4267995122
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -876,6 +876,7 @@ mapAliases {
+>    fishy = throw "'fishy' has been removed because it was unmaintained upstream"; # Added 2026-08-18
+>    fit-trackee = throw "'fit-trackee' has been renamed to/replaced by 'fittrackee'"; # Converted to throw 2025-10-27
+>    fixup_yarn_lock = throw "`fixup_yarn_lock` has been removed, please use `fixup-yarn-lock` instead."; # Added 2026-04-25
+> +  flarum = throw "'flarum' has been split into 'flarum_1' and 'flarum_2'. Upgrading from 1.x to 2.x migrates the database irreversibly, so pick one explicitly, e.g. 'services.flarum.package = pkgs.flarum_1;'."; # Added 2026-10-13
+
+Good point, made it a `warnAlias` to `flarum_1`.
