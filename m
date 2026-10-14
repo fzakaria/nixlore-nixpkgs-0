@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] datadiff: init at 0.4.1
-Date: Wed, 14 Oct 2026 21:35:38 +0000
-Message-ID: <570960.c6179020177@nixpkgs.nixlore.dev>
-In-Reply-To: <570960@nixpkgs.nixlore.dev>
-References: <570960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-boot: add install-time unified kernel images
+Date: Wed, 14 Oct 2026 23:29:15 +0000
+Message-ID: <570723.c6180764785@nixpkgs.nixlore.dev>
+In-Reply-To: <570723@nixpkgs.nixlore.dev>
+References: <570723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570960#issuecomment-6179020177
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570723#issuecomment-6180764785
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7758
+Thanks for the PR; I’m closing per https://github.com/NixOS/nixpkgs/issues/549372#issuecomment-6180729691, as we already have a UKI builder in-tree that this would duplicate the functionality of, and we’re trying to move more in the direction of moving things out of the the bootloader scripts.
