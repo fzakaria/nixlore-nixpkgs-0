@@ -1,24 +1,52 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findent: add riscv64-linux support
-Date: Wed, 14 Oct 2026 08:09:10 +0000
-Message-ID: <573897.rc4268292043@nixpkgs.nixlore.dev>
-In-Reply-To: <573897.patch.283f75434e6c@nixpkgs.nixlore.dev>
-References: <573897@nixpkgs.nixlore.dev> <573897.patch.283f75434e6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] haskellPackages.hercules-ci-*: update
+Date: Wed, 14 Oct 2026 08:09:36 +0000
+Message-ID: <573928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573897#discussion_r4268292043
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573928
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/findent/package.nix b/pkgs/by-name/fi/findent/package.nix
-> @@ -13,6 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-4tqLjAwZYbK8nc5MbKp5ytCSRdNjiL6h/ALE7B/YuZg=";
->    };
->  
-> +  env = {
-> +    CC_FOR_BUILD = "${buildPackages.stdenv.cc}/bin/cc";
-> +    CXX_FOR_BUILD = "${buildPackages.stdenv.cc}/bin/c++";
+- Update the Hercules CI packages, and the bindings used by cachix.
+- Bump the Nix dependency.
 
-Maybe `depsBuildBuild = [ buildPackages.stdenv.cc ];` could help?
+I will drop the `replacements-by-name` files when the hackage snapshot is updated.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] ~~Package update: when the change is major or breaking.~~
+- NixOS Release Notes
+  - [ ] ~~Module addition: when adding a new NixOS module.~~
+  - [ ] ~~Module update: when the change is significant.~~
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573928
+base-commit: 982cb8808385d73a10d9b79d7af8829b40d84cdb
