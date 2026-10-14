@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.checkly_checkly: 1.29.0 -> 1.30.0
-Date: Wed, 14 Oct 2026 16:27:55 +0000
-Message-ID: <574053.patch.97e1d4ce8626@nixpkgs.nixlore.dev>
-In-Reply-To: <574053@nixpkgs.nixlore.dev>
-References: <574053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] rocmPackages: 7.2.3 -> 10.1.0
+Date: Wed, 14 Oct 2026 16:28:11 +0000
+Message-ID: <573885.rc4273470367@nixpkgs.nixlore.dev>
+In-Reply-To: <573885.patch.c6c3a29a5a2b@nixpkgs.nixlore.dev>
+References: <573885@nixpkgs.nixlore.dev> <573885.patch.c6c3a29a5a2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574053/commits/97e1d4ce86268b63216978c0bba46cb5fc1b9c3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885#discussion_r4273470367
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/rocm-modules/amdsmi/drm-struct-redefinition-fix.patch b/pkgs/development/rocm-modules/amdsmi/drm-struct-redefinition-fix.patch
+> @@ -1,35 +1,41 @@
+>  From b8b4a6bcfe35ba9539a120cfd16573123ddd9241 Mon Sep 17 00:00:00 2001
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ed19fd5c3637..2382fefce6f2 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -173,13 +173,13 @@
-     "vendorHash": "sha256-9Rpo8CW5djm60Fsum3maWMptoNc9VS1u6VDQ6E+oLDU="
-   },
-   "checkly_checkly": {
--    "hash": "sha256-rbIOAbrZ3eISHsHEqicYz8zj5oSPT5Cu3gEgJOxgMWw=",
-+    "hash": "sha256-FW7qoj7+FSej/JkdAylOyw7eJ7b60+F6CvHqBkvsKb8=",
-     "homepage": "https://registry.terraform.io/providers/checkly/checkly",
-     "owner": "checkly",
-     "repo": "terraform-provider-checkly",
--    "rev": "v1.29.0",
-+    "rev": "v1.30.0",
-     "spdx": null,
--    "vendorHash": "sha256-FEoCrqx18Q3akX0FZeHKbBjjofuvzr/Dmc3F2GDhwXA="
-+    "vendorHash": "sha256-k9nLmq4h0xHTomHJJmSfKkfTQFLjHU+YU0B+m4WmKzw="
-   },
-   "ciscodevnet_aci": {
-     "hash": "sha256-8QnmISiZGRbW60mN9I6UYWDo6f2HUIFersVs/pDUD3o=",
+Create a new patch and replace the file. Don't edit someone else's patch.
