@@ -1,15 +1,19 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages: add license information
-Date: Tue, 13 Oct 2026 23:34:58 +0000
-Message-ID: <540767.c6157455531@nixpkgs.nixlore.dev>
-In-Reply-To: <540767@nixpkgs.nixlore.dev>
-References: <540767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sl: make use of lib.licenses.sl
+Date: Wed, 14 Oct 2026 21:51:28 +0000
+Message-ID: <540727.r5525168891@nixpkgs.nixlore.dev>
+In-Reply-To: <540727@nixpkgs.nixlore.dev>
+References: <540727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540767#issuecomment-6157455531
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540727#pullrequestreview-5525168891
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kupac I added your overrides, can you check? I also bumped the package tree in preparation for the next r-updates round.
+Approved.
+
+The rationale of trying to use SPDX license identifiers where possible makes sense to me.
+
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
