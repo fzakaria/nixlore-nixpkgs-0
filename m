@@ -1,17 +1,22 @@
-From: "jmpTeixeira02" <jmpTeixeira02@users.noreply.github.com>
+From: "RivoLink" <RivoLink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-mockery{,_2}: use buildGo127Module
-Date: Wed, 14 Oct 2026 15:28:08 +0000
-Message-ID: <565040.r5520404129@nixpkgs.nixlore.dev>
-In-Reply-To: <565040@nixpkgs.nixlore.dev>
-References: <565040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leaf-markdown-viewer: init at 1.28.3
+Date: Wed, 14 Oct 2026 15:54:24 +0000
+Message-ID: <564648.c6172462758@nixpkgs.nixlore.dev>
+In-Reply-To: <564648@nixpkgs.nixlore.dev>
+References: <564648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565040#pullrequestreview-5520404129
-X-GitHub-Login: jmpTeixeira02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564648#issuecomment-6172462758
+X-GitHub-Login: RivoLink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi @rhousand 
 
-Reviewed-by: jmpTeixeira02 <jmpTeixeira02@users.noreply.github.com>
+Thanks for the explanation, everything is much clearer now!
+
+Since the PR has been merged, is it normal that **leaf** is still not available on [NixOS Search](https://search.nixos.org/packages?channel=unstable&show=leaf-markdown-viewer)?
+Is there anything else that needs to be done before it becomes available?
+
+Thanks again for all your work on this!
