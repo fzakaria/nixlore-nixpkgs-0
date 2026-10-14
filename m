@@ -1,15 +1,15 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openclaw: 2026.6.33 -> 2026.10.3, rolldown: 1.0.0 -> 1.2.9
-Date: Wed, 14 Oct 2026 18:33:02 +0000
-Message-ID: <573781.c6175511368@nixpkgs.nixlore.dev>
-In-Reply-To: <573781@nixpkgs.nixlore.dev>
-References: <573781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxide-rs: 0.18.0+2026073100.0.0 -> 0.19.0+2026091500.0.0
+Date: Wed, 14 Oct 2026 18:34:53 +0000
+Message-ID: <573762.merged.1792002893@nixpkgs.nixlore.dev>
+In-Reply-To: <573762@nixpkgs.nixlore.dev>
+References: <573762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573781#issuecomment-6175511368
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573762
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as fe2cfef25bfe32d71b7f15651a700167d12d7fd7.
