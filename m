@@ -1,33 +1,24 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flarum_2: init at 2.0.0
-Date: Wed, 14 Oct 2026 14:54:42 +0000
-Message-ID: <573541.c6171252532@nixpkgs.nixlore.dev>
-In-Reply-To: <573541@nixpkgs.nixlore.dev>
-References: <573541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 1.0.160 -> 1.0.161
+Date: Wed, 14 Oct 2026 15:14:51 +0000
+Message-ID: <573339.c6171657625@nixpkgs.nixlore.dev>
+In-Reply-To: <573339@nixpkgs.nixlore.dev>
+References: <573339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573541#issuecomment-6171252532
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573339#issuecomment-6171657625
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 573541`
-Commit: `cbab75cd5edb09b7d4bb52ab656944b2ae93afc0`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- flarum_1
-- flarum_2
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-573339-to-release-26.05 origin/release-26.05
+cd .worktree/backport-573339-to-release-26.05
+git switch --create backport-573339-to-release-26.05
+git cherry-pick -x a5b95dc764af850e1fb7b577e762e5e0190dc3c6
+```
