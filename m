@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso: 0.8.1 -> 0.8.3
-Date: Wed, 14 Oct 2026 18:28:14 +0000
-Message-ID: <574076.c6175421194@nixpkgs.nixlore.dev>
-In-Reply-To: <574076@nixpkgs.nixlore.dev>
-References: <574076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.57.3 -> 0.57.4
+Date: Wed, 14 Oct 2026 18:28:15 +0000
+Message-ID: <574078.c6175421540@nixpkgs.nixlore.dev>
+In-Reply-To: <574078@nixpkgs.nixlore.dev>
+References: <574078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574076#issuecomment-6175421194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574078#issuecomment-6175421540
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nartsisss wants to merge this PR.
+@Adda0 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nartsisss is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: nartsisss is a maintainer of all touched packages on the master branch.
+- :white_check_mark: Adda0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Adda0 is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
