@@ -1,107 +1,40 @@
-From: "netflate@gmail.com" <netflate@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lumine-capture: init at 0.4.0
-Date: Wed, 14 Oct 2026 03:09:26 +0000
-Message-ID: <573862.patch.0e2ece819e46@nixpkgs.nixlore.dev>
-In-Reply-To: <573862@nixpkgs.nixlore.dev>
-References: <573862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiopowerwall: init at 0.4.1
+Date: Wed, 14 Oct 2026 03:11:31 +0000
+Message-ID: <573855.c6160026087@nixpkgs.nixlore.dev>
+In-Reply-To: <573855@nixpkgs.nixlore.dev>
+References: <573855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573862/commits/0e2ece819e4676b961b36255527b9feedc17d12d
-X-GitHub-Login: Netflate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573855#issuecomment-6160026087
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lumine-capture/package.nix | 82 ++++++++++++++++++++++
- 1 file changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/lu/lumine-capture/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/lumine-capture/package.nix b/pkgs/by-name/lu/lumine-capture/package.nix
-new file mode 100644
-index 000000000000..70eb6fc31d0b
---- /dev/null
-+++ b/pkgs/by-name/lu/lumine-capture/package.nix
-@@ -0,0 +1,82 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  nasm,
-+  onnxruntime,
-+  pipewire,
-+  libxkbcommon,
-+  openssl,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "lumine-capture";
-+  version = "0.4.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Netflate";
-+    repo = "LumineCapture";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-n43QYkngao96tnVLnNtHJUlS5Nw1gJqEoqSA6ij5ejU=";
-+  };
-+
-+  cargoHash = "sha256-W1oALMPSqfMLv8uhVAz8FWR8bGPMML3v6FgVB1op2dg=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    nasm
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  # rav1e assembly for faster AVIF encoding
-+  buildFeatures = [ "asm" ];
-+
-+  buildInputs = [
-+    onnxruntime
-+    pipewire
-+    libxkbcommon
-+    openssl
-+  ];
-+
-+  # link to onnxruntime from nixpkgs to prevent ort-sys from downloading a prebuilt one
-+  env = {
-+    ORT_LIB_LOCATION = "${lib.getLib onnxruntime}/lib";
-+    ORT_PREFER_DYNAMIC_LINK = "1";
-+  };
-+
-+  postInstall = ''
-+    # ort's copy-dylibs creates a copy of onnxruntime next to the binary
-+    rm -r $out/lib
-+
-+    # KWin only allows org.kde.KWin.ScreenShot2 for the executable named in Exec=
-+    # of a .desktop file with X-KDE-DBUS-Restricted-Interfaces, so it must be the store path
-+    install -Dm644 assets/lumine-capture.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/lumine-capture.desktop \
-+      --replace-fail /usr/bin/lumine-capture $out/bin/lumine-capture
-+    mkdir -p $out/share/icons
-+    cp -r assets/hicolor $out/share/icons/
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Screenshot and annotation tool for Wayland with built-in OCR";
-+    homepage = "https://github.com/Netflate/LumineCapture";
-+    changelog = "https://github.com/Netflate/LumineCapture/releases/tag/v${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+      ofl
-+    ];
-+    mainProgram = "lumine-capture";
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ netflate ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 573855`
+Commit: [`b4ab835dd0b2d8152c8015ee6feb504c2b215056`](https://github.com/NixOS/nixpkgs/commit/b4ab835dd0b2d8152c8015ee6feb504c2b215056) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4ab835dd0b2d8152c8015ee6feb504c2b215056..pull/573855/head))
+Merge: [`362b6f0c5cc7547d055f7c20dc83d5388ad6c71d`](https://github.com/NixOS/nixpkgs/commit/362b6f0c5cc7547d055f7c20dc83d5388ad6c71d)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/38504587598/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.aiopowerwall
+- python314Packages.aiopowerwall
+- tests.home-assistant-components.teslemetry
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.aiopowerwall
+- python313Packages.aiopowerwall
+- tests.home-assistant-components.teslemetry
