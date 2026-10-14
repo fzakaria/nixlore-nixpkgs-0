@@ -1,17 +1,15 @@
-From: "nanoyaki" <nanoyaki@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ziglint: 0.6.1 -> 0.6.2
-Date: Wed, 14 Oct 2026 15:31:57 +0000
-Message-ID: <574026.r5520454994@nixpkgs.nixlore.dev>
-In-Reply-To: <574026@nixpkgs.nixlore.dev>
-References: <574026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxMainline: 1.31.6 -> 1.31.7, nginxStable: 1.30.5 -> 1.30.6
+Date: Wed, 14 Oct 2026 15:36:20 +0000
+Message-ID: <574037.c6172093230@nixpkgs.nixlore.dev>
+In-Reply-To: <574037@nixpkgs.nixlore.dev>
+References: <574037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574026#pullrequestreview-5520454994
-X-GitHub-Login: nanoyaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574037#issuecomment-6172093230
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nanoyaki <nanoyaki@users.noreply.github.com>
+Tests are all successful.
