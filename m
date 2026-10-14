@@ -1,28 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flash-attn: 2.8.3.post1 -> 2.8.3.post2
-Date: Wed, 14 Oct 2026 23:11:13 +0000
-Message-ID: <573590.c6180529511@nixpkgs.nixlore.dev>
-In-Reply-To: <573590@nixpkgs.nixlore.dev>
-References: <573590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openlogi: 0.6.25 -> 0.8.14
+Date: Wed, 14 Oct 2026 23:27:47 +0000
+Message-ID: <573733.rc4277361120@nixpkgs.nixlore.dev>
+In-Reply-To: <573733.patch.d32c25738e56@nixpkgs.nixlore.dev>
+References: <573733@nixpkgs.nixlore.dev> <573733.patch.d32c25738e56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573590#issuecomment-6180529511
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573733#discussion_r4277361120
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/openlogi/package.nix b/pkgs/by-name/op/openlogi/package.nix
+> @@ -109,60 +135,88 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> 
+> -    # The plist ships a 0.0.0 version sentinel (xtask stamps it at bundle
+> -    # time); stamp the package version instead.
+> -    substituteInPlace "$helper/Contents/Info.plist" \
+> -      --replace-fail "<string>0.0.0</string>" "<string>${finalAttrs.version}</string>"
+> +    # Bundled launch agent, registered through SMAppService.
+> +    mkdir -p "$app/Contents/Library/LaunchAgents"
+> +    cat > "$app/Contents/Library/LaunchAgents/org.openlogi.agent.service.plist" <<'EOF'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 573590 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `df3cd7eb902482450e1730d9065a260b1c61582d`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.flash-attn
-- python313Packages.flash-attn
+It would be easier to read the nix code if it is a separate file rather than inlined bash heredoc
