@@ -1,49 +1,36 @@
-From: "tdeebswihart" <tdeebswihart@users.noreply.github.com>
+From: "Tim Deeb-Swihart" <tim@deebswih.art>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] romm: 5.2.0 -> 5.4.0
-Date: Wed, 14 Oct 2026 18:21:05 +0000
-Message-ID: <574089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] romm: drop unsupported redis-py kwarg
+Date: Wed, 14 Oct 2026 18:21:06 +0000
+Message-ID: <574089.patch.2f2c3feba989@nixpkgs.nixlore.dev>
+In-Reply-To: <574089@nixpkgs.nixlore.dev>
+References: <574089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574089/commits/2f2c3feba98902438e46abbdac3eca8c1c2ae3ce
 X-GitHub-Login: tdeebswihart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated Romm to [5.4](https://github.com/rommapp/romm/releases/tag/5.4.0).
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574089
-base-commit: 6abc2b571407835bdeb0bfa29e2ade645370be51
+ pkgs/by-name/ro/romm/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ro/romm/package.nix b/pkgs/by-name/ro/romm/package.nix
+index b877fa38cacd..b38867aa5d24 100644
+--- a/pkgs/by-name/ro/romm/package.nix
++++ b/pkgs/by-name/ro/romm/package.nix
+@@ -36,6 +36,13 @@ stdenvNoCC.mkDerivation (
+     postPatch = ''
+       substituteInPlace backend/__version__.py \
+         --replace-fail '<version>' '${finalAttrs.version}'
++
++      # While RomM disables Redis maintenance notifications it still passes this
++      # option. The redis client (8.0.1) in nixpkgs removed this argument so
++      # fails to launch
++      substituteInPlace backend/handler/redis_handler.py \
++        --replace-fail 'from redis.maint_notifications import MaintNotificationsConfig' "" \
++        --replace-fail '    "maint_notifications_config": MaintNotificationsConfig(enabled=False),' ""
+     '';
+ 
+     dontConfigure = true;
