@@ -1,55 +1,50 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unnethack: 6.0.14 -> 6.0.16, use Lua 5.5
-Date: Wed, 14 Oct 2026 13:19:08 +0000
-Message-ID: <574006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unnethack: 6.0.14 -> 6.0.16
+Date: Wed, 14 Oct 2026 13:19:09 +0000
+Message-ID: <574006.patch.cb6b52c89c83@nixpkgs.nixlore.dev>
+In-Reply-To: <574006@nixpkgs.nixlore.dev>
+References: <574006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574006/commits/cb6b52c89c83ad4b5b62e47b2245302a91e43124
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update unnethack to 6.0.16 and build it with Lua 5.5. Part of #570322. Upstream doesn't tag releases or publish release notes, so here are the changes: https://github.com/UnNetHack/UnNetHack/compare/c8c1a467bb114fc7cb9967d20ebf389e11e1e7fd...7618459ee32b62004efb492ab7ac1b47c6852a80. Lua 5.5 support (UnNetHack/UnNetHack@082d79a) landed in 6.0.15, so no patch is needed.
+6.0.16 cannot load save and bones files from 6.0.14: upstream raised
+VERSION_COMPATIBILITY to 6.0.16, as nearly every 6.0.x release has done
+(6.0.15 was the one exception). 6.0.16 deletes a 6.0.14 save the first
+time it starts under the same player name, so games in progress cannot
+be continued after this update.
 
-Built on x86_64-linux and played a new game and a debug-mode quest level in a terminal.
+The curses interface now uses the new status layout by default. Set
+OPTIONS=classic_status in ~/.unnethackrc to get the previous one.
 
-6.0.16 can't load 6.0.14 saves or bones files. The first time it starts under the same player name, it deletes the old save and begins a new game, so back up `~/.unnethack/saves` first if you want to finish a game on 6.0.14. Every 6.0.x release except 6.0.15 has dropped save compatibility. The curses interface also defaults to a new status layout; `OPTIONS=classic_status` in `~/.unnethackrc` restores the old one.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-PR description assisted by Claude Code (Claude Opus 5.5).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574006
-base-commit: a84cdd9d8251e65894096c97ec286c98dd1290ed
+ pkgs/by-name/un/unnethack/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/un/unnethack/package.nix b/pkgs/by-name/un/unnethack/package.nix
+index 5e112d919a4e..d944d68f59b5 100644
+--- a/pkgs/by-name/un/unnethack/package.nix
++++ b/pkgs/by-name/un/unnethack/package.nix
+@@ -11,14 +11,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "unnethack";
+-  version = "6.0.14";
++  version = "6.0.16";
+ 
+   src = fetchFromGitHub {
+     owner = "UnNetHack";
+     repo = "UnNetHack";
+     # releases are not tagged
+-    rev = "c8c1a467bb114fc7cb9967d20ebf389e11e1e7fd";
+-    hash = "sha256-45sybOM2zCPCCuHGZ5sEeJzkgcwvi3MhgOC1v1kRwWg=";
++    rev = "7618459ee32b62004efb492ab7ac1b47c6852a80";
++    hash = "sha256-MZdwdjP9J+ZGz44eiMdAdMcBW9RW1HWiiZQ1x4dGyPE=";
+   };
+ 
+   patches = [
