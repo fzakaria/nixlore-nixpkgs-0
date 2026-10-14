@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/42] deadlock-mod-manager: install AppStream metainfo
-Date: Wed, 14 Oct 2026 21:22:20 +0000
-Message-ID: <574150.patch.5736f2cce262@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/42] emerald-legacy-launcher-unwrapped: install AppStream metainfo
+Date: Wed, 14 Oct 2026 21:22:21 +0000
+Message-ID: <574150.patch.80bcd2af5746@nixpkgs.nixlore.dev>
 In-Reply-To: <574150@nixpkgs.nixlore.dev>
 References: <574150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/5736f2cce26246965fc1208e9ad50d0cc59e8b96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/80bcd2af5746b028924871881e7110709e69d96f
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- pkgs/by-name/de/deadlock-mod-manager/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../by-name/em/emerald-legacy-launcher-unwrapped/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/de/deadlock-mod-manager/package.nix b/pkgs/by-name/de/deadlock-mod-manager/package.nix
-index eeeb6f28e492..cedd39c6777e 100644
---- a/pkgs/by-name/de/deadlock-mod-manager/package.nix
-+++ b/pkgs/by-name/de/deadlock-mod-manager/package.nix
-@@ -109,6 +109,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     )
+diff --git a/pkgs/by-name/em/emerald-legacy-launcher-unwrapped/package.nix b/pkgs/by-name/em/emerald-legacy-launcher-unwrapped/package.nix
+index c89c8ced11bb..027d63a5e1a1 100644
+--- a/pkgs/by-name/em/emerald-legacy-launcher-unwrapped/package.nix
++++ b/pkgs/by-name/em/emerald-legacy-launcher-unwrapped/package.nix
+@@ -78,6 +78,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '"createUpdaterArtifacts": true' '"createUpdaterArtifacts": false'
    '';
  
 +  postInstall = ''
-+    install -Dm644 apps/desktop/src-tauri/dev.stormix.deadlock-mod-manager.metainfo.xml -t $out/share/metainfo
++    install -Dm644 flatpak/io.github.Emerald_Legacy_Launcher.Emerald_Legacy_Launcher.metainfo.xml \
++      -t $out/share/metainfo
 +  '';
 +
-   desktopItems = [
-     (makeDesktopItem {
-       desktopName = "deadlock-mod-manager";
+   preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+     gappsWrapperArgs+=(
+       --prefix LD_LIBRARY_PATH : ${
