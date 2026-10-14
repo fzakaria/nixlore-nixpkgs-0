@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jack-client: 0.5.5 -> 0.5.7
-Date: Wed, 14 Oct 2026 12:39:34 +0000
-Message-ID: <573997.patch.31421ff66716@nixpkgs.nixlore.dev>
-In-Reply-To: <573997@nixpkgs.nixlore.dev>
-References: <573997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: 26.3-143 -> 26.3-181
+Date: Wed, 14 Oct 2026 12:42:04 +0000
+Message-ID: <573987.c6168590398@nixpkgs.nixlore.dev>
+In-Reply-To: <573987@nixpkgs.nixlore.dev>
+References: <573987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573997/commits/31421ff6671679bb0b88b454290d95b7b48c1933
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573987#issuecomment-6168590398
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jack-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@wrench-exile-legacy wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/jack-client/default.nix b/pkgs/development/python-modules/jack-client/default.nix
-index 06a6b18b2812..4132e9b89b18 100644
---- a/pkgs/development/python-modules/jack-client/default.nix
-+++ b/pkgs/development/python-modules/jack-client/default.nix
-@@ -13,14 +13,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "jack-client";
--  version = "0.5.5";
-+  version = "0.5.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "spatialaudio";
-     repo = "jackclient-python";
-     tag = finalAttrs.version;
--    hash = "sha256-SqDHFUlAtGbT/UJALykPvdP7+5KUlZkMpwYDjq+rU98=";
-+    hash = "sha256-zAeLNfQ71g/XTVmh2zwWjJ9nW+b7iVllj/BBi+q1df4=";
-   };
- 
-   patches = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: wrench-exile-legacy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: wrench-exile-legacy is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
