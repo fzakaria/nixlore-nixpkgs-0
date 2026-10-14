@@ -1,51 +1,42 @@
 From: "glyph" <mail@apophenic.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/56] fluxer-users, fluxer-messages: make cargo feature available in check phase
-Date: Wed, 14 Oct 2026 17:10:55 +0000
-Message-ID: <574069.patch.ed871c290899@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/56] fluxer-gateway: use wrapProgram instead of makeWrapper
+Date: Wed, 14 Oct 2026 17:10:56 +0000
+Message-ID: <574069.patch.dc347475c0ac@nixpkgs.nixlore.dev>
 In-Reply-To: <574069@nixpkgs.nixlore.dev>
 References: <574069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/ed871c2908997914be185bacf841be41a0f3ed28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/dc347475c0ac63cbe03245afe62ab3c10b662790
 X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/fluxer/messages.nix | 5 +----
- pkgs/servers/web-apps/fluxer/users.nix    | 5 +----
- 2 files changed, 2 insertions(+), 8 deletions(-)
+ pkgs/servers/web-apps/fluxer/gateway.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/fluxer/messages.nix b/pkgs/servers/web-apps/fluxer/messages.nix
-index 02422e90c7e7..94c0263c3bd1 100644
---- a/pkgs/servers/web-apps/fluxer/messages.nix
-+++ b/pkgs/servers/web-apps/fluxer/messages.nix
-@@ -17,10 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/servers/web-apps/fluxer/gateway.nix b/pkgs/servers/web-apps/fluxer/gateway.nix
+index ee44314f5ef8..f6dc29147d0e 100644
+--- a/pkgs/servers/web-apps/fluxer/gateway.nix
++++ b/pkgs/servers/web-apps/fluxer/gateway.nix
+@@ -128,12 +128,15 @@ beamPackages.rebar3Relx {
+     '';
  
-   cargoHash = fluxerHashes.cargo.hash;
+   postFixup = ''
+-    mv $out/bin/fluxer_gateway $out/bin/fluxer_gateway-unwrapped
+-    makeWrapper \
+-      $out/bin/fluxer_gateway-unwrapped \
+-      $out/bin/fluxer_gateway \
++    wrapProgram $out/bin/fluxer_gateway \
+       --set-default FLUXER_ERLANG_NODE_NAME fluxer-gateway@127.0.0.1 \
+       --run 'export RELX_OUT_FILE_PATH="''${RELX_OUT_FILE_PATH:-$(mktemp -d)}"' \
++      --prefix PATH : "${
++        lib.mkBinPath [
++          coreutils
++          gawk
++        ]
++      }"
  
--  cargoBuildFlags = [
--    "--features"
--    "scylla"
--  ];
-+  buildFeatures = [ "scylla" ];
-   buildAndTestSubdir = "fluxer_messages";
-   checkType = "debug"; # because of fluxer_svc/src/transport.rs:533:20
- 
-diff --git a/pkgs/servers/web-apps/fluxer/users.nix b/pkgs/servers/web-apps/fluxer/users.nix
-index 9d205e08d5e2..8ef464e5ed24 100644
---- a/pkgs/servers/web-apps/fluxer/users.nix
-+++ b/pkgs/servers/web-apps/fluxer/users.nix
-@@ -17,10 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = fluxerHashes.cargo.hash;
- 
--  cargoBuildFlags = [
--    "--features"
--    "scylla"
--  ];
-+  buildFeatures = [ "scylla" ];
-   buildAndTestSubdir = "fluxer_users";
- 
-   nativeCheckInputs = [
+     install --mode=0755 scripts/docker_entrypoint.sh $out/bin/fluxer_gateway-entrypoint
+     substituteInPlace $out/bin/fluxer_gateway-entrypoint \
