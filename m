@@ -1,90 +1,53 @@
-From: "grindhold" <grindhold@gmx.net>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-embed-video: init at 1.4.10
-Date: Wed, 14 Oct 2026 16:36:32 +0000
-Message-ID: <574056.patch.976fec910a71@nixpkgs.nixlore.dev>
-In-Reply-To: <574056@nixpkgs.nixlore.dev>
-References: <574056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curlMinimal: 8.22.0 -> 8.23.0
+Date: Wed, 14 Oct 2026 16:37:47 +0000
+Message-ID: <574057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574056/commits/976fec910a716aa6ff4c8c91efa89ccb8d635ea0
-X-GitHub-Login: grindhold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574057
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../django-embed-video/default.nix            | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-embed-video/default.nix
+https://daniel.haxx.se/blog/2026/10/14/curl-8-23-0/
+https://curl.se/ch/8.23.0.html
 
-diff --git a/pkgs/development/python-modules/django-embed-video/default.nix b/pkgs/development/python-modules/django-embed-video/default.nix
-new file mode 100644
-index 000000000000..772822d6d90f
---- /dev/null
-+++ b/pkgs/development/python-modules/django-embed-video/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+
-+  setuptools,
-+  setuptools-scm,
-+  readme,
-+  django,
-+  requests,
-+
-+  nix-update-script,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "django-embed-video";
-+  version = "1.4.11";
-+  __structuredAttrs = true;
-+
-+  pyproject = true;
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+    readme
-+  ];
-+
-+  dependencies = [
-+    django
-+    requests
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "jazzband";
-+    repo = "django-embed-video";
-+    tag = finalAttrs.version;
-+    hash = "sha256-aftT558x/ffbfotzPfmG2ByDBlvV4m36XD7WMzRIBXw=";
-+  };
-+
-+  pythonImportsCheck = [ "embed_video" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Django app for easy embedding YouTube and Vimeo videos and music from SoundCloud";
-+    homepage = "https://github.com/jazzband/django-embed-video";
-+    changelog = "https://github.com/jazzband/django-embed-video/blog/${finalAttrs.src.rev}/CHANGES.rst";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ grindhold ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b6ce40ab38a..8eb770f97dca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4667,6 +4667,8 @@ self: super: with self; {
- 
-   django-elasticsearch-dsl = callPackage ../development/python-modules/django-elasticsearch-dsl { };
- 
-+  django-embed-video = callPackage ../development/python-modules/django-embed-video { };
-+
-   django-encrypted-model-fields =
-     callPackage ../development/python-modules/django-encrypted-model-fields
-       { };
+Fixes a bunch of low severity and one high severity vulnerabilities:
+https://curl.se/docs/vuln-8.22.0.html
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574057
+base-commit: 2ccc8af99d9ca70b974945ca8e0eb42d569778bd
