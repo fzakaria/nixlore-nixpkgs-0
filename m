@@ -1,33 +1,27 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
-Date: Wed, 14 Oct 2026 07:30:51 +0000
-Message-ID: <544993.rc4267955375@nixpkgs.nixlore.dev>
-In-Reply-To: <544993.rc4119573127@nixpkgs.nixlore.dev>
-References: <544993@nixpkgs.nixlore.dev> <544993.rc4119573127@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 18:12:19 +0000
+Message-ID: <544993.rc4274523340@nixpkgs.nixlore.dev>
+In-Reply-To: <544993.patch.78d12f54ec83@nixpkgs.nixlore.dev>
+References: <544993@nixpkgs.nixlore.dev> <544993.patch.78d12f54ec83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r4267955375
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r4274523340
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/rocq-modules/rocqide-server/default.nix b/pkgs/development/rocq-modules/rocqide-server/default.nix
-> @@ -0,0 +1,113 @@
+> @@ -0,0 +1,112 @@
 > [...]
-> +      || rocq-core.version == "dev"
-> +    then
-> +      {
-> +        # Don't use a hash since we can't pin a particular commit if we choose
-> +        # to build the upstream `master` branch of Rocq.
-> +        version = "dev"; # Same behavior as in rocq-core
-> +        src = (rocq-core.override { version = "master"; }).src;
-> +      }
+> +
+> +let
+> +  # Check if string `x` is a version (e.g. "9.2.0" or "9.2")
+> +  # Initial definition
+> +  isRocqVersion = x: lib.isString x && lib.strings.match "^([0-9]+)(\\.[0-9]+)*$" x != null;
+> +
+> +  # Check if the version that is selected will be at most (exclusive) vMax
+> +  versionAtMost =
 
-> Would it solve the issue to just add some explicit overrides for `rocqide` and `rocqide-server` [here](https://github.com/rocq-community/coq-nix-toolbox/blob/35ce11f72aadb0a2ad884d146673ba1fd70ead47/.nix/fallback-config.nix#L37-L44)?
-
-If we ever want to do it, I agree it's the way it should be done
- 
-> Does it mean that the PR is ready to merge then?
-
-My understanding is that yes, this is ready
+If it's exclusive, wouldn't it make more sense to call it `versionLessThan` or `versionOlder`?
