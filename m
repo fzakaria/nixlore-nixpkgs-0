@@ -1,35 +1,42 @@
 From: "glyph" <mail@apophenic.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/56] fluxer-media-proxy: use wrapProgram instead of makeWrapper
-Date: Wed, 14 Oct 2026 17:10:59 +0000
-Message-ID: <574069.patch.094a8b20c242@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/56] fluxer-app-proxy: remove redundant nativeBuildInputs
+Date: Wed, 14 Oct 2026 17:11:00 +0000
+Message-ID: <574069.patch.2e7a411bff52@nixpkgs.nixlore.dev>
 In-Reply-To: <574069@nixpkgs.nixlore.dev>
 References: <574069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/094a8b20c2425590230bd89197918fac3c6c994e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/2e7a411bff5270bd9dccfbaa5b57a28230fe5ed5
 X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/fluxer/media-proxy.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/servers/web-apps/fluxer/app-proxy.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/fluxer/media-proxy.nix b/pkgs/servers/web-apps/fluxer/media-proxy.nix
-index 1b4c92b4aa80..e50b107bea04 100644
---- a/pkgs/servers/web-apps/fluxer/media-proxy.nix
-+++ b/pkgs/servers/web-apps/fluxer/media-proxy.nix
-@@ -65,11 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/servers/web-apps/fluxer/app-proxy.nix b/pkgs/servers/web-apps/fluxer/app-proxy.nix
+index 5f09567d180c..6ab776d76a00 100644
+--- a/pkgs/servers/web-apps/fluxer/app-proxy.nix
++++ b/pkgs/servers/web-apps/fluxer/app-proxy.nix
+@@ -4,7 +4,6 @@
+   pnpm_11,
+   cacert,
+   cargo,
+-  rustc,
+   clang,
+   lld,
+   brotli,
+@@ -70,11 +69,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     pnpmConfigHook
+     pkg-config
+     cargo
+-    rustc
+     clang.cc
+     lld
+     brotli
+-    rustPlatform.cargoSetupHook
+     wasm-bindgen-cli
    ];
  
-   postInstall = ''
--    mv $out/bin/fluxer-media-proxy $out/bin/fluxer-media-proxy_unwrapped
--
--    makeWrapper \
--      $out/bin/fluxer-media-proxy_unwrapped \
--      $out/bin/fluxer-media-proxy \
-+    wrapProgram $out/bin/fluxer-media-proxy \
-       --suffix LD_PRELOAD : ${jemalloc}/lib/libjemalloc.so \
-       --set-default MALLOC_CONF "background_thread:true,metadata_thp:auto,dirty_decay_ms:5000,muzzy_decay_ms:5000" \
-       --set-default VIPS_CONCURRENCY 1 \
