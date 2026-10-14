@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] visual-paradigm-ce: fix dependency openjdk version as openjdk11
-Date: Wed, 14 Oct 2026 15:18:44 +0000
-Message-ID: <574033.closed.1791991124@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 15:18:46 +0000
+Message-ID: <574033.reopened.1791991126@nixpkgs.nixlore.dev>
 In-Reply-To: <574033@nixpkgs.nixlore.dev>
 References: <574033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
