@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vinegar: 1.9.3 -> 1.9.4
-Date: Wed, 14 Oct 2026 09:11:35 +0000
-Message-ID: <573788.c6164937471@nixpkgs.nixlore.dev>
-In-Reply-To: <573788@nixpkgs.nixlore.dev>
-References: <573788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 26-05-4-1 -> 26-05-5-1
+Date: Wed, 14 Oct 2026 09:12:02 +0000
+Message-ID: <573877.merged.1791969122@nixpkgs.nixlore.dev>
+In-Reply-To: <573877@nixpkgs.nixlore.dev>
+References: <573877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573788#issuecomment-6164937471
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573877
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you also update kombucha?
+Merged into master as e6e774878e5fac3f1660f8beea9523c3272c23c7.
