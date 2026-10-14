@@ -1,63 +1,24 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sub-store: 2.22.26 -> 2.42.3
-Date: Wed, 14 Oct 2026 06:38:39 +0000
-Message-ID: <573913.patch.253184ffae8f@nixpkgs.nixlore.dev>
-In-Reply-To: <573913@nixpkgs.nixlore.dev>
-References: <573913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] ci/github-script/reminders: don't remind on cherry-picks
+Date: Wed, 14 Oct 2026 06:39:05 +0000
+Message-ID: <573914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573913/commits/253184ffae8f232ae3c3a2eaaba2fc831337ddcd
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573914
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sub-store/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #572900.
 
-diff --git a/pkgs/by-name/su/sub-store/package.nix b/pkgs/by-name/su/sub-store/package.nix
-index e292d67e7de5..a8cdf01be38e 100644
---- a/pkgs/by-name/su/sub-store/package.nix
-+++ b/pkgs/by-name/su/sub-store/package.nix
-@@ -3,7 +3,7 @@
-   buildNpmPackage,
-   fetchFromGitHub,
- 
--  pnpm_10,
-+  pnpm_11,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   makeBinaryWrapper,
-@@ -12,17 +12,17 @@
-   nodejs,
- }:
- let
--  pnpm = pnpm_10;
-+  pnpm = pnpm_11;
- in
- buildNpmPackage (finalAttrs: {
-   pname = "sub-store";
--  version = "2.22.26";
-+  version = "2.42.3";
- 
-   src = fetchFromGitHub {
-     owner = "sub-store-org";
-     repo = "Sub-Store";
-     tag = finalAttrs.version;
--    hash = "sha256-EDYPDLB4oKAcArim9xIeyH4ijrRa4tTa2elfDaOpBfk=";
-+    hash = "sha256-xiWmZ3iCmMUqY7v6Vbs6ksKTZVpKNkWK7Z5o6nTrfsE=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/backend";
-@@ -41,8 +41,8 @@ buildNpmPackage (finalAttrs: {
-       sourceRoot
-       ;
-     inherit pnpm;
--    fetcherVersion = 3;
--    hash = "sha256-4RFzky/KaRSNvBizH717KtiwavO+KB69AwPKAAnTmh4=";
-+    fetcherVersion = 4;
-+    hash = "sha256-EhLZOQGjc3A3wLsJyeV9P0woAewK8GWpQnyIRIYVgB8=";
-   };
- 
-   npmConfigHook = pnpmConfigHook;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573914
+base-commit: 952dd4355e1932709b993aa31de5e5b7bbe114f7
