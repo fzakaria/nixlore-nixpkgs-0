@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: 2.03.41 -> 2.03.43
-Date: Wed, 14 Oct 2026 18:00:34 +0000
-Message-ID: <574081.r5522343097@nixpkgs.nixlore.dev>
-In-Reply-To: <574081@nixpkgs.nixlore.dev>
-References: <574081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] telegram-bot-api: 10.2 -> 10.3
+Date: Wed, 14 Oct 2026 18:00:54 +0000
+Message-ID: <574074.c6174906872@nixpkgs.nixlore.dev>
+In-Reply-To: <574074@nixpkgs.nixlore.dev>
+References: <574074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574081#pullrequestreview-5522343097
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574074#issuecomment-6174906872
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 6462 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+@NixOS/nixpkgs-merge-bot merge
