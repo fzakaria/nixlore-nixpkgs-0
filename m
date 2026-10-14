@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/govee2mqtt: add extraArgs option
-Date: Wed, 14 Oct 2026 15:22:52 +0000
-Message-ID: <571509.merged.1791991372@nixpkgs.nixlore.dev>
-In-Reply-To: <571509@nixpkgs.nixlore.dev>
-References: <571509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] linux: generate deterministic module signatures and certificates
+Date: Wed, 14 Oct 2026 15:36:11 +0000
+Message-ID: <571181.c6172090378@nixpkgs.nixlore.dev>
+In-Reply-To: <571181@nixpkgs.nixlore.dev>
+References: <571181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571509
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571181#issuecomment-6172090378
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 388d197c7ff5a1955cb3af5406f3cf9271c7c74f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/eac-linux-v2-requirements-vs-boot-security-work-in-549372/80560/1
