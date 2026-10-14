@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] git: compress closure
-Date: Wed, 14 Oct 2026 10:00:37 +0000
-Message-ID: <572595.c6165792993@nixpkgs.nixlore.dev>
-In-Reply-To: <572595@nixpkgs.nixlore.dev>
-References: <572595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shapely: 2.1.2 -> 2.2.0
+Date: Wed, 14 Oct 2026 11:02:52 +0000
+Message-ID: <572939.c6166874707@nixpkgs.nixlore.dev>
+In-Reply-To: <572939@nixpkgs.nixlore.dev>
+References: <572939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572595#issuecomment-6165792993
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572939#issuecomment-6166874707
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7756
+@NixOS/geospatial A dependency on staging (rustc) doesn't build, so I cannot really test it. Should we merge and see?
