@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-six: 1.17.0.20260724 -> 1.17.0.20261008
-Date: Wed, 14 Oct 2026 23:49:29 +0000
-Message-ID: <574194.patch.7cf20ce08ed7@nixpkgs.nixlore.dev>
-In-Reply-To: <574194@nixpkgs.nixlore.dev>
-References: <574194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tabularis: 0.22.0 -> 0.28.0
+Date: Wed, 14 Oct 2026 23:50:07 +0000
+Message-ID: <574195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574194/commits/7cf20ce08ed7147f6c4303178fe77c86b148581d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574195
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-six/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Update to [v0.28.0](https://github.com/TabularisDB/tabularis/releases/tag/v0.28.0) ([diff](https://github.com/TabularisDB/tabularis/compare/v0.22.0...v0.28.0))
+- Fixes #572840
 
-diff --git a/pkgs/development/python-modules/types-six/default.nix b/pkgs/development/python-modules/types-six/default.nix
-index 739b9cb65482..cb1798dbe02f 100644
---- a/pkgs/development/python-modules/types-six/default.nix
-+++ b/pkgs/development/python-modules/types-six/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "types-six";
--  version = "1.17.0.20260724";
-+  version = "1.17.0.20261008";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_six";
-     inherit (finalAttrs) version;
--    hash = "sha256-16v6gtQOt9+7Y1bFsau03ch+CFRRWiE1Eua+mMXWvAI=";
-+    hash = "sha256-eY0oKDNMSw2xYV1AIjzNjXn9Y+7HjLkgVsgpLBH4vfY=";
-   };
- 
-   build-system = [ setuptools ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574195
+base-commit: 918a7fa93d15821a70118bf62cb4e1204e5b24ea
