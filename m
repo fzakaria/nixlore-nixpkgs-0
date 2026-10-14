@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.fastmcp: 3.4.7 -> 4.0.10
-Date: Wed, 14 Oct 2026 16:57:07 +0000
-Message-ID: <563493.rc4273771053@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 16:57:22 +0000
+Message-ID: <563493.rc4273773725@nixpkgs.nixlore.dev>
 In-Reply-To: <563493@nixpkgs.nixlore.dev>
 References: <563493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493#discussion_r4273771053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493#discussion_r4273773725
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
 > @@ -41,10 +41,12 @@ buildPythonPackage (finalAttrs: {
-> [...]
->      deepdiff
-> -    fastmcp
-> +    mcp
->      pycognito
->      pyjwt
-> -  ];
-> +  ]
-> +  # Upstream asks for `mcp[cli]`, whose `mcp.server.fastmcp` only exists in mcp 1.x
+>      aiointercept
 
 ```suggestion
 ```
