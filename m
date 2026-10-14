@@ -1,35 +1,46 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/82] swiftPackages.swift-asn1: only define targets once
-Date: Wed, 14 Oct 2026 12:57:32 +0000
-Message-ID: <574002.patch.292ebe566b77@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/82] swiftPackages.swift-build: only define targets once
+Date: Wed, 14 Oct 2026 12:57:33 +0000
+Message-ID: <574002.patch.bb50badd1881@nixpkgs.nixlore.dev>
 In-Reply-To: <574002@nixpkgs.nixlore.dev>
 References: <574002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/292ebe566b77353db7399427bcd133c5c8a38b3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/bb50badd188144d6da0e329ffc03a9dad2ca7395
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sw/swift-asn1/files/SwiftASN1Config.cmake        | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../swift-build/files/SwiftBuildConfig.cmake  | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-asn1/files/SwiftASN1Config.cmake b/pkgs/development/compilers/swift/by-name/sw/swift-asn1/files/SwiftASN1Config.cmake
-index ddcb6b154d6d..20452a9fde2e 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-asn1/files/SwiftASN1Config.cmake
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-asn1/files/SwiftASN1Config.cmake
-@@ -1,5 +1,7 @@
--add_library(SwiftASN1 @buildType@ IMPORTED)
--set_target_properties(SwiftASN1 PROPERTIES
--    IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}SwiftASN1${CMAKE_@buildType@_LIBRARY_SUFFIX}"
--    INTERFACE_INCLUDE_DIRECTORIES "@include@/lib/swift/@swiftPlatform@"
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/files/SwiftBuildConfig.cmake b/pkgs/development/compilers/swift/by-name/sw/swift-build/files/SwiftBuildConfig.cmake
+index e3eccaa4f08b..373807f9ddb3 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-build/files/SwiftBuildConfig.cmake
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-build/files/SwiftBuildConfig.cmake
+@@ -1,11 +1,14 @@
+-add_library(SwiftBuild::SwiftBuild @buildType@ IMPORTED)
+-set_target_properties(SwiftBuild::SwiftBuild PROPERTIES
+-    IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}SwiftBuild${CMAKE_@buildType@_LIBRARY_SUFFIX}"
+-    INTERFACE_INCLUDE_DIRECTORIES "@include@/include;@include@/lib/swift/@swiftPlatform@"
++set(SwiftBuildModules
++        SwiftBuild
++        SWBBuildService
+ )
+ 
+-add_library(SwiftBuild::SWBBuildService @buildType@ IMPORTED)
+-set_target_properties(SwiftBuild::SWBBuildService PROPERTIES
+-    IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}SWBBuildService${CMAKE_@buildType@_LIBRARY_SUFFIX}"
+-    INTERFACE_INCLUDE_DIRECTORIES "@include@/include;@include@/lib/swift/@swiftPlatform@"
 -)
-+if (NOT TARGET SwiftASN1)
-+    add_library(SwiftASN1 @buildType@ IMPORTED)
-+    set_target_properties(SwiftASN1 PROPERTIES
-+            IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}SwiftASN1${CMAKE_@buildType@_LIBRARY_SUFFIX}"
-+            INTERFACE_INCLUDE_DIRECTORIES "@include@/lib/swift/@swiftPlatform@"
-+    )
-+endif ()
++foreach (SwiftBuildModule ${SwiftBuildModules})
++    if (NOT TARGET SwiftBuild::${SwiftBuildModule})
++        add_library(SwiftBuild::${SwiftBuildModule} @buildType@ IMPORTED)
++        set_target_properties(SwiftBuild::${SwiftBuildModule} PROPERTIES
++                IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}${SwiftBuildModule}${CMAKE_@buildType@_LIBRARY_SUFFIX}"
++                INTERFACE_INCLUDE_DIRECTORIES "@include@/include;@include@/lib/swift/@swiftPlatform@"
++        )
++    endif ()
++endforeach ()
