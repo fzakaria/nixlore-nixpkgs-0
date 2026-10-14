@@ -1,142 +1,181 @@
 From: "glyph" <mail@apophenic.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/56] nixos/fluxer: fixup seaweedfs service
-Date: Wed, 14 Oct 2026 17:11:22 +0000
-Message-ID: <574069.patch.2c4bba2a82e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/56] nixos/fluxer: module meta
+Date: Wed, 14 Oct 2026 17:11:23 +0000
+Message-ID: <574069.patch.8ea92a235aef@nixpkgs.nixlore.dev>
 In-Reply-To: <574069@nixpkgs.nixlore.dev>
 References: <574069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/2c4bba2a82e05fad8fff82c49f616dfb037ec205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/8ea92a235aeffe18305b1dd41d2702b3a0daccb9
 X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-apps/fluxer/default.nix      | 26 ++++++++++++-------
- .../services/web-apps/fluxer/media-proxy.nix  |  2 +-
- .../services/web-apps/fluxer/seaweedfs.nix    | 14 +++++-----
- 3 files changed, 24 insertions(+), 18 deletions(-)
+ nixos/doc/manual/redirects.json               |  15 +++
+ .../services/web-apps/fluxer/default.nix      |  10 +-
+ .../services/web-apps/fluxer/fluxer.md        | 102 ++++++++++++++++++
+ 3 files changed, 124 insertions(+), 3 deletions(-)
+ create mode 100644 nixos/modules/services/web-apps/fluxer/fluxer.md
 
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 43b151b88bbe..ff5847dd6b27 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -20,6 +20,21 @@
+   "module-services-jellystat-troubleshooting": [
+     "index.html#module-services-jellystat-troubleshooting"
+   ],
++  "module-services-fluxer": [
++    "index.html#module-services-fluxer"
++  ],
++  "module-services-fluxer-configuration": [
++    "index.html#module-services-fluxer-configuration"
++  ],
++  "module-services-fluxer-distributed-setup": [
++    "index.html#module-services-fluxer-distributed-setup"
++  ],
++  "module-services-fluxer-getting-started": [
++    "index.html#module-services-fluxer-getting-started"
++  ],
++  "module-services-fluxer-secrets": [
++    "index.html#module-services-fluxer-secrets"
++  ],
+   "module-services-netbird-relay": [
+     "index.html#module-services-netbird-relay"
+   ],
 diff --git a/nixos/modules/services/web-apps/fluxer/default.nix b/nixos/modules/services/web-apps/fluxer/default.nix
-index 0400ba6a1eef..be5107b5c1d4 100644
+index be5107b5c1d4..4128bd0fd12e 100644
 --- a/nixos/modules/services/web-apps/fluxer/default.nix
 +++ b/nixos/modules/services/web-apps/fluxer/default.nix
-@@ -661,7 +661,19 @@ in
-       meilisearch = {
-         enable = lib.mkEnableOption "Meilisearch for use with fluxer";
-       };
--      seaweedfs.enable = lib.mkEnableOption "SeaweedFS for use with fluxer";
-+      seaweedfs = {
-+        enable = lib.mkEnableOption "SeaweedFS for use with fluxer";
-+        admin_user_file = lib.mkOption {
-+          description = "File containing the admin username for seaweedfs. Ephemeral";
-+          type = types.path;
-+          default = "/run/fluxer/generated/s3_admin_user";
-+        };
-+        admin_pass_file = lib.mkOption {
-+          description = "File containing the admin password for seaweedfs. Ephemeral";
-+          type = types.path;
-+          default = "/run/fluxer/generated/s3_admin_pass";
-+        };
-+      };
-       livekit = {
-         enable = lib.mkEnableOption "Livekit for use with fluxer";
-       };
-@@ -978,6 +990,8 @@ in
-         openssl rand -hex 64 | tr -d "\n" > $RUNTIME_DIRECTORY/media_key
-         openssl rand -hex 64 | tr -d "\n" > $RUNTIME_DIRECTORY/s3_access_key
-         openssl rand -hex 64 | tr -d "\n" > $RUNTIME_DIRECTORY/s3_secret_key
-+        openssl rand -hex 64 | tr -d "\n" > $RUNTIME_DIRECTORY/s3_admin_user
-+        openssl rand -hex 64 | tr -d "\n" > $RUNTIME_DIRECTORY/s3_admin_pass
-         openssl rand -hex 64 | tr -d "\n" > $RUNTIME_DIRECTORY/meilisearch_master_key
-         openssl rand -hex 64 | tr -d "\n" > $RUNTIME_DIRECTORY/setup_token
- 
-@@ -1096,8 +1110,7 @@ in
-         ssl = mkIf cfg.aux.pgsql.enable "false";
-       };
-       s3 = {
--        # TODO change when switching out seaweedfs module
--        endpoint = mkIf cfg.aux.seaweedfs.enable "http://192.168.0.130:8333";
-+        endpoint = mkIf cfg.aux.seaweedfs.enable "http://127.0.0.1:8333";
-         region = mkIf cfg.aux.seaweedfs.enable "local";
-         read_signed = true;
-         bucket = {
-@@ -1106,8 +1119,6 @@ in
-           reports = mkDefault "fluxer-reports";
-           harvests = mkDefault "fluxer-harvests";
-         };
--        #access_key_id = cfg.settings.s3.access_key;
--        #secret_access_key = cfg.settings.s3.secret_key;
-       };
-       search = mkIf cfg.aux.meilisearch.enable {
-         engine = "meilisearch";
-@@ -1124,10 +1135,5 @@ in
-     services.fluxer.unfurl.shard.settings = {
+@@ -784,9 +784,6 @@ in
+       enable = true;
+       masterKeyFile = cfg.settings.search.api_key.file;
+       settings = {
+-        experimental_dumpless_upgrade = true;
+-        # upgrade_db = true; # TODO for 26.11 and later
+-        no_analytics = true;
+         env = "production";
+         max_indexing_memory = "256MB";
+         max_indexing_threads = 2;
+@@ -1136,4 +1133,11 @@ in
        media_proxy.endpoint = cfg.settings.internal.media_proxy_endpoint;
      };
--
--    # Because gifs-shard uses yet another different set of env vars
--    services.fluxer.gifs.shard.settings = {
--      #media.endpoint = cfg.settings.internal.media_proxy_endpoint;
--    };
    };
++
++  meta = {
++    maintainers = with lib.maintainers; [
++      strangeglyph
++    ];
++    doc = ./fluxer.md;
++  };
  }
-diff --git a/nixos/modules/services/web-apps/fluxer/media-proxy.nix b/nixos/modules/services/web-apps/fluxer/media-proxy.nix
-index 998c160d2277..930a1644556d 100644
---- a/nixos/modules/services/web-apps/fluxer/media-proxy.nix
-+++ b/nixos/modules/services/web-apps/fluxer/media-proxy.nix
-@@ -21,7 +21,7 @@ in
-       (propagateDefaults 1500 cfg.settings)
-       {
-         media_proxy = {
--          host = "127.0.0.1"; # TODO verify
-+          host = "127.0.0.1";
-           mode = lib.mkDefault "upload";
-           storage_backend = lib.mkDefault "s3";
-         };
-diff --git a/nixos/modules/services/web-apps/fluxer/seaweedfs.nix b/nixos/modules/services/web-apps/fluxer/seaweedfs.nix
-index 4d60179f57f6..5d3e474afcb1 100644
---- a/nixos/modules/services/web-apps/fluxer/seaweedfs.nix
-+++ b/nixos/modules/services/web-apps/fluxer/seaweedfs.nix
-@@ -1,5 +1,3 @@
--# TODO for testing, remove before merging
--# (and maybe wait for a seaweedfs module in nixos)
- {
-   settingsToEnvVars,
-   loadCredential,
-@@ -21,10 +19,9 @@ in
-       enable = true;
-       wantedBy = [ "network-online.target" ];
-       script = ''
--        set -ux
-+        set -u
-         set -o pipefail
- 
--
-         cat > $RUNTIME_DIRECTORY/config.json <<EOF
-         {
-           "identities": [
-@@ -42,8 +39,8 @@ in
-         }
-         EOF
- 
--        ADMIN_USER="$(cat $CREDENTIALS_DIRECTORY/FLUXER_S3_ADMIN_USER_FILE)"
--        ADMIN_PASS="$(cat $CREDENTIALS_DIRECTORY/FLUXER_S3_ADMIN_PASS_FILE)"
-+        ADMIN_USER="$(cat $CREDENTIALS_DIRECTORY/s3_admin_user)"
-+        ADMIN_PASS="$(cat $CREDENTIALS_DIRECTORY/s3_admin_pass)"
- 
-         ${lib.getExe pkgs.seaweedfs} mini \
-           -s3 \
-@@ -62,7 +59,10 @@ in
-         RuntimeDirectory = "seaweedfs";
-         RuntimeDirectoryMode = "0700";
-         DynamicUser = true;
--        LoadCredential = loadCredential cfg.settings;
-+        LoadCredential = (loadCredential cfg.settings) ++ [
-+          "s3_admin_user:${cfg.aux.seaweedfs.admin_user_file}"
-+          "s3_admin_pass:${cfg.aux.seaweedfs.admin_pass_file}"
-+        ];
-       };
-     };
-   };
+diff --git a/nixos/modules/services/web-apps/fluxer/fluxer.md b/nixos/modules/services/web-apps/fluxer/fluxer.md
+new file mode 100644
+index 000000000000..45fcbcf8e5c4
+--- /dev/null
++++ b/nixos/modules/services/web-apps/fluxer/fluxer.md
+@@ -0,0 +1,102 @@
++# Fluxer {#module-services-fluxer}
++
++Fluxer is a self-hostable, free, and open-source chat and VoIP platform.
++
++## Getting Started {#module-services-fluxer-getting-started}
++
++A minimal setup can be achieved as follows:
++
++```nix
++{
++  services.fluxer = {
++    enable = true;
++    aux = {
++      nats.enable = true;
++      pgsql.enable = true;
++      valkey.enable = true;
++      meilisearch.enable = true;
++      seaweedfs.enable = true;
++      nginx.enable = true; # or alternatively, caddy.enable = true
++    };
++    settings = {
++      domain = "fluxer.example.com";
++      vapid.email = "admin@fluxer.example.com";
++      nats = {
++        auth_token.file = "/path/to/secret";
++        auth_token_bcrypt = "some-plaintext-hash";
++      };
++    };
++  };
++}
++```
++
++The nats auth token and corresponding hash can be generated by running `nix-shell -p natscli --run 'nats server passwd --generate'`
++
++## Configuration {#module-services-fluxer-configuration}
++
++The attributes under `settings` are turned into environment variables by uppercasing them, concatenating them with `_` and prefixing them with `FLUXER_`. For example, the configuration above would be transformed into the following set of environment variables:
++
++```env
++FLUXER_DOMAIN=fluxer.example.com
++FLUXER_VAPID_EMAIL=admin@fluxer.example.com
++FLUXER_NATS_AUTH_TOKEN_FILE=/path/to/secret
++FLUXER_NATS_AUTH_TOKEN_BCRYPT=some-plaintext-hash
++```
++
++Attributes ending in `.file` are passed through systemd's `LoadCredential` mechanism. You do not need to ensure that the services have read permission to the files.
++
++A full reference for configuration options can be found in the [official Fluxer documentation](https://docs.fluxer.com/operator/environment/)
++
++## Secrets {#module-services-fluxer-secrets}
++
++Fluxer needs a large number of configured secrets. As much as possible, the module generates secrets for you (refer to `fluxer-pregenerate-secrets.service` for details). Nats requires the hashed auth token to be passed directly, it therefore needs to be set manually. All other secrets can be manually overriden if you require more control over them.
++
++Most of the secrets accept any random string. The following secrets require special attention:
++
++- The web-push VAPID keys can be generated with `nix-shell -p nodejs --run 'npx web-push generate-vapid-keys'`.
++- The media upload and attachment secrets need to be base64-encoded and at least 32 bytes long. Use `nix-shell -p openssl --run 'openssl rand -base64 32'`.
++- The nats auth token needs to be bcrypt hash. A random token and the corresponding hash can be generated with `nix-shell -p natscli --run 'nats server passwd --generate'`.
++- Livekit API keys can be generated with `nix-shell -p livekit --run 'livekit-server generate-keys'`. The first line is an identifier and the second line the corresponding secret.
++
++## Distributed Setup {#module-services-fluxer-distributed-setup}
++
++Fluxer is composed from multiple services and all of the services can theoretically run on different machines. To facilitate this, the subservices can be individually enabled or disabled and have their own settings (with defaults taken from `config.services.fluxer.settings`). Additionally, you will want to
++
++- manually configure all shared secrets
++- Configure internal (and potentially public) service endpoints.
++
++The default public endpoints are:
++```nix
++{
++  services.fluxer.settings = {
++    api.endpoint = "https://fluxer.example.com/api";
++    api.client_endpoint = "https://fluxer.example.com/api";
++    app.endpoint = "https://fluxer.example.com/";
++    gateway.endpoint = "wss://fluxer.example.com/gateway";
++    media.endpoint = "https://fluxer.example.com/media";
++    media_proxy.upload_relay.endpoint = "https://fluxer.example.com/media";
++    admin.endpoint = "https://fluxer.example.com/admin";
++    marketing.endpoint = "https://fluxer.example.com/marketing";
++    invite.endpoint = "https://fluxer.example.com/invite";
++    gift.endpoint = "https://fluxer.example.com/gift";
++  };
++}
++```
++
++::: {.warning}
++In the default setup, fluxer serves static assets via the app-proxy. If you want to serve them differently, you can set `static_cdn.endpoint`. If not, leave this option unset or you will break the web app.
++:::
++
++The default internal endpoints are:
++```nix
++{
++  services.fluxer.settings.internal = {
++    api_endpoint = "http://127.0.0.1:10000";
++    admin_endpoint = "http://127.0.0.1:10001";
++    gateway_endpoint = "http://127.0.0.1:10002";
++    media_proxy_endpoint = "http://127.0.0.1:10003";
++    app_proxy_endpoint = "http://127.0.0.1:10004";
++    livekit_endpoint = "http://127.0.0.1:7880";
++  };
++}
++```
