@@ -1,27 +1,17 @@
 From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ziglint: 0.6.1 -> 0.6.2
-Date: Wed, 14 Oct 2026 15:31:52 +0000
-Message-ID: <574026.c6172001046@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 15:31:57 +0000
+Message-ID: <574026.r5520454994@nixpkgs.nixlore.dev>
 In-Reply-To: <574026@nixpkgs.nixlore.dev>
 References: <574026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574026#issuecomment-6172001046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574026#pullrequestreview-5520454994
 X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574026`
-Commit: `5377e0e821b7163232e88c7f77741856df322ae5`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ziglint
+Reviewed-by: nanoyaki <nanoyaki@users.noreply.github.com>
