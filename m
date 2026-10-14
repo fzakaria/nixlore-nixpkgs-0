@@ -1,27 +1,24 @@
-From: "cakeforcat" <cakeforcat@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solidcraft: init at 0.51.2
-Date: Wed, 14 Oct 2026 14:43:10 +0000
-Message-ID: <573809.rc4272278243@nixpkgs.nixlore.dev>
-In-Reply-To: <573809.rc4272047905@nixpkgs.nixlore.dev>
-References: <573809@nixpkgs.nixlore.dev> <573809.rc4272047905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.systems: build MinGW with the split GCC package set
+Date: Wed, 14 Oct 2026 14:43:46 +0000
+Message-ID: <573992.c6171028354@nixpkgs.nixlore.dev>
+In-Reply-To: <573992@nixpkgs.nixlore.dev>
+References: <573992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809#discussion_r4272278243
-X-GitHub-Login: cakeforcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573992#issuecomment-6171028354
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/solidcraft/package.nix b/pkgs/by-name/so/solidcraft/package.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +  #   wrapProgram $out/bin/solidcraft \
-> +  #     --prefix LD_LIBRARY_PATH : "${libraryPath pkgs}" \
-> +  #     --set-default XDG_DATA_DIRS /usr/local/share:/usr/share \
-> +  #     --prefix XDG_DATA_DIRS : "$out/share:${driverShareDir pkgs}"
-> +  # '';
-> +
-> +  meta = {
-> +    description = "Rust-native parametric 3D CAD app";
+This is a pretty big change and it's not great to see it immediately be unable to even eval in CI. Several things to test pre-merge:
 
-This is adapted from the project's own flake, I leaving it to the original author is best.
+- [ ] https://github.com/ipetkov/crane
+- [ ] WINE tests
+- [ ] luajit
+- [ ] glib
+- [ ] openssl
+- [ ] <Add your stuff here>
+
+And I'll take a look with my workplace projects that use mingw.
