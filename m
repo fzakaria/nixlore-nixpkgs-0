@@ -1,19 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocketchat-desktop: use correct startup WM class in desktop file
-Date: Wed, 14 Oct 2026 08:12:22 +0000
-Message-ID: <573923.r5514929757@nixpkgs.nixlore.dev>
-In-Reply-To: <573923@nixpkgs.nixlore.dev>
-References: <573923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-bootstrap4: 26.2 -> 26.3
+Date: Wed, 14 Oct 2026 08:12:28 +0000
+Message-ID: <573830.merged.1791965548@nixpkgs.nixlore.dev>
+In-Reply-To: <573830@nixpkgs.nixlore.dev>
+References: <573830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573923#pullrequestreview-5514929757
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573830
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I didn't test the actual icon change, but this looks good to me. Thanks!
-
-Reviewed-by: Mynacol <Mynacol@users.noreply.github.com>
+Merged into master as e50c810ca69a4dcedf4c2020738d52bfbb79c7b3.
