@@ -1,76 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.python-dotenv: modernize
-Date: Wed, 14 Oct 2026 20:36:33 +0000
-Message-ID: <574136.patch.dd9556bd62c6@nixpkgs.nixlore.dev>
-In-Reply-To: <574136@nixpkgs.nixlore.dev>
-References: <574136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-gnupg: 0.5.6 -> 0.5.7
+Date: Wed, 14 Oct 2026 20:42:01 +0000
+Message-ID: <574137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574136/commits/dd9556bd62c61de9ae8993aa1d10cfa582f40ec1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574137
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-dotenv/default.nix     | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+Diff: https://github.com/vsajip/python-gnupg/compare/0.5.6...0.5.7
 
-diff --git a/pkgs/development/python-modules/python-dotenv/default.nix b/pkgs/development/python-modules/python-dotenv/default.nix
-index 5484ec1ed413..4ea4f1a2abdb 100644
---- a/pkgs/development/python-modules/python-dotenv/default.nix
-+++ b/pkgs/development/python-modules/python-dotenv/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  addBinToPathHook,
-   buildPythonPackage,
-   click,
-   fetchFromGitHub,
-@@ -9,7 +10,7 @@
-   sh,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "python-dotenv";
-   version = "1.2.4";
-   pyproject = true;
-@@ -17,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "theskumar";
-     repo = "python-dotenv";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-nwGqNdc34SblZXamtzpZKVUJNbgXlGSnPFfYOsxqMWU=";
-   };
- 
-@@ -26,24 +27,21 @@ buildPythonPackage rec {
-   optional-dependencies.cli = [ click ];
- 
-   nativeCheckInputs = [
-+    addBinToPathHook
-     ipython
-     pytestCheckHook
-     sh
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
--
--  preCheck = ''
--    export PATH="$out/bin:$PATH"
--  '';
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   pythonImportsCheck = [ "dotenv" ];
- 
-   meta = {
--    changelog = "https://github.com/theskumar/python-dotenv/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/theskumar/python-dotenv/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Add .env support to your django/flask apps in development and deployments";
-     mainProgram = "dotenv";
-     homepage = "https://github.com/theskumar/python-dotenv";
-     license = lib.licenses.bsdOriginal;
-     maintainers = with lib.maintainers; [ erikarvstedt ];
-   };
--}
-+})
+Changelog: https://github.com/vsajip/python-gnupg/releases/tag/0.5.7
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574137
+base-commit: df9c14a3aa28103ab540825216ab0d72648b946a
