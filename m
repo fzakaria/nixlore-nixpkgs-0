@@ -1,15 +1,19 @@
-From: "nmetschke" <nmetschke@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.psptool: init at 3.7
-Date: Sun, 11 Oct 2026 09:47:29 +0000
-Message-ID: <505730.c6107730224@nixpkgs.nixlore.dev>
-In-Reply-To: <505730@nixpkgs.nixlore.dev>
-References: <505730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plemoljp, plemoljp-{nf,hs}: use installFonts
+Date: Wed, 14 Oct 2026 17:55:48 +0000
+Message-ID: <505755.r5522285553@nixpkgs.nixlore.dev>
+In-Reply-To: <505755@nixpkgs.nixlore.dev>
+References: <505755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505730#issuecomment-6107730224
-X-GitHub-Login: nmetschke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505755#pullrequestreview-5522285553
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be ready to merge
+Approved.
+
+changes LGTM
+
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
