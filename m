@@ -1,27 +1,21 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3Packages.litellm: 1.102.1 -> 1.106.2
-Date: Wed, 14 Oct 2026 21:55:24 +0000
-Message-ID: <568832.rc4276690236@nixpkgs.nixlore.dev>
-In-Reply-To: <568832.rc4270479633@nixpkgs.nixlore.dev>
-References: <568832@nixpkgs.nixlore.dev> <568832.rc4270479633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: fix build by reviving Firefox 140
+Date: Wed, 14 Oct 2026 22:02:35 +0000
+Message-ID: <569006.r5525305203@nixpkgs.nixlore.dev>
+In-Reply-To: <569006@nixpkgs.nixlore.dev>
+References: <569006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832#discussion_r4276690236
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569006#pullrequestreview-5525305203
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zensical/default.nix b/pkgs/development/python-modules/zensical/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +buildPythonPackage (finalAttrs: {
-> +  pname = "zensical";
-> +  version = "0.0.62";
-> +  pyproject = true;
-> +
-> +  # We fetch from PyPi, because GitHub repo does not contain all sources.
-> +  # The publish process also copies in assets from zensical/ui.
-> +  # We could combine sources, but then nix-update won't work.
+I'd change the wording on `knownVulnerabilities` to
+```
+"Firefox ESR 140 reached end-of-life on 2026-10-13 and receives no further security fixes"
+```
+to correct the date to the EOL date. Also, the error will show the package name already, and the `${pname}-${version}` construction drops `unwrapped`, so it's going to appear wrong anyway.
 
-It's from https://github.com/NixOS/nixpkgs/pull/568829, what do you recommend?
+Otherwise, LGTM
