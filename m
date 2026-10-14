@@ -1,22 +1,30 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] rocmPackages: 7.2.3 -> 10.1.0
-Date: Wed, 14 Oct 2026 18:48:14 +0000
-Message-ID: <573885.rc4274894027@nixpkgs.nixlore.dev>
-In-Reply-To: <573885.patch.f9b059f43ce8@nixpkgs.nixlore.dev>
-References: <573885@nixpkgs.nixlore.dev> <573885.patch.f9b059f43ce8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openclaw: 2026.6.33 -> 2026.10.3, rolldown: 1.0.0 -> 1.2.9
+Date: Wed, 14 Oct 2026 18:50:53 +0000
+Message-ID: <573781.c6175845693@nixpkgs.nixlore.dev>
+In-Reply-To: <573781@nixpkgs.nixlore.dev>
+References: <573781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885#discussion_r4274894027
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573781#issuecomment-6175845693
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/rocmlir/default.nix b/pkgs/development/rocm-modules/rocmlir/default.nix
-> @@ -53,9 +53,15 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    src = fetchFromGitHub {
->      owner = "ROCm";
-> -    repo = "rocMLIR";
+@chrisportela wants to merge this PR.
 
-Represents a document-able breaking change or should be a separate package.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chrisportela is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: chrisportela is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
