@@ -1,36 +1,107 @@
 From: "netflate@gmail.com" <netflate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add netflate
-Date: Wed, 14 Oct 2026 03:09:25 +0000
-Message-ID: <573862.patch.8136edbdb047@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lumine-capture: init at 0.4.0
+Date: Wed, 14 Oct 2026 03:09:26 +0000
+Message-ID: <573862.patch.0e2ece819e46@nixpkgs.nixlore.dev>
 In-Reply-To: <573862@nixpkgs.nixlore.dev>
 References: <573862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573862/commits/8136edbdb04759b40b81aca14843d59e50572da4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573862/commits/0e2ece819e4676b961b36255527b9feedc17d12d
 X-GitHub-Login: Netflate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/lu/lumine-capture/package.nix | 82 ++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/lu/lumine-capture/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e2ef9c6eeb64..a8c0cde28490 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20780,6 +20780,13 @@
-     githubId = 34162313;
-     name = "Jason Wing";
-   };
-+  netflate = {
-+    email = "netflate@gmail.com";
-+    github = "Netflate";
-+    githubId = 143764463;
-+    name = "Netflate";
-+    matrix = "@netflate:matrix.org";
+diff --git a/pkgs/by-name/lu/lumine-capture/package.nix b/pkgs/by-name/lu/lumine-capture/package.nix
+new file mode 100644
+index 000000000000..70eb6fc31d0b
+--- /dev/null
++++ b/pkgs/by-name/lu/lumine-capture/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  nasm,
++  onnxruntime,
++  pipewire,
++  libxkbcommon,
++  openssl,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "lumine-capture";
++  version = "0.4.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Netflate";
++    repo = "LumineCapture";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-n43QYkngao96tnVLnNtHJUlS5Nw1gJqEoqSA6ij5ejU=";
 +  };
-   netfox = {
-     name = "netfox";
-     email = "say-hi@netfox.rip";
++
++  cargoHash = "sha256-W1oALMPSqfMLv8uhVAz8FWR8bGPMML3v6FgVB1op2dg=";
++
++  nativeBuildInputs = [
++    pkg-config
++    nasm
++    rustPlatform.bindgenHook
++  ];
++
++  # rav1e assembly for faster AVIF encoding
++  buildFeatures = [ "asm" ];
++
++  buildInputs = [
++    onnxruntime
++    pipewire
++    libxkbcommon
++    openssl
++  ];
++
++  # link to onnxruntime from nixpkgs to prevent ort-sys from downloading a prebuilt one
++  env = {
++    ORT_LIB_LOCATION = "${lib.getLib onnxruntime}/lib";
++    ORT_PREFER_DYNAMIC_LINK = "1";
++  };
++
++  postInstall = ''
++    # ort's copy-dylibs creates a copy of onnxruntime next to the binary
++    rm -r $out/lib
++
++    # KWin only allows org.kde.KWin.ScreenShot2 for the executable named in Exec=
++    # of a .desktop file with X-KDE-DBUS-Restricted-Interfaces, so it must be the store path
++    install -Dm644 assets/lumine-capture.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/lumine-capture.desktop \
++      --replace-fail /usr/bin/lumine-capture $out/bin/lumine-capture
++    mkdir -p $out/share/icons
++    cp -r assets/hicolor $out/share/icons/
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Screenshot and annotation tool for Wayland with built-in OCR";
++    homepage = "https://github.com/Netflate/LumineCapture";
++    changelog = "https://github.com/Netflate/LumineCapture/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      mit
++      asl20
++      ofl
++    ];
++    mainProgram = "lumine-capture";
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ netflate ];
++  };
++})
