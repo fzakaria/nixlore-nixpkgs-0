@@ -1,118 +1,47 @@
-From: "epwv" <281472559+epwv@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] uncord: init at 0.75b
-Date: Wed, 14 Oct 2026 16:46:56 +0000
-Message-ID: <574061.patch.4a9c6a8a8eba@nixpkgs.nixlore.dev>
-In-Reply-To: <574061@nixpkgs.nixlore.dev>
-References: <574061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ifstate: 2.4.2 -> 2.5.3
+Date: Wed, 14 Oct 2026 16:47:10 +0000
+Message-ID: <574062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574061/commits/4a9c6a8a8ebaea57bb3fbe517f1e54a4445aec4f
-X-GitHub-Login: owainxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574062
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/uncord/package.nix | 93 ++++++++++++++++++++++++++++++
- 1 file changed, 93 insertions(+)
- create mode 100644 pkgs/by-name/un/uncord/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/un/uncord/package.nix b/pkgs/by-name/un/uncord/package.nix
-new file mode 100644
-index 000000000000..d6cb6e383fa6
---- /dev/null
-+++ b/pkgs/by-name/un/uncord/package.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  chafa,
-+  ffmpeg,
-+  libopus,
-+  mpv,
-+  pipewire,
-+  wl-clipboard,
-+  nix-update-script,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "uncord";
-+  version = "0.75b";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "epwv";
-+    repo = "uncord";
-+    tag = "v${version}";
-+    hash = "sha256-dmX2YlZRWpkJ0IxNfiXXhZsJc6W1y5hn0bkhsZyffV8=";
-+  };
-+
-+  build-system = [ python3Packages.setuptools ];
-+
-+  dependencies =
-+    with python3Packages;
-+    [
-+      cryptography
-+      davey
-+      discord-py-self
-+      jeepney
-+      pillow
-+      pynacl
-+      rich
-+      segno
-+      textual
-+      textual-image
-+    ]
-+    ++ discord-py-self.optional-dependencies.voice
-+    ++ lib.optional (pythonAtLeast "3.13") audioop-lts;
-+
-+  # upstream pins discord.py-self to a git commit, which is packaged above
-+  pythonRemoveDeps = [ "discord.py-self" ];
-+  pythonRelaxDeps = [ "textual" ];
-+
-+  makeWrapperArgs = [
-+    # after the system path so setcap wrappers such as programs.gpu-screen-recorder win
-+    "--suffix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [
-+      ffmpeg
-+      mpv
-+      pipewire
-+      wl-clipboard
-+    ])
-+    "--set-default"
-+    "UNCORD_FFMPEG"
-+    (lib.getExe ffmpeg)
-+    "--set-default"
-+    "UNCORD_OPUS"
-+    "${lib.getLib libopus}/lib/libopus.so.0"
-+    "--set-default"
-+    "UNCORD_CHAFA"
-+    "${lib.getLib chafa}/lib/libchafa.so.0"
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 assets/icon.svg $out/share/icons/hicolor/scalable/apps/uncord.svg
-+    install -Dm644 packaging/uncord.desktop $out/share/applications/uncord.desktop
-+  '';
-+
-+  pythonImportsCheck = [
-+    "uncord"
-+    "uncord._native"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Discord client for the terminal with voice calls, inline images and screen sharing";
-+    homepage = "https://github.com/epwv/uncord";
-+    changelog = "https://github.com/epwv/uncord/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ epwv ];
-+    mainProgram = "uncord";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574062
+base-commit: ed18a83d7a69c8ddbab870e27a7d6c4a3c97b326
