@@ -1,26 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bashly: 1.4.0 -> 2.0.0
-Date: Wed, 14 Oct 2026 12:58:58 +0000
-Message-ID: <573950.r5518255919@nixpkgs.nixlore.dev>
-In-Reply-To: <573950@nixpkgs.nixlore.dev>
-References: <573950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: reduce runtime closures of CUDA packages
+Date: Wed, 14 Oct 2026 13:00:31 +0000
+Message-ID: <573995.c6168930207@nixpkgs.nixlore.dev>
+In-Reply-To: <573995@nixpkgs.nixlore.dev>
+References: <573995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573950#pullrequestreview-5518255919
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573995#issuecomment-6168930207
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Does it make sense to wrap NVCC such that it doesn't leave those paths? That way you wouldn't need to fix it in consumers. I'm thinking about the current behavior and I'm not sure why it's desirable or we would want to keep those paths, ever.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+EDIT: I'm investigating why nvlink does this and how I can either stop it (seems unlikely) or a clean way that wrap nvlink to remove it after the fact.
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+EDIT2: I'm prototyping something here: #574566.
