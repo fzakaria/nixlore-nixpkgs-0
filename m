@@ -1,23 +1,15 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] minio: drop, minio-client: mark with knownVulnerabilities
-Date: Wed, 14 Oct 2026 11:11:49 +0000
-Message-ID: <572974.r5516991606@nixpkgs.nixlore.dev>
-In-Reply-To: <572974@nixpkgs.nixlore.dev>
-References: <572974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcget: fix WebKit crash with NVIDIA session settings
+Date: Wed, 14 Oct 2026 11:15:21 +0000
+Message-ID: <572747.merged.1791976521@nixpkgs.nixlore.dev>
+In-Reply-To: <572747@nixpkgs.nixlore.dev>
+References: <572747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572974#pullrequestreview-5516991606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572747
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes LGTM.
-
-Minor nit about commit ordering:
-
-Technically we should drop the NixOS module before dropping the package
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Merged into master as 4f42284700478407c81293d7bc3a38f8f49102e5.
