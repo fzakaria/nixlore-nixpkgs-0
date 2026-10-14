@@ -1,24 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 1.0.160 -> 1.0.161
-Date: Wed, 14 Oct 2026 15:14:51 +0000
-Message-ID: <573339.c6171657625@nixpkgs.nixlore.dev>
-In-Reply-To: <573339@nixpkgs.nixlore.dev>
-References: <573339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: run tests without the network-access disable patch
+Date: Wed, 14 Oct 2026 15:36:06 +0000
+Message-ID: <573523.rc4272902470@nixpkgs.nixlore.dev>
+In-Reply-To: <573523.rc4261254917@nixpkgs.nixlore.dev>
+References: <573523@nixpkgs.nixlore.dev> <573523.rc4261254917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573339#issuecomment-6171657625
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573523#discussion_r4272902470
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
+> @@ -49,6 +48,23 @@ stdenv.mkDerivation (finalAttrs: {
+>    ]
+>    ++ lib.optional stdenv.hostPlatform.isDarwin ./0002-Disable-segfaulting-test-on-Darwin.patch;
+>  
+> +  # gtest_add_tests registers every gtest case as its own ctest test, and a few
+> +  # test binaries bind a hardcoded port, so running those cases concurrently makes them fight over the port.
+> +  # Use a ctest resource lock per port to serialise only the affected binaries
+> +  postPatch = ''
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-573339-to-release-26.05 origin/release-26.05
-cd .worktree/backport-573339-to-release-26.05
-git switch --create backport-573339-to-release-26.05
-git cherry-pick -x a5b95dc764af850e1fb7b577e762e5e0190dc3c6
-```
+This fixup is not nixpkgs-specific. Please attempt to upstream this
