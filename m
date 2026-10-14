@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.drf-spectacular-sidecar: 2026.9.1 -> 2026.10.1
-Date: Wed, 14 Oct 2026 19:45:51 +0000
-Message-ID: <570056.c6176899103@nixpkgs.nixlore.dev>
-In-Reply-To: <570056@nixpkgs.nixlore.dev>
-References: <570056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spla: modernize
+Date: Wed, 14 Oct 2026 20:07:26 +0000
+Message-ID: <570071.merged.1792008446@nixpkgs.nixlore.dev>
+In-Reply-To: <570071@nixpkgs.nixlore.dev>
+References: <570071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570056#issuecomment-6176899103
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570071
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Why don't you set `# nixpkgs-update: no auto update`?
+Merged into master as 474923edc8d3922736bf3624ebfd4d45ddd9c8d6.
