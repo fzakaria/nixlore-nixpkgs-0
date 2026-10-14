@@ -1,68 +1,108 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] cudaPackages.rmm: use cudaPackages.nvtx
-Date: Wed, 14 Oct 2026 00:56:19 +0000
-Message-ID: <573836.patch.00fb3bc4e8cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.nvtx: init at 0.2.16
+Date: Wed, 14 Oct 2026 00:56:20 +0000
+Message-ID: <573836.patch.37da3fce0742@nixpkgs.nixlore.dev>
 In-Reply-To: <573836@nixpkgs.nixlore.dev>
 References: <573836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573836/commits/00fb3bc4e8cc1cea10cb9094dc0f0410e5e346f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573836/commits/37da3fce07428c4f49cfbecc7fe504f683b7360d
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rmm vendored the NVTX 3.2.0 source through CPM because the redistributable doesn't ship NVTX's CMake package
-configuration. cudaPackages.nvtx now does from CUDA 12.9 on (rmm requires 13.4), and rapids-cmake's
-CPM_USE_LOCAL_PACKAGES makes CPM find it. Propagate it, since rmm's installed configuration finds nvtx3.
+Built from python/ in the NVTX source used by cudaPackages.nvtx, against the C headers next to it. It doesn't use
+the C/C++ build, so it takes cudaPackages_13.nvtx (any set from CUDA 12.9 on has the same source build) only for its
+source and versions, and works whatever the default cudaPackages is.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/development/cuda-modules/packages/rmm.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ .../python-modules/nvtx/default.nix           | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 ++
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nvtx/default.nix
 
-diff --git a/pkgs/development/cuda-modules/packages/rmm.nix b/pkgs/development/cuda-modules/packages/rmm.nix
-index e378d4a1f75c..c0b9b7618e1c 100644
---- a/pkgs/development/cuda-modules/packages/rmm.nix
-+++ b/pkgs/development/cuda-modules/packages/rmm.nix
-@@ -14,21 +14,11 @@
-   gtest,
-   lib,
-   ninja,
-+  nvtx,
-   rapids-cmake,
-   rapids-logger,
-   testers,
- }:
--let
--  # TODO(@ethancedwards8):
--  # the redist for cuda_nvtx doesnt ship the cmake config package, but github does
--  # so this is why we're vendoring
--  nvtxSrc = fetchFromGitHub {
--    owner = "NVIDIA";
--    repo = "NVTX";
--    tag = "v3.2.0";
--    hash = "sha256-uB1HHLVoOO0rWOcOqfypdiveagnjDcQQZNP7xBHhCwE=";
--  };
--in
- backendStdenv.mkDerivation (finalAttrs: {
-   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
-   pname = "rmm";
-@@ -58,7 +48,9 @@ backendStdenv.mkDerivation (finalAttrs: {
-     (lib.getOutput "static" cuda_cudart)
-   ];
+diff --git a/pkgs/development/python-modules/nvtx/default.nix b/pkgs/development/python-modules/nvtx/default.nix
+new file mode 100644
+index 000000000000..c17cacd84e2b
+--- /dev/null
++++ b/pkgs/development/python-modules/nvtx/default.nix
+@@ -0,0 +1,60 @@
++{
++  buildPythonPackage,
++  nvtx, # cudaPackages.nvtx, built from source
++
++  # build-system
++  cython,
++  setuptools,
++  wheel,
++
++  # tests
++  numpy,
++  pytestCheckHook,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "nvtx";
++  version = nvtx.pythonVersion;
++  pyproject = true;
++  __structuredAttrs = true;
++
++  # Built from python/ in the NVTX source, against the C headers in c/include next to it; nothing from the C/C++ build
++  # is used.
++  inherit (nvtx) src;
++  sourceRoot = "${finalAttrs.src.name}/python";
++
++  build-system = [
++    cython
++    setuptools
++    wheel
++  ];
++
++  nativeCheckInputs = [
++    numpy
++    pytestCheckHook
++    setuptools # Builds the injection library used by the tests.
++  ];
++
++  # Remove the source of the package to test the installed one.
++  preCheck = ''
++    rm -r src
++  '';
++
++  enabledTestPaths = [ "tests" ];
++
++  pythonImportsCheck = [ "nvtx" ];
++
++  passthru.tests.injection = finalAttrs.finalPackage.overrideAttrs {
++    pytestFlags = [ "--enable-injection" ];
++  };
++
++  meta = {
++    description = "Python code annotation library";
++    homepage = "https://nvidia.github.io/NVTX/python/";
++    changelog = "https://github.com/NVIDIA/NVTX/releases/tag/${finalAttrs.src.tag}";
++    inherit (nvtx.meta)
++      license
++      maintainers
++      teams
++      ;
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5c95685d0173..321624f92883 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12412,6 +12412,12 @@ self: super: with self; {
  
-+  # The installed CMake package configuration finds both.
-   propagatedBuildInputs = [
-+    nvtx
-     rapids-logger
-   ];
+   nvmath-python = callPackage ../development/python-modules/nvmath-python { };
  
-@@ -67,7 +59,6 @@ backendStdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "BUILD_BENCHMARKS" false)
-     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-     (lib.cmakeFeature "CPM_GTest_SOURCE" gtest.src.outPath)
--    (lib.cmakeFeature "CPM_nvtx3_SOURCE" nvtxSrc.outPath)
-     # The installed `*-header-search.cmake` files resolve `<prefix>/${CMAKE_INSTALL_INCLUDEDIR}`
-     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++  nvtx = callPackage ../development/python-modules/nvtx {
++    # Only for its source and versions. Every CUDA package set from 12.9 on has the same source build, while earlier
++    # ones (possibly the default cudaPackages) use the redistributable.
++    nvtx = pkgs.cudaPackages_13.nvtx;
++  };
++
+   nwdiag = callPackage ../development/python-modules/nwdiag { };
+ 
+   nxt-python = callPackage ../development/python-modules/nxt-python { };
