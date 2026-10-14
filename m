@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-bootstrap4: 26.2 -> 26.3
-Date: Wed, 14 Oct 2026 00:19:49 +0000
-Message-ID: <573830.patch.dbfaf7f0af36@nixpkgs.nixlore.dev>
-In-Reply-To: <573830@nixpkgs.nixlore.dev>
-References: <573830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.59.0 -> 1.59.1
+Date: Wed, 14 Oct 2026 00:19:55 +0000
+Message-ID: <573640.c6158010817@nixpkgs.nixlore.dev>
+In-Reply-To: <573640@nixpkgs.nixlore.dev>
+References: <573640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573830/commits/dbfaf7f0af36f11f7a4511cd23bad102254b3322
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573640#issuecomment-6158010817
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-bootstrap4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/django-bootstrap4/default.nix b/pkgs/development/python-modules/django-bootstrap4/default.nix
-index a000b51e2632..3bcda9bea819 100644
---- a/pkgs/development/python-modules/django-bootstrap4/default.nix
-+++ b/pkgs/development/python-modules/django-bootstrap4/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-bootstrap4";
--  version = "26.2";
-+  version = "26.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zostera";
-     repo = "django-bootstrap4";
-     tag = "v${version}";
--    hash = "sha256-7MmooIDiZFlrOm/vwIU57wEzdIyw6dEDkgFCYydOFxo=";
-+    hash = "sha256-+Kp0vuJ+36kF3FvBHyyNpgQpsCEQPnyvBjITeP+Dc6M=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 573640`
+Commit: [`e138c17220166e5b883a345eeb46c4e0670083d2`](https://github.com/NixOS/nixpkgs/commit/e138c17220166e5b883a345eeb46c4e0670083d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e138c17220166e5b883a345eeb46c4e0670083d2..pull/573640/head))
+Merge: [`59a85732179997bed9a640b1d65bf741f2edd059`](https://github.com/NixOS/nixpkgs/commit/59a85732179997bed9a640b1d65bf741f2edd059)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/38488989891/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
