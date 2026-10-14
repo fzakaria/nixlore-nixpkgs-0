@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] rocketchat-desktop: use correct startup WM class in desktop file
-Date: Wed, 14 Oct 2026 15:47:49 +0000
-Message-ID: <574043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocketchat-desktop: use correct startup WM class in desktop file
+Date: Wed, 14 Oct 2026 15:47:50 +0000
+Message-ID: <574043.patch.0107daaa44b4@nixpkgs.nixlore.dev>
+In-Reply-To: <574043@nixpkgs.nixlore.dev>
+References: <574043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574043/commits/0107daaa44b431a4918f06fe24c07d58857ea347
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #573923.
+See also https://github.com/RocketChat/Rocket.Chat.Electron/issues/3390
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 14b84d8c1c9066da0924015e1099e19e3ea210eb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574043
-base-commit: ec003f9da60ae4336f1acff435ba35247c5ee0e0
+ pkgs/by-name/ro/rocketchat-desktop/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ro/rocketchat-desktop/package.nix b/pkgs/by-name/ro/rocketchat-desktop/package.nix
+index d76e20d83395..56b7640ad2e6 100644
+--- a/pkgs/by-name/ro/rocketchat-desktop/package.nix
++++ b/pkgs/by-name/ro/rocketchat-desktop/package.nix
+@@ -116,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
+       icon = "rocketchat-desktop";
+       exec = "rocketchat-desktop";
+       terminal = false;
+-      startupWMClass = "Rocket.Chat";
++      startupWMClass = "rocket-chat";
+       mimeTypes = [ "x-scheme-handler/rocketchat" ];
+     })
+   ];
