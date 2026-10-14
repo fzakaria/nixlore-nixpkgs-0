@@ -1,57 +1,163 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "Emil Fresk" <emil.fresk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.wxpython_4_3: init at 4.3.2, kicad: use wxwidgets_3_3
-Date: Wed, 14 Oct 2026 09:34:19 +0000
-Message-ID: <573953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.wxpython_4_3: init at 4.3.2
+Date: Wed, 14 Oct 2026 09:34:20 +0000
+Message-ID: <573953.patch.6136fcb8bd24@nixpkgs.nixlore.dev>
+In-Reply-To: <573953@nixpkgs.nixlore.dev>
+References: <573953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573953/commits/6136fcb8bd24dfc62d19d0bc84df69850d6254a4
 X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #560801. Switching KiCad to wxwidgets_3_3 alone breaks Python plugins, since wxPython was built against wxwidgets_3_2 (as found by @lorenz). As wxWidgets 3.3.x is a development series, this adds `python3Packages.wxpython_4_3` (4.3.2, targets wxWidgets 3.3.4) and leaves `wxpython` on 3.2. KiCad moves over together with kikit and interactive-html-bom, as they load wxPython alongside KiCad's pcbnew.
-
-`wxpython_4_3` skips the `dox etg sip` steps. Regenerating with our sip 6.16.1 fails to compile, while the sdist ships bindings generated with sip 6.17.1 from the wx v3.3.4 tag.
-
-Tested on x86_64-linux: KiCad loads Python plugins, wxPython smoke test on Python 3.13 and 3.14, kikit and interactive-html-bom build and run against the new wxPython.
-
-Claude Code (Claude Opus 5.5) was used to investigate, write the changes and draft this description. I have reviewed the changes and the test results.
-
-cc @mjoerg @AH-Hammi @wegank
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573953
-base-commit: 3f5995693ea45d8cee6ceae0f8a72b46ebcfcca0
+ .../python-modules/wxpython/4.3.nix           | 123 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 125 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wxpython/4.3.nix
+
+diff --git a/pkgs/development/python-modules/wxpython/4.3.nix b/pkgs/development/python-modules/wxpython/4.3.nix
+new file mode 100644
+index 000000000000..89215dd3fb92
+--- /dev/null
++++ b/pkgs/development/python-modules/wxpython/4.3.nix
+@@ -0,0 +1,123 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  setuptools,
++  fetchPypi,
++  replaceVars,
++
++  # build
++  autoPatchelfHook,
++  cython,
++  pkg-config,
++  python,
++  which,
++
++  # runtime
++  cairo,
++  gst_all_1,
++  gtk3,
++  libGL,
++  libGLU,
++  libsm,
++  libxinerama,
++  libxtst,
++  libxxf86vm,
++  libglvnd,
++  libgbm,
++  pango,
++  webkitgtk_4_1,
++  wxwidgets_3_3,
++  xorgproto,
++
++  # propagates
++  numpy,
++  pillow,
++  six,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "wxpython";
++  version = "4.3.2";
++  pyproject = false;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-VTG6qTREiKFQgaay6utnrwR9EqgUz2V8CCNgzMNyBPs=";
++  };
++
++  patches = [
++    (replaceVars ./4.2-ctypes.patch {
++      libgdk = "${lib.getLib gtk3}/lib/libgdk-3${stdenv.hostPlatform.extensions.sharedLibrary}";
++      libpangocairo = "${lib.getLib pango}/lib/libpangocairo-1.0${stdenv.hostPlatform.extensions.sharedLibrary}";
++      libcairo = "${lib.getLib cairo}/lib/libcairo${stdenv.hostPlatform.extensions.sharedLibrary}";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cython
++    pkg-config
++    setuptools
++    which
++    wxwidgets_3_3
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
++
++  buildInputs = [
++    wxwidgets_3_3
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    gst_all_1.gst-plugins-base
++    gst_all_1.gstreamer
++    libGL
++    libGLU
++    libsm
++    libxinerama
++    libxtst
++    libxxf86vm
++    libglvnd
++    libgbm
++    webkitgtk_4_1
++    xorgproto
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++    pillow
++    six
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    export PATH="${wxwidgets_3_3}/bin:$PATH"
++
++    ${python.pythonOnBuildForHost.interpreter} build.py -v --use_syswx build_py
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    ${python.pythonOnBuildForHost.interpreter} setup.py install --skip-build --prefix=$out
++    wrapPythonPrograms
++
++    runHook postInstall
++  '';
++
++  # The majority of the tests require a graphical environment.
++  doCheck = false;
++
++  pythonImportsCheck = [ "wx" ];
++
++  meta = {
++    changelog = "https://github.com/wxWidgets/Phoenix/blob/wxPython-${finalAttrs.version}/CHANGES.rst";
++    description = "Cross platform GUI toolkit for Python, Phoenix version";
++    homepage = "http://wxpython.org/";
++    license = with lib.licenses; [
++      lgpl2Plus
++      wxWindowsException31
++    ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 96c82a2753e8..24f38b495176 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -22801,6 +22801,8 @@ self: super: with self; {
+     wxGTK = pkgs.wxwidgets_3_2.override { withWebKit = true; };
+   };
+ 
++  wxpython_4_3 = callPackage ../development/python-modules/wxpython/4.3.nix { };
++
+   wyoming = callPackage ../development/python-modules/wyoming { };
+ 
+   x-transformers = callPackage ../development/python-modules/x-transformers { };
