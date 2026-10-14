@@ -1,15 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: 1.179.0 -> 1.180.0
-Date: Wed, 14 Oct 2026 21:32:16 +0000
-Message-ID: <573984.merged.1792013536@nixpkgs.nixlore.dev>
-In-Reply-To: <573984@nixpkgs.nixlore.dev>
-References: <573984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: add MrAbhi19 as maintainer
+Date: Wed, 14 Oct 2026 21:33:10 +0000
+Message-ID: <573735.r5524949465@nixpkgs.nixlore.dev>
+In-Reply-To: <573735@nixpkgs.nixlore.dev>
+References: <573735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573984
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573735#pullrequestreview-5524949465
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bd295c09123b67b98dfb3d4330431fecd5df86b.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
