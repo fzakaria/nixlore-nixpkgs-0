@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.yesoreyeram-infinity-datasource: fix hash
-Date: Wed, 14 Oct 2026 09:28:20 +0000
-Message-ID: <573224.c6165230676@nixpkgs.nixlore.dev>
-In-Reply-To: <573224@nixpkgs.nixlore.dev>
-References: <573224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.260.0 -> 1.261.0
+Date: Wed, 14 Oct 2026 09:33:09 +0000
+Message-ID: <573105.merged.1791970389@nixpkgs.nixlore.dev>
+In-Reply-To: <573105@nixpkgs.nixlore.dev>
+References: <573105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573224#issuecomment-6165230676
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573105
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix the commit title
+Merged into master as 396d2754c3f77acc1abfc96f717d6040ace069bd.
