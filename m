@@ -1,15 +1,15 @@
-From: "maxence-lefebvre" <maxence-lefebvre@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moon: 2.5.6 -> 2.6.1
-Date: Wed, 14 Oct 2026 08:47:11 +0000
-Message-ID: <573920.c6164515428@nixpkgs.nixlore.dev>
-In-Reply-To: <573920@nixpkgs.nixlore.dev>
-References: <573920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: prefer caller ripgrep
+Date: Wed, 14 Oct 2026 08:48:57 +0000
+Message-ID: <573642.merged.1791967737@nixpkgs.nixlore.dev>
+In-Reply-To: <573642@nixpkgs.nixlore.dev>
+References: <573642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573920#issuecomment-6164515428
-X-GitHub-Login: maxence-lefebvre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573642
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b44ed41af612675a9a209ca316126bc28474ba7c.
