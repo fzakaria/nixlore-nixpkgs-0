@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-binstall: 1.25.2 -> 1.25.3
-Date: Wed, 14 Oct 2026 01:30:45 +0000
-Message-ID: <573835.merged.1791941445@nixpkgs.nixlore.dev>
-In-Reply-To: <573835@nixpkgs.nixlore.dev>
-References: <573835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepseek-harness: 0.2.0-rc.2 -> 0.2.1-alpha.2
+Date: Wed, 14 Oct 2026 01:40:23 +0000
+Message-ID: <573598.c6158972033@nixpkgs.nixlore.dev>
+In-Reply-To: <573598@nixpkgs.nixlore.dev>
+References: <573598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573835
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573598#issuecomment-6158972033
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cbca13f25a103e68283443df3db6eaeadc8955f.
+It builds (x86_64), it starts with `dsh web --port '0'`, but I couldn't get it to work in Firefox. It gets stuck "reconnecting".
+
+It worked on chrome though
