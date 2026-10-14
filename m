@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] leaf-markdown-viewer: init at 1.28.1
-Date: Wed, 14 Oct 2026 16:09:53 +0000
-Message-ID: <558669.closed.1791994193@nixpkgs.nixlore.dev>
-In-Reply-To: <558669@nixpkgs.nixlore.dev>
-References: <558669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.45.3 -> 0.50.0
+Date: Wed, 14 Oct 2026 16:13:44 +0000
+Message-ID: <558912.c6172849804@nixpkgs.nixlore.dev>
+In-Reply-To: <558912@nixpkgs.nixlore.dev>
+References: <558912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558669
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558912#issuecomment-6172849804
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
