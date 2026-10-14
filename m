@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/42] affine: install AppStream metainfo
-Date: Wed, 14 Oct 2026 21:22:13 +0000
-Message-ID: <574150.patch.4ff7a66fc3eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/42] amdgpu_top: install AppStream metainfo
+Date: Wed, 14 Oct 2026 21:22:14 +0000
+Message-ID: <574150.patch.28ccccb1c458@nixpkgs.nixlore.dev>
 In-Reply-To: <574150@nixpkgs.nixlore.dev>
 References: <574150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/4ff7a66fc3ebe54a64cc0f86133ed809d0f9012e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/28ccccb1c458321d843d7d1c25f03ba11dd03565
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- pkgs/by-name/af/affine/package.nix | 1 +
+ pkgs/by-name/am/amdgpu_top/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
-index dcdb19173fd6..38ca0a9f5212 100644
---- a/pkgs/by-name/af/affine/package.nix
-+++ b/pkgs/by-name/af/affine/package.nix
-@@ -224,6 +224,7 @@ stdenv.mkDerivation (finalAttrs: {
-         mkdir --parents $out/lib/${binName}/
-         mv packages/frontend/apps/electron/out/${buildType}/${productName}-linux-${nodeArch}/{resources,LICENSE*} $out/lib/${binName}/
-         install -Dm644 packages/frontend/apps/electron/resources/icons/icon_${buildType}_64x64.png $out/share/icons/hicolor/64x64/apps/${binName}.png
-+        install -Dm644 packages/frontend/apps/electron/resources/affine.metainfo.xml -t $out/share/metainfo
+diff --git a/pkgs/by-name/am/amdgpu_top/package.nix b/pkgs/by-name/am/amdgpu_top/package.nix
+index 5764e00b78ed..c00e5fc60af5 100644
+--- a/pkgs/by-name/am/amdgpu_top/package.nix
++++ b/pkgs/by-name/am/amdgpu_top/package.nix
+@@ -42,6 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   postInstall = ''
+     install -D ./assets/amdgpu_top.desktop -t $out/share/applications/
+     install -D ./assets/amdgpu_top-tui.desktop -t $out/share/applications/
++    install -Dm644 ./assets/io.github.umio_yasuno.amdgpu_top.metainfo.xml -t $out/share/metainfo
+   '';
  
-         makeWrapper "${lib.getExe electron}" $out/bin/${binName} \
-           --inherit-argv0 \
+   postFixup = ''
