@@ -1,40 +1,59 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiopowerwall: init at 0.4.1
-Date: Wed, 14 Oct 2026 03:11:31 +0000
-Message-ID: <573855.c6160026087@nixpkgs.nixlore.dev>
-In-Reply-To: <573855@nixpkgs.nixlore.dev>
-References: <573855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook: enable structuredAttrs
+Date: Wed, 14 Oct 2026 03:12:22 +0000
+Message-ID: <573863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573855#issuecomment-6160026087
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573863
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+`mdbook` itself is not reproducible (see https://github.com/NixOS/nixpkgs/issues/573826), but I built all direct revdeps I could find and checked the ones that aren't identical according to `nix store make-content-addressed` with `diffoscope`:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+- `just`: identical
+- `mdbook-cmdrun`: identical
+- `helix-unwrapped`: identical
+- `wayland`: `doc` and `man` outputs identical, rest differs in build id and it's own store path
+- `hydra`: `doc` output identical, rest differs only in paths to breezy, which transitively depends on `wayland`, see above
+- `engage`: appears to only change symbol order
+- `lixPackageSets.{latest,stable,git,lix_2_95}.lix`: `doc`, `devdoc` and `man` outputs identical, rest differs in build id and it's own store paths
 
-Command: `nixpkgs-review pr 573855`
-Commit: [`b4ab835dd0b2d8152c8015ee6feb504c2b215056`](https://github.com/NixOS/nixpkgs/commit/b4ab835dd0b2d8152c8015ee6feb504c2b215056) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4ab835dd0b2d8152c8015ee6feb504c2b215056..pull/573855/head))
-Merge: [`362b6f0c5cc7547d055f7c20dc83d5388ad6c71d`](https://github.com/NixOS/nixpkgs/commit/362b6f0c5cc7547d055f7c20dc83d5388ad6c71d)
+Part of https://github.com/NixOS/nixpkgs/issues/205690
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/38504587598/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.aiopowerwall
-- python314Packages.aiopowerwall
-- tests.home-assistant-components.teslemetry
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python314Packages.aiopowerwall
-- python313Packages.aiopowerwall
-- tests.home-assistant-components.teslemetry
+GitHub: https://github.com/NixOS/nixpkgs/pull/573863
+base-commit: f71c79b55b16dc40f6c0c180db785a0bb2148b4f
