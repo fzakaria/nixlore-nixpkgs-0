@@ -1,47 +1,61 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "Renna42" <Renna42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] findent: add riscv64-linux support
-Date: Wed, 14 Oct 2026 05:35:15 +0000
-Message-ID: <573897.patch.283f75434e6c@nixpkgs.nixlore.dev>
-In-Reply-To: <573897@nixpkgs.nixlore.dev>
-References: <573897@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ventoy_1.1.17_=E2=86=92_1.1.18?=
+Date: Wed, 14 Oct 2026 05:35:50 +0000
+Message-ID: <573898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573897/commits/283f75434e6c3a1ac9447b14765126b00c4fd48f
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573898
+X-GitHub-Login: Renna42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/findent/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fi/findent/package.nix b/pkgs/by-name/fi/findent/package.nix
-index b78ee6bf4029..b5f64b2d1f41 100644
---- a/pkgs/by-name/fi/findent/package.nix
-+++ b/pkgs/by-name/fi/findent/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchurl,
-+  buildPackages,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -13,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-4tqLjAwZYbK8nc5MbKp5ytCSRdNjiL6h/ALE7B/YuZg=";
-   };
- 
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+
-   enableParallelBuilding = true;
- 
-   doCheck = true;
-@@ -25,6 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.bsd3;
-     mainProgram = "findent";
-     maintainers = with lib.maintainers; [ sheepforce ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = lib.platforms.linux;
-   };
- })
+- Unstable (26.11)
+
+### Package name
+
+ventoy
+
+### Upstream version
+
+1.1.18
+
+### Nixpkgs version
+
+1.1.17
+
+### Changelog
+
+https://github.com/ventoy/Ventoy/releases/tag/v1.1.18
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@JohnRTitor 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/573898
