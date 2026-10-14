@@ -1,41 +1,49 @@
-From: "Moraxyc" <i@qaq.li>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-bot-api: 10.2 -> 10.3
-Date: Wed, 14 Oct 2026 17:28:48 +0000
-Message-ID: <574074.patch.0b9d5e625afe@nixpkgs.nixlore.dev>
-In-Reply-To: <574074@nixpkgs.nixlore.dev>
-References: <574074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] converseen: 0.15.2.8 -> 0.15.2.9
+Date: Wed, 14 Oct 2026 17:31:13 +0000
+Message-ID: <574075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574074/commits/0b9d5e625afec5606d72f03dfb0ca7fd18e00372
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574075
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33c652850a06a30d75fc3a23fb86d2f09392566b)
----
- pkgs/by-name/te/telegram-bot-api/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Tested on `aarch64-darwin` it builds, `converseen -v` runs.
 
-diff --git a/pkgs/by-name/te/telegram-bot-api/package.nix b/pkgs/by-name/te/telegram-bot-api/package.nix
-index ad3d9f6fdc20..c975fbb11217 100644
---- a/pkgs/by-name/te/telegram-bot-api/package.nix
-+++ b/pkgs/by-name/te/telegram-bot-api/package.nix
-@@ -11,14 +11,14 @@
- 
- stdenv.mkDerivation {
-   pname = "telegram-bot-api";
--  version = "10.2";
-+  version = "10.3";
- 
-   src = fetchFromGitHub {
-     owner = "tdlib";
-     repo = "telegram-bot-api";
-     # https://github.com/tdlib/telegram-bot-api/issues/783
--    rev = "adfd7f6a8e990272851777eeb3ae0def4216f161";
--    hash = "sha256-sICBisUDMirUOMN5ORQ2B9Wo8KC91hIn1sHyt2xClJ0=";
-+    rev = "e3e9dd8e5b3d7ab8537cd5a10dc31d5ffa8f82d1";
-+    hash = "sha256-I3pCoAUgB2ilDLm4jRgIq32lyvAfvsfyhcEKEx7+6iQ";
-     fetchSubmodules = true;
-   };
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574075
+base-commit: fa19cfb68ed9ce301497c9c359f2ae091b85c2d7
