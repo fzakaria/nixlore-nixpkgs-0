@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-saturn: 0-unstable-2026-09-26 -> 0-unstable-2026-10-21
-Date: Wed, 14 Oct 2026 04:50:25 +0000
-Message-ID: <573889.patch.a476d5aa9fe7@nixpkgs.nixlore.dev>
-In-Reply-To: <573889@nixpkgs.nixlore.dev>
-References: <573889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.systems: add accelerators
+Date: Wed, 14 Oct 2026 04:55:33 +0000
+Message-ID: <573890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573889/commits/a476d5aa9fe75892b772df1885f2c28f8d2a8354
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573890
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This adds the gpu.cuda, gpu.rocm, gpu.levelZero, and gpu.metal attrsets to the platform configuration. These specify the available GPU programming interfaces.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
-index 6fff99d898a9..be051f9e66f3 100644
---- a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-saturn";
--  version = "0-unstable-2026-09-26";
-+  version = "0-unstable-2026-10-21";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-saturn-libretro";
--    rev = "65f05fa66f83e65e33be83aa433d883b4fd9509a";
--    hash = "sha256-dmS72Hu08NczPAmXOFtWmA5r9IDon+rCZ9gu0n3gsMI=";
-+    rev = "d0d841784845da0278a9a49554cc4cc01597ee2c";
-+    hash = "sha256-feWcdU2/OA7JORC22umj0c9Jw4AFswIoukEAPTIGe9Q=";
-   };
- 
-   makefile = "Makefile";
+For now, this is just a proof-of-concept based on a Matrix conversation with @GrimmTheShrimp.
+Before this is considered "ready", I'd like to get feedback from GPU programmers and possibly do a nixpkgs survey on the kinds of GPU features are important to include here.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573890
+base-commit: 7c02752cb442925904523dbc5fa3a56095fde093
