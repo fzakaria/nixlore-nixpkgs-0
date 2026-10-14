@@ -1,109 +1,44 @@
-From: "Muddyblack" <70057554+Muddyblack@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixdatifier, nixdatifier-cli: enable strictDeps and __structuredAttrs
+Subject: [PATCH 1/1] python3Packages.lzallright: 0.2.6 -> 0.3.0
 Date: Wed, 14 Oct 2026 21:49:21 +0000
-Message-ID: <574161.patch.d927fb6b9f38@nixpkgs.nixlore.dev>
-In-Reply-To: <574161@nixpkgs.nixlore.dev>
-References: <574161@nixpkgs.nixlore.dev>
+Message-ID: <574162.patch.dd111942b745@nixpkgs.nixlore.dev>
+In-Reply-To: <574162@nixpkgs.nixlore.dev>
+References: <574162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574161/commits/d927fb6b9f385a4f7a1500fc8e93abd01a9ef11b
-X-GitHub-Login: Muddyblack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574162/commits/dd111942b7458f025ec1343db3b3cfd9db10c959
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nixdatifier-cli/package.nix |  6 +++
- pkgs/by-name/ni/nixdatifier/package.nix     | 44 ++++++++++++---------
- 2 files changed, 31 insertions(+), 19 deletions(-)
+ pkgs/development/python-modules/lzallright/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixdatifier-cli/package.nix b/pkgs/by-name/ni/nixdatifier-cli/package.nix
-index 21ef372e52bb..b333c75aa475 100644
---- a/pkgs/by-name/ni/nixdatifier-cli/package.nix
-+++ b/pkgs/by-name/ni/nixdatifier-cli/package.nix
-@@ -52,11 +52,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/python-modules/lzallright/default.nix b/pkgs/development/python-modules/lzallright/default.nix
+index 8105eea3964f..3428f5b13de7 100644
+--- a/pkgs/development/python-modules/lzallright/default.nix
++++ b/pkgs/development/python-modules/lzallright/default.nix
+@@ -10,18 +10,18 @@
  
-   sourceRoot = "${finalAttrs.src.name}/package";
+ buildPythonPackage (finalAttrs: {
+   pname = "lzallright";
+-  version = "0.2.6";
++  version = "0.3.0";
  
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     makeWrapper
-     installShellFiles
-   ];
+   src = fetchFromGitHub {
+     owner = "vlaci";
+     repo = "lzallright";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-bnGnx+CKcneBWd5tpYWxEPp5f3hvGxM+8QcD2NKX4Tw=";
++    hash = "sha256-AXJ4wsPaH/l31L4j/+g/HHJVGV5G0p4U0Dhe55aSvB4=";
+   };
  
-+  # patchShebangs of the shell helpers
-+  buildInputs = [ bash ];
-+
-   dontConfigure = true;
-   dontBuild = true;
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-RxR1EFssGCp7etTdh56LSEfDQsx8uPrQTVqTsDVvkHo=";
++    hash = "sha256-DujRsarE8S56aN5eAPJsjvRSRCYRxboE5mzePVwcupI=";
+   };
  
-diff --git a/pkgs/by-name/ni/nixdatifier/package.nix b/pkgs/by-name/ni/nixdatifier/package.nix
-index de366e900fb7..cf758a6c47ac 100644
---- a/pkgs/by-name/ni/nixdatifier/package.nix
-+++ b/pkgs/by-name/ni/nixdatifier/package.nix
-@@ -36,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/standalone";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     cmake
-     qt6.wrapQtAppsHook
-@@ -43,31 +46,34 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    # patchShebangs of the shell helpers
-+    bash
-     qt6.qtbase
-     qt6.qtdeclarative
-     qt6.qtsvg
-   ];
- 
-   qtWrapperArgs = [
--    "--suffix PATH : ${
--      lib.makeBinPath [
--        bash
--        jq
--        git
--        curl
--        coreutils
--        util-linux
--        findutils
--        gnugrep
--        gnused
--        gawk
--        inotify-tools
--        libnotify
--        direnv
--        fzf
--        chafa
--      ]
--    }"
-+    "--suffix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [
-+      bash
-+      jq
-+      git
-+      curl
-+      coreutils
-+      util-linux
-+      findutils
-+      gnugrep
-+      gnused
-+      gawk
-+      inotify-tools
-+      libnotify
-+      direnv
-+      fzf
-+      chafa
-+    ])
-   ];
- 
-   postInstall = ''
+   pyproject = true;
