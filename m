@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: Prefer `socat` over `telnet` for interactive PDB sessions in NixOS tests
-Date: Wed, 14 Oct 2026 08:29:55 +0000
-Message-ID: <566839.reopened.1791966595@nixpkgs.nixlore.dev>
-In-Reply-To: <566839@nixpkgs.nixlore.dev>
-References: <566839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelflasher: 9.2.1.0 -> 10.0.0.0
+Date: Wed, 14 Oct 2026 18:05:39 +0000
+Message-ID: <566980.merged.1792001139@nixpkgs.nixlore.dev>
+In-Reply-To: <566980@nixpkgs.nixlore.dev>
+References: <566980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566839
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566980
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as c6a58ad1725fa493e9669930d469938f79bcf8ef.
