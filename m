@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.kirigami-app-components: 1.1.0 -> 1.1.1
-Date: Wed, 14 Oct 2026 06:29:46 +0000
-Message-ID: <573909.patch.7e21a43e347c@nixpkgs.nixlore.dev>
-In-Reply-To: <573909@nixpkgs.nixlore.dev>
-References: <573909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.py-cpuinfo2: disable failing test on darwin
+Date: Wed, 14 Oct 2026 06:31:25 +0000
+Message-ID: <573910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573909/commits/7e21a43e347ca793183ee27f90a5a7cc3b658eb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573910
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/misc/kirigami-app-components/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/kde/misc/kirigami-app-components/default.nix b/pkgs/kde/misc/kirigami-app-components/default.nix
-index a4719a7775bd..8cb1f3577ace 100644
---- a/pkgs/kde/misc/kirigami-app-components/default.nix
-+++ b/pkgs/kde/misc/kirigami-app-components/default.nix
-@@ -5,11 +5,11 @@
- }:
- mkKdeDerivation rec {
-   pname = "kirigami-app-components";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/kirigami-app-components/kirigami-app-components-${version}.tar.xz";
--    hash = "sha256-+D+S7Pq4n6i3WGfEfCkfFhnho5cK/DBDezN0qnX2Uw8=";
-+    hash = "sha256-9o9NCCkzIT2CuAUhfy+gaQ9R330AIU3bhzgSpgprgws=";
-   };
- 
-   meta.license = with lib.licenses; [
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573910
+base-commit: 9a3300c4fc1b9e8d80bf1671db1d5eb37677d129
