@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mysqlclient: 2.2.7 -> 2.3.0
-Date: Wed, 14 Oct 2026 20:23:33 +0000
-Message-ID: <574133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mysqlclient: 2.2.7 -> 2.3.0
+Date: Wed, 14 Oct 2026 20:23:34 +0000
+Message-ID: <574133.patch.1a9f7f5e4ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <574133@nixpkgs.nixlore.dev>
+References: <574133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574133/commits/1a9f7f5e4ef68828a85141769d6fb2706e7de518
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,68 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/PyMySQL/mysqlclient/compare/v2.2.7...v2.3.0
 
 Changelog: https://github.com/PyMySQL/mysqlclient/releases/tag/v2.3.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574133
-base-commit: 48dab7ecc067553b1aa131de25760b995a61c825
+ .../python-modules/mysqlclient/default.nix    | 35 ++++++++++++++-----
+ 1 file changed, 26 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mysqlclient/default.nix b/pkgs/development/python-modules/mysqlclient/default.nix
+index 231a702c3614..c4ff396e9eef 100644
+--- a/pkgs/development/python-modules/mysqlclient/default.nix
++++ b/pkgs/development/python-modules/mysqlclient/default.nix
+@@ -1,15 +1,25 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   libmysqlclient,
+   pkg-config,
++  setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "mysqlclient";
+-  version = "2.2.7";
+-  format = "setuptools";
++  version = "2.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "PyMySQL";
++    repo = "mysqlclient";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-15FN6XY8dcw51YNBALD6JQD/nejLuMyDZx9uHK6NU1k=";
++  };
++
++  build-system = [ setuptools ];
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+@@ -18,14 +28,21 @@ buildPythonPackage rec {
+   # Tests need a MySQL database
+   doCheck = false;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-JK4itZQW1fzOfpnJ03VINQtFZbqsgvleFJysbOQWOEU=";
+-  };
++  pythonImportsCheck = [
++    "MySQLdb"
++    "MySQLdb._mysql"
++    "MySQLdb._exceptions"
++    "MySQLdb.connections"
++    "MySQLdb.constants"
++    "MySQLdb.converters"
++    "MySQLdb.cursors"
++    "MySQLdb.times"
++  ];
+ 
+   meta = {
++    changelog = "https://github.com/PyMySQL/mysqlclient/releases/tag/${finalAttrs.src.tag}";
+     description = "Python interface to MySQL";
+     homepage = "https://github.com/PyMySQL/mysqlclient-python";
+     license = lib.licenses.gpl2Only;
+   };
+-}
++})
