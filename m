@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yb: 0.4.2 -> 0.5.2
-Date: Wed, 14 Oct 2026 20:32:21 +0000
-Message-ID: <572336.merged.1792009941@nixpkgs.nixlore.dev>
-In-Reply-To: <572336@nixpkgs.nixlore.dev>
-References: <572336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] electron_{42,43,44}: updates
+Date: Wed, 14 Oct 2026 20:35:29 +0000
+Message-ID: <572057.merged.1792010129@nixpkgs.nixlore.dev>
+In-Reply-To: <572057@nixpkgs.nixlore.dev>
+References: <572057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572336
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572057
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e762c8968c33d54dd1f0801e0eb91673d9aa67a3.
+Merged into master as 7ca8e85ac6dc02aef640d5ee7f19b8eec39f9b1e.
