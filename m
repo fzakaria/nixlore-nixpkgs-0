@@ -1,23 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.microhs: 0.15.4.0 -> 0.16.8.0
-Date: Wed, 14 Oct 2026 18:55:32 +0000
-Message-ID: <570645.rc4274965573@nixpkgs.nixlore.dev>
-In-Reply-To: <570645.patch.ed19769ae971@nixpkgs.nixlore.dev>
-References: <570645@nixpkgs.nixlore.dev> <570645.patch.ed19769ae971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mdcat: add mdpick, move to by-name, adapt manpage generation
+Date: Wed, 14 Oct 2026 19:18:45 +0000
+Message-ID: <570855.c6176391712@nixpkgs.nixlore.dev>
+In-Reply-To: <570855@nixpkgs.nixlore.dev>
+References: <570855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570645#discussion_r4274965573
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570855#issuecomment-6176391712
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/microhs/common.nix b/pkgs/development/compilers/microhs/common.nix
-> @@ -30,8 +30,7 @@ let
->      patches = [
->        ./patches/hugs.patch
->        ./patches/hugs-viewpatterns.patch
-> -    ]
-> -    ++ lib.optional stdenv.hostPlatform.isGnu ./patches/link-math.patch;
+## `nixpkgs-review` result
 
-should this file also be deleted?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570855`
+Commit: `38f6833a59f85c22d4a7b857b68a7cf5770d5377`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- mdcat
+- lumen
