@@ -1,12 +1,12 @@
 From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/labwc: add withUWSM setting
-Date: Wed, 14 Oct 2026 14:19:55 +0000
-Message-ID: <574018.rc4271996744@nixpkgs.nixlore.dev>
-In-Reply-To: <574018.patch.98b228f19334@nixpkgs.nixlore.dev>
-References: <574018@nixpkgs.nixlore.dev> <574018.patch.98b228f19334@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 14:20:24 +0000
+Message-ID: <574018.rc4272001909@nixpkgs.nixlore.dev>
+In-Reply-To: <574018.rc4271996744@nixpkgs.nixlore.dev>
+References: <574018@nixpkgs.nixlore.dev> <574018.rc4271996744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574018#discussion_r4271996744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574018#discussion_r4272001909
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        Launch labwc with the UWSM (Universal Wayland Session Manager) session manager.
 > +        This has improved systemd support and is recommended for most users.
 
-If this is recommended for most users then why is off by default
+Nice addition overall though
