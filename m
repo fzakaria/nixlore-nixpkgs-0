@@ -1,35 +1,51 @@
-From: "AlexAntonik" <antonikavv@gmail.com>
+From: "ZyuRwrrrrr" <ZyuRwrrrrr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kazam: fix license
-Date: Wed, 14 Oct 2026 11:29:16 +0000
-Message-ID: <573974.patch.b241b401fd43@nixpkgs.nixlore.dev>
-In-Reply-To: <573974@nixpkgs.nixlore.dev>
-References: <573974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release 26.05] mautrix-discord: 0.7.6 -> 0.7.7
+Date: Wed, 14 Oct 2026 11:30:06 +0000
+Message-ID: <573975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573974/commits/b241b401fd4327d2d475f56648207d5ebb549ad4
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573975
+X-GitHub-Login: ZyuRwrrrrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: AlexAntonik <antonikavv@gmail.com>
----
- pkgs/by-name/ka/kazam/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+I merged the commit that updated mautrix-discord to 0.7.7 due to a bug which makes the program repeatedly log itself in and out triggering bot protection making the bot non functional
 
-diff --git a/pkgs/by-name/ka/kazam/package.nix b/pkgs/by-name/ka/kazam/package.nix
-index b3dc5d713009..7ea3ed84dd4e 100644
---- a/pkgs/by-name/ka/kazam/package.nix
-+++ b/pkgs/by-name/ka/kazam/package.nix
-@@ -76,7 +76,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     description = "Screencasting program created with design in mind";
-     homepage = "https://github.com/niknah/kazam";
-     changelog = "https://github.com/niknah/kazam/raw/${finalAttrs.src.rev}/NEWS";
--    license = lib.licenses.lgpl3;
-+    license = with lib.licenses; [
-+      gpl3Plus
-+      gpl2Plus
-+    ];
-     platforms = lib.platforms.linux;
-     maintainers = [ ];
-     mainProgram = "kazam";
+## Things done
+
+Merged commit to update mautrix-discord to 0.7.7
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573975
+base-commit: 5b00df4a0973895c8023f2b0227c7942c963d065
