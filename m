@@ -1,38 +1,53 @@
-From: "Coca" <me@coca.codes>
+From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npins: add skopeo
-Date: Wed, 14 Oct 2026 10:55:56 +0000
-Message-ID: <573969.patch.2fd86fd98ccd@nixpkgs.nixlore.dev>
-In-Reply-To: <573969@nixpkgs.nixlore.dev>
-References: <573969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gs1200-exporter: 2.11.13 -> 2.11.15
+Date: Wed, 14 Oct 2026 10:56:35 +0000
+Message-ID: <573970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573969/commits/2fd86fd98ccd33ecacd7835505d9e776098164a2
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573970
+X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/npins/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changelogs:
+- https://github.com/robinelfrink/gs1200-exporter/releases/tag/v2.11.14
+- https://github.com/robinelfrink/gs1200-exporter/releases/tag/v2.11.15
 
-diff --git a/pkgs/by-name/np/npins/package.nix b/pkgs/by-name/np/npins/package.nix
-index b6a91692924e..83932b021f5a 100644
---- a/pkgs/by-name/np/npins/package.nix
-+++ b/pkgs/by-name/np/npins/package.nix
-@@ -9,6 +9,7 @@
-   # runtime dependencies
-   nix-prefetch-git,
-   nix-prefetch-docker,
-+  skopeo,
-   git, # for git ls-remote
- }:
- 
-@@ -16,6 +17,7 @@ let
-   runtimePath = lib.makeBinPath [
-     nix-prefetch-git
-     nix-prefetch-docker
-+    skopeo
-     git
-   ];
- in
+Upstream's go.mod now requires go 1.26.6, which is older than nixpkgs' Go (1.26.8), so the postPatch that downgraded the go directive is removed.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573970
+base-commit: a161e1a4a5e1248c718b3ea9137b4956b291589d
