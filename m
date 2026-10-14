@@ -1,19 +1,26 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-matlab: 1.3.0-unstable-2026-03-04 -> 1.3.1-unstable-2026-08-26
-Date: Fri, 09 Oct 2026 11:16:21 +0000
-Message-ID: <519245.r5469307518@nixpkgs.nixlore.dev>
-In-Reply-To: <519245@nixpkgs.nixlore.dev>
-References: <519245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
+Date: Wed, 14 Oct 2026 04:12:18 +0000
+Message-ID: <519313.r5512972086@nixpkgs.nixlore.dev>
+In-Reply-To: <519313@nixpkgs.nixlore.dev>
+References: <519313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519245#pullrequestreview-5469307518
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#pullrequestreview-5512972086
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Reviewed-by: aciceri <aciceri@users.noreply.github.com>
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
