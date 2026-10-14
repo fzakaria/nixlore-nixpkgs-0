@@ -1,46 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hexora: 0.3.1 -> 0.3.2
-Date: Wed, 14 Oct 2026 15:17:11 +0000
-Message-ID: <574035.patch.7bad7f9a996d@nixpkgs.nixlore.dev>
-In-Reply-To: <574035@nixpkgs.nixlore.dev>
-References: <574035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepseek-harness: 0.2.0-rc.2 -> 0.2.1-alpha.2
+Date: Wed, 14 Oct 2026 15:17:16 +0000
+Message-ID: <573598.c6171705942@nixpkgs.nixlore.dev>
+In-Reply-To: <573598@nixpkgs.nixlore.dev>
+References: <573598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574035/commits/7bad7f9a996de54ed611fee57e35f227c1956c6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573598#issuecomment-6171705942
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hexora/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I wasn't able to repro the Firefox issue
 
-diff --git a/pkgs/by-name/he/hexora/package.nix b/pkgs/by-name/he/hexora/package.nix
-index e4ad7d16238c..425e9ee7edae 100644
---- a/pkgs/by-name/he/hexora/package.nix
-+++ b/pkgs/by-name/he/hexora/package.nix
-@@ -12,7 +12,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "hexora";
--  version = "0.3.1";
-+  version = "0.3.2";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -20,12 +20,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "rushter";
-     repo = "hexora";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xBg8Rrtwgg8Obi7JOPwdRXwoQKL8skCY72vLJA/VPRk=";
-+    hash = "sha256-c0+E9Lc9EY14O423Vp5GGmCHzHXkbAhFztyxF4695x8=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-Xc6CcJ6s8X7T04W2SP7XT2rKGh2TatkaCxP2sSUC+2Y=";
-+    hash = "sha256-QIFgq1e4qRJillhln6jyJfRZS6oMwlUlaDADWnhr2qE=";
-   };
- 
-   build-system = [
+Thanks for double checking. I think that might be on me because of privacy settings.
+
+>  I do wonder whether we should be updating to alpha releases.
+
+Looking at the [releases](https://github.com/deepseek-ai/deepseek-harness/releases/) it seems that release candidates and alphas are both adding features, so I think it's fair to treat this as a "bleeding edge" package until v1.0
