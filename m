@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: add deprecation warnings for aliases
-Date: Tue, 13 Oct 2026 22:53:38 +0000
-Message-ID: <556669.c6156918732@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 04:56:44 +0000
+Message-ID: <556669.c6161224214@nixpkgs.nixlore.dev>
 In-Reply-To: <556669@nixpkgs.nixlore.dev>
 References: <556669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556669#issuecomment-6156918732
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556669#issuecomment-6161224214
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This blocks the channel because nix-index still looks into coqPackages, but it has now become an alias and `allowAliases = false` prevents it from finding it.
-
-https://github.com/search?q=repo%3Anix-community%2Fnix-index+coqPackages&type=code
+Hi Martin. Thanks for the information. Do I understand correctly that PR 333 has solved the issue? Or does any further action needs to be taken?
