@@ -1,18 +1,27 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "xqtc161" <xqtc161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
-Date: Wed, 14 Oct 2026 14:55:51 +0000
-Message-ID: <573943.c6171275246@nixpkgs.nixlore.dev>
-In-Reply-To: <573943@nixpkgs.nixlore.dev>
-References: <573943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ziglint: 0.6.1 -> 0.6.2
+Date: Wed, 14 Oct 2026 14:56:26 +0000
+Message-ID: <574026.c6171287089@nixpkgs.nixlore.dev>
+In-Reply-To: <574026@nixpkgs.nixlore.dev>
+References: <574026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943#issuecomment-6171275246
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574026#issuecomment-6171287089
+X-GitHub-Login: xqtc161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So for packages containing session services, there is no dedicated configuration option for registration; they can only be added to `environment.systemPackages`. That said, some people, myself included, dislike this design.
+## `nixpkgs-review` result
 
-- https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-5364961872
-- https://github.com/NixOS/nixpkgs/pull/481862
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574026`
+Commit: `5377e0e821b7163232e88c7f77741856df322ae5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ziglint
