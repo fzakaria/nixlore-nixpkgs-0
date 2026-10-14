@@ -1,17 +1,15 @@
-From: "OneDeuxTriSeiGo" <OneDeuxTriSeiGo@users.noreply.github.com>
+From: "twassman" <twassman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [#478659] Various fixes to get LLVM crosscompiling to x86_64-pc-windows-msvc
-Date: Wed, 14 Oct 2026 02:15:01 +0000
-Message-ID: <567686.c6159380055@nixpkgs.nixlore.dev>
-In-Reply-To: <567686@nixpkgs.nixlore.dev>
-References: <567686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-beta: drop; firefox-devedition: remove me as maintainer
+Date: Wed, 14 Oct 2026 09:03:24 +0000
+Message-ID: <567849.c6164793538@nixpkgs.nixlore.dev>
+In-Reply-To: <567849@nixpkgs.nixlore.dev>
+References: <567849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567686#issuecomment-6159380055
-X-GitHub-Login: OneDeuxTriSeiGo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567849#issuecomment-6164793538
+X-GitHub-Login: twassman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hopefully ill have something conclusive to show for it in the next few days. 
-
-im still having some build issues nixpkgs-side but there's a good chance the new changes I'm making in the LLVM-side PR should address the last major hurdle I've been running into.
+I would be willing to maintain Firefox Beta, if that would be reasonable? I don't have previous Nixpkgs maintainer experience, but am vaguely familiar with its Firefox packaging & contributed a few updates a few months ago (#518948, #523181, #537915).
