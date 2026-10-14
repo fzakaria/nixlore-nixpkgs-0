@@ -1,222 +1,136 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] hercules-ci-agent: 0.10.8 -> 0.10.10
-Date: Wed, 14 Oct 2026 08:09:39 +0000
-Message-ID: <573928.patch.6070eb8ffdb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] hci: 0.3.8 -> 0.3.9
+Date: Wed, 14 Oct 2026 08:09:40 +0000
+Message-ID: <573928.patch.6f81cd3696f9@nixpkgs.nixlore.dev>
 In-Reply-To: <573928@nixpkgs.nixlore.dev>
 References: <573928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573928/commits/6070eb8ffdb9a3ba076ffe464726036671f98207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573928/commits/6f81cd3696f9ea42e6bba006e4120cbc6cdb6b6a
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hercules-ci-agent.nix                     | 255 ++++++++++++++++++
- 1 file changed, 255 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/replacements-by-name/hercules-ci-agent.nix
+ .../replacements-by-name/hercules-ci-cli.nix  | 132 ++++++++++++++++++
+ 1 file changed, 132 insertions(+)
+ create mode 100644 pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cli.nix
 
-diff --git a/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-agent.nix b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-agent.nix
+diff --git a/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cli.nix b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cli.nix
 new file mode 100644
-index 000000000000..41a9717aee50
+index 000000000000..3c93fcf8d9b5
 --- /dev/null
-+++ b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-agent.nix
-@@ -0,0 +1,255 @@
++++ b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cli.nix
+@@ -0,0 +1,132 @@
 +{
 +  mkDerivation,
 +  aeson,
++  aeson-pretty,
 +  async,
++  atomic-write,
 +  attoparsec,
 +  base,
-+  base64-bytestring,
-+  bifunctors,
-+  binary,
-+  binary-conduit,
-+  boost,
 +  bytestring,
-+  Cabal,
-+  cabal-pkg-config-version-hook,
-+  cachix,
-+  cachix-api,
 +  conduit,
-+  conduit-extra,
 +  containers,
++  data-has,
 +  directory,
-+  dlist,
 +  exceptions,
-+  file-embed,
 +  filepath,
++  hercules-ci-agent,
 +  hercules-ci-api,
 +  hercules-ci-api-agent,
 +  hercules-ci-api-core,
 +  hercules-ci-cnix-expr,
 +  hercules-ci-cnix-store,
++  hercules-ci-optparse-applicative,
 +  hostname,
 +  hspec,
-+  hspec-discover,
 +  http-client,
 +  http-client-tls,
-+  http-conduit,
-+  HUnit,
-+  inline-c,
++  http-types,
 +  inline-c-cpp,
 +  katip,
 +  lens,
 +  lens-aeson,
 +  lib,
-+  lifted-async,
 +  lifted-base,
 +  monad-control,
-+  mtl,
-+  network,
 +  network-uri,
-+  nix,
-+  optparse-applicative,
 +  process,
-+  process-extras,
-+  profunctors,
 +  protolude,
 +  QuickCheck,
++  retry,
++  rio,
 +  safe-exceptions,
-+  scientific,
 +  servant,
 +  servant-auth-client,
 +  servant-client,
 +  servant-client-core,
-+  stm,
-+  tagged,
++  servant-conduit,
 +  temporary,
 +  text,
-+  time,
 +  tls,
-+  tomland,
 +  transformers,
 +  transformers-base,
-+  unbounded-delays,
 +  unix,
 +  unliftio,
 +  unliftio-core,
 +  unordered-containers,
 +  uuid,
-+  vector,
-+  websockets,
-+  wuss,
 +}:
 +mkDerivation {
-+  pname = "hercules-ci-agent";
-+  version = "0.10.10";
-+  sha256 = "54c2872e4f34fc736dd5d3ed545c79c84d78718a5e84af3e8b8d1b337c509c1d";
++  pname = "hercules-ci-cli";
++  version = "0.3.10";
++  sha256 = "6deb56d7b0293bdc8543be3ebc3311900a7ad930fdee4288c036ac6cd5f00506";
 +  isLibrary = true;
 +  isExecutable = true;
-+  setupHaskellDepends = [
-+    base
-+    Cabal
-+    cabal-pkg-config-version-hook
-+  ];
 +  libraryHaskellDepends = [
 +    aeson
++    aeson-pretty
 +    async
-+    base
-+    binary
-+    binary-conduit
-+    bytestring
-+    conduit
-+    containers
-+    directory
-+    dlist
-+    exceptions
-+    file-embed
-+    filepath
-+    hercules-ci-api-agent
-+    hercules-ci-api-core
-+    hercules-ci-cnix-expr
-+    hercules-ci-cnix-store
-+    katip
-+    lens
-+    lens-aeson
-+    lifted-async
-+    lifted-base
-+    monad-control
-+    mtl
-+    network
-+    network-uri
-+    process
-+    process-extras
-+    protolude
-+    safe-exceptions
-+    stm
-+    tagged
-+    temporary
-+    text
-+    time
-+    tls
-+    transformers
-+    transformers-base
-+    unbounded-delays
-+    unix
-+    unliftio
-+    unliftio-core
-+    uuid
-+    vector
-+    websockets
-+    wuss
-+  ];
-+  executableHaskellDepends = [
-+    aeson
-+    async
++    atomic-write
 +    attoparsec
 +    base
-+    base64-bytestring
-+    bifunctors
-+    binary
-+    binary-conduit
 +    bytestring
-+    cachix
-+    cachix-api
 +    conduit
-+    conduit-extra
 +    containers
++    data-has
 +    directory
-+    dlist
 +    exceptions
 +    filepath
++    hercules-ci-agent
 +    hercules-ci-api
 +    hercules-ci-api-agent
 +    hercules-ci-api-core
 +    hercules-ci-cnix-expr
 +    hercules-ci-cnix-store
++    hercules-ci-optparse-applicative
 +    hostname
 +    http-client
 +    http-client-tls
-+    http-conduit
-+    inline-c
++    http-types
 +    inline-c-cpp
 +    katip
 +    lens
 +    lens-aeson
-+    lifted-async
 +    lifted-base
 +    monad-control
-+    mtl
-+    network
 +    network-uri
-+    optparse-applicative
 +    process
-+    process-extras
-+    profunctors
 +    protolude
++    retry
++    rio
 +    safe-exceptions
-+    scientific
 +    servant
 +    servant-auth-client
 +    servant-client
 +    servant-client-core
-+    stm
++    servant-conduit
 +    temporary
 +    text
-+    time
-+    tomland
++    tls
 +    transformers
 +    transformers-base
 +    unix
@@ -224,57 +138,20 @@ index 000000000000..41a9717aee50
 +    unliftio-core
 +    unordered-containers
 +    uuid
-+    vector
-+    websockets
-+    wuss
 +  ];
-+  executableSystemDepends = [ boost ];
-+  executablePkgconfigDepends = [ nix ];
++  executableHaskellDepends = [ base ];
 +  testHaskellDepends = [
 +    aeson
-+    async
-+    attoparsec
 +    base
-+    bifunctors
-+    binary
-+    binary-conduit
 +    bytestring
-+    conduit
 +    containers
-+    exceptions
-+    filepath
-+    hercules-ci-api-agent
-+    hercules-ci-api-core
-+    hercules-ci-cnix-store
 +    hspec
-+    HUnit
-+    katip
-+    lens
-+    lens-aeson
-+    lifted-async
-+    lifted-base
-+    monad-control
-+    mtl
-+    process
-+    profunctors
 +    protolude
 +    QuickCheck
-+    safe-exceptions
-+    scientific
-+    stm
-+    tagged
-+    temporary
-+    text
-+    tomland
-+    transformers
-+    transformers-base
-+    unliftio-core
 +    unordered-containers
-+    uuid
-+    vector
 +  ];
-+  testToolDepends = [ hspec-discover ];
 +  homepage = "https://docs.hercules-ci.com";
-+  description = "Runs Continuous Integration tasks on your machines";
-+  license = lib.meta.getLicenseFromSpdxId "Apache-2.0";
++  description = "The hci command for working with Hercules CI";
++  license = lib.licenses.asl20;
++  mainProgram = "hci";
 +}
