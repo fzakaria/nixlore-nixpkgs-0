@@ -1,23 +1,46 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adding wrxvt terminal emulator
-Date: Wed, 14 Oct 2026 09:38:06 +0000
-Message-ID: <573389.c6165399292@nixpkgs.nixlore.dev>
-In-Reply-To: <573389@nixpkgs.nixlore.dev>
-References: <573389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2026-10-06 -> 0-unstable-2026-10-14
+Date: Wed, 14 Oct 2026 09:53:57 +0000
+Message-ID: <573198.c6165675436@nixpkgs.nixlore.dev>
+In-Reply-To: <573198@nixpkgs.nixlore.dev>
+References: <573198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573389#issuecomment-6165399292
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573198#issuecomment-6165675436
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some criteria listed in the document linked.  For example:
+## :white_check_mark: `nixpkgs-review` result
 
-> A good estimate is checking upstream issues and pull requests, or other software repositories.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
 
-Looks like there current are 0 issues, 0 PRs from others, and 0 other repositories that contain this project as per [Repology](https://repology.org/projects/?search=wrxvt).
+Command: `nixpkgs-review pr 573198`
+Commit: [`e42e09483fdc1e213a994dea8c940b5b817392bb`](https://github.com/NixOS/nixpkgs/commit/e42e09483fdc1e213a994dea8c940b5b817392bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e42e09483fdc1e213a994dea8c940b5b817392bb..pull/573198/head))
+Merge: [`16a011caa2d70e00085d8017664a1c1ab5bc091c`](https://github.com/NixOS/nixpkgs/commit/16a011caa2d70e00085d8017664a1c1ab5bc091c)
 
-> how is a software supposed to be used by others if no one is willing to package and distribute it?
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/38538362718/attempts/1
 
-Packaging in the upstream directly doesn't require this package to be added to Nixpkgs.  For example, users could add your upstream repository as a flake input, or use it from the [Nix User Repository (NUR)](https://github.com/nix-community/NUR).
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ladybird
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ladybird
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ladybird
