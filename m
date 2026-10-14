@@ -1,71 +1,53 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetch: 2.69.0 -> 2.70.0
-Date: Wed, 14 Oct 2026 19:23:26 +0000
-Message-ID: <574114.patch.1056df5cbff0@nixpkgs.nixlore.dev>
-In-Reply-To: <574114@nixpkgs.nixlore.dev>
-References: <574114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: install shell integration templates
+Date: Wed, 14 Oct 2026 19:24:57 +0000
+Message-ID: <574115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574114/commits/1056df5cbff07b751fbc8ccb564892bf210d9d6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574115
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add darwin.sigtool for upstream's new codesign steps. Disable Darwin
-stripping to preserve the com.apple.* signing identifiers required for
-now-playing access.
----
- pkgs/by-name/fa/fastfetch-unwrapped/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Expose the init templates from the patched package source so consumers can prepare shell integration without executing a target binary. Keep the executable placeholder for consumers that wrap Starship.
 
-diff --git a/pkgs/by-name/fa/fastfetch-unwrapped/package.nix b/pkgs/by-name/fa/fastfetch-unwrapped/package.nix
-index 5fb9c33ab6da..ad38d62a5c99 100644
---- a/pkgs/by-name/fa/fastfetch-unwrapped/package.nix
-+++ b/pkgs/by-name/fa/fastfetch-unwrapped/package.nix
-@@ -5,6 +5,7 @@
-   apple-sdk_15,
-   chafa,
-   cmake,
-+  darwin,
-   dbus,
-   dconf,
-   ddcutil,
-@@ -47,7 +48,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastfetch-unwrapped";
--  version = "2.69.0";
-+  version = "2.70.0";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -56,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     tag = finalAttrs.version;
--    hash = "sha256-osfQZEP6t3TdwlO+0agD8fU2z1UECJWLF+WPovwEk64=";
-+    hash = "sha256-WbgB9dvh+Iqyf1Ys6X/XH3YzKgLYTmaCp04LYOuFAhE=";
-   };
- 
-   outputs = [
-@@ -68,6 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     pkg-config
-     python3
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.sigtool
-   ];
- 
-   buildInputs = [
-@@ -143,6 +147,9 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
-+  # Stripping replaces the signing identifiers needed for macOS now-playing access.
-+  dontStrip = stdenv.hostPlatform.isDarwin;
-+
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+This change installs templates so consumers can choose the executable used by the integration. Home Manager, for example, needs to embed its wrapped Starship executable when `extraPackages` is configured.
+
+If useful for other consumers, we could also install ready-to-source scripts alongside the `.in` files, pointing to the package’s own executable. Home Manager would continue rendering from the templates, without modifying those pre-rendered scripts. Both forms can be prepared through text substitution without executing the target binary.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574115
+base-commit: ea0b44f43154e6e2b6b39aa3930a948f4c418184
