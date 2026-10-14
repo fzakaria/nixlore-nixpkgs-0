@@ -1,12 +1,12 @@
 From: "Emil Fresk" <emil.fresk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.wxpython_4_3: init at 4.3.2
-Date: Wed, 14 Oct 2026 09:34:20 +0000
-Message-ID: <573953.patch.6136fcb8bd24@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kicad: use wxwidgets_3_3
+Date: Wed, 14 Oct 2026 09:34:21 +0000
+Message-ID: <573953.patch.36bed62edb66@nixpkgs.nixlore.dev>
 In-Reply-To: <573953@nixpkgs.nixlore.dev>
 References: <573953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573953/commits/6136fcb8bd24dfc62d19d0bc84df69850d6254a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573953/commits/36bed62edb665f67faaa93124343daa5ddab82fc
 X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,150 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../python-modules/wxpython/4.3.nix           | 123 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 125 insertions(+)
- create mode 100644 pkgs/development/python-modules/wxpython/4.3.nix
+ pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix | 2 +-
+ pkgs/by-name/in/interactive-html-bom/package.nix           | 2 +-
+ pkgs/by-name/ki/kicad/package.nix                          | 6 +++---
+ pkgs/by-name/ki/kikit/package.nix                          | 2 +-
+ 4 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wxpython/4.3.nix b/pkgs/development/python-modules/wxpython/4.3.nix
-new file mode 100644
-index 000000000000..89215dd3fb92
---- /dev/null
-+++ b/pkgs/development/python-modules/wxpython/4.3.nix
-@@ -0,0 +1,123 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  setuptools,
-+  fetchPypi,
-+  replaceVars,
-+
-+  # build
-+  autoPatchelfHook,
-+  cython,
-+  pkg-config,
-+  python,
-+  which,
-+
-+  # runtime
-+  cairo,
-+  gst_all_1,
-+  gtk3,
-+  libGL,
-+  libGLU,
-+  libsm,
-+  libxinerama,
-+  libxtst,
-+  libxxf86vm,
-+  libglvnd,
-+  libgbm,
-+  pango,
-+  webkitgtk_4_1,
+diff --git a/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix b/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix
+index 96fcc2a244c4..b67b76e188a0 100644
+--- a/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix
++++ b/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix
+@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   dependencies = [
+     python3Packages.jsonschema
+-    python3Packages.wxpython
++    python3Packages.wxpython_4_3
+     python3Packages.kicad
+   ];
+ 
+diff --git a/pkgs/by-name/in/interactive-html-bom/package.nix b/pkgs/by-name/in/interactive-html-bom/package.nix
+index bc731e96a825..22621bbdf098 100644
+--- a/pkgs/by-name/in/interactive-html-bom/package.nix
++++ b/pkgs/by-name/in/interactive-html-bom/package.nix
+@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   dependencies = [
+     python3Packages.jsonschema
+-    python3Packages.wxpython
++    python3Packages.wxpython_4_3
+     python3Packages.kicad
+   ];
+ 
+diff --git a/pkgs/by-name/ki/kicad/package.nix b/pkgs/by-name/ki/kicad/package.nix
+index e9fe9c2ea104..955111787725 100644
+--- a/pkgs/by-name/ki/kicad/package.nix
++++ b/pkgs/by-name/ki/kicad/package.nix
+@@ -12,7 +12,7 @@
+   adwaita-icon-theme,
+   dconf,
+   gtk3,
+-  wxwidgets_3_2,
 +  wxwidgets_3_3,
-+  xorgproto,
-+
-+  # propagates
-+  numpy,
-+  pillow,
-+  six,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "wxpython";
-+  version = "4.3.2";
-+  pyproject = false;
-+
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-VTG6qTREiKFQgaay6utnrwR9EqgUz2V8CCNgzMNyBPs=";
-+  };
-+
-+  patches = [
-+    (replaceVars ./4.2-ctypes.patch {
-+      libgdk = "${lib.getLib gtk3}/lib/libgdk-3${stdenv.hostPlatform.extensions.sharedLibrary}";
-+      libpangocairo = "${lib.getLib pango}/lib/libpangocairo-1.0${stdenv.hostPlatform.extensions.sharedLibrary}";
-+      libcairo = "${lib.getLib cairo}/lib/libcairo${stdenv.hostPlatform.extensions.sharedLibrary}";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    cython
-+    pkg-config
-+    setuptools
-+    which
-+    wxwidgets_3_3
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-+
-+  buildInputs = [
-+    wxwidgets_3_3
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gstreamer
-+    libGL
-+    libGLU
-+    libsm
-+    libxinerama
-+    libxtst
-+    libxxf86vm
-+    libglvnd
-+    libgbm
-+    webkitgtk_4_1
-+    xorgproto
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    pillow
-+    six
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    export PATH="${wxwidgets_3_3}/bin:$PATH"
-+
-+    ${python.pythonOnBuildForHost.interpreter} build.py -v --use_syswx build_py
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    ${python.pythonOnBuildForHost.interpreter} setup.py install --skip-build --prefix=$out
-+    wrapPythonPrograms
-+
-+    runHook postInstall
-+  '';
-+
-+  # The majority of the tests require a graphical environment.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "wx" ];
-+
-+  meta = {
-+    changelog = "https://github.com/wxWidgets/Phoenix/blob/wxPython-${finalAttrs.version}/CHANGES.rst";
-+    description = "Cross platform GUI toolkit for Python, Phoenix version";
-+    homepage = "http://wxpython.org/";
-+    license = with lib.licenses; [
-+      lgpl2Plus
-+      wxWindowsException31
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96c82a2753e8..24f38b495176 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -22801,6 +22801,8 @@ self: super: with self; {
-     wxGTK = pkgs.wxwidgets_3_2.override { withWebKit = true; };
-   };
+   librsvg,
+   cups,
+   gsettings-desktop-schemas,
+@@ -134,9 +134,9 @@ let
+     else
+       versionsImport.${baseName}.libVersion.version;
  
-+  wxpython_4_3 = callPackage ../development/python-modules/wxpython/4.3.nix { };
-+
-   wyoming = callPackage ../development/python-modules/wyoming { };
+-  wxGTK = wxwidgets_3_2;
++  wxGTK = wxwidgets_3_3;
+   python = python3;
+-  wxPython = python.pkgs.wxpython;
++  wxPython = python.pkgs.wxpython_4_3;
+   addonPath = "addon.zip";
+   addonsDrvs = map (pkg: pkg.override { inherit addonPath python3; }) addons;
  
-   x-transformers = callPackage ../development/python-modules/x-transformers { };
+diff --git a/pkgs/by-name/ki/kikit/package.nix b/pkgs/by-name/ki/kikit/package.nix
+index 03a08c31ad8f..11ea62e94df7 100644
+--- a/pkgs/by-name/ki/kikit/package.nix
++++ b/pkgs/by-name/ki/kikit/package.nix
+@@ -1 +1 @@
+-{ python3 }: (python3.pkgs.callPackage ./default.nix { })
++{ python3 }: (python3.pkgs.callPackage ./default.nix { wxpython = python3.pkgs.wxpython_4_3; })
