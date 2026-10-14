@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphify: 0.9.74 -> 0.9.91
-Date: Wed, 14 Oct 2026 23:15:47 +0000
-Message-ID: <574188.patch.cdf4ad719140@nixpkgs.nixlore.dev>
-In-Reply-To: <574188@nixpkgs.nixlore.dev>
-References: <574188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/tests/strings.sh: accept Nix and Lix error wording
+Date: Wed, 14 Oct 2026 23:18:20 +0000
+Message-ID: <574183.r5525979637@nixpkgs.nixlore.dev>
+In-Reply-To: <574183@nixpkgs.nixlore.dev>
+References: <574183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574188/commits/cdf4ad719140a641a2633959bae38ae3f0151b91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574183#pullrequestreview-5525979637
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphify/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Perhaps we should remove the regex altogether; the fact that Nix fails is more important than the error message it emits, and that would make the test more future-proof.
 
-diff --git a/pkgs/by-name/gr/graphify/package.nix b/pkgs/by-name/gr/graphify/package.nix
-index 3cd5ea217752..ec15a0a1b26d 100644
---- a/pkgs/by-name/gr/graphify/package.nix
-+++ b/pkgs/by-name/gr/graphify/package.nix
-@@ -8,14 +8,14 @@
- python3Packages.buildPythonApplication rec {
-   __structuredAttrs = true;
-   pname = "graphify";
--  version = "0.9.74";
-+  version = "0.9.91";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Graphify-Labs";
-     repo = "graphify";
-     tag = "v${version}";
--    hash = "sha256-AdQhEYKDHc9oaE9tr/YNx6EMM552gb9PlO3TvlKWgog=";
-+    hash = "sha256-rVR7VNV95vrftrym4gBG6Tib4Dae4fIYnTO0X0dkZIk=";
-   };
- 
-   build-system = [
+If writing unit tests that check error conditions requires one to verify those tests under both Nix and CppLix, I'm going to be marginally less likely to write such tests. But as long as we (NixOS/nixpkgs) consider CppLix to be supported as a ‘tier-one’ implementation, we may as well enforce it.
+
+I question the wisdom of continuing this support, but that's a much bigger conversation, and we probably haven't yet encountered enough pebbles like this to offset the value of having an alternate implementation our infra can flip to when it's useful to us. Someone should be accumulating these pebbles, though. Not sure who; maybe @NixOS/nixpkgs-ci?
