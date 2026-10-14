@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-cli: 1.2.16 -> 1.3.5
-Date: Wed, 14 Oct 2026 15:30:58 +0000
-Message-ID: <574023.merged.1791991858@nixpkgs.nixlore.dev>
-In-Reply-To: <574023@nixpkgs.nixlore.dev>
-References: <574023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ziglint: 0.6.1 -> 0.6.2
+Date: Wed, 14 Oct 2026 15:31:52 +0000
+Message-ID: <574026.c6172001046@nixpkgs.nixlore.dev>
+In-Reply-To: <574026@nixpkgs.nixlore.dev>
+References: <574026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574023
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574026#issuecomment-6172001046
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d447c76cf5f228e46851515f3727894b59789b5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574026`
+Commit: `5377e0e821b7163232e88c7f77741856df322ae5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ziglint
