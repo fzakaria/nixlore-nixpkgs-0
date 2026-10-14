@@ -1,49 +1,49 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "Daniel McCarney" <daniel@binaryparadox.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustls-ffi: 0.15.4 -> 0.15.5
-Date: Wed, 14 Oct 2026 14:59:12 +0000
-Message-ID: <574029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustls-ffi: 0.15.4 -> 0.15.5
+Date: Wed, 14 Oct 2026 14:59:13 +0000
+Message-ID: <574029.patch.ef1eccfa55ca@nixpkgs.nixlore.dev>
+In-Reply-To: <574029@nixpkgs.nixlore.dev>
+References: <574029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574029/commits/ef1eccfa55cafafcb519beb0c01b21fcc383c2b8
 X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This addresses [GHSA-h2v8-394m-p7vv](https://github.com/rustls/rustls/security/advisories/GHSA-h2v8-394m-p7vv), [GHSA-w44r-93j7-qv28](https://github.com/rustls/rustls/security/advisories/GHSA-w44r-93j7-qv28), and [GHSA-vp88-798v-h67f](https://github.com/rustls/rustls/security/advisories/GHSA-vp88-798v-h67f) by updating rustls-ffi from 0.15.4 to 0.15.5. See the [upstream release notes](https://github.com/rustls/rustls-ffi/pull/690) for more information.
+This addresses GHSA-h2v8-394m-p7vv, GHSA-w44r-93j7-qv28, and
+GHSA-vp88-798v-h67f by updating rustls-ffi from 0.15.4 to 0.15.5.
+See the upstream release notes for more information:
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+  https://github.com/rustls/rustls-ffi/releases/tag/v0.15.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574029
-base-commit: 474f7d8c0be875a1faa1c01a185b1ccc18eaf499
+ pkgs/by-name/ru/rustls-ffi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rustls-ffi/package.nix b/pkgs/by-name/ru/rustls-ffi/package.nix
+index 7eb2cd924b3f..32e53885e41c 100644
+--- a/pkgs/by-name/ru/rustls-ffi/package.nix
++++ b/pkgs/by-name/ru/rustls-ffi/package.nix
+@@ -15,18 +15,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rustls-ffi";
+-  version = "0.15.4";
++  version = "0.15.5";
+ 
+   src = fetchFromGitHub {
+     owner = "rustls";
+     repo = "rustls-ffi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bhh9KtL7AvRLX1W6+FKdimq+YZsIsQHFdVKf1h1i0Jo=";
++    hash = "sha256-SJhm/krDU7dMH99ULJ0EOMCxP69/ueQKCWrt00G3m8g=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-22MIs5vjWu9IbjrpbPnp4g3i+nR6v7qxQoMhfve5SDM=";
++    hash = "sha256-hiBMosPc77z0Z6xeP9wnh0B9mFDTXQ7nZ3OExO4leTs=";
+   };
+ 
+   propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
