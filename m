@@ -1,27 +1,17 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] somewm, nixos/somewm: init
-Date: Wed, 14 Oct 2026 14:41:04 +0000
-Message-ID: <573086.rc4272252311@nixpkgs.nixlore.dev>
-In-Reply-To: <573086.rc4272110340@nixpkgs.nixlore.dev>
-References: <573086@nixpkgs.nixlore.dev> <573086.rc4272110340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs30-macport: patch CVE-2026-108976
+Date: Wed, 14 Oct 2026 14:49:10 +0000
+Message-ID: <573469.rc4272351819@nixpkgs.nixlore.dev>
+In-Reply-To: <573469.rc4271229198@nixpkgs.nixlore.dev>
+References: <573469@nixpkgs.nixlore.dev> <573469.rc4271229198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573086#discussion_r4272252311
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573469#discussion_r4272351819
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/somewm/package.nix b/pkgs/by-name/so/somewm/package.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +
-> +  passthru = {
-> +    providedSessions = [ "somewm" ];
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = {
-> +    description = "AwesomeWM ported to Wayland";
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
 
-done
+Sorry, honest mistake. Thanks for taking care of it.
