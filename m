@@ -1,17 +1,15 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-gopass: 1.17.3 -> 1.17.4
-Date: Wed, 14 Oct 2026 19:36:15 +0000
-Message-ID: <573896.r5523599553@nixpkgs.nixlore.dev>
-In-Reply-To: <573896@nixpkgs.nixlore.dev>
-References: <573896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slackdump: 4.4.5 -> 4.5.0
+Date: Wed, 14 Oct 2026 19:37:07 +0000
+Message-ID: <573812.merged.1792006627@nixpkgs.nixlore.dev>
+In-Reply-To: <573812@nixpkgs.nixlore.dev>
+References: <573812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573896#pullrequestreview-5523599553
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573812
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: benneti <benneti@users.noreply.github.com>
+Merged into master as 8ebbf7187c22fb629d8bd8f63669bb541888e5f7.
