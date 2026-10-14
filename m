@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/42] oku: install desktop entry and AppStream metainfo
-Date: Wed, 14 Oct 2026 21:22:39 +0000
-Message-ID: <574150.patch.efd44a3056d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/42] overlayed: install AppStream metainfo
+Date: Wed, 14 Oct 2026 21:22:40 +0000
+Message-ID: <574150.patch.fe10155d4e21@nixpkgs.nixlore.dev>
 In-Reply-To: <574150@nixpkgs.nixlore.dev>
 References: <574150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/efd44a3056d8219e76b84531090c30403468f436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/fe10155d4e214dddca09a4cf740119d06a35c149
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- pkgs/by-name/ok/oku/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ov/overlayed/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ok/oku/package.nix b/pkgs/by-name/ok/oku/package.nix
-index 486d1232325b..745dc1b6fdaa 100644
---- a/pkgs/by-name/ok/oku/package.nix
-+++ b/pkgs/by-name/ok/oku/package.nix
-@@ -55,10 +55,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   env.RUSTONIG_SYSTEM_LIBONIG = 1;
- 
-   # the program expects icons to be installed but the
--  # program does not install them itself
-+  # program does not install them itself, nor its
-+  # desktop entry and AppStream metainfo
-   postInstall = ''
-     mkdir -p $out/share/icons
-     cp -r ${finalAttrs.src}/data/hicolor $out/share/icons
-+    install -Dm644 data/io.github.OkuBrowser.oku.desktop -t $out/share/applications
-+    install -Dm644 data/io.github.OkuBrowser.oku.metainfo.xml -t $out/share/metainfo
+diff --git a/pkgs/by-name/ov/overlayed/package.nix b/pkgs/by-name/ov/overlayed/package.nix
+index 4a9092189fac..b3e505ecb89e 100644
+--- a/pkgs/by-name/ov/overlayed/package.nix
++++ b/pkgs/by-name/ov/overlayed/package.nix
+@@ -70,6 +70,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       apps/desktop/src-tauri/tauri.conf.json | sponge apps/desktop/src-tauri/tauri.conf.json
    '';
  
-   passthru = {
++  postInstall = ''
++    install -Dm644 distribution/dev.overlayed.Overlayed.metainfo.xml -t $out/share/metainfo
++  '';
++
+   meta = {
+     description = "Modern discord voice chat overlay";
+     homepage = "https://github.com/overlayeddev/overlayed";
