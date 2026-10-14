@@ -1,15 +1,19 @@
-From: "benthecarman" <benthecarman@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesh-llm, skippy-native-runtime: init at 0.80.0
-Date: Wed, 14 Oct 2026 13:14:19 +0000
-Message-ID: <571722.c6169208932@nixpkgs.nixlore.dev>
-In-Reply-To: <571722@nixpkgs.nixlore.dev>
-References: <571722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shipwright: 9.2.3 -> 9.3.0, fix darwin
+Date: Wed, 14 Oct 2026 13:44:45 +0000
+Message-ID: <571564.r5518909941@nixpkgs.nixlore.dev>
+In-Reply-To: <571564@nixpkgs.nixlore.dev>
+References: <571564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571722#issuecomment-6169208932
-X-GitHub-Login: benthecarman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571564#pullrequestreview-5518909941
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah sure
+Approved.
+
+LGTM
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
