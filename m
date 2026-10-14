@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/42] satty: install AppStream metainfo
-Date: Wed, 14 Oct 2026 21:22:46 +0000
-Message-ID: <574150.patch.220087e1038f@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/42] sone: install AppStream metainfo
+Date: Wed, 14 Oct 2026 21:22:47 +0000
+Message-ID: <574150.patch.681bdfa05c62@nixpkgs.nixlore.dev>
 In-Reply-To: <574150@nixpkgs.nixlore.dev>
 References: <574150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/220087e1038fb3b3ba7b32a71abb29e604f442cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/681bdfa05c622a51fee548b3ef856d9ad87b299f
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- pkgs/by-name/sa/satty/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/so/sone/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/sa/satty/package.nix b/pkgs/by-name/sa/satty/package.nix
-index 3d9b5bf7e359..b436b950f6e5 100644
---- a/pkgs/by-name/sa/satty/package.nix
-+++ b/pkgs/by-name/sa/satty/package.nix
-@@ -49,6 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/so/sone/package.nix b/pkgs/by-name/so/sone/package.nix
+index 70bd75edc9bd..b9d2d51de763 100644
+--- a/pkgs/by-name/so/sone/package.nix
++++ b/pkgs/by-name/so/sone/package.nix
+@@ -72,6 +72,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
  
-   postInstall = ''
-     install -Dt $out/share/icons/hicolor/scalable/apps/ assets/satty.svg
-+    install -Dm644 org.satty.Satty.metainfo.xml -t $out/share/metainfo
++  postInstall = ''
++    install -Dm644 data/io.github.lullabyX.sone.metainfo.xml -t $out/share/metainfo
++  '';
++
+   passthru.updateScript = nix-update-script { };
  
-     installShellCompletion --cmd satty \
-       --bash completions/satty.bash \
+   meta = {
