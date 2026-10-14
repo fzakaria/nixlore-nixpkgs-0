@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bear: 4.0.4 -> 4.2.3
-Date: Wed, 14 Oct 2026 16:09:41 +0000
-Message-ID: <572279.c6172768937@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 16:16:07 +0000
+Message-ID: <572279.merged.1791994567@nixpkgs.nixlore.dev>
 In-Reply-To: <572279@nixpkgs.nixlore.dev>
 References: <572279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572279#issuecomment-6172768937
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572279
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 572279`
-Commit: `5dd1b3db41a88c149df0804f806b49d2fa331bd9`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- bear
+Merged into master as 04b0d476afc02f2f884aec07cea4f01677e2b6e5.
