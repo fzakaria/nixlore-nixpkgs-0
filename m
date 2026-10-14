@@ -1,55 +1,58 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_home-assistant-custom-lovelace-modules.weather-rada?= =?utf-8?q?r-card:_3.10.0_->_=E2=80=A6?=
-Date: Wed, 14 Oct 2026 23:33:08 +0000
-Message-ID: <574192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.weather-radar-card: 3.10.0 -> 3.13.0
+Date: Wed, 14 Oct 2026 23:33:09 +0000
+Message-ID: <574192.patch.8058403dcc02@nixpkgs.nixlore.dev>
+In-Reply-To: <574192@nixpkgs.nixlore.dev>
+References: <574192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574192/commits/8058403dcc0276853d003fece6db25e8d862dd28
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…3.13.0
-
 Diff: https://github.com/jpettitt/weather-radar-card/compare/v3.10.0...v3.13.0
 
 Changelog: https://github.com/jpettitt/weather-radar-card/blob/refs/tags/v3.13.0/CHANGELOG.md
-
-According to the 4.0.0 changelog, the gz files should also be installed.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574192
-base-commit: 8dfa652f8da1c2be8937b0065624efccc9663e99
+ .../weather-radar-card/package.nix                       | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+index c4cb21726a6b..2330e3af2f68 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "weather-radar-card";
+-  version = "3.10.0";
++  version = "3.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jpettitt";
+     repo = "weather-radar-card";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UzmCHEVbg9Ulj4wZabe7XyM4Ao7VPKjRgQe6cxPrLKM=";
++    hash = "sha256-RbaHls0pvsFZppNX8EtFluNZ7QUnWdapuECCAHM/oLU=";
+   };
+ 
+   postPatch = ''
+@@ -23,14 +23,13 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmDepsFetcherVersion = 2;
+   npmFlags = [ "--legacy-peer-deps" ];
+-  npmDepsHash = "sha256-BUBEMG6GXULUx7nKws9oDmqdr4IW+FQt/1ChskE3aZg=";
++  npmDepsHash = "sha256-6zs7AflM9ZqXXK2Tvm+1R8W+Ejyg7k7Tc8IpG4/3vFA=";
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+     mkdir $out
+-    shopt -s extglob
+-    cp -r dist/!(*.gz) $out/
++    cp -r dist/* $out/
+ 
+     runHook postInstall
+   '';
