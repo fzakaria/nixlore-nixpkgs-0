@@ -1,86 +1,77 @@
 From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/36] rocmPackages.{rocdbgapi,rocr-debug-agent}: move to rocm-systems monorepo
-Date: Wed, 14 Oct 2026 04:44:08 +0000
-Message-ID: <573885.patch.e15ea47de8c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/36] rocmPackages.rocshmem: move to rocm-systems monorepo, fix device bitcode
+Date: Wed, 14 Oct 2026 04:44:09 +0000
+Message-ID: <573885.patch.1b422cc10197@nixpkgs.nixlore.dev>
 In-Reply-To: <573885@nixpkgs.nixlore.dev>
 References: <573885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/e15ea47de8c0e96d38027560ea634bf572d826a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/1b422cc10197fe7a3e27bbd4478e7504cd42d023
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ROCdbgapi and rocr_debug_agent moved into the rocm-systems monorepo in
-ROCm 10. Switch both to the sparse-checkout source (projects/<name> +
-shared) at the therock-10.1 tag.
+rocSHMEM moved into the rocm-systems monorepo in ROCm 10. Switch to the
+sparse-checkout source and fix its device-bitcode build:
+cmake/DeviceBitcode.cmake compiles device-side .bc with a manual clang
+command whose -I list omits the HSA headers (the host librocshmem.a gets
+them via the hsa-runtime64 link interface), so the bitcode build failed
+with "'hsa/hsa.h' file not found". Add rocm-runtime's include dir to the
+bitcode flags.
 
 Assisted-by: Claude Code (Claude Opus 4.8, Claude Fable 5.1)
 ---
- .../development/rocm-modules/rocdbgapi/default.nix | 14 ++++++++++----
- .../rocm-modules/rocr-debug-agent/default.nix      | 14 ++++++++++----
- 2 files changed, 20 insertions(+), 8 deletions(-)
+ .../rocm-modules/rocshmem/default.nix         | 28 ++++++++++++++++---
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/rocdbgapi/default.nix b/pkgs/development/rocm-modules/rocdbgapi/default.nix
-index 8cceaa35137b..a6e5ac1ba717 100644
---- a/pkgs/development/rocm-modules/rocdbgapi/default.nix
-+++ b/pkgs/development/rocm-modules/rocdbgapi/default.nix
-@@ -47,7 +47,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocdbgapi";
--  version = "7.2.4";
-+  version = "10.1.0";
- 
-   outputs = [
-     "out"
-@@ -60,10 +60,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchFromGitHub {
-     owner = "ROCm";
--    repo = "ROCdbgapi";
--    tag = "rocm-${finalAttrs.version}";
--    hash = "sha256-KqvhwfIv8pbr8WbnfAKl71fg5yxbwYcpzZcGU9Htdkc=";
-+    # ROCdbgapi lives in the rocm-systems monorepo since ROCm 10
-+    repo = "rocm-systems";
-+    tag = "therock-${lib.versions.majorMinor finalAttrs.version}";
-+    sparseCheckout = [
-+      "projects/rocdbgapi"
-+      "shared"
-+    ];
-+    hash = "sha256-vadmzQL3Sqtbtf7vMKCN6jabBuxnugPHDJd2yDhVDTM=";
-   };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocdbgapi";
- 
-   nativeBuildInputs = [
-     cmake
-diff --git a/pkgs/development/rocm-modules/rocr-debug-agent/default.nix b/pkgs/development/rocm-modules/rocr-debug-agent/default.nix
-index a153ff75e284..23ef89930668 100644
---- a/pkgs/development/rocm-modules/rocr-debug-agent/default.nix
-+++ b/pkgs/development/rocm-modules/rocr-debug-agent/default.nix
-@@ -12,14 +12,20 @@
+diff --git a/pkgs/development/rocm-modules/rocshmem/default.nix b/pkgs/development/rocm-modules/rocshmem/default.nix
+index 33c8f4cce5a4..57cfbc371b08 100644
+--- a/pkgs/development/rocm-modules/rocshmem/default.nix
++++ b/pkgs/development/rocm-modules/rocshmem/default.nix
+@@ -17,14 +17,20 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocr-debug-agent";
+   pname = "rocshmem${clr.gpuArchSuffix}";
 -  version = "7.2.4";
 +  version = "10.1.0";
  
    src = fetchFromGitHub {
      owner = "ROCm";
--    repo = "rocr_debug_agent";
+-    repo = "rocSHMEM";
 -    tag = "rocm-${finalAttrs.version}";
--    hash = "sha256-w2Zg4kpuKy68DkVGsBTUsjRZoV/Y/Z3Q8s0oSIR3Ask=";
-+    # rocr_debug_agent lives in the rocm-systems monorepo since ROCm 10
+-    hash = "sha256-7TiUABwCVPvosoLdR8zN+QGiX+OD7iD+HKMLnGMmRYA=";
++    # rocSHMEM lives in the rocm-systems monorepo since ROCm 10
 +    repo = "rocm-systems";
 +    tag = "therock-${lib.versions.majorMinor finalAttrs.version}";
 +    sparseCheckout = [
-+      "projects/rocr-debug-agent"
++      "projects/rocshmem"
 +      "shared"
 +    ];
-+    hash = "sha256-WpBG1ogF161EM3tgXnVGstyDBdCmTXQPUPnkZF1eF3A=";
++    hash = "sha256-uVUHYyJbaE5vauN1mczLf7rYNxRSD93eJDIDbzbYzHs=";
    };
-+  sourceRoot = "${finalAttrs.src.name}/projects/rocr-debug-agent";
++  sourceRoot = "${finalAttrs.src.name}/projects/rocshmem";
  
    nativeBuildInputs = [
      cmake
+@@ -39,6 +45,20 @@ stdenv.mkDerivation (finalAttrs: {
+     mpi
+   ];
+ 
++  # rocSHMEM compiles device-side bitcode (cmake/DeviceBitcode.cmake)
++  # with a manual clang command whose -I list only covers rocSHMEM's own headers
++  # (+ MPI). Unlike the host librocshmem.a target — which gets HSA headers from the
++  # hsa-runtime64::hsa-runtime64 link interface — that command never sees
++  # <hsa/hsa.h> (util.hpp), so the bitcode build fails with "'hsa/hsa.h' file not
++  # found". Add rocm-runtime's include dir to the bitcode flags.
++  postPatch = ''
++    substituteInPlace cmake/DeviceBitcode.cmake \
++      --replace-fail \
++        '-Xclang -mcode-object-version=none' \
++        '-Xclang -mcode-object-version=none
++    -I${rocm-runtime}/include'
++  '';
++
+   cmakeFlags = [
+     (lib.cmakeBool "CMAKE_POSITION_INDEPENDENT_CODE" true)
+     (lib.cmakeFeature "CMAKE_CXX_COMPILER" "hipcc")
