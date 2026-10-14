@@ -1,104 +1,75 @@
 From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/36] rocmPackages.migraphx: 7.2.4 -> 10.1.0, stub rocm_add_version_resource
-Date: Wed, 14 Oct 2026 04:44:05 +0000
-Message-ID: <573885.patch.7e948fc18278@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/36] rocmPackages.hipfort: 7.2.4 -> 10.1.0
+Date: Wed, 14 Oct 2026 04:44:06 +0000
+Message-ID: <573885.patch.1d3f1d09472a@nixpkgs.nixlore.dev>
 In-Reply-To: <573885@nixpkgs.nixlore.dev>
 References: <573885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/7e948fc182785db9b39e82873bbe1f4a7cc83324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/1d3f1d09472a594cef66174c9fb989afe7e45156
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AMDMIGraphX uses two-component rocm-X.Y tags in 10.x; derive the tag from
-lib.versions.majorMinor.
+hipfort keeps the three-component rocm-X.Y.Z tag scheme (rocm-10.1.0), so
+it is not derived from the therock-X.Y monorepo tags like the rest of the set.
 
-Its rocm-10.1 tag calls rocm_add_version_resource() in src/CMakeLists.txt,
-but that rocm-cmake macro is not present in the therock-10.1 tag the rest of
-the set builds against (it currently only lives on rocm-cmake's develop
-branch), so configure fails with 'Unknown CMake command
-"rocm_add_version_resource"'.
-
-Upstream the macro's entire body is guarded by if(WIN32) -- it only emits a
-Windows .rc VERSIONINFO resource and is a no-op on Linux. Provide a guarded
-no-op stub after find_package(ROCmCMakeBuildTools) so it stays inert once
-rocm-cmake ships the macro on a release tag.
-
-This unblocks onnxruntime's MIGraphX execution provider and, through it,
-obs-backgroundremoval on ROCm 10.
+hipfort 10.x dropped the bin/ wrapper scripts (hipfc, mymcpu) entirely and
+is now a pure Fortran interface library, so the obsolete bin/ postPatch and
+meta.mainProgram are removed.
 
 Assisted-by: Claude Code (Claude Opus 4.8, Claude Fable 5.1)
 ---
- .../rocm-modules/migraphx/default.nix         | 41 +++++++++++++------
- 1 file changed, 28 insertions(+), 13 deletions(-)
+ .../rocm-modules/hipfort/default.nix          | 19 ++-----------------
+ 1 file changed, 2 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/migraphx/default.nix b/pkgs/development/rocm-modules/migraphx/default.nix
-index dfa8bd5ea457..ea1eea6dcc64 100644
---- a/pkgs/development/rocm-modules/migraphx/default.nix
-+++ b/pkgs/development/rocm-modules/migraphx/default.nix
-@@ -65,7 +65,7 @@ let
- in
+diff --git a/pkgs/development/rocm-modules/hipfort/default.nix b/pkgs/development/rocm-modules/hipfort/default.nix
+index 72519db7b045..c8430de356c8 100644
+--- a/pkgs/development/rocm-modules/hipfort/default.nix
++++ b/pkgs/development/rocm-modules/hipfort/default.nix
+@@ -10,13 +10,13 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "migraphx";
+   pname = "hipfort";
 -  version = "7.2.4";
 +  version = "10.1.0";
  
-   outputs = [
-     "out"
-@@ -80,8 +80,9 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "AMDMIGraphX";
--    tag = "rocm-${finalAttrs.version}";
--    hash = "sha256-oDVJn2vwSoLxrA5ynRduZ3uRR8XhBa0pAf3Vyx7o3HE=";
-+    # AMDMIGraphX's ROCm 10 tags are two-component (rocm-10.1), not rocm-X.Y.Z.
-+    tag = "rocm-${lib.versions.majorMinor finalAttrs.version}";
-+    hash = "sha256-NusXF2BrmLrAbImnBh4zGKrsBs2O8E6R0kMmPN5S858=";
+     repo = "hipfort";
+     tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-XaB4jauCN41tgD1YHHA2td/yckwfMBemBe/iL0SCxQo=";
++    hash = "sha256-/Q/wVXkJJjDSsqVRSdtMPyOw72SRDawxnyv4BY0be8g=";
    };
  
-   nativeBuildInputs = [
-@@ -149,18 +150,32 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+@@ -42,20 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
    ];
  
-   postPatch = ''
--    export CXXFLAGS+=" -w -isystem${rocmlir}/include/rocmlir -I${half}/include -I${lib.getInclude abseil-cpp'}/include -I${hipblas-common}/include -I${lib.getInclude protobuf}/include"
--    patchShebangs tools
-+        export CXXFLAGS+=" -w -isystem${rocmlir}/include/rocmlir -I${half}/include -I${lib.getInclude abseil-cpp'}/include -I${hipblas-common}/include -I${lib.getInclude protobuf}/include"
-+        patchShebangs tools
+-  postPatch = ''
+-    patchShebangs bin
+-
+-    substituteInPlace bin/hipfc bin/mymcpu \
+-      --replace-fail "/bin/cat" "cat"
+-
+-    substituteInPlace bin/CMakeLists.txt \
+-      --replace-fail "/bin/mkdir" "mkdir" \
+-      --replace-fail "/bin/cp" "cp" \
+-      --replace-fail "/bin/sed" "sed" \
+-      --replace-fail "/bin/chmod" "chmod" \
+-      --replace-fail "/bin/ln" "ln"
+-  '';
+-
+   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
  
--    # `error: '__clang_hip_runtime_wrapper.h' file not found [clang-diagnostic-error]`
--    substituteInPlace CMakeLists.txt \
--      --replace "set(MIGRAPHX_TIDY_ERRORS ALL)" ""
-+        # `error: '__clang_hip_runtime_wrapper.h' file not found [clang-diagnostic-error]`
-+        substituteInPlace CMakeLists.txt \
-+          --replace "set(MIGRAPHX_TIDY_ERRORS ALL)" ""
-+
-+        # AMDMIGraphX's rocm-10.1 tag calls rocm_add_version_resource (src/CMakeLists.txt),
-+        # a macro only present in rocm-cmake newer than the therock-10.1 tag the rest of
-+        # the set builds against. Upstream it merely emits a Windows .rc VERSIONINFO
-+        # resource (its whole body is guarded by `if(WIN32)`), so it is a no-op on Linux.
-+        # Provide a guarded stub until rocm-cmake ships it on a release tag.
-+        substituteInPlace CMakeLists.txt \
-+          --replace-fail \
-+            'find_package(ROCmCMakeBuildTools REQUIRED)' \
-+            'find_package(ROCmCMakeBuildTools REQUIRED)
-+    if(NOT COMMAND rocm_add_version_resource)
-+      function(rocm_add_version_resource)
-+      endfunction()
-+    endif()'
- 
--    # Fix Unicode minus sign (U+2212) in comment that breaks EMBED_USE=CArrays
--    # The embed mechanism generates char[] arrays that can't store unicode −
--    # which has values >127
--    substituteInPlace src/targets/gpu/kernels/include/migraphx/kernels/bit.hpp \
--      --replace-fail "// popcount(~(x | −x))" "// popcount(~(x | -x))"
-+        # Fix Unicode minus sign (U+2212) in comment that breaks EMBED_USE=CArrays
-+        # The embed mechanism generates char[] arrays that can't store unicode −
-+        # which has values >127
-+        substituteInPlace src/targets/gpu/kernels/include/migraphx/kernels/bit.hpp \
-+          --replace-fail "// popcount(~(x | −x))" "// popcount(~(x | -x))"
-   ''
-   + lib.optionalString (!buildDocs) ''
-     substituteInPlace CMakeLists.txt \
+   meta = {
+@@ -63,7 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/ROCm/hipfort";
+     changelog = "https://github.com/ROCm/hipfort/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit; # mitx11
+-    mainProgram = "hipfc";
+     teams = [ lib.teams.rocm ];
+     platforms = lib.platforms.linux;
+   };
