@@ -1,15 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strawberry: 1.2.21 -> 1.2.31
-Date: Tue, 13 Oct 2026 23:59:11 +0000
-Message-ID: <560021.merged.1791935951@nixpkgs.nixlore.dev>
-In-Reply-To: <560021@nixpkgs.nixlore.dev>
-References: <560021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawterm: 0-unstable-2026-08-15 -> 0-unstable-2026-10-01
+Date: Wed, 14 Oct 2026 15:46:52 +0000
+Message-ID: <559769.r5520664485@nixpkgs.nixlore.dev>
+In-Reply-To: <559769@nixpkgs.nixlore.dev>
+References: <559769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560021
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559769#pullrequestreview-5520664485
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 004f0f906834116473f6872b74181cd6bbb8598e.
+Approved.
+
+Tested latest wayland build from the bot, werks.
+
+Reviewed-by: majiru <majiru@users.noreply.github.com>
