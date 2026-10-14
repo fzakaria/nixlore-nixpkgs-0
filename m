@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.microsoft-kiota-serialization-form: 1.14.2 -> 1.14.4
-Date: Wed, 14 Oct 2026 22:06:32 +0000
-Message-ID: <574173.patch.566e8fe4d82e@nixpkgs.nixlore.dev>
-In-Reply-To: <574173@nixpkgs.nixlore.dev>
-References: <574173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 155.0.8059.39-1 -> 155.0.8059.79-1
+Date: Wed, 14 Oct 2026 22:06:45 +0000
+Message-ID: <574174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574173/commits/566e8fe4d82e3919f4a85ff4f02e62ff5e04c89f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574174
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../microsoft-kiota-serialization-form/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #574124.
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-form/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-form/default.nix
-index 697e4484d538..adc8806c47b5 100644
---- a/pkgs/development/python-modules/microsoft-kiota-serialization-form/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-serialization-form/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "microsoft-kiota-serialization-form";
--  version = "1.14.2";
-+  version = "1.14.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "kiota-python";
-     tag = "microsoft-kiota-serialization-form-v${finalAttrs.version}";
--    hash = "sha256-vnAKHQ2EdHhje7Fdpi7VH9c6j9ZSxSWHumFKSDmfqSI=";
-+    hash = "sha256-8DGTZ/PeUplRJw3rsKpxd6/vl+edv2vb/TOw3lIXrko=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/serialization/form/";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574174
+base-commit: f8c1eabd13347c42b01578896dcac7aacfe9b93f
