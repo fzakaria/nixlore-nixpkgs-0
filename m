@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.*: sha256 -> hash attribute
-Date: Wed, 14 Oct 2026 20:01:23 +0000
-Message-ID: <574011.merged.1792008083@nixpkgs.nixlore.dev>
-In-Reply-To: <574011@nixpkgs.nixlore.dev>
-References: <574011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.argparse-manpage: 4.7 -> 4.8
+Date: Wed, 14 Oct 2026 20:02:22 +0000
+Message-ID: <573998.r5523902952@nixpkgs.nixlore.dev>
+In-Reply-To: <573998@nixpkgs.nixlore.dev>
+References: <573998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574011
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573998#pullrequestreview-5523902952
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55b0b9e971d428e5194906a28e3dadadbc0b0340.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
