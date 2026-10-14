@@ -1,42 +1,26 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/82] swipeaerospace: fix build failure after Swift update
-Date: Wed, 14 Oct 2026 12:58:28 +0000
-Message-ID: <574002.patch.03cbbe8da920@nixpkgs.nixlore.dev>
-In-Reply-To: <574002@nixpkgs.nixlore.dev>
-References: <574002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bashly: 1.4.0 -> 2.0.0
+Date: Wed, 14 Oct 2026 12:58:58 +0000
+Message-ID: <573950.r5518255919@nixpkgs.nixlore.dev>
+In-Reply-To: <573950@nixpkgs.nixlore.dev>
+References: <573950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/03cbbe8da92072c92e7e005387f9055e7185d73e
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573950#pullrequestreview-5518255919
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Swift 6.4 propagates the 27.0 SDK, which switches the implementation of
-`@State` to a macro. The macros are not included in the SDK and require
-another source such as apple-open-macros.
----
- pkgs/by-name/sw/swipeaerospace/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/sw/swipeaerospace/package.nix b/pkgs/by-name/sw/swipeaerospace/package.nix
-index 6a9f87583341..b32afa3657f0 100644
---- a/pkgs/by-name/sw/swipeaerospace/package.nix
-+++ b/pkgs/by-name/sw/swipeaerospace/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   lib,
-   nix-update-script,
-+  open-apple-macros,
-   stdenv,
-   swift,
- }:
-@@ -119,6 +120,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     swiftc \
-       -I${lib.getDev blueSocket}/lib/swift/${stdenv.hostPlatform.swift.platform} \
-+      -external-plugin-path ${open-apple-macros}/lib/swift/host/plugins#${open-apple-macros}/libexec/swift/plugins/OpenAppleMacrosServer \
-+      -disable-sandbox \
-       -O \
-       -swift-version 5 \
-       -parse-as-library \
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
