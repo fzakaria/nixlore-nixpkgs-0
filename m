@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stockfish: mark as broken if engine is newer than supported
-Date: Wed, 14 Oct 2026 16:06:53 +0000
-Message-ID: <572380.merged.1791994013@nixpkgs.nixlore.dev>
-In-Reply-To: <572380@nixpkgs.nixlore.dev>
-References: <572380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: 4.0.4 -> 4.2.3
+Date: Wed, 14 Oct 2026 16:09:41 +0000
+Message-ID: <572279.c6172768937@nixpkgs.nixlore.dev>
+In-Reply-To: <572279@nixpkgs.nixlore.dev>
+References: <572279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572380
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572279#issuecomment-6172768937
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faba3d3f9da3b6af601c99d22a9a0b5153c0b198.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572279`
+Commit: `5dd1b3db41a88c149df0804f806b49d2fa331bd9`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bear
