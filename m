@@ -1,61 +1,206 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/82] swiftPackages: add `fixUnhelpfulCmakeRpathsHook`
-Date: Wed, 14 Oct 2026 12:57:25 +0000
-Message-ID: <574002.patch.ba9c981c87fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/82] swiftpm: add CMake files for using it as a library
+Date: Wed, 14 Oct 2026 12:57:26 +0000
+Message-ID: <574002.patch.25eac10fad09@nixpkgs.nixlore.dev>
 In-Reply-To: <574002@nixpkgs.nixlore.dev>
 References: <574002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/ba9c981c87fbd8fd4ad702a84ac690e33e74be88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/25eac10fad095f59d7f8347ae3c4789d9f9e0939
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Swift CMake does a few things that make packaging annoying (such as
-stripping out rpaths added from the environment). This hook makes them
-slightly less annoying.
 ---
- pkgs/top-level/swift-packages.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ .../sw/swiftpm/files/SwiftPMConfig.cmake      | 83 +++++++++++++++++++
+ .../swift/by-name/sw/swiftpm/package.nix      | 79 ++++++++++++------
+ 2 files changed, 138 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftpm/files/SwiftPMConfig.cmake
 
-diff --git a/pkgs/top-level/swift-packages.nix b/pkgs/top-level/swift-packages.nix
-index e5ec91af31fd..69a9b70957de 100644
---- a/pkgs/top-level/swift-packages.nix
-+++ b/pkgs/top-level/swift-packages.nix
-@@ -160,6 +160,27 @@ makeScopeWithSplicing' {
-             ''
-           );
- 
-+      fixUnhelpfulCmakeRpathsHook = makeSetupHook { name = "fix-unhelpful-cmake-rpaths-hook"; } (
-+        # Swift disables environmental rpaths and tries to set `$ORIGIN`. The latter is probably fine, but the former
-+        # messes with the tooling in Nixpkgs. This hook removes both of them just to be safe.
-+        writeShellScript "fix-unhelpful-cmake-rpaths-hook" ''
-+          function fixUnhelpfulCmakeRpaths() {
-+            local f
-+            while IFS= read -d "" f; do
-+              if [[ "$(basename "$f")" = CMakeLists.txt || "''${f##*.}" = cmake ]]; then
-+                echo "removing unhelpful rpath settings from '$f'"
-+                # CMake allows non-zero numbers (including floating point numbers) to be truthy values, but assume that
-+                # Swift isn’t doing something odd like using 3.141592653589793 as a truth value.
-+                sed -E -i "$f" \
-+                  -e 's/(^|\s|CMAKE_)INSTALL_RPATH "[^"]*"/\1INSTALL_RPATH ""/' \
-+                  -e 's/(^|\s|CMAKE_)INSTALL_REMOVE_ENVIRONMENT_RPATH (1|ON|TRUE|Y|YES)/\1INSTALL_REMOVE_ENVIRONMENT_RPATH OFF/'
-+              fi
-+            done < <(grep -rlZ RPATH)
-+          }
-+          postPatchHooks+=(fixUnhelpfulCmakeRpaths)
-+        ''
-+      );
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/files/SwiftPMConfig.cmake b/pkgs/development/compilers/swift/by-name/sw/swiftpm/files/SwiftPMConfig.cmake
+new file mode 100644
+index 000000000000..5026810ce734
+--- /dev/null
++++ b/pkgs/development/compilers/swift/by-name/sw/swiftpm/files/SwiftPMConfig.cmake
+@@ -0,0 +1,83 @@
++set(SwiftPMModules
++        _AsyncFileSystem
++        Basics
++        Build
++        Commands
++        CoreCommands
++        DriverSupport
++        PackageCollections
++        PackageCollectionsCommand
++        PackageCollectionsModel
++        PackageCollectionsSigning
++        PackageGraph
++        PackageLoading
++        PackageModel
++        PackageRegistryCommand
++        QueryEngine
++        SPMBuildCore
++        SourceControl
++        SwiftBuildSupport
++        SwiftSDKCommand
++        Workspace
++)
 +
-       /**
-         Provides a list of patches for the specified major.minor version.
++foreach (SwiftPMModule ${SwiftPMModules})
++    if (NOT TARGET ${SwiftPMModule})
++        add_library(${SwiftPMModule} @buildType@ IMPORTED)
++        set_target_properties(${SwiftPMModule} PROPERTIES
++                IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}${SwiftPMModule}${CMAKE_@buildType@_LIBRARY_SUFFIX}"
++                INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift/@swiftPlatform@"
++        )
++    endif ()
++endforeach ()
++
++
++set(SwiftPMManifestModules
++        CompilerPluginSupport
++        PackageDescription
++)
++
++foreach (SwiftPMModule ${SwiftPMManifestModules})
++    if (NOT TARGET ${SwiftPMModule})
++        add_library(${SwiftPMModule} @buildType@ IMPORTED)
++        set_target_properties(${SwiftPMModule} PROPERTIES
++                IMPORTED_LOCATION "@lib@/lib/swift/pm/ManifestAPI/${CMAKE_@buildType@_LIBRARY_PREFIX}${SwiftPMModule}${CMAKE_@buildType@_LIBRARY_SUFFIX}"
++                INTERFACE_INCLUDE_DIRECTORIES "@lib@/lib/swift/pm/ManifestAPI"
++        )
++    endif ()
++endforeach ()
++
++set(SwiftPMPluginModules
++        PackagePlugin
++)
++
++
++foreach (SwiftPMModule ${SwiftPMPluginModules})
++    if (NOT TARGET ${SwiftPMModule})
++        add_library(${SwiftPMModule} @buildType@ IMPORTED)
++        set_target_properties(${SwiftPMModule} PROPERTIES
++                IMPORTED_LOCATION "@lib@/lib/swift/pm/PluginAPI/${CMAKE_@buildType@_LIBRARY_PREFIX}${SwiftPMModule}${CMAKE_@buildType@_LIBRARY_SUFFIX}"
++                INTERFACE_INCLUDE_DIRECTORIES "@lib@/lib/swift/pm/PluginAPI"
++        )
++    endif ()
++endforeach ()
++
++
++set(SwiftPMStaticModules
++        LLBuildManifest
++        PackageFingerprint
++        PackageRegistry
++        PackageSigning
++        SourceKitLSPAPI
++        SPMLLBuild
++)
++
++foreach (SwiftPMModule ${SwiftPMStaticModules})
++    if (NOT TARGET ${SwiftPMModule})
++        add_library(${SwiftPMModule} STATIC IMPORTED)
++        set_target_properties(${SwiftPMModule} PROPERTIES
++                IMPORTED_LOCATION "@dev@/lib/${CMAKE_STATIC_LIBRARY_PREFIX}${SwiftPMModule}${CMAKE_STATIC_LIBRARY_SUFFIX}"
++                INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift_static/@swiftPlatform@"
++        )
++    endif ()
++endforeach ()
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftpm/package.nix
+index 6d6cc2be089d..b951c255c6c2 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swiftpm/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swiftpm/package.nix
+@@ -46,6 +46,8 @@ let
+     swift-tools-support-core
+   ];
  
-@@ -223,6 +244,7 @@ makeScopeWithSplicing' {
-         swift_sources
-         # Hooks to make it easier to deal with Swift packaging
-         createToolchainStubsHook
-+        fixUnhelpfulCmakeRpathsHook
-         ;
++  swiftPlatform = stdenv.hostPlatform.swift.platform;
++
+   swift' = swift.override {
+     enableRepl = false;
+   };
+@@ -147,30 +149,59 @@ stdenv.mkDerivation (finalAttrs: {
+     swift-tools-support-core
+   ];
  
-       llvmPackages_upstream = llvmPackages;
+-  postInstall =
+-    lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      # Replace `@rpath` with absolute paths on Darwin. For some reason, this isn’t always done during installation.
+-      # `fixDarwinDylibNames` doesn’t work either.
+-      IFS= readarray -d "" dylibs < <(find "$out" -type f -and -name '*.dylib' -print0)
+-      declare -a mappings
+-
+-      for dylib in "''${dylibs[@]}"; do
+-        mappings+=(-change "@rpath/$(basename "$dylib")" "$dylib")
+-      done
+-
+-      for dylib in "''${dylibs[@]}"; do
+-        install_name_tool "$dylib" ''${mappings[@]}
+-      done
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isElf ''
+-      for output in "''${outputs[@]}"; do
+-        while IFS= read -d "" f; do
+-          if isELF "$f"; then
+-            patchelf --add-rpath ${lib.escapeShellArg rpaths} "$f"
+-          fi
+-        done < <(find "$output" -type f -print0)
+-      done
+-    '';
++  postInstall = ''
++    declare -a staticLibs=(
++      LLBuildManifest
++      PackageFingerprint
++      PackageRegistry
++      PackageSigning
++      SourceKitLSPAPI
++      SPMLLBuild
++    )
++
++    # Install the swiftmodules.
++    mkdir -p "''${!outputDev}/lib/swift/${swiftPlatform}" "''${!outputDev}/lib/swift_static/${swiftPlatform}"
++    for f in "''${staticLibs[@]}"; do
++      mv -v swift/$f.swiftmodule "''${!outputDev}/lib/swift_static/${swiftPlatform}"
++    done
++    cp -v swift/*.swiftmodule "''${!outputDev}/lib/swift/${swiftPlatform}"
++
++    # Install the static libraries.
++    for f in "''${staticLibs[@]}"; do
++      cp -v lib/lib$f${stdenv.hostPlatform.extensions.staticLibrary} "''${!outputDev}/lib"
++    done
++
++    # Install CMake config file for the SwiftPM library.
++    mkdir -p "''${!outputDev}/lib/cmake/SwiftPM"
++    substitute ${./files/SwiftPMConfig.cmake} "''${!outputDev}/lib/cmake/SwiftPM/SwiftPMConfig.cmake" \
++      --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
++      --replace-fail '@dev@' "''${!outputDev}" \
++      --replace-fail '@lib@' "''${!outputLib}" \
++      --replace-fail '@swiftPlatform@' ${swiftPlatform}
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # Replace `@rpath` with absolute paths on Darwin. For some reason, this isn’t always done during installation.
++    # `fixDarwinDylibNames` doesn’t work either.
++    IFS= readarray -d "" dylibs < <(find "$out" -type f -and -name '*.dylib' -print0)
++    declare -a mappings
++
++    for dylib in "''${dylibs[@]}"; do
++      mappings+=(-change "@rpath/$(basename "$dylib")" "$dylib")
++    done
++
++    for dylib in "''${dylibs[@]}"; do
++      install_name_tool "$dylib" ''${mappings[@]}
++    done
++  ''
++  + lib.optionalString stdenv.hostPlatform.isElf ''
++    for output in "''${outputs[@]}"; do
++      while IFS= read -d "" f; do
++        if isELF "$f"; then
++          patchelf --add-rpath ${lib.escapeShellArg rpaths} "$f"
++        fi
++      done < <(find "$output" -type f -print0)
++    done
++  '';
+ 
+   passthru.tests = lib.packagesFromDirectoryRecursive {
+     inherit callPackage;
