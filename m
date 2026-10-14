@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wxpython_4_3: init at 4.3.2, kicad: use wxwidgets_3_3
-Date: Wed, 14 Oct 2026 11:40:52 +0000
-Message-ID: <573953.c6167497878@nixpkgs.nixlore.dev>
-In-Reply-To: <573953@nixpkgs.nixlore.dev>
-References: <573953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ols: dev-2026-08 -> dev-2026-10
+Date: Wed, 14 Oct 2026 11:41:35 +0000
+Message-ID: <573976.c6167509578@nixpkgs.nixlore.dev>
+In-Reply-To: <573976@nixpkgs.nixlore.dev>
+References: <573976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573953#issuecomment-6167497878
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573976#issuecomment-6167509578
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wxWidgets 3.3.x are development releases. If wxPython 4.3.x requires wxWidgets 3.3.x, I think you should instead create a new Python package named `python3Packages.wxpython_4_3`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573976`
+Commit: `d4ad14e0c4610052d834c2beb9ff3c8fdfc3ead0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ols
