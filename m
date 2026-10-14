@@ -1,15 +1,21 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suwidgets: fix license
-Date: Wed, 14 Oct 2026 16:31:01 +0000
-Message-ID: <571415.merged.1791995461@nixpkgs.nixlore.dev>
-In-Reply-To: <571415@nixpkgs.nixlore.dev>
-References: <571415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfmt-java: init at 0.2.0
+Date: Wed, 14 Oct 2026 16:52:19 +0000
+Message-ID: <571332.r5521503532@nixpkgs.nixlore.dev>
+In-Reply-To: <571332@nixpkgs.nixlore.dev>
+References: <571332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571415
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571332#pullrequestreview-5521503532
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aaef7d16caf288edb22426859162a0385b1c8b2.
+Approved.
+
+The package looks good, and it would be fine to merge, however I am sightly concerned about the name conflict between this jfmt and the existing jfmt.
+
+I don't think there is a very good way to resolve it either, annoyingly.
+
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
