@@ -1,35 +1,17 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sonarr: fix darwin sandbox build
-Date: Wed, 14 Oct 2026 17:15:32 +0000
-Message-ID: <574071.patch.e464162642e1@nixpkgs.nixlore.dev>
-In-Reply-To: <574071@nixpkgs.nixlore.dev>
-References: <574071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/56] nixos/fluxer: init module
+Date: Wed, 14 Oct 2026 17:16:21 +0000
+Message-ID: <574069.r5521807229@nixpkgs.nixlore.dev>
+In-Reply-To: <574069@nixpkgs.nixlore.dev>
+References: <574069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574071/commits/e464162642e139aa1ca8e25feaf850cb921d2242
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069#pullrequestreview-5521807229
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a9ff9070e6498069edeb51f8677402bb5895565)
----
- pkgs/by-name/so/sonarr/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
-index 8b6835eb8131..c7c2e752eda3 100644
---- a/pkgs/by-name/so/sonarr/package.nix
-+++ b/pkgs/by-name/so/sonarr/package.nix
-@@ -147,6 +147,11 @@ buildDotnetModule {
-     "src/NzbDrone.Test.Common/Sonarr.Test.Common.csproj"
-   ];
- 
-+  # https://github.com/NixOS/nixpkgs/pull/491217
-+  dotnetTestFlags = lib.optionals stdenvNoCC.buildPlatform.isDarwin [
-+    "--environment:DOTNET_SYSTEM_NET_DISABLEIPV6=1"
-+  ];
-+
-   dotnetFlags = [
-     "--property:TargetFramework=net8.0"
-     "--property:EnableAnalyzers=false"
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
