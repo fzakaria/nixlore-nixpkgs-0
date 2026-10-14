@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] z-lua: 1.8.25 -> 1.8.26
-Date: Wed, 14 Oct 2026 15:48:25 +0000
-Message-ID: <573695.merged.1791992905@nixpkgs.nixlore.dev>
-In-Reply-To: <573695@nixpkgs.nixlore.dev>
-References: <573695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] rocmPackages: 7.2.3 -> 10.1.0
+Date: Wed, 14 Oct 2026 15:49:25 +0000
+Message-ID: <573885.rc4273053997@nixpkgs.nixlore.dev>
+In-Reply-To: <573885.patch.c68c63994746@nixpkgs.nixlore.dev>
+References: <573885@nixpkgs.nixlore.dev> <573885.patch.c68c63994746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573695
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885#discussion_r4273053997
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a3b4feb8af2ad50c13a5c4b271e0fac00467472.
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -188,6 +188,20 @@
+>    authentication layer before exposing it to other users.
+>  - `services.autobrr.secretFile` has been removed, as autobrr no longer uses a session secret since version 1.82.0. Remove the option from your configuration.
+>  
+> +- `rocmPackages` has been updated from ROCm 7.2.3 to ROCm 10.1.0 (AMD skipped
+
+7.2.4? https://github.com/NixOS/nixpkgs/pull/572764
