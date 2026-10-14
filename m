@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.checkly_checkly: 1.29.0 -> 1.30.0
-Date: Wed, 14 Oct 2026 20:18:15 +0000
-Message-ID: <574053.merged.1792009095@nixpkgs.nixlore.dev>
-In-Reply-To: <574053@nixpkgs.nixlore.dev>
-References: <574053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusd: 3.3.0 -> 3.3.1
+Date: Wed, 14 Oct 2026 20:18:47 +0000
+Message-ID: <573935.r5524119376@nixpkgs.nixlore.dev>
+In-Reply-To: <573935@nixpkgs.nixlore.dev>
+References: <573935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573935#pullrequestreview-5524119376
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0f2601357685e80b402dc66ae14a4d2059d459c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
