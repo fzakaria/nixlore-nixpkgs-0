@@ -1,36 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aoli-al" <aoli-al@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.digitalocean_digitalocean: 2.103.0 -> 2.106.0
-Date: Wed, 14 Oct 2026 22:41:34 +0000
-Message-ID: <574180.patch.ffc7d6420a99@nixpkgs.nixlore.dev>
-In-Reply-To: <574180@nixpkgs.nixlore.dev>
-References: <574180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains.jdk: 25.0.3-b508.4 -> 25.0.5.1-b635.102
+Date: Wed, 14 Oct 2026 22:44:08 +0000
+Message-ID: <574181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574180/commits/ffc7d6420a99f41e41b185a1fea7e064f98c57c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574181
+X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ed19fd5c3637..a5c4dfb28018 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -337,11 +337,11 @@
-     "vendorHash": null
-   },
-   "digitalocean_digitalocean": {
--    "hash": "sha256-2F+w0lU9RrkH8CLF9b7sVNQavKWz2ee/wlVlDnKg+2U=",
-+    "hash": "sha256-UEAvdiQFd/nZHNY4dCqdzcqpgHLHegJ+Q9tX51jDo9U=",
-     "homepage": "https://registry.terraform.io/providers/digitalocean/digitalocean",
-     "owner": "digitalocean",
-     "repo": "terraform-provider-digitalocean",
--    "rev": "v2.103.0",
-+    "rev": "v2.106.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+https://github.com/user-attachments/assets/adc8eb5e-d050-49f7-9fc8-c40cea79a606
+
+Assisted-by: OpenAI Codex (GPT-6-Astra)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574181
+base-commit: f9c3ecaa59fa1f935ef8e8307f8403dec96f5973
