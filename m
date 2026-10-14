@@ -1,50 +1,55 @@
 From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/36] torchcodec: add libdrm for ROCm 10
-Date: Wed, 14 Oct 2026 04:44:16 +0000
-Message-ID: <573885.patch.f088acc651e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/36] nixos/doc/manual/release-notes: note ROCm 10.1 update
+Date: Wed, 14 Oct 2026 04:44:17 +0000
+Message-ID: <573885.patch.c68c63994746@nixpkgs.nixlore.dev>
 In-Reply-To: <573885@nixpkgs.nixlore.dev>
 References: <573885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/f088acc651e3951691458bb5a50e682137ae56f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/c68c6399474699a8b0d7095d060d649b846e9d8b
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Like opensplat, torchcodec's find_package(Torch) pulls in ROCm 10's
-rocm_smi-config.cmake, which runs pkg_check_modules(libdrm). pkg-config
-was already a nativeBuildInput; add libdrm so libdrm.pc is found on
-PKG_CONFIG_PATH.
+Document the rocmPackages 7.2.4 -> 10.1.0 bump as a backward
+incompatibility: amdsmi 27 ABI, rocsparse/hipcub API removals, MIOpen
+OpenCL backend dropped, LLVM 24 toolchain, and the loss of gfx900/gfx906
+support in composable_kernel / MIOpen CK solvers / vllm. Point users who
+need the old ROCm at the 26.05 stable channel.
 
 Assisted-by: Claude Code (Claude Opus 4.8, Claude Fable 5.1)
 ---
- pkgs/development/python-modules/torchcodec/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../manual/release-notes/rl-2611.section.md   | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/development/python-modules/torchcodec/default.nix b/pkgs/development/python-modules/torchcodec/default.nix
-index cd8934ea9992..65c3624fdb48 100644
---- a/pkgs/development/python-modules/torchcodec/default.nix
-+++ b/pkgs/development/python-modules/torchcodec/default.nix
-@@ -15,6 +15,7 @@
-   libjpeg,
-   libpng,
-   libwebp,
-+  libdrm,
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 2f59613ac859..2ab3963dda52 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -188,6 +188,25 @@
+   authentication layer before exposing it to other users.
+ - `services.autobrr.secretFile` has been removed, as autobrr no longer uses a session secret since version 1.82.0. Remove the option from your configuration.
  
-   # build-system
-   cmake,
-@@ -113,7 +114,12 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-       libnpp # nppicc
-       libnvjpeg # nvjpeg.h
-     ]
--  );
-+  )
-+  ++ lib.optionals rocmSupport [
-+    # find_package(Torch) -> Caffe2 LoadHIP -> find_package(rocm_smi), whose ROCm 10
-+    # rocm_smi-config.cmake runs pkg_check_modules(libdrm), so libdrm.pc must be present.
-+    libdrm
-+  ];
- 
-   build-system = [
-     cmake
++- `rocmPackages` has been updated from ROCm 7.2.4 to ROCm 10.1.0. AMD skipped
++  the 8.x and 9.x series. ROCm 10 breaks ABI and API:
++  `amdsmi` moves to the 27.0.0 ABI (`libamd_smi.so.27`, several clock/throttle
++  APIs removed), `rocsparse` drops `rocsparse_indextype_u16`, `hipcub` removes
++  its deprecated iterators and operators, and `miopen` drops its OpenCL backend.
++  Update out-of-tree packages that compile against `rocmPackages` for these
++  changes. The ROCm LLVM toolchain is now LLVM 24.
++
++  `rocmPackages.rocmlir` now builds from `ROCm/rocmlirTriton`, the rocMLIR
++  fork that AMDMIGraphX 10.1 pins, instead of `ROCm/rocMLIR`.
++
++  `rocmPackages.rocm-bandwidth-test` has been removed; upstream retired it.
++
++  `composable_kernel`, the `miopen` CK solvers, and `vllm` no longer support
++  `gfx900`/`gfx906` (Vega / MI25 / MI50 / Radeon VII) on ROCm 10.
++  `rocblas`/`hipblas`-only consumers such as `llama-cpp` and `ollama` still
++  build for those targets. To stay on ROCm 7.2.x, use the NixOS 26.05
++  stable channel.
++
+ - Artalk has been updated to 2.10.0. Its default configuration and data
+   directory discovery changed; see the [upstream migration
+   guide](https://artalk.js.org/en/guide/releases/v2.10.0.html) when invoking
