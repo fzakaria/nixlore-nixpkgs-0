@@ -1,18 +1,22 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cudaPackages.cuda_tileiras: init
-Date: Wed, 14 Oct 2026 21:07:33 +0000
-Message-ID: <571916.c6178529610@nixpkgs.nixlore.dev>
-In-Reply-To: <571916@nixpkgs.nixlore.dev>
-References: <571916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildJavaPackage: init
+Date: Wed, 14 Oct 2026 21:25:20 +0000
+Message-ID: <571763.rc4276433600@nixpkgs.nixlore.dev>
+In-Reply-To: <571763.rc4246046558@nixpkgs.nixlore.dev>
+References: <571763@nixpkgs.nixlore.dev> <571763.rc4246046558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571916#issuecomment-6178529610
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571763#discussion_r4276433600
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased and force-pushed with a few fixups. Thanks for packaging this!
-Let me know if the changes look okay. (I just used wrapProgramBinary to inject the CUDA_ROOT environment variable.)
-Running some tests now to make sure it functions as expected.
-EDIT: Tests are broken, working on fixing them now.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3744,6 +3744,7 @@ with pkgs;
+>  
+>    graalvmPackages = recurseIntoAttrs (callPackage ../development/compilers/graalvm { });
+>    buildGraalvmNativeImage = callPackage ../build-support/build-graalvm-native-image { };
+> +  buildJavaPackage = callPackage ../build-support/build-java-package { };
+
+I agree.
