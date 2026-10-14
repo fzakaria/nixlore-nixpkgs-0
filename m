@@ -1,48 +1,51 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] angular-cli: init at 22.2.3
-Date: Wed, 14 Oct 2026 17:38:25 +0000
-Message-ID: <574067.c6174480823@nixpkgs.nixlore.dev>
-In-Reply-To: <574067@nixpkgs.nixlore.dev>
-References: <574067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-26.05] sqlite: revert rebuild avoidance to fix lix rec-set-dynamic-attrs
+Date: Wed, 14 Oct 2026 17:41:19 +0000
+Message-ID: <574077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574067#issuecomment-6174480823
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574077
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+55495fcd009908af05262ecdb32e6f1bf03ee29e cherry-picked a change which used dynamic attributes in a `rec` attrset, which is warned on/banned by lix. this issue does not occur on `master` because `sqlite` was already migrated from `rec` to `finalAttrs` there. however, we have an even simpler fix: that commit was only written that way as rebuild avoidance for a66e91bfe80ca283699cc40cffb9943395cdeb81. since we're sending this to staging-26.05, let's just go back to the original version which does cause a ton of rebuilds; the cycle hasn't started yet so it doesn't cost anything.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+note: the actual cause for this commit to be made originally was 0dc32d7e3b67ba09ad5f12996cccc2f664f23235, but that was never backported to stable, so this doesn't actually fix any failures on 26.05. but there's no harm in making tests pass properly on musl, i suppose.
 
-Command: `nixpkgs-review pr 574067`
-Commit: [`6d2ee26707aeb05ffaf0431eef0d6c9922017720`](https://github.com/NixOS/nixpkgs/commit/6d2ee26707aeb05ffaf0431eef0d6c9922017720) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d2ee26707aeb05ffaf0431eef0d6c9922017720..pull/574067/head))
-Merge: [`460b5222711a07f4771bf70dc6d67057a57ed583`](https://github.com/NixOS/nixpkgs/commit/460b5222711a07f4771bf70dc6d67057a57ed583)
+## Things done
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/38607485647/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- angular-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- angular-cli
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- angular-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/574077
+base-commit: 65faaa31167843a140f760e201f25bb774ccc4a5
