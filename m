@@ -1,30 +1,31 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] haskellPackages.hercules-ci-cnix-store: 0.4.1.0 -> 0.4.2.0
-Date: Wed, 14 Oct 2026 08:09:37 +0000
-Message-ID: <573928.patch.eba44db2b7ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] haskellPackages.hercules-ci-cnix-expr: 0.5.1.0 -> 0.5.2.0
+Date: Wed, 14 Oct 2026 08:09:38 +0000
+Message-ID: <573928.patch.a3b668143284@nixpkgs.nixlore.dev>
 In-Reply-To: <573928@nixpkgs.nixlore.dev>
 References: <573928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573928/commits/eba44db2b7ce4d34302cf2deebced158bc7a159e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573928/commits/a3b668143284263c6e00c5b8225b43cadcfb1ca7
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hercules-ci-cnix-store.nix                | 65 +++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-store.nix
+ .../hercules-ci-cnix-expr.nix                 | 82 +++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-expr.nix
 
-diff --git a/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-store.nix b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-store.nix
+diff --git a/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-expr.nix b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-expr.nix
 new file mode 100644
-index 000000000000..0cec056ce3ea
+index 000000000000..58425a6b2965
 --- /dev/null
-+++ b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-store.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-expr.nix
+@@ -0,0 +1,82 @@
 +{
 +  mkDerivation,
++  aeson,
 +  base,
 +  boost,
 +  bytestring,
@@ -32,59 +33,75 @@ index 000000000000..0cec056ce3ea
 +  cabal-pkg-config-version-hook,
 +  conduit,
 +  containers,
++  directory,
 +  exceptions,
++  filepath,
++  hercules-ci-cnix-store,
 +  hspec,
 +  hspec-discover,
 +  inline-c,
 +  inline-c-cpp,
 +  lib,
 +  nix,
++  process,
 +  protolude,
-+  template-haskell,
++  QuickCheck,
++  scientific,
 +  temporary,
 +  text,
-+  unix,
-+  unliftio-core,
++  unliftio,
++  unordered-containers,
 +  vector,
 +}:
 +mkDerivation {
-+  pname = "hercules-ci-cnix-store";
-+  version = "0.4.2.0";
-+  sha256 = "9d7a41dcc3a3dc3b32ebe58e25b4aa6a634f6002b80ebd70c074e389b3e8d317";
++  pname = "hercules-ci-cnix-expr";
++  version = "0.5.2.0";
++  sha256 = "2b27232f087de5f25411989ef508020213d48dfcfaacd89f21bcb513a93afb02";
 +  setupHaskellDepends = [
 +    base
 +    Cabal
 +    cabal-pkg-config-version-hook
 +  ];
 +  libraryHaskellDepends = [
++    aeson
 +    base
 +    bytestring
 +    conduit
 +    containers
++    directory
++    exceptions
++    filepath
++    hercules-ci-cnix-store
 +    inline-c
 +    inline-c-cpp
 +    protolude
-+    template-haskell
-+    unix
-+    unliftio-core
++    scientific
++    text
++    unliftio
++    unordered-containers
 +    vector
 +  ];
 +  librarySystemDepends = [ boost ];
 +  libraryPkgconfigDepends = [ nix ];
 +  testHaskellDepends = [
++    aeson
 +    base
 +    bytestring
 +    containers
-+    exceptions
++    filepath
++    hercules-ci-cnix-store
 +    hspec
-+    inline-c
-+    inline-c-cpp
++    process
 +    protolude
++    QuickCheck
++    scientific
 +    temporary
 +    text
++    unordered-containers
++    vector
 +  ];
 +  testToolDepends = [ hspec-discover ];
 +  homepage = "https://docs.hercules-ci.com";
-+  description = "Haskell bindings for Nix's libstore";
++  description = "Bindings for the Nix evaluator";
 +  license = lib.meta.getLicenseFromSpdxId "Apache-2.0";
 +}
