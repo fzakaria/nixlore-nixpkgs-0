@@ -1,88 +1,40 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiovitesy: init at 1.4.0
-Date: Wed, 14 Oct 2026 03:35:10 +0000
-Message-ID: <573868.patch.2fa9a4b3d932@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component packages
+Date: Wed, 14 Oct 2026 03:35:11 +0000
+Message-ID: <573868.patch.6ff6bf7239cf@nixpkgs.nixlore.dev>
 In-Reply-To: <573868@nixpkgs.nixlore.dev>
 References: <573868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573868/commits/2fa9a4b3d9324a0868201c346b539e77312257fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573868/commits/6ff6bf7239cff6bc9a81db58c24b0827a300689b
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiovitesy/default.nix      | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiovitesy/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aiovitesy/default.nix b/pkgs/development/python-modules/aiovitesy/default.nix
-new file mode 100644
-index 000000000000..c6f1412e82c5
---- /dev/null
-+++ b/pkgs/development/python-modules/aiovitesy/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  aiohttp,
-+  aiomqtt,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  openssl,
-+  orjson,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "aiovitesy";
-+  version = "1.4.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "chemelli74";
-+    repo = "aiovitesy";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-dbTgwtv+jxaYFgwEYUij0uANFyQ+J+G85b54ZPrSr9Y=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    aiohttp
-+    aiomqtt
-+    orjson
-+  ];
-+
-+  nativeCheckInputs = [
-+    openssl
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "aiovitesy" ];
-+
-+  meta = {
-+    description = "Python library to control Vitesy devices";
-+    homepage = "https://github.com/chemelli74/aiovitesy";
-+    changelog = "https://github.com/chemelli74/aiovitesy/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96c82a2753e8..3ff9fef8a138 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -608,6 +608,8 @@ self: super: with self; {
- 
-   aiovban-pyaudio = callPackage ../development/python-modules/aiovban-pyaudio { };
- 
-+  aiovitesy = callPackage ../development/python-modules/aiovitesy { };
-+
-   aiovlc = callPackage ../development/python-modules/aiovlc { };
- 
-   aiovodafone = callPackage ../development/python-modules/aiovodafone { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 7cbe0fba8934..d1344d1e065f 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -7878,7 +7878,8 @@
+       ];
+     "vitesy" =
+       ps: with ps; [
+-      ]; # missing inputs: aiovitesy
++        aiovitesy
++      ];
+     "vivotek" =
+       ps: with ps; [
+         libpyvivotek
+@@ -9528,6 +9529,7 @@
+     "victron_remote_monitoring"
+     "vilfo"
+     "vistapool"
++    "vitesy"
+     "vivotek"
+     "vizio"
+     "vlc_telnet"
