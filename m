@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.corefreq: Use finalAttrs to make overrideable
-Date: Wed, 14 Oct 2026 18:05:39 +0000
-Message-ID: <559675.merged.1792001139@nixpkgs.nixlore.dev>
-In-Reply-To: <559675@nixpkgs.nixlore.dev>
-References: <559675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawterm: 0-unstable-2026-08-15 -> 0-unstable-2026-10-01
+Date: Wed, 14 Oct 2026 19:13:31 +0000
+Message-ID: <559769.c6176282890@nixpkgs.nixlore.dev>
+In-Reply-To: <559769@nixpkgs.nixlore.dev>
+References: <559769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559675
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559769#issuecomment-6176282890
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 734a8c39bbf7380f2c59b69f6f837dcc22aabc92.
+@NixOS/nixpkgs-merge-bot merge
