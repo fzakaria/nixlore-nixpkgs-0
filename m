@@ -1,29 +1,25 @@
-From: "bchmnn" <bchmnn@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isisdl: drop
-Date: Wed, 14 Oct 2026 11:12:52 +0000
-Message-ID: <573206.c6167040905@nixpkgs.nixlore.dev>
-In-Reply-To: <573206@nixpkgs.nixlore.dev>
-References: <573206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adding wrxvt terminal emulator
+Date: Wed, 14 Oct 2026 11:40:58 +0000
+Message-ID: <573389.c6167499302@nixpkgs.nixlore.dev>
+In-Reply-To: <573389@nixpkgs.nixlore.dev>
+References: <573389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573206#issuecomment-6167040905
-X-GitHub-Login: bchmnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573389#issuecomment-6167499302
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@herbetom 
+> > the maturity of the upstream project
+> > when will it be considered "mature enough" according to your criteria? Just because I published the repo few days ago doesn't mean I have been developing it for quite some time.A
+> 
+> > whether the package is likely to be used by others
+> > there are currently very few terminal emulators supporting sixel and all other features I have implemented, how is a software supposed to be used by others if no one is willing to package and distribute it?
+> > Are github stars your unit of measurement?
+> 
+> I'd like a review form another member
 
-Thanks for the Release Note clarification!
-
----
-
-isisdl is a small python cli utility which allows students of the TUBerlin to download/sync course material from TUBerlin's Moodle platform "Isis" locally.
-
----
-
-Oh nice, didn't know about this fork. Seems maintained. Once they create an PyPI release, the upstream could also be changed to that, and isisdl could be kept in nixpkgs.
-
-I'm however not sure about the rules here, though. The fork isn't well-established (yet). What do you say?
-
-Edit: having looked into https://github.com/Kreijstal, it seems they extensively use AI. I'd give this fork some time before adding it as upstream here.
+Hello, here's such a review. The arguments laid by prince213 are entirely reasonable.
+Consider upstreaming your changes to rxvt-unicode if you want to see them or convincing rxvt-unicode upstream to let you take over the project if they are not active anymore, otherwise, waiting for reputation to build up is an alternative.
