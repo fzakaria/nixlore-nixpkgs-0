@@ -1,15 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-duco-connectivity: 0.12.0 -> 0.18.0
-Date: Tue, 13 Oct 2026 18:37:17 +0000
-Message-ID: <561694.closed.1791916637@nixpkgs.nixlore.dev>
-In-Reply-To: <561694@nixpkgs.nixlore.dev>
-References: <561694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kdePackages: Plasma 6.7.5 -> 6.8
+Date: Wed, 14 Oct 2026 09:36:03 +0000
+Message-ID: <561955.c6165363854@nixpkgs.nixlore.dev>
+In-Reply-To: <561955@nixpkgs.nixlore.dev>
+References: <561955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561694
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561955#issuecomment-6165363854
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+6.8 stable is out, building all of `kdePackages` now...
