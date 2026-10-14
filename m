@@ -1,36 +1,21 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] quarto: fix running with syntax-highlighting
-Date: Wed, 14 Oct 2026 21:28:00 +0000
-Message-ID: <569134.c6178893300@nixpkgs.nixlore.dev>
-In-Reply-To: <569134@nixpkgs.nixlore.dev>
-References: <569134@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 21:30:51 +0000
+Message-ID: <569134.rc4276486067@nixpkgs.nixlore.dev>
+In-Reply-To: <569134.patch.96c4fa13311a@nixpkgs.nixlore.dev>
+References: <569134@nixpkgs.nixlore.dev> <569134.patch.96c4fa13311a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569134#issuecomment-6178893300
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569134#discussion_r4276486067
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/qu/quarto/package.nix b/pkgs/by-name/qu/quarto/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm fine with the condition, but do see Sandro's bitrot argument. How about
 
-Command: `nixpkgs-review pr 569134`
-Commit: `afc82b45948f0b4c1d9326d3fb8f0c2cf7a9d429`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- python313Packages.otter-grader
-- python313Packages.otter-grader.dist
-- python314Packages.otter-grader
-- python314Packages.otter-grader.dist
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
+```suggestion
+  version = "1.10.18"; # please check if ./pandoc-3.7.patch can be dropped
+```
