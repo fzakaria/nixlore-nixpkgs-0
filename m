@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.knx-telegram-store: 0.14.0 -> 0.15.1
-Date: Wed, 14 Oct 2026 17:08:43 +0000
-Message-ID: <574066.merged.1791997723@nixpkgs.nixlore.dev>
-In-Reply-To: <574066@nixpkgs.nixlore.dev>
-References: <574066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] garage: use system-libs instead of bundled-libs
+Date: Wed, 14 Oct 2026 17:09:45 +0000
+Message-ID: <574068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574066
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574068
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 176454c6df4f0ae0070235b1dff09c82254f6201.
+Bot-based backport to `release-26.05`, triggered by a label in #571119.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574068
+base-commit: 44ef529726f6ff98f38f45aee93b02ceafdd0407
