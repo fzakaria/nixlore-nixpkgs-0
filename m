@@ -1,20 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.fastmcp: 3.4.7 -> 4.0.10
-Date: Wed, 14 Oct 2026 16:57:22 +0000
-Message-ID: <563493.rc4273773725@nixpkgs.nixlore.dev>
-In-Reply-To: <563493@nixpkgs.nixlore.dev>
-References: <563493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux-cssh: unstable-2015-10-15 -> 0-unstable-2024-07-31, fix homepage, enable strictDeps, structuredAttrs
+Date: Wed, 14 Oct 2026 20:32:17 +0000
+Message-ID: <563213.r5524276788@nixpkgs.nixlore.dev>
+In-Reply-To: <563213@nixpkgs.nixlore.dev>
+References: <563213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493#discussion_r4273773725
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563213#pullrequestreview-5524276788
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
-> @@ -41,10 +41,12 @@ buildPythonPackage (finalAttrs: {
->      aiointercept
+Approved.
 
-```suggestion
-```
+Reviewed-by: yuannan <yuannan@users.noreply.github.com>
