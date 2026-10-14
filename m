@@ -1,39 +1,51 @@
-From: "Skye Soss" <skye@soss.website>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] luajit_2_1: 2.1.1785763465 -> 2.1.1791890110
+Subject: [PATCH 0/2] python3Packages.aiovitesy: init at 1.4.0
 Date: Wed, 14 Oct 2026 03:35:09 +0000
-Message-ID: <573867.patch.faeecddccf45@nixpkgs.nixlore.dev>
-In-Reply-To: <573867@nixpkgs.nixlore.dev>
-References: <573867@nixpkgs.nixlore.dev>
+Message-ID: <573868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573867/commits/faeecddccf45ce613814bee152c5a09ebbc2e8c6
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573868
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/luajit/2.1.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- https://pypi.org/project/aiovitesy/
+- https://github.com/chemelli74/aiovitesy
+- https://www.home-assistant.io/integrations/vitesy/
 
-diff --git a/pkgs/development/interpreters/luajit/2.1.nix b/pkgs/development/interpreters/luajit/2.1.nix
-index a227695f2cc4..0f6b1e21598c 100644
---- a/pkgs/development/interpreters/luajit/2.1.nix
-+++ b/pkgs/development/interpreters/luajit/2.1.nix
-@@ -8,13 +8,13 @@
- callPackage ./default.nix {
-   # The patch version is the timestamp of the git commit,
-   # obtain via `cat $(nix-build -A luajit_2_1.src)/.relver`
--  version = "2.1.1785763465";
-+  version = "2.1.1791890110";
- 
-   src = fetchFromGitHub {
-     owner = "LuaJIT";
-     repo = "LuaJIT";
--    rev = "1edc3e52b67eaf6ce5f809be8e17d6862594b8bc";
--    hash = "sha256-mcOvVJ7AaoHrbEXxznpOkFoY7Kbd2aWMoOmyx5B4FIg=";
-+    rev = "634daf2453559fd5e0ec282f3b7aedaa09e9f344";
-+    hash = "sha256-vIT7ShP1cxxhZr9/vXcNsc0nhYzjncpzLFYXDG2Ff6I=";
-   };
- 
-   inherit self passthruFun;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573868
+base-commit: 218414d9075dc7d1bdf7f840e11869319b50e0df
