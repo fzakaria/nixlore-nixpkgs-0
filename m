@@ -1,49 +1,53 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lixPackageSets.lix_2_95.lix: drop unsupported option mimalloc
-Date: Wed, 14 Oct 2026 08:50:37 +0000
-Message-ID: <573942.patch.8d8ca25b2e7e@nixpkgs.nixlore.dev>
-In-Reply-To: <573942@nixpkgs.nixlore.dev>
-References: <573942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
+Date: Wed, 14 Oct 2026 08:51:39 +0000
+Message-ID: <573943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573942/commits/8d8ca25b2e7e4abf835f0140183bb659b2d2757e
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meson errors on unknown options, and the mimalloc option has only been
-introduced in Lix 2.96.
----
- pkgs/tools/package-management/lix/common-lix.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Dbus currently reads the same files through several paths, the system profile, every registered package and XDG_DATA_DIRS, causing annoying "ignoring duplicate name" log spam when using dbus-broker.
 
-diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
-index eab5e82878b5..084a511858a9 100644
---- a/pkgs/tools/package-management/lix/common-lix.nix
-+++ b/pkgs/tools/package-management/lix/common-lix.nix
-@@ -21,6 +21,9 @@ assert lib.assertMsg (
- assert lib.assertMsg (
-   lib.versionAtLeast version "2.92" -> cargoDeps != null
- ) "`cargoDeps` must be set for Lix ≥ 2.92";
-+assert lib.assertMsg (
-+  lib.versionOlder version "2.96" -> !useMimalloc
-+) "`useMimalloc` is only supported on Lix >= 2.96";
- 
- {
-   stdenv,
-@@ -393,11 +396,13 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonBool "enable-tests" true)
-     (lib.mesonBool "enable-docs" enableDocumentation)
-     (lib.mesonEnable "internal-api-docs" enableDocumentation)
--    (lib.mesonEnable "mimalloc" useMimalloc)
-     (lib.mesonBool "enable-embedded-sandbox-shell" (
-       stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic
-     ))
-   ]
-+  ++ lib.optionals (lib.versionAtLeast version "2.96") [
-+    (lib.mesonEnable "mimalloc" useMimalloc)
-+  ]
-   ++ lib.optionals (lib.versionAtLeast version "2.95") [
-     (lib.mesonBool "enable-contrib-plugins" withPlugins)
-   ]
+To fix this we link the dbus files of registered packages into the system profile, without their binaries, and only read that. The session bus finds services through XDG_DATA_DIRS only, which also covers user profiles.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573943
+base-commit: d84b8c95ca0b72314cab569df0ee215fc60c1541
