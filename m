@@ -1,33 +1,33 @@
 From: "glyph" <mail@apophenic.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/56] nixos/fluxer: fluxer.target: wantedBy multi-user.target, after network-online.target
-Date: Wed, 14 Oct 2026 17:11:12 +0000
-Message-ID: <574069.patch.d3ec62a8f021@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/56] nixos/fluxer: do not open firewall by default
+Date: Wed, 14 Oct 2026 17:11:13 +0000
+Message-ID: <574069.patch.b945fe2c805a@nixpkgs.nixlore.dev>
 In-Reply-To: <574069@nixpkgs.nixlore.dev>
 References: <574069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/d3ec62a8f02151dc69c22d70475dd4108cd35196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069/commits/b945fe2c805a5ae21713dd5c00b4f7d91f53d161
 X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/fluxer/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-apps/fluxer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/fluxer/default.nix b/nixos/modules/services/web-apps/fluxer/default.nix
-index 42930c42d667..4c3fc57da724 100644
+index 4c3fc57da724..6c9e09eea35f 100644
 --- a/nixos/modules/services/web-apps/fluxer/default.nix
 +++ b/nixos/modules/services/web-apps/fluxer/default.nix
-@@ -642,7 +642,9 @@ in
-   config = {
-     systemd.targets."fluxer" = mkIf cfg.enable {
-       enable = true;
--      wantedBy = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      wants = [ "network-online.target" ];
-+      after = [ "network-online.target" ];
+@@ -242,8 +242,8 @@ in
+         - the livekit TCP and UDP ports
+       '';
+       type = types.bool;
+-      default = true;
+-      example = false;
++      default = false;
++      example = true;
      };
-     systemd.targets."fluxer-svc" = mkIf cfg.enable {
-       enable = true;
+     log_level = mkOption {
+       description = ''
