@@ -1,53 +1,33 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/82] swift.tests.swift-testing: enable on Darwin
-Date: Wed, 14 Oct 2026 12:57:19 +0000
-Message-ID: <574002.patch.f7a65b256f71@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/82] swiftPackages.swift-docc: enable tests on Darwin
+Date: Wed, 14 Oct 2026 12:57:20 +0000
+Message-ID: <574002.patch.bab5e4a9216c@nixpkgs.nixlore.dev>
 In-Reply-To: <574002@nixpkgs.nixlore.dev>
 References: <574002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/f7a65b256f716341eeed380c14c7ee745b741dfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002/commits/bab5e4a9216c0f0789e95cb5bc7ccde02be02701
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Swift Testing requires at least macOS 10.15, which is well below our
-required deployment target, so we can hardcode it.
+Because we disable XCTest on Darwin, only the tests using Swift Testing
+will run, but running some tests is better than running no tests.
 ---
- .../swift/by-name/sw/swift/tests/swift-testing/package.nix  | 6 ------
- .../by-name/sw/swift/tests/swift-testing/src/Package.swift  | 1 +
- 2 files changed, 1 insertion(+), 6 deletions(-)
+ .../compilers/swift/by-name/sw/swift-docc/package.nix           | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/package.nix
-index a320da544018..280bc7615eae 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/package.nix
-@@ -1,5 +1,4 @@
- {
--  lib,
-   swift,
-   swiftpm,
-   stdenv,
-@@ -24,9 +23,4 @@ stdenv.mkDerivation {
-   '';
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-docc/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-docc/package.nix
+index fa534b173d07..31d5c63e28ad 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-docc/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-docc/package.nix
+@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+     swiftpm
+   ];
  
-   __structuredAttrs = true;
--
--  meta.badPlatforms = [
--    # This test won’t work on Darwin until XCTest is modified to work on Darwin without requiring Xcode.
--    lib.systems.inspect.patterns.isDarwin
--  ];
- }
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/src/Package.swift b/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/src/Package.swift
-index e707f58c6b29..d7ff6623a0e6 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/src/Package.swift
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift/tests/swift-testing/src/Package.swift
-@@ -4,6 +4,7 @@ import PackageDescription
+-  doCheck = !stdenv.hostPlatform.isDarwin;
++  doCheck = true;
  
- let package = Package(
-     name: "test-swift-testing",
-+    platforms: [.macOS("10.15")],
-     products: [
-         .library(name: "test-swift-testing", type: .dynamic, targets: ["test-swift-testing"])
-     ],
+   postInstall = ''
+     mkdir -p "$out/share/docc"
