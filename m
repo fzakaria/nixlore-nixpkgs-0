@@ -1,138 +1,609 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/36] rocmPackages: 7.2.3 -> 10.1.0
-Date: Wed, 14 Oct 2026 04:43:47 +0000
-Message-ID: <573885@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/36] rocmPackages.rocblas: split Tensile kernels into per-arch shards
+Date: Wed, 14 Oct 2026 04:43:48 +0000
+Message-ID: <573885.patch.3f9242798677@nixpkgs.nixlore.dev>
+In-Reply-To: <573885@nixpkgs.nixlore.dev>
+References: <573885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885/commits/3f9242798677fa33f45011b8bb6f4dd80acb83c9
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Introduce a per-architecture Tensile "shard" split for rocBLAS: base.nix is
+the raw single-/multi-arch builder (the former default.nix), and default.nix
+now assembles one joined output from per-arch shards.
 
-This PR brings `rocmPackages` from ROCm 7.2.3 to ROCm 10.1.0, AMD's current release. It is a long way forward in one step: AMD skipped the 8.x and 9.x series, moved its sources into the TheRock monorepos and switched to an LLVM 24 based compiler, and the nixpkgs ROCm set has been held at 7.2.3 through all of it. At 10.1.0 the full ROCm library matrix (default 16-arch config) and the whole consumer fleet (torch, vllm, ollama, llama-cpp, magma, blender, onnxruntime, …) build green, and llama-cpp, ollama and torch have been run on real RDNA3 and CDNA hardware. The two things reviewers will want to weigh (the rebuild scope, and a ROCm LLVM 24 built on the released `llvmPackages_23` base because nixpkgs has no `llvmPackages_24` yet) are set out further down.
+For a multi-arch build the host librocblas.so + headers + cmake are built
+once for the head arch, and every other arch's self-contained
+lib/rocblas/library/<gfx>/ Tensile directory is built as a separate minimal
+shard and merged in postInstall. rocBLAS builds Tensile with
+SEPARATE_ARCHITECTURES + LAZY_LIBRARY_LOADING, so in a shared build the
+kernels are not linked into librocblas.so; each per-arch dir is loaded by
+path at runtime, making the join a plain per-arch-dir merge with no relink.
 
-ROCm 10.x is built from the TheRock monorepos (`rocm-systems`, `rocm-libraries`, `llvm-project`) at the two-component `therock-10.1` tags. This is an in-place bump of the single ROCm set (as with every prior bump), so all consumers follow it and `release-26.05` remains the compatibility channel at ROCm 7.2.x.
+Single-arch scopes (e.g. rocmPackages.gfx906.*) have no tail archs and return
+the base build verbatim, so their derivation stays byte-identical to before
+the split.
 
-### Highlights
-- **Toolchain:** ROCm LLVM 22 -> 24 (`rocmLlvmVersion = "24.0.0-rocm"`, built from ROCm's own LLVM source on the released `llvmPackages_23` base; the base only supplies the shared packaging and the bootstrap compiler). `llvmPackages.openmp` builds via the `runtimes` entry point for LLVM >= 23 (the standalone build was removed upstream).
-- **Tag scheme:** monorepo packages use `rev = "therock-${lib.versions.majorMinor version}"` with `version = "10.1.0"`. hipfort uses its own three-component `rocm-10.1.0` tag; rocprof-trace-decoder (upstream version 0.2.2) is fetched from `rocm-systems` at `therock-10.1` explicitly, since its tag cannot be derived from its version; rocmlir tracks AMDMIGraphX's `rocm-10.1` rocmlirTriton commit.
-- **Monorepo moves:** rccl, rocdbgapi, rocr-debug-agent, rocshmem, rocalution, rpp now source from `rocm-systems` / `rocm-libraries` via sparse `projects/<name>` + `shared`.
-- **rocBLAS:** Tensile kernels split into per-arch shards (`rocblas_base` + join), so adding or changing one arch rebuilds only that arch's kernels.
-- **ABI/API breakage handled:** amdsmi 27.0.0 ABI (`libamd_smi.so.27`, libnl/libmnl); MIOpen 3.6.0 (OpenCL backend removed, C++20, `MIOPEN_STANDALONE_BUILD=OFF`, hipconv disabled, see below); hipBLASLt 1.4.1 (`shared/stinkytofu`, `amd_smi`, nanobind, `CMAKE_SUPPRESS_REGENERATION`); rocprofiler-sdk patch stack dropped as upstreamed; composable_kernel conv-target restructure.
-- **LLVM 24 fallout:** rocm-comgr ISA-compat CCOB patch rebased; rocBLAS explicit `-L` for the target-id probe; composable_kernel scrubs the device-object self-rpath clang 24 bakes in; amdsmi system-python sitelib configure guard; clang-linker-wrapper needs `-lzstd` on the default link path.
-- **Consumers:** torch (CK FMHA shebang, libdrm, OMPT tool interface disabled to fix an `import torch` hang); ollama (ROCm >= 8 maps onto the upstream `rocm_v7_2` backend label); blender HIP soname lookup; opensplat/torchcodec libdrm. whisper-cpp needs no change since it now takes its backends from llama-cpp.
+The merge strips the shard store path that Tensile bakes into a per-arch code
+object's ELF metadata (remove-references-to). That reference is not
+load-bearing -- the unsplit multi-arch build self-references $out in the same
+spot and runs fine -- and disallowedReferences guards against a regression.
 
-### GPU support note
-composable_kernel, the MIOpen CK solvers, and vllm no longer support gfx900/gfx906 on ROCm 10. rocBLAS/hipBLAS-only consumers (llama-cpp, ollama) still build and run for those targets. Documented in the 26.11 release notes.
-
-MIOpen is built with `-DMIOPEN_USE_HIPCONV=OFF`. hipconv serves only cdna3/4/5 (gfx942/gfx950+) and its cdna4 `direct_wgrad` kernels do not compile under clang 24 (constexpr values used in device code rejected as host references). I have no cdna3/4 hardware to validate a source patch, so the subsystem is disabled; `conv_hipconv.cpp` self-guards on the macro so the path is cleanly absent. Restoring it is a follow-up.
-
-### Known follow-ups
-- An upstream ollama preset for ROCm 10.1 would remove the `rocm_v7_2` label remap.
-- `rocm-toolchain` is a symlinkJoin of clang with glibc, so with `-fopenmp` the clang driver's own `-I <prefix>/../include` (added to find `omp.h`) turns the libc headers into user headers; with glibc 2.44 that makes clang 24 reject `mm_malloc.h`'s `posix_memalign` redeclaration. rpp carries a one-line `-isystem` workaround; a toolchain-level fix belongs in a follow-up because it re-keys the whole set.
-
-## Testing
-
-**Builds (x86_64-linux, default full 16-arch config):** on the current head (the `llvmPackages_23` base), the whole ROCm set plus the consumer fleet builds green: all 152 derivations of `rocmPackages.rocm-tests.tests.rocmPackagesDerivations` (every `rocmPackages` attribute, full matrix, including rocBLAS and its 15 Tensile shards, hipBLASLt, composable_kernel, MIOpen, MIGraphX, rocSOLVER/hipSOLVER, hipSPARSELt, rccl, rocprofiler-sdk, rdc, rpp, mivisionx) and torch 2.13.0 (py3.13 + py3.14), vllm 0.29.0, ollama 0.40.2, llama-cpp, onnxruntime 1.27.1, magma, aotriton 0.12b, amd-aiter, bitsandbytes, torchcodec, blender, whisper-cpp, stable-diffusion-cpp, adaptivecpp, btop-rocm, zluda, opensplat, ctranslate2. The built toolchain reports `HIP version: 7.16.0` and `clang version 24.0.0 (https://github.com/ROCm/llvm-project/tree/therock-10.1)`. Before that, the series had been rebased onto current master and checked derivation by derivation: the rebase changed no build input of the ROCm set apart from migraphx's `onnx` Python dependency (upstream bump 1.22.0 → 1.23.2) and rocm-smi, which now uses the upstream-merged packaging.
-
-**Hardware inference:**
-- gfx1102 (Radeon Pro W7500, RDNA3), re-run with the current head's binaries: llama-cpp 119 tok/s (Qwen3-0.6B Q8_0, `llama-bench` tg64), ollama 58 tok/s (llama3.2 3B, 29/29 layers offloaded, `library=ROCm compute=gfx1102`), torch 2.13.0 (py3.14) `is_available()` true, fp32 2048³ matmul matches the CPU result to 5e-4.
-- gfx908 (Instinct MI100, CDNA1), re-run with the current head's binaries: llama-cpp 172 tok/s (Qwen2.5-3B-Instruct Q4_K_M, `llama-bench` tg64, pp128 ~3.2k tok/s), all 99 layers offloaded, `found 1 ROCm devices … gfx908:sramecc+:xnack-`. The previous head (`llvmPackages_git` base) measured ~180 tok/s on the same model.
-- gfx906 (Instinct MI50): ollama ~75 tok/s, llama-cpp fine, torch computes correctly. vLLM does not run (Triton's AMD backend has no gfx906 target; upstream limitation).
-
-**Not tested:** full Hydra matrix; CDNA2/3/4 (gfx90a/gfx942/gfx950); vLLM under real load on a supported arch. Independent builds and smoke tests on other hardware are very welcome.
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests in nixos/tests.
-  - [x] Package tests at `passthru.tests`: `rocmPackages.rocm-tests.tests.rocmPackagesDerivations` (every `rocmPackages` attribute, full 16-arch matrix) built green; see Testing.
-  - [ ] Tests in lib/tests or pkgs/test.
-- [x] Ran `nixpkgs-review`: `nixpkgs-review rev -b master` (master at 30ca09c55b5e as the base, `rocmSupport = true`) on 16 key attrs: clr, hipcc, rocminfo, rocm-smi, amdsmi, rocblas, hipblas, hipblaslt, composable_kernel, miopen, rccl, rocprofiler-sdk, llama-cpp, ollama, python3Packages.torch, onnxruntime. 16 built, 0 failed; the result paths are the same store paths as the full-set build above.
-- [x] Tested basic functionality of all binary files: hardware inference on gfx1102 and gfx908 under Testing (llama-cpp, ollama, torch; rocminfo/rocm-smi/hipcc checked).
-- Nixpkgs Release Notes
-  - [x] Package update: `rl-2611` entry for the ROCm 10.1 update, the ABI/API breakage and the gfx900/gfx906 support change.
-- NixOS Release Notes
-  - [ ] Module addition.
-  - [ ] Module update.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md and maintainers/README.md.
-- [x] Follows the automation/AI policy: every commit carries an `Assisted-by:` trailer, and this description is disclosed at the end.
-
-Additional checks:
-- [x] Rebased onto master 721672233996 (2026-10-14, after `rocmPackages: 7.2.3 -> 7.2.4` #572764 and `ollama: 0.40.2 -> 0.40.3` merged). The conflicts were the 7.2.4 version and hash lines against this series' 10.1.0 lines; every ROCm derivation hash is unchanged from the verified builds, ollama was rebuilt at 0.40.3. nixfmt clean.
-- [ ] Full-set rebuild on the fixed `clr` (the 2026-10-14 `$out/etc` fix re-keyed every ROCm derivation; the results above are from the pre-fix `clr`, which differs only by two files under `$out/etc`; see Build history)
-- [x] `rocmPackages` evaluates (every attr with a ROCm 10.1 release is at 10.1; documented pins with no 10.x upstream: mivisionx 7.2.3, rocm-bandwidth-test 6.3.3, mscclpp, hiprt)
-- [x] Evaluates with `config.allowAliases = false` (the nixpkgs CI setting): `rocmPackages`, `magma`, `pkgsRocm.ollama`
-- [x] Outside the ROCm set, only `llvmPackages_23.openmp` (whose standalone build is broken on master) changes: `llvmPackages.openmp` for LLVM < 23 is derivation-identical to master on linux and darwin
-
-## Rebuild scope, target branch and LLVM base
-
-Every package in `rocmPackages` changes version, so every ROCm consumer (torch, vllm, llama-cpp, ollama, magma, blender, onnxruntime, …) rebuilds. The fork PR's CI eval compare (randomizedcoder/nixpkgs#9) on this head reports **`Rebuild: linux 105, darwin 2`** (labels `10.rebuild-linux: 101-500`, `10.rebuild-darwin: 1-10`); the two darwin rebuilds are `llvmPackages_23.openmp`, whose standalone build is broken on master and which this PR fixes. That is under the 500-rebuild rule of thumb in CONTRIBUTING for targeting `staging`, so `master` is a valid target; the individual builds are long (see the scale note below), which is a Hydra-capacity question rather than a rebuild-count one. This PR is fork→fork for review; the upstream target branch is the reviewers' call.
-
-ROCm 10.1's bundled compiler is **LLVM 24**, and nixpkgs has no released `llvmPackages_24`. The ROCm `llvm` module builds LLVM 24 from ROCm's own `llvm-project` source and uses a nixpkgs LLVM package set only as the base to override: the base supplies the shared packaging in `compilers/llvm/common` plus the bootstrap compiler and bintools, and `version = "24.0.0-rocm"` selects the LLVM 24 patch set. The first version of this PR used `llvmPackages_git` (the `24.0.0-git` snapshot) as that base, matching the ROCm major. That does not pass nixpkgs CI: `llvmPackages_git` is an alias reserved for integration testing, and its package-set splice points at the alias, so the set cannot be evaluated with `config.allowAliases = false`, which is what CI uses. The PR now uses the released **`llvmPackages_23`** as the base, one major behind, which is fine because the base's own libllvm is only used to bootstrap (LTO is off for ROCm's LLVM). The ROCm clang still reports `24.0.0 (ROCm/llvm-project therock-10.1)`. When `llvmPackages_24` is released, the base is a one-line change. Alternative if reviewers prefer a toolchain whose base matches its major: ship ROCm 10.0.0 first, which is LLVM 23 on `llvmPackages_23`; I have a proven-green 10.0.0 series and can repost it as a separate PR.
-
-## Build history: context for the amount of building behind this PR
-
-This bump was built twice: first to ROCm 10.0.0 (LLVM 23), then retargeted in place to 10.1.0 (LLVM 24) when AMD released 10.1 mid-effort. The packaging debugging is version-independent, so the 10.0 pass validated the approach against a released LLVM before taking on the unreleased-LLVM-24 question. Below is the dated record from the working log, condensed. Times are US/Pacific unless marked UTC. 68 distinct build breakages were catalogued and fixed along the way (C1–C68 in the log); only the ones that changed the shape of the PR are called out here.
-
-**Hardware used**
-
-| Box | CPU / RAM | GPU | Role |
-|---|---|---|---|
-| `l` | Threadripper PRO 3945WX, 12c/24t, 125 GiB | Radeon Pro W7500 (gfx1102, RDNA3) | primary builder; gfx1102 runtime checks |
-| `l2` | 24 cores | Instinct MI50 (gfx906) until 2026-09-29, then Instinct MI100 (gfx908) | second builder for distributed builds; CDNA runtime checks |
-
-**Pass 1: 7.2.3 → 10.0.0 (LLVM 23 on `llvmPackages_23`)**
-
-| Date | What happened |
-|---|---|
-| 2026-09-20 | Analysis and in-place-bump decision. Branch created off master `37710547`. Same day: ROCm LLVM 23 toolchain built (libllvm passed its full lit suite, 65,969 tests); 7 nixpkgs backport patches dropped as upstreamed; device-libs, comgr, hipcc, rocm-cmake, half, rocm-core, hip-common, rocm-runtime, rocminfo, clr, rocm-smi and amdsmi 27 all built. |
-| 2026-09-21 | Profiler stack (aqlprofile, roctracer, rocprofiler, rocprofiler-register, rocprofiler-sdk after 6 patch rebases, rocprof-trace-decoder, rdc). Phase 2 libraries started: rocprim/rocrand/hiprand/hipcub/rocthrust clean; tensile and rocBLAS (hipBLASLt off) built. Decision to build the full 16-arch matrix, not a narrowed one. hipBLASLt attempts 1–5. |
-| 2026-09-21 → 09-23 | **hipBLASLt took 7 attempts** over ~48 h. Full matrix = 569,381 Tensile solutions, 388,699 assembly kernels at 13.8 kernels/s on 24 threads: Tensile phase 9.76 h, derivation wall clock ~8 h, 2.3 GB output. Attempts 1–2 failed fast at configure (a Git lookup in origami, a ClangTidy include in stinkytofu); attempts 3–6 each failed only *after* the ~7 h codegen (a zstd link error, a `$HOME` helper-cache crash, a postInstall bin move), so each cost most of a day. Green on attempt 7, 2026-09-23 ~01:10. |
-| 2026-09-23 | rocBLAS rebuilt with hipBLASLt on (03:22 → 05:42, 2 h 20 m). rocsparse (~3 h), hipsparse, rocsolver (06:26 → 08:33), hipsolver (reference LAPACK), rocfft/hipfft (AOT progress patch rebased), rocalution and rpp moved to the monorepo, rocwmma, hipblas. **composable_kernel attempt 3 green 12:07 → 20:54 (8.8 h)** after adapting to the new `device_conv_operations` aggregate. MIOpen 3.6.0 green on attempt 8 (09:32 → 11:10) after six sequential fixes. |
-| 2026-09-24 | hipSPARSELt green on attempt 4 (49 min wall; 24,071 kernels in 38 min, 205 MB). Consumers started: ollama backend-name remap built; rccl moved to the monorepo; aotriton 0.11.1b and hipify built. |
-| 2026-09-25 → 09-26 | **torch attempts 1–7.** Failures marched later each time: libdrm not found by `find_package(rocm_smi)`, CK FMHA generator shebang, aotriton adapter header, then torch 2.13 pinning aotriton 0.12b (bumped; needed the git-tree-sha and aiter-vendoring fixes already used by nixpkgs PR #562330). Attempt 5 died with simultaneous SIGBUS in `ld.lld` while hipBLASLt and rocBLAS compiled concurrently (resource exhaustion, not a packaging defect). Attempt 6, narrowed to gfx906, compiled and installed 2026-09-26. |
-| 2026-09-27 | `import torch` hang root-caused to the OpenMP tool interface (OMPT) and fixed. **torch computes on a real MI50 (gfx906)**; transformer inference ran; ollama 75 tok/s on the MI50. vLLM (py3.14) built on `l2` after three OMPT deadlock fixes in its build pipeline. vLLM engine start then proved impossible on gfx906: Triton's AMD backend has no gfx906 target (upstream limitation, documented). rocBLAS per-arch Tensile split drafted. |
-| 2026-09-28 | rocBLAS split validated end to end on the W7500: six consumers (hipblas, llama-cpp, ollama, magma, whisper-cpp, stable-diffusion-cpp) build against it with zero shard references in their closures; llama-cpp 108 tok/s, ollama 53 tok/s on gfx1102. Whole-set `nix-eval-jobs` gate passed. Full-matrix heavy-hitter build launched. |
-| 2026-09-29 | `l2` GPU swapped MI50 → MI100 (gfx908). Heavy-hitter full-matrix build (CK, CK conv ops, MIOpen, rocBLAS shards, rccl) finished 16:32 → 21:52, 0 failures. |
-| 2026-09-30 | rocmlir needed pybind11 (fixed). gfx908 ollama + llama-cpp built (1 h 18 m). Then the **MI100 fell off the PCIe bus**, and the py3.12 torch build on `l2` hung with a single python process at 99 % for four days. |
-| 2026-10-04 | `l2` warm-rebooted, MI100 recovered, llama-cpp smoke on gfx908 passed (~180 tok/s). Hung torch build killed; GC had reclaimed the gfx908 artifacts. Commit series structured (30 commits). Full-matrix torch launched. onnxruntime + MIGraphX + obs-backgroundremoval chain built. |
-| 2026-10-05 | **AMD released ROCm 10.1.** Decision: do not interrupt the in-flight 10.0 torch build; finish 10.0 green, then retarget. obs-backgroundremoval ran live GPU inference through the MIGraphX execution provider on gfx1102. migraphx needed a `rocm_add_version_resource` stub. |
-| 2026-10-06 | Full-matrix torch green and importable. **Full 10.0 consumer fleet green** (torch, vllm, magma, blender, opensplat, whisper-cpp, onnxruntime, …). Fork resynced to upstream, branch rebased; the moved master bumped `llvmPackages_23` 23.0 → 23.1, changing every ROCm store path, so the toolchain was rebuilt and re-verified before pushing. |
-| 2026-10-07 | Toolchain, clr, rocBLAS, hipblas, CK, rocfft, rocrand, hipcub, rocthrust re-verified on the 23.1 base. Pushed; draft PR randomizedcoder/nixpkgs#6 opened (21:33 UTC). |
-
-**Pass 2: 10.0.0 → 10.1.0 (LLVM 24 on `llvmPackages_git`)**
-
-| Date | What happened |
-|---|---|
-| 2026-10-07 | Safety tag `rocm-10-10.0-green` on the proven 10.0 head. Gate build of `llvmPackages_git` (24.0.0 snapshot) and then the ROCm clang on top of it: `clang --version` reports `24.0.0 (ROCm/llvm-project therock-10.1)` the same evening. LLVM patch stack re-audited against the `therock-10.1` source: four more patches dropped as upstreamed. Mass bump: 44 files to 10.1.0, 45 sources rehashed (42 changed, 3 identical between tags). rocmlir moved to the `rocmlirTriton` commit pinned by AMDMIGraphX at `rocm-10.1`. |
-| 2026-10-08 | **Entire library fleet failed** on rocm-cmake's `rocm_check_target_ids` probe. Root cause: LLVM 24's `clang-linker-wrapper` links `-lzstd` when it bundles compressed offload images, and nothing supplied it inside the sandbox (it passed in `nix develop` only because the impure shell had zstd on `LIBRARY_PATH`). Fixed in the toolchain's clang config, which re-keyed every downstream path: fleet relaunched across `l` + `l2`. rocprofiler-sdk: six patches confirmed upstream and dropped. rocm-comgr ISA-compat patch rebased for LLVM 24. rocmlir-rock green after a four-fix rebase. |
-| 2026-10-09 | composable_kernel failed `disallowedReferences`: two new-in-10.1 conv instances embed the build part's own store path inside `.hip_fatbin` (survives `strip`). Root-caused and scrubbed. rocBLAS postPatch fixed for a path the 10.1 source no longer contains. MIOpen's new `hipconv` subsystem (cdna3/4/5 only) does not compile under clang 24; disabled, MIOpen and migraphx green. **Core library fleet 15/15 green.** Consumer fleet launched 23:21 in two waves; wave A (8 torch-independent consumers) green the same night after a whisper-cpp OpenMP link fix. A finish-time estimate was written down at 23:58 to be scored later. |
-| 2026-10-10 | aotriton 0.12b green 03:33, torch (py3.13 + py3.14, full 16-arch) 11:13, vllm 0.26.0 14:40: **14/14 consumers green at 10.1.0**, 15 h 18 m wall from launch, inside the estimated 12–16 h window on all three milestones. 11-commit retarget series committed with the nixpkgs CI presubmits (fmt, parse, nixpkgs-vet) passing; pushed to PR #6. Evening: the two-pass history was squashed into the 30-commit series on current upstream master that this PR now carries, and `rocprof-trace-decoder` / `hipfort` moved to their 10.1 sources. |
-| 2026-10-11 | Branch renamed to `rocm-10.1`, which closed randomizedcoder/nixpkgs#6; randomizedcoder/nixpkgs#9 opened with the same content. Rebased onto current master and audited derivation by derivation (see Testing). |
-
-**Pass 3: LLVM base `llvmPackages_git` → `llvmPackages_23` (CI fix)**
-
-| Date | What happened |
-|---|---|
-| 2026-10-11 | Fork PR CI red: `rocmPackages` does not evaluate with `allowAliases = false` because `llvmPackages_git` is a testing-only alias whose package-set splice resolves through the alias. Root-caused, the `llvm` module moved to the released `llvmPackages_23` base (ROCm's LLVM 24 source and patch set unchanged), aliases-off evaluation verified for the ROCm set, magma and `pkgsRocm.ollama`. Every ROCm store path re-keyed, so the in-flight consumer rebuild was stopped, the toolchain + clr gate launched on the new base, the branch rebased and force-pushed, and the full set plus consumer fleet (152 derivations) relaunched across `l` + `l2`. CI's eval compare on the new head then showed every aarch64-darwin package rebuilding: the openmp commit set an unconditional (empty) `preConfigure`, which re-keyed `llvmPackages.openmp` on every platform. Made conditional with `lib.optionalAttrs`; openmp 21 is byte-identical to master again on linux and darwin, and the ROCm derivations are unchanged, so the running rebuild is unaffected. |
-| 2026-10-12 | The full-set build reached the packages the earlier passes had not built at 10.1 and found three failures, all fixed and verified with standalone builds: rdc (a patch merged upstream in therock-10.1 applied reversed; dropped), rpp-hip (the new in-tree test could not find `half.hpp`: `HALF::half` was linked PRIVATE although the public header includes it; exported PUBLIC) and rpp-cpu (clang 24 `mm_malloc.h` vs glibc 2.44 `posix_memalign` conflict, root-caused to the `-fopenmp` include path described under Known follow-ups; `-isystem` workaround). |
-| 2026-10-12 → 10-13 | Full-set + consumer fleet on the `llvmPackages_23` base (152 derivations across `l` + `l2`) finished green in three runs: run 1 lost hipBLASLt after its 18 h Tensile phase when a store garbage collection on the remote builder removed one of its inputs mid-build (an operational mistake, not a packaging failure); run 2 rebuilt hipBLASLt in 5.5 h uncontended and everything downstream except py3.13 torch, which lost its output registration to the same class of remote-builder cleanup; run 3 rebuilt that one package. Nothing in the series changed between the runs. gfx1102 and gfx908 hardware smoke re-run with the resulting binaries (numbers under Testing); the gfx908 run waited for a power cycle of the MI100 host, whose card had dropped off the PCIe bus again (a recurring fault on that box, not a build result). |
-| 2026-10-14 | Rebased onto master 721672233996 after `rocmPackages: 7.2.3 -> 7.2.4` (#572764) and `ollama: 0.40.2 -> 0.40.3` merged. All 54 conflicts were the 7.2.4 version/hash lines against this series' 10.1.0 lines, resolved to 10.1.0; upstream's 7.2.4-only rocprofiler-sdk patch files were dropped (that stack is upstreamed in therock-10.1). Every ROCm derivation hash is unchanged from the verified builds; ollama rebuilt at 0.40.3 and smoke-tested on gfx1102. Opened upstream. |
-| 2026-10-14 | `clr`: dropped the distro-style `etc/OpenCL/vendors/amdocl64.icd` and `etc/ld.so.conf.d/10-rocm-opencl.conf` that CLR 10.1 newly installs into `$out` (7.2.3 did not); they collided with the `icd` output when `hardware.amdgpu.opencl.enable` put both outputs into `hardware.graphics.extraPackages` (`buildEnv` conflict at `nixos-rebuild`). Found deploying to the two test hosts. This re-keys every derivation that depends on `clr`: the full-set build, nixpkgs-review and hardware results above were obtained on the pre-fix `clr`, whose outputs differ from the fixed one only by those two files under `$out/etc` (verified by comparing file lists). `clr` itself rebuilt and checked; the full-set rebuild on the fixed `clr` is the next step. |
-
-**Scale, for calibration.** A full uncontended pass of the ROCm library matrix on the 24-thread builder is roughly a day: hipBLASLt ~8 h, composable_kernel ~9 h, rocBLAS ~2.5 h, rocsparse ~3 h, rocsolver ~2 h, MIOpen ~1.5 h, hipSPARSELt ~50 min, the rest minutes each. The consumer fleet on top is another ~15 h with torch and aotriton as the long pole. Because Nix has no intra-derivation resume, a late failure in a Tensile package costs the whole build; that is where most of the 20 calendar days went.
+Validated on a gfx1102 (Radeon Pro W7500): a [gfx906-head, gfx1102-shard]
+join runs a correct rocBLAS SGEMM on the gfx1102 hardware, loading the merged
+gfx1102 Tensile directory from the joined output.
 
 Assisted-by: Claude Code (Claude Opus 4.8, Claude Fable 5.1)
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573885
-base-commit: 43dd9118025263c910f555a0222f32d41017ec8e
+ pkgs/development/rocm-modules/default.nix     |   3 +
+ .../development/rocm-modules/rocblas/base.nix | 212 ++++++++++++
+ .../rocm-modules/rocblas/default.nix          | 311 +++++++-----------
+ 3 files changed, 332 insertions(+), 194 deletions(-)
+ create mode 100644 pkgs/development/rocm-modules/rocblas/base.nix
+
+diff --git a/pkgs/development/rocm-modules/default.nix b/pkgs/development/rocm-modules/default.nix
+index b9617499a66a..d20ca97ae366 100644
+--- a/pkgs/development/rocm-modules/default.nix
++++ b/pkgs/development/rocm-modules/default.nix
+@@ -136,6 +136,9 @@ let
+           ;
+       };
+ 
++      # rocblas_base is the raw per-arch builder; rocblas (default.nix) assembles the
++      # per-arch Tensile shards into one joined output (see rocblas/default.nix).
++      rocblas_base = self.callPackage ./rocblas/base.nix { };
+       rocblas = self.callPackage ./rocblas { };
+ 
+       rocsolver = self.callPackage ./rocsolver { };
+diff --git a/pkgs/development/rocm-modules/rocblas/base.nix b/pkgs/development/rocm-modules/rocblas/base.nix
+new file mode 100644
+index 000000000000..fd9ea3304927
+--- /dev/null
++++ b/pkgs/development/rocm-modules/rocblas/base.nix
+@@ -0,0 +1,212 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  rocmUpdateScript,
++  cmake,
++  rocm-cmake,
++  clr,
++  diffutils,
++  python3,
++  tensile,
++  boost,
++  msgpack-cxx,
++  libxml2,
++  gtest,
++  gfortran,
++  openmp,
++  gitMinimal,
++  amd-blis,
++  zstd,
++  roctracer,
++  hipblas-common,
++  hipblaslt,
++  python3Packages,
++  amdsmi,
++  pkg-config,
++  removeReferencesTo,
++  buildTensile ? true,
++  buildTests ? true,
++  buildBenchmarks ? true,
++  tensileSepArch ? true,
++  tensileLazyLib ? true,
++  withHipBlasLt ? true,
++  gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
++}:
++
++let
++  gpuTargets' = lib.concatStringsSep ";" gpuTargets;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rocblas${clr.gpuArchSuffix}";
++  version = "10.0.0";
++
++  src = fetchFromGitHub {
++    owner = "ROCm";
++    repo = "rocm-libraries";
++    rev = "therock-${lib.versions.majorMinor finalAttrs.version}";
++    sparseCheckout = [
++      "projects/rocblas"
++      "shared"
++    ];
++    hash = "sha256-8LdII9gSFxuBeJwfQgOW+1/M33nbuR6TwcrD4k6W0Oo=";
++  };
++  sourceRoot = "${finalAttrs.src.name}/projects/rocblas";
++
++  outputs = [ "out" ] ++ lib.optional buildBenchmarks "benchmark" ++ lib.optional buildTests "test";
++
++  nativeBuildInputs = [
++    cmake
++    # no ninja, it buffers console output and nix times out long periods of no output
++    rocm-cmake
++    clr
++    gitMinimal
++    pkg-config
++    removeReferencesTo
++  ]
++  ++ lib.optionals buildTensile [
++    tensile
++  ];
++
++  buildInputs = [
++    python3
++    hipblas-common
++    roctracer
++    openmp
++    amd-blis
++  ]
++  ++ lib.optionals withHipBlasLt [
++    hipblaslt
++  ]
++  ++ lib.optionals buildTensile [
++    zstd
++    msgpack-cxx
++    libxml2
++    python3Packages.msgpack
++    python3Packages.zstandard
++  ]
++  ++ lib.optionals (buildTests || buildBenchmarks) [
++    gtest
++    gfortran
++    # therock-10.0 rocBLAS clients switched rocm_smi -> amd_smi
++    # (clients/CMakeLists.txt: find_package(amd_smi CONFIG REQUIRED))
++    amdsmi
++  ]
++  ++ lib.optionals (buildTensile || buildTests || buildBenchmarks) [
++    python3Packages.pyyaml
++  ];
++
++  env.CXXFLAGS = "-fopenmp -I${lib.getDev boost}/include -I${hipblas-common}/include -I${roctracer}/include";
++  # Fails to link tests with undefined symbol: cblas_*
++  env.LDFLAGS =
++    "-Wl,--as-needed -lzstd" + lib.optionalString (buildTests || buildBenchmarks) " -lcblas";
++  env.TENSILE_ROCM_ASSEMBLER_PATH = "${stdenv.cc}/bin/clang++";
++
++  cmakeFlags = [
++    (lib.cmakeFeature "Boost_INCLUDE_DIR" "${lib.getDev boost}/include") # msgpack FindBoost fails to find boost
++    (lib.cmakeFeature "CMAKE_EXECUTE_PROCESS_COMMAND_ECHO" "STDERR")
++    (lib.cmakeFeature "CMAKE_Fortran_COMPILER" "${lib.getBin gfortran}/bin/gfortran")
++    (lib.cmakeFeature "CMAKE_Fortran_COMPILER_AR" "${lib.getBin gfortran}/bin/ar")
++    (lib.cmakeFeature "CMAKE_Fortran_COMPILER_RANLIB" "${lib.getBin gfortran}/bin/ranlib")
++    (lib.cmakeFeature "python" "python3")
++    (lib.cmakeFeature "SUPPORTED_TARGETS" gpuTargets')
++    (lib.cmakeFeature "AMDGPU_TARGETS" gpuTargets')
++    (lib.cmakeFeature "GPU_TARGETS" gpuTargets')
++    (lib.cmakeBool "BUILD_WITH_TENSILE" buildTensile)
++    (lib.cmakeBool "ROCM_SYMLINK_LIBS" false)
++    (lib.cmakeFeature "ROCBLAS_TENSILE_LIBRARY_DIR" "lib/rocblas")
++    (lib.cmakeBool "BUILD_WITH_HIPBLASLT" withHipBlasLt)
++    (lib.cmakeBool "BUILD_CLIENTS_TESTS" buildTests)
++    (lib.cmakeBool "BUILD_CLIENTS_BENCHMARKS" buildBenchmarks)
++    (lib.cmakeBool "BUILD_CLIENTS_SAMPLES" buildBenchmarks)
++    (lib.cmakeBool "BUILD_OFFLOAD_COMPRESS" true)
++    # # Temporarily set variables to work around upstream CMakeLists issue
++    # # Can be removed once https://github.com/ROCm/rocm-cmake/issues/121 is fixed
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++  ]
++  ++ lib.optionals buildTensile [
++    "-DCPACK_SET_DESTDIR=OFF"
++    "-DLINK_BLIS=ON"
++    "-DBLAS_LIBRARY=${amd-blis}/lib/libblis-mt.so"
++    "-DBLIS_INCLUDE_DIR=${amd-blis}/include/blis/"
++    "-DBLA_PREFER_PKGCONFIG=ON"
++    "-DTensile_CODE_OBJECT_VERSION=default"
++    "-DTensile_LOGIC=asm_full"
++    "-DTensile_LIBRARY_FORMAT=msgpack"
++    (lib.cmakeBool "BUILD_WITH_PIP" false)
++    (lib.cmakeBool "Tensile_SEPARATE_ARCHITECTURES" tensileSepArch)
++    (lib.cmakeBool "Tensile_LAZY_LIBRARY_LOADING" tensileLazyLib)
++  ];
++
++  # NOTE(rocm-10): dropped the GZGavinZhao "Extend rocBLAS HIP ISA compatibility"
++  # patch (49f21f3c). It was a workaround for older rocBLAS lacking explicit
++  # gfx906/gfx90c handling — it removed the gfx1011/gfx1012 cases and added a
++  # fuzzy `gfx90*→gfx900` / `gfx103*→gfx1030` fallback. therock-10.0's
++  # library/src/handle.cpp now has explicit Processor::gfx906/gfx90c/... cases
++  # (which take priority over any fuzzy fallback), so with gfx906 kept in
++  # gpuTargets, Tensile builds real gfx906 kernels — strictly better than the
++  # patch's gfx900 fallback.
++  patches = [ ];
++
++  # Pass $NIX_BUILD_CORES to Tensile
++  postPatch = ''
++    substituteInPlace cmake/build-options.cmake \
++      --replace-fail 'Tensile_CPU_THREADS ""' 'Tensile_CPU_THREADS "$ENV{NIX_BUILD_CORES}"'
++  ''
++  # Workaround: libblis detection uses broken absolute paths
++  # TODO: upstream a proper fix
++  + ''
++    substituteInPlace clients/CMakeLists.txt \
++      --replace-fail "if ( NOT WIN32 )" "if(OFF)" \
++      --replace-fail "else() # WIN32" "elseif(OFF)"
++  ''
++  # Fixes sh: line 1: /usr/bin/diff: No such file or directory
++  # /build/source/clients/gtest/../include/testing_logging.hpp:1117: Failure
++  + lib.optionalString buildTests ''
++    substituteInPlace clients/include/testing_logging.hpp \
++      --replace-fail "/usr/bin/diff" "${lib.getExe' diffutils "diff"}"
++  '';
++
++  postInstall =
++    # tensile isn't needed at runtime and pulls in ~400MB of python deps
++    ''
++      remove-references-to -t ${tensile} \
++        "$out/lib/librocblas.so."*
++    ''
++    + lib.optionalString buildBenchmarks ''
++      moveToOutput "bin/*-tune" "$benchmark"
++      moveToOutput "bin/*-bench" "$benchmark"
++      moveToOutput "bin/*example*" "$benchmark"
++      cp "$out/bin/"*.{yaml,txt} "$benchmark/bin"
++    ''
++    + lib.optionalString buildTests ''
++      moveToOutput "bin/*test*" "$test"
++      cp "$out/bin/"*.{yaml,txt} "$test/bin"
++    ''
++    + ''
++      # The rocBLAS library output keeps no bin/ (clients live in $test /
++      # $benchmark). therock-10.0 also drops a bin/rocblas/ CTest scaffolding
++      # dir here alongside the client yaml/txt, so remove the whole bin/ tree
++      # rather than rmdir'ing (which fails on the non-empty directory).
++      rm -rf $out/bin
++    '';
++
++  passthru = {
++    amdgpu_targets = gpuTargets';
++    updateScript = rocmUpdateScript { inherit finalAttrs; };
++  };
++
++  enableParallelBuilding = true;
++  requiredSystemFeatures = [ "big-parallel" ];
++
++  meta = {
++    description = "BLAS implementation for ROCm platform";
++    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocblas";
++    license = lib.licenses.mit;
++    teams = [ lib.teams.rocm ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/development/rocm-modules/rocblas/default.nix b/pkgs/development/rocm-modules/rocblas/default.nix
+index 0e9d0485a2c6..6a562f730710 100644
+--- a/pkgs/development/rocm-modules/rocblas/default.nix
++++ b/pkgs/development/rocm-modules/rocblas/default.nix
+@@ -1,208 +1,131 @@
++# rocBLAS per-arch Tensile shard split (P-A) — F8, SPLIT-OPTIONS.md §8.
++#
++# WHY THIS IS SAFE (verified against therock-10.0 rocm-libraries source + a built
++# gfx906 output, SPLIT-OPTIONS.md §8.7):
++#   rocBLAS builds Tensile with SEPARATE_ARCHITECTURES + LAZY_LIBRARY_LOADING (both on
++#   in base.nix), which emit one SELF-CONTAINED directory per gfx into
++#   `lib/rocblas/library/<gfx>/` — each carrying its own `TensileLibrary_lazy_<gfx>.dat`
++#   index plus that arch's `.co`/`.dat`/`.hsaco` code objects, and nothing else.
++#   In a SHARED build the kernels are NOT linked into librocblas.so: merge_archives.py
++#   runs only for `NOT BUILD_SHARED_LIBS` (library/src/CMakeLists.txt:792). At runtime
++#   the .so opens `library/<arch>/TensileLibrary_lazy_<arch>.dat` by path
++#   (TensileManifest.txt is deliberately excluded; nothing reads a global index).
++#   => a .so built for ONE arch loads any OTHER arch's directory dropped in beside it,
++#      so the join is a plain per-arch-dir MERGE: no relink, no shared-index reconcile.
++#
++# STRUCTURE (mirrors composable_kernel's base.nix + default.nix op-shard, but on the
++# ARCH axis and data-style instead of object-relink):
++#   * `mkTensileShard arch` — base built with GPU_TARGETS=[<gfx>], keeping only
++#     `lib/rocblas/library/<gfx>/`. A code change to one arch rebuilds one shard.
++#   * the join builds librocblas.so + headers + cmake ONCE (for the head arch) and
++#     merges every other arch's shard dir in postInstall.
++#   * P-J invariant: consumers see one `rocblas` attr, identical $out layout, and
++#     `passthru.amdgpu_targets` = the FULL arch list (not just the head).
++#
++# BUILD-VERIFY PENDING (F8 §8.7 measurement-first gate — run on l2 once it is idle):
++#   (a) runtime: confirm a head-arch-built .so lazy-loads a MERGED non-head arch dir on
++#       real hardware (the one assumption the source strongly implies but only a run
++#       proves). Table-driven check in §8.7.
++#   (b) P-J: `nix derivation show` the joined output pre/post split is identical except
++#       the (private) shard inputs; consumer input-drv hashes unchanged.
++#   (c) fixed cost: the head arch's kernels are recompiled every time the join re-runs.
++#       A zero-arch host (.so with NO Tensile compile) would remove it, but needs an
++#       experiment: does TensileCreateLibraryFiles accept an empty ARCHITECTURE, and
++#       does `librocblas.so` link without TENSILE_LIBRARY_TARGET? Draft keeps a head
++#       arch for correctness; optimise after measuring.
++#   (d) shard waste: each shard currently builds the full .so then discards it. A
++#       `makeFlags = [ "TENSILE_LIBRARY_TARGET" ]`-style restriction (cf. CK makeTargets)
++#       would build only the kernels. Left out of the draft (correctness first).
++#   (e) `disallowedReferences` on the shards is the P-J tightening; if a merged code
++#       object turns out to embed a shard store path, drop it (checked in (b)).
+ {
+   lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  rocmUpdateScript,
+-  cmake,
+-  rocm-cmake,
+   clr,
+-  diffutils,
+-  python3,
+-  tensile,
+-  boost,
+-  msgpack-cxx,
+-  libxml2,
+-  gtest,
+-  gfortran,
+-  openmp,
+-  gitMinimal,
+-  amd-blis,
+-  zstd,
+-  roctracer,
+-  hipblas-common,
+-  hipblaslt,
+-  python3Packages,
+-  rocm-smi,
+-  pkg-config,
+-  removeReferencesTo,
+-  buildTensile ? true,
+-  buildTests ? true,
+-  buildBenchmarks ? true,
+-  tensileSepArch ? true,
+-  tensileLazyLib ? true,
+-  withHipBlasLt ? true,
+-  gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
++  rocblas_base,
+ }:
+ 
+ let
+-  gpuTargets' = lib.concatStringsSep ";" gpuTargets;
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "rocblas${clr.gpuArchSuffix}";
+-  version = "7.2.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "ROCm";
+-    repo = "rocm-libraries";
+-    tag = "rocm-${finalAttrs.version}";
+-    sparseCheckout = [
+-      "projects/rocblas"
+-      "shared"
+-    ];
+-    hash = "sha256-wrjcr2ASSF+bk5atjvKfIYSbg+vevo/a2W2ca9Nft/4=";
+-  };
+-  sourceRoot = "${finalAttrs.src.name}/projects/rocblas";
+-
+-  outputs = [ "out" ] ++ lib.optional buildBenchmarks "benchmark" ++ lib.optional buildTests "test";
+-
+-  nativeBuildInputs = [
+-    cmake
+-    # no ninja, it buffers console output and nix times out long periods of no output
+-    rocm-cmake
+-    clr
+-    gitMinimal
+-    pkg-config
+-    removeReferencesTo
+-  ]
+-  ++ lib.optionals buildTensile [
+-    tensile
+-  ];
++  archList = clr.localGpuTargets or clr.gpuTargets;
++  headArch = lib.head archList;
++  tailArchs = lib.drop 1 archList;
+ 
+-  buildInputs = [
+-    python3
+-    hipblas-common
+-    roctracer
+-    openmp
+-    amd-blis
+-  ]
+-  ++ lib.optionals withHipBlasLt [
+-    hipblaslt
+-  ]
+-  ++ lib.optionals buildTensile [
+-    zstd
+-    msgpack-cxx
+-    libxml2
+-    python3Packages.msgpack
+-    python3Packages.zstandard
+-  ]
+-  ++ lib.optionals (buildTests || buildBenchmarks) [
+-    gtest
+-    gfortran
+-    rocm-smi
+-  ]
+-  ++ lib.optionals (buildTensile || buildTests || buildBenchmarks) [
+-    python3Packages.pyyaml
+-  ];
++  # One self-contained per-arch Tensile library shard. Built from the base for a
++  # single gfx; everything but `lib/rocblas/library/<arch>/` is dropped so the shard
++  # is small and holds only the per-arch data the join merges.
++  mkTensileShard =
++    arch:
++    (rocblas_base.override {
++      gpuTargets = [ arch ];
++      buildTests = false;
++      buildBenchmarks = false;
++    }).overrideAttrs
++      (old: {
++        pname = "rocblas-tensile-${arch}";
++        outputs = [ "out" ];
++        doCheck = false;
++        # Keep ONLY the per-arch Tensile library directory.
++        postInstall = (old.postInstall or "") + ''
++          keep="$(mktemp -d)"
++          cp -r "$out/lib/rocblas/library" "$keep/library"
++          rm -rf "$out"/*
++          mkdir -p "$out/lib/rocblas"
++          mv "$keep/library" "$out/lib/rocblas/library"
++          rm -rf "$keep"
++        '';
++      });
+ 
+-  env.CXXFLAGS = "-fopenmp -I${lib.getDev boost}/include -I${hipblas-common}/include -I${roctracer}/include";
+-  # Fails to link tests with undefined symbol: cblas_*
+-  env.LDFLAGS =
+-    "-Wl,--as-needed -lzstd" + lib.optionalString (buildTests || buildBenchmarks) " -lcblas";
+-  env.TENSILE_ROCM_ASSEMBLER_PATH = "${stdenv.cc}/bin/clang++";
++  tensileShards = map mkTensileShard tailArchs;
++in
+ 
+-  cmakeFlags = [
+-    (lib.cmakeFeature "Boost_INCLUDE_DIR" "${lib.getDev boost}/include") # msgpack FindBoost fails to find boost
+-    (lib.cmakeFeature "CMAKE_EXECUTE_PROCESS_COMMAND_ECHO" "STDERR")
+-    (lib.cmakeFeature "CMAKE_Fortran_COMPILER" "${lib.getBin gfortran}/bin/gfortran")
+-    (lib.cmakeFeature "CMAKE_Fortran_COMPILER_AR" "${lib.getBin gfortran}/bin/ar")
+-    (lib.cmakeFeature "CMAKE_Fortran_COMPILER_RANLIB" "${lib.getBin gfortran}/bin/ranlib")
+-    (lib.cmakeFeature "python" "python3")
+-    (lib.cmakeFeature "SUPPORTED_TARGETS" gpuTargets')
+-    (lib.cmakeFeature "AMDGPU_TARGETS" gpuTargets')
+-    (lib.cmakeFeature "GPU_TARGETS" gpuTargets')
+-    (lib.cmakeBool "BUILD_WITH_TENSILE" buildTensile)
+-    (lib.cmakeBool "ROCM_SYMLINK_LIBS" false)
+-    (lib.cmakeFeature "ROCBLAS_TENSILE_LIBRARY_DIR" "lib/rocblas")
+-    (lib.cmakeBool "BUILD_WITH_HIPBLASLT" withHipBlasLt)
+-    (lib.cmakeBool "BUILD_CLIENTS_TESTS" buildTests)
+-    (lib.cmakeBool "BUILD_CLIENTS_BENCHMARKS" buildBenchmarks)
+-    (lib.cmakeBool "BUILD_CLIENTS_SAMPLES" buildBenchmarks)
+-    (lib.cmakeBool "BUILD_OFFLOAD_COMPRESS" true)
+-    # # Temporarily set variables to work around upstream CMakeLists issue
+-    # # Can be removed once https://github.com/ROCm/rocm-cmake/issues/121 is fixed
+-    "-DCMAKE_INSTALL_BINDIR=bin"
+-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
+-  ]
+-  ++ lib.optionals buildTensile [
+-    "-DCPACK_SET_DESTDIR=OFF"
+-    "-DLINK_BLIS=ON"
+-    "-DBLAS_LIBRARY=${amd-blis}/lib/libblis-mt.so"
+-    "-DBLIS_INCLUDE_DIR=${amd-blis}/include/blis/"
+-    "-DBLA_PREFER_PKGCONFIG=ON"
+-    "-DTensile_CODE_OBJECT_VERSION=default"
+-    "-DTensile_LOGIC=asm_full"
+-    "-DTensile_LIBRARY_FORMAT=msgpack"
+-    (lib.cmakeBool "BUILD_WITH_PIP" false)
+-    (lib.cmakeBool "Tensile_SEPARATE_ARCHITECTURES" tensileSepArch)
+-    (lib.cmakeBool "Tensile_LAZY_LIBRARY_LOADING" tensileLazyLib)
+-  ];
++# Single-arch scopes (e.g. rocmPackages.gfx906.*, the primary MI50 dev loop) have no
++# tail archs, so the split is a pure no-op there: return the un-split base build
++# verbatim so its derivation stays BYTE-IDENTICAL to pre-split (no needless rebuild of
++# an already-cached narrowed rocblas, and the strongest possible P-J guarantee for the
++# common dev case). Sharding only takes effect for the multi-arch PR matrix.
++if tailArchs == [ ] then
++  rocblas_base.override { gpuTargets = archList; }
++else
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "Extend-rocBLAS-HIP-ISA-compatibility.patch";
+-      url = "https://github.com/GZGavinZhao/rocm-libraries/commit/49f21f3cfe7eb4b8ac724eef81fa2cae97a3c22e.patch";
+-      hash = "sha256-vAVVpTwt49lGHu2YopR1X68v5LwFOjUYuSC4ucBpFGg=";
+-      relative = "projects/rocblas";
+-    })
+-  ];
++# The public rocBLAS: host .so + headers + cmake built once for the head arch, with
++# every other arch's Tensile library merged in. Identical layout + passthru to the
++# un-split build (P-J).
++(rocblas_base.override {
++  gpuTargets = [ headArch ];
++}).overrideAttrs
++  (old: {
++    pname = "rocblas${clr.gpuArchSuffix}";
+ 
+-  # Pass $NIX_BUILD_CORES to Tensile
+-  postPatch = ''
+-    substituteInPlace cmake/build-options.cmake \
+-      --replace-fail 'Tensile_CPU_THREADS ""' 'Tensile_CPU_THREADS "$ENV{NIX_BUILD_CORES}"'
+-  ''
+-  # Workaround: libblis detection uses broken absolute paths
+-  # TODO: upstream a proper fix
+-  + ''
+-    substituteInPlace clients/CMakeLists.txt \
+-      --replace-fail "if ( NOT WIN32 )" "if(OFF)" \
+-      --replace-fail "else() # WIN32" "elseif(OFF)"
+-  ''
+-  # Fixes sh: line 1: /usr/bin/diff: No such file or directory
+-  # /build/source/clients/gtest/../include/testing_logging.hpp:1117: Failure
+-  + lib.optionalString buildTests ''
+-    substituteInPlace clients/include/testing_logging.hpp \
+-      --replace-fail "/usr/bin/diff" "${lib.getExe' diffutils "diff"}"
+-  '';
++    # Referenced (space-separated store paths) in postInstall; declaring them here
++    # makes them build inputs of the join.
++    tensileShards = tensileShards;
++    disallowedReferences = tensileShards;
+ 
+-  postInstall =
+-    # tensile isn't needed at runtime and pulls in ~400MB of python deps
+-    ''
+-      remove-references-to -t ${tensile} \
+-        "$out/lib/librocblas.so."*
+-    ''
+-    + lib.optionalString buildBenchmarks ''
+-      moveToOutput "bin/*-tune" "$benchmark"
+-      moveToOutput "bin/*-bench" "$benchmark"
+-      moveToOutput "bin/*example*" "$benchmark"
+-      cp "$out/bin/"*.{yaml,txt} "$benchmark/bin"
+-    ''
+-    + lib.optionalString buildTests ''
+-      moveToOutput "bin/*test*" "$test"
+-      cp "$out/bin/"*.{yaml,txt} "$test/bin"
+-    ''
+-    + ''
+-      if [ -d $out/bin ]; then
+-        rm $out/bin/*.{yaml,txt} || true
+-        rmdir $out/bin
+-      fi
++    # After the normal (head-arch) install, merge each tail arch's shard dir so
++    # lib/rocblas/library/ ends up with a self-contained subdir per requested arch.
++    #
++    # Then strip the shard store paths that Tensile bakes into a per-arch code
++    # object's ELF metadata (empirically one `.co` per arch, e.g.
++    # `TensileLibrary_Type_BB_HPA_Contraction_..._gfxNNNN.co`). This reference is
++    # NOT load-bearing — the un-split multi-arch build embeds its own `$out` in the
++    # same spot as a permitted self-reference and runs fine; the GPU code loader
++    # reads the kernel image, never this string. Without the strip the joined output
++    # refers to the private per-arch shards (caught by `disallowedReferences` below),
++    # which would drag every shard into consumers' closures. `remove-references-to`
++    # does an equal-length hash substitution, so the ELF stays byte-aligned and the
++    # kernels are unaffected. base.nix already uses it (for `tensile`), so
++    # `removeReferencesTo` is on PATH here via the inherited nativeBuildInputs.
++    postInstall = (old.postInstall or "") + ''
++      for shard in $tensileShards; do
++        cp -r --no-preserve=mode "$shard/lib/rocblas/library/"* "$out/lib/rocblas/library/"
++      done
++      for shard in $tensileShards; do
++        find "$out/lib/rocblas/library" -type f -exec remove-references-to -t "$shard" {} +
++      done
+     '';
+ 
+-  passthru = {
+-    amdgpu_targets = gpuTargets';
+-    updateScript = rocmUpdateScript { inherit finalAttrs; };
+-  };
+-
+-  enableParallelBuilding = true;
+-  requiredSystemFeatures = [ "big-parallel" ];
+-
+-  meta = {
+-    description = "BLAS implementation for ROCm platform";
+-    homepage = "https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocblas";
+-    license = lib.licenses.mit;
+-    teams = [ lib.teams.rocm ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
++    passthru = (old.passthru or { }) // {
++      # Consumers must see the FULL arch set, not just the head the .so was built for.
++      amdgpu_targets = lib.concatStringsSep ";" archList;
++      tensileShards = tensileShards;
++    };
++  })
