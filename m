@@ -1,33 +1,44 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] beam29Packages.erlang: 29.1.1 -> 29.1.2
-Date: Wed, 14 Oct 2026 20:12:41 +0000
-Message-ID: <574130.patch.1011f7447090@nixpkgs.nixlore.dev>
-In-Reply-To: <574130@nixpkgs.nixlore.dev>
-References: <574130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.23.2 -> 1.24.2
+Date: Wed, 14 Oct 2026 20:13:15 +0000
+Message-ID: <574084.c6177414150@nixpkgs.nixlore.dev>
+In-Reply-To: <574084@nixpkgs.nixlore.dev>
+References: <574084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574130/commits/1011f7447090ffebf7fc68b9ae2f3f4c260b2759
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574084#issuecomment-6177414150
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/erlang/otp/releases/tag/OTP-29.1.2
-(cherry picked from commit 667ed9a139eca8512bd440fffbe23ea8af313b1a)
----
- pkgs/development/interpreters/erlang/29.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/erlang/29.nix b/pkgs/development/interpreters/erlang/29.nix
-index d0f7fcc02848..ef612dc0c165 100644
---- a/pkgs/development/interpreters/erlang/29.nix
-+++ b/pkgs/development/interpreters/erlang/29.nix
-@@ -1,6 +1,6 @@
- genericBuilder:
- 
- genericBuilder {
--  version = "29.1.1";
--  hash = "sha256-k84hE47sKK+eROIb65p2kcV9aHgZPxEg2SWGs2MpneE=";
-+  version = "29.1.2";
-+  hash = "sha256-bu5ynOJ+hq0hmVG8zEeMQ2nM0CuK6jAyh7XpewcoYXY=";
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ab42ff0`](https://github.com/Defelo/nixpkgs-review-gha/commit/ab42ff0aa70bd3610c05555df1a24e5c6036050b))
+
+Command: `nixpkgs-review pr 574084`
+Commit: [`ae6c688bf9d987b67b97dc72acfaa6d88a564fb1`](https://github.com/NixOS/nixpkgs/commit/ae6c688bf9d987b67b97dc72acfaa6d88a564fb1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae6c688bf9d987b67b97dc72acfaa6d88a564fb1..pull/574084/head))
+Merge: [`06f0bab77e952ae41be313bdda25f1dd68698bc4`](https://github.com/NixOS/nixpkgs/commit/06f0bab77e952ae41be313bdda25f1dd68698bc4)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/38612174151/attempts/1
+
+---
+### `x86_64-linux`
+:x: 2 packages failed to build:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-linux`
+:x: 2 packages failed to build:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- zed-editor
