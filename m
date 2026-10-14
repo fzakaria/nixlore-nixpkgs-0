@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-driver: 26.2.4 -> 26.3.5
-Date: Wed, 14 Oct 2026 12:06:35 +0000
-Message-ID: <573616.merged.1791979595@nixpkgs.nixlore.dev>
-In-Reply-To: <573616@nixpkgs.nixlore.dev>
-References: <573616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
+Date: Wed, 14 Oct 2026 12:08:04 +0000
+Message-ID: <573943.c6167972366@nixpkgs.nixlore.dev>
+In-Reply-To: <573943@nixpkgs.nixlore.dev>
+References: <573943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573616
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943#issuecomment-6167972366
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 064effd65bb785236b7188800d3096f3319f6187.
+I noticed the difference is that you're making D-Bus session services in the NixOS config also be found via `XDG_DATA_DIRS`. What benefits does this have? The reason I can think of is to keep consistency with home-manager?
