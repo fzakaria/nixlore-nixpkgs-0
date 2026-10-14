@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psqlodbc: 18.00.0004 -> 18.00.0005
-Date: Wed, 14 Oct 2026 19:20:06 +0000
-Message-ID: <574106.reopened.1792005606@nixpkgs.nixlore.dev>
-In-Reply-To: <574106@nixpkgs.nixlore.dev>
-References: <574106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speakeasy-cli: 1.800.1 -> 1.802.0
+Date: Wed, 14 Oct 2026 19:20:08 +0000
+Message-ID: <574092.r5523415765@nixpkgs.nixlore.dev>
+In-Reply-To: <574092@nixpkgs.nixlore.dev>
+References: <574092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574106
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574092#pullrequestreview-5523415765
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
