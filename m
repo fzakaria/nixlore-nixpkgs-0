@@ -1,27 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] jetbrains.updater: refactor `Ide` & `VersionInfo` methods
-Date: Wed, 14 Oct 2026 20:37:05 +0000
-Message-ID: <573006.rc4275993180@nixpkgs.nixlore.dev>
-In-Reply-To: <573006.rc4275687805@nixpkgs.nixlore.dev>
-References: <573006@nixpkgs.nixlore.dev> <573006.rc4275687805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.updater: cleanup 'ruff' diagnostics
+Date: Wed, 14 Oct 2026 20:49:56 +0000
+Message-ID: <573005.merged.1792010996@nixpkgs.nixlore.dev>
+In-Reply-To: <573005@nixpkgs.nixlore.dev>
+References: <573005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573006#discussion_r4275993180
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573005
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_bin.py b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_bin.py
-> @@ -3,20 +3,16 @@
-> [...]
->  def run_bin_update(ide: Ide, info: VersionInfo, config: UpdaterConfig) -> bool:
->      urls_nix = ""
->      for system, url in info.urls.items():
->          urls_nix += f"""
->          {system} = {{
-> -          url = "{url}";
-> -          hash = "{convert_hash_to_sri(info.download_sha256(system))}";
-> +          url = "{url.url}";
-
-You could do `str(url)`, but I agree it's probably a bit silly then, so I'd say just leave it.
+Merged into master as e08f0883ed131154441cd243dc2a35cae42389ca.
