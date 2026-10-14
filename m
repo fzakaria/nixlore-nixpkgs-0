@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "avlnoir" <avlnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.86 -> 0.0.87
-Date: Wed, 14 Oct 2026 10:10:36 +0000
-Message-ID: <573933.r5516326676@nixpkgs.nixlore.dev>
-In-Reply-To: <573933@nixpkgs.nixlore.dev>
-References: <573933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bashly: 1.4.0 -> 2.0.0
+Date: Wed, 14 Oct 2026 10:11:01 +0000
+Message-ID: <573950.r5516331842@nixpkgs.nixlore.dev>
+In-Reply-To: <573950@nixpkgs.nixlore.dev>
+References: <573950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573933#pullrequestreview-5516326676
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573950#pullrequestreview-5516331842
+X-GitHub-Login: avlnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: avlnoir <avlnoir@users.noreply.github.com>
