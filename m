@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "owainxyz" <owainxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.parsedmarc: 11.0.2 -> 11.0.3
-Date: Wed, 14 Oct 2026 16:46:44 +0000
-Message-ID: <574060.patch.02c30c67827f@nixpkgs.nixlore.dev>
-In-Reply-To: <574060@nixpkgs.nixlore.dev>
-References: <574060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] uncord: init at 0.75b
+Date: Wed, 14 Oct 2026 16:46:51 +0000
+Message-ID: <574061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574060/commits/02c30c67827f8a82b94e88eb9261cace2f7142c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574061
+X-GitHub-Login: owainxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/parsedmarc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds [uncord](https://github.com/epwv/uncord), a Discord client for the terminal with voice and video calls, inline images (sixel and kitty graphics) and screen sharing.
 
-diff --git a/pkgs/development/python-modules/parsedmarc/default.nix b/pkgs/development/python-modules/parsedmarc/default.nix
-index e4b743564bcc..236606a2f85d 100644
---- a/pkgs/development/python-modules/parsedmarc/default.nix
-+++ b/pkgs/development/python-modules/parsedmarc/default.nix
-@@ -38,7 +38,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "parsedmarc";
--  version = "11.0.2";
-+  version = "11.0.3";
-   pyproject = true;
- 
-   outputs = [
-@@ -50,7 +50,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "domainaware";
-     repo = "parsedmarc";
-     tag = finalAttrs.version;
--    hash = "sha256-e7AU09oMV5G56mQXKSYlMVrZ7is5zsa2hmj/770sWig=";
-+    hash = "sha256-fW482BFET4/cSIdeBgRKcaHgQk4HJSOpoKMtnZ9SRtM=";
-   };
- 
-   postPatch = ''
+It needs three Python libraries that aren't in nixpkgs yet, so this also adds:
+
+- `python3Packages.davey`: Discord's DAVE end-to-end encryption, built from source with maturin
+- `python3Packages.discord-protos`: Discord's protobuf definitions
+- `python3Packages.discord-py-self`: Discord user API wrapper. Pinned to a recent master commit because the last release (2.1.0) lacks the voice and DAVE support uncord needs.
+
+uncord has a small C extension that is built and import-checked. ffmpeg, libopus, chafa, PipeWire tools, mpv and wl-clipboard are wired in through the wrapper. gpu-screen-recorder is left to the system (`programs.gpu-screen-recorder`) because it needs its setcap wrapper, so the wrapper appends to PATH instead of prepending.
+
+I'm the upstream author and added myself as maintainer.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (`uncord --help`, `uncord --doctor`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+- [x] Formatted with nixfmt
+- [x] `__structuredAttrs = true` (nixpkgs-vet NPV-166)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574061
+base-commit: 8fde05b4ea4925c76b72b6f493f20ae3a2a90c3b
