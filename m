@@ -1,69 +1,55 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fityk: use Lua 5.5
-Date: Wed, 14 Oct 2026 13:19:07 +0000
-Message-ID: <574005.patch.565a8a7bf6fd@nixpkgs.nixlore.dev>
-In-Reply-To: <574005@nixpkgs.nixlore.dev>
-References: <574005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] unnethack: 6.0.14 -> 6.0.16, use Lua 5.5
+Date: Wed, 14 Oct 2026 13:19:08 +0000
+Message-ID: <574006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574005/commits/565a8a7bf6fde0529cf291cf6abf211ebfc43875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574006
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use Lua 5.5 for fityk's embedded scripting instead of Lua 5.2 with
-compatibility options.
+Update unnethack to 6.0.16 and build it with Lua 5.5. Part of #570322. Upstream doesn't tag releases or publish release notes, so here are the changes: https://github.com/UnNetHack/UnNetHack/compare/c8c1a467bb114fc7cb9967d20ebf389e11e1e7fd...7618459ee32b62004efb492ab7ac1b47c6852a80. Lua 5.5 support (UnNetHack/UnNetHack@082d79a) landed in 6.0.15, so no patch is needed.
 
-fityk 1.3.2's configure only accepts Lua older than 5.5, so apply the
-upstream commit that widens the version check. It can be dropped with
-the next release.
+Built on x86_64-linux and played a new game and a debug-mode quest level in a terminal.
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+6.0.16 can't load 6.0.14 saves or bones files. The first time it starts under the same player name, it deletes the old save and begins a new game, so back up `~/.unnethack/saves` first if you want to finish a game on 6.0.14. Every 6.0.x release except 6.0.15 has dropped save compatibility. The curses interface also defaults to a new status layout; `OPTIONS=classic_status` in `~/.unnethackrc` restores the old one.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+PR description assisted by Claude Code (Claude Opus 5.5).
+
 ---
- pkgs/by-name/fi/fityk/package.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fi/fityk/package.nix b/pkgs/by-name/fi/fityk/package.nix
-index 115f23fedc6a..ff504c6f1145 100644
---- a/pkgs/by-name/fi/fityk/package.nix
-+++ b/pkgs/by-name/fi/fityk/package.nix
-@@ -2,10 +2,11 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   autoreconfHook,
-   wxwidgets_3_2,
-   boost186,
--  lua5_2_compat,
-+  lua5_5,
-   zlib,
-   bzip2,
-   xylib,
-@@ -14,7 +15,7 @@
-   swig,
- }:
- let
--  lua = lua5_2_compat;
-+  lua = lua5_5;
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -28,6 +29,16 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-m2RaZMYT6JGwa3sOUVsBIzCdZetTbiygaInQWoJ4m1o=";
-   };
- 
-+  patches = [
-+    # Accept Lua 5.5 in configure (https://github.com/wojdyr/fityk/pull/64).
-+    # Can be dropped at the next release.
-+    (fetchpatch2 {
-+      name = "fityk-detect-lua-5.5.patch";
-+      url = "https://github.com/wojdyr/fityk/commit/48456231ca58211d7bcde0d2d8ac0c29cae2ab16.patch?full_index=1";
-+      hash = "sha256-QkhNnGRuSP0bGqK7GtHfx2OpkEZoz8YI7M2m4f5N1Pw=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     lua
+GitHub: https://github.com/NixOS/nixpkgs/pull/574006
+base-commit: a84cdd9d8251e65894096c97ec286c98dd1290ed
