@@ -1,34 +1,42 @@
-From: "Yuchen He" <yuchenhe126@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepalived: fix firewall reload on first switch with openFirewall
-Date: Wed, 14 Oct 2026 02:39:45 +0000
-Message-ID: <573850.patch.565737ca2190@nixpkgs.nixlore.dev>
-In-Reply-To: <573850@nixpkgs.nixlore.dev>
-References: <573850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] z-lua: 1.8.25 -> 1.8.26
+Date: Wed, 14 Oct 2026 02:41:57 +0000
+Message-ID: <573695.c6159691858@nixpkgs.nixlore.dev>
+In-Reply-To: <573695@nixpkgs.nixlore.dev>
+References: <573695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573850/commits/565737ca2190fd3153355c234dcf2ec6555c1446
-X-GitHub-Login: Lilacious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573695#issuecomment-6159691858
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Yuchen He <yuchenhe126@gmail.com>
----
- nixos/modules/services/networking/keepalived/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/networking/keepalived/default.nix b/nixos/modules/services/networking/keepalived/default.nix
-index 6c4a44ca6c72..ad868b4d05c5 100644
---- a/nixos/modules/services/networking/keepalived/default.nix
-+++ b/nixos/modules/services/networking/keepalived/default.nix
-@@ -342,8 +342,8 @@ in
-           '';
- 
-           extraStopCommands = ''
--            ip46tables -D nixos-fw -p vrrp -m comment --comment "services.keepalived.openFirewall" -j ACCEPT
--            ip46tables -D nixos-fw -p ah -m comment --comment "services.keepalived.openFirewall" -j ACCEPT
-+            ip46tables -D nixos-fw -p vrrp -m comment --comment "services.keepalived.openFirewall" -j ACCEPT 2>/dev/null || true
-+            ip46tables -D nixos-fw -p ah -m comment --comment "services.keepalived.openFirewall" -j ACCEPT 2>/dev/null || true
-           '';
-         }
-     );
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8d5c5bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/8d5c5bd327a182770c4c97f91d7e5c36455803d4))
+
+Command: `nixpkgs-review pr 573695`
+Commit: [`5de99e1276fff0cfab1c902e9127983febf8a294`](https://github.com/NixOS/nixpkgs/commit/5de99e1276fff0cfab1c902e9127983febf8a294) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5de99e1276fff0cfab1c902e9127983febf8a294..pull/573695/head))
+Merge: [`b2a5e82559369031c52e31a429e435432ae18e5c`](https://github.com/NixOS/nixpkgs/commit/b2a5e82559369031c52e31a429e435432ae18e5c)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/38502032070/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- z-lua
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- z-lua
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- z-lua
