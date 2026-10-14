@@ -1,38 +1,51 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.cuda_nvcc: link nvvm/lib64 to lib before CUDA 13
-Date: Wed, 14 Oct 2026 19:47:41 +0000
-Message-ID: <574119.patch.ed41ca093a76@nixpkgs.nixlore.dev>
-In-Reply-To: <574119@nixpkgs.nixlore.dev>
-References: <574119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.concurrent-log-handler: 0.9.29 -> 0.9.30
+Date: Wed, 14 Oct 2026 19:48:18 +0000
+Message-ID: <574120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574119/commits/ed41ca093a7649fc7bee370e51f53f89d17b1864
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574120
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvlink loads ../nvvm/lib64/libnvvm.so for device link-time
-optimization, but before CUDA 13 we renamed nvvm/lib64 to lib, so
-linking with -dlto failed with "nvlink fatal : elfLink linker library
-load error". From CUDA 13, NVVM comes from libnvvm, which provides the
-link already.
+Diff: https://github.com/Preston-Landers/concurrent-log-handler/compare/0.9.29...0.9.30
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Changelog: https://github.com/Preston-Landers/concurrent-log-handler/blob/0.9.30/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/cuda-modules/packages/cuda_nvcc.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
-index a29f76a9500d..8791f2b11717 100644
---- a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
-+++ b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
-@@ -96,6 +96,8 @@ buildRedist (finalAttrs: {
-         nixLog "moving $PWD/nvvm to ''${!outputBin:?} and renaming lib64 to lib"
-         moveToOutput "nvvm" "''${!outputBin:?}"
-         mv --verbose --no-clobber "${newNvvmDir}/lib64" "${newNvvmDir}/lib"
-+        # nvlink loads ../nvvm/lib64/libnvvm.so for device link-time optimization (-dlto).
-+        ln -sv lib "${newNvvmDir}/lib64"
-       ''
-       # NVVM is unpacked and made top-level; we cannot make a symlink to it because build systems (like CMake)
-       # may take the target and do relative path operations to it.
+GitHub: https://github.com/NixOS/nixpkgs/pull/574120
+base-commit: 6869777b5ce11cc46d23829a3e0874128c75aa63
