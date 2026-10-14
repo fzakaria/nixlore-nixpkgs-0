@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.checkdmarc: 6.0.3 -> 6.0.4
-Date: Wed, 14 Oct 2026 22:56:17 +0000
-Message-ID: <574185.patch.f5d59c81c5a4@nixpkgs.nixlore.dev>
-In-Reply-To: <574185@nixpkgs.nixlore.dev>
-References: <574185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.turbohtml: 1.13.1 -> 1.15.1
+Date: Wed, 14 Oct 2026 22:57:47 +0000
+Message-ID: <574158.merged.1792018667@nixpkgs.nixlore.dev>
+In-Reply-To: <574158@nixpkgs.nixlore.dev>
+References: <574158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574185/commits/f5d59c81c5a47df01d08362b5f9de1c002b75c06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574158
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/checkdmarc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/checkdmarc/default.nix b/pkgs/development/python-modules/checkdmarc/default.nix
-index 3549016ba893..524f926c6efa 100644
---- a/pkgs/development/python-modules/checkdmarc/default.nix
-+++ b/pkgs/development/python-modules/checkdmarc/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "checkdmarc";
--  version = "6.0.3";
-+  version = "6.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "domainaware";
-     repo = "checkdmarc";
-     tag = finalAttrs.version;
--    hash = "sha256-K+0dgpJRtfsrXdyjL84TOv/Bju0nXK4jenAdbjx9D8s=";
-+    hash = "sha256-14+B2LgOmAlkHG/Ioxyh/CibuYPomc5GuB0TBqi6emI=";
-   };
- 
-   pythonRelaxDeps = [
+Merged into master as da649a509a89b29c93c2b658416208a1a8183fe0.
