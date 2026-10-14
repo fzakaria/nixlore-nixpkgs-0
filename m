@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torch: fix MPISupport detection; add rdma-core to the runpath
-Date: Wed, 14 Oct 2026 14:22:00 +0000
-Message-ID: <573245.merged.1791987720@nixpkgs.nixlore.dev>
-In-Reply-To: <573245@nixpkgs.nixlore.dev>
-References: <573245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.blockbuster: 1.5.26 -> 1.5.29
+Date: Wed, 14 Oct 2026 14:22:29 +0000
+Message-ID: <573356.merged.1791987749@nixpkgs.nixlore.dev>
+In-Reply-To: <573356@nixpkgs.nixlore.dev>
+References: <573356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573245
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573356
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bc80d64a267291f0225ac21f07f63fb5d66f468.
+Merged into staging as 2ccc8af99d9ca70b974945ca8e0eb42d569778bd.
