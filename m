@@ -1,44 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "baodrate" <baodrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shipwright: 9.2.3 -> 9.3.0, fix darwin
-Date: Wed, 14 Oct 2026 09:59:17 +0000
-Message-ID: <571564.c6165769362@nixpkgs.nixlore.dev>
-In-Reply-To: <571564@nixpkgs.nixlore.dev>
-References: <571564@nixpkgs.nixlore.dev>
+Subject: Re: nixos/polkit: service restarts unnecessarily
+Date: Wed, 14 Oct 2026 11:18:22 +0000
+Message-ID: <571880.c6167132728@nixpkgs.nixlore.dev>
+In-Reply-To: <571880@nixpkgs.nixlore.dev>
+References: <571880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571564#issuecomment-6165769362
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571880#issuecomment-6167132728
+X-GitHub-Login: baodrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@zimward I think I described the issue poorly! (I've updated the original issue text a bit to make it more clear)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+I understand the reason for the need to have polkit reload based on `/run/current-system/sw`. What I'm saying is that it should be a systemd *Reload* (i.e. a `SIGHUP`) rather than a *Restart*. Support for this was added to polkit relatively recently, which explains why it was a restart to begin with[^1]
 
-Command: `nixpkgs-review pr 571564`
-Commit: [`7217925b86068aafa7f6290438ab9e33c8736b60`](https://github.com/NixOS/nixpkgs/commit/7217925b86068aafa7f6290438ab9e33c8736b60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7217925b86068aafa7f6290438ab9e33c8736b60..pull/571564/head))
-Merge: [`7bdae9a56e855ce71f9035033c6084131af98ef3`](https://github.com/NixOS/nixpkgs/commit/7bdae9a56e855ce71f9035033c6084131af98ef3)
-
-Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/38541649708/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shipwright
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shipwright
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- shipwright
+[^1]: unless I'm missing some nuance in why it kept the restart trigger instead of moving it to the reload triggers
