@@ -1,56 +1,49 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] vimPlugins.cosh: patch up unescaped pipes
-Date: Thu, 15 Oct 2026 06:16:07 +0000
-Message-ID: <574272.patch.d1e146797612@nixpkgs.nixlore.dev>
-In-Reply-To: <574272@nixpkgs.nixlore.dev>
-References: <574272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phira-unwrapped: 0.8.0 -> 0.8.2
+Date: Thu, 15 Oct 2026 06:16:10 +0000
+Message-ID: <574273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574272/commits/d1e146797612897413584dccabd86be95125e452
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574273
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Email sent with patch. There are other Vim issues, but they don’t cause
-a crash.
----
- .../vim/plugins/non-generated/cosh/default.nix      |  4 ++++
- .../non-generated/cosh/vim-escape-pipes.diff        | 13 +++++++++++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/cosh/vim-escape-pipes.diff
+Assisted-by: codex / gpt-6.1-sol
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cosh/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/cosh/default.nix
-index ab3a5b3cdc6e..4d78f32b7a76 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/cosh/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/cosh/default.nix
-@@ -9,6 +9,10 @@ vimUtils.buildVimPlugin {
-   pname = "cosh";
-   inherit (cosh) version;
-   src = "${cosh.src}/vim";
-+  patches = [
-+    # Unescaped pipes, `|`, crashes. Patch emailed.
-+    ./vim-escape-pipes.diff
-+  ];
-   # Upstream *only* ships syntax/cosh.vim, so providing a minimal ftdetect.
-   # Chill is the default detection for *.ch which causes a conflict. If
-   # installing the Vim plugin, force cosh by default. Opt out of detection with
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cosh/vim-escape-pipes.diff b/pkgs/applications/editors/vim/plugins/non-generated/cosh/vim-escape-pipes.diff
-new file mode 100644
-index 000000000000..6b67d1702f6f
---- /dev/null
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/cosh/vim-escape-pipes.diff
-@@ -0,0 +1,13 @@
-+--- a/syntax/cosh.vim
-++++ b/syntax/cosh.vim
-+@@ -211,8 +211,8 @@
-+ syn keyword coshOperators values;
-+ syn keyword coshOperators write;
-+ syn keyword coshOperators writeline;
-+-syn keyword coshOperators |;
-+-syn keyword coshOperators ||;
-++syn keyword coshOperators \|;
-++syn keyword coshOperators \|\|;
-+ 
-+ syn keyword coshOperators var;
-+ syn keyword coshOperators var!;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574273
+base-commit: 049b3c588db0def0eb41acae8c9839e5a81f7d84
