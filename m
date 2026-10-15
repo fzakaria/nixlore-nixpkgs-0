@@ -1,27 +1,15 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factor-lang: 0.101 -> 0.102; Switch to pcre2; mark old versions for removal
-Date: Thu, 15 Oct 2026 10:52:21 +0000
-Message-ID: <573955.rc4282063856@nixpkgs.nixlore.dev>
-In-Reply-To: <573955.rc4278633480@nixpkgs.nixlore.dev>
-References: <573955@nixpkgs.nixlore.dev> <573955.rc4278633480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baresip: 4.11.0 -> 4.12.0
+Date: Thu, 15 Oct 2026 11:08:44 +0000
+Message-ID: <573996.merged.1792062524@nixpkgs.nixlore.dev>
+In-Reply-To: <573996@nixpkgs.nixlore.dev>
+References: <573996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573955#discussion_r4282063856
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573996
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/factor-lang/wrapper.nix b/pkgs/development/compilers/factor-lang/wrapper.nix
-> @@ -13,18 +13,20 @@
-> [...]
->    glib,
-> -  gtk2-x11,
-> -  gtkglext,
-> +  gtk2-x11, # to be retired with <= 0.101
-> +  gtkglext, # to be retired with <= 0.101
->    libGL,
->    libGLU,
-> +  gtk4,
-
-See https://ryantm.github.io/nixpkgs/using/platform-support/
+Merged into master as 82bec6f0e64a8981de50ec52516e47ab89ee8cf1.
