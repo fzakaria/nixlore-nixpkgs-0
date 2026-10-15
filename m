@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add pulsarr
-Date: Thu, 15 Oct 2026 19:19:46 +0000
-Message-ID: <574409.c6200367748@nixpkgs.nixlore.dev>
-In-Reply-To: <574409@nixpkgs.nixlore.dev>
-References: <574409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.74.0 -> 0.76.0
+Date: Thu, 15 Oct 2026 19:22:54 +0000
+Message-ID: <574259.merged.1792092174@nixpkgs.nixlore.dev>
+In-Reply-To: <574259@nixpkgs.nixlore.dev>
+References: <574259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574409#issuecomment-6200367748
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574259
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We prefer to do a from-source build when possible -- is there any particular blocker to that here?
+Merged into master as 4169dd4e0d0a1b8637d3c8c33c01adc6b04758c0.
