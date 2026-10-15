@@ -1,10 +1,12 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "81reap" <prayag.bhakar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mysql97: init at 9.7.2
-Date: Thu, 15 Oct 2026 04:53:32 +0000
-Message-ID: <574249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysql97: init at 9.7.2
+Date: Thu, 15 Oct 2026 04:53:33 +0000
+Message-ID: <574249.patch.55f87c8fd0e4@nixpkgs.nixlore.dev>
+In-Reply-To: <574249@nixpkgs.nixlore.dev>
+References: <574249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574249/commits/55f87c8fd0e41162c3354db7f02a18c606e47c1e
 X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,95 +18,232 @@ https://dev.mysql.com/doc/relnotes/mysql/9.7/en/news-9-7-0.html
 https://dev.mysql.com/doc/relnotes/mysql/9.7/en/news-9-7-2.html
 
 Assisted-by: Claude-Code
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-```bash
-> nix-build -A mysql97 -A mysql97.client
-/nix/store/04glkn94svi0fzxggkzc7lif079xf425-mysql-9.7.2
-/nix/store/3qs3yz9lfczkhgq8k1108j20jwd93mhv-mysql-client-9.7.2
-```
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-```bash
-> D=$(mktemp -d); ./result/bin/mysqld --no-defaults --initialize-insecure --datadir=$D/data
-./result/bin/mysqld --no-defaults --datadir=$D/data --socket=$D/s.sock --port=33097 --bind-address=127.0.0.1 --mysqlx=OFF &
-sleep 5
-./result-2/bin/mysql -uroot -h127.0.0.1 -P33097 -e "SELECT VERSION(); CREATE DATABASE t; CREATE TABLE t.x(i INT PRIMARY KEY); INSERT INTO t.x VALUES (42); SELECT * FROM t.x;"
-./result-2/bin/mysqldump -uroot -h127.0.0.1 -P33097 t | grep -c INSERT
-./result-2/bin/mysqladmin -uroot -h127.0.0.1 -P33097 shutdown; wait; rm -rf $D
-
-[...]
-
-2026-10-15T05:30:58.530593Z 0 [System] [MY-010931] [Server] /nix/store/04glkn94svi0fzxggkzc7lif079xf425-mysql-9.7.2/bin/mysqld: ready for connections. Version: '9.7.2'  socket: '/var/folders/r3/rwty102129n28cxxk2h7xpkh0000gn/T/tmp.IpTt5HHPSa/s.sock'  port: 33097  Source distribution.
-+-----------+
-| VERSION() |
-+-----------+
-| 9.7.2     |
-+-----------+
-+----+
-| i  |
-+----+
-| 42 |
-+----+
-
-[...]
-
-2026-10-15T05:31:03.468231Z 0 [System] [MY-015016] [Server] MySQL Server - end.
-[1]  + done       ./result/bin/mysqld --no-defaults --datadir=$D/data --socket=$D/s.sock 
-```
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-```bash
-> nix run nixpkgs#nixpkgs-review -- pr 574249
-
-================================================================================
-PR #574249: mysql97: init at 9.7.2
-================================================================================
-Author: 81reap
-Branch: 81reap:mysql-9.7.lts -> NixOS:master
-State: open
-Status: Draft
-
-[...]
-
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/574249
---------- Report for 'aarch64-darwin' ---------
-1 package built:
-mysql97
-
-Logs can be found under:
-/Users/praybh/.cache/nixpkgs-review/pr-574249/logs
-
-$ /nix/store/nz903c5c4kdlr0ccvyyllwhbsh1pg83b-nix-2.34.8+1/bin/nix-shell --argstr local-system aarch64-darwin --argstr nixpkgs-path /Users/praybh/.cache/nixpkgs-review/pr-574249/nixpkgs --argstr nixpkgs-config-path /tmp/tmp91f_m3ia.nix --argstr attrs-path /Users/praybh/.cache/nixpkgs-review/pr-574249/attrs.nix --nix-path 'nixpkgs=/Users/praybh/.cache/nixpkgs-review/pr-574249/nixpkgs nixpkgs-overlays=/tmp/tmpe6342l4p' /nix/store/5h0bwa0l30w3a1wk4lgyxn86z1d5vh7n-nixpkgs-review-3.9.0/lib/python3.13/site-packages/nixpkgs_review/nix/review-shell.nix
-```
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574249
-base-commit: a9acf16a38966404a3d11b2de5d5aecc677adf3a
+ nixos/tests/mysql/common.nix                  |   2 +-
+ .../my/mysql97/no-force-outline-atomics.patch |  24 +++
+ pkgs/by-name/my/mysql97/package.nix           | 172 ++++++++++++++++++
+ 3 files changed, 197 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/my/mysql97/no-force-outline-atomics.patch
+ create mode 100644 pkgs/by-name/my/mysql97/package.nix
+
+diff --git a/nixos/tests/mysql/common.nix b/nixos/tests/mysql/common.nix
+index 37500edc61d8..0ab7fe7cb5fe 100644
+--- a/nixos/tests/mysql/common.nix
++++ b/nixos/tests/mysql/common.nix
+@@ -4,7 +4,7 @@
+     import ../../../pkgs/servers/sql/mariadb pkgs
+   );
+   mysqlPackages = {
+-    inherit (pkgs) mysql84;
++    inherit (pkgs) mysql84 mysql97;
+   };
+   perconaPackages = {
+     inherit (pkgs) percona-server_8_4;
+diff --git a/pkgs/by-name/my/mysql97/no-force-outline-atomics.patch b/pkgs/by-name/my/mysql97/no-force-outline-atomics.patch
+new file mode 100644
+index 000000000000..a716a4f7f481
+--- /dev/null
++++ b/pkgs/by-name/my/mysql97/no-force-outline-atomics.patch
+@@ -0,0 +1,24 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 727d66011f9..acae1aada57 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -1338,19 +1338,6 @@ IF(UNIX AND MY_COMPILER_IS_GNU_OR_CLANG
++   ENDIF()
++ ENDIF()
++ 
++-# For aarch64 some sub-architectures support LSE atomics and some don't. Thus,
++-# compiling for the common denominator (-march=armv8-a) means LSE is not used.
++-# The -moutline-atomics switch enables run-time detection of LSE support.
++-# There are compilers (gcc 9.3.1 for example) which support this switch, but
++-# do not enable it by default, even though it seems to help. So, we force it.
++-IF(CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64")
++-  MY_CHECK_CXX_COMPILER_FLAG( "-moutline-atomics" HAVE_OUTLINE_ATOMICS)
++-  IF(HAVE_OUTLINE_ATOMICS)
++-    STRING_APPEND(CMAKE_C_FLAGS   " -moutline-atomics")
++-    STRING_APPEND(CMAKE_CXX_FLAGS " -moutline-atomics")
++-  ENDIF()
++-ENDIF()
++-
++ IF(LINUX)
++   OPTION(LINK_RANDOMIZE "Randomize the order of all symbols in the binary" OFF)
++   SET(LINK_RANDOMIZE_SEED "mysql"
+diff --git a/pkgs/by-name/my/mysql97/package.nix b/pkgs/by-name/my/mysql97/package.nix
+new file mode 100644
+index 000000000000..58c17dca2f55
+--- /dev/null
++++ b/pkgs/by-name/my/mysql97/package.nix
+@@ -0,0 +1,172 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  bison,
++  cmake,
++  pkg-config,
++  icu,
++  libedit,
++  libevent,
++  lz4,
++  ncurses,
++  openssl,
++  protobuf_21,
++  re2,
++  readline,
++  zlib,
++  zstd,
++  libfido2,
++  cctools,
++  darwin,
++  numactl,
++  libtirpc,
++  rpcsvc-proto,
++  curl,
++  nixosTests,
++}:
++
++let
++  common = finalAttrs: {
++
++    version = "9.7.2";
++
++    strictDeps = true;
++    __structuredAttrs = true;
++
++    src = fetchurl {
++      url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor finalAttrs.version}/mysql-${finalAttrs.version}.tar.gz";
++      hash = "sha256-5aZ2x8tzc43G6jPbIJOAbr1RK2KaE5uJf8q2j82BqqQ=";
++    };
++
++    patches = [
++      ./no-force-outline-atomics.patch # Do not force compilers to turn on -moutline-atomics switch
++    ];
++
++    ## NOTE: MySQL upstream frequently twiddles the invocations of libtool. When updating, you might proactively grep for libtool references.
++    postPatch = ''
++      substituteInPlace cmake/libutils.cmake --replace /usr/bin/libtool libtool
++      substituteInPlace cmake/os/Darwin.cmake --replace /usr/bin/libtool libtool
++    '';
++    nativeBuildInputs = [
++      bison
++      cmake
++      pkg-config
++      protobuf_21
++    ]
++    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ rpcsvc-proto ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      cctools
++      darwin.developer_cmds
++      darwin.DarwinTools
++    ];
++
++    buildInputs = [
++      (curl.override { inherit openssl; })
++      icu
++      libedit
++      libevent
++      lz4
++      ncurses
++      openssl
++      protobuf_21
++      re2
++      readline
++      zlib
++      zstd
++      libfido2
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      numactl
++      libtirpc
++    ];
++
++    outputs = [
++      "out"
++      "static"
++      "man"
++    ];
++
++    cmakeFlags = [
++      "-DFORCE_UNSUPPORTED_COMPILER=1" # To configure on Darwin.
++      "-DWITH_ROUTER=OFF" # It may be packaged separately.
++      "-DWITH_SYSTEM_LIBS=ON"
++      "-DWITH_UNIT_TESTS=OFF"
++      "-DMYSQL_UNIX_ADDR=/run/mysqld/mysqld.sock"
++      "-DMYSQL_DATADIR=/var/lib/mysql"
++      "-DINSTALL_INFODIR=share/mysql/docs"
++      "-DINSTALL_MANDIR=share/man"
++      "-DINSTALL_PLUGINDIR=lib/mysql/plugin"
++      "-DINSTALL_INCLUDEDIR=include/mysql"
++      "-DINSTALL_DOCREADMEDIR=share/mysql"
++      "-DINSTALL_SUPPORTFILESDIR=share/mysql"
++      "-DINSTALL_MYSQLSHAREDIR=share/mysql"
++      "-DINSTALL_MYSQLTESTDIR="
++      "-DINSTALL_DOCDIR=share/mysql/docs"
++      "-DINSTALL_SHAREDIR=share/mysql"
++    ];
++
++    postInstall = ''
++      moveToOutput "lib/*.a" $static
++      so=${stdenv.hostPlatform.extensions.sharedLibrary}
++      ln -s libmysqlclient$so $out/lib/libmysqlclient_r$so
++    '';
++
++    passthru = {
++      mysqlVersion = lib.versions.majorMinor finalAttrs.version;
++      tests.mysql =
++        nixosTests.mysql."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
++    };
++
++    meta = {
++      homepage = "https://www.mysql.com/";
++      description = "World's most popular open source database";
++      license = lib.licenses.gpl2;
++      maintainers = with lib.maintainers; [ _81reap ];
++      platforms = lib.platforms.unix;
++    };
++  };
++  client = stdenv.mkDerivation (
++    finalAttrs:
++    let
++      common' = common finalAttrs;
++    in
++    common'
++    // {
++      pname = "mysql-client";
++
++      cmakeFlags = common'.cmakeFlags ++ [
++        "-DWITHOUT_SERVER=ON"
++        "-DINSTALL_MYSQLSHAREDIR=share/mysql-client"
++      ];
++      meta = common'.meta // {
++        mainProgram = "mysql";
++      };
++    }
++  );
++in
++
++stdenv.mkDerivation (
++  finalAttrs:
++  let
++    common' = common finalAttrs;
++  in
++  common'
++  // {
++    pname = "mysql";
++
++    meta = common'.meta // {
++      mainProgram = "mysqld";
++    };
++
++    passthru = lib.recursiveUpdate common'.passthru {
++      inherit client;
++      connector-c = client;
++      server = finalAttrs.finalPackage;
++      tests.mysql-secure-root-by-default =
++        nixosTests.mysql-secure-root.secure-by-default."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
++      tests.mysql-root-can-be-kept-insecure =
++        nixosTests.mysql-secure-root.can-be-insecure."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
++    };
++  }
++)
