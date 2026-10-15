@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musescore-evolution: 3.7.0-unstable-2026-10-02 -> 3.7.0-unstable-2026-10-12
-Date: Thu, 15 Oct 2026 18:37:27 +0000
-Message-ID: <574552.patch.c4a7a69f504d@nixpkgs.nixlore.dev>
-In-Reply-To: <574552@nixpkgs.nixlore.dev>
-References: <574552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] julia_113{,-bin}: 1.13.1 -> 1.13.2
+Date: Thu, 15 Oct 2026 18:40:04 +0000
+Message-ID: <574553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574552/commits/c4a7a69f504d7563238707d7b25f05e0cde8a614
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574553
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/musescore-evolution/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/mu/musescore-evolution/package.nix b/pkgs/by-name/mu/musescore-evolution/package.nix
-index 65bf35979868..3bc40365f60b 100644
---- a/pkgs/by-name/mu/musescore-evolution/package.nix
-+++ b/pkgs/by-name/mu/musescore-evolution/package.nix
-@@ -28,13 +28,13 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "musescore-evolution";
--  version = "3.7.0-unstable-2026-10-02";
-+  version = "3.7.0-unstable-2026-10-12";
- 
-   src = fetchFromGitHub {
-     owner = "Jojo-Schmitz";
-     repo = "MuseScore";
--    rev = "f2a80b9f59dd396698b3b507a19a56bfb8791af2";
--    hash = "sha256-RD+XNTp1O8OfHk4utkPHs1AlsM7Vux1rtt7XzWfZ8K4=";
-+    rev = "c20282782c1ff3d8809a0d42c4664f312eec136d";
-+    hash = "sha256-k+OULHqb8GLH3QmlQpLfK08MOewExIzAKoS73J2o+60=";
-   };
- 
-   patches = [
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574553
+base-commit: 85815bc2e563d56ffddf03a472505259f0d94ec3
