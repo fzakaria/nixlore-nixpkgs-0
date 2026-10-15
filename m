@@ -1,22 +1,27 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems: add accelerators
-Date: Thu, 15 Oct 2026 19:24:06 +0000
-Message-ID: <573890.c6200446724@nixpkgs.nixlore.dev>
-In-Reply-To: <573890@nixpkgs.nixlore.dev>
-References: <573890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unnethack: 6.0.14 -> 6.0.16, use Lua 5.5
+Date: Thu, 15 Oct 2026 19:26:15 +0000
+Message-ID: <574006.c6200486188@nixpkgs.nixlore.dev>
+In-Reply-To: <574006@nixpkgs.nixlore.dev>
+References: <574006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573890#issuecomment-6200446724
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574006#issuecomment-6200486188
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I do like the idea of renaming it to "accelerator" since that can apply to things like Tenstorrent's or Ainekk0's hardware.
+## `nixpkgs-review` result
 
-Do you think we should make a nested hierarchy or a flat hierarchy for this?
-Ex. `hostPlatform.accelerator.hasCuda` vs `hostPlatform.accelerator.gpu.hasCuda` and `hostPlatform.accelerator.npu.hasXYZ`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> toolchains are good to package but FPGA flows themselves shouldn't be in Nixpkgs.
+Command: `nixpkgs-review pr 574006`
+Commit: `ab96c85e2d6271aebba788dcff13c9f7b265b1e6`
 
-I think both `targetPlatform` and `hostPlatform` use the same configuration, so it might still make sense to encode that information here.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unnethack
