@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-telegram-bot: fix license
-Date: Thu, 15 Oct 2026 19:43:37 +0000
-Message-ID: <573978.merged.1792093417@nixpkgs.nixlore.dev>
-In-Reply-To: <573978@nixpkgs.nixlore.dev>
-References: <573978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] x1ctl: init at 0.3.0; nixos/x1ctl: init
+Date: Thu, 15 Oct 2026 20:00:54 +0000
+Message-ID: <573971.c6201115782@nixpkgs.nixlore.dev>
+In-Reply-To: <573971@nixpkgs.nixlore.dev>
+References: <573971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573978
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573971#issuecomment-6201115782
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3557cdb6b9bdc137f55f4c546bc1c235c55510fa.
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
+
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
