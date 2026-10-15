@@ -1,48 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytenable: 26.8.1 -> 26.10.1
-Date: Thu, 15 Oct 2026 07:29:51 +0000
-Message-ID: <574320.patch.4d8c651f768f@nixpkgs.nixlore.dev>
-In-Reply-To: <574320@nixpkgs.nixlore.dev>
-References: <574320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multitail: 7.1.5 -> 7.1.6
+Date: Thu, 15 Oct 2026 07:30:03 +0000
+Message-ID: <574314.c6186902126@nixpkgs.nixlore.dev>
+In-Reply-To: <574314@nixpkgs.nixlore.dev>
+References: <574314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574320/commits/4d8c651f768f5e3456829cf36971bff7cca27006
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574314#issuecomment-6186902126
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tenable/pyTenable/releases/tag/v26.10.1
----
- pkgs/development/python-modules/pytenable/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
-index 6a43e922c8af..064c7a9ebb28 100644
---- a/pkgs/development/python-modules/pytenable/default.nix
-+++ b/pkgs/development/python-modules/pytenable/default.nix
-@@ -29,22 +29,16 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pytenable";
--  version = "26.8.1";
-+  version = "26.10.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tenable";
-     repo = "pyTenable";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KRZbrJgIxdNAnlmP7Ww/JasoDJqJZkBkd0qXm9gfXp4=";
-+    hash = "sha256-tomPmKljJiZ1Zop4HOXS1zCYBApGlNI6U4rdk6L/Plg=";
-   };
- 
--  postPatch = ''
--    # pytest 9 rejects marks on fixtures, where they never had any effect
--    substituteInPlace tests/sc/conftest.py \
--      --replace-fail "@pytest.mark.filterwarnings('ignore::DeprecationWarning')" ""
--  '';
--
-   build-system = [ setuptools ];
- 
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
