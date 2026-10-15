@@ -1,54 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sourcegit: 2026.21 -> 2026.25
-Date: Thu, 15 Oct 2026 04:29:28 +0000
-Message-ID: <574243.patch.2c30920e8f8d@nixpkgs.nixlore.dev>
-In-Reply-To: <574243@nixpkgs.nixlore.dev>
-References: <574243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.12.0 -> 0.12.2
+Date: Thu, 15 Oct 2026 04:31:01 +0000
+Message-ID: <574211.c6184450465@nixpkgs.nixlore.dev>
+In-Reply-To: <574211@nixpkgs.nixlore.dev>
+References: <574211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574243/commits/2c30920e8f8dde644cf136c5cce7fcd075b5f016
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574211#issuecomment-6184450465
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sourcegit/deps.json   | 4 ++--
- pkgs/by-name/so/sourcegit/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/sourcegit/deps.json b/pkgs/by-name/so/sourcegit/deps.json
-index c41a7dcc155a..f82e2e38498f 100644
---- a/pkgs/by-name/so/sourcegit/deps.json
-+++ b/pkgs/by-name/so/sourcegit/deps.json
-@@ -241,8 +241,8 @@
-   },
-   {
-     "pname": "StbImageSharp",
--    "version": "2.30.15",
--    "hash": "sha256-Wvc6uAKOsOx3D2/P3PKDs2KdogRNOBzXli/fwNv15E4="
-+    "version": "2.30.16",
-+    "hash": "sha256-e8acj+iix2TQfeMgqiAJuxVgOSiuAEzeRWhsAQbKhJs="
-   },
-   {
-     "pname": "System.ClientModel",
-diff --git a/pkgs/by-name/so/sourcegit/package.nix b/pkgs/by-name/so/sourcegit/package.nix
-index daa8a181f04e..065c5bbb5c20 100644
---- a/pkgs/by-name/so/sourcegit/package.nix
-+++ b/pkgs/by-name/so/sourcegit/package.nix
-@@ -22,13 +22,13 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "sourcegit";
--  version = "2026.21";
-+  version = "2026.25";
- 
-   src = fetchFromGitHub {
-     owner = "sourcegit-scm";
-     repo = "sourcegit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QKelsfqnmK3q0wnXgkB4UtK9eWRlbE3xJiGf+pwW6bw=";
-+    hash = "sha256-KJw4YA9yTi9+tuVj6rnS7PaFGZobY32Tf+THHLS7fCw=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+
+Command: `nixpkgs-review pr 574211`
+Commit: [`8da97c363f4ff98d9c1f5bd8c514bd9302df339a`](https://github.com/NixOS/nixpkgs/commit/8da97c363f4ff98d9c1f5bd8c514bd9302df339a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8da97c363f4ff98d9c1f5bd8c514bd9302df339a..pull/574211/head))
+Merge: [`42c50b803db9bed115c2855b23b22b11c24fab4d`](https://github.com/NixOS/nixpkgs/commit/42c50b803db9bed115c2855b23b22b11c24fab4d)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/38665860813/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- open-webui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- open-webui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- open-webui
