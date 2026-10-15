@@ -1,25 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] music-assistant-desktop: 0.6.8 -> 0.7.1
+Subject: [PATCH 0/3] release.nix: channel block for all supported systems
 Date: Thu, 15 Oct 2026 11:34:44 +0000
-Message-ID: <574419@nixpkgs.nixlore.dev>
+Message-ID: <574420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574419
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574420
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/music-assistant/desktop-app/compare/0.6.8...0.7.1
-
-Changelog: https://github.com/music-assistant/desktop-app/releases/tag/0.7.1
+This makes it so that `aarch64-linux` also is channel blocking, and that the list of channel blockers is better kept in sync between the different platforms.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -47,5 +45,5 @@ Changelog: https://github.com/music-assistant/desktop-app/releases/tag/0.7.1
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574419
-base-commit: 68479067c40ca483059a2a98103944d085876862
+GitHub: https://github.com/NixOS/nixpkgs/pull/574420
+base-commit: 0278040eabc35265a834be7a868ca1d6645aeb0d
