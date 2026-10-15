@@ -1,47 +1,53 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/manticore: Add package option
-Date: Thu, 15 Oct 2026 08:44:57 +0000
-Message-ID: <574358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/manticore: Add package option
+Date: Thu, 15 Oct 2026 08:44:58 +0000
+Message-ID: <574358.patch.58b4c115867f@nixpkgs.nixlore.dev>
+In-Reply-To: <574358@nixpkgs.nixlore.dev>
+References: <574358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574358/commits/58b4c115867f30139461b407d7e837c2578b3ea4
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574358
-base-commit: c8c15aefe5e67b7b3aa725d6a4be5d7fca55b6cc
+ nixos/modules/services/search/manticore.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/search/manticore.nix b/nixos/modules/services/search/manticore.nix
+index fbe12bab3e44..1080407e7959 100644
+--- a/nixos/modules/services/search/manticore.nix
++++ b/nixos/modules/services/search/manticore.nix
+@@ -41,6 +41,8 @@ in
+ 
+       enable = lib.mkEnableOption "Manticoresearch";
+ 
++      package = lib.mkPackageOption pkgs "manticoresearch" { };
++
+       settings = lib.mkOption {
+         default = {
+           searchd = {
+@@ -86,18 +88,18 @@ in
+   config = lib.mkIf cfg.enable {
+ 
+     systemd = {
+-      packages = [ pkgs.manticoresearch ];
++      packages = [ cfg.package ];
+       services.manticore = {
+         wantedBy = [ "multi-user.target" ];
+         after = [ "network.target" ];
+         serviceConfig = {
+           ExecStart = [
+             ""
+-            "${pkgs.manticoresearch}/bin/searchd --config ${configFile}"
++            "${cfg.package}/bin/searchd --config ${configFile}"
+           ];
+           ExecStop = [
+             ""
+-            "${pkgs.manticoresearch}/bin/searchd --config ${configFile} --stopwait"
++            "${cfg.package}/bin/searchd --config ${configFile} --stopwait"
+           ];
+           ExecStartPre = [ "" ];
+           DynamicUser = true;
