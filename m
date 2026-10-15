@@ -1,39 +1,24 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.23.2 -> 1.24.2
-Date: Thu, 15 Oct 2026 11:19:23 +0000
-Message-ID: <574084.rc4282299626@nixpkgs.nixlore.dev>
-In-Reply-To: <574084.patch.913a51e7e0b0@nixpkgs.nixlore.dev>
-References: <574084@nixpkgs.nixlore.dev> <574084.patch.913a51e7e0b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-26.05] dpdk: 25.07 -> 26.03
+Date: Thu, 15 Oct 2026 11:19:34 +0000
+Message-ID: <574413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574084#discussion_r4282299626
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574413
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -256,10 +264,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> -    # Note that this is GNU sed, while Zed's bundle-mac uses BSD sed
-> -    sed -i "s/package.metadata.bundle-stable/package.metadata.bundle/" Cargo.toml
-> +    # Select the stable bundle and migrate its macOS keys to cargo-bundle 0.12's schema.
-> +    substituteInPlace Cargo.toml \
-> +      --replace-fail '[package.metadata.bundle-stable]' '[package.metadata.bundle]' \
-> +      --replace-fail 'osx_minimum_system_version' 'osx.minimum_system_version' \
-> +      --replace-fail 'osx_info_plist_exts' 'osx.info_plist_exts' \
-> +      --replace-fail 'osx_url_schemes' 'osx.url_schemes'
+Bot-based backport to `release-26.05`, triggered by a label in #534604.
 
-I genuinely didn't know this is possible in TOML, but I have verified it and indeed
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```toml
-[foo]
-bar.baz = 42
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-is the same as
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-```toml
-[foo.bar]
-baz = 42
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574413
+base-commit: 2cc731cfe9ca8089bfdeebf64364ea8094babe3b
