@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curtail: add missing scour to runtime PATH for svg compression
-Date: Wed, 14 Oct 2026 18:05:39 +0000
-Message-ID: <556365.merged.1792001139@nixpkgs.nixlore.dev>
-In-Reply-To: <556365@nixpkgs.nixlore.dev>
-References: <556365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph-csi: 3.17.0 -> 3.18.1
+Date: Thu, 15 Oct 2026 08:19:40 +0000
+Message-ID: <556107.r5530134162@nixpkgs.nixlore.dev>
+In-Reply-To: <556107@nixpkgs.nixlore.dev>
+References: <556107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556365
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556107#pullrequestreview-5530134162
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10bbf82eb7a24838c5291998c8665672e412c015.
+Approved.
+
+Reviewed-by: johanot <johanot@users.noreply.github.com>
