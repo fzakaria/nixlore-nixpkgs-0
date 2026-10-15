@@ -1,54 +1,30 @@
-From: "running-grass" <hi@grass.show>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bun: 1.4.2 -> 1.4.4
-Date: Thu, 15 Oct 2026 07:49:22 +0000
-Message-ID: <574334.patch.67fed2831c02@nixpkgs.nixlore.dev>
-In-Reply-To: <574334@nixpkgs.nixlore.dev>
-References: <574334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-lotus: 5.0.2 -> 5.0.3
+Date: Thu, 15 Oct 2026 07:49:32 +0000
+Message-ID: <574240.c6187210078@nixpkgs.nixlore.dev>
+In-Reply-To: <574240@nixpkgs.nixlore.dev>
+References: <574240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574334/commits/67fed2831c02d4e7e179dace66ad4da0285683f6
-X-GitHub-Login: running-grass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574240#issuecomment-6187210078
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bun.sh/blog/bun-v1.4.3
-https://bun.sh/blog/bun-v1.4.4
+@imcvampire wants to merge this PR.
 
-Assisted-by: OpenCode (DeepSeek V4.1 Flash)
----
- pkgs/by-name/bu/bun/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: imcvampire is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: imcvampire is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/bu/bun/package.nix b/pkgs/by-name/bu/bun/package.nix
-index fd25e55e4bdb..2b9eb4d06e85 100644
---- a/pkgs/by-name/bu/bun/package.nix
-+++ b/pkgs/by-name/bu/bun/package.nix
-@@ -17,7 +17,7 @@
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
--  version = "1.4.2";
-+  version = "1.4.4";
-   pname = "bun";
- 
-   src =
-@@ -69,15 +69,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       "aarch64-darwin" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-darwin-aarch64.zip";
--        hash = "sha256-kJh6OhbX21VtiGrD1VHnttPt8KHPQ6yu1iLoZ2vh0S8=";
-+        hash = "sha256-wkDX8My5DCY6hJ/NsJt+5iYw2SE0jtaq/ahrnVd7xRA=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-linux-aarch64.zip";
--        hash = "sha256-VDKLvC2cjgyfiSxUTWbFeoO4QTnjSQnl7oF1jxrI/ac=";
-+        hash = "sha256-uqa7NvUdblhWHgK76oJQOKnfRU9nPW13bou/hvjHhQ4=";
-       };
-       "x86_64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-linux-x64-baseline.zip";
--        hash = "sha256-xngEDxT+BEDrg503y9DOTAUaMtpygGrJfeamqra/co8=";
-+        hash = "sha256-4ERutVmVdy65iUvrrppr42jZhai5Jx7hJEhvmUbu3XY=";
-       };
-     };
-     updateScript = writeShellScript "update-bun" ''
+:x: Pull Request could not be merged (#305350)
