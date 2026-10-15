@@ -1,49 +1,72 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests/forgejo: remove gitea-actions-runner compatibility test
-Date: Thu, 15 Oct 2026 20:46:10 +0000
-Message-ID: <574596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/forgejo: remove gitea-actions-runner compatibility test
+Date: Thu, 15 Oct 2026 20:46:11 +0000
+Message-ID: <574596.patch.a2fe0aafd373@nixpkgs.nixlore.dev>
+In-Reply-To: <574596@nixpkgs.nixlore.dev>
+References: <574596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574596/commits/a2fe0aafd373b5f8b878c224f58b5af5f0728f1d
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #559010 the switch was made to use the `--token-file` arg for runner registration, however this breaks if replacing `pkgs.gitea-actions-runner` with `pkgs.forgejo-runner` (as the deprecated `forgejo actions register` only supports `--token` and not `--token-file`). This removes the compatibility test as the `gitea-actions-runner` module now cannot support the forgejo-actions runner without modification.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574596
-base-commit: 23f37ad88959c826b9db7a27a3cb52f2442bfd1d
+ nixos/tests/forgejo.nix | 28 +---------------------------
+ 1 file changed, 1 insertion(+), 27 deletions(-)
+
+diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
+index 3981cd748a90..4bba3bc23bb4 100644
+--- a/nixos/tests/forgejo.nix
++++ b/nixos/tests/forgejo.nix
+@@ -60,22 +60,6 @@ let
+             ];
+             services.openssh.enable = true;
+ 
+-            specialisation.gitea-actions-runner = {
+-              inheritParentConfig = true;
+-              configuration.services.gitea-actions-runner = {
+-                package = pkgs.forgejo-runner;
+-                instances."test" = {
+-                  enable = true;
+-                  name = "ci";
+-                  url = "http://localhost:3000";
+-                  labels = [
+-                    # type ":host" does not depend on docker/podman/lxc
+-                    "native:host"
+-                  ];
+-                  tokenFile = "/var/lib/forgejo/runner_token";
+-                };
+-              };
+-            };
+             specialisation.forgejo-runner = {
+               inheritParentConfig = true;
+               configuration = (
+@@ -271,7 +255,7 @@ let
+ 
+               return status == "success"
+ 
+-          with subtest("Testing deprecated gitea-actions-runner registration and action workflow"):
++          with subtest("Testing forgejo-runner registration and action workflow"):
+               # mirror "actions/checkout" action
+               client.succeed("cp -R ${checkoutActionSource}/ /tmp/checkout")
+               client.succeed("git -C /tmp/checkout init")
+@@ -294,17 +278,7 @@ let
+                   + f"-H 'Authorization: token {api_token}'"
+                   + ' -d \'{"has_actions":true}\'''
+               )
+-              server.succeed(
+-                  "su -l forgejo -c 'GITEA_WORK_DIR=/var/lib/forgejo forgejo actions generate-runner-token' | sed 's/^/TOKEN=/' | tee /var/lib/forgejo/runner_token"
+-              )
+-              server.succeed("${serverSystem}/specialisation/gitea-actions-runner/bin/switch-to-configuration test")
+-              server.wait_for_unit("gitea-runner-test.service")
+-              server.succeed("journalctl -o cat -u gitea-runner-test.service | grep -q 'Runner registered successfully'")
+-
+-              with server.nested("Waiting for the workflow run to be successful"):
+-                  retry(lambda _: poll_workflow_action_status(0), 180)
+ 
+-          with subtest("Testing forgejo-runner registration and action workflow"):
+               runner_registration_response = server.succeed(
+                   "curl --fail http://localhost:3000/api/v1/admin/actions/runners "
+                   + f"-H 'Authorization: token {api_token}' "
