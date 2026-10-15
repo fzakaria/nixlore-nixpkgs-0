@@ -1,15 +1,33 @@
-From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
+From: "cgahr" <cgahr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: chafa: webp format missing
-Date: Thu, 15 Oct 2026 16:27:39 +0000
-Message-ID: <574058.c6197000717@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2026 16:33:07 +0000
+Message-ID: <574058.c6197109954@nixpkgs.nixlore.dev>
 In-Reply-To: <574058@nixpkgs.nixlore.dev>
 References: <574058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574058#issuecomment-6197000717
-X-GitHub-Login: skyethepinkcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574058#issuecomment-6197109954
+X-GitHub-Login: cgahr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Directly specifying it is probably also preferable in case the dependency tree changes again.
+Ah I see, thanks for the clarification.
+
+Funnily enough, I change from nixos-26.05#chafa to nixos-unstable#chafa and now webp is working but with version 1.18.2:
+```
+❯ chafa --version
+Chafa version 1.18.2
+
+Loaders:  AVIF GIF JPEG JXL PNG QOI SVG TIFF WebP XWD
+Features: mmx sse4.1 popcnt avx2
+Applying: mmx sse4.1 popcnt avx2
+
+Copyright (C) 2018-2025 Hans Petter Jansson et al.
+Incl. libnsgif copyright (C) 2004 Richard Wilson, copyright (C) 2008 Sean Fox
+Incl. LodePNG copyright (C) 2005-2018 Lode Vandevenne
+Incl. QOI decoder copyright (C) 2021 Dominic Szablewski
+
+This is free software; see the source for copying conditions. There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
