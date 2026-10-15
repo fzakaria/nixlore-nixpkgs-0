@@ -1,39 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libsixel before 1.8.7-r1 and 1.9.0 through 1.10.5 Heap Out-of-Bounds Write via GIF
-Date: Thu, 15 Oct 2026 09:57:45 +0000
-Message-ID: <574396@nixpkgs.nixlore.dev>
+Subject: Libyal libpff through 20260926 heap out-of-bounds read via libpff_record_entry_get_multi_value
+Date: Thu, 15 Oct 2026 09:57:47 +0000
+Message-ID: <574397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574397
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3063)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3064)
 
-## [CVE-2026-110601](https://tracker.security.nixos.org/suggestions/by-id/55029) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-110601))
+## [CVE-2026-110598](https://tracker.security.nixos.org/suggestions/by-id/55040) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-110598))
 
-**5.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,29 +49,26 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**libsixel before 1.8.7-r1 and 1.9.0 through 1.10.5 Heap Out-of-Bounds Write via GIF**
-libsixel before 1.8.7-r1 and 1.9.0 through 1.10.5 contains a heap out-of-bounds write vulnerability in gif_init_frame() in src/fromgif.c, which never checks the GIF transparent color index against the palette size. Attackers can supply a crafted GIF with a small color table and large transparent index, processed with a background color set, to write bytes past the palette buffer, causing heap corruption or crashes.
+**Libyal libpff through 20260926 heap out-of-bounds read via libpff_record_entry_get_multi_value**
+Libyal libpff through 20260926 contains an integer underflow in libpff_record_entry_get_multi_value() that allows attackers to trigger heap out-of-bounds reads via non-monotonic multi-value offsets. Attackers can craft PST, OST or PAB files with decreasing PT_MV_STRING8, PT_MV_UNICODE or PT_MV_BINARY offsets to crash libpff, pypff or pffexport and expose adjacent heap memory.
 
 ### References
 
-- https://github.com/saitoha/libsixel/issues/220 (`issue-tracking`)
-- https://github.com/saitoha/libsixel/commit/bdbab09816eb9188429c37a50b97c5e66dfe5047 (`patch`)
-- [libsixel v1.8.7-r1 Release Notes](https://github.com/saitoha/libsixel/releases/tag/v1.8.7-r1) (`release-notes`)
-- https://github.com/saitoha/libsixel/blob/v1.8.7/src/fromgif.c#L182-L248 (`technical-description`)
-- https://github.com/libsixel/libsixel/blob/v1.10.5/src/fromgif.c#L219-L240 (`technical-description`)
-- https://hackmd.io/@haind-pwn/libsixel-gif-transparent-index-oob-write (`third-party-advisory`)
-- [VulnCheck Advisory: libsixel before 1.8.7-r1 and 1.9.0 through 1.10.5 Heap Out-of-Bounds Write via GIF](https://www.vulncheck.com/advisories/libsixel-before-1.8.7-r1-and-1.9.0-through-1.10.5-heap-out-of-bounds-write-via-gif) (`third-party-advisory`)
+- https://hackmd.io/@haind-pwn/libpff-multivalue-offset-underflow-oob-read (`third-party-advisory`)
+- https://github.com/libyal/libpff/blob/03545511ab7a7a609e50ec715bdd3985c3be71c5/libpff/libpff_record_entry.c#L2825-L2874 (`technical-description`)
+- https://github.com/libyal/libpff/blob/03545511ab7a7a609e50ec715bdd3985c3be71c5/libpff/libpff_multi_value.c#L207-L271 (`technical-description`)
+- [VulnCheck Advisory: Libyal libpff through 20260926 heap out-of-bounds read via libpff_record_entry_get_multi_value](https://www.vulncheck.com/advisories/libyal-libpff-through-20260926-heap-out-of-bounds-read-via-libpff-record-entry-get-multi-value) (`third-party-advisory`)
 
 ## Affected packages
 
-- `libsixel` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libsixel+in%3Atitle+-%3E+in%3Atitle))
-  - 1.10.5@master
-  - 1.10.5@release-25.11
-  - 1.10.5@release-26.05
+- `libpff` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libpff+in%3Atitle+-%3E+in%3Atitle))
+  - 20231205@master
+  - 20231205@release-25.11
+  - 20231205@release-26.05
 
 ## Affected package maintainers
 
-@hzeller
+@hacker1024
 
 # Next steps
 
@@ -79,4 +76,4 @@ libsixel before 1.8.7-r1 and 1.9.0 through 1.10.5 contains a heap out-of-bounds 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/574396
+GitHub: https://github.com/NixOS/nixpkgs/issues/574397
