@@ -1,69 +1,47 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stdenv/check-meta: always use the license checks from `lib.licenses`
-Date: Thu, 15 Oct 2026 09:11:46 +0000
-Message-ID: <574361.patch.aafc4bd3b487@nixpkgs.nixlore.dev>
-In-Reply-To: <574361@nixpkgs.nixlore.dev>
-References: <574361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bark-wallet: init at 0.7.1
+Date: Thu, 15 Oct 2026 09:12:46 +0000
+Message-ID: <574362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574361/commits/aafc4bd3b4879ff1b7f8a29cc01ddead15480b89
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574362
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/check-meta.nix | 32 +++---------------------------
- 1 file changed, 3 insertions(+), 29 deletions(-)
+## Things done
 
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index dfb37e866170..3d048c76214d 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -97,18 +97,9 @@ let
-     assert areLicenseListsValid;
-     list:
-     let
--      containsListLicenses = containsLicenses list;
-+      containsListLicense = containsLicenses list;
-     in
--    attrs:
--    attrs ? meta.license
--    && (
--      if isList attrs.meta.license then
--        any (l: elem l list) attrs.meta.license
--      else if attrs.meta.license ? "licenseType" then
--        containsListLicenses attrs.meta.license
--      else
--        elem attrs.meta.license list
--    );
-+    attrs: attrs ? meta.license && containsListLicense attrs.meta.license;
- 
-   hasAllowlistedLicense = hasListedLicense allowlist;
- 
-@@ -117,24 +108,7 @@ let
-   allowUnsupportedSystem =
-     config.allowUnsupportedSystem || getEnv "NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM" == "1";
- 
--  isUnfree =
--    licenses:
--    # ? is non-strict in its type, so it doubles as performing an isAttrs check
--    if licenses ? licenseType then
--      !(isFree licenses)
--    else if isAttrs licenses then
--      !(licenses.free or true)
--    # TODO: Returning false in the case of a string is a bug that should be fixed.
--    # In a previous implementation of this function the function body
--    # was `licenses: lib.lists.any (l: !l.free or true) licenses;`
--    # which always evaluates to `!true` for strings.
--    else if isString licenses then
--      false
--    else
--      # on a list, check if any of the licenses weren't free (boolean AND)
--      any (l: !l.free or false) licenses;
--
--  hasUnfreeLicense = attrs: attrs ? meta.license && isUnfree attrs.meta.license;
-+  hasUnfreeLicense = attrs: attrs ? meta.license && !(isFree attrs.meta.license);
- 
-   # Logical inversion of meta.availableOn for hostPlatform
-   hasUnsupportedPlatform =
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574362
+base-commit: 0653872a712d6613ccec1191ee037c9f7a50f3c9
