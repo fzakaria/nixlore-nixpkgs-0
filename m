@@ -1,106 +1,556 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] cudaPackages.cuda_nvcc: wrap nvlink to remove references to the Nix store from its output
-Date: Thu, 15 Oct 2026 19:15:11 +0000
-Message-ID: <574566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] cudaPackages.cuda_nvcc: move to a directory
+Date: Thu, 15 Oct 2026 19:15:12 +0000
+Message-ID: <574566.patch.6d61d648b01d@nixpkgs.nixlore.dev>
+In-Reply-To: <574566@nixpkgs.nixlore.dev>
+References: <574566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574566/commits/6d61d648b01d091fb570d921735d6595f0544461
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvlink records its command line in a `.note.nv.tkinfo` note in each cubin it writes, which nvcc embeds in the `.nv_fatbin` section of the binary or object it links. The command line includes the library directories (`-L`), both those from `nvcc.profile` and those passed by the build, and with link-time optimization the NVVM directory (`-nvvmpath`). Everything linked with nvcc (whole-program or `-rdc`, a `nvcc -dlink` object in a static library, statically or dynamically linked) therefore referred to `cuda_nvcc` and the build's dependencies. That's why `nccl`, `gdrcopy`, `libnvshmem`, and `onnxruntime` run `remove-references-to` (#457803), and #573995 would add the same to more packages.
-
-Neither nvlink nor nvcc can omit the note, and it sits inside `.nv_fatbin`, which `patchelf` and `objcopy` can't reach. This wraps nvlink with a small C++23 program, `cudaPackages.cuda_nvcc.nvlinkWrapper`, which is built once with stdenv for every CUDA release and copied into `cuda_nvcc` as `bin/nvlink`, next to the real nvlink, `bin/.nvlink-wrapped`. The program runs nvlink with the same arguments and environment. If nvlink succeeds, it overwrites with `e`s, as `remove-references-to` does, each Nix store hash (32 characters of Nix's base-32 alphabet) in the `.note.nv.tkinfo` sections of the output, reading and rewriting only those sections, which leaves the output's size and layout unchanged. The only part of nvlink's interface it interprets is how the output is named (`-o`, and options files, which nvcc uses for long command lines). It doesn't depend on the note's format or on which arguments nvlink records. It forwards signals, so that nvlink receives each signal once (in a build, nvlink runs in a process group of its own, so a signal sent to the wrapper's process group, e.g. by `timeout`, isn't delivered twice), and passes through nvlink's exit status or fatal signal. Rather than let a reference through, it fails and removes the output, e.g. when the output is malformed or wasn't written by nvlink. nvcc runs the nvlink next to itself, and the wrapper finds `.nvlink-wrapped` next to itself (through `/proc/self/exe`, so also through a symbolic link, e.g. from `cudatoolkit`), so it also applies outside stdenv (`nix develop`, other build systems) and to anything running nvlink directly, such as Clang.
-
-Details are in `pkgs/development/cuda-modules/packages/cuda_nvcc/README.md`. The first commit moves `cuda_nvcc` to a directory without changing it (same `.drv`).
-
-Findings along the way:
-
-- CUDA 12.6 writes no note. 12.8 and 12.9 write it for some architectures (`sm_100`, `sm_120`, `sm_121a`, but not `sm_89` or `sm_90`), and 13 for all of them.
-- CUDA 13's nvlink keeps the notes of the cubins it links; CUDA 12's drops them. The wrapper blanks those too.
-- nvlink records the basename of `argv[0]` as the tool name, so the wrapper keeps `argv[0]`.
-- Nix doesn't see the references in fatbins compressed with `-Xfatbin -compress-all`, but they're still there.
-- Clang's `clang-nvlink-wrapper` runs nvlink for relocatable device code (`-fgpu-rdc`) and passes Clang's own library directory, so without the wrapper such a program refers to Clang.
-- nvJitLink, nvPTXCompiler, NVRTC, and ptxas record only options in the note, never search paths or other store paths (checked with CUDA 13.4, passing absolute store paths to everything which takes a path), but nvJitLink keeps the notes of the cubins it links. No package in Nixpkgs uses them to produce device code while building. (NVRTC with `-lineinfo` or `-G` puts source paths in the debug information, which isn't the note.)
-
-As a check, the last four commits drop the `cuda_nvcc` workarounds, relying on the wrapper, and keep or add `disallowedRequisites`:
-
-- `cudaPackages.nccl`, `cudaPackages.gdrcopy` (which also removed `cuda_cudart`), and `onnxruntime`: drop `remove-references-to`, keeping their existing `disallowedRequisites`.
-- `cudaPackages.libnvshmem`: add `disallowedRequisites = [ cuda_nvcc ]`, which its ucx and openmpi dependencies previously prevented. It still needs `remove-references-to` for `NVSHMEM_BUILD_VARS`, which records `CUDA_HOME`.
-
-All four build against this revision on x86_64-linux (8.9) and aarch64-linux (12.1a) with CUDA 13.4. Without the wrapper, `gdrcopy` and `libnvshmem` fail `disallowedRequisites`. Most of #573995 should be unnecessary too.
-
-## Testing
-
-- `cudaPackages.cuda_nvcc.tests` (new) links with nvcc, nvlink, and Clang and checks the notes with `cuobjdump`. Each test has `disallowedRequisites` on `cuda_nvcc` and `cuda_cudart`.
-  - nvcc: a whole-program link, `-rdc` with `-L`, a compressed fatbin (`-Xfatbin -compress-all`, also checking that the note isn't visible to Nix), LTO (CUDA 12.8 and newer), a `-dlink` object, a static executable, an options file, and nvcc under `env -i`.
-  - Clang: `-fgpu-rdc` with the new offload driver, which must not refer to Clang either (CUDA 12.8 and 12.9, as Clang 21 can't parse CUDA 13's headers; not on x86_64, where the Clang wrapper passes `-mtls-dialect=gnu2` to the device code, which Clang rejects).
-  - nvlink: every spelling of `-o` and options files (quotes, escapes, nesting, lists); output identical to unwrapped nvlink's except for the blanked hashes; notes kept from inputs; `-ghls`; `--version`; nvlink's errors and exit status; `-o /dev/stdout` into a pipe (fails before nvlink runs).
-  - `wrapper`: the installed wrapper next to a stand-in for nvlink. It checks exit statuses, arguments and environment, finding nvlink through a symbolic link and failing without it, an inherited ignored `SIGCHLD`, death by signal, forwarding of each signal sent to the wrapper or to its process group, nvlink's process group (and Ctrl-C through a pseudoterminal, where nvlink shares the wrapper's), nvlink not outliving the wrapper, ELF extended section numbering, and each of the wrapper's errors.
-- `cudaPackages.cuda_nvcc.gpuCheck` (new) runs a program which launches a kernel from a kernel, linked with `-rdc` and `-rdc -dlto`.
-- Ablation: each part of the wrapper disabled or weakened in turn fails at least one test (31 variants of the previous revision, except removing the check that the rewritten output was written successfully, which I couldn't make fail in the sandbox; and, for this revision, the real nvlink in place of the wrapper for the compressed and Clang tests, nvlink sharing the wrapper's process group, blanking with spaces, and finding nvlink from `argv[0]`).
-- Fuzzing (libFuzzer with ASan and UBSan): ELF scrubbing, differentially against the previous revision's whole-file implementation (14,984,284 runs in 10 minutes; the only difference, skipping `SHT_NOBITS` sections, which have no contents in the file, is intended), and options-file parsing, which is unchanged (60,343,054 runs). No crashes. After the last change (the section table must fit in the output before anything is written), the ELF fuzzer ran again: 5,779,719 runs, no differences or crashes.
-- `clang-tidy`, `cppcheck`, and `g++ -fanalyzer`: nothing beyond reviewed, intentional findings.
-- `shellcheck` on `tests/fake-nvlink` and on every test's generated build script, and `ruff` on `tests/signal.py`: clean, except shellcheck's SC2154 warnings for variables the tests set on purpose, and ruff's style rules.
-
-This revision, rebased onto master 6e63cf683048 (which has #574119), on x86_64-linux at 8.9, built through a remote builder:
-
-- `cudaPackages_12_6`, `cudaPackages_12_9`, and `cudaPackages` (13.4) `cuda_nvcc.tests`: all 38 pass, including `nvcc-lto` with CUDA 12.9 (new; the recorded `-nvvmpath` is blanked).
-- `cuda_nvcc.gpuCheck` on an RTX 4090 with CUDA 12.9 (now including the `-dlto` program) and 13.4: pass.
-- `nccl`, `gdrcopy`, `libnvshmem`, and `onnxruntime` with CUDA 13.4: build, with their `disallowedRequisites`.
-- The first commit (the move) gives the same `cuda_nvcc` `.drv` as master for CUDA 12.6, 12.9, and 13.4.
-
-The same revision on aarch64-linux at 12.1a, built on a DGX Spark (GB10):
-
-- `cudaPackages_12_9` and `cudaPackages` (13.4) `cuda_nvcc.tests`: all 27 pass, including `clang-gpu-rdc` and `nvcc-lto` with CUDA 12.9.
-- `cuda_nvcc.gpuCheck` with CUDA 12.9 and 13.4: both programs (`-gencode … sm_121a` and `-arch=sm_121a -dlto`) print the expected result on the GB10, run outside the sandbox via nixglhost (the local sandbox has no driver).
-- `nccl`, `gdrcopy`, `libnvshmem`, and `onnxruntime` with CUDA 13.4: build, with their `disallowedRequisites`.
-
-| Platform | CUDA | Capabilities | tests | gpuCheck | consumers |
-|---|---|---|---|---|---|
-| aarch64-linux (GB10) | 12.9, 13.4 | 12.1a | ✅ | ✅ | ✅ 13.4 |
-| x86_64-linux (RTX 4090) | 12.6, 12.9, 13.4 | 8.9 | ✅ | ✅ 12.9, 13.4 | ✅ 13.4 |
-
-The previous revision, which differed in blanking with spaces, being built with each CUDA release's host compiler, and finding nvlink by a compiled-in path, also passed the tests on x86_64-linux (8.9 with CUDA 12.6 to 13.4; 10.0 with 12.9; 10.0 and 12.0 with 13.4) and aarch64-linux (12.1a on a GB10 with 12.9 to 13.4; on a Jetson, 8.7 with 12.6 and 12.9, and 11.0 with 13.4), and `gpuCheck` on an RTX 4090 (12.9, 13.0, 13.4) and a GB10 (12.9, 13.4, outside the sandbox via nixglhost).
-
-LTO with CUDA 12 needed #574119, which is now on master; the LTO test and the `gpuCheck`'s LTO program now also run with CUDA 12 (the test from 12.8, where nvlink writes the note).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574566
-base-commit: 560a0e606ce5c65a221aa5271c5d46cd16ed9bbc
+ .../cuda-modules/packages/cuda_nvcc.nix       | 261 ------------------
+ .../packages/cuda_nvcc/package.nix            | 261 ++++++++++++++++++
+ 2 files changed, 261 insertions(+), 261 deletions(-)
+ delete mode 100644 pkgs/development/cuda-modules/packages/cuda_nvcc.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_nvcc/package.nix
+
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
+deleted file mode 100644
+index 8791f2b11717..000000000000
+--- a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
++++ /dev/null
+@@ -1,261 +0,0 @@
+-{
+-  _cuda,
+-  backendStdenv,
+-  buildRedist,
+-  setupCudaHook,
+-  cudaAtLeast,
+-  cudaOlder,
+-  cccl,
+-  glibc,
+-  lib,
+-  libnvvm,
+-  makeBinaryWrapper,
+-}:
+-buildRedist (finalAttrs: {
+-  redistName = "cuda";
+-  pname = "cuda_nvcc";
+-
+-  # NOTE: We restrict cuda_nvcc to a single output to avoid breaking consumers which expect NVCC to be within a single
+-  # directory structure. This happens partly because NVCC is also home to NVVM.
+-  outputs = [
+-    "out"
+-  ];
+-
+-  # The nvcc and cicc binaries contain hard-coded references to /usr
+-  allowFHSReferences = true;
+-
+-  nativeBuildInputs = [
+-    makeBinaryWrapper
+-  ];
+-
+-  # Entries here will be in nativeBuildInputs when cuda_nvcc is in nativeBuildInputs
+-  propagatedBuildInputs = [ setupCudaHook ];
+-
+-  # Patch the nvcc.profile.
+-  # Syntax:
+-  # - `=` for assignment,
+-  # - `?=` for conditional assignment,
+-  # - `+=` to "prepend",
+-  # - `=+` to "append".
+-
+-  # Cf. https://web.archive.org/web/20220912081901/https://developer.download.nvidia.com/compute/DevZone/docs/html/C/doc/nvcc.pdf
+-
+-  # We set all variables with the lowest priority (=+), but we do force
+-  # nvcc to use the fixed backend toolchain. Cf. comments in
+-  # backend-stdenv.nix
+-
+-  # As an example, here's the nvcc.profile for CUDA 11.8-12.4 (yes, that is a leading newline):
+-
+-  #
+-  # TOP              = $(_HERE_)/..
+-  #
+-  # NVVMIR_LIBRARY_DIR = $(TOP)/$(_NVVM_BRANCH_)/libdevice
+-  #
+-  # LD_LIBRARY_PATH += $(TOP)/lib:
+-  # PATH            += $(TOP)/$(_NVVM_BRANCH_)/bin:$(_HERE_):
+-  #
+-  # INCLUDES        +=  "-I$(TOP)/$(_TARGET_DIR_)/include" $(_SPACE_)
+-  #
+-  # LIBRARIES        =+ $(_SPACE_) "-L$(TOP)/$(_TARGET_DIR_)/lib$(_TARGET_SIZE_)/stubs" "-L$(TOP)/$(_TARGET_DIR_)/lib$(_TARGET_SIZE_)"
+-  #
+-  # CUDAFE_FLAGS    +=
+-  # PTXAS_FLAGS     +=
+-
+-  # And here's the nvcc.profile for CUDA 12.5:
+-
+-  #
+-  # TOP              = $(_HERE_)/..
+-  #
+-  # CICC_PATH        = $(TOP)/nvvm/bin
+-  # CICC_NEXT_PATH   = $(TOP)/nvvm-next/bin
+-  # NVVMIR_LIBRARY_DIR = $(TOP)/nvvm/libdevice
+-  #
+-  # LD_LIBRARY_PATH += $(TOP)/lib:
+-  # PATH            += $(CICC_PATH):$(_HERE_):
+-  #
+-  # INCLUDES        +=  "-I$(TOP)/$(_TARGET_DIR_)/include" $(_SPACE_)
+-  #
+-  # LIBRARIES        =+ $(_SPACE_) "-L$(TOP)/$(_TARGET_DIR_)/lib$(_TARGET_SIZE_)/stubs" "-L$(TOP)/$(_TARGET_DIR_)/lib$(_TARGET_SIZE_)"
+-  #
+-  # CUDAFE_FLAGS    +=
+-  # PTXAS_FLAGS     +=
+-
+-  postInstall =
+-    let
+-      # TODO: Should we also patch the LIBRARIES line's use of $(TOP)/$(_TARGET_DIR_)?
+-      oldNvvmDir = lib.concatStringsSep "/" (
+-        [ "$(TOP)" ]
+-        ++ lib.optionals (cudaOlder "12.5") [ "$(_NVVM_BRANCH_)" ]
+-        ++ lib.optionals (cudaAtLeast "12.5") [ "nvvm" ]
+-      );
+-      newNvvmDir = "\${!outputBin:?}/nvvm";
+-    in
+-    lib.optionalString finalAttrs.finalPackage.meta.available (
+-      # From CUDA 13.0, NVVM is available as a separate library and not bundled in the NVCC redist.
+-      lib.optionalString (cudaOlder "13.0") ''
+-        nixLog "moving $PWD/nvvm to ''${!outputBin:?} and renaming lib64 to lib"
+-        moveToOutput "nvvm" "''${!outputBin:?}"
+-        mv --verbose --no-clobber "${newNvvmDir}/lib64" "${newNvvmDir}/lib"
+-        # nvlink loads ../nvvm/lib64/libnvvm.so for device link-time optimization (-dlto).
+-        ln -sv lib "${newNvvmDir}/lib64"
+-      ''
+-      # NVVM is unpacked and made top-level; we cannot make a symlink to it because build systems (like CMake)
+-      # may take the target and do relative path operations to it.
+-      + lib.optionalString (cudaAtLeast "13.0") ''
+-        nixLog "copying ${libnvvm} to ${newNvvmDir} and fixing permissions"
+-        cp -rv "${libnvvm}" "${newNvvmDir}"
+-        chmod -Rv u+w "${newNvvmDir}"
+-      ''
+-      # Unconditional patching to remove the use of $(_TARGET_SIZE_) since we don't use lib64 in Nixpkgs
+-      + ''
+-        nixLog 'removing $(_TARGET_SIZE_) from nvcc.profile'
+-        substituteInPlace "''${!outputBin:?}/bin/nvcc.profile" \
+-          --replace-fail \
+-            '$(_TARGET_SIZE_)' \
+-            ""
+-      ''
+-      # CUDA 13.0+ introduced
+-      # SYSTEM_INCLUDES +=  "-isystem" "$(TOP)/$(_TARGET_DIR_)/include/cccl" $(_SPACE_)
+-      # so we need to make sure to patch the reference to cccl.
+-      + lib.optionalString (cudaAtLeast "13.0") ''
+-        nixLog "patching nvcc.profile to include correct path to cccl"
+-        substituteInPlace "''${!outputBin:?}/bin/nvcc.profile" \
+-          --replace-fail \
+-            '$(TOP)/$(_TARGET_DIR_)/include/cccl' \
+-            "${lib.getOutput "include" cccl}/include"
+-      ''
+-      # Unconditional patching to switch to the correct include paths.
+-      # NOTE: _TARGET_DIR_ appears to be used for the target architecture, which is relevant for cross-compilation.
+-      + ''
+-        nixLog "patching nvcc.profile to use the correct include paths"
+-        substituteInPlace "''${!outputBin:?}/bin/nvcc.profile" \
+-          --replace-fail \
+-            '$(TOP)/$(_TARGET_DIR_)/include' \
+-            "''${!outputInclude:?}/include"
+-      ''
+-      # Fixup the nvcc.profile to use the correct paths for NVVM.
+-      # NOTE: In our replacement substitution, we use double quotes to allow for variable expansion.
+-      # NOTE: We use a trailing slash only on the NVVM directory replacement to prevent partial matches.
+-      + ''
+-        nixLog "patching nvcc.profile to use the correct NVVM paths"
+-        substituteInPlace "''${!outputBin:?}/bin/nvcc.profile" \
+-          --replace-fail \
+-            '${oldNvvmDir}/' \
+-            "${newNvvmDir}/"
+-
+-        nixLog "adding ${newNvvmDir} to nvcc.profile"
+-        cat << EOF >> "''${!outputBin:?}/bin/nvcc.profile"
+-
+-        # Expose the split-out nvvm
+-        LIBRARIES =+ \$(_SPACE_) "-L${newNvvmDir}/lib"
+-        INCLUDES =+ \$(_SPACE_) "-I${newNvvmDir}/include"
+-        EOF
+-      ''
+-      # Add the dependency on backendStdenv.cc to the nvcc.profile.
+-      # NOTE: NVCC explodes in horrifying fashion if GCC is not on PATH -- it fails even before
+-      # reading nvcc.profile!
+-      + ''
+-        nixLog "setting compiler-bindir to backendStdenv.cc in nvcc.profile"
+-        cat << EOF >> "''${!outputBin:?}/bin/nvcc.profile"
+-        # Fix a compatible backend compiler
+-        compiler-bindir = ${backendStdenv.cc}/bin
+-        EOF
+-
+-        nixLog "wrapping nvcc to add backendStdenv.cc to its PATH"
+-        wrapProgramBinary \
+-          "''${!outputBin:?}/bin/nvcc" \
+-          --prefix PATH : ${lib.makeBinPath [ backendStdenv.cc ]}
+-      ''
+-      # Fix compatibility with glibc 2.42:
+-      # The cospi|sinpi|rsqrt function signatures in include/common/math_functions.h do not match
+-      # glibc 2.42's.
+-      # Indeed, there they are declared with noexcept(true) which is not the case in cuda_nvcc.
+-      # - In CUDA < 13.0, sinpi/cospi/rsqrt all lack exception specifiers.
+-      # - In CUDA >= 13.0, NVIDIA fixed sinpi/cospi (using __NV_IEC_60559_FUNCS_EXCEPTION_SPECIFIER)
+-      #   but rsqrt/rsqrtf still lack noexcept, so we only patch those.
+-      #   As the CRT headers (including math_functions.h) moved to the cuda_crt package, the glibc
+-      #   2.42 compatibility patch is applied there instead.
+-      + lib.optionalString (cudaOlder "13.0" && lib.versionAtLeast glibc.version "2.42") ''
+-        nixLog "Patching math_functions.h signatures to match glibc's ones"
+-        substituteInPlace "''${!outputInclude:?}/include/crt/math_functions.h" \
+-          --replace-fail \
+-            "sinpi(double x);" \
+-            "sinpi(double x) noexcept (true);" \
+-          --replace-fail \
+-            "sinpif(float x);" \
+-            "sinpif(float x) noexcept (true);" \
+-          --replace-fail \
+-            "cospi(double x);" \
+-            "cospi(double x) noexcept (true);" \
+-          --replace-fail \
+-            "cospif(float x);" \
+-            "cospif(float x) noexcept (true);" \
+-          --replace-fail \
+-            "rsqrt(double x);" \
+-            "rsqrt(double x) noexcept (true);" \
+-          --replace-fail \
+-            "rsqrtf(float x);" \
+-            "rsqrtf(float x) noexcept (true);"
+-
+-        # math_functions.hpp has the same functions wrapped in __func__() macros.
+-        # These also need throw() annotations to match glibc 2.42's declarations.
+-        nixLog "Patching math_functions.hpp signatures to match glibc's ones"
+-        substituteInPlace "''${!outputInclude:?}/include/crt/math_functions.hpp" \
+-          --replace-fail \
+-            "__func__(double rsqrt(const double a))" \
+-            "__func__(double rsqrt(const double a) throw())" \
+-          --replace-fail \
+-            "__func__(double sinpi(double a))" \
+-            "__func__(double sinpi(double a) throw())" \
+-          --replace-fail \
+-            "__func__(double cospi(double a))" \
+-            "__func__(double cospi(double a) throw())" \
+-          --replace-fail \
+-            "__func__(float rsqrtf(const float a))" \
+-            "__func__(float rsqrtf(const float a) throw())" \
+-          --replace-fail \
+-            "__func__(float sinpif(const float a))" \
+-            "__func__(float sinpif(const float a) throw())" \
+-          --replace-fail \
+-            "__func__(float cospif(const float a))" \
+-            "__func__(float cospif(const float a) throw())"
+-      ''
+-
+-      # Fix clang CUDA compilation: host_defines.h redefines __noinline__ as
+-      # __attribute__((noinline)), which conflicts with libstdc++ >=12 using
+-      # __attribute__((__noinline__)) — the macro expands to
+-      # __attribute__((__attribute__((noinline)))) which is invalid.
+-      # Clang natively understands __noinline__ as an attribute so the macro
+-      # is unnecessary. Skip it when clang is the compiler.
+-      + lib.optionalString (cudaOlder "13.0") ''
+-        nixLog "Patching host_defines.h to skip __noinline__ macro under clang"
+-        substituteInPlace "''${!outputInclude:?}/include/crt/host_defines.h" \
+-          --replace-fail \
+-            '#if defined(__CUDACC__) || defined(__CUDA_ARCH__) || defined(__CUDA_LIBDEVICE__)' \
+-            '#if (defined(__CUDACC__) || defined(__CUDA_ARCH__) || defined(__CUDA_LIBDEVICE__)) && !defined(__clang__)'
+-      ''
+-    );
+-
+-  brokenAssertions = [
+-    # TODO(@connorbaker): Build fails on x86 when using pkgsLLVM.
+-    #  .../include/crt/host_defines.h:67:2:
+-    #  error: "libc++ is not supported on x86 system"
+-    #
+-    #     67 | #error "libc++ is not supported on x86 system"
+-    #        |  ^
+-    #
+-    #  1 error generated.
+-    #
+-    #  # --error 0x1 --
+-    {
+-      message = "cannot use libc++ on x86_64-linux";
+-      assertion = backendStdenv.hostNixSystem == "x86_64-linux" -> backendStdenv.cc.libcxx == null;
+-    }
+-  ];
+-
+-  meta = {
+-    description = "CUDA compiler driver";
+-    homepage = "https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc";
+-    mainProgram = "nvcc";
+-  };
+-})
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc/package.nix b/pkgs/development/cuda-modules/packages/cuda_nvcc/package.nix
+new file mode 100644
+index 000000000000..8791f2b11717
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/cuda_nvcc/package.nix
+@@ -0,0 +1,261 @@
++{
++  _cuda,
++  backendStdenv,
++  buildRedist,
++  setupCudaHook,
++  cudaAtLeast,
++  cudaOlder,
++  cccl,
++  glibc,
++  lib,
++  libnvvm,
++  makeBinaryWrapper,
++}:
++buildRedist (finalAttrs: {
++  redistName = "cuda";
++  pname = "cuda_nvcc";
++
++  # NOTE: We restrict cuda_nvcc to a single output to avoid breaking consumers which expect NVCC to be within a single
++  # directory structure. This happens partly because NVCC is also home to NVVM.
++  outputs = [
++    "out"
++  ];
++
++  # The nvcc and cicc binaries contain hard-coded references to /usr
++  allowFHSReferences = true;
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++  ];
++
++  # Entries here will be in nativeBuildInputs when cuda_nvcc is in nativeBuildInputs
++  propagatedBuildInputs = [ setupCudaHook ];
++
++  # Patch the nvcc.profile.
++  # Syntax:
++  # - `=` for assignment,
++  # - `?=` for conditional assignment,
++  # - `+=` to "prepend",
++  # - `=+` to "append".
++
++  # Cf. https://web.archive.org/web/20220912081901/https://developer.download.nvidia.com/compute/DevZone/docs/html/C/doc/nvcc.pdf
++
++  # We set all variables with the lowest priority (=+), but we do force
++  # nvcc to use the fixed backend toolchain. Cf. comments in
++  # backend-stdenv.nix
++
++  # As an example, here's the nvcc.profile for CUDA 11.8-12.4 (yes, that is a leading newline):
++
++  #
++  # TOP              = $(_HERE_)/..
++  #
++  # NVVMIR_LIBRARY_DIR = $(TOP)/$(_NVVM_BRANCH_)/libdevice
++  #
++  # LD_LIBRARY_PATH += $(TOP)/lib:
++  # PATH            += $(TOP)/$(_NVVM_BRANCH_)/bin:$(_HERE_):
++  #
++  # INCLUDES        +=  "-I$(TOP)/$(_TARGET_DIR_)/include" $(_SPACE_)
++  #
++  # LIBRARIES        =+ $(_SPACE_) "-L$(TOP)/$(_TARGET_DIR_)/lib$(_TARGET_SIZE_)/stubs" "-L$(TOP)/$(_TARGET_DIR_)/lib$(_TARGET_SIZE_)"
++  #
++  # CUDAFE_FLAGS    +=
++  # PTXAS_FLAGS     +=
++
++  # And here's the nvcc.profile for CUDA 12.5:
++
++  #
++  # TOP              = $(_HERE_)/..
++  #
++  # CICC_PATH        = $(TOP)/nvvm/bin
++  # CICC_NEXT_PATH   = $(TOP)/nvvm-next/bin
++  # NVVMIR_LIBRARY_DIR = $(TOP)/nvvm/libdevice
++  #
++  # LD_LIBRARY_PATH += $(TOP)/lib:
++  # PATH            += $(CICC_PATH):$(_HERE_):
++  #
++  # INCLUDES        +=  "-I$(TOP)/$(_TARGET_DIR_)/include" $(_SPACE_)
++  #
++  # LIBRARIES        =+ $(_SPACE_) "-L$(TOP)/$(_TARGET_DIR_)/lib$(_TARGET_SIZE_)/stubs" "-L$(TOP)/$(_TARGET_DIR_)/lib$(_TARGET_SIZE_)"
++  #
++  # CUDAFE_FLAGS    +=
++  # PTXAS_FLAGS     +=
++
++  postInstall =
++    let
++      # TODO: Should we also patch the LIBRARIES line's use of $(TOP)/$(_TARGET_DIR_)?
++      oldNvvmDir = lib.concatStringsSep "/" (
++        [ "$(TOP)" ]
++        ++ lib.optionals (cudaOlder "12.5") [ "$(_NVVM_BRANCH_)" ]
++        ++ lib.optionals (cudaAtLeast "12.5") [ "nvvm" ]
++      );
++      newNvvmDir = "\${!outputBin:?}/nvvm";
++    in
++    lib.optionalString finalAttrs.finalPackage.meta.available (
++      # From CUDA 13.0, NVVM is available as a separate library and not bundled in the NVCC redist.
++      lib.optionalString (cudaOlder "13.0") ''
++        nixLog "moving $PWD/nvvm to ''${!outputBin:?} and renaming lib64 to lib"
++        moveToOutput "nvvm" "''${!outputBin:?}"
++        mv --verbose --no-clobber "${newNvvmDir}/lib64" "${newNvvmDir}/lib"
++        # nvlink loads ../nvvm/lib64/libnvvm.so for device link-time optimization (-dlto).
++        ln -sv lib "${newNvvmDir}/lib64"
++      ''
++      # NVVM is unpacked and made top-level; we cannot make a symlink to it because build systems (like CMake)
++      # may take the target and do relative path operations to it.
++      + lib.optionalString (cudaAtLeast "13.0") ''
++        nixLog "copying ${libnvvm} to ${newNvvmDir} and fixing permissions"
++        cp -rv "${libnvvm}" "${newNvvmDir}"
++        chmod -Rv u+w "${newNvvmDir}"
++      ''
++      # Unconditional patching to remove the use of $(_TARGET_SIZE_) since we don't use lib64 in Nixpkgs
++      + ''
++        nixLog 'removing $(_TARGET_SIZE_) from nvcc.profile'
++        substituteInPlace "''${!outputBin:?}/bin/nvcc.profile" \
++          --replace-fail \
++            '$(_TARGET_SIZE_)' \
++            ""
++      ''
++      # CUDA 13.0+ introduced
++      # SYSTEM_INCLUDES +=  "-isystem" "$(TOP)/$(_TARGET_DIR_)/include/cccl" $(_SPACE_)
++      # so we need to make sure to patch the reference to cccl.
++      + lib.optionalString (cudaAtLeast "13.0") ''
++        nixLog "patching nvcc.profile to include correct path to cccl"
++        substituteInPlace "''${!outputBin:?}/bin/nvcc.profile" \
++          --replace-fail \
++            '$(TOP)/$(_TARGET_DIR_)/include/cccl' \
++            "${lib.getOutput "include" cccl}/include"
++      ''
++      # Unconditional patching to switch to the correct include paths.
++      # NOTE: _TARGET_DIR_ appears to be used for the target architecture, which is relevant for cross-compilation.
++      + ''
++        nixLog "patching nvcc.profile to use the correct include paths"
++        substituteInPlace "''${!outputBin:?}/bin/nvcc.profile" \
++          --replace-fail \
++            '$(TOP)/$(_TARGET_DIR_)/include' \
++            "''${!outputInclude:?}/include"
++      ''
++      # Fixup the nvcc.profile to use the correct paths for NVVM.
++      # NOTE: In our replacement substitution, we use double quotes to allow for variable expansion.
++      # NOTE: We use a trailing slash only on the NVVM directory replacement to prevent partial matches.
++      + ''
++        nixLog "patching nvcc.profile to use the correct NVVM paths"
++        substituteInPlace "''${!outputBin:?}/bin/nvcc.profile" \
++          --replace-fail \
++            '${oldNvvmDir}/' \
++            "${newNvvmDir}/"
++
++        nixLog "adding ${newNvvmDir} to nvcc.profile"
++        cat << EOF >> "''${!outputBin:?}/bin/nvcc.profile"
++
++        # Expose the split-out nvvm
++        LIBRARIES =+ \$(_SPACE_) "-L${newNvvmDir}/lib"
++        INCLUDES =+ \$(_SPACE_) "-I${newNvvmDir}/include"
++        EOF
++      ''
++      # Add the dependency on backendStdenv.cc to the nvcc.profile.
++      # NOTE: NVCC explodes in horrifying fashion if GCC is not on PATH -- it fails even before
++      # reading nvcc.profile!
++      + ''
++        nixLog "setting compiler-bindir to backendStdenv.cc in nvcc.profile"
++        cat << EOF >> "''${!outputBin:?}/bin/nvcc.profile"
++        # Fix a compatible backend compiler
++        compiler-bindir = ${backendStdenv.cc}/bin
++        EOF
++
++        nixLog "wrapping nvcc to add backendStdenv.cc to its PATH"
++        wrapProgramBinary \
++          "''${!outputBin:?}/bin/nvcc" \
++          --prefix PATH : ${lib.makeBinPath [ backendStdenv.cc ]}
++      ''
++      # Fix compatibility with glibc 2.42:
++      # The cospi|sinpi|rsqrt function signatures in include/common/math_functions.h do not match
++      # glibc 2.42's.
++      # Indeed, there they are declared with noexcept(true) which is not the case in cuda_nvcc.
++      # - In CUDA < 13.0, sinpi/cospi/rsqrt all lack exception specifiers.
++      # - In CUDA >= 13.0, NVIDIA fixed sinpi/cospi (using __NV_IEC_60559_FUNCS_EXCEPTION_SPECIFIER)
++      #   but rsqrt/rsqrtf still lack noexcept, so we only patch those.
++      #   As the CRT headers (including math_functions.h) moved to the cuda_crt package, the glibc
++      #   2.42 compatibility patch is applied there instead.
++      + lib.optionalString (cudaOlder "13.0" && lib.versionAtLeast glibc.version "2.42") ''
++        nixLog "Patching math_functions.h signatures to match glibc's ones"
++        substituteInPlace "''${!outputInclude:?}/include/crt/math_functions.h" \
++          --replace-fail \
++            "sinpi(double x);" \
++            "sinpi(double x) noexcept (true);" \
++          --replace-fail \
++            "sinpif(float x);" \
++            "sinpif(float x) noexcept (true);" \
++          --replace-fail \
++            "cospi(double x);" \
++            "cospi(double x) noexcept (true);" \
++          --replace-fail \
++            "cospif(float x);" \
++            "cospif(float x) noexcept (true);" \
++          --replace-fail \
++            "rsqrt(double x);" \
++            "rsqrt(double x) noexcept (true);" \
++          --replace-fail \
++            "rsqrtf(float x);" \
++            "rsqrtf(float x) noexcept (true);"
++
++        # math_functions.hpp has the same functions wrapped in __func__() macros.
++        # These also need throw() annotations to match glibc 2.42's declarations.
++        nixLog "Patching math_functions.hpp signatures to match glibc's ones"
++        substituteInPlace "''${!outputInclude:?}/include/crt/math_functions.hpp" \
++          --replace-fail \
++            "__func__(double rsqrt(const double a))" \
++            "__func__(double rsqrt(const double a) throw())" \
++          --replace-fail \
++            "__func__(double sinpi(double a))" \
++            "__func__(double sinpi(double a) throw())" \
++          --replace-fail \
++            "__func__(double cospi(double a))" \
++            "__func__(double cospi(double a) throw())" \
++          --replace-fail \
++            "__func__(float rsqrtf(const float a))" \
++            "__func__(float rsqrtf(const float a) throw())" \
++          --replace-fail \
++            "__func__(float sinpif(const float a))" \
++            "__func__(float sinpif(const float a) throw())" \
++          --replace-fail \
++            "__func__(float cospif(const float a))" \
++            "__func__(float cospif(const float a) throw())"
++      ''
++
++      # Fix clang CUDA compilation: host_defines.h redefines __noinline__ as
++      # __attribute__((noinline)), which conflicts with libstdc++ >=12 using
++      # __attribute__((__noinline__)) — the macro expands to
++      # __attribute__((__attribute__((noinline)))) which is invalid.
++      # Clang natively understands __noinline__ as an attribute so the macro
++      # is unnecessary. Skip it when clang is the compiler.
++      + lib.optionalString (cudaOlder "13.0") ''
++        nixLog "Patching host_defines.h to skip __noinline__ macro under clang"
++        substituteInPlace "''${!outputInclude:?}/include/crt/host_defines.h" \
++          --replace-fail \
++            '#if defined(__CUDACC__) || defined(__CUDA_ARCH__) || defined(__CUDA_LIBDEVICE__)' \
++            '#if (defined(__CUDACC__) || defined(__CUDA_ARCH__) || defined(__CUDA_LIBDEVICE__)) && !defined(__clang__)'
++      ''
++    );
++
++  brokenAssertions = [
++    # TODO(@connorbaker): Build fails on x86 when using pkgsLLVM.
++    #  .../include/crt/host_defines.h:67:2:
++    #  error: "libc++ is not supported on x86 system"
++    #
++    #     67 | #error "libc++ is not supported on x86 system"
++    #        |  ^
++    #
++    #  1 error generated.
++    #
++    #  # --error 0x1 --
++    {
++      message = "cannot use libc++ on x86_64-linux";
++      assertion = backendStdenv.hostNixSystem == "x86_64-linux" -> backendStdenv.cc.libcxx == null;
++    }
++  ];
++
++  meta = {
++    description = "CUDA compiler driver";
++    homepage = "https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc";
++    mainProgram = "nvcc";
++  };
++})
