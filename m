@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: atuin
-Date: Thu, 15 Oct 2026 10:59:51 +0000
-Message-ID: <573527.c6190474110@nixpkgs.nixlore.dev>
-In-Reply-To: <573527@nixpkgs.nixlore.dev>
-References: <573527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] chicken: Run egg tests in installCheckPhase
+Date: Thu, 15 Oct 2026 11:03:28 +0000
+Message-ID: <573155.c6190534850@nixpkgs.nixlore.dev>
+In-Reply-To: <573155@nixpkgs.nixlore.dev>
+References: <573155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573527#issuecomment-6190474110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573155#issuecomment-6190534850
+X-GitHub-Login: DerGuteMoritz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just copy it from some other rust package and then do nix-build -A atuin
+@nagy Alright, pushed your commit and my follow-up to fix the override issue (I think keeping the history is worthwhile for educational purposes alone!). As you can see, the secret ingredient is `finalAttrs.finalPackage` which I learned about just through this issue! Note how the final diff is even smaller now :raised_hands:  
+
+For some reason, a few eggs are now failing to build again. The `tick` failure was just a flaky test (re-running it manually fixed it) but e.g. `srfi-27` is properly broken now (also with just your commit). Will try to get to the bottom of this one, too.
