@@ -1,69 +1,24 @@
-From: =?utf-8?q?O=C4=9Fuzhan_=C3=96zkaya?= <ozkaya.ogzhn@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] manuale: init at 1.001-unstable-2021-08-18
-Date: Thu, 15 Oct 2026 11:24:07 +0000
-Message-ID: <574415.patch.23a46510abb7@nixpkgs.nixlore.dev>
-In-Reply-To: <574415@nixpkgs.nixlore.dev>
-References: <574415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] etherpad-lite: mark vulnerable
+Date: Thu, 15 Oct 2026 11:25:19 +0000
+Message-ID: <574416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574415/commits/23a46510abb75d03439e272425469c507dc711f7
-X-GitHub-Login: ozozka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/manuale/package.nix | 44 +++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/ma/manuale/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #572883.
 
-diff --git a/pkgs/by-name/ma/manuale/package.nix b/pkgs/by-name/ma/manuale/package.nix
-new file mode 100644
-index 000000000000..68246acdea0c
---- /dev/null
-+++ b/pkgs/by-name/ma/manuale/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  installFonts,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "manuale";
-+  version = "1.001-unstable-2021-08-18";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "Omnibus-Type";
-+    repo = "Manuale";
-+    rev = "20a5ab6a0da1c8cb56916d843e50db0ad6b6dfd3";
-+    hash = "sha256-se4sySh0iQZN7Mek18ZmwSUIFcRWHTT/In3A9SJ9pfE=";
-+  };
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+
-+  nativeBuildInputs = [ installFonts ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/Omnibus-Type/Manuale/";
-+    description = "Serif typeface designed for print and online books, newspapers and magazines";
-+    license = lib.licenses.ofl;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ ozozka ];
-+  };
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574416
+base-commit: 2cc731cfe9ca8089bfdeebf64364ea8094babe3b
