@@ -1,53 +1,203 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.flashinfer-jit-cache: init at 0.7.2
-Date: Thu, 15 Oct 2026 22:23:06 +0000
-Message-ID: <574632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.flashinfer-jit-cache: init at 0.6.17
+Date: Thu, 15 Oct 2026 22:23:07 +0000
+Message-ID: <574632.patch.8e89b89ad1d0@nixpkgs.nixlore.dev>
+In-Reply-To: <574632@nixpkgs.nixlore.dev>
+References: <574632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574632/commits/8e89b89ad1d0d2e59d980e13031f05ea3d8452d8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [flashinfer-jit-cache](https://github.com/flashinfer-ai/flashinfer/tree/main/flashinfer-jit-cache) which is necessary to unlock the vLLM CUDA build.
-
-cc @nixos/cuda-maintainers
-
-PR assisted by Claude Opus 5
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574632
-base-commit: 48a41e5428d587bb29a713c53865d1d3338193ce
+ .../flashinfer-jit-cache/default.nix          | 163 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 165 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flashinfer-jit-cache/default.nix
+
+diff --git a/pkgs/development/python-modules/flashinfer-jit-cache/default.nix b/pkgs/development/python-modules/flashinfer-jit-cache/default.nix
+new file mode 100644
+index 000000000000..18e81e56fd05
+--- /dev/null
++++ b/pkgs/development/python-modules/flashinfer-jit-cache/default.nix
+@@ -0,0 +1,163 @@
++{
++  lib,
++  buildPythonPackage,
++  build,
++
++  # build-system
++  apache-tvm-ffi,
++  numpy,
++  nvidia-ml-py,
++  packaging,
++  requests,
++  setuptools,
++  torch,
++  tqdm,
++
++  # nativeBuildInputs
++  ninja,
++  cudaPackages,
++
++  # dependencies
++  flashinfer-python,
++
++  # passthru
++  writableTmpDirAsHomeHook,
++
++  cudaSupport ? torch.cudaSupport,
++  cudaCapabilities ? torch.cudaCapabilities,
++}:
++
++buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
++  pname = "flashinfer-jit-cache";
++  # flashinfer requires the exact same version for the jit cache
++  inherit (flashinfer-python) version src;
++  pyproject = true;
++  __structuredAttrs = true;
++
++  build-system = [
++    apache-tvm-ffi
++    numpy
++    nvidia-ml-py
++    packaging
++    requests
++    setuptools
++    torch
++    tqdm
++  ];
++
++  nativeBuildInputs = [
++    build
++    ninja
++    (lib.getBin cudaPackages.cuda_nvcc)
++  ];
++
++  buildInputs = with cudaPackages; [
++    cccl
++    cuda_cudart
++    libcublas
++    libcurand
++  ];
++
++  env = {
++    # The JIT compiler expects a regular CUDA toolkit layout (`bin/nvcc`, `include`, `lib64`)
++    CUDA_HOME = flashinfer-python.cudaHome;
++    # Dependencies of the shim: one `flashinfer-jit-cache-smXX` provider per architecture
++    FLASHINFER_JIT_CACHE_PROVIDER_ARCHS = lib.concatStringsSep " " cudaCapabilities;
++  };
++  # Exposed as a bash array (`__structuredAttrs`) to build one provider per architecture
++  inherit cudaCapabilities;
++
++  preBuild =
++    # Otherwise, fails at build time with:
++    #   PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
++    ''
++      export FLASHINFER_WORKSPACE_BASE=$(mktemp -d)
++    ''
++    # Otherwise, ninja uses all the available cores
++    + ''
++      export MAX_JOBS=$NIX_BUILD_CORES
++    ''
++    # The `flashinfer-jit-cache` distribution is only a shim discovering the per-architecture
++    # providers (`flashinfer-jit-cache-smXX`) which contain the AOT-compiled kernels.
++    # Build one provider wheel per architecture, all installed alongside the shim, as they share the
++    # `flashinfer_jit_cache` python package.
++    + ''
++      for arch in "''${cudaCapabilities[@]}"; do
++        nixLog "Building flashinfer-jit-cache provider for CUDA architecture $arch"
++
++        FLASHINFER_JIT_CACHE_PROVIDER_ARCH="$arch" \
++          pyproject-build --no-isolation --skip-dependency-check --wheel --outdir dist/ \
++          flashinfer-jit-cache-provider
++
++        # Do not leak build artifacts into the next provider
++        rm -rf \
++          flashinfer-jit-cache-provider/build \
++          flashinfer-jit-cache-provider/*.egg-info \
++          flashinfer-jit-cache-provider/flashinfer_jit_cache_provider/jit_cache \
++          flashinfer-jit-cache-provider/flashinfer_jit_cache_provider/manifest.json
++      done
++    '';
++
++  pypaBuildFlags = [ "flashinfer-jit-cache" ];
++
++  # The AOT modules reference template instantiations that are never called (nor compiled).
++  # This only works with lazy binding, which `bindnow` (`-z now`) breaks: "undefined symbol".
++  hardeningDisable = [ "bindnow" ];
++
++  dependencies = [
++    flashinfer-python
++  ];
++
++  # The shim only depends on the providers, which are built (but not yet installed) alongside it
++  dontCheckRuntimeDeps = true;
++
++  pythonImportsCheck = [ "flashinfer_jit_cache" ];
++
++  # Ensure that every provider is discovered by the shim
++  postInstallCheck = ''
++    python - <<EOF
++    import flashinfer_jit_cache
++    providers = flashinfer_jit_cache.get_jit_cache_providers()
++    print(providers)
++    assert len(providers) == ${toString (lib.length cudaCapabilities)}, providers
++    EOF
++  '';
++
++  passthru.gpuCheck =
++    (cudaPackages.writeGpuTestPython
++      {
++        name = "flashinfer-jit-cache-smoke-test";
++        libraries = ps: [ ps.flashinfer-jit-cache ];
++        gpuCheckArgs.nativeBuildInputs = [
++          # PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
++          writableTmpDirAsHomeHook
++        ];
++      }
++      # Run a kernel on the available GPU, from its provider, without falling back to JIT compilation
++      ''
++        import os
++        import runpy
++        import sys
++
++        os.environ["FLASHINFER_DISABLE_JIT"] = "1"
++
++        from flashinfer.jit import env
++
++        sys.argv = ["smoke-test", "--provider", env._cuda_architecture_for_device(0)]
++        runpy.run_path(
++            "${finalAttrs.src}/scripts/smoke_test_jit_cache_provider.py",
++            run_name="__main__",
++        )
++      ''
++    ).gpuCheck;
++
++  meta = {
++    broken = !cudaSupport;
++    description = "Pre-compiled JIT cache for FlashInfer";
++    homepage = "https://github.com/flashinfer-ai/flashinfer/tree/main/flashinfer-jit-cache";
++    changelog = "https://github.com/flashinfer-ai/flashinfer/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    teams = [ lib.teams.cuda ];
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 533643d23947..efe6e7f31e5a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6255,6 +6255,8 @@ self: super: with self; {
+ 
+   flash-mla = callPackage ../development/python-modules/flash-mla { };
+ 
++  flashinfer-jit-cache = callPackage ../development/python-modules/flashinfer-jit-cache { };
++
+   flashinfer-python = callPackage ../development/python-modules/flashinfer-python { };
+ 
+   flashtext = callPackage ../development/python-modules/flashtext { };
