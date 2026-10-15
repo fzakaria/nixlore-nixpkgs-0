@@ -1,15 +1,24 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: 3.8.9 -> 3.8.10
-Date: Thu, 15 Oct 2026 12:57:59 +0000
-Message-ID: <574213.c6192609533@nixpkgs.nixlore.dev>
-In-Reply-To: <574213@nixpkgs.nixlore.dev>
-References: <574213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.licenses.helpers: handle string and list licenses correctly
+Date: Thu, 15 Oct 2026 12:58:27 +0000
+Message-ID: <574361.rc4283234431@nixpkgs.nixlore.dev>
+In-Reply-To: <574361.patch.aafc4bd3b487@nixpkgs.nixlore.dev>
+References: <574361@nixpkgs.nixlore.dev> <574361.patch.aafc4bd3b487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574213#issuecomment-6192609533
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574361#discussion_r4283234431
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, i think it's a ton of cherry-picks of merge commits from their master branch to the release branch. i have no idea how to review it or to ascertain what's going on in those 220 merges in a reasonable way…
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -95,20 +95,11 @@ let
+>  
+>    hasListedLicense =
+>      assert areLicenseListsValid;
+> -    list:
+> +    list: attrs:
+>      let
+
+Let variable should be created _before_ `attrs:` so it's only made once.
