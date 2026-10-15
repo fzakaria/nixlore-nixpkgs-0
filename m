@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] spotify: modernize and refactor
-Date: Thu, 15 Oct 2026 12:32:22 +0000
-Message-ID: <553987.rc4282979814@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2026 16:52:47 +0000
+Message-ID: <553987.rc4285842173@nixpkgs.nixlore.dev>
 In-Reply-To: <553987.rc3807208997@nixpkgs.nixlore.dev>
 References: <553987@nixpkgs.nixlore.dev> <553987.rc3807208997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553987#discussion_r4282979814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553987#discussion_r4285842173
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 >      libxcb
 > +    #libx11
 
-Do we catch when a binary fails? If so I would rather remove them from the other list, to not have commented code.
+No, we don't catch anything unfortunately.
+IMHO the current way of structuring the deps it good, maybe I should add the exact commands to the comments to fully reproduce where the deps are from
