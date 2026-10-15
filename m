@@ -1,49 +1,49 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "Tom Vincent" <git@tlvince.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepseek-harness: 0.2.1-alpha.2 -> 0.2.1-alpha.3
-Date: Thu, 15 Oct 2026 07:56:55 +0000
-Message-ID: <574341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepseek-harness: 0.2.1-alpha.2 -> 0.2.1-alpha.3
+Date: Thu, 15 Oct 2026 07:56:56 +0000
+Message-ID: <574341.patch.0ba34099878f@nixpkgs.nixlore.dev>
+In-Reply-To: <574341@nixpkgs.nixlore.dev>
+References: <574341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574341/commits/0ba34099878fa2bcbd052306bf0063862896e9a8
 X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.1-alpha.3
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574341
-base-commit: 764fcbdb905fa3cf4b789b0b044df5455e0f2b28
+ pkgs/by-name/de/deepseek-harness/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/de/deepseek-harness/package.nix b/pkgs/by-name/de/deepseek-harness/package.nix
+index 17e05e985aed..60319107d557 100644
+--- a/pkgs/by-name/de/deepseek-harness/package.nix
++++ b/pkgs/by-name/de/deepseek-harness/package.nix
+@@ -16,7 +16,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "deepseek-harness";
+-  version = "0.2.1-alpha.2";
++  version = "0.2.1-alpha.3";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "deepseek-ai";
+     repo = "deepseek-harness";
+     tag = "dsh-v${finalAttrs.version}";
+-    hash = "sha256-jTbJYG/X2yl5Gc7UxWHX8jel0tPQF1EC01QPdWRXvOU=";
++    hash = "sha256-W8iZIFJ7+RlB1O88D0g7fmAgPIFhVu2xnjtkVl90fMg=";
+ 
+     # Capture the commit hash at fetch time to avoid git build dependency
+     leaveDotGit = true;
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_11;
+     fetcherVersion = 4;
+-    hash = "sha256-xj6Pw00JIpLHjRS7NROKTNY+GdExEKvHRyjJOwmyNXU=";
++    hash = "sha256-gfDO4Z6Uks1dFLs7A+96tqTKEF1zEbZjVsQZzSQPFYA=";
+   };
+ 
+   nativeBuildInputs = [
