@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparsehash: modernize
-Date: Thu, 15 Oct 2026 21:12:32 +0000
-Message-ID: <573763.merged.1792098752@nixpkgs.nixlore.dev>
-In-Reply-To: <573763@nixpkgs.nixlore.dev>
-References: <573763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nzbhydra2: 8.9.0 -> 9.1.1
+Date: Thu, 15 Oct 2026 21:16:36 +0000
+Message-ID: <574030.c6202457219@nixpkgs.nixlore.dev>
+In-Reply-To: <574030@nixpkgs.nixlore.dev>
+References: <574030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573763
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574030#issuecomment-6202457219
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6968f7fdcf8556810e371d96ae5edc50a3abda3f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7763
