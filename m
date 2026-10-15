@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ergochat: 2.17.0 -> 2.19.1
-Date: Tue, 13 Oct 2026 17:06:45 +0000
-Message-ID: <502133.closed.1791911205@nixpkgs.nixlore.dev>
-In-Reply-To: <502133@nixpkgs.nixlore.dev>
-References: <502133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua5: lua5_2_compat -> lua5_5_compat
+Date: Thu, 15 Oct 2026 14:23:08 +0000
+Message-ID: <502316.c6194378564@nixpkgs.nixlore.dev>
+In-Reply-To: <502316@nixpkgs.nixlore.dev>
+References: <502316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502133
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502316#issuecomment-6194378564
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by a3c536668c0d, which already makes `lua5` an alias for `lua5_5_compat` and adds the release note.
