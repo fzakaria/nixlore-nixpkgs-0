@@ -1,22 +1,23 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "MrAbhi19" <MrAbhi19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.XMLTwig: fix cross-compiled xml_grep interpreter
-Date: Thu, 15 Oct 2026 08:46:10 +0000
-Message-ID: <574123.r5530442473@nixpkgs.nixlore.dev>
-In-Reply-To: <574123@nixpkgs.nixlore.dev>
-References: <574123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netgen-vlsi: 1.5.324 -> 1.5.325
+Date: Thu, 15 Oct 2026 08:47:00 +0000
+Message-ID: <574356.r5530451639@nixpkgs.nixlore.dev>
+In-Reply-To: <574356@nixpkgs.nixlore.dev>
+References: <574356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574123#pullrequestreview-5530442473
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574356#pullrequestreview-5530451639
+X-GitHub-Login: MrAbhi19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Hi, this PR seems a bit tricky to review, and a bit over-complicated:
+Tested locally on `x86_64-linux`:
+- [x] Package builds successfully (`netgen-vlsi`)
+- [x] Binary launches and basic functionality verified
 
-- It includes a python based test that afaik checks what the shebang in a generated script it
-- It reformats the entire `buildPerlPackage` block
+LGTM!
 
-Please keep changes discrete and reviewable.
+Reviewed-by: MrAbhi19 <MrAbhi19@users.noreply.github.com>
