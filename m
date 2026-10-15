@@ -1,89 +1,38 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_cudatext:_1.237.1.0_=E2=86=92_1.237.2.0?=
-Date: Thu, 15 Oct 2026 23:06:45 +0000
-Message-ID: <574637.patch.658c057766f0@nixpkgs.nixlore.dev>
-In-Reply-To: <574637@nixpkgs.nixlore.dev>
-References: <574637@nixpkgs.nixlore.dev>
+Subject: nixos/iotop: build failure at ensure-wrapper-integrity
+Date: Thu, 15 Oct 2026 23:06:54 +0000
+Message-ID: <574638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574637/commits/658c057766f010218c3adf324dcb2bc594c59c88
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574638
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cudatext/deps.json       |  8 ++++----
- pkgs/by-name/cu/cudatext/lazarus48.patch | 11 -----------
- pkgs/by-name/cu/cudatext/package.nix     |  6 ++----
- 3 files changed, 6 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/by-name/cu/cudatext/lazarus48.patch
+`programs.iotop.enable = true` now causes a build failure, as of
 
-diff --git a/pkgs/by-name/cu/cudatext/deps.json b/pkgs/by-name/cu/cudatext/deps.json
-index 7f0253e46747..67c0f90bf56a 100644
---- a/pkgs/by-name/cu/cudatext/deps.json
-+++ b/pkgs/by-name/cu/cudatext/deps.json
-@@ -16,8 +16,8 @@
-   },
-   "ATSynEdit": {
-     "owner": "Alexey-T",
--    "rev": "2026.10.03",
--    "hash": "sha256-bnIOQoaZQxa0B2Zyxy1B0FYbi8IXb4ja2wPtPIoSjdw="
-+    "rev": "2026.10.05",
-+    "hash": "sha256-am6sT1e7zzO7oUVNEz09I54Ee6J9p0ErJNlTTu/b/YQ="
-   },
-   "ATSynEdit_Cmp": {
-     "owner": "Alexey-T",
-@@ -51,7 +51,7 @@
-   },
-   "bgrabitmap": {
-     "owner": "bgrabitmap",
--    "rev": "v11.6.6",
--    "hash": "sha256-bA8tvo7Srm5kIZTVWEA2+gjqHab7LByyL/zqdQxeFlA="
-+    "rev": "v11.6.8",
-+    "hash": "sha256-g6ujLtG1JetOuY/bv3MIL/sDq5RIm8fvWyJBlmUwCDA="
-   }
- }
-diff --git a/pkgs/by-name/cu/cudatext/lazarus48.patch b/pkgs/by-name/cu/cudatext/lazarus48.patch
-deleted file mode 100644
-index 6c709a107473..000000000000
---- a/pkgs/by-name/cu/cudatext/lazarus48.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- i/ATSynEdit/atsynedit/atsynedit_canvasproc_text_gtk3.pas
--+++ w/ATSynEdit/atsynedit/atsynedit_canvasproc_text_gtk3.pas
--@@ -162,7 +162,7 @@ begin
--       cairo_get_font_matrix(ct, @LastFontMatrix);
-- 
--       // Calculate and cache the font baseline.
---      cairo_font_extents(ct, @extents);
--+      cairo_font_extents(Cairo.Pcairo_t(ct), @extents);
--       LastBaseline := Ceil(extents.height - extents.descent);
--     end;
-- 
-diff --git a/pkgs/by-name/cu/cudatext/package.nix b/pkgs/by-name/cu/cudatext/package.nix
-index 2e1456def3b6..5cda38bdde48 100644
---- a/pkgs/by-name/cu/cudatext/package.nix
-+++ b/pkgs/by-name/cu/cudatext/package.nix
-@@ -42,19 +42,17 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cudatext";
--  version = "1.237.1.0";
-+  version = "1.237.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Alexey-T";
-     repo = "CudaText";
-     tag = finalAttrs.version;
--    hash = "sha256-7u4mddZO5uT64HjbgRrznPkyp/CvPKqFFBgvEEe6vQ0=";
-+    hash = "sha256-K2GGfgWyXV92s6TEWP4T2qfWFF4QRXmxaaGUoidP8oE=";
-   };
- 
-   patches = [
-     ./proc_globdata.patch
--    # https://github.com/Alexey-T/ATSynEdit/issues/388
--    ./lazarus48.patch
-   ];
- 
-   prePatch = lib.concatStringsSep "\n" (
+- #570085
+
+```console
+$ nix build --impure --expr '(import ./nixos { configuration = { boot.loader.grub.enable = false; fileSystems."/".fsType = "tmpfs"; programs.iotop.enable = true; system.stateVersion = "26.11"; }; }).config.system.build.toplevel'
+error: Cannot build '/nix/store/zgjb50hhbb3f2iaznfqx9qbxjxvks3vm-ensure-wrapper-integrity.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/8gac63crd564f9c29d0rrca319y1x0si-ensure-wrapper-integrity
+       Last 4 log lines:
+       > Checking that Nix store paths of all wrapped programs exist and are ELF executables... FAIL
+       > The target executable /nix/store/2p1h395majnl3wwd2rlq0r2szsajh9ck-iotop-0.6/bin/iotop is not an ELF! This is a security risk.
+       > Script wrappers (e.g. bash or python) are commonly susceptible to dangerous env var injections.
+       > 
+       For full logs, run:
+         nix log /nix/store/zgjb50hhbb3f2iaznfqx9qbxjxvks3vm-ensure-wrapper-integrity.drv
+❌ 
+error: Cannot build '/nix/store/qhb757ww102v7zsdsgmg1bh6j6gcix2k-nixos-system-nixos-26.11pre-git.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/hbfwn7nk6d2jb6wgx0ik3nwjny4wai6k-nixos-system-nixos-26.11pre-git
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/574638
