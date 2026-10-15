@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rime-wanxiang: 18.0.16 -> 18.1.2
-Date: Thu, 15 Oct 2026 07:25:35 +0000
-Message-ID: <574316.patch.0aa35184e1aa@nixpkgs.nixlore.dev>
-In-Reply-To: <574316@nixpkgs.nixlore.dev>
-References: <574316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.mcdreforged: 2.15.7 -> 2.16.0
+Date: Thu, 15 Oct 2026 07:29:00 +0000
+Message-ID: <574315.c6186886395@nixpkgs.nixlore.dev>
+In-Reply-To: <574315@nixpkgs.nixlore.dev>
+References: <574315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574316/commits/0aa35184e1aacc8f0a26f1e8618320c43f8a0412
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574315#issuecomment-6186886395
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rime-wanxiang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ri/rime-wanxiang/package.nix b/pkgs/by-name/ri/rime-wanxiang/package.nix
-index afa336563122..20c96ce94f85 100644
---- a/pkgs/by-name/ri/rime-wanxiang/package.nix
-+++ b/pkgs/by-name/ri/rime-wanxiang/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rime-wanxiang";
--  version = "18.0.16";
-+  version = "18.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "amzxyz";
-     repo = "rime-wanxiang";
-     tag = "v" + finalAttrs.version;
--    hash = "sha256-hVKR9ZY53GLn+nVPBzo8gNwYZHGcpu4XU4jUjbW0Ybs=";
-+    hash = "sha256-J1Tq9moxZ/qAVxBUoP0Yk5Pj/VaHCTtlHWXZ/NMlyjY=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ab42ff0`](https://github.com/Defelo/nixpkgs-review-gha/commit/ab42ff0aa70bd3610c05555df1a24e5c6036050b))
+
+Command: `nixpkgs-review pr 574315`
+Commit: [`4592b108487c60b774523a967599223bbd43bf28`](https://github.com/NixOS/nixpkgs/commit/4592b108487c60b774523a967599223bbd43bf28) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4592b108487c60b774523a967599223bbd43bf28..pull/574315/head))
+Merge: [`d52cb3a055e511f22bd41dab180d72121c95c35f`](https://github.com/NixOS/nixpkgs/commit/d52cb3a055e511f22bd41dab180d72121c95c35f)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/38698244297/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.mcdreforged
+- mcdreforged
+- python313Packages.mcdreforged
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- mcdreforged
+- python313Packages.mcdreforged
+- python314Packages.mcdreforged
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- mcdreforged
+- python313Packages.mcdreforged
+- python314Packages.mcdreforged
