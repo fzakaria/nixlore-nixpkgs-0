@@ -1,15 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "henrirosten" <henrirosten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnscache: add postBuild option for the root directory
-Date: Thu, 15 Oct 2026 03:01:37 +0000
-Message-ID: <573460.closed.1792033297@nixpkgs.nixlore.dev>
-In-Reply-To: <573460@nixpkgs.nixlore.dev>
-References: <573460@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.sqliteschema
+Date: Thu, 15 Oct 2026 03:23:18 +0000
+Message-ID: <573084.c6183666613@nixpkgs.nixlore.dev>
+In-Reply-To: <573084@nixpkgs.nixlore.dev>
+References: <573084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573460
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573084#issuecomment-6183666613
+X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed with: https://github.com/NixOS/nixpkgs/pull/573108
