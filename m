@@ -1,97 +1,42 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] freerdp: 3.31.1 -> 3.32.0
-Date: Thu, 15 Oct 2026 13:01:57 +0000
-Message-ID: <574282.c6192685073@nixpkgs.nixlore.dev>
-In-Reply-To: <574282@nixpkgs.nixlore.dev>
-References: <574282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zizmor: 1.30.1 -> 1.31.0
+Date: Thu, 15 Oct 2026 13:02:46 +0000
+Message-ID: <574442.c6192703188@nixpkgs.nixlore.dev>
+In-Reply-To: <574442@nixpkgs.nixlore.dev>
+References: <574442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574282#issuecomment-6192685073
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574442#issuecomment-6192703188
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-Command: `nixpkgs-review pr 574282`
-Commit: [`0560b1a9309cbeec5b03211f2f8cb32251ab88b1`](https://github.com/NixOS/nixpkgs/commit/0560b1a9309cbeec5b03211f2f8cb32251ab88b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0560b1a9309cbeec5b03211f2f8cb32251ab88b1..pull/574282/head))
-Merge: [`c912c643a25e2879f2789786c000d22283e9c93a`](https://github.com/NixOS/nixpkgs/commit/c912c643a25e2879f2789786c000d22283e9c93a)
+Command: `nixpkgs-review pr 574442`
+Commit: [`293442244f42bdbcace6d80cb53fd484713758e5`](https://github.com/NixOS/nixpkgs/commit/293442244f42bdbcace6d80cb53fd484713758e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/293442244f42bdbcace6d80cb53fd484713758e5..pull/574442/head))
+Merge: [`e3a2e10bba822afd9c2967e8e834600cf6cce657`](https://github.com/NixOS/nixpkgs/commit/e3a2e10bba822afd9c2967e8e834600cf6cce657)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38736043714/attempts/1
+Triggered by @BatteredBunny (52951851)
+Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/38737417680/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 18 packages built:
-
-- freerdp
-- brutespray
-- crowbar
-- gnome-connections
-- gtk-frdp
-- guacamole-server
-- gnome-remote-desktop
-- gnome-control-center
-- medusa
-- kdePackages.krdp
-- kdePackages.krdc
-- remmina
-- weston
-- winboat
-- x11docker
-- xwayland-run
-- phosh
-- phosh-mobile-settings
+- zizmor
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 16 packages built:
-
-- freerdp
-- brutespray
-- crowbar
-- gnome-remote-desktop
-- gtk-frdp
-- gnome-connections
-- gnome-control-center
-- medusa
-- kdePackages.krdp
-- kdePackages.krdc
-- remmina
-- weston
-- x11docker
-- xwayland-run
-- phosh
-- phosh-mobile-settings
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- brutespray
-- gtk-frdp
-
-  :white_check_mark: 3 packages built:
-
-- freerdp
-- medusa
-- remmina
+- zizmor
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-  :x: 2 packages failed to build:
-
-- brutespray
-- gtk-frdp
-
-  :white_check_mark: 3 packages built:
-
-- freerdp
-- medusa
-- remmina
+- zizmor
