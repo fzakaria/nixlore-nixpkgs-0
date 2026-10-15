@@ -1,17 +1,19 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kmock: 0.6 -> 0.7
-Date: Thu, 15 Oct 2026 09:20:24 +0000
-Message-ID: <573128.r5530843542@nixpkgs.nixlore.dev>
-In-Reply-To: <573128@nixpkgs.nixlore.dev>
-References: <573128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] chicken: Run egg tests in installCheckPhase
+Date: Thu, 15 Oct 2026 09:49:57 +0000
+Message-ID: <573155.c6189280116@nixpkgs.nixlore.dev>
+In-Reply-To: <573155@nixpkgs.nixlore.dev>
+References: <573155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573128#pullrequestreview-5530843542
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573155#issuecomment-6189280116
+X-GitHub-Login: DerGuteMoritz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Xophmeister That's very kind, appreciated :slightly_smiling_face: 
 
-Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
+@nagy Your patch works for the most part, thanks for reminding me of the fixed-point variant of `mkDerivation` :bow: I found one more shortcoming with it, though (apart from the double build): When a user applies additional overrides (via `overrideAttrs`) to the main derivation, those don't carry over to the internal unchecked derivation. I think I've found a way to fix this, though. Currently waiting for `nixpkgs-review` to finish before pushing the patch. I'll include your commit as-is for proper attribution.
+
+The double build is a bit annoying, too, as some eggs really do take quite some time to compile. I think I've found a nice way to carry my approach for re-using the no-check build result over to the new implementation, though. Coming up next then!
