@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avrdudess: drop
-Date: Thu, 15 Oct 2026 04:18:11 +0000
-Message-ID: <563002.c6184302675@nixpkgs.nixlore.dev>
-In-Reply-To: <563002@nixpkgs.nixlore.dev>
-References: <563002@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Thu, 15 Oct 2026 06:16:20 +0000
+Message-ID: <562905.c6185802746@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563002#issuecomment-6184302675
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6185802746
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ooo, interesting, I suppose I will draft this for the moment then
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/38691309704).
