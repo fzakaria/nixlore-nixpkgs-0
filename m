@@ -1,23 +1,27 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvme-rs: 0.2.2 -> 0.2.3
-Date: Thu, 15 Oct 2026 00:59:34 +0000
-Message-ID: <574022.rc4277898398@nixpkgs.nixlore.dev>
-In-Reply-To: <574022.rc4272657770@nixpkgs.nixlore.dev>
-References: <574022@nixpkgs.nixlore.dev> <574022.rc4272657770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] rocmPackages: 7.2.3 -> 10.1.0
+Date: Thu, 15 Oct 2026 01:02:03 +0000
+Message-ID: <573885.rc4277911097@nixpkgs.nixlore.dev>
+In-Reply-To: <573885.patch.386f847733ca@nixpkgs.nixlore.dev>
+References: <573885@nixpkgs.nixlore.dev> <573885.patch.386f847733ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574022#discussion_r4277898398
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885#discussion_r4277911097
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nv/nvme-rs/package.nix b/pkgs/by-name/nv/nvme-rs/package.nix
-> @@ -11,16 +11,16 @@
->  
->  rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "nvme-rs";
-> -  version = "0.2.2";
-> +  version = "0.2.3";
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -261,11 +261,27 @@ goBuild (finalAttrs: {
+> [...]
+> +      # preset (llama/server/CMakePresets.json) + local.cmake branch, then drop
+> +      # this remap.
+> +      rocmLinuxBackend =
+> +        if lib.versionAtLeast rocmMajorVersion "8" then
+> +          "rocm_v7_2"
+> +        else
+> +          "rocm_v${rocmMajorVersion}_${rocmMinorVersion}";
+>        llamaBackend =
 
-As this is a bot update PR, I'd suggest moving improvements like this to a separate PR
+conditionalizing like this makes little sense when only one rocmPackages variant is in tree
