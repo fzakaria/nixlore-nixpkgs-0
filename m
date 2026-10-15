@@ -1,15 +1,22 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri-qt6.lomiri-ui-toolkit: 1.3.5908 -> 1.3.5909
-Date: Thu, 15 Oct 2026 15:33:22 +0000
-Message-ID: <573200.merged.1792078402@nixpkgs.nixlore.dev>
-In-Reply-To: <573200@nixpkgs.nixlore.dev>
-References: <573200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] borgbackup: fix build with __structuredAttrs
+Date: Thu, 15 Oct 2026 16:34:52 +0000
+Message-ID: <573482.r5536589230@nixpkgs.nixlore.dev>
+In-Reply-To: <573482@nixpkgs.nixlore.dev>
+References: <573482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573200
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573482#pullrequestreview-5536589230
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2acf185a6a2a491f70e4f2c797d548d3fa31d2b8.
+Approved.
+
+- Diff LGTM
+- Verified that the package builds on `x86_64-linux`
+- Verified that `nixosTests.borgbackup` builds on `x86_64-linux`
+- Verified basic functionality of the `borg` binary by following the [quickstart](https://borgbackup.readthedocs.io/en/1.4-maint/quickstart.html) on `x86_64-linux`
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
