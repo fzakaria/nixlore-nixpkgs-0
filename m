@@ -1,34 +1,68 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/tests/strings.sh: accept Nix and Lix error wording
-Date: Thu, 15 Oct 2026 00:31:27 +0000
-Message-ID: <574183.c6181567627@nixpkgs.nixlore.dev>
-In-Reply-To: <574183@nixpkgs.nixlore.dev>
-References: <574183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] restate: fix build with glibc 2.44 and on darwin
+Date: Thu, 15 Oct 2026 00:31:45 +0000
+Message-ID: <574205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574183#issuecomment-6181567627
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574205
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps we should remove the regex altogether; the fact that Nix fails is more important than the error message it emits, and that would make the test more future-proof.
+`restate` currently fails to build on all platforms; the vendored `krb5-src` crate's build script is the first thing to break:
 
-Agreed, I will pursue @xokdvium's suggestion here, as I didn't author the code, I did not want to assume your intent here in the test code.
+- **Linux** (glibc 2.44): `ccbase.c:207:8: error: assignment discards 'const' qualifier from pointer target type [-Werror=discarded-qualifiers]`, because glibc now provides C23 const-preserving `strchr`.
+- **Darwin**: `/bin/sh: mig: command not found` while generating `kcmrpc.h`.
 
-> 
-> If writing unit tests that check error conditions requires one to verify those tests under both Nix and CppLix, I'm going to be marginally less likely to write such tests. But as long as we (NixOS/nixpkgs) consider CppLix to be supported as a ‘tier-one’ implementation, we may as well enforce it.
+Changes:
 
-I also don't think that test authors should have to verify errors paths under two (or more) implementations by hand and I think it's a loss you would stop writing tests for that. I believe putting more than one implementation in CI make the conditions easier to write because you stop chasing what needs to be run to write it and it helps knowing when the conditions is too depend on a specific message.
+- Add `-Wno-error=discarded-qualifiers` (GCC only).
+- Add `darwin.bootstrap_cmds` (provides `mig`) on Darwin.
+- Only pass `-std=gnu17` to GCC. With `mig` fixed, Darwin then fails in `rust-librocksdb-sys` / `protobuf-src` because clang rejects `-std=gnu17` for C++ sources (`invalid argument '-std=gnu17' not allowed with 'C++'`); clang already defaults to gnu17 for C.
 
-On the bigger question of whether this PR is a proxy for "is Lix a tier one" implementation, I think you are getting the wrong impression here. This brittleness is symmetric with CppNix itself, that is, past versions of CppNix which are supported are broken by this change. The fix proposed here stands on its own.
+Failing build logs: https://github.com/sagikazarmark/nix-pkg-cache/actions/runs/38402783417
 
-If adding Lix to the CI is contentious, I'm happy to split it into another PR and leave the call to the nixpkgs-ci team; I surmise this would improve the quality of the tests because it brings diversity and will help making tests more robust including for previous CppNix versions.
+Opened as a draft until full builds are confirmed. Since the package is unfree (BSL 1.1), CI won't build it.
 
-> I question the wisdom of continuing this support, but that's a much bigger conversation, and we probably haven't yet encountered enough pebbles like this to offset the value of having an alternate implementation our infra can flip to when it's useful to us. Someone should be accumulating these pebbles, though. Not sure who; maybe @NixOS/nixpkgs-ci?
+What was verified so far:
+- `nixfmt` clean; evaluates on x86_64-linux, aarch64-linux and aarch64-darwin with the expected flags/inputs.
+- aarch64-darwin (via override, `doCheck = false`): `mig` fix confirmed, `krb5-src` builds; the clang `-std=gnu17` failure that followed is what the third change addresses. Full build with all three changes not yet completed.
+- Linux: not yet built.
 
-On the pebbles, rather than leaving it to an unnamed "someone" or to the nixpkgs-ci team, I'm happy to own it if someone is willing to walk me through what does it entail. As proven by this PR, I opened the cleanup, and if we want it, a small guard (wrt to CI costs) so the next wording change is caught by CI instead of our downstream CI.
+**AI disclosure:** the diagnosis and this change were produced with Claude Code (claude-opus-5-5); see the `Assisted-by:` trailer. It will be reviewed by me before being marked ready.
 
-Finally and interestingly, I think what you are questioning here is the nixpkgs' decades-scale reproducibility promise, whether we (@NixOS/nixpkgs) are willing to depend on a single evaluator's continued buildability and stable semantics, or want a second implementation as a hedge. Back when I was maintainer of CppNix in Nixpkgs, we did not have this choice.
+## Things done
 
-I think I'm curious about @xokdvium opinions on this last topic given his involvement in CppNix.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574205
+base-commit: 1e7da2489c0ba3a06bceec1b444fbc02c5223ab1
