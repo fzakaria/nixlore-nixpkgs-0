@@ -1,18 +1,16 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/tests: implement X11 for nspawn; nixos/tests/firefox*: migrate to nspawn
-Date: Thu, 15 Oct 2026 08:33:55 +0000
-Message-ID: <543078.c6187947601@nixpkgs.nixlore.dev>
-In-Reply-To: <543078@nixpkgs.nixlore.dev>
-References: <543078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nuvio-desktop: init at 0.1.39-alpha, nuvio-engine: init at 0.1.7
+Date: Thu, 15 Oct 2026 20:34:32 +0000
+Message-ID: <543092.c6201723580@nixpkgs.nixlore.dev>
+In-Reply-To: <543092@nixpkgs.nixlore.dev>
+References: <543092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#issuecomment-6187947601
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543092#issuecomment-6201723580
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like I can't run this interactively as non-root?
-
-Correct, but that's not because of the changes from this PR.
-(https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py#L173) it's the normal systemd nspawn behavior
+bumped to 0.1.30-alpha, also packaged nuvio-engine which replaces TorrServer now
+(not tested yet though)
