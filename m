@@ -1,17 +1,17 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gradient: init at 2.0.0, gradient-cli: init at 2.0.0, nixos/gradient: init module
-Date: Wed, 14 Oct 2026 13:45:36 +0000
-Message-ID: <506976.rc4271592837@nixpkgs.nixlore.dev>
-In-Reply-To: <506976.rc4269917460@nixpkgs.nixlore.dev>
-References: <506976@nixpkgs.nixlore.dev> <506976.rc4269917460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: document pkgs.callPackage and friends
+Date: Thu, 15 Oct 2026 12:37:21 +0000
+Message-ID: <506597.c6192210221@nixpkgs.nixlore.dev>
+In-Reply-To: <506597@nixpkgs.nixlore.dev>
+References: <506597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506976#discussion_r4271592837
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506597#issuecomment-6192210221
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gradient/nix.nix b/pkgs/by-name/gr/gradient/nix.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I also updated to nix version 2.35.3.
+https://discourse.nixos.org/t/2026-10-14-documentation-team-meeting-notes/80573/1
