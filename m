@@ -1,72 +1,51 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/forgejo: remove gitea-actions-runner compatibility test
-Date: Thu, 15 Oct 2026 20:46:11 +0000
-Message-ID: <574596.patch.a2fe0aafd373@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/gitea-actions-runner: nudge users with `forgejo-runner` to `nixos/forgejo-runner`
+Date: Thu, 15 Oct 2026 20:46:12 +0000
+Message-ID: <574596.patch.0fe8f06799e8@nixpkgs.nixlore.dev>
 In-Reply-To: <574596@nixpkgs.nixlore.dev>
 References: <574596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574596/commits/a2fe0aafd373b5f8b878c224f58b5af5f0728f1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574596/commits/0fe8f06799e88599500c184b0f0ecba6880e246b
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: emilylange <git@emilylange.de>
 ---
- nixos/tests/forgejo.nix | 28 +---------------------------
- 1 file changed, 1 insertion(+), 27 deletions(-)
+ doc/release-notes/rl-2611.section.md                       | 2 ++
+ .../continuous-integration/gitea-actions-runner.nix        | 7 +++++++
+ 2 files changed, 9 insertions(+)
 
-diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
-index 3981cd748a90..4bba3bc23bb4 100644
---- a/nixos/tests/forgejo.nix
-+++ b/nixos/tests/forgejo.nix
-@@ -60,22 +60,6 @@ let
-             ];
-             services.openssh.enable = true;
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index ad11ae7c4a3b..428205306995 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -123,6 +123,8 @@
  
--            specialisation.gitea-actions-runner = {
--              inheritParentConfig = true;
--              configuration.services.gitea-actions-runner = {
--                package = pkgs.forgejo-runner;
--                instances."test" = {
--                  enable = true;
--                  name = "ci";
--                  url = "http://localhost:3000";
--                  labels = [
--                    # type ":host" does not depend on docker/podman/lxc
--                    "native:host"
--                  ];
--                  tokenFile = "/var/lib/forgejo/runner_token";
--                };
--              };
--            };
-             specialisation.forgejo-runner = {
-               inheritParentConfig = true;
-               configuration = (
-@@ -271,7 +255,7 @@ let
+ - `landrun` was updated to `0.1.17`, which included breaking changes, reference the [breaking changes](https://github.com/Zouuup/landrun/releases/tag/v0.1.17) section in the `landrun` release notes.
  
-               return status == "success"
++- `services.gitea-actions-runner` is no longer compatible with the `pkgs.forgejo-runner` executable, migrate to `services.forgejo-runner`.
++
+ - `gimp2` has been removed due to being unmaintained upstream, and depending on the deprecated GTK2 library. Along with that, all GIMP plugins in the `gimpPlugins` set that only worked with gimp 2.0 have been removed as well.
  
--          with subtest("Testing deprecated gitea-actions-runner registration and action workflow"):
-+          with subtest("Testing forgejo-runner registration and action workflow"):
-               # mirror "actions/checkout" action
-               client.succeed("cp -R ${checkoutActionSource}/ /tmp/checkout")
-               client.succeed("git -C /tmp/checkout init")
-@@ -294,17 +278,7 @@ let
-                   + f"-H 'Authorization: token {api_token}'"
-                   + ' -d \'{"has_actions":true}\'''
-               )
--              server.succeed(
--                  "su -l forgejo -c 'GITEA_WORK_DIR=/var/lib/forgejo forgejo actions generate-runner-token' | sed 's/^/TOKEN=/' | tee /var/lib/forgejo/runner_token"
--              )
--              server.succeed("${serverSystem}/specialisation/gitea-actions-runner/bin/switch-to-configuration test")
--              server.wait_for_unit("gitea-runner-test.service")
--              server.succeed("journalctl -o cat -u gitea-runner-test.service | grep -q 'Runner registered successfully'")
--
--              with server.nested("Waiting for the workflow run to be successful"):
--                  retry(lambda _: poll_workflow_action_status(0), 180)
+ - `libgdata` has been removed, as it was archived upstream and relied on the insecure libsoup 2.4.
+diff --git a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
+index 4e1c2e1c5875..35045850bead 100644
+--- a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
++++ b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
+@@ -191,6 +191,13 @@ in
+         assertion = wantsContainerRuntime -> hasDocker || hasPodman;
+         message = "Label configuration on gitea-actions-runner instance requires either docker or podman.";
+       }
++      {
++        assertion = lib.getName cfg.package != "forgejo-runner";
++        message = ''
++          Running forgejo-runner via `services.gitea-actions-runner' is no longer supported.
++          Please use `services.forgejo-runner' instead.
++        '';
++      }
+     ];
  
--          with subtest("Testing forgejo-runner registration and action workflow"):
-               runner_registration_response = server.succeed(
-                   "curl --fail http://localhost:3000/api/v1/admin/actions/runners "
-                   + f"-H 'Authorization: token {api_token}' "
+     systemd.services =
