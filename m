@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd{Libs,Minimal}: fix CPE identifier
-Date: Thu, 15 Oct 2026 21:03:10 +0000
-Message-ID: <573716.merged.1792098190@nixpkgs.nixlore.dev>
-In-Reply-To: <573716@nixpkgs.nixlore.dev>
-References: <573716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparsehash: modernize
+Date: Thu, 15 Oct 2026 21:06:04 +0000
+Message-ID: <573763.r5539930354@nixpkgs.nixlore.dev>
+In-Reply-To: <573763@nixpkgs.nixlore.dev>
+References: <573763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573716
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573763#pullrequestreview-5539930354
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43f556ac05bdc7e082afe3ff227c9b0fc5e0553c.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
