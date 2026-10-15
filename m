@@ -1,27 +1,26 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "yuri-becker" <yuri-becker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: fixed darwin build failure
-Date: Thu, 15 Oct 2026 11:31:51 +0000
-Message-ID: <574333.rc4282422014@nixpkgs.nixlore.dev>
-In-Reply-To: <574333.rc4280729553@nixpkgs.nixlore.dev>
-References: <574333@nixpkgs.nixlore.dev> <574333.rc4280729553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tiddl: init at 3.4.4
+Date: Thu, 15 Oct 2026 11:33:01 +0000
+Message-ID: <574197.rc4282431670@nixpkgs.nixlore.dev>
+In-Reply-To: <574197.rc4281871695@nixpkgs.nixlore.dev>
+References: <574197@nixpkgs.nixlore.dev> <574197.rc4281871695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574333#discussion_r4282422014
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574197#discussion_r4282431670
+X-GitHub-Login: yuri-becker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
-> @@ -72,6 +72,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      # PermissionDenied (Operation not permitted)
->      "--skip=change_password"
->      "--skip=multi_user_test"
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # Times out waiting for captured output on Darwin.
+> diff --git a/pkgs/by-name/ti/tiddl/package.nix b/pkgs/by-name/ti/tiddl/package.nix
+> @@ -0,0 +1,54 @@
+> +{
+> +  fetchPypi,
+> +  nix-update-script,
+> +  python3Packages,
+> +  lib,
+> +  ...
+> +}:
+> +python3Packages.buildPythonApplication (finalAttrs: rec {
 
-Oh, I've just checked that nix darwin is `sandbox=false` by default.
-Then i think we should `--skip=filtered_commands_leave_no_captured_output` and `--skip=a_stale_socket_file_is_not_a_live_proxy`
-
-Those were worked well with my overlays
+Ah, right, thanks. Fixed it :)
