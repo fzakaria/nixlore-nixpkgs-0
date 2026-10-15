@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama-cpu: 0.40.3 -> 0.40.4
-Date: Thu, 15 Oct 2026 21:52:28 +0000
-Message-ID: <574539.merged.1792101148@nixpkgs.nixlore.dev>
-In-Reply-To: <574539@nixpkgs.nixlore.dev>
-References: <574539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 16.0.6 -> 17.0.1, forgejo-lts: 15.0.10 -> 15.0.11
+Date: Thu, 15 Oct 2026 22:06:43 +0000
+Message-ID: <574538.c6203264421@nixpkgs.nixlore.dev>
+In-Reply-To: <574538@nixpkgs.nixlore.dev>
+References: <574538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574539
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574538#issuecomment-6203264421
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f18760e025e8908c17af6969fe561cf827da8347.
+Can rebase on master. https://github.com/NixOS/nixpkgs/pull/574596 removed the gitea-actions-runner test.
