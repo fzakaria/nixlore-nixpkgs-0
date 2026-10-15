@@ -1,30 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lapo-luchini" <lapo-luchini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multitail: 7.1.5 -> 7.1.6
-Date: Thu, 15 Oct 2026 07:30:03 +0000
-Message-ID: <574314.c6186902126@nixpkgs.nixlore.dev>
-In-Reply-To: <574314@nixpkgs.nixlore.dev>
-References: <574314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mcommander: init at 6.1.0
+Date: Thu, 15 Oct 2026 07:30:53 +0000
+Message-ID: <574321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574314#issuecomment-6186902126
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574321
+X-GitHub-Login: lapo-luchini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+Add **mcommander** (aka "mc6"): a fork of GNU Midnight Commander maintained by the
+blue-panels project, adding panel plugins (samba, ftp, arc, s3, mongo, sqlite,
+shell-link, sftp), an embedded terminal (`--enable-mcterm`), Lua plugins, and mcstruct.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+- Upstream: https://github.com/blue-panels/mcommander
+- Version: 6.1.0, built from the upstream release tarball (already bootstrapped:
+  contains `configure` and `mc-version.h`, so no autotools bootstrap is needed)
+- Build flags/deps mirror the project's own `packaging/arch/PKGBUILD.in`
+- Similar fixes to those applied to `mc` were ported after checking the fork's
+  sources (coreutils `rm` path substitution, explicit `PERL=` flag), plus a split
+  `man` output and a `passthru.updateScript` against upstream GitHub releases
+- New file: `pkgs/by-name/mc/mcommander/package.nix` (RFC 140 layout,
+  `strictDeps = true` and `__structuredAttrs = true` per NPV-164/NPV-166)
+- New maintainer: `lapo` (Lapo Luchini <lapo@lapo.it>) — separate commit
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+**Automation disclosure ([AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)):**
+the commits were authored with assistance from an LLM-based coding tool
+(`opencode`, model `glm-5.3-flash`), disclosed on each via an
+`Assisted-by: opencode (model glm-5.3-flash)` trailer; the result was reviewed,
+tested and approved by the human submitter.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+  - commit messages follow the conventions (`mcommander: ...`, `maintainers: add lapo` as a separate commit)
+  - formatted with nixfmt (treefmt)
+  - `strictDeps = true` and `__structuredAttrs = true` for the new package (nixpkgs-vet NPV-164 / NPV-166)
+- [x] Tested using sandboxing (`nix-build`) on Linux x86_64
+- [x] Tested execution: `./result/bin/mcommander --version` prints `M-Commander v6.1.0`
+  (installs `mcommander`, `mc6`, `mcstruct`, `mview`, `mctree`, `mdiff`, `mcedit6`)
+- [x] Eval / CI green: added 1 package, rebuilds linux: 1, darwin: 0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574321
+base-commit: c113e351ebab4b11ba05f603d1fe8964d5def610
