@@ -1,48 +1,98 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/42] ruff: 0.16.10 -> 0.17.0
-Date: Thu, 15 Oct 2026 11:29:28 +0000
-Message-ID: <574418.patch.2186385dc214@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/42] linux: keep enough to rebuild images from `vmlinux`
+Date: Thu, 15 Oct 2026 11:29:29 +0000
+Message-ID: <574418.patch.a43236f0859d@nixpkgs.nixlore.dev>
 In-Reply-To: <574418@nixpkgs.nixlore.dev>
 References: <574418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574418/commits/2186385dc2144ebc53a8f3943ab79495b3498f42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574418/commits/a43236f0859d073bf65388fd89c1a9cad6eeb8cf
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.17.0
-Diff: https://github.com/astral-sh/ruff/compare/0.16.10...0.17.0
+This makes assembling a compressed `vmlinuz.efi` image after the
+fact on AArch64 cheap, and enables injection of certificates with
+`scripts/insert-sys-cert`.
 ---
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/build.nix | 45 ++++++++++++++++++++++---
+ 1 file changed, 40 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index 40b9ffbd359f..5835384ccd47 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
+index f9db4974c5d4..bb6aa4ca7b29 100644
+--- a/pkgs/os-specific/linux/kernel/build.nix
++++ b/pkgs/os-specific/linux/kernel/build.nix
+@@ -435,6 +435,19 @@ lib.makeOverridable (
+         # Required for building external modules on some PowerPC
+         # configurations.
+         "$buildRoot/arch/powerpc/lib/crtsavres.o"
++
++        # Required for `linuxPackages.rebuildImage`.
++        "$buildRoot/System.map"
++        "$buildRoot/drivers/firmware/efi/libstub"
++        ${lib.optionalString stdenv.hostPlatform.isx86 ''
++          # The `bzImage` build is a mess and requires some files in
++          # directories that also have a bunch of other built files,
++          # including large derivatives of `vmlinux`.
++          "$buildRoot/arch/x86/boot/"{!(bzImage|vmlinux.bin|compressed),.*.cmd}
++          "$buildRoot/arch/x86/boot/compressed/"{!(vmlinux|vmlinux.bin*|piggy.o),.*.cmd}
++          "$buildRoot/arch/x86/kernel/cpu/capflags.c"
++          "$buildRoot/arch/x86/lib/inat-tables.c"
++        ''}
+       )
+       shopt -u extglob
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.16.10";
-+  version = "0.17.0";
+@@ -470,15 +483,40 @@ lib.makeOverridable (
+       # from drivers/ in the future; it adds 50M to keep all of its
+       # headers on 3.10 though.
  
-   __structuredAttrs = true;
++      # Keep source files for rebuilding images
++      find . -type f -name 'Kconfig*' -exec chmod u-w '{}' +
++      chmod -R u-w drivers/firmware/efi/libstub
++      ${lib.optionalString stdenv.hostPlatform.isx86 ''
++        # As before, `bzImage` is a pain.
++        chmod -R u-w \
++          arch/x86/boot \
++          arch/x86/kernel/*.S \
++          arch/x86/lib \
++          arch/x86/mm \
++          lib/*.c \
++          lib/zstd
++        ${lib.optionalString (lib.versionAtLeast version "6.6") ''
++          chmod -R u-w \
++            arch/x86/coco \
++            arch/x86/virt/vmx/tdx
++        ''}
++      ''}
++
+       # Remove unused arches
+       for d in $(cd arch/; ls); do
+         if [ -d "$buildRoot/arch/$d" ]; then continue; fi
+         if [ -d "$buildRoot/arch/arm64" ] && [ "$d" = arm ]; then continue; fi
+-        rm -rf arch/$d
++        find arch/$d -writable '(' '!' -type d -o -empty ')' -delete
+       done
  
-@@ -24,12 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-k06KqlFRQju6bDbZboPaqEqzWY0Fw3BBKmzb8Vk4G24=";
-+    hash = "sha256-wkxRK6netIPQO0zj9gxCuiU8JUZahxSyd0tv1XMd5Dc=";
-   };
++      # Keep root and arch-specific Makefiles and install scripts
++      chmod u-w Makefile
++      find arch \
++        '(' -name Makefile -o -name install.sh ')' \
++        -exec chmod u-w '{}' +
++
+       # Remove all driver-specific code (50M of which is headers)
+-      rm -fR drivers
++      find drivers -writable '(' '!' -type d -o -empty ')' -delete
  
-   cargoBuildFlags = [ "--package=ruff" ];
+       # Keep all headers
+       find .  -type f -name '*.h' -print0 | xargs -0 -r chmod u-w
+@@ -486,9 +524,6 @@ lib.makeOverridable (
+       # Keep linker scripts (they are required for out-of-tree modules on aarch64)
+       find .  -type f -name '*.lds' -print0 | xargs -0 -r chmod u-w
  
--  cargoHash = "sha256-rwI+8VxGo7W5ol6FfhKaxRjogbwx6tcYlHEgEuMJXCs=";
-+  cargoHash = "sha256-Fv5SwPXdn9Ggo0Yy2Y2NSP2n6FP1mlRePIA2+vOmnjM=";
- 
-   nativeBuildInputs = [ installShellFiles ];
+-      # Keep root and arch-specific Makefiles
+-      chmod u-w Makefile arch/*/Makefile*
+-
+       # Keep rust Makefile
+       ${lib.optionalString withRust "chmod u-w rust/Makefile"}
  
