@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.speechbrain: 1.1.1 -> 1.1.2
-Date: Thu, 15 Oct 2026 06:54:48 +0000
-Message-ID: <574257.c6186344543@nixpkgs.nixlore.dev>
-In-Reply-To: <574257@nixpkgs.nixlore.dev>
-References: <574257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [26.05] psqlodbc: 18.00.0001 -> 18.00.0005
+Date: Thu, 15 Oct 2026 06:57:41 +0000
+Message-ID: <574154.c6186386201@nixpkgs.nixlore.dev>
+In-Reply-To: <574154@nixpkgs.nixlore.dev>
+References: <574154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574257#issuecomment-6186344543
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574154#issuecomment-6186386201
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,47 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 574257`
-Commit: `6e7038a933319b32bf407c69b82d6c5dee6d4627`
+Command: `nixpkgs-review pr 574154 --package psqlodbc`
+Commit: `e8ce72a5cd33b9e797aa732e7e35f417e70d5d0a`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.speechbrain
-- python314Packages.speechbrain
-- python313Packages.pyannote-audio
-- python313Packages.whisperx
-- python314Packages.pyannote-audio
-- whisper-ctranslate2
-- whisperx
-- python314Packages.whisperx
+- psqlodbc
 
 ---
 ### `aarch64-linux`
 
-  ✅ 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.speechbrain
-- python313Packages.speechbrain
-- python313Packages.pyannote-audio
-- python313Packages.whisperx
-- python314Packages.pyannote-audio
-- whisper-ctranslate2
-- whisperx
-- python314Packages.whisperx
+- psqlodbc
 
 ---
 ### `aarch64-darwin`
 
-  ✅ 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.speechbrain
-- python313Packages.pyannote-audio
-- python313Packages.whisperx
-- python314Packages.speechbrain
-- python314Packages.pyannote-audio
-- python314Packages.whisperx
-- whisper-ctranslate2
-- whisperx
+- psqlodbc
