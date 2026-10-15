@@ -1,15 +1,15 @@
-From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exegol: 5.1.13 -> 6.0.1
-Date: Thu, 15 Oct 2026 12:05:02 +0000
-Message-ID: <567699.c6191619839@nixpkgs.nixlore.dev>
-In-Reply-To: <567699@nixpkgs.nixlore.dev>
-References: <567699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opl3bankeditor: 1.5.1-unstable-2026-09-08 -> 1.5.1-unstable-2026-09-28
+Date: Thu, 15 Oct 2026 12:10:59 +0000
+Message-ID: <567900.merged.1792066259@nixpkgs.nixlore.dev>
+In-Reply-To: <567900@nixpkgs.nixlore.dev>
+References: <567900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567699#issuecomment-6191619839
-X-GitHub-Login: Macbucheron1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567900
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 6abc2b571407835bdeb0bfa29e2ade645370be51.
