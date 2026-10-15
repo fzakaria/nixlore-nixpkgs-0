@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libschrift through 0.10.2 Divide by Zero via unitsPerEm in draw_line
-Date: Thu, 15 Oct 2026 09:57:56 +0000
-Message-ID: <574399@nixpkgs.nixlore.dev>
+Subject: LibreCAD libdxfrw through LC2.2.0 Stack Out-of-Bounds Read via dwgReader18::readFileHeader
+Date: Thu, 15 Oct 2026 09:58:02 +0000
+Message-ID: <574400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574400
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3066)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3067)
 
-## [CVE-2026-110605](https://tracker.security.nixos.org/suggestions/by-id/55013) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-110605))
+## [CVE-2026-110606](https://tracker.security.nixos.org/suggestions/by-id/54842) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-110606))
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**4.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
@@ -23,7 +23,7 @@ Content-Transfer-Encoding: 8bit
 - User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
@@ -34,7 +34,7 @@ Content-Transfer-Encoding: 8bit
 - Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,27 +49,29 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**libschrift through 0.10.2 Divide by Zero via unitsPerEm in draw_line**
-libschrift through 0.10.2 contains a divide by zero vulnerability that allows attackers to crash applications by supplying a font with unitsPerEm of 0 in the head table. Attackers can provide a crafted TrueType font whose NaN glyph coordinates bypass clip_points(), causing an out-of-bounds raster read in draw_line() during sft_render() and crashing the process.
+**LibreCAD libdxfrw through LC2.2.0 Stack Out-of-Bounds Read via dwgReader18::readFileHeader**
+LibreCAD libdxfrw through LC2.2.0 (LibreCAD through 2.2.1.5) contains a stack-based out-of-bounds read vulnerability in dwgReader18::readFileHeader() caused by calling strlen on non-NUL-terminated buffers. Attackers can supply a crafted AC1018, AC1024 or AC1027 DWG file without NUL bytes in the decrypted header to read adjacent stack memory and crash the process.
 
 ### References
 
-- https://github.com/tomolt/libschrift/issues/46 (`issue-tracking`)
-- https://hackmd.io/@haind-pwn/libschrift-unitsperem-zero-oob (`third-party-advisory`)
-- https://github.com/tomolt/libschrift/blob/v0.10.2/schrift.c#L542 (`technical-description`)
-- https://github.com/tomolt/libschrift/blob/v0.10.2/schrift.c#L1422-L1503 (`technical-description`)
-- [VulnCheck Advisory: libschrift through 0.10.2 Divide by Zero via unitsPerEm in draw_line](https://www.vulncheck.com/advisories/libschrift-through-0.10.2-divide-by-zero-via-unitsperem-in-draw-line) (`third-party-advisory`)
+- https://github.com/LibreCAD/LibreCAD/issues/2554 (`issue-tracking`)
+- https://hackmd.io/@haind-pwn/libdxfrw-dwg-header-oob-read (`third-party-advisory`)
+- https://github.com/LibreCAD/libdxfrw/blob/LC2.2.0/src/intern/dwgreader18.cpp#L248 (`technical-description`)
+- https://github.com/LibreCAD/LibreCAD/blob/v2.2.1.5/libraries/libdxfrw/src/intern/dwgreader18.cpp#L248 (`technical-description`)
+- https://github.com/LibreCAD/libdxfrw/commit/0c5595930b20917a40ed7c188475eaca624b8ce9 (`patch`)
+- https://github.com/LibreCAD/LibreCAD/commit/abd1f4a8e32dbd871c986086227502217200cd4b (`patch`)
+- [VulnCheck Advisory: LibreCAD libdxfrw through LC2.2.0 Stack Out-of-Bounds Read via dwgReader18::readFileHeader](https://www.vulncheck.com/advisories/librecad-libdxfrw-through-lc2-2.0-stack-out-of-bounds-read-via-dwgreader18-readfileheader) (`third-party-advisory`)
 
 ## Affected packages
 
-- `libschrift` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libschrift+in%3Atitle+-%3E+in%3Atitle))
-  - 0.10.2@master
-  - 0.10.2@release-25.11
-  - 0.10.2@release-26.05
+- `librecad` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+librecad+in%3Atitle+-%3E+in%3Atitle))
+  - 2.2.1.5@master
+  - 2.2.1.2@release-25.11
+  - 2.2.1.5@release-26.05
 
 ## Affected package maintainers
 
-@sternenseemann
+@sikmir
 
 # Next steps
 
@@ -77,4 +79,4 @@ libschrift through 0.10.2 contains a divide by zero vulnerability that allows at
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/574399
+GitHub: https://github.com/NixOS/nixpkgs/issues/574400
