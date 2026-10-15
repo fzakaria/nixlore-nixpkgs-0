@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] programs/zsh: add zsh-ai natural language command generator
-Date: Thu, 15 Oct 2026 22:21:23 +0000
-Message-ID: <574117.rc4288864254@nixpkgs.nixlore.dev>
-In-Reply-To: <574117.patch.08cdfdebda59@nixpkgs.nixlore.dev>
-References: <574117@nixpkgs.nixlore.dev> <574117.patch.08cdfdebda59@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio-bionic: 1.1.7-7 -> 1.1.8-10
+Date: Thu, 15 Oct 2026 22:28:55 +0000
+Message-ID: <574547.c6203588308@nixpkgs.nixlore.dev>
+In-Reply-To: <574547@nixpkgs.nixlore.dev>
+References: <574547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574117#discussion_r4288864254
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574547#issuecomment-6203588308
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/zsh/zsh-ai.nix b/nixos/modules/programs/zsh/zsh-ai.nix
+## `nixpkgs-review` result
 
-I don't see the value in this module. I think the better decision will be to add a short snippet how to source it to meta.longDescription and link the upstream doc where people can configure the envs themselves.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574547`
+Commit: `b84c20d9f0cdb215e94dacb1ddc56fca59d02665`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- lmstudio-bionic
