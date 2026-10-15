@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyramid: add setuptools_80 to dependencies
-Date: Thu, 15 Oct 2026 23:25:27 +0000
-Message-ID: <574151.merged.1792106727@nixpkgs.nixlore.dev>
-In-Reply-To: <574151@nixpkgs.nixlore.dev>
-References: <574151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7zip-zstd: inherit _7zz setupHook
+Date: Thu, 15 Oct 2026 23:41:33 +0000
+Message-ID: <574502.r5541229431@nixpkgs.nixlore.dev>
+In-Reply-To: <574502@nixpkgs.nixlore.dev>
+References: <574502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574151
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574502#pullrequestreview-5541229431
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1f911be1683232c2e5acf43c0ffd6478936c2b5.
+Approved.
+
+Reviewed-by: ccicnce113424 <ccicnce113424@users.noreply.github.com>
