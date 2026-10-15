@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.liceneses: sync with spdx 3.29.0
-Date: Thu, 15 Oct 2026 00:50:46 +0000
-Message-ID: <571803.merged.1792025446@nixpkgs.nixlore.dev>
-In-Reply-To: <571803@nixpkgs.nixlore.dev>
-References: <571803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] [26.05] electron_{42,43,44}: updates
+Date: Thu, 15 Oct 2026 07:48:42 +0000
+Message-ID: <572052.c6187196970@nixpkgs.nixlore.dev>
+In-Reply-To: <572052@nixpkgs.nixlore.dev>
+References: <572052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571803
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572052#issuecomment-6187196970
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bdfc7ba8157d19983aa389422f24e2c2f8c0e6c.
+Built with success on aarch64-linux.
