@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tank-utility: 1.5.0 -> 1.5.1
-Date: Thu, 15 Oct 2026 07:34:13 +0000
-Message-ID: <574325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tank-utility: 1.5.0 -> 1.5.1
+Date: Thu, 15 Oct 2026 07:34:14 +0000
+Message-ID: <574325.patch.0e9ad1151582@nixpkgs.nixlore.dev>
+In-Reply-To: <574325@nixpkgs.nixlore.dev>
+References: <574325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574325/commits/0e9ad11515822c09edf85997aa00b85c7e9f43ee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/krismolendyke/tank-utility/compare/1.5.0...1.5.1
 
 Changelog: https://github.com/krismolendyke/tank-utility/blob/1.5.1/HISTORY.rst
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574325
-base-commit: 9d080ab583506ad55fe3ad69833c56a19f61e916
+ pkgs/development/python-modules/tank-utility/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tank-utility/default.nix b/pkgs/development/python-modules/tank-utility/default.nix
+index cd3673865689..b7931ebbd62d 100644
+--- a/pkgs/development/python-modules/tank-utility/default.nix
++++ b/pkgs/development/python-modules/tank-utility/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "tank-utility";
+-  version = "1.5.0";
++  version = "1.5.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "krismolendyke";
+     repo = "tank-utility";
+     tag = version;
+-    hash = "sha256-h9y3X+FSzSFt+bd/chz+x0nocHaKZ8DvreMxAYMs8/E=";
++    hash = "sha256-koLdumixS11J1Ia9aCihQU7XXu0dziNzMkqEQ2LH9o4=";
+   };
+ 
+   build-system = [ setuptools_80 ];
