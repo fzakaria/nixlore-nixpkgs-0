@@ -1,28 +1,83 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextflow: 26.04.6 -> 26.10.0
-Date: Thu, 15 Oct 2026 13:53:01 +0000
-Message-ID: <574461.c6193747291@nixpkgs.nixlore.dev>
-In-Reply-To: <574461@nixpkgs.nixlore.dev>
-References: <574461@nixpkgs.nixlore.dev>
+Subject: codex: pulls in gcc
+Date: Thu, 15 Oct 2026 13:53:07 +0000
+Message-ID: <574464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574461#issuecomment-6193747291
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574464
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 574461`
-Commit: `68bcd446fe469b72ae02433d2ac65f586ab7ce9d`
+### Describe the bug
+
+`codex` seems to pull in `gcc` now.
+
+### Steps to reproduce
+
+```
+$ nix build -f . codex gcc-unwrapped
+$ nix why-depends --precise result/ result-1/
+/nix/store/sr1ag395cd0hbr7a2jrrza7vr4yzdv74-codex-0.162.1
+└───codex-resources/voice/bin/codex-voice-host: …-25-dev/include/bits./nix/store/5q6bdxkp7lc70gn9mnf4yiybrx8ry5xq-gcc-16.2.0/lib/gcc/x86_64-unkno…
+    → /nix/store/5q6bdxkp7lc70gn9mnf4yiybrx8ry5xq-gcc-16.2.0
+```
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+`codex` doesn't depend on `gcc`.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Seems to be related to https://github.com/NixOS/nixpkgs/pull/566925.
+
+### System metadata
+
+N/A
+
+### Notify maintainers
+
+@delafthi @jeafleohj @malob
 
 ---
-### `aarch64-darwin`
 
-  ✅ 2 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- nextflow
-- nf-test
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/574464
