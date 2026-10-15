@@ -1,17 +1,21 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextflow: 26.04.6 -> 26.10.0
-Date: Thu, 15 Oct 2026 13:55:04 +0000
-Message-ID: <574461.r5534280819@nixpkgs.nixlore.dev>
-In-Reply-To: <574461@nixpkgs.nixlore.dev>
-References: <574461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: add setup hook
+Date: Thu, 15 Oct 2026 13:55:08 +0000
+Message-ID: <574369.rc4283870099@nixpkgs.nixlore.dev>
+In-Reply-To: <574369.rc4283809698@nixpkgs.nixlore.dev>
+References: <574369@nixpkgs.nixlore.dev> <574369.rc4283809698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574461#pullrequestreview-5534280819
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574369#discussion_r4283870099
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libarchive/setup-hook.sh b/pkgs/by-name/li/libarchive/setup-hook.sh
+> @@ -0,0 +1,6 @@
+> +unpackCmdHooks+=(_tryBsdunzip)
+> +_tryBsdunzip() {
+> +    if ! [[ "$curSrc" =~ \.zip$ ]]; then return 1; fi
 
-Reviewed-by: mulatta <mulatta@users.noreply.github.com>
+Can also just speculatively unpack as long as it doesn't leave anything behind and fails with an error code.
