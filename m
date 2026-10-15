@@ -1,38 +1,15 @@
-From: "81reap" <prayag.bhakar@gmail.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.DBDOracle: fix darwin build
-Date: Thu, 15 Oct 2026 13:33:37 +0000
-Message-ID: <574460.patch.0acf0cb2740a@nixpkgs.nixlore.dev>
-In-Reply-To: <574460@nixpkgs.nixlore.dev>
-References: <574460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-dashboard-linter: init at 0.3.0
+Date: Thu, 15 Oct 2026 13:34:46 +0000
+Message-ID: <574193.merged.1792071286@nixpkgs.nixlore.dev>
+In-Reply-To: <574193@nixpkgs.nixlore.dev>
+References: <574193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574460/commits/0acf0cb2740aa7ddb182787d15ec794dd4597742
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574193
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DBD-Oracle 1.83 adds an rpath to ORACLE_HOME on Oracle.bundle. This causes a duplicate path issue when `postBuild` makes `install_name_tool`
-fail with "would duplicate path".
-
-https://github.com/perl5-dbi/DBD-Oracle/pull/129
-
-Assisted-by: Claude-Code
----
- pkgs/top-level/perl-packages.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index adcc3d0b9898..737ac1905ad3 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -10116,9 +10116,6 @@ with self;
-     ];
-     propagatedBuildInputs = [ DBI ];
- 
--    postBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
--      install_name_tool -add_rpath "${pkgs.oracle-instantclient.lib}/lib" blib/arch/auto/DBD/Oracle/Oracle.bundle
--    '';
-     meta = {
-       description = "Oracle database driver for the DBI module";
-       license = with lib.licenses; [
+Merged into master as f5ea6bc44a39b96791af1bee46100a159fa34046.
