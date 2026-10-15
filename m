@@ -1,21 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: add setup hook
-Date: Thu, 15 Oct 2026 13:57:06 +0000
-Message-ID: <574369.rc4283895074@nixpkgs.nixlore.dev>
-In-Reply-To: <574369.rc4283809698@nixpkgs.nixlore.dev>
-References: <574369@nixpkgs.nixlore.dev> <574369.rc4283809698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant-desktop: 0.6.8 -> 0.7.1
+Date: Thu, 15 Oct 2026 13:58:44 +0000
+Message-ID: <574419.merged.1792072724@nixpkgs.nixlore.dev>
+In-Reply-To: <574419@nixpkgs.nixlore.dev>
+References: <574419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574369#discussion_r4283895074
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574419
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libarchive/setup-hook.sh b/pkgs/by-name/li/libarchive/setup-hook.sh
-> @@ -0,0 +1,6 @@
-> +unpackCmdHooks+=(_tryBsdunzip)
-> +_tryBsdunzip() {
-> +    if ! [[ "$curSrc" =~ \.zip$ ]]; then return 1; fi
-
-And also I think extension-based detection is dumb
+Merged into master as a83ac514e1273e8b05f12cd3371a8f89314efbe0.
