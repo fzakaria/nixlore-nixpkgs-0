@@ -1,82 +1,56 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] misskey: 2026.6.0 -> 2026.10.0
-Date: Thu, 15 Oct 2026 13:20:46 +0000
-Message-ID: <574455.patch.3cfb500c14fd@nixpkgs.nixlore.dev>
-In-Reply-To: <574455@nixpkgs.nixlore.dev>
-References: <574455@nixpkgs.nixlore.dev>
+Subject: cef-binary: libcef.so ships ~1.1 GB of debug info, dontStrip has no effect
+Date: Thu, 15 Oct 2026 13:20:48 +0000
+Message-ID: <574456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574455/commits/3cfb500c14fd77ab94a7f3b316c7436833c76285
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574456
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/misskey/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+### Problem
 
-diff --git a/pkgs/by-name/mi/misskey/package.nix b/pkgs/by-name/mi/misskey/package.nix
-index 35bfec707916..7b14a99046e7 100644
---- a/pkgs/by-name/mi/misskey/package.nix
-+++ b/pkgs/by-name/mi/misskey/package.nix
-@@ -11,6 +11,7 @@
-   makeWrapper,
-   python3,
-   dart-sass,
-+  node-gyp,
-   bash,
-   jemalloc,
-   ffmpeg-headless,
-@@ -21,13 +22,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "misskey";
--  version = "2026.6.0";
-+  version = "2026.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "misskey-dev";
-     repo = "misskey";
-     tag = finalAttrs.version;
--    hash = "sha256-jq1HtLabix9qxaAjaCgUN3nsY438ruHgHgC3MuGeR2E=";
-+    hash = "sha256-GRJcqCItqQJToxnJGxlTOnBSiaIq8uxQNAFLEW1KJy0=";
-     fetchSubmodules = true;
-   };
- 
-@@ -52,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper
-     python3
-     dart-sass
-+    node-gyp # for sharp and re2
-   ];
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -62,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-GCkSASkgwUvlAlm8hiy4Yk/QMVerVGacxOh1AYouH0g=";
-+    hash = "sha256-l19dCv7vid/6rbNLU0fjMAewMgo12JOdqGfN4IVh5DY=";
-   };
- 
-   buildPhase = ''
-@@ -80,10 +82,6 @@ stdenv.mkDerivation (finalAttrs: {
-       cd node_modules/.pnpm/node_modules/re2
-       pnpm run rebuild --nodedir=${nodejs}
-     )
--    (
--      cd node_modules/.pnpm/node_modules/sharp
--      pnpm run install
--    )
- 
-     # Force sass-embedded npm package to use our dart-sass instead of bundled binaries.
-     substituteInPlace node_modules/.pnpm/sass-embedded@*/node_modules/sass-embedded/dist/lib/src/compiler-path.js \
-@@ -155,6 +153,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Open source, federated social media platform";
-     homepage = "https://misskey-hub.net/";
-+    changelog = "https://github.com/misskey-dev/misskey/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.agpl3Only;
-     maintainers = [ lib.maintainers.feathecutie ];
-     teams = [ lib.teams.ngi ];
+`cef-binary` is 1.5 GB, almost all of it `Release/libcef.so` (1362 MiB), and most of that is debug info:
+
+| section | size |
+|---|---|
+| `.debug_*` | ~1.1 GB |
+| `.strtab` + `.symtab` | 181 MiB |
+| `.text` | 197 MiB |
+
+`dontStrip = true` has been there without a comment since `libcef` was added in 2018 (e22167a6f04f). It is also a no-op now: the fixup only strips the directories in `stripDebugList` (`lib`, `bin`, `libexec`, …), and CEF keeps its libraries in `Release/`.
+
+graphite already strips CEF in its own override, and a review on #428206 asked whether this could be done in cef-binary instead.
+
+### Proposal
+
+```diff
+-  dontStrip = true;
++  stripDebugList = [ "Release" ];
+```
+
+This is the usual debug-only strip (`strip -S`). It keeps the symbol table, so backtraces still have function names. On 152.0.6 x86_64-linux:
+
+- `libcef.so`: 1362 → 435 MiB
+- `libvk_swiftshader.so`: 14 → 5 MiB
+- whole output: 1.5 GB → 443 MB
+
+The RUNPATH, the added `libudev` NEEDED entry and the build ID are unchanged.
+
+If the debug info is wanted, `separateDebugInfo = true` could move it to a `debug` output instead of dropping it.
+
+### Affected packages
+
+obs-studio (through `overrideAttrs`), bolt-launcher, linux-wallpaperengine, sable-desktop, and jetbrains.jcef → jetbrains-jdk → the JetBrains IDEs. graphite already strips; dyalog and wpsoffice ship their own CEF.
+
+### Questions
+
+- Was there a reason for `dontStrip`?
+- Would a PR with `nixpkgs-review` results and a quick runtime check of each app above be welcome?
+
+cc @puffnfresh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/574456
