@@ -1,31 +1,32 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] chicken: Run egg tests in installCheckPhase
-Date: Thu, 15 Oct 2026 17:49:57 +0000
-Message-ID: <573155.rc4286399972@nixpkgs.nixlore.dev>
-In-Reply-To: <573155.rc4286181214@nixpkgs.nixlore.dev>
-References: <573155@nixpkgs.nixlore.dev> <573155.rc4286181214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] scummvm: 2026.3.0 -> 2026.4.0, modernize, init games
+Date: Thu, 15 Oct 2026 17:55:13 +0000
+Message-ID: <573278.rc4286451287@nixpkgs.nixlore.dev>
+In-Reply-To: <573278.patch.e932059e2664@nixpkgs.nixlore.dev>
+References: <573278@nixpkgs.nixlore.dev> <573278.patch.e932059e2664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573155#discussion_r4286399972
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573278#discussion_r4286451287
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/chicken/common/eggDerivation.nix b/pkgs/development/compilers/chicken/common/eggDerivation.nix
-> @@ -48,26 +81,54 @@ in
+> diff --git a/pkgs/by-name/sc/scummvm/games.nix b/pkgs/by-name/sc/scummvm/games.nix
+> @@ -63,37 +37,57 @@ let
 > [...]
-> +      cp -r . $build
-> +
->        runHook postBuild
->      '';
+>          installPhase = ''
+>            runHook preInstall
 >  
-> +    doCheck = true;
-> +
-> +    checkPhase = lib.optionalString finalAttrs.doCheck ''
+> -          mkdir -p $out/bin $out/share/{applications,${pname},doc/${pname}}
+> +          mkdir -p $out/share/{${pname},doc/${pname}}
+>  
+>            ${lib.concatStringsSep "\n" (map (f: "mv ${f} $out/share/doc/${pname}") docs)}
+>            ${lib.concatStringsSep "\n" (map (f: "mv ${f} $out/share/${pname}") files)}
 
-I cannot resolve this conversation. I get an error message.
+A possible simplification.
 
-> Failed to resolve thread 
-
-I will try again later.
+```suggestion
+         ${lib.concatMapStringsSep "\n" (f: "mv ${f} $out/share/doc/${pname}") docs}
+         ${lib.concatMapStringsSep "\n" (f: "mv ${f} $out/share/${pname}") files}
+```
