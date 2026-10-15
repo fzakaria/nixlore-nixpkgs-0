@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nextcloud updates
-Date: Thu, 15 Oct 2026 21:06:06 +0000
-Message-ID: <574368.c6202272475@nixpkgs.nixlore.dev>
-In-Reply-To: <574368@nixpkgs.nixlore.dev>
-References: <574368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantlib: 1.43 -> 1.44
+Date: Thu, 15 Oct 2026 21:19:16 +0000
+Message-ID: <574260.c6202505263@nixpkgs.nixlore.dev>
+In-Reply-To: <574260@nixpkgs.nixlore.dev>
+References: <574260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574368#issuecomment-6202272475
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574260#issuecomment-6202505263
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/574606
+@NixOS/nixpkgs-merge-bot merge
