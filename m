@@ -1,28 +1,17 @@
-From: "RAVENz46" <RAVENz46@users.noreply.github.com>
+From: "223740" <223740@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] browsers: 0.7.5 -> 1.0.4
-Date: Thu, 15 Oct 2026 05:24:02 +0000
-Message-ID: <572351.rc4279354901@nixpkgs.nixlore.dev>
-In-Reply-To: <572351.rc4278765075@nixpkgs.nixlore.dev>
-References: <572351@nixpkgs.nixlore.dev> <572351.rc4278765075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uniffi-bindgen: init at 0.32.2
+Date: Thu, 15 Oct 2026 08:22:01 +0000
+Message-ID: <572064.c6187748351@nixpkgs.nixlore.dev>
+In-Reply-To: <572064@nixpkgs.nixlore.dev>
+References: <572064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572351#discussion_r4279354901
-X-GitHub-Login: RAVENz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572064#issuecomment-6187748351
+X-GitHub-Login: 223740
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/browsers/package.nix b/pkgs/by-name/br/browsers/package.nix
-> @@ -1,66 +1,151 @@
-> [...]
-> +    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-> +      SKIA_BINARIES_URL = "file://${skiaBinaries}";
-> +    };
-> +
-> +  doCheck = false;
-> +
-> +  postInstall =
-> +    lib.optionalString stdenv.hostPlatform.isLinux ''
+> Looks good . One minor issue : the maintainer entry declares a GPG key, but the commit adding it appears to be unsigned. Plz either sign that commit with the declared key or remove the key entry :)
 
-Looks better.
-done
+Thanks, should now be fixed :)
