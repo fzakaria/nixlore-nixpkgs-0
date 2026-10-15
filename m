@@ -1,15 +1,15 @@
-From: "Havunen" <Havunen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitcomet: add darwin support
-Date: Thu, 15 Oct 2026 15:07:01 +0000
-Message-ID: <501784.closed.1792076821@nixpkgs.nixlore.dev>
-In-Reply-To: <501784@nixpkgs.nixlore.dev>
-References: <501784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] critiq: init at 1.12.6
+Date: Thu, 15 Oct 2026 22:19:39 +0000
+Message-ID: <501812.merged.1792102779@nixpkgs.nixlore.dev>
+In-Reply-To: <501812@nixpkgs.nixlore.dev>
+References: <501812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501784
-X-GitHub-Login: Havunen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501812
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d22208f9477b7d7f3ac26ca13db7e6585eb47c31.
