@@ -1,36 +1,128 @@
 From: "Jacob Steenblik" <jacob@steenblik.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add jblik
-Date: Thu, 15 Oct 2026 09:20:37 +0000
-Message-ID: <574367.patch.414141649d23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pulsarr: init package at 0.19.7
+Date: Thu, 15 Oct 2026 09:20:38 +0000
+Message-ID: <574367.patch.c55ab1df1347@nixpkgs.nixlore.dev>
 In-Reply-To: <574367@nixpkgs.nixlore.dev>
 References: <574367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574367/commits/414141649d2303095f4919682953d61d6b3358a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574367/commits/c55ab1df1347b8cede7f9cb5f6c1608e9ea6f043
 X-GitHub-Login: jblik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex (GPT-6.1-Sol)
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/pu/pulsarr/package.nix | 88 +++++++++++++++++++++++++++++
+ pkgs/by-name/pu/pulsarr/pulsarr.sh  |  6 ++
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/by-name/pu/pulsarr/package.nix
+ create mode 100644 pkgs/by-name/pu/pulsarr/pulsarr.sh
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 80523d2a6fc6..a4acaab5b570 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13198,6 +13198,13 @@
-     githubId = 1536838;
-     name = "Jean-Baptiste Gosselin";
-   };
-+  jblik = {
-+    email = "jacob@steenblik.ch";
-+    matrix = "@jblik:matrix.org";
-+    github = "jblik";
-+    githubId = 88430125;
-+    name = "Jacob Steenblik";
+diff --git a/pkgs/by-name/pu/pulsarr/package.nix b/pkgs/by-name/pu/pulsarr/package.nix
+new file mode 100644
+index 000000000000..70d98d3ed7b8
+--- /dev/null
++++ b/pkgs/by-name/pu/pulsarr/package.nix
+@@ -0,0 +1,88 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  unzip,
++  autoPatchelfHook,
++  runtimeShell,
++  cctools,
++  darwin,
++  rcodesign,
++}:
++let
++  platforms = {
++    x86_64-linux = "linux-x64";
++    aarch64-linux = "linux-arm64";
++    aarch64-darwin = "macos-arm64";
 +  };
-   jboy = {
-     email = "jboy+nixos@bius.moe";
-     githubId = 2187261;
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "pulsarr";
++  version = "0.19.7";
++
++  src = finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system};
++
++  nativeBuildInputs = [ unzip ] ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [ autoPatchelfHook ];
++
++  __structuredAttrs = true;
++  dontConfigure = true;
++  dontBuild = true;
++  dontStrip = true;
++  strictDeps = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/lib/pulsarr
++    cp -r dist migrations node_modules packages package.json bun start.sh $out/lib/pulsarr/
++    chmod +x $out/lib/pulsarr/bun
++    substituteInPlace $out/lib/pulsarr/start.sh \
++      --replace-fail '#!/bin/bash' '#!${runtimeShell}' \
++      --replace-fail 'cd "$(dirname "''${BASH_SOURCE[0]}")"' "cd $out/lib/pulsarr"
++    install -Dm644 .env.example $out/share/pulsarr/.env.example
++    substitute ${./pulsarr.sh} $out/bin/pulsarr \
++      --subst-var-by shell ${runtimeShell} \
++      --subst-var-by defaultDataDir ${
++        lib.escapeShellArg (
++          if stdenvNoCC.hostPlatform.isDarwin then "$HOME/.config/Pulsarr" else "$PWD/data"
++        )
++      } \
++      --subst-var out
++    chmod +x $out/bin/pulsarr
++
++    runHook postInstall
++  '';
++
++  postFixup = lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
++    ${lib.getExe' cctools "${cctools.targetPrefix}install_name_tool"} $out/lib/pulsarr/bun \
++      -change /usr/lib/libicucore.A.dylib ${lib.getLib darwin.ICU}/lib/libicucore.A.dylib
++    ${lib.getExe rcodesign} sign --code-signature-flags linker-signed $out/lib/pulsarr/bun
++  '';
++
++  passthru = {
++    sources = lib.mapAttrs (
++      system: platform:
++      fetchurl {
++        url = "https://github.com/jamcalli/Pulsarr/releases/download/v${finalAttrs.version}/pulsarr-v${finalAttrs.version}-${platform}.zip";
++        hash =
++          {
++            x86_64-linux = "sha256-j968Aa2uULLcViJ4ukoqfZZ66bgjQ0/yISZ1IpEIxB8=";
++            aarch64-linux = "sha256-REN35cahWs6GNYIPH/WeEH0OUnVpem2RY2gC+5icQfI=";
++            aarch64-darwin = "sha256-GvOVU2gIp+HHTy2WAEiStSvOkECfM0ynDhFgEoST7sU=";
++          }
++          .${system};
++      }
++    ) platforms;
++  };
++
++  meta = {
++    description = "Plex watchlist tracker and notification center for the Arr stack";
++    homepage = "https://jamcalli.github.io/Pulsarr/";
++    changelog = "https://github.com/jamcalli/Pulsarr/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    maintainers = [ lib.maintainers.jblik ];
++    platforms = builtins.attrNames platforms;
++    mainProgram = "pulsarr";
++  };
++})
+diff --git a/pkgs/by-name/pu/pulsarr/pulsarr.sh b/pkgs/by-name/pu/pulsarr/pulsarr.sh
+new file mode 100644
+index 000000000000..0c4d8fc8ea66
+--- /dev/null
++++ b/pkgs/by-name/pu/pulsarr/pulsarr.sh
+@@ -0,0 +1,6 @@
++#!@shell@
++set -euo pipefail
++
++export dataDir="${dataDir:-@defaultDataDir@}"
++
++exec @out@/lib/pulsarr/start.sh "$@"
