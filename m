@@ -1,108 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gradient: drop
-Date: Thu, 15 Oct 2026 21:48:56 +0000
-Message-ID: <574624.patch.1b47706d87f1@nixpkgs.nixlore.dev>
-In-Reply-To: <574624@nixpkgs.nixlore.dev>
-References: <574624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] passphrase2pgp: enable structuredAttrs
+Date: Thu, 15 Oct 2026 21:49:51 +0000
+Message-ID: <574625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574624/commits/1b47706d87f1133fcad7ca6e1e024282d48cd84b
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574625
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gradient/default.nix       | 56 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 58 deletions(-)
- delete mode 100644 pkgs/development/python-modules/gradient/default.nix
 
-diff --git a/pkgs/development/python-modules/gradient/default.nix b/pkgs/development/python-modules/gradient/default.nix
-deleted file mode 100644
-index 7b1242cf70b8..000000000000
---- a/pkgs/development/python-modules/gradient/default.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  hatchling,
--  hatch-fancy-pypi-readme,
--  httpx,
--  pydantic,
--  typing-extensions,
--  anyio,
--  distro,
--  sniffio,
--}:
--
--buildPythonPackage (finalAttrs: {
--  pname = "gradient";
--  version = "3.12.2";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "digitalocean";
--    repo = "gradient-python";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-2blzsP8KJfCbqBmoaWgQRCmiR5Dj3ofbd65fJqQpfAI=";
--  };
--
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "hatchling==1.26.3" "hatchling"
--  '';
--
--  nativeBuildInputs = [
--    hatchling
--    hatch-fancy-pypi-readme
--  ];
--
--  dependencies = [
--    httpx
--    pydantic
--    typing-extensions
--    anyio
--    distro
--    sniffio
--  ];
--
--  pythonImportsCheck = [ "gradient" ];
--
--  meta = {
--    description = "Python API library for Gradient";
--    mainProgram = "gradient";
--    homepage = "https://github.com/digitalocean/gradient-python";
--    license = lib.licenses.asl20;
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ thoughtpolice ];
--  };
--})
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 220e45a84c01..4f07a5761c21 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -305,6 +305,7 @@ mapAliases {
-   gpgme = gpg; # added 2026-06-26
-   gplaycli = throw "'gplaycli' has been removed as it was broken and lacked maintenance"; # Added 2025-11-09
-   gpy = throw "'gpy' has been removed as it is based on 'paramz', which was removed"; # added 2025-11-10
-+  gradient = throw "'gradient' has been removed because it was archived upstream. Upstream strongly recommends to migrate to pydo."; # Added 2026-10-15
-   gradient-utils = throw "'gradient-utils' has been removed because it was archived upstream and unused in tree."; # Added 2026-10-15
-   gradient_statsd = throw "'gradient_statsd' has been renamed to/replaced by 'gradient-statsd'"; # Converted to throw 2025-10-29
-   grapheme = throw "'grapheme' has been removed as it is unmaintained upstream. Consider using 'graphemeu' instead."; # Converted to throw 2025-12-22
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 00259849c3e7..c5408ff15569 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7270,8 +7270,6 @@ self: super: with self; {
- 
-   grad-cam = callPackage ../development/python-modules/grad-cam { };
- 
--  gradient = callPackage ../development/python-modules/gradient { };
--
-   gradient-statsd = callPackage ../development/python-modules/gradient-statsd { };
- 
-   gradio = callPackage ../development/python-modules/gradio { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574625
+base-commit: 7ae733852e8551bcf17cf1ad760ffe18df7a3be0
