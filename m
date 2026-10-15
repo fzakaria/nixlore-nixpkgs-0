@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: recommend formatting ext4 disks with a lower bytes-per-inode ratio
-Date: Thu, 15 Oct 2026 12:37:14 +0000
-Message-ID: <566013.c6192208027@nixpkgs.nixlore.dev>
-In-Reply-To: <566013@nixpkgs.nixlore.dev>
-References: <566013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/tree: remove empty title files
+Date: Thu, 15 Oct 2026 12:37:27 +0000
+Message-ID: <565872.c6192212173@nixpkgs.nixlore.dev>
+In-Reply-To: <565872@nixpkgs.nixlore.dev>
+References: <565872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566013#issuecomment-6192208027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565872#issuecomment-6192212173
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
