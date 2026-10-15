@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.haskell-debugger: use latest hackage release
-Date: Thu, 15 Oct 2026 07:37:12 +0000
-Message-ID: <573027.merged.1792049832@nixpkgs.nixlore.dev>
-In-Reply-To: <573027@nixpkgs.nixlore.dev>
-References: <573027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: fix riscv64-linux build
+Date: Thu, 15 Oct 2026 07:59:50 +0000
+Message-ID: <572828.c6187383040@nixpkgs.nixlore.dev>
+In-Reply-To: <572828@nixpkgs.nixlore.dev>
+References: <572828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573027
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572828#issuecomment-6187383040
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 55b3962e004c966fcfb93b7a86ca4b26eaf0d851.
+Thanks. I am closing this in favor of #574147 which includes [cloud-hypervisor/cloud-hypervisor@`3708887` (#8877)](https://github.com/cloud-hypervisor/cloud-hypervisor/pull/8877/changes/3708887b57eeea120b94d4dbf2a8e99541bfb233). If there is still something missing, feel free to open a new PR.
