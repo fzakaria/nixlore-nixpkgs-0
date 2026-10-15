@@ -1,10 +1,12 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "lennart" <lennart@cope.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.betterproto2: init at 0.10.0
-Date: Thu, 15 Oct 2026 18:28:36 +0000
-Message-ID: <574550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.betterproto2: init at 0.10.0
+Date: Thu, 15 Oct 2026 18:28:37 +0000
+Message-ID: <574550.patch.4bf6de30ac19@nixpkgs.nixlore.dev>
+In-Reply-To: <574550@nixpkgs.nixlore.dev>
+References: <574550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574550/commits/4bf6de30ac19c46b93e9d550b3b4e04b40c6d0cf
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,113 @@ Content-Transfer-Encoding: 8bit
 
 Source: https://github.com/betterproto/python-betterproto2
 
-Different to https://github.com/danielgtaylor/python-betterproto which is already packaged as `python3Packages.betterproto`.
+Different to https://github.com/danielgtaylor/python-betterproto which
+is already packaged as `python3Packages.betterproto`.
 
-`betterproto2` is fork of `betterproto` and "a major redesign of the library, allowing to fix several bugs and to support new features" according to its README.
+`betterproto2` is fork of `betterproto` and "a major redesign of the
+library, allowing to fix several bugs and to support new features"
+according to its README.
 
 Assisted-by: Claude (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574550
-base-commit: 7c39e9d04a79705cfb6a4336e49fa01ed91315cd
+ .../python-modules/betterproto2/default.nix   | 77 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/python-modules/betterproto2/default.nix
+
+diff --git a/pkgs/development/python-modules/betterproto2/default.nix b/pkgs/development/python-modules/betterproto2/default.nix
+new file mode 100644
+index 000000000000..59e22510524e
+--- /dev/null
++++ b/pkgs/development/python-modules/betterproto2/default.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  uv-build,
++
++  # dependencies
++  python-dateutil,
++  typing-extensions,
++
++  # optional-dependencies
++  grpcio,
++  grpclib,
++  protobuf,
++  pydantic,
++
++  # tests
++  pytest-asyncio,
++  pytest-mock,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "betterproto2";
++  version = "0.10.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "betterproto";
++    repo = "python-betterproto2";
++    tag = "lib-v${finalAttrs.version}";
++    hash = "sha256-w8gzeFuEl00BBITu4vULIkqlMTMsBn0ZIrAy9xqS8f8=";
++  };
++
++  # The repository is a uv workspace containing both the library and the compiler
++  sourceRoot = "${finalAttrs.src.name}/betterproto2";
++
++  build-system = [ uv-build ];
++
++  dependencies = [
++    python-dateutil
++    typing-extensions
++  ];
++
++  optional-dependencies = {
++    grpcio = [ grpcio ];
++    grpclib = [ grpclib ];
++    pydantic = [ pydantic ];
++    protobuf = [ protobuf ];
++  };
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-mock
++    pytestCheckHook
++  ];
++
++  # Most of the test suite needs code generated by betterproto2-compiler,
++  # which itself depends on this package. Only run the self-contained tests.
++  enabledTestPaths = [
++    "tests/test_casing.py"
++    "tests/test_map.py"
++    "tests/test_version_check.py"
++  ];
++
++  pythonImportsCheck = [ "betterproto2" ];
++
++  meta = {
++    description = "Library for Protobuf 3 and gRPC with idiomatic, typed Python code";
++    homepage = "https://github.com/betterproto/python-betterproto2";
++    changelog = "https://github.com/betterproto/python-betterproto2/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ lennartmueh ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 12945a0a3c89..4983425c67c4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2399,6 +2399,8 @@ self: super: with self; {
+ 
+   betterproto-rust-codec = callPackage ../development/python-modules/betterproto-rust-codec { };
+ 
++  betterproto2 = callPackage ../development/python-modules/betterproto2 { };
++
+   bezier = callPackage ../development/python-modules/bezier { };
+ 
+   beziers = callPackage ../development/python-modules/beziers { };
