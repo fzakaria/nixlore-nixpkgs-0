@@ -1,134 +1,55 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mysqlclient: 2.2.7 -> 2.3.0
-Date: Thu, 15 Oct 2026 08:17:59 +0000
-Message-ID: <574133.c6187680719@nixpkgs.nixlore.dev>
-In-Reply-To: <574133@nixpkgs.nixlore.dev>
-References: <574133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.*: convert all sha256 to hash in all fetchers
+Date: Thu, 15 Oct 2026 08:19:03 +0000
+Message-ID: <574354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574133#issuecomment-6187680719
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574354
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This change is automated with the [sha256-rewrite.py script](https://gist.github.com/ShadowRZ/f8060cb2365d9855df35aa92b57bee57), running in `pkgs/development/python-modules`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changes are applied on top of https://github.com/NixOS/nixpkgs/commit/ddc4f6e886bd0718488284afd60098838dcbf4ff.
 
-Command: `nixpkgs-review pr 574133`
-Commit: `1a9f7f5e4ef68828a85141769d6fb2706e7de518`
+Part of https://github.com/NixOS/nixpkgs/issues/325892
+
+`pkgs/development/python-modules/dopy/default.nix` was edited manually since the automated script didn't cover that file.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 108 packages built:
-
-- breeze-hacked-cursor-theme
-- arx-libertatis
-- capitaine-cursors
-- arc-theme
-- catppuccin-cursors
-- asciidoc-full-with-plugins
-- asciidoc-full
-- adapta-gtk-theme
-- ceph (ceph-client, ceph-dev, libceph)
-- dblatexFull
-- ceph-csi
-- diagrams-as-code
-- cwltool
-- clevis
-- fim
-- disorderfs
-- find-billy
-- hackneyed
-- hikounomizu
-- inkscape
-- flexget
-- inkscape-with-extensions
-- cinnamon-screensaver
-- iso-flags
-- iso-flags-png-320x240
-- inkscape-extensions.textext
-- k40-whisperer
-- lastversion
-- fittrackee
-- luksmeta
-- lyra-cursors
-- inventree
-- rep (kakounePlugins.rep)
-- material-cursors
-- mate-utils
-- numix-cursor-theme
-- mate-panel-with-applets
-- pdftowrite
-- convertx
-- mlflow-server
-- pip-audit
-- mnemosyne
-- poetryPlugins.poeblix
-- poetry
-- poetryPlugins.poetry-plugin-migrate
-- poetryPlugins.poetry-plugin-up
-- poetryPlugins.poetry-plugin-shell
-- poetryPlugins.poetry-plugin-export
-- powerdns-admin
-- poetryPlugins.poetry-audit-plugin
-- python313Packages.cherrypy
-- python313Packages.cachecontrol
-- python313Packages.diagrams
-- python313Packages.cherrypy-cors
-- frigate
-- python313Packages.flask-mysqldb
-- python313Packages.firebase-admin
-- python313Packages.lastversion
-- python313Packages.cwl-utils
-- python313Packages.mysqlclient
-- python313Packages.osc-diagram
-- python313Packages.mkdocs-rss-plugin
-- python313Packages.pyalgotrade
-- python313Packages.pytest-services
-- python313Packages.cwl-upgrader
-- python313Packages.schema-salad
-- python313Packages.pywebcopy
-- python313Packages.jaraco-net
-- python313Packages.pylxd
-- python313Packages.ws4py
-- python314Packages.cachecontrol
-- python314Packages.cherrypy
-- python314Packages.cherrypy-cors
-- python314Packages.cwl-upgrader
-- python313Packages.staticmap3
-- python314Packages.cwl-utils
-- python314Packages.firebase-admin
-- python314Packages.flask-mysqldb
-- python314Packages.diagrams
-- python314Packages.jaraco-net
-- python314Packages.lastversion
-- python314Packages.jaraco-abode
-- python314Packages.mysqlclient
-- python314Packages.mkdocs-rss-plugin
-- python314Packages.pyalgotrade
-- python314Packages.osc-diagram
-- python314Packages.pytest-services
-- python314Packages.pylxd
-- python314Packages.schema-salad
-- python314Packages.pywebcopy
-- paperless-ngx
-- python314Packages.staticmap3
-- python314Packages.ws4py
-- python313Packages.sphinx-toolbox
-- python313Packages.jaraco-abode
-- python314Packages.slack-bolt
-- sambaFull (samba4Full)
-- qemu_full
-- tang
-- python313Packages.slack-bolt
-- python314Packages.sphinx-toolbox
-- sabnzbd
-- volantes-cursors
-- wpa_supplicant_gui
-- vimix-cursors
-- scoutsuite
-- pytrainer
-- tests.home-assistant-components.abode
+GitHub: https://github.com/NixOS/nixpkgs/pull/574354
+base-commit: d8bbbfff797bfb6cd850821d1a7ee5f75622523d
