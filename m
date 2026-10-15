@@ -1,46 +1,51 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: remove redundent configure flags
-Date: Thu, 15 Oct 2026 12:32:25 +0000
-Message-ID: <574436.patch.a0857e15ce94@nixpkgs.nixlore.dev>
-In-Reply-To: <574436@nixpkgs.nixlore.dev>
-References: <574436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isabelle-components.isabelle-linter: bring isabelle-linter in-sync with nixpkgs' isabelle and add tests
+Date: Thu, 15 Oct 2026 12:32:30 +0000
+Message-ID: <574437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574436/commits/a0857e15ce948dec0af4fd1303b7004a26c2a3bc
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574437
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/nodejs.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+`isabelle-linter` is out of sync with the Isabelle version, and does not report linter findings when run, giving the impression there are none when there might be.
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index d0d7b0f4e500..0cc9bc49c328 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -265,7 +265,10 @@ let
-         # -dev outputs in the runtime closure. The cc wrapper already passes these
-         # paths, so have pkgconf treat them as system paths and omit them.
-         PKG_CONFIG_SYSTEM_INCLUDE_PATH = lib.makeSearchPathOutput "dev" "include" sharedLibInputs;
--        PKG_CONFIG_SYSTEM_LIBRARY_PATH = lib.makeSearchPathOutput "dev" "lib" sharedLibInputs;
-+        PKG_CONFIG_SYSTEM_LIBRARY_PATH = lib.concatStringsSep ":" [
-+          (lib.makeSearchPathOutput "dev" "lib" sharedLibInputs)
-+          (lib.makeLibraryPath sharedLibInputs)
-+        ];
-       }
-       // lib.optionalAttrs (!canExecute && !canEmulate) {
-         # these are used in the --cross-compiling case. see comment at postConfigure.
-@@ -330,10 +333,7 @@ let
-       ++ lib.optional useSharedTemporal "--v8-enable-temporal-support"
-       ++ lib.optionals (lib.versionOlder version "19") [ "--without-dtrace" ]
-       ++ lib.optionals (lib.versionAtLeast version "22") [ "--use-prefix-to-find-headers" ]
--      ++ lib.concatMap (name: [
--        "--shared-${name}"
--        "--shared-${name}-libpath=${lib.getLib sharedLibDeps.${name}}/lib"
--      ]) (builtins.attrNames sharedLibDeps);
-+      ++ map (name: "--shared-${name}") (builtins.attrNames sharedLibDeps);
- 
-       configurePlatforms = [ ];
- 
+See #574428
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574437
+base-commit: c7dcc73e63116fa2cb8b14364f47858adf636533
