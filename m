@@ -1,49 +1,91 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9ana?= <leana.jiang+git@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] command-not-found: init package
-Date: Thu, 15 Oct 2026 17:46:03 +0000
-Message-ID: <574536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.command-not-found: init
+Date: Thu, 15 Oct 2026 17:46:04 +0000
+Message-ID: <574536.patch.4b976f969cd6@nixpkgs.nixlore.dev>
+In-Reply-To: <574536@nixpkgs.nixlore.dev>
+References: <574536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574536/commits/4b976f969cd61eebd758ab5a33643e5b31e075b5
 X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-command-not-found isn't very easy to discover under the module system, this pr moves it to the `pkgs/by-name` directory. It is only buildable when the program database exists, and can now be invoked as a normal program to search for packages as well.
+Checks the priority of command-not-found configuration.
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574536
-base-commit: ed0d3f2f4c6ceb9169bb8538eb8f01bf13d995e0
+ nixos/tests/all-tests.nix         |  1 +
+ nixos/tests/command-not-found.nix | 50 +++++++++++++++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 nixos/tests/command-not-found.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c004c98fe64e..27f280fc0ab9 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -460,6 +460,7 @@ in
+   coder = runTest ./coder.nix;
+   collectd = runTest ./collectd.nix;
+   commafeed = runTest ./commafeed.nix;
++  command-not-found = runTest ./command-not-found.nix;
+   connman = runTest ./connman.nix;
+   console = runTest ./console.nix;
+   console-xkb-and-i18n = runTest ./console-xkb-and-i18n.nix;
+diff --git a/nixos/tests/command-not-found.nix b/nixos/tests/command-not-found.nix
+new file mode 100644
+index 000000000000..2b509b3a0195
+--- /dev/null
++++ b/nixos/tests/command-not-found.nix
+@@ -0,0 +1,50 @@
++{
++  name = "command-not-found";
++
++  containers.machine =
++    { lib, config, ... }:
++    {
++      assertions = [
++        {
++          assertion = config.programs.command-not-found.enable;
++          message = "command-not-found should be enabled when the database file is present.";
++        }
++      ];
++      programs.command-not-found.dbPath = lib.toFile "fake-db" "";
++    };
++
++  containers.machineWithoutCommandNotFound = { config, ... }: {
++    assertions = [
++      {
++        assertion = !config.programs.command-not-found.enable;
++        message = "command-not-found should be disabled when the database file is not present.";
++      }
++    ];
++    # Explicitely set a path that doesn't exist to test, in case hydra writes the programs database which will fail this test.
++    programs.command-not-found.dbPath = "/path/that/surely/doesnt/exist";
++  };
++
++  containers.machineMinimalProfile =
++    {
++      lib,
++      modulesPath,
++      config,
++      ...
++    }:
++    {
++      assertions = [
++        {
++          assertion = !config.programs.command-not-found.enable;
++          message = "command-not-found should not conflict with minimal profile's definition.";
++        }
++      ];
++      imports = [ (modulesPath + "/profiles/minimal.nix") ];
++      programs.command-not-found.dbPath = lib.toFile "fake-db" "";
++    };
++
++  testScript = _: /* python */ ''
++    machine.start()
++    stdout = machine.fail("command-not-found 2>&1 this-command-doesnt-exist")
++    assert "this-command-doesnt-exist: command not found" in stdout
++  '';
++}
