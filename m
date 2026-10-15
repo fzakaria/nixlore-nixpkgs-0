@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idrisPackages.*: convert all sha256 to hash in all fetchers
-Date: Thu, 15 Oct 2026 20:33:22 +0000
-Message-ID: <574222.merged.1792096402@nixpkgs.nixlore.dev>
-In-Reply-To: <574222@nixpkgs.nixlore.dev>
-References: <574222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atuin: fix e2e tests in unsandboxed darwin builds
+Date: Thu, 15 Oct 2026 20:34:52 +0000
+Message-ID: <574509.r5539539279@nixpkgs.nixlore.dev>
+In-Reply-To: <574509@nixpkgs.nixlore.dev>
+References: <574509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574222
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574509#pullrequestreview-5539539279
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 650acefef5c66a5ec5bc91f889d0e55c9df9c762.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
