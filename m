@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.djangorestframework: 3.18.1 -> 3.18.3
-Date: Thu, 15 Oct 2026 11:58:12 +0000
-Message-ID: <574121.merged.1792065492@nixpkgs.nixlore.dev>
-In-Reply-To: <574121@nixpkgs.nixlore.dev>
-References: <574121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.licenses.helpers: handle string and list licenses correctly
+Date: Thu, 15 Oct 2026 11:58:28 +0000
+Message-ID: <574361.rc4282659628@nixpkgs.nixlore.dev>
+In-Reply-To: <574361.patch.f132ef03a021@nixpkgs.nixlore.dev>
+References: <574361@nixpkgs.nixlore.dev> <574361.patch.f132ef03a021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574121
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574361#discussion_r4282659628
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58b8c428bbd4a6be02c3e791fc500c273dd690c8.
+> diff --git a/lib/licenses/helpers.nix b/lib/licenses/helpers.nix
+> @@ -211,16 +230,18 @@ rec {
+>          x:
+>          if x.licenseType == "compound" || x.licenseType == "exception" then "(${toSPDX x})" else toSPDX x;
+>      in
+> -    if license.licenseType == "simple" then
+> -      license.spdxId or "LicenseRef-nixos-${license.shortName}"
+> +    if isList license then
+> +      lib.concatMapStringsSep " AND " (x: mkBracket x) license
+
+Should just be `mkBracket`.
