@@ -1,49 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] voxtype-onnx: 1.1.0 -> 1.1.1
-Date: Thu, 15 Oct 2026 21:14:42 +0000
-Message-ID: <574611.patch.a84d746b9c9f@nixpkgs.nixlore.dev>
-In-Reply-To: <574611@nixpkgs.nixlore.dev>
-References: <574611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild-ng: linter fixes
+Date: Thu, 15 Oct 2026 21:17:23 +0000
+Message-ID: <574612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574611/commits/a84d746b9c9f3f21818476746b8ed39a8c285806
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574612
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vo/voxtype/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
-index 75c02daf2d74..eb062659facc 100644
---- a/pkgs/by-name/vo/voxtype/package.nix
-+++ b/pkgs/by-name/vo/voxtype/package.nix
-@@ -57,7 +57,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "voxtype";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   __structuredAttrs = true;
- 
-@@ -65,7 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "peteonrails";
-     repo = "voxtype";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zw7Up84IdNv6p8Ae7VnBDuCC/smYHCpMB7C2aN1ZXyc=";
-+    hash = "sha256-7Djbq7nUIqL3afCEYKnPWtRnx4jXBvhY4iA1m/4w8Ak=";
-   };
- 
-   # The lock file pins openvino-genai to a git fork whose openvino-sys crate
-@@ -74,7 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # built here, so resolve it from crates.io instead.
-   cargoPatches = [ ./openvino-genai-from-crates-io.patch ];
- 
--  cargoHash = "sha256-z3mPi/FPJtxErjMn2pqO8Gon+y0CntJw1b5pskMKhIs=";
-+  cargoHash = "sha256-/3EINM6XjftYdi8B2/WQ+62vhOC/wX4x156IjXLmNv8=";
- 
-   buildFeatures =
-     [ ]
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574612
+base-commit: 6968f7fdcf8556810e371d96ae5edc50a3abda3f
