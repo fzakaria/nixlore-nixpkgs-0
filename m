@@ -1,17 +1,15 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "Kharacternyk" <Kharacternyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 3.25.0 -> 3.27.1
-Date: Thu, 15 Oct 2026 17:07:35 +0000
-Message-ID: <571770.r5537011041@nixpkgs.nixlore.dev>
-In-Reply-To: <571770@nixpkgs.nixlore.dev>
-References: <571770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.synchronicity: 0.12.5 -> 0.12.6
+Date: Thu, 15 Oct 2026 18:42:14 +0000
+Message-ID: <571913.c6199613622@nixpkgs.nixlore.dev>
+In-Reply-To: <571913@nixpkgs.nixlore.dev>
+References: <571913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571770#pullrequestreview-5537011041
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571913#issuecomment-6199613622
+X-GitHub-Login: Kharacternyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: amz-x <amz-x@users.noreply.github.com>
+Tested that Python typing and the `modal` binary work properly with v1.6.1
