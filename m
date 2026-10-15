@@ -1,49 +1,34 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/styleguide: Explain when to capitalize variables
-Date: Thu, 15 Oct 2026 13:11:46 +0000
-Message-ID: <574450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/styleguide: Explain when to capitalize variables
+Date: Thu, 15 Oct 2026 13:11:47 +0000
+Message-ID: <574450.patch.b56d6d5eee0f@nixpkgs.nixlore.dev>
+In-Reply-To: <574450@nixpkgs.nixlore.dev>
+References: <574450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574450/commits/b56d6d5eee0f165b027366177c3e7b4b2f5eefb7
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Non-exported variables are by convention lowercase.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574450
-base-commit: 257ee47fd0490212ca45bbc5cc194f2bac4e5675
+ doc/styleguide.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/doc/styleguide.md b/doc/styleguide.md
+index aa8d0bf66f2b..6b5e2215205e 100644
+--- a/doc/styleguide.md
++++ b/doc/styleguide.md
+@@ -172,7 +172,9 @@ Users learn the NixOS module system by seeing patterns first.
+ 
+ - Abbreviate keys like `ssh-ed25519 AAAAC3NzaC…`
+ - Abbreviate IP addresses like `192.168.XXX.XXX`
+-- Variables are capitalized and start with `$`, e.g. `$YOUR_HOSTNAME`
++- Variables start with `$`, e.g. `$INDEX`, `$index`
++- Exported variables are capitalized, e.g., `$PATH`
++- Script-scoped variables are lowercase, e.g., `$hostname`
+ - Variables should be directly usable during copy-paste
+ - Do **not** describe missing code parts (`#elided`, `#omitted`)
+ - **Machine vs Host**: use "machine" for the NixOS system identity, "host" for the physical or virtual hardware
