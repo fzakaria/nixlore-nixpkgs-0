@@ -1,30 +1,32 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] methane: add riscv64-linux support
-Date: Thu, 15 Oct 2026 05:52:06 +0000
-Message-ID: <574262.patch.7f540dacaccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clanlib: add loongarch64-linux support
+Date: Thu, 15 Oct 2026 05:52:07 +0000
+Message-ID: <574262.patch.12319cb781fb@nixpkgs.nixlore.dev>
 In-Reply-To: <574262@nixpkgs.nixlore.dev>
 References: <574262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574262/commits/7f540dacaccba0bba776065c524d83469b5c7a98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574262/commits/12319cb781fb1a37887d7bc267e29bd0245cdf19
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/methane/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/cl/clanlib/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/me/methane/package.nix b/pkgs/by-name/me/methane/package.nix
-index 810c583f7950..adbf7d1995fa 100644
---- a/pkgs/by-name/me/methane/package.nix
-+++ b/pkgs/by-name/me/methane/package.nix
-@@ -73,6 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "methane";
-     license = lib.licenses.gpl2Only;
+diff --git a/pkgs/by-name/cl/clanlib/package.nix b/pkgs/by-name/cl/clanlib/package.nix
+index 6cd6b143c93e..f1eb0fac4280 100644
+--- a/pkgs/by-name/cl/clanlib/package.nix
++++ b/pkgs/by-name/cl/clanlib/package.nix
+@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Cross platform toolkit library with a primary focus on game creation";
+     license = lib.licenses.mit;
      maintainers = [ ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = lib.platforms.linux;
+-    platforms = with lib.platforms; lib.intersectLists linux (x86 ++ arm ++ aarch64 ++ riscv);
++    platforms =
++      with lib.platforms;
++      lib.intersectLists linux (x86 ++ arm ++ aarch64 ++ loongarch64 ++ riscv);
    };
  })
