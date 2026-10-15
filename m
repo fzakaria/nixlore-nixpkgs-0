@@ -1,122 +1,49 @@
-From: "Simpaqt" <simpa@proton.me>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haven-desktop: init at 1.7.0
-Date: Thu, 15 Oct 2026 20:53:01 +0000
-Message-ID: <574599.patch.54d12da5c7fc@nixpkgs.nixlore.dev>
-In-Reply-To: <574599@nixpkgs.nixlore.dev>
-References: <574599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc/release-notes: mention `nixos-version` changes
+Date: Thu, 15 Oct 2026 20:56:42 +0000
+Message-ID: <574600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574599/commits/54d12da5c7fc14fd303655a178d7067555556da3
-X-GitHub-Login: Simpaqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574600
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Desktop client for the Haven private chat server, built from source against nixpkgs' Electron.
----
- pkgs/by-name/ha/haven-desktop/package.nix | 96 +++++++++++++++++++++++
- 1 file changed, 96 insertions(+)
- create mode 100644 pkgs/by-name/ha/haven-desktop/package.nix
+For reference #567238.
 
-diff --git a/pkgs/by-name/ha/haven-desktop/package.nix b/pkgs/by-name/ha/haven-desktop/package.nix
-new file mode 100644
-index 000000000000..a85d7c4f085c
---- /dev/null
-+++ b/pkgs/by-name/ha/haven-desktop/package.nix
-@@ -0,0 +1,96 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  electron,
-+  makeWrapper,
-+  python3,
-+  pkg-config,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  nix-update-script,
-+  libpulseaudio,
-+  libx11,
-+  libxtst,
-+  libxt,
-+  libxrandr,
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "haven-desktop";
-+  version = "1.7.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ancsemi";
-+    repo = "Haven-Desktop";
-+    tag = "v${version}";
-+    hash = "sha256-OzBYyyeiD/4hzSfWk5ZrriIFe8W+0kdX8lJefBC3jy8=";
-+  };
-+
-+  npmDepsHash = "sha256-UTqIoMc0hkv6Ost+TLPWFKXZ1dcmev4ARYZBsoZlGvM=";
-+  npmFlags = [ "--ignore-scripts" ];
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    python3
-+    pkg-config
-+    copyDesktopItems
-+  ];
-+  buildInputs = [ libpulseaudio ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    node node_modules/node-gyp/bin/node-gyp.js rebuild \
-+      --directory=native --nodedir=${electron.headers}
-+    npm prune --omit=dev --ignore-scripts
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/haven-desktop
-+    cp -r . $out/share/haven-desktop/app
-+
-+    makeWrapper ${lib.getExe electron} $out/bin/haven-desktop \
-+      --add-flags $out/share/haven-desktop/app \
-+      --add-flags "--ozone-platform-hint=auto" \
-+      --prefix LD_LIBRARY_PATH : ${
-+        lib.makeLibraryPath [
-+          libx11
-+          libxtst
-+          libxt
-+          libxrandr
-+        ]
-+      }
-+
-+    install -Dm444 assets/icon.png $out/share/icons/hicolor/512x512/apps/haven-desktop.png
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "haven-desktop";
-+      desktopName = "Haven";
-+      exec = "haven-desktop %U";
-+      icon = "haven-desktop";
-+      categories = [
-+        "Network"
-+        "Chat"
-+      ];
-+    })
-+  ];
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Desktop client for the Haven private chat server";
-+    homepage = "https://haven-app.com/";
-+    license = lib.licenses.agpl3Only;
-+    mainProgram = "haven-desktop";
-+    maintainers = with lib.maintainers; [ Simpaqt ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574600
+base-commit: 1756d24d095b159016331b3ca60c64cadd1dac6d
