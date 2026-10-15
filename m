@@ -1,72 +1,95 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/42] linux.installTargetFor: export helper
-Date: Thu, 15 Oct 2026 11:29:30 +0000
-Message-ID: <574418.patch.56b86665ae44@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/42] linuxPackages.rebuildImage: init helper to rebuild kernel images
+Date: Thu, 15 Oct 2026 11:29:31 +0000
+Message-ID: <574418.patch.70b7136564cc@nixpkgs.nixlore.dev>
 In-Reply-To: <574418@nixpkgs.nixlore.dev>
 References: <574418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574418/commits/56b86665ae440c68b64379bec705ab33ccf12d7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574418/commits/70b7136564ccc1f759ede04d03ea6d298d0fdb12
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/build.nix | 33 ++++++++++++++-----------
- 1 file changed, 18 insertions(+), 15 deletions(-)
+ .../linux/kernel/rebuild-image.nix            | 56 +++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix              |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/kernel/rebuild-image.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index bb6aa4ca7b29..5cc6c7a9a2d7 100644
---- a/pkgs/os-specific/linux/kernel/build.nix
-+++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -171,6 +171,22 @@ lib.makeOverridable (
-       rustc-unwrapped
-       rust-bindgen-unwrapped
-     ];
+diff --git a/pkgs/os-specific/linux/kernel/rebuild-image.nix b/pkgs/os-specific/linux/kernel/rebuild-image.nix
+new file mode 100644
+index 000000000000..a96a38d0abe1
+--- /dev/null
++++ b/pkgs/os-specific/linux/kernel/rebuild-image.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  kernel,
++}:
 +
-+    # Some image types need special install targets
-+    installTargetFor =
-+      target:
-+      if
-+        (target == "zImage" || target == "Image.gz" || target == "vmlinuz.efi")
-+        && builtins.elem stdenv.hostPlatform.linuxArch [
-+          "arm"
-+          "arm64"
-+          "parisc"
-+          "riscv"
-+        ]
-+      then
-+        "zinstall"
-+      else
-+        "install";
-   in
++{
++  target ? kernel.target,
++}:
++
++let
++  inherit (kernel) stdenv;
++in
++
++stdenv.mkDerivation {
++  pname = "linux-image";
++  inherit (kernel)
++    version
++    __structuredAttrs
++    enableParallelBuilding
++    hardeningDisable
++    installFlags
++    depsBuildBuild
++    nativeBuildInputs
++    makeFlags
++    stripDebugList
++    ;
++
++  src = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
++
++  buildFlags = [
++    target
++
++    # The kernel image targets depend on `vmlinux`, which is a phony
++    # target pulling in all the kernel sources and intermediate build
++    # outputs. We preserved the necessary files in the original kernel
++    # build and don’t want to do the whole thing again, so tell Make to
++    # assume that it doesn’t need rebuilding.
++    #
++    # We need to override `MAKE` here because Make deliberately doesn’t
++    # propagate `--assume-old=` to sub‐Makes, and ignores it in
++    # `MAKEFLAGS`.
++    "MAKE=$(MAKE_COMMAND) --assume-old=vmlinux${lib.optionalString stdenv.hostPlatform.isx86 " --assume-old=vmlinux.unstripped"}"
++  ];
++
++  installTargets = [ (kernel.installTargetFor target) ];
++
++  dontConfigure = true;
++
++  env = kernel.env // {
++    buildRoot = ".";
++  };
++
++  meta = kernel.meta // {
++    description = kernel.meta.description + " (image)";
++  };
++}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index bf483fe0105d..2cdf5685ff4d 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -238,6 +238,8 @@ in
+         inherit (pkgs) oci-seccomp-bpf-hook; # added 2022-11
+         inherit (pkgs) dpdk; # added 2024-03
  
-   stdenv.mkDerivation {
-@@ -572,24 +588,11 @@ lib.makeOverridable (
-       baseVersion = lib.head (lib.splitString "-rc" version);
-       kernelOlder = lib.versionOlder baseVersion;
-       kernelAtLeast = lib.versionAtLeast baseVersion;
-+      inherit installTargetFor;
-     };
++        rebuildImage = callPackage ../os-specific/linux/kernel/rebuild-image.nix { };
++
+         acer-wmi-battery = callPackage ../os-specific/linux/acer-wmi-battery { };
  
--    # Some image types need special install targets
-     installTargets = [
--      (
--        if
--          (target == "zImage" || target == "Image.gz" || target == "vmlinuz.efi")
--          && builtins.elem stdenv.hostPlatform.linuxArch [
--            "arm"
--            "arm64"
--            "parisc"
--            "riscv"
--          ]
--        then
--          "zinstall"
--        else
--          "install"
--      )
-+      (installTargetFor target)
-     ]
-     ++ lib.optionals isModular [ "modules_install" ]
-     ++ lib.optionals buildDTBs [ "dtbs_install" ];
+         acpi_call = callPackage ../os-specific/linux/acpi-call { };
