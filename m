@@ -1,15 +1,17 @@
-From: "dastarruer" <dastarruer@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: use FFmpeg v8
-Date: Wed, 14 Oct 2026 23:09:40 +0000
-Message-ID: <573316.c6180504231@nixpkgs.nixlore.dev>
-In-Reply-To: <573316@nixpkgs.nixlore.dev>
-References: <573316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
+Date: Thu, 15 Oct 2026 00:17:49 +0000
+Message-ID: <573087.c6181397275@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573316#issuecomment-6180504231
-X-GitHub-Login: dastarruer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6181397275
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm this fixes my issue.
+> @nyabinary Switched to sable-next 2.0.2 and tested it (login, encrypted messages, voice messages, calls). Ready for review again.
+
+A few things: you should move the actual executable and CEF libraries/resources into `$out/libexec/sable`, leaving only the sable launcher in `$out/bin`, using makeBinaryWrapper (not `makeWrapper`) with the existing GApps wrapper arguments with the rationale that would keep CEF’s resources beside the executable without exposing its helper binaries on `PATH`. Also I'm pretty sure (correct me if I'm wrong) that ``nix-update-script`` won't update the pinned CEF version or its hashes, so updates that change the required CEF version are going to fail to build.
