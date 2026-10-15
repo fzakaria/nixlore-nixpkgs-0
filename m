@@ -1,41 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ONLYOFFICE DocumentServer before 10.0.0 SSRF via downloadfile isInJwtToken Bypass
-Date: Thu, 15 Oct 2026 09:53:36 +0000
-Message-ID: <574379@nixpkgs.nixlore.dev>
+Subject: CGNS through 4.5.2 Stack Out-of-Bounds Read via ADFI_read_node_header
+Date: Thu, 15 Oct 2026 09:53:40 +0000
+Message-ID: <574380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574380
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3047)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3048)
 
-## [CVE-2026-110652](https://tracker.security.nixos.org/suggestions/by-id/54407) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-110652))
+## [CVE-2026-110661](https://tracker.security.nixos.org/suggestions/by-id/54418) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-110661))
 
-**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:L/SI:N/SA:N
+**4.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
+- Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
@@ -49,25 +49,26 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**ONLYOFFICE DocumentServer before 10.0.0 SSRF via downloadfile isInJwtToken Bypass**
-ONLYOFFICE DocumentServer before 10.0.0 contains an unauthenticated server-side request forgery vulnerability in the /downloadfile/:docid endpoint that allows remote attackers to bypass the private-IP request-filtering-agent by exploiting the isInJwtToken flag when JWT verification is disabled in the default configuration. Attackers can submit a crafted request body containing an internal or loopback URL, which is treated as a DIRECT request skipping private-address filtering, causing the server to fetch and proxy back arbitrary private-network and cloud metadata content.
+**CGNS through 4.5.2 Stack Out-of-Bounds Read via ADFI_read_node_header**
+CGNS through 4.5.2 contains a stack out-of-bounds read vulnerability in ADFI_read_node_header that allows attackers to crash applications by supplying crafted ADF node headers. Attackers can craft .cgns or .adf files whose non-NUL-terminated end tag causes ADFI_stridx_c to scan past disk_node_data, crashing tools like cgnslist.
 
 ### References
 
-- [Vendor Patch](https://github.com/ONLYOFFICE/DocumentServer/releases/tag/v10.0.0) (`patch`)
-- [Vendor Release-Notes](https://github.com/ONLYOFFICE/DocumentServer/blob/master/CHANGELOG.md#1000) (`release-notes`, `issue-tracking`)
-- [VulnCheck Advisory: ONLYOFFICE DocumentServer before 10.0.0 SSRF via downloadfile isInJwtToken Bypass](https://www.vulncheck.com/advisories/onlyoffice-documentserver-before-ssrf-via-downloadfile-isinjwttoken-bypass) (`third-party-advisory`)
+- https://hackmd.io/@haind-pwn/cgns-adf-node-header-oob-read (`technical-description`, `exploit`)
+- https://github.com/CGNS/CGNS/blob/3a972d92559787a49c5f9a54974ea1946ecb9d21/src/adf/ADF_internals.c#L6828 (`technical-description`)
+- https://github.com/CGNS/CGNS (`product`)
+- [VulnCheck Advisory: CGNS through 4.5.2 Stack Out-of-Bounds Read via ADFI_read_node_header](https://www.vulncheck.com/advisories/cgns-through-4.5.2-stack-out-of-bounds-read-via-adfi-read-node-header) (`third-party-advisory`)
 
 ## Affected packages
 
-- `onlyoffice-documentserver` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+onlyoffice-documentserver+in%3Atitle+-%3E+in%3Atitle))
-  - 9.3.1@master
-  - 9.2.1@release-25.11
-  - 9.3.1@release-26.05
+- `cgns` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+cgns+in%3Atitle+-%3E+in%3Atitle))
+  - 4.5.1@master
+  - 4.5.0@release-25.11
+  - 4.5.1@release-26.05
 
 ## Affected package maintainers
 
-@raboof
+@qbisi
 
 # Next steps
 
@@ -75,4 +76,4 @@ ONLYOFFICE DocumentServer before 10.0.0 contains an unauthenticated server-side 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/574379
+GitHub: https://github.com/NixOS/nixpkgs/issues/574380
