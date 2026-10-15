@@ -1,47 +1,24 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uim: add gtk4 support
-Date: Thu, 15 Oct 2026 12:02:45 +0000
-Message-ID: <574426.patch.3775cc7a0741@nixpkgs.nixlore.dev>
-In-Reply-To: <574426@nixpkgs.nixlore.dev>
-References: <574426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] kernel updates for 2026-10-15
+Date: Thu, 15 Oct 2026 12:02:49 +0000
+Message-ID: <574427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574426/commits/3775cc7a074154c8a42311e0d2c5f0c46cd4e867
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574427
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ui/uim/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #574411.
 
-diff --git a/pkgs/by-name/ui/uim/package.nix b/pkgs/by-name/ui/uim/package.nix
-index d6aa92ba7f4c..7c026f885d0e 100644
---- a/pkgs/by-name/ui/uim/package.nix
-+++ b/pkgs/by-name/ui/uim/package.nix
-@@ -20,6 +20,8 @@
-   withGtk ? true,
-   withGtk3 ? withGtk,
-   gtk3,
-+  withGtk4 ? withGtk,
-+  gtk4,
-   # Was never enabled in the history of this package and is not needed by any
-   # dependent package, hence disabled to save up closure size.
-   withQt ? false,
-@@ -75,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional withAnthy anthy
-   ++ lib.optional withGtk3 gtk3
-+  ++ lib.optional withGtk4 gtk4
-   ++ lib.optionals withQt5 [
-     qt5.qtbase
-     qt5.qtx11extras
-@@ -110,6 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional withAnthy "--with-anthy-utf8"
-   ++ lib.optional withGtk3 "--with-gtk3"
-+  ++ lib.optional withGtk4 "--with-gtk4"
-   ++ lib.optionals withQt5 [
-     "--with-qt5"
-     "--with-qt5-immodule"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574427
+base-commit: 274fe825e4fe496d30532950acac906edc7fd420
