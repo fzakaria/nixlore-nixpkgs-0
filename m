@@ -1,81 +1,153 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "Frederic Ruget" <fred@atlant.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yb: 0.5.2 -> 0.7.2
-Date: Thu, 15 Oct 2026 08:17:24 +0000
-Message-ID: <574353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yb: 0.5.2 -> 0.7.2
+Date: Thu, 15 Oct 2026 08:17:25 +0000
+Message-ID: <574353.patch.098bec6b8e39@nixpkgs.nixlore.dev>
+In-Reply-To: <574353@nixpkgs.nixlore.dev>
+References: <574353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574353/commits/098bec6b8e3907c725389f2674bf0991c60c6079
 X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `yb` (secure blob storage on a YubiKey) to 0.7.2.
 Changelog: https://github.com/douzebis/yb/blob/v0.7.2/CHANGELOG.md
 
-This PR was opened for 0.6.0 and is updated in place to 0.7.2.
+- buildInputs: libfido2, for post-quantum stores (FIDO2 hmac-secret),
+  new in 0.7.0; also for the test harness.
+- yb now generates its bash completion with the fixes the recipe used to
+  patch in; drop the substituteInPlace.
+- Release builds ignore YB_FIXTURE (simulated YubiKey for tests).  The VM
+  test checks that the packaged yb ignores it, and runs yb_cli_tests
+  against a yb built with the test-fixture feature, from the same
+  source, kept in the test derivation's libexec (not in PATH).
 
-Highlights:
-
-- 0.7.2: the test harness's FIDO2 emulator takes OpenSK from crates.io, no longer from a fork pinned to a git commit, so the vendored dependencies no longer include OpenSK's repository (nor OpenSSL).  No change to `yb` itself.
-- 0.7.1: a YubiKey not set up for yb gets "no store on this YubiKey, run `yb format`" instead of an unexpected card error.
-- 0.7.0: post-quantum stores (`yb format --post-quantum`, protected by the YubiKey's FIDO2 `hmac-secret` rather than PIV's elliptic-curve keys), and safe concurrent use of one YubiKey by several programs (yb takes the PC/SC lock).
-- 0.6.0: blob signatures cover each blob's name and metadata (signature version 2).
-
-Upgrade notes:
-
-- `--pin` and `--key` are removed (deprecated since 0.4, a secret on the command line is visible to other users): use `YB_PIN`, `--pin-stdin` or the prompt; `YB_MANAGEMENT_KEY` or the key kept on the YubiKey.
-- Every computer sharing a YubiKey should be updated: yb 0.5 reports blobs stored by 0.6 and later as CORRUPTED (they are not), and versions before 0.7 take no lock.
-
-Packaging changes:
-
-- `buildInputs`: `libfido2`, for post-quantum stores (the package and the test harness).
-- yb now generates its bash completion with the fixes the recipe used to patch in (`compopt -o filenames`, words with spaces): the `substituteInPlace` is gone.
-- Release builds ignore `YB_FIXTURE` (a simulated YubiKey for tests), so that a stray variable cannot redirect yb, and its secrets, to a file. `nixosTests.yb` now checks that the packaged `yb` ignores it, and runs `yb_cli_tests` against a `yb` built from the same source with the `test-fixture` feature. That build lives in `ybPivHarnessTests`' `libexec/` (not in `PATH`).
-
-Upstream builds and tests this exact recipe (staged in the repository's `nixpkgs/` directory) in its CI, including the NixOS VM test.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-  - (aarch64-linux and aarch64-darwin: built and tested by upstream CI with this recipe, against nixos-unstable rather than master.)
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-## AI disclosure
-
-This update was prepared with Claude Code (Claude Opus 5.5): the packaging
-changes, the commit message and this description were drafted with it and
-reviewed by me, the maintainer, who is responsible for them.  The commit
-carries an `Assisted-by:` trailer.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574353
-base-commit: 37ea58646c8a2a92ca9d0410ecac5f62e82cbd34
+ nixos/tests/yb.nix             |  8 +++++--
+ pkgs/by-name/yb/yb/package.nix | 43 +++++++++++++++++-----------------
+ 2 files changed, 28 insertions(+), 23 deletions(-)
+
+diff --git a/nixos/tests/yb.nix b/nixos/tests/yb.nix
+index f4c903cb8225..bf6f51d6d8c6 100644
+--- a/nixos/tests/yb.nix
++++ b/nixos/tests/yb.nix
+@@ -34,9 +34,13 @@ pkgs.testers.nixosTest {
+     if "test result: ok" not in out:
+       raise Exception("hardware_piv_tests failed:\n" + out)
+ 
+-    # Tier-2: CLI subprocess tests against the Nix-built yb binary.
++    # The packaged yb ignores YB_FIXTURE: a nonexistent file is not read.
++    machine.succeed("YB_FIXTURE=/nonexistent yb list-readers")
++
++    # Tier-2: CLI subprocess tests against a yb built, from the same source,
++    # with the test-fixture feature, which honors YB_FIXTURE.
+     out = machine.succeed(
+-      "YB_BIN=${pkgs.yb}/bin/yb yb_cli_tests --test-threads=1 2>&1"
++      "YB_BIN=${ybPivHarnessTests}/libexec/yb-test-fixture yb_cli_tests --test-threads=1 2>&1"
+     )
+     print(out)
+     if "test result: ok" not in out:
+diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
+index ce02f7d3e1c4..1e78f956c7ae 100644
+--- a/pkgs/by-name/yb/yb/package.nix
++++ b/pkgs/by-name/yb/yb/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   installShellFiles,
+   versionCheckHook,
++  libfido2,
+   pcsclite,
+   pkg-config,
+   nix-update-script,
+@@ -13,18 +14,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "yb";
+-  version = "0.5.2";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "douzebis";
+     repo = "yb";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-orxQvETUKfSqV1d4vQzvOpCaHP8d7BWZyqBoVl8kVVg=";
++    hash = "sha256-3PspMWi61nlSaTlQTH9/wQkkklKp3xOA0rC14cXPdeI=";
+   };
+ 
+   cargoRoot = "rust";
+ 
+-  cargoHash = "sha256-7jwkoMtWcD9RtGbJrmKQv4yUN9z+5DgdtZEUDA3MWCQ=";
++  cargoHash = "sha256-s4CtsFNv9iDsoZzDQ1tFbTCVGOsev7e2Neo21FMKMsE=";
+ 
+   # Build and test only the yb crate (not the yb-piv-harness test harness,
+   # which requires a virtual smart card and runs in the NixOS VM test below).
+@@ -47,24 +48,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     installShellFiles
+   ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ];
++  buildInputs = [ libfido2 ] ++ lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ];
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    # Bash completion: patch two clap_complete quirks:
+-    #   1. Add `compopt -o filenames` so path arguments complete correctly.
+-    #   2. Replace $2 (bash-tokenized word) with the actual typed text up to
+-    #      the cursor, so arguments with spaces (e.g. --reader "Yubico YubiKey
+-    #      OTP+FIDO+CCID 00 00") complete correctly.
+-    YB_COMPLETE=bash $out/bin/yb > _yb.bash
+-    substituteInPlace _yb.bash \
+-      --replace-fail '    ) )' '    ) )
+-    compopt -o filenames 2>/dev/null' \
+-      --replace-fail 'words[COMP_CWORD]="$2"' 'local _cur="''${COMP_LINE:0:''${COMP_POINT}}"
+-        _cur="''${_cur##* }"
+-        words[COMP_CWORD]="''${_cur}"'
+     installShellCompletion --cmd yb \
+-      --bash _yb.bash \
+-      --zsh  <(YB_COMPLETE=zsh  $out/bin/yb) \
++      --bash <(YB_COMPLETE=bash $out/bin/yb) \
++      --zsh <(YB_COMPLETE=zsh $out/bin/yb) \
+       --fish <(YB_COMPLETE=fish $out/bin/yb)
+ 
+     # Man pages (generated by the yb-gen-man helper binary, also in this crate).
+@@ -79,7 +68,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   passthru = {
+     # The tier-2 test binaries (hardware_piv_tests, yb_cli_tests), run by the
+     # NixOS VM test against a virtual smart card.  They reuse this package's
+-    # source and vendored dependencies.
++    # source and vendored dependencies.  Also a yb built with the
++    # test-fixture feature, which honors YB_FIXTURE (a simulated YubiKey,
++    # for yb_cli_tests); the packaged yb ignores it.  Kept out of PATH.
+     ybPivHarnessTests = rustPlatform.buildRustPackage {
+       pname = "yb-piv-harness-tests";
+       inherit (finalAttrs)
+@@ -91,8 +82,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+       buildAndTestSubdir = "rust/yb-piv-harness";
+       cargoBuildFlags = [
++        "-p"
++        "yb-piv-harness"
++        "-p"
++        "yb"
+         "--features"
+-        "integration-tests"
++        "yb-piv-harness/integration-tests,yb/test-fixture"
+       ];
+ 
+       nativeBuildInputs = [
+@@ -100,7 +95,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         # littlefs2-sys (under piv-authenticator) runs bindgen.
+         rustPlatform.bindgenHook
+       ];
+-      buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ];
++      buildInputs = [ libfido2 ] ++ lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ];
++
++      postInstall = ''
++        mkdir -p $out/libexec
++        mv $out/bin/yb $out/libexec/yb-test-fixture
++        rm $out/bin/yb-gen-man
++      '';
+ 
+       doCheck = false;
+     };
