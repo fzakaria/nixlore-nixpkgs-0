@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] convertx: 0.17.0 -> 0.18.0
-Date: Wed, 07 Oct 2026 10:11:22 +0000
-Message-ID: <534056.c6035758369@nixpkgs.nixlore.dev>
-In-Reply-To: <534056@nixpkgs.nixlore.dev>
-References: <534056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sourceHighlight: rename to source-highlight, cleanup
+Date: Thu, 15 Oct 2026 10:05:00 +0000
+Message-ID: <534382.r5531431763@nixpkgs.nixlore.dev>
+In-Reply-To: <534382@nixpkgs.nixlore.dev>
+References: <534382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534056#issuecomment-6035758369
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534382#pullrequestreview-5531431763
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #571258
+Approved.
+
+LGTM
+
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>
