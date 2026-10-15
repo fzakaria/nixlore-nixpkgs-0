@@ -1,65 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.resend: 2.45.0 -> 2.49.1
-Date: Thu, 15 Oct 2026 07:29:38 +0000
-Message-ID: <574319.patch.7a2a0de1fcc4@nixpkgs.nixlore.dev>
-In-Reply-To: <574319@nixpkgs.nixlore.dev>
-References: <574319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytenable: 26.8.1 -> 26.10.1
+Date: Thu, 15 Oct 2026 07:29:50 +0000
+Message-ID: <574320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574319/commits/7a2a0de1fcc4fb77f6aa7793b69a8a4d0618247a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574320
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/resend/resend-python/releases/tag/v2.49.1
----
- pkgs/development/python-modules/resend/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Changelog: https://github.com/tenable/pyTenable/releases/tag/v26.10.1
 
-diff --git a/pkgs/development/python-modules/resend/default.nix b/pkgs/development/python-modules/resend/default.nix
-index 90ec7d2cf1cc..78cb9ca95554 100644
---- a/pkgs/development/python-modules/resend/default.nix
-+++ b/pkgs/development/python-modules/resend/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  httpx,
-   setuptools,
-   pytest-asyncio,
-   pytestCheckHook,
-@@ -11,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "resend";
--  version = "2.45.0";
-+  version = "2.49.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "resend";
-     repo = "resend-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-c+qRHsa4vUDmpcpf4kEC5VeeOKCucAmt6eSusmWveiI=";
-+    hash = "sha256-XLgW3r4SAEApo1wfOFAyIFBsjvx/ytFKlt5o1wcu7EA=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -28,10 +29,15 @@ buildPythonPackage (finalAttrs: {
-     typing-extensions
-   ];
- 
-+  optional-dependencies = {
-+    async = [ httpx ];
-+  };
-+
-   nativeCheckInputs = [
-     pytest-asyncio
-     pytestCheckHook
--  ];
-+  ]
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
-   pythonImportsCheck = [ "resend" ];
- 
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574320
+base-commit: 43db1d097195418ac03118e0f97c26ce120b6f30
