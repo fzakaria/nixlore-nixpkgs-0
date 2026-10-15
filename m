@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acr-cli: 0.19 -> 0.21
-Date: Thu, 15 Oct 2026 08:08:16 +0000
-Message-ID: <574346.patch.9d29ee1334c3@nixpkgs.nixlore.dev>
-In-Reply-To: <574346@nixpkgs.nixlore.dev>
-References: <574346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.checkdmarc: 6.0.3 -> 6.0.4
+Date: Thu, 15 Oct 2026 08:09:42 +0000
+Message-ID: <574347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574346/commits/9d29ee1334c3efa1f62def97014e34b9a3bb5a4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574347
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/acr-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/domainaware/checkdmarc/compare/6.0.3...6.0.4
 
-diff --git a/pkgs/by-name/ac/acr-cli/package.nix b/pkgs/by-name/ac/acr-cli/package.nix
-index 0c18d019de71..f68b827be44c 100644
---- a/pkgs/by-name/ac/acr-cli/package.nix
-+++ b/pkgs/by-name/ac/acr-cli/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "acr-cli";
--  version = "0.19";
-+  version = "0.21";
- 
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "acr-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Tb1OVVkEH6XmYjbe5ktgqRO/Ko1jhzpbhycZFalhgVg=";
-+    hash = "sha256-lJd1Q0LzJDqmfnf78xLTvLrO797hm35A8WmSE+TH62U=";
-   };
- 
-   vendorHash = null;
+Changelog: https://github.com/domainaware/checkdmarc/blob/6.0.4/CHANGELOG.md
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574347
+base-commit: e103e2e5432c6647558fafa86a7bb901446e2700
