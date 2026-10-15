@@ -1,10 +1,12 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bcachefs-tools: stop the kernel module from referencing kernel.dev
-Date: Thu, 15 Oct 2026 09:47:24 +0000
-Message-ID: <574375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bcachefs-tools: stop the kernel module from referencing kernel.dev
+Date: Thu, 15 Oct 2026 09:47:25 +0000
+Message-ID: <574375.patch.f3830f842bba@nixpkgs.nixlore.dev>
+In-Reply-To: <574375@nixpkgs.nixlore.dev>
+References: <574375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574375/commits/f3830f842bbaa1670226a4bee7b6e0d25009e3de
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,41 +24,28 @@ via file!() are remapped as well.
 On linuxPackages_cachyos (7.2.10-cachyos, zstd-compressed modules) the module's
 closure shrinks from 2910 MiB to 1 MiB and it goes from one reference to none,
 with modinfo and the symbol table unchanged.
-
-Assisted-by: Opencode (Space Bunny Alpha). 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574375
-base-commit: 20f9030690f109d72b02736500e6dc328a813cc5
+ pkgs/by-name/bc/bcachefs-tools/kernel-module.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
+index 6edee5d4f8bb..bf55942ae8cf 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
+@@ -29,8 +29,16 @@ stdenv.mkDerivation {
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     "INSTALL_MOD_PATH=${placeholder "out"}"
+     "RUST_LIB_SRC=${rustPlatform.rustLibSrc}"
++    # remove references to kernel.dev, which was added by rustc
++    "KRUSTFLAGS=--remap-path-prefix=${kernel.dev}/="
+   ];
+ 
++  # Modules are installed compressed, so the generic strip hooks skip them.
++  # Strip before compression, like ZFS kernel module does.
++  postBuild = ''
++    find . -name '*.ko' -print0 | xargs -0 -P$NIX_BUILD_CORES ${stdenv.cc.targetPrefix}strip --strip-debug
++  '';
++
+   installPhase = ''
+     runHook preInstall
+     make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) modules_install "''${makeFlags[@]}" "''${installFlags[@]}"
