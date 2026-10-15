@@ -1,15 +1,15 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-c: un-vendor libgit2, sqlite and libz, enable __structuredAttrs
-Date: Thu, 15 Oct 2026 13:04:09 +0000
-Message-ID: <571529.closed.1792069449@nixpkgs.nixlore.dev>
-In-Reply-To: <571529@nixpkgs.nixlore.dev>
-References: <571529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.lomiri: Always flip DE into light mode
+Date: Thu, 15 Oct 2026 14:22:22 +0000
+Message-ID: <571096.merged.1792074142@nixpkgs.nixlore.dev>
+In-Reply-To: <571096@nixpkgs.nixlore.dev>
+References: <571096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571529
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571096
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8de74a2b49e24d8073c8da44665d737d91bf9f89.
