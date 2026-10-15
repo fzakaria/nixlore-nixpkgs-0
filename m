@@ -1,99 +1,53 @@
-From: "Philip Munksgaard" <philip@munksgaard.me>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steady: init at 0.22.2
-Date: Thu, 15 Oct 2026 13:29:39 +0000
-Message-ID: <574458.patch.19b2ff7b782a@nixpkgs.nixlore.dev>
-In-Reply-To: <574458@nixpkgs.nixlore.dev>
-References: <574458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost*: convert all sha256 to hash in all fetchers
+Date: Thu, 15 Oct 2026 13:29:47 +0000
+Message-ID: <574459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574458/commits/19b2ff7b782aac184907ef196cb9d4fd4e2a6ad3
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574459
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steady is used for https://github.com/anthropics/anthropic-cli, which will be
-added in a follow-up PR.
----
- pkgs/by-name/st/steady/package.nix | 72 ++++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/st/steady/package.nix
+This change is automated with the [sha256-rewrite.py script](https://gist.github.com/ShadowRZ/f8060cb2365d9855df35aa92b57bee57), running in `pkgs/development/libraries/boost/`.
 
-diff --git a/pkgs/by-name/st/steady/package.nix b/pkgs/by-name/st/steady/package.nix
-new file mode 100644
-index 000000000000..1fdcd0c7fc1f
---- /dev/null
-+++ b/pkgs/by-name/st/steady/package.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  nix-update-script,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  deno,
-+  versionCheckHook,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "steady";
-+  version = "0.22.2";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dgellow";
-+    repo = "steady";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cUVH9jJwFi9Jm8vYvrYbRCNBS88adReqC4ByKKQhou8=";
-+
-+    nativeBuildInputs = [ deno ];
-+    postFetch = ''
-+      cd "$out"
-+      export DENO_DIR="$TMPDIR/deno"
-+      deno install --entrypoint --vendor --frozen cmd/steady.ts
-+
-+      # The lockfile pins versions; discard mutable registry version lists.
-+      for manifest in vendor/jsr.io/@*/*/meta.json; do
-+        echo '{"versions":{}}' > "$manifest"
-+      done
-+    '';
-+  };
-+
-+  nativeBuildInputs = [ deno ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    export DENO_DIR="$TMPDIR/deno"
-+    export DENORT_BIN="${deno.denort}/bin/denort"
-+    deno compile --vendor --frozen --cached-only --no-code-cache \
-+      --allow-read --allow-write --allow-net --allow-env \
-+      --output steady cmd/steady.ts
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 steady "$out/bin/steady"
-+    runHook postInstall
-+  '';
-+
-+  # Stripping would remove the JavaScript embedded in the Deno executable.
-+  dontStrip = true;
-+
-+  doInstallCheck = stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "OpenAPI mock server with request validation and response generation";
-+    homepage = "https://github.com/dgellow/steady";
-+    changelog = "https://github.com/dgellow/steady/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ munksgaard ];
-+    mainProgram = "steady";
-+    inherit (deno.meta) platforms;
-+  };
-+})
+Changes are applied on top of https://github.com/NixOS/nixpkgs/commit/9e56736ad3b5e14da44d01c0d6959ca1f8191771.
+
+Part of https://github.com/NixOS/nixpkgs/issues/325892
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574459
+base-commit: 7f3165dc6c1df4ba5de2a0e8b434f3dfc473626b
