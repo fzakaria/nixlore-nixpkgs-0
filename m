@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zotero: fix build by reviving prebuilt Firefox 140 ESR
-Date: Thu, 15 Oct 2026 09:06:38 +0000
-Message-ID: <572466.c6188517480@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2026 09:07:08 +0000
+Message-ID: <572466.c6188526136@nixpkgs.nixlore.dev>
 In-Reply-To: <572466@nixpkgs.nixlore.dev>
 References: <572466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572466#issuecomment-6188517480
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572466#issuecomment-6188526136
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A tough situation this is, really.  I marked the Firefox with knownVulnerabilities, so I believe this can move forward.  I hope that upstream Zotero will upgrade soon...
+@vcunat thanks for marking this Firefox as insecure.
+My current understanding is to prefer https://github.com/NixOS/nixpkgs/pull/569006 over this PR.
