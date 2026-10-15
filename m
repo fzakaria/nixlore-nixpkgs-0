@@ -1,56 +1,62 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Potential command execution on the host running JFrog CLI.
-Date: Thu, 15 Oct 2026 07:01:53 +0000
-Message-ID: <574303@nixpkgs.nixlore.dev>
+Subject: Busybox: busybox: non-root mount option filter bypass allows clearing fstab security restrictions
+Date: Thu, 15 Oct 2026 07:02:03 +0000
+Message-ID: <574304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574304
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3034)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3035)
 
-## [CVE-2026-92892](https://tracker.security.nixos.org/suggestions/by-id/53993) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-92892))
+## [CVE-2026-88838](https://tracker.security.nixos.org/suggestions/by-id/54019) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-88838))
 
-**9.0 CRITICAL** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H
+**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
 - Integrity (I): High (H)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): None (N)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Changed (C)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
 - Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Availability (MA): None (N)
 
-**Potential command execution on the host running JFrog CLI.**
-Potential arbitrary code execution, under specific configurations.
+**Busybox: busybox: non-root mount option filter bypass allows clearing fstab security restrictions**
+A flaw was found in BusyBox's mount utility. A non-root user can bypass mount security restrictions set in /etc/fstab by specifying clearing-mask options on the command line. These options pass the non-root flag filter and are merged with fstab options as strings; when the combined options are re-parsed, clearing options can override nosuid, nodev, and noexec protections the administrator intended to enforce.
 
 ### References
 
-- https://docs.jfrog.com/releases/docs/jfrog-security-advisories (`vendor-advisory`)
-- https://github.com/jfrog/jfrog-cli/releases (`vendor-advisory`)
+- https://access.redhat.com/security/cve/CVE-2026-88838 (`vdb-entry`, `x_refsource_REDHAT`)
+- [RHBZ#2531352](https://bugzilla.redhat.com/show_bug.cgi?id=2531352) (`issue-tracking`, `x_refsource_REDHAT`)
 
 ## Affected packages
 
-- `jfrog-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+jfrog-cli+in%3Atitle+-%3E+in%3Atitle))
-  - 2.124.0@master
-  - 2.78.10@release-25.11
-  - 2.103.0@release-26.05
+- `busybox` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+busybox+in%3Atitle+-%3E+in%3Atitle))
+  - 1.37.0@master
+  - 1.36.1@release-25.05
+  - 1.36.1@release-25.11
+  - 1.37.0@release-26.05
+- `busybox-sandbox-shell` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+busybox-sandbox-shell+in%3Atitle+-%3E+in%3Atitle))
+  - 1.37.0@master
+  - 1.36.1@release-25.05
+  - 1.36.1@release-25.11
+  - 1.37.0@release-26.05
 
 ## Affected package maintainers
 
-@Detegr
+@TethysSvensson, @andir, @alyssais, @pyrox0, @balsoft
 
 # Next steps
 
@@ -58,4 +64,4 @@ Potential arbitrary code execution, under specific configurations.
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/574303
+GitHub: https://github.com/NixOS/nixpkgs/issues/574304
