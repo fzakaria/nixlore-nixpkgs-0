@@ -1,17 +1,17 @@
-From: "xinyangli" <xinyangli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2026-07-05 -> 2026.10.15-8431.b4a7c36
-Date: Thu, 15 Oct 2026 11:55:18 +0000
-Message-ID: <572172.c6191445795@nixpkgs.nixlore.dev>
-In-Reply-To: <572172@nixpkgs.nixlore.dev>
-References: <572172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Refactor/readme and stylesheet
+Date: Thu, 15 Oct 2026 12:37:19 +0000
+Message-ID: <572065.c6192209684@nixpkgs.nixlore.dev>
+In-Reply-To: <572065@nixpkgs.nixlore.dev>
+References: <572065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572172#issuecomment-6191445795
-X-GitHub-Login: xinyangli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065#issuecomment-6192209684
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did some digging and I don't think patch 02 is needed anymore. See also #547741 .
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The patch was originally fixing two upstream problems in build-routes.ts: the process hanging after writing route metadata (fixed with exit(0) in 2025-05), and a hard-coded analytics fetch() that broke sandboxed builds (stubbed out in #463265). Both are gone upstream now: the fetch moved to build-docs.ts, which we never run, and since DIYgod/RSSHub@cb0791cb the dev registry is lazy, so importing lib/registry no longer executes every route module.
+https://discourse.nixos.org/t/2026-10-14-documentation-team-meeting-notes/80573/1
