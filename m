@@ -1,30 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 3proxy 0.9.7 - 1.0.1 Uninitialized Stack Memory Disclosure via SOCKS4
-Date: Thu, 15 Oct 2026 09:53:32 +0000
-Message-ID: <574378@nixpkgs.nixlore.dev>
+Subject: ONLYOFFICE DocumentServer before 10.0.0 SSRF via downloadfile isInJwtToken Bypass
+Date: Thu, 15 Oct 2026 09:53:36 +0000
+Message-ID: <574379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574379
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3046)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3047)
 
-## [CVE-2026-109438](https://tracker.security.nixos.org/suggestions/by-id/54403) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-109438))
+## [CVE-2026-110652](https://tracker.security.nixos.org/suggestions/by-id/54407) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-110652))
 
-**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:L/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Confidentiality (SC): Low (L)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
@@ -32,10 +32,10 @@ Content-Transfer-Encoding: 8bit
 - Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
@@ -49,24 +49,25 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**3proxy 0.9.7 - 1.0.1 Uninitialized Stack Memory Disclosure via SOCKS4**
-3proxy from 0.9.7 through 1.0.1, fixed in commit 206c923, contains an uninitialized stack memory disclosure vulnerability that allows unauthenticated attackers to leak stack bytes via the SOCKS4 reply path when the external-NAT option (-Ne) is configured. Attackers can send a client probe that fails the SOCKS version check to trigger a reply containing uninitialized bytes from the sin structure, exposing high bytes of a userspace pointer that weakens ASLR protections.
+**ONLYOFFICE DocumentServer before 10.0.0 SSRF via downloadfile isInJwtToken Bypass**
+ONLYOFFICE DocumentServer before 10.0.0 contains an unauthenticated server-side request forgery vulnerability in the /downloadfile/:docid endpoint that allows remote attackers to bypass the private-IP request-filtering-agent by exploiting the isInJwtToken flag when JWT verification is disabled in the default configuration. Attackers can submit a crafted request body containing an internal or loopback URL, which is treated as a DIRECT request skipping private-address filtering, causing the server to fetch and proxy back arbitrary private-network and cloud metadata content.
 
 ### References
 
-- [Patch Commit](https://github.com/3proxy/3proxy/commit/206c923d6cd433bd2e7196375442650c328b8bfa) (`issue-tracking`, `patch`)
-- [VulnCheck Advisory: 3proxy 0.9.7 - 1.0.1 Uninitialized Stack Memory Disclosure via SOCKS4](https://www.vulncheck.com/advisories/3proxy-uninitialized-stack-memory-disclosure-via-socks4) (`third-party-advisory`)
+- [Vendor Patch](https://github.com/ONLYOFFICE/DocumentServer/releases/tag/v10.0.0) (`patch`)
+- [Vendor Release-Notes](https://github.com/ONLYOFFICE/DocumentServer/blob/master/CHANGELOG.md#1000) (`release-notes`, `issue-tracking`)
+- [VulnCheck Advisory: ONLYOFFICE DocumentServer before 10.0.0 SSRF via downloadfile isInJwtToken Bypass](https://www.vulncheck.com/advisories/onlyoffice-documentserver-before-ssrf-via-downloadfile-isinjwttoken-bypass) (`third-party-advisory`)
 
 ## Affected packages
 
-- `_3proxy` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+_3proxy+in%3Atitle+-%3E+in%3Atitle))
-  - 1.0.1@master
-  - 0.9.5@release-25.11
-  - 1.0.0@release-26.05
+- `onlyoffice-documentserver` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+onlyoffice-documentserver+in%3Atitle+-%3E+in%3Atitle))
+  - 9.3.1@master
+  - 9.2.1@release-25.11
+  - 9.3.1@release-26.05
 
 ## Affected package maintainers
 
-@misuzu
+@raboof
 
 # Next steps
 
@@ -74,4 +75,4 @@ Content-Transfer-Encoding: 8bit
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/574378
+GitHub: https://github.com/NixOS/nixpkgs/issues/574379
