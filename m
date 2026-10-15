@@ -1,27 +1,27 @@
 From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.sameduck: init at 0-unstable-2026-04-20
-Date: Thu, 15 Oct 2026 07:09:26 +0000
-Message-ID: <537226.rc4280082167@nixpkgs.nixlore.dev>
-In-Reply-To: <537226.rc3966708601@nixpkgs.nixlore.dev>
-References: <537226@nixpkgs.nixlore.dev> <537226.rc3966708601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.emuscv: init at 0-unstable-2026-06-20
+Date: Thu, 15 Oct 2026 07:09:28 +0000
+Message-ID: <537214.rc4280082388@nixpkgs.nixlore.dev>
+In-Reply-To: <537214.rc3977581874@nixpkgs.nixlore.dev>
+References: <537214@nixpkgs.nixlore.dev> <537214.rc3977581874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537226#discussion_r4280082167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537214#discussion_r4280082388
 X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libretroPackages/cores/sameduck.nix b/pkgs/by-name/li/libretroPackages/cores/sameduck.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/li/libretroPackages/cores/emuscv.nix b/pkgs/by-name/li/libretroPackages/cores/emuscv.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +  makeFlags = [ "CORE_DIR=." ];
+> +    owner = "MaaaX-EPOCH84";
+> +    repo = "libretro-emuscv";
+> +    rev = "9c94f7c7fc9906133092ba1cf2adb8f4354236fb";
+> +    hash = "sha256-dY5rePjFPWljyqvJox2yTEkV2nsT9IDcT4ViT0HF9dE=";
+> +  };
 > +
-> +  extraNativeBuildInputs = [ gitMinimal ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace libretro/Makefile \
-> +      --replace-fail 'include Makefile.common' 'include libretro/Makefile.common' \
-> +      --replace-fail 'MKDIR := $(shell which mkdir)' 'MKDIR := mkdir'
+> +  extraBuildInputs = [ SDL2 ];
+> +  extraNativeBuildInputs = [ SDL2 ];
 
-Switched to `which` in `extraNativeBuildInputs`. I also changed it to build from `libretro/` the way sameboy does, so there's no patching left at all.
+`extraBuildInputs` alone is enough. I dropped `extraNativeBuildInputs` and it still builds fine.
