@@ -1,72 +1,39 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/42] linux: generate deterministic module signatures and certificates
-Date: Thu, 15 Oct 2026 11:29:46 +0000
-Message-ID: <574418.patch.c736bb8bdbad@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/42] aggregateModules: merge certificates from external modules
+Date: Thu, 15 Oct 2026 11:29:47 +0000
+Message-ID: <574418.patch.6bd752674493@nixpkgs.nixlore.dev>
 In-Reply-To: <574418@nixpkgs.nixlore.dev>
 References: <574418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574418/commits/c736bb8bdbadbff46b308d7c755a7b7bcda04900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574418/commits/6bd7526744938b14c4dfa09ec1d0378d867966f2
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/build.nix         | 8 ++++++++
- pkgs/os-specific/linux/kernel/common-config.nix | 4 +++-
- pkgs/os-specific/linux/kernel/common-flags.nix  | 7 +++++++
- 3 files changed, 18 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kmod/aggregator.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index 5cc6c7a9a2d7..a7b00d8d307e 100644
---- a/pkgs/os-specific/linux/kernel/build.nix
-+++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -551,6 +551,14 @@ lib.makeOverridable (
- 
-       # Delete empty directories
-       find -empty -type d -delete
+diff --git a/pkgs/os-specific/linux/kmod/aggregator.nix b/pkgs/os-specific/linux/kmod/aggregator.nix
+index 153eda3a7eef..ad7d3b330b7d 100644
+--- a/pkgs/os-specific/linux/kmod/aggregator.nix
++++ b/pkgs/os-specific/linux/kmod/aggregator.nix
+@@ -33,8 +33,15 @@ buildEnv {
+     # Regenerate the depmod map files.  Be sure to pass an explicit
+     # kernel version number, otherwise depmod will use `uname -r'.
+     if test -w $out/lib/modules/$kernelVersion; then
+-        rm -f $out/lib/modules/$kernelVersion/modules.!(builtin*|order*)
++        rm -f $out/lib/modules/$kernelVersion/modules.!(builtin*|order*|cer)
+         ${kmod}/bin/depmod -b $out -C $out/etc/depmod.d -a $kernelVersion
++        cd -- "$out/lib/modules/$kernelVersion"
 +
-+      if [[ -v modules ]]; then
-+        # Replace the individual kmodigest single‐module certificates (see
-+        # `common-flags.nix`) with a concatenated `modules.cer`.
-+        cd -- "$modules/lib/modules/${modDirVersion}"
-+        sed 's/$/\.cer/' modules.order | xargs -d'\n' cat > modules.cer
-+        sed 's/$/\.cer/' modules.order | xargs -d'\n' rm
-+      fi
-     '';
- 
-     stripDebugList = [
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 02d28d4d69b4..49a2f5abd1cd 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -857,7 +857,9 @@ let
-       HW_RANDOM = yes;
- 
-       MODULE_SIG = yes;
--      MODULE_SIG_ALL = no;
-+      # We use kmodigest to produce a deterministic single‐module
-+      # certificate for each module. This prevents the kernel from
-+      # generating its own ephemeral module signing key at build time.
-       MODULE_SIG_KEY = freeform "";
- 
-       # Support ECDSA and ML‐DSA module signatures.
-diff --git a/pkgs/os-specific/linux/kernel/common-flags.nix b/pkgs/os-specific/linux/kernel/common-flags.nix
-index 7e5b72d490d0..a6601ff5463b 100644
---- a/pkgs/os-specific/linux/kernel/common-flags.nix
-+++ b/pkgs/os-specific/linux/kernel/common-flags.nix
-@@ -24,6 +24,13 @@
-   "HOSTLD=${lib.getExe' buildPackages.stdenv.cc.bintools "${buildPackages.stdenv.cc.targetPrefix}ld"}"
-   "ARCH=${stdenv.hostPlatform.linuxArch}"
-   "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
-+
-+  # Override the kernel module signing rule to use kmodigest instead.
-+  # This works for both in‐tree and external modules. Because not every
-+  # external module package has structured attributes enabled yet, we
-+  # need to use the Kbuild `$(space)` variable to keep this from
-+  # splitting into multiple arguments.
-+  "cmd_sign=${lib.getExe buildPackages.kmodigest}$(space)$@"
- ]
- # Add the built in headers the kernel needs
- ++ lib.optionals (stdenv.cc.isClang) (
++        # Merge the single‐module certificates for external modules.
++        cp --no-preserve=mode,ownership --remove-destination \
++          -- "$(readlink -f modules.cer)" modules.cer
++        sed "1,$(wc -l < modules.order)d; s/\.ko.*/.ko.cer/" modules.dep \
++            | xargs -d'\n' cat >> modules.cer
+     fi
+   '';
+ }
