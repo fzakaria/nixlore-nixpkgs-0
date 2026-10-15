@@ -1,33 +1,43 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/42] linuxPackages.zfs_*: fix kernel module Make flag propagation
-Date: Thu, 15 Oct 2026 11:29:39 +0000
-Message-ID: <574418.patch.0f0c651dbfc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/42] linux/common-config: enable module signature verification support
+Date: Thu, 15 Oct 2026 11:29:40 +0000
+Message-ID: <574418.patch.0637caf3d357@nixpkgs.nixlore.dev>
 In-Reply-To: <574418@nixpkgs.nixlore.dev>
 References: <574418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574418/commits/0f0c651dbfc3da2d71ef73d76b3c9e2842530e38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574418/commits/0637caf3d357f8c89df1203951f761cb31a88f16
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This does not enforce module verification or sign modules by default;
+it just enables optional support.
 ---
- pkgs/os-specific/linux/zfs/generic.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/linux/kernel/common-config.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-index 83c01d226727..f5ac85472a36 100644
---- a/pkgs/os-specific/linux/zfs/generic.nix
-+++ b/pkgs/os-specific/linux/zfs/generic.nix
-@@ -221,6 +221,10 @@ let
-         ++ map (f: "KERNEL_${f}") kernelModuleMakeFlags
-       );
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index f0fbaa099d35..99f180a49cb4 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -856,7 +856,17 @@ let
+       # only when compiled as yes, TPM 2.0 will automatically seed the kernel RNG
+       HW_RANDOM = yes;
  
-+      # Ensure that all of the kernel module Make flags propagate
-+      # through to the recursive Make kernel module build.
-+      makeFlags = optionals buildKernel kernelModuleMakeFlags;
+-      MODULE_SIG = no; # r13y, generates a random key during build and bakes it in
++      MODULE_SIG = yes;
++      MODULE_SIG_ALL = no;
++      MODULE_SIG_KEY = freeform "";
 +
-       enableParallelBuilding = true;
- 
-       doInstallCheck = true;
++      # Support ECDSA and ML‐DSA module signatures.
++      CRYPTO_ECDSA = yes;
++      CRYPTO_MLDSA = whenAtLeast "7.0" yes;
++
++      SECONDARY_TRUSTED_KEYRING = yes;
++      SYSTEM_BLACKLIST_KEYRING = yes;
++
+       # Depends on MODULE_SIG and only really helps when you sign your modules
+       # and enforce signatures which we don't do by default.
+       SECURITY_LOCKDOWN_LSM = no;
