@@ -1,17 +1,39 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitolite: add declarative configuration support
-Date: Mon, 05 Oct 2026 15:41:36 +0000
-Message-ID: <522345.c5997842600@nixpkgs.nixlore.dev>
-In-Reply-To: <522345@nixpkgs.nixlore.dev>
-References: <522345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update supabase py 2.33.0
+Date: Thu, 15 Oct 2026 21:17:11 +0000
+Message-ID: <522393.c6202467233@nixpkgs.nixlore.dev>
+In-Reply-To: <522393@nixpkgs.nixlore.dev>
+References: <522393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522345#issuecomment-5997842600
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522393#issuecomment-6202467233
+X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zmberber any chance you might rebase ? 
+## `nixpkgs-review` result
 
-@riotbib but it used to work before. Could this come from your setup ? it still works fine here and as it's optional, I dont think it's blocking. We can improve your issue and mine after merging this wdyt ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522393`
+Commit: `b057fbeefd600a65ffc2204ade05f4e7f6258f9d`
+
+---
+### `x86_64-linux`
+
+  ✅ 13 packages built:
+
+- python313Packages.postgrest
+- python313Packages.realtime
+- python313Packages.supabase-functions
+- python313Packages.supabase-auth
+- python314Packages.postgrest
+- python314Packages.realtime
+- python314Packages.storage3
+- python314Packages.supabase-auth
+- python314Packages.supabase-functions
+- python314Packages.supabase
+- exegol
+- python313Packages.storage3
+- python313Packages.supabase
