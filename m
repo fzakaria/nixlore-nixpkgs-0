@@ -1,27 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridcraft: init at 0.7.0
-Date: Thu, 15 Oct 2026 09:48:28 +0000
-Message-ID: <572121.rc4281487708@nixpkgs.nixlore.dev>
-In-Reply-To: <572121.patch.b33ffc74d406@nixpkgs.nixlore.dev>
-References: <572121@nixpkgs.nixlore.dev> <572121.patch.b33ffc74d406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2026-07-05 -> 2026.10.15-8431.b4a7c36
+Date: Thu, 15 Oct 2026 11:55:18 +0000
+Message-ID: <572172.c6191445795@nixpkgs.nixlore.dev>
+In-Reply-To: <572172@nixpkgs.nixlore.dev>
+References: <572172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572121#discussion_r4281487708
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572172#issuecomment-6191445795
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gridcraft/package.nix b/pkgs/by-name/gr/gridcraft/package.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +
-> +  # The gridcraft-mcp tests talk to a fake app over a loopback TCP socket.
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    patchelf
-> +    copyDesktopItems
+Did some digging and I don't think patch 02 is needed anymore. See also #547741 .
 
-add `desktopToDarwinBundle` for darwin
+The patch was originally fixing two upstream problems in build-routes.ts: the process hanging after writing route metadata (fixed with exit(0) in 2025-05), and a hard-coded analytics fetch() that broke sandboxed builds (stubbed out in #463265). Both are gone upstream now: the fetch moved to build-docs.ts, which we never run, and since DIYgod/RSSHub@cb0791cb the dev registry is lazy, so importing lib/registry no longer executes every route module.
