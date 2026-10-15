@@ -1,40 +1,34 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] multitail: 7.1.5 -> 7.1.6
-Date: Thu, 15 Oct 2026 07:15:19 +0000
-Message-ID: <574314.patch.0ccd66f39233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multitail: 7.1.5 -> 7.1.6
+Date: Thu, 15 Oct 2026 07:21:16 +0000
+Message-ID: <574314.c6186761567@nixpkgs.nixlore.dev>
 In-Reply-To: <574314@nixpkgs.nixlore.dev>
 References: <574314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574314/commits/0ccd66f392339ee78a04320e2f77cdeb881c31c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574314#issuecomment-6186761567
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/mu/multitail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/multitail/package.nix b/pkgs/by-name/mu/multitail/package.nix
-index 5e6c95aa66bc..b914f36324da 100644
---- a/pkgs/by-name/mu/multitail/package.nix
-+++ b/pkgs/by-name/mu/multitail/package.nix
-@@ -8,14 +8,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "7.1.5";
-+  version = "7.1.6";
-   pname = "multitail";
- 
-   src = fetchFromGitHub {
-     owner = "folkertvanheusden";
-     repo = "multitail";
-     rev = finalAttrs.version;
--    hash = "sha256-c9NlQLgHngNBbADZ6/legWFaKHJAQR/LZIfh8bJoc4Y=";
-+    hash = "sha256-L8rpuiZrwWkAHIntTwqepVBYTcMuV494lFoS5YvJq8g=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574314`
+Commit: `0ccd66f392339ee78a04320e2f77cdeb881c31c1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- multitail
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- multitail
