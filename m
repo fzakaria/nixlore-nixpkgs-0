@@ -1,15 +1,17 @@
-From: "asiantuntija" <asiantuntija@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goose-cli, goose-desktop: 1.49.0 -> 1.55.0
-Date: Thu, 15 Oct 2026 12:55:57 +0000
-Message-ID: <569940.c6192571685@nixpkgs.nixlore.dev>
-In-Reply-To: <569940@nixpkgs.nixlore.dev>
-References: <569940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/tenstorrent: init
+Date: Thu, 15 Oct 2026 13:11:15 +0000
+Message-ID: <569761.r5533623567@nixpkgs.nixlore.dev>
+In-Reply-To: <569761@nixpkgs.nixlore.dev>
+References: <569761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569940#issuecomment-6192571685
-X-GitHub-Login: asiantuntija
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569761#pullrequestreview-5533623567
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't trigger CI without making changes, 1.55 releases soon so when updating hashes it gets triggered again.
+Approved.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
