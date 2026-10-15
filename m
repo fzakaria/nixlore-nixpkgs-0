@@ -1,73 +1,46 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] python3Packages.mypy-boto3-*: updates
-Date: Thu, 15 Oct 2026 13:58:50 +0000
-Message-ID: <574463.c6193867925@nixpkgs.nixlore.dev>
-In-Reply-To: <574463@nixpkgs.nixlore.dev>
-References: <574463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: 10.0.4 -> 10.0.6
+Date: Thu, 15 Oct 2026 13:58:57 +0000
+Message-ID: <574462.c6193870374@nixpkgs.nixlore.dev>
+In-Reply-To: <574462@nixpkgs.nixlore.dev>
+References: <574462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574463#issuecomment-6193867925
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574462#issuecomment-6193870374
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
 
-Command: `nixpkgs-review pr 574463`
-Commit: `dd053551f294b6daa4c344a423743811f930d57f`
+Command: `nixpkgs-review pr 574462`
+Commit: [`581c617f3767b73b6d61a96beeb488fa4d8be3f9`](https://github.com/NixOS/nixpkgs/commit/581c617f3767b73b6d61a96beeb488fa4d8be3f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/581c617f3767b73b6d61a96beeb488fa4d8be3f9..pull/574462/head))
+Merge: [`6bb6ed7792a95983f5cfb38d6effa661922c76ce`](https://github.com/NixOS/nixpkgs/commit/6bb6ed7792a95983f5cfb38d6effa661922c76ce)
+
+Triggered by @Mynacol (26695166)
+Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/38745075996/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 47 packages built:
+- zotero
 
-- python313Packages.botocore-stubs
-- python313Packages.boto3-stubs
-- python313Packages.mypy-boto3-appintegrations
-- python313Packages.mypy-boto3-omics
-- python313Packages.mypy-boto3-organizations
-- python313Packages.mypy-boto3-route53domains
-- python313Packages.mypy-boto3-sagemaker
-- python313Packages.mypy-boto3-securityhub
-- python313Packages.mypy-boto3-transfer
-- python313Packages.types-aiobotocore
-- python314Packages.boto3-stubs
-- python314Packages.botocore-stubs
-- python313Packages.mypy-boto3-cloudfront
-- python313Packages.mypy-boto3-glue
-- python314Packages.mypy-boto3-cloudfront
-- python313Packages.mypy-boto3-lakeformation
-- python314Packages.mypy-boto3-datasync
-- python314Packages.mypy-boto3-appintegrations
-- python313Packages.mypy-boto3-imagebuilder
-- python313Packages.mypy-boto3-lambda
-- python314Packages.mypy-boto3-ec2
-- python314Packages.mypy-boto3-glue
-- python314Packages.mypy-boto3-imagebuilder
-- python314Packages.mypy-boto3-lakeformation
-- python314Packages.mypy-boto3-gamelift
-- python314Packages.mypy-boto3-guardduty
-- python314Packages.mypy-boto3-omics
-- python314Packages.mypy-boto3-organizations
-- python314Packages.mypy-boto3-route53domains
-- python314Packages.mypy-boto3-sagemaker
-- python314Packages.mypy-boto3-securityhub
-- python314Packages.mypy-boto3-transfer
-- python314Packages.types-aiobotocore
-- python314Packages.mypy-boto3-appstream
-- python313Packages.mypy-boto3-dynamodbstreams
-- python313Packages.mypy-boto3-datasync
-- python313Packages.mypy-boto3-guardduty
-- python313Packages.mypy-boto3-connect
-- python313Packages.mypy-boto3-meteringmarketplace
-- python314Packages.mypy-boto3-connect
-- python314Packages.mypy-boto3-meteringmarketplace
-- python314Packages.mypy-boto3-lambda
-- python314Packages.mypy-boto3-dynamodbstreams
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-appstream
-- python313Packages.mypy-boto3-gamelift
-- aws-sam-cli
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- zotero
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = false)
+:x: 1 package failed to build:
+
+- zotero
