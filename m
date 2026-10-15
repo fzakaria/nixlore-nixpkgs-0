@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] groonga: 16.1.2 -> 16.1.3
-Date: Thu, 15 Oct 2026 04:54:05 +0000
-Message-ID: <574250.patch.5f7b5067d906@nixpkgs.nixlore.dev>
-In-Reply-To: <574250@nixpkgs.nixlore.dev>
-References: <574250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql97: init at 9.7.2
+Date: Thu, 15 Oct 2026 04:55:57 +0000
+Message-ID: <574249.c6184738956@nixpkgs.nixlore.dev>
+In-Reply-To: <574249@nixpkgs.nixlore.dev>
+References: <574249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574250/commits/5f7b5067d906df42b919c637dd7e1d387dec7664
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574249#issuecomment-6184738956
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/groonga/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Most of these files are copied as is from MySQL 8.4. To help review the changes I have created this diff https://www.diffchecker.com/nZlpAxXs/
 
-diff --git a/pkgs/by-name/gr/groonga/package.nix b/pkgs/by-name/gr/groonga/package.nix
-index 74ff5b5934e7..1c9125ed0c59 100644
---- a/pkgs/by-name/gr/groonga/package.nix
-+++ b/pkgs/by-name/gr/groonga/package.nix
-@@ -25,11 +25,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "groonga";
--  version = "16.1.2";
-+  version = "16.1.3";
- 
-   src = fetchurl {
-     url = "https://packages.groonga.org/source/groonga/groonga-${finalAttrs.version}.tar.gz";
--    hash = "sha256-MxM6806HcFIsXoAJbrbZTsiMUwIBrsga1DCtcHP5Mgo=";
-+    hash = "sha256-YeHI8WceIte/TNjDUAK5Z00puoKuLL5oNdc9OkWvICs=";
-   };
- 
-   patches = [
+The changes are ::
+- Sets `strictDep` and `__structuredAttrs`, which `nixpkgs-vet` requires for new packages.
+- Moves `cctools`, `darwin.developer_cmds` and `darwin.DarwinTools` to `nativeBuildInputs`. They provide `libtool`, `rpcgen`, and `sw_vers` to the build.
+- Adds `protobuf_21` to `nativeBuildInputs`, because the build runs `protoc`.
