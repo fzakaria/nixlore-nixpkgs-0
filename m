@@ -1,50 +1,26 @@
-From: "novalkun" <novalkun@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python-launcher: adopt
-Date: Thu, 15 Oct 2026 12:53:29 +0000
-Message-ID: <574445.patch.86c2a8f64552@nixpkgs.nixlore.dev>
-In-Reply-To: <574445@nixpkgs.nixlore.dev>
-References: <574445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add option to define worker processes
+Date: Thu, 15 Oct 2026 12:53:44 +0000
+Message-ID: <574444.r5533397069@nixpkgs.nixlore.dev>
+In-Reply-To: <574444@nixpkgs.nixlore.dev>
+References: <574444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574445/commits/86c2a8f64552d80e0e074622c8b025426a2e1cb8
-X-GitHub-Login: novalkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574444#pullrequestreview-5533397069
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adopt the package as part of #458096. Add novalkun to maintainers and wire up nix-update-script. versionCheckHook is intentionally not added: the py launcher forwards --version to the selected Python interpreter.
+Thanks for contributing to the documentation.
 
-Assisted-by: opencode (deepseek-flash)
-(cherry picked from commit 4751a6f0f968d633effcdbc14ecbcbb88f4f7d91)
----
- pkgs/by-name/py/python-launcher/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-diff --git a/pkgs/by-name/py/python-launcher/package.nix b/pkgs/by-name/py/python-launcher/package.nix
-index 8b82ae0108ad..d2bb7ad30d5a 100644
---- a/pkgs/by-name/py/python-launcher/package.nix
-+++ b/pkgs/by-name/py/python-launcher/package.nix
-@@ -3,6 +3,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   python3,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -22,12 +23,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   useNextest = true;
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Implementation of the `py` command for Unix-based platforms";
-     homepage = "https://github.com/brettcannon/python-launcher";
-     changelog = "https://github.com/brettcannon/python-launcher/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ novalkun ];
-     mainProgram = "py";
-   };
- })
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
