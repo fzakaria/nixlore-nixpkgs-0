@@ -1,68 +1,69 @@
-From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
+From: =?utf-8?q?M=C3=A1rk_S=C3=A1gi-Kaz=C3=A1r?= <mark.sagikazar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restate: fix build with glibc 2.44 and on darwin
-Date: Thu, 15 Oct 2026 00:31:45 +0000
-Message-ID: <574205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restate: fix build with glibc 2.44 and on darwin
+Date: Thu, 15 Oct 2026 00:31:46 +0000
+Message-ID: <574205.patch.24ee36470fee@nixpkgs.nixlore.dev>
+In-Reply-To: <574205@nixpkgs.nixlore.dev>
+References: <574205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574205/commits/24ee36470fee5e675b815e457b89baa651618508
 X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`restate` currently fails to build on all platforms; the vendored `krb5-src` crate's build script is the first thing to break:
+- krb5-src fails on Linux because glibc's C23 const-preserving strchr
+  trips its -Werror=discarded-qualifiers.
+- krb5-src needs mig on darwin to generate its KCM RPC stubs.
+- Only pass -std=gnu17 to GCC: clang rejects it for C++ sources
+  (rocksdb, protobuf-src) and already defaults to gnu17.
 
-- **Linux** (glibc 2.44): `ccbase.c:207:8: error: assignment discards 'const' qualifier from pointer target type [-Werror=discarded-qualifiers]`, because glibc now provides C23 const-preserving `strchr`.
-- **Darwin**: `/bin/sh: mig: command not found` while generating `kcmrpc.h`.
-
-Changes:
-
-- Add `-Wno-error=discarded-qualifiers` (GCC only).
-- Add `darwin.bootstrap_cmds` (provides `mig`) on Darwin.
-- Only pass `-std=gnu17` to GCC. With `mig` fixed, Darwin then fails in `rust-librocksdb-sys` / `protobuf-src` because clang rejects `-std=gnu17` for C++ sources (`invalid argument '-std=gnu17' not allowed with 'C++'`); clang already defaults to gnu17 for C.
-
-Failing build logs: https://github.com/sagikazarmark/nix-pkg-cache/actions/runs/38402783417
-
-Opened as a draft until full builds are confirmed. Since the package is unfree (BSL 1.1), CI won't build it.
-
-What was verified so far:
-- `nixfmt` clean; evaluates on x86_64-linux, aarch64-linux and aarch64-darwin with the expected flags/inputs.
-- aarch64-darwin (via override, `doCheck = false`): `mig` fix confirmed, `krb5-src` builds; the clang `-std=gnu17` failure that followed is what the third change addresses. Full build with all three changes not yet completed.
-- Linux: not yet built.
-
-**AI disclosure:** the diagnosis and this change were produced with Claude Code (claude-opus-5-5); see the `Assisted-by:` trailer. It will be reviewed by me before being marked ready.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574205
-base-commit: 1e7da2489c0ba3a06bceec1b444fbc02c5223ab1
+ pkgs/by-name/re/restate/package.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/re/restate/package.nix b/pkgs/by-name/re/restate/package.nix
+index a8bf44cc4bec..69d47c8fdace 100644
+--- a/pkgs/by-name/re/restate/package.nix
++++ b/pkgs/by-name/re/restate/package.nix
+@@ -7,6 +7,7 @@
+ 
+   # nativeBuildInputs
+   cmake,
++  darwin,
+   openssl,
+   perl,
+   pkg-config,
+@@ -78,9 +79,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # Have to be set to dynamically link librdkafka
+     CARGO_FEATURE_DYNAMIC_LINKING = 1;
+ 
+-    # krb5-src contains K&R-style C code incompatible with GCC 14's default C23 standard;
+-    # tikv-jemalloc-sys has a strerror_r return type mismatch (-Wint-conversion)
+-    NIX_CFLAGS_COMPILE = "-std=gnu17 -Wno-error=int-conversion";
++    NIX_CFLAGS_COMPILE = toString (
++      # tikv-jemalloc-sys has a strerror_r return type mismatch (-Wint-conversion)
++      [ "-Wno-error=int-conversion" ]
++      # krb5-src contains K&R-style C code incompatible with GCC's default C23 standard,
++      # and glibc's const-preserving strchr trips its -Werror=discarded-qualifiers.
++      # Clang already defaults to gnu17 and rejects -std=gnu17 for C++ sources.
++      ++ lib.optionals stdenv.cc.isGNU [
++        "-std=gnu17"
++        "-Wno-error=discarded-qualifiers"
++      ]
++    );
+   };
+ 
+   nativeBuildInputs = [
+@@ -89,6 +98,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     perl
+     pkg-config
+     rustPlatform.bindgenHook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # krb5-src needs mig to generate its KCM RPC stubs
++    darwin.bootstrap_cmds
+   ];
+ 
+   buildInputs = [
