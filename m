@@ -1,10 +1,12 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: remove now unnecessary proxy 'Connection' header, http version
-Date: Thu, 15 Oct 2026 20:12:47 +0000
-Message-ID: <574585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: remove now unnecessary proxy 'Connection' header, http version
+Date: Thu, 15 Oct 2026 20:12:48 +0000
+Message-ID: <574585.patch.afeac60e4c66@nixpkgs.nixlore.dev>
+In-Reply-To: <574585@nixpkgs.nixlore.dev>
+References: <574585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574585/commits/afeac60e4c6690e197d1891338051e9cf4ef0560
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Default since NGINX 1.29.7:
 
-https://blog.nginx.org/blog/nginx-oss-1-29-6-and-1-29-7-open-sourced-session-persistence-multipath-tcp-and-more https://blog.nginx.org/blog/keep-alive-to-upstreams-is-now-default-in-nginx-1-29-7
-
-Motivated by https://github.com/NixOS/nixpkgs/pull/471466#issuecomment-6189020567
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://blog.nginx.org/blog/nginx-oss-1-29-6-and-1-29-7-open-sourced-session-persistence-multipath-tcp-and-more
+https://blog.nginx.org/blog/keep-alive-to-upstreams-is-now-default-in-nginx-1-29-7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574585
-base-commit: fe13242281a67641c0102cdb1087f0ebe586c7df
+ nixos/modules/services/web-servers/nginx/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 7a0773e38514..1b2d39d752ab 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -288,10 +288,6 @@ let
+               proxy_connect_timeout   ${cfg.proxyTimeout};
+               proxy_send_timeout      ${cfg.proxyTimeout};
+               proxy_read_timeout      ${cfg.proxyTimeout};
+-              proxy_http_version      1.1;
+-              # don't let clients close the keep-alive connection to upstream. See the nginx blog for details:
+-              # https://www.nginx.com/blog/avoiding-top-10-nginx-configuration-mistakes/#no-keepalives
+-              proxy_set_header        "Connection" "";
+               include ${recommendedProxyConfig};
+             ''}
+ 
