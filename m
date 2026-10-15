@@ -1,81 +1,52 @@
-From: "Stanislav Smirnov" <yo@laont.me>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mailgpg: init at 0.3.1
-Date: Thu, 15 Oct 2026 12:02:19 +0000
-Message-ID: <574425.patch.b8fde9caf104@nixpkgs.nixlore.dev>
-In-Reply-To: <574425@nixpkgs.nixlore.dev>
-References: <574425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uim: 1.9.6 -> 1.9.9
+Date: Thu, 15 Oct 2026 12:02:43 +0000
+Message-ID: <574426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574425/commits/b8fde9caf1040604014b982555e665240635d4f9
-X-GitHub-Login: laontme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574426
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/by-name/ma/mailgpg/package.nix | 55 +++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/ma/mailgpg/package.nix
+https://github.com/uim/uim/releases/tag/1.9.9
 
-diff --git a/pkgs/by-name/ma/mailgpg/package.nix b/pkgs/by-name/ma/mailgpg/package.nix
-new file mode 100644
-index 000000000000..1a322eb42f20
---- /dev/null
-+++ b/pkgs/by-name/ma/mailgpg/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  _7zz,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "mailgpg";
-+  version = "0.3.1";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchurl {
-+    url = "https://github.com/mahaupt/mailgpg/releases/download/v${finalAttrs.version}/MailGPG-${finalAttrs.version}.dmg";
-+    hash = "sha256-lp29m/g6ynwKbUf7ne46E5B2wfxPHSGd8zFkIn26up0=";
-+  };
-+
-+  # The release DMG uses APFS, which undmg cannot extract.
-+  nativeBuildInputs = [ _7zz ];
-+  sourceRoot = "MailGPG.app";
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p "$out/Applications"
-+    cp -R . "$out/Applications/MailGPG.app"
-+    runHook postInstall
-+  '';
-+
-+  # Preserve the signatures of both the host app and its embedded Mail extension.
-+  dontFixup = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Apple Mail extension for OpenPGP email encryption and signing";
-+    longDescription = ''
-+      Requires macOS 14 or later, GnuPG, and a graphical pinentry.
-+      The host app must run as a launch agent exposing the Mach service
-+      com.mahaupt.mailgpg.gpgservice. Enable the extension in Apple Mail's
-+      Settings > Extensions after installing the app.
-+
-+      Version 0.3.1 only discovers GnuPG at Homebrew and GPG Suite paths;
-+      Nix-installed GnuPG is not yet detected.
-+    '';
-+    homepage = "https://github.com/mahaupt/mailgpg";
-+    changelog = "https://github.com/mahaupt/mailgpg/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Only;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [ laontme ];
-+  };
-+})
+Drop gtk2 support for this package
+Regenerated `patch` file
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574426
+base-commit: c6f505c0c9aa7f07075d374d6e865aab6cc5f387
