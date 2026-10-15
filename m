@@ -1,15 +1,28 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: install shell integration templates
-Date: Thu, 15 Oct 2026 06:27:36 +0000
-Message-ID: <574115.c6185955892@nixpkgs.nixlore.dev>
-In-Reply-To: <574115@nixpkgs.nixlore.dev>
-References: <574115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.nvcomp: 5.3.0 -> 6.0.0, add gpuCheck
+Date: Thu, 15 Oct 2026 06:28:46 +0000
+Message-ID: <574138.c6185972615@nixpkgs.nixlore.dev>
+In-Reply-To: <574138@nixpkgs.nixlore.dev>
+References: <574138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574115#issuecomment-6185955892
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574138#issuecomment-6185972615
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fine with including this, but are you sure this does what you want? If you expose these files in one derivation, and then wrap starship so that it has a different path, won't the files still call the old starship? I may be misunderstanding the home-manager changes, so please do let me know what exactly is the plan with this.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574138 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --additional-package cudaPackages.nvcomp.gpuCheck`
+Commit: `de02de0054a51a805943dceb19f8e1d8ef2e99f2`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- cudaPackages.nvcomp
+- cudaPackages.nvcomp.gpuCheck
