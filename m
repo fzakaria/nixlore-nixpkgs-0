@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-mongodb: 0.12.0 -> 0.12.1
-Date: Thu, 15 Oct 2026 01:29:16 +0000
-Message-ID: <574164.r5526931042@nixpkgs.nixlore.dev>
-In-Reply-To: <574164@nixpkgs.nixlore.dev>
-References: <574164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tiddl: init at 3.4.4
+Date: Thu, 15 Oct 2026 01:30:29 +0000
+Message-ID: <574197.c6182303553@nixpkgs.nixlore.dev>
+In-Reply-To: <574197@nixpkgs.nixlore.dev>
+References: <574197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574164#pullrequestreview-5526931042
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574197#issuecomment-6182303553
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Duplicate of https://github.com/NixOS/nixpkgs/pull/564947
