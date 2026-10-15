@@ -1,40 +1,42 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libddwaf: init at 2.1.0
-Date: Thu, 15 Oct 2026 20:51:20 +0000
-Message-ID: <574535.c6202016983@nixpkgs.nixlore.dev>
-In-Reply-To: <574535@nixpkgs.nixlore.dev>
-References: <574535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantlib: 1.43 -> 1.44
+Date: Thu, 15 Oct 2026 21:01:28 +0000
+Message-ID: <574260.c6202191187@nixpkgs.nixlore.dev>
+In-Reply-To: <574260@nixpkgs.nixlore.dev>
+References: <574260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574535#issuecomment-6202016983
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574260#issuecomment-6202191187
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-Command: `nixpkgs-review pr 574535`
-Commit: [`3b0dfbcd56c37c11ec0f5f9902bfbe190e9ef3a1`](https://github.com/NixOS/nixpkgs/commit/3b0dfbcd56c37c11ec0f5f9902bfbe190e9ef3a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3b0dfbcd56c37c11ec0f5f9902bfbe190e9ef3a1..pull/574535/head))
-Merge: [`debde5afc9e9a9bd9c4204c870709d593a6eb58f`](https://github.com/NixOS/nixpkgs/commit/debde5afc9e9a9bd9c4204c870709d593a6eb58f)
+Command: `nixpkgs-review pr 574260 -a rPackages.RQuantLib`
+Commit: [`3ac2a2bd1e0cf89aa9b9f65b34f78e6d3efd2427`](https://github.com/NixOS/nixpkgs/commit/3ac2a2bd1e0cf89aa9b9f65b34f78e6d3efd2427) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ac2a2bd1e0cf89aa9b9f65b34f78e6d3efd2427..pull/574260/head))
+Merge: [`488c5166b76aeb46fd8c7bd6a2e6c0d7853fb99c`](https://github.com/NixOS/nixpkgs/commit/488c5166b76aeb46fd8c7bd6a2e6c0d7853fb99c)
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/38804412966/attempts/1
+Logs: https://github.com/Kupac/nixpkgs-review-gha/actions/runs/38803297280/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- libddwaf
+- quantlib
+- rPackages.RQuantLib
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- libddwaf
+- quantlib
+- rPackages.RQuantLib
 
 ---
 ### `x86_64-darwin`
@@ -43,6 +45,7 @@ Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/38804412
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- libddwaf
+- quantlib
+- rPackages.RQuantLib
