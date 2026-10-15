@@ -1,25 +1,19 @@
-From: "rogierknoester" <rogierknoester@users.noreply.github.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncoid: fix missing user attribute in BindPaths
-Date: Thu, 15 Oct 2026 10:24:05 +0000
-Message-ID: <573177.rc4281818033@nixpkgs.nixlore.dev>
-In-Reply-To: <573177.patch.ab558895457b@nixpkgs.nixlore.dev>
-References: <573177@nixpkgs.nixlore.dev> <573177.patch.ab558895457b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
+Date: Thu, 15 Oct 2026 10:31:36 +0000
+Message-ID: <573087.c6190008913@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573177#discussion_r4281818033
-X-GitHub-Login: rogierknoester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6190008913
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
-> @@ -435,7 +435,7 @@ in
->                BindPaths = [
->                  "/dev/zfs"
->                  # Required if outside of /var
-> -                config.users.users.syncoid.home
-> +                config.users.users.${cfg.user}.home
+Thanks! Both done:
+- the executable and the CEF files are now in `$out/libexec/sable`, with only a `makeBinaryWrapper` launcher in `$out/bin`
+- you're right about the update script, so it's now `update.sh`: it runs nix-update and then pins CEF to the version in the new Cargo.lock. While testing it I also found that nix-update could never find a stable version, since sable-next only has tags and its nightly tags fill the feed, so the script now takes the newest `v*` tag directly.
 
-~The user I've got configured has a `createHome = false`, would that still work with this?~
-
-Can confirm this works :)
+Re-tested: login, encrypted messages, voice messages, calls, tray.
