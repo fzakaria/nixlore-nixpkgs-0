@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] walker: 2.17.1 -> 2.17.2
-Date: Thu, 15 Oct 2026 20:22:37 +0000
-Message-ID: <574590.patch.6060155eb769@nixpkgs.nixlore.dev>
-In-Reply-To: <574590@nixpkgs.nixlore.dev>
-References: <574590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-10-15
+Date: Thu, 15 Oct 2026 20:27:29 +0000
+Message-ID: <574573.c6201598108@nixpkgs.nixlore.dev>
+In-Reply-To: <574573@nixpkgs.nixlore.dev>
+References: <574573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574590/commits/6060155eb7695fa91d93b2c1c6c923bee1f4c156
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574573#issuecomment-6201598108
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/walker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/walker/package.nix b/pkgs/by-name/wa/walker/package.nix
-index 334c884a5723..a9acbc0f71e5 100644
---- a/pkgs/by-name/wa/walker/package.nix
-+++ b/pkgs/by-name/wa/walker/package.nix
-@@ -20,16 +20,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "walker";
--  version = "2.17.1";
-+  version = "2.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "abenz1267";
-     repo = "walker";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-QS+ApYWt51tRsW38JrlJn718FgUyLPTRc5ElVvQGR4I=";
-+    hash = "sha256-2SLAXtgtsZgjK+dyzDAV47oQNoip3dsGX+XXrT/udEk=";
-   };
- 
--  cargoHash = "sha256-woHcuyvfoQgpg/ehWu/SZGPjBarp9pscKQuIPhh1EK4=";
-+  cargoHash = "sha256-uYVd6CFFWID3njSr5p9h2BpFk7hZT5U4LeVHpoMJAnQ=";
- 
-   nativeBuildInputs = [
-     gobject-introspection
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574573 --package linux_xanmod_latest --package linux_xanmod`
+Commit: `b368ec619a9cc2860eefd412c5d3e528eb245307`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- linux_xanmod
+- linux_xanmod_latest
