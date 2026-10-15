@@ -1,51 +1,30 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] matrix-authentication-service: 1.26.0 -> 1.27.0
-Date: Thu, 15 Oct 2026 10:40:25 +0000
-Message-ID: <574344.c6190154380@nixpkgs.nixlore.dev>
-In-Reply-To: <574344@nixpkgs.nixlore.dev>
-References: <574344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.81.0 -> 0.82.0
+Date: Thu, 15 Oct 2026 10:40:56 +0000
+Message-ID: <574191.c6190162905@nixpkgs.nixlore.dev>
+In-Reply-To: <574191@nixpkgs.nixlore.dev>
+References: <574191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574344#issuecomment-6190154380
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574191#issuecomment-6190162905
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@xiaoxiangmoe wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 574344`
-Commit: `2cb0af62bb38b6c8030d30a5a32e588e9591fe4b`
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- matrix-authentication-service
-
----
-
-matrix-authentication-service
-<pre>  wasmtime-internal-core@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-core@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-core@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-core@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-core@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-cranelift@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-cranelift@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-cranelift@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-fiber@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-fiber@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-fiber@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-jit-icache-coherence@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-unwinder@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-unwinder@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-unwinder@49.0.2 requires rustc 1.96.0
-  wasmtime-internal-versioned-export-macros@49.0.2 requires rustc 1.96.0
-Either upgrade rustc or select compatible dependency versions with
-`cargo update &lt;name&gt;@&lt;current-ver&gt; --precise &lt;compatible-ver&gt;`
-where `&lt;compatible-ver&gt;` is the latest version supporting rustc 1.95.0
-</pre>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
