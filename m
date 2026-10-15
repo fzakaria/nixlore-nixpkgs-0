@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboot: add riscv64-linux support
-Date: Thu, 15 Oct 2026 11:06:45 +0000
-Message-ID: <573391.merged.1792062405@nixpkgs.nixlore.dev>
-In-Reply-To: <573391@nixpkgs.nixlore.dev>
-References: <573391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] chicken: Run egg tests in installCheckPhase
+Date: Thu, 15 Oct 2026 11:08:03 +0000
+Message-ID: <573155.r5532134876@nixpkgs.nixlore.dev>
+In-Reply-To: <573155@nixpkgs.nixlore.dev>
+References: <573155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573391
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573155#pullrequestreview-5532134876
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7ad5d4170db38ac190c875f091df21e896fcb93.
+Approved.
+
+Reviewed-by: nagy <nagy@users.noreply.github.com>
