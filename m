@@ -1,47 +1,50 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "levonk" <levonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npins: fix forced system libraries
-Date: Thu, 15 Oct 2026 21:29:03 +0000
-Message-ID: <574616.patch.aa3447eaef4a@nixpkgs.nixlore.dev>
-In-Reply-To: <574616@nixpkgs.nixlore.dev>
-References: <574616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fluidvoice: init at 1.6.11
+Date: Thu, 15 Oct 2026 21:29:40 +0000
+Message-ID: <574617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574616/commits/aa3447eaef4ac410784327ec4b479a52b75c1d0a
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574617
+X-GitHub-Login: levonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/npins/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Description
 
-diff --git a/pkgs/by-name/np/npins/package.nix b/pkgs/by-name/np/npins/package.nix
-index b6a91692924e..fbccc0729fdc 100644
---- a/pkgs/by-name/np/npins/package.nix
-+++ b/pkgs/by-name/np/npins/package.nix
-@@ -10,6 +10,8 @@
-   nix-prefetch-git,
-   nix-prefetch-docker,
-   git, # for git ls-remote
-+  pkg-config,
-+  aws-lc,
- }:
- 
- let
-@@ -40,10 +42,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   nativeBuildInputs = [
-+    pkg-config
-     makeWrapper
-     installShellFiles
-   ];
- 
-+  buildInputs = [
-+    aws-lc
-+  ];
-+
-   # (Almost) all tests require internet
-   doCheck = false;
- 
+Add `fluidvoice` — an open source voice-to-text dictation app for macOS with on-device AI enhancement (GPLv3).
+
+Upstream: https://github.com/altic-dev/FluidVoice
+
+## Packaging notes
+
+- Packages the signed, notarized universal release zip (`Fluid-oss-<version>.zip` from GitHub Releases) — the same artifact the Homebrew cask installs. `dontFixup` preserves the Developer ID signature.
+- Installs `FluidVoice.app` to `$out/Applications` and links `$out/bin/fluidvoice` to the app binary.
+- Darwin-only by design: the app depends on CoreAudio/AppKit and upstream's `Package.swift` declares `.macOS("15.0")`. `meta.platforms = lib.platforms.darwin`.
+- The upstream repo also has an in-repo Nix flake (tracking issue: https://github.com/altic-dev/FluidVoice/issues/1159, PR: https://github.com/altic-dev/FluidVoice/pull/1160) which was used as the reference for this packaging.
+
+## Checklist
+
+- [x] package.nix follows the pkgs/by-name convention
+- [x] Built locally with `nix-build -A fluidvoice` (aarch64-darwin)
+- [x] Verified the built app: `codesign --verify --deep --strict result/Applications/FluidVoice.app` passes; `spctl -a -t exec -vv` reports `accepted, source=Notarized Developer ID`
+- [x] Added myself as a maintainer in maintainers/maintainer-list.nix (separate commit)
+- [x] Set meta.license to the correct license (gpl3Only)
+- [x] Set meta.platforms to the tested platforms
+- [x] Ran `nixpkgs-hammering` — no findings
+
+## Testing
+
+1. `nix-build -A fluidvoice` — builds on aarch64-darwin
+2. `result/bin/fluidvoice` — symlink to `FluidVoice.app/Contents/MacOS/FluidVoice` exists and is executable
+3. `codesign --verify --deep --strict` + `spctl` — signature intact and notarization accepted
+
+Note: no `--version` smoke run — FluidVoice is a GUI app with no CLI flag; executing it launches the app.
+
+## Maintainer
+
+I have added myself to maintainers/maintainer-list.nix in a separate commit.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574617
+base-commit: 23f37ad88959c826b9db7a27a3cb52f2442bfd1d
