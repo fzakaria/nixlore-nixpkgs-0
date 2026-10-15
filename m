@@ -1,17 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.23.2 -> 1.24.2
-Date: Thu, 15 Oct 2026 11:14:26 +0000
-Message-ID: <574084.r5532206912@nixpkgs.nixlore.dev>
-In-Reply-To: <574084@nixpkgs.nixlore.dev>
-References: <574084@nixpkgs.nixlore.dev>
+Subject: Re: ONLYOFFICE DocumentServer before 10.0.0 SSRF via downloadfile isInJwtToken Bypass
+Date: Thu, 15 Oct 2026 11:14:34 +0000
+Message-ID: <574379.c6190735975@nixpkgs.nixlore.dev>
+In-Reply-To: <574379@nixpkgs.nixlore.dev>
+References: <574379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574084#pullrequestreview-5532206912
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574379#issuecomment-6190735975
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+appears blocked on https://github.com/ONLYOFFICE/DocumentServer/issues/3830
