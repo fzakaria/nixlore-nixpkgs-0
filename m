@@ -1,25 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "223740" <223740@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.licenses.helpers: handle string and list licenses correctly
-Date: Thu, 15 Oct 2026 12:56:45 +0000
-Message-ID: <574361.rc4283217728@nixpkgs.nixlore.dev>
-In-Reply-To: <574361.rc4282659628@nixpkgs.nixlore.dev>
-References: <574361@nixpkgs.nixlore.dev> <574361.rc4282659628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: enable Objective-C and Objective-C++ by default on all platforms
+Date: Thu, 15 Oct 2026 12:57:58 +0000
+Message-ID: <574447.closed.1792069078@nixpkgs.nixlore.dev>
+In-Reply-To: <574447@nixpkgs.nixlore.dev>
+References: <574447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574361#discussion_r4283217728
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574447
+X-GitHub-Login: 223740
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses/helpers.nix b/lib/licenses/helpers.nix
-> @@ -211,16 +230,18 @@ rec {
->          x:
->          if x.licenseType == "compound" || x.licenseType == "exception" then "(${toSPDX x})" else toSPDX x;
->      in
-> -    if license.licenseType == "simple" then
-> -      license.spdxId or "LicenseRef-nixos-${license.shortName}"
-> +    if isList license then
-> +      lib.concatMapStringsSep " AND " (x: mkBracket x) license
-
-You misunderstand me - I'm just saying `(x: mkBracket x)` -> `mkBracket`.
+Closed without merging.
