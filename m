@@ -1,49 +1,67 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libarchive: add setup hook
-Date: Thu, 15 Oct 2026 09:24:37 +0000
-Message-ID: <574369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libarchive: add setup hook
+Date: Thu, 15 Oct 2026 09:24:38 +0000
+Message-ID: <574369.patch.10188a00677e@nixpkgs.nixlore.dev>
+In-Reply-To: <574369@nixpkgs.nixlore.dev>
+References: <574369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574369/commits/10188a00677e11391ca6d82c2de17fe743cdbca8
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows `pkgs.fetchzip` to use libarchive for unpacking ZIP files.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574369
-base-commit: 204ece8e8472288729ae04adca20727085271894
+ pkgs/by-name/li/libarchive/package.nix   | 10 ++++++++++
+ pkgs/by-name/li/libarchive/setup-hook.sh |  6 ++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/by-name/li/libarchive/setup-hook.sh
+
+diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
+index 7164e86c9d7a..a00cbb9fb282 100644
+--- a/pkgs/by-name/li/libarchive/package.nix
++++ b/pkgs/by-name/li/libarchive/package.nix
+@@ -21,6 +21,8 @@
+ 
+   # for passthru.tests
+   cmake,
++  fetchzip,
++  libarchive,
+   nix,
+   samba,
+   testers,
+@@ -144,6 +146,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   __structuredAttrs = true;
+ 
++  setupHook = ./setup-hook.sh;
++
+   meta = {
+     homepage = "http://libarchive.org";
+     description = "Multi-format archive and compression library";
+@@ -167,6 +171,12 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config = testers.hasPkgConfigModules {
+       package = finalAttrs.finalPackage;
+     };
++    fetchzipWithBsdtar =
++      testers.invalidateFetcherByDrvHash (fetchzip.override { unzip = libarchive; })
++        {
++          url = "https://github.com/libarchive/libarchive/archive/27cbc7827172698143e440801fc0ba39ccb4f1f5.zip";
++          hash = "sha256-/CoInUlOiFvR83mEeV3Tx+2SQGywWDQ4nY+NstE/cP4=";
++        };
+   };
+ 
+   # bsdtar is detected as "cannot" because its exec is internal to
+diff --git a/pkgs/by-name/li/libarchive/setup-hook.sh b/pkgs/by-name/li/libarchive/setup-hook.sh
+new file mode 100644
+index 000000000000..69aea1869723
+--- /dev/null
++++ b/pkgs/by-name/li/libarchive/setup-hook.sh
+@@ -0,0 +1,6 @@
++unpackCmdHooks+=(_tryBsdtar)
++_tryBsdtar() {
++    if ! [[ "$(file -b --mime-type "$curSrc")" = "application/zip" ]]; then return 1; fi
++
++    bsdtar xf "$curSrc"
++}
