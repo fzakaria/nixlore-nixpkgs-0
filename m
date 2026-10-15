@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] open-webui: 0.12.0 -> 0.12.2
-Date: Thu, 15 Oct 2026 11:40:31 +0000
-Message-ID: <574422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-webui: 0.12.0 -> 0.12.2
+Date: Thu, 15 Oct 2026 11:40:32 +0000
+Message-ID: <574422.patch.ee710320215a@nixpkgs.nixlore.dev>
+In-Reply-To: <574422@nixpkgs.nixlore.dev>
+References: <574422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574422/commits/ee710320215aad16200dd655e90357169e49ca60
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #574211.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/open-webui/open-webui/compare/v0.12.0...v0.12.2
+Changelog: https://github.com/open-webui/open-webui/blob/v0.12.1/CHANGELOG.md
+Changelog: https://github.com/open-webui/open-webui/blob/v0.12.2/CHANGELOG.md
+(cherry picked from commit 8da97c363f4ff98d9c1f5bd8c514bd9302df339a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574422
-base-commit: 16306acb3f8db6b2d140ce61c9a64d170c15141d
+ pkgs/by-name/op/open-webui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index 458ec56afd14..36097b84ef06 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.12.0";
++  version = "0.12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     tag = "v${version}";
+-    hash = "sha256-x8Mxy7KHGqC1qmOp6/UsO7ntq07l1jrKTaR9XiOK2d0=";
++    hash = "sha256-e7A2wcOoRQAKKZiXr/mGcgicjWHlkUuhkvsGw70CuIo=";
+   };
+ 
+   # we need datasets_3 for SpeechT5 embeddings
+@@ -36,7 +36,7 @@ let
+       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
+     };
+ 
+-    npmDepsHash = "sha256-FD433gQae9Ip5awPau83UqCezbsnyUbOgpnSka+nFng=";
++    npmDepsHash = "sha256-4rZUxkp/VMc3sp5fittjs5BxdJ4qGTqfVjeABxuHrgw=";
+ 
+     npmFlags = [ "--force" ];
+ 
