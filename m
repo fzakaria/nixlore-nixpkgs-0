@@ -1,17 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrythm: gappsWrapperArgs remove XDG_ICON_DIRS
-Date: Thu, 15 Oct 2026 15:59:47 +0000
-Message-ID: <570791.r5536071821@nixpkgs.nixlore.dev>
-In-Reply-To: <570791@nixpkgs.nixlore.dev>
-References: <570791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpc: fix license
+Date: Thu, 15 Oct 2026 21:11:24 +0000
+Message-ID: <571051.merged.1792098684@nixpkgs.nixlore.dev>
+In-Reply-To: <571051@nixpkgs.nixlore.dev>
+References: <571051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570791#pullrequestreview-5536071821
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571051
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+Merged into master as a1e4ccf9a155c5a5a484fac726ac8f6705925b9f.
