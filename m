@@ -1,51 +1,47 @@
-From: "xyven1" <xyven1@users.noreply.github.com>
+From: "Xyven" <git@xyven.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssl: add configure target for aarch64
-Date: Thu, 15 Oct 2026 21:27:32 +0000
-Message-ID: <574615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl: use upstream configure targets for cross compilation
+Date: Thu, 15 Oct 2026 21:27:33 +0000
+Message-ID: <574615.patch.3525e1498388@nixpkgs.nixlore.dev>
+In-Reply-To: <574615@nixpkgs.nixlore.dev>
+References: <574615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574615/commits/3525e14983887849781f66bc00d54f933bec3c63
 X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensures that cross-compilation builds to aarch64 actually use the target specific for that architecture, instead of the generic C target.
-
-I am not sure how this affects older openssl versions, I have only tested the core `pkgs.openssl` build cross compiling from x86 to arm, and everything works well (and the build as tested on a real arm platform actually uses CPU intrinsics correctly, e.g. for accelerated sha256)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Ensures that cross-compilation builds actually use the target specific
+configuration argument for that architecture, instead of the generic C
+target. This ensures all platform specific optimizations are correctly
+available in the compiled artifacts.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574615
-base-commit: d1c04de3b9bb8e3c5aad55447464e0c52772e819
+ pkgs/development/libraries/openssl/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index c0d299f6b7e2..7fb8ce9caf49 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -160,6 +160,20 @@ let
+           else if stdenv.hostPlatform.isLinux then
+             if stdenv.hostPlatform.isx86_64 then
+               "./Configure linux-x86_64"
++            else if stdenv.hostPlatform.isx86_32 then
++              "./Configure linux-x86"
++            else if stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLittleEndian then
++              "./Configure linux-aarch64"
++            else if stdenv.hostPlatform.isAarch32 then
++              "./Configure linux-armv4"
++            else if stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isLittleEndian then
++              "./Configure linux-ppc64le"
++            else if stdenv.hostPlatform.isS390x then
++              "./Configure linux64-s390x"
++            else if stdenv.hostPlatform.isLoongArch64 then
++              "./Configure linux64-loongarch64"
++            else if stdenv.hostPlatform.isAlpha then
++              "./Configure linux-alpha-gcc"
+             else if stdenv.hostPlatform.isMicroBlaze then
+               "./Configure linux-latomic"
+             else if stdenv.hostPlatform.isMips32 then
