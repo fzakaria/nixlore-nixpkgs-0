@@ -1,17 +1,17 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samurai: fix darwin build by clearing LDLIBS
-Date: Thu, 15 Oct 2026 20:05:53 +0000
-Message-ID: <573015.c6201206849@nixpkgs.nixlore.dev>
-In-Reply-To: <573015@nixpkgs.nixlore.dev>
-References: <573015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-enhance: 0.8.0 -> 0.8.1
+Date: Thu, 15 Oct 2026 20:18:16 +0000
+Message-ID: <572688.rc4287849149@nixpkgs.nixlore.dev>
+In-Reply-To: <572688.rc4245474082@nixpkgs.nixlore.dev>
+References: <572688@nixpkgs.nixlore.dev> <572688.rc4245474082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573015#issuecomment-6201206849
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572688#discussion_r4287849149
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream does this on CI https://github.com/michaelforney/samurai/blob/b37524dbb762adfd140e5c306fc4b1aa258971bf/.github/workflows/build.yml#L12 and recommends it in their README https://github.com/michaelforney/samurai/blob/b37524dbb762adfd140e5c306fc4b1aa258971bf/README.md?plain=1#L31-L36
+> diff --git a/pkgs/by-name/gh/gh-enhance/package.nix b/pkgs/by-name/gh/gh-enhance/package.nix
 
-Homebrew also does this: https://github.com/Homebrew/homebrew-core/blob/3f7f061f0dda00a029b40738d49fb7668d368ed8/Formula/s/samurai.rb#L21
+nice find! it looks like #573880 was merged. Do you want a open a PR adding this? I don't want to take the credit (or responsibility XD) for this since you did the hard part
