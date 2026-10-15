@@ -1,74 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] charles: 5.2.1 -> 5.2.2
-Date: Thu, 15 Oct 2026 01:20:35 +0000
-Message-ID: <573473.c6182177726@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2026 01:29:45 +0000
+Message-ID: <573473.r5526935057@nixpkgs.nixlore.dev>
 In-Reply-To: <573473@nixpkgs.nixlore.dev>
 References: <573473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573473#issuecomment-6182177726
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573473#pullrequestreview-5526935057
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d69295d`](https://github.com/Defelo/nixpkgs-review-gha/commit/d69295de7f1cc8031fdd7c2e150f951a9ab37aba))
+Require additional fix to launch on `x86_64-linux` and `aarch64-darwin`
 
-Command: `nixpkgs-review pr 573473`
-Commit: [`8bb7bd77f523d04b2138017faeeb3d62f527462c`](https://github.com/NixOS/nixpkgs/commit/8bb7bd77f523d04b2138017faeeb3d62f527462c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8bb7bd77f523d04b2138017faeeb3d62f527462c..pull/573473/head))
-Merge: [`6e58f6cd87090bc9ba7bfa6e705b4dc32d1b65f1`](https://github.com/NixOS/nixpkgs/commit/6e58f6cd87090bc9ba7bfa6e705b4dc32d1b65f1)
-
-Triggered by @Misaka13514 (54669781)
-Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/38664738212/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/2dapfkja1izih507jalpysgp092d7qzw-charles-5.2.2
+linux:
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/hfa0iyxwzmxl02pgf6xbqfwcp6aalryi-charles-5.2.2
+2026-10-18 14:22:30.828 SEVERE   com.jthemedetecor.GnomeThemeDetector                  Couldn't detect Linux OS theme
+java.io.IOException: Cannot run program "gsettings": Exec failed, error: 2 (No such file or directory) 
+        at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1112)
+        at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1046)
+        at java.base/java.lang.Runtime.exec(Runtime.java:605)
+        at java.base/java.lang.Runtime.exec(Runtime.java:436)
+        at java.base/java.lang.Runtime.exec(Runtime.java:321)
+        at com.jthemedetector/com.jthemedetecor.GnomeThemeDetector.isDark(GnomeThemeDetector.java:57)
+        at com.charlesproxy/com.charlesproxy.gui.utils.EKMc.yPDK(Unknown Source)
+        at com.charlesproxy/com.charlesproxy.gui.SplashWindow.yPDK(Unknown Source)
+        at com.charlesproxy/com.charlesproxy.gui.SplashWindow.<init>(Unknown Source)
+        at com.charlesproxy/com.charlesproxy.gui.BtIx.run(Unknown Source)
+        at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:313)
+        at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:723)
+        at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:702)
+        at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+        at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+        at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+        at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+        at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+        at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+Caused by: java.io.IOException: Exec failed, error: 2 (No such file or directory) 
+        at java.base/java.lang.ProcessImpl.forkAndExec(Native Method)
+        at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:300)
+        at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:231)
+        at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1078)
+        ... 18 more
 ```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/bp76mba7d1z3krw1sp13zmjd7r51iybn-charles-5.2.2
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- charles (charles5)
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- charles (charles5)
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- charles (charles5)
