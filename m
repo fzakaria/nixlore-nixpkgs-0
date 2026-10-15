@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Rixxc" <Rixxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiokef: fix build, disable on 3.14
-Date: Mon, 12 Oct 2026 20:07:02 +0000
-Message-ID: <489315.closed.1791835622@nixpkgs.nixlore.dev>
-In-Reply-To: <489315@nixpkgs.nixlore.dev>
-References: <489315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-keylookup: init at 0.10.0
+Date: Thu, 15 Oct 2026 21:17:55 +0000
+Message-ID: <489352.c6202480177@nixpkgs.nixlore.dev>
+In-Reply-To: <489352@nixpkgs.nixlore.dev>
+References: <489352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489315
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489352#issuecomment-6202480177
+X-GitHub-Login: Rixxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+bump to version 0.10.0
