@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains.updater: write json files instead of editing nix
-Date: Thu, 15 Oct 2026 11:40:46 +0000
-Message-ID: <573007.rc4282500672@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2026 12:04:37 +0000
+Message-ID: <573007.rc4282717304@nixpkgs.nixlore.dev>
 In-Reply-To: <573007.rc4276396369@nixpkgs.nixlore.dev>
 References: <573007@nixpkgs.nixlore.dev> <573007.rc4276396369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573007#discussion_r4282500672
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573007#discussion_r4282717304
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,45 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  inherit (stdenv.hostPlatform) system;
 > +  inherit (lib.importJSON ./version.json)
 
-
-> bind `versionInfo = importJSON ./version.json` and inherit from that
-
-E.g. we could do:
-
-```diff
-diff --git a/pkgs/by-name/cl/clion/package.nix b/pkgs/by-name/cl/clion/package.nix
-index f8624228f05f..2899c0af1753 100644
---- a/pkgs/by-name/cl/clion/package.nix
-+++ b/pkgs/by-name/cl/clion/package.nix
-@@ -19,26 +19,18 @@
- }:
- let
-   inherit (stdenv.hostPlatform) system;
--  inherit (lib.importJSON ./version.json)
--    version
--    buildNumber
--    urls
--    ;
-+  versionInfo = lib.importJSON ./version.json;
- in
- (jetbrains.mkJetBrainsProduct {
--  inherit
--    jetbrains-libdbm
--    fsnotifier
--    version
--    buildNumber
--    ;
-+  inherit jetbrains-libdbm fsnotifier;
-+  inherit (versionInfo) version buildNumber;
- 
-   pname = "clion";
- 
-   wmClass = "jetbrains-clion";
-   product = "CLion";
- 
--  src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
-+  src = fetchurl (versionInfo.urls.${system} or (throw "Unsupported system: ${system}"));
- 
-   # the jdk is bundled on Darwin.
-   jdk =
-```
+I think I'd prefer that, it feels less cluttered and easier to read.
