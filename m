@@ -1,54 +1,32 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] versitygw: 1.8.0 -> 1.9.0
-Date: Thu, 15 Oct 2026 02:41:07 +0000
-Message-ID: <574224.patch.2536b380fb26@nixpkgs.nixlore.dev>
-In-Reply-To: <574224@nixpkgs.nixlore.dev>
-References: <574224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.{numba,numba-cuda,cuda-bindings}: find libcuda in cuda_compat's compat dir
+Date: Thu, 15 Oct 2026 02:47:12 +0000
+Message-ID: <574225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574224/commits/2536b380fb266dd5346a26fb8d7ba5cd2169c166
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574225
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/versity/versitygw/releases/tag/v1.9.0
----
- pkgs/by-name/ve/versitygw/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+`cuda_compat` installs `libcuda.so.1` into `$out/compat`, not `$out/lib`. With `config.enableCudaDriverCompat`, numba, numba-cuda and cuda-bindings pointed at `${cuda_compat}/lib/libcuda.so.1`, which doesn't exist. They now use the library directory directly (`${cuda_compat}/compat` or `${addDriverRunpath.driverLink}/lib`), as `autoAddCudaCompatRunpath` does.
 
-diff --git a/pkgs/by-name/ve/versitygw/package.nix b/pkgs/by-name/ve/versitygw/package.nix
-index 651d2cb1910e..e82a3263b017 100644
---- a/pkgs/by-name/ve/versitygw/package.nix
-+++ b/pkgs/by-name/ve/versitygw/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "versitygw";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "versity";
-     repo = "versitygw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fnmhA3Et3rF0GgRdV41rdTrBZCh2b8dvRYTATaqDb18=";
-+    hash = "sha256-Ike6iFIRAb8ENjNp+jl8joP0bnei7AEaNvZFlosB3n0=";
-   };
- 
--  vendorHash = "sha256-HyDY6tTDvEDQI85Z4SGb11oDPTicnp8TR1sH7n7Bbcg=";
-+  vendorHash = "sha256-/dGRcQr/XgZV2h8Eju2/Reo3W6cBuYS2gDv/FddQ8ow=";
- 
-   excludedPackages = [
-     # depends on cgo/cuda
-@@ -47,6 +47,10 @@ buildGoModule (finalAttrs: {
- 
-         # requires extended attributes
-         "^TestObjectPublishLockHonorsContextWhileWaiting$"
-+        "^TestFsyncPutObject"
-+        "^TestFsyncFailureFailsThePut$"
-+        "^TestListObjectsV2ContinuationTokenEcho$"
-+        "^TestObjectLockModeNoneRejectsConditionalWrites$"
-         "/xattr$"
-       ];
-     in
+Testing:
+- Without `cuda_compat`, the generated patches for numba and cuda-bindings 13.4 are byte-identical to master's. The derivations change only because the patch templates changed.
+- With `enableCudaDriverCompat` and CUDA 13.3 on x86_64-linux, I built numba, numba-cuda and cuda-bindings 13.3.1. Each now references `cuda13.3-cuda_compat-610.43.02/compat`, which contains `libcuda.so.1`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574225
+base-commit: ddc4f6e886bd0718488284afd60098838dcbf4ff
