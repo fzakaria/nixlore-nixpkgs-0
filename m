@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/24] python3Packages.mypy-boto3-lakeformation: 1.43.0 -> 1.43.113
-Date: Thu, 15 Oct 2026 13:52:05 +0000
-Message-ID: <574463.patch.df8f3c58198c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/24] python3Packages.mypy-boto3-omics: 1.43.112 -> 1.43.113
+Date: Thu, 15 Oct 2026 13:52:06 +0000
+Message-ID: <574463.patch.d4f706e04343@nixpkgs.nixlore.dev>
 In-Reply-To: <574463@nixpkgs.nixlore.dev>
 References: <574463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574463/commits/df8f3c58198c035878494ba298327caea99afcbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574463/commits/d4f706e04343b6c302095dee775197bbc2d0c762
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 30aff3f2739f..0a8753240069 100644
+index 0a8753240069..df47f37b8adf 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -762,8 +762,8 @@ in
-       "sha256-pNI/AYQip5vEqIZnb2PrpUipiwb13NA5XkJNfEcus0A=";
+@@ -962,8 +962,8 @@ in
+       "sha256-BUl/wnJKR3TB1YsTCLrJdEoH9Lz8DZ6H94STOOX8gkQ=";
  
-   mypy-boto3-lakeformation =
--    buildMypyBoto3Package "lakeformation" "1.43.0"
--      "sha256-gYTCgaRwH3zKi6gg4MC8DUwXQT+jZO6lqc/vi+JUahU=";
-+    buildMypyBoto3Package "lakeformation" "1.43.113"
-+      "sha256-EpsTSth9/rJZHoco1YLkOzvOnT0UKg3bPm5688DyQbk=";
+   mypy-boto3-omics =
+-    buildMypyBoto3Package "omics" "1.43.112"
+-      "sha256-A7iR0zZm97UZ8FMYd+EMe6ESWDZddF+3n/vsJQ9/0fg=";
++    buildMypyBoto3Package "omics" "1.43.113"
++      "sha256-Bv/5St/sOHczJd4YGPt/rD61kmO/9CW2i3WCgzrVlUs=";
  
-   mypy-boto3-lambda =
-     buildMypyBoto3Package "lambda" "1.43.112"
+   mypy-boto3-opensearch =
+     buildMypyBoto3Package "opensearch" "1.43.110"
