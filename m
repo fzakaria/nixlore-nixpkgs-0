@@ -1,15 +1,16 @@
-From: "tristan957" <tristan957@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samurai: fix darwin build by clearing LDLIBS
-Date: Thu, 15 Oct 2026 18:18:31 +0000
-Message-ID: <573015.c6199159239@nixpkgs.nixlore.dev>
-In-Reply-To: <573015@nixpkgs.nixlore.dev>
-References: <573015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deskflow: 1.26.0 -> 1.27.0
+Date: Thu, 15 Oct 2026 19:16:24 +0000
+Message-ID: <572984.c6200299511@nixpkgs.nixlore.dev>
+In-Reply-To: <572984@nixpkgs.nixlore.dev>
+References: <572984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573015#issuecomment-6199159239
-X-GitHub-Login: tristan957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572984#issuecomment-6200299511
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not super familiar with nixpkgs, macOS, and clang, but would it be better to add whatever provides `-lrt` to the build inputs? Is this an upstream bug? I could work on submitting a patch if so.
+Successfully created backport PR for `release-26.05`:
+- #574567
