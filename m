@@ -1,57 +1,53 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] seer: modernize
-Date: Thu, 15 Oct 2026 22:13:29 +0000
-Message-ID: <574631.patch.16c92d955173@nixpkgs.nixlore.dev>
-In-Reply-To: <574631@nixpkgs.nixlore.dev>
-References: <574631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flashinfer-jit-cache: init at 0.7.2
+Date: Thu, 15 Oct 2026 22:23:06 +0000
+Message-ID: <574632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574631/commits/16c92d95517350590bb4847b9c120ce0961c1343
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574632
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seer/package.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/se/seer/package.nix b/pkgs/by-name/se/seer/package.nix
-index b8d5535aeb92..7c603185f9f9 100644
---- a/pkgs/by-name/se/seer/package.nix
-+++ b/pkgs/by-name/se/seer/package.nix
-@@ -7,23 +7,21 @@
-   kdePackages,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "seer";
-   version = "2.8";
- 
-   src = fetchFromGitHub {
-     owner = "epasveer";
-     repo = "seer";
--    rev = "v${version}";
--    sha256 = "sha256-PlIA9N80EfKe7/EXYw3V3att9Qv6VHsm4mNzG2dyq/o=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-PlIA9N80EfKe7/EXYw3V3att9Qv6VHsm4mNzG2dyq/o=";
-   };
- 
--  preConfigure = ''
--    cd src
--  '';
-+  sourceRoot = "${finalAttrs.src.name}/src";
- 
-   patchPhase = ''
--    substituteInPlace src/{SeerGdbConfigPage,SeerMainWindow,SeerGdbWidget}.cpp \
-+    substituteInPlace {SeerGdbConfigPage,SeerMainWindow,SeerGdbWidget}.cpp \
-       --replace-fail "/usr/bin/gdb" "${gdb}/bin/gdb"
-   '';
- 
-@@ -45,4 +43,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ foolnotion ];
-   };
--}
-+})
+Add [flashinfer-jit-cache](https://github.com/flashinfer-ai/flashinfer/tree/main/flashinfer-jit-cache) which is necessary to unlock the vLLM CUDA build.
+
+cc @nixos/cuda-maintainers
+
+PR assisted by Claude Opus 5
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574632
+base-commit: 48a41e5428d587bb29a713c53865d1d3338193ce
