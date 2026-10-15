@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fhirpy: 2.2.0 -> 2.3.1
-Date: Thu, 15 Oct 2026 14:10:37 +0000
-Message-ID: <574472.patch.bc5e5b3c267c@nixpkgs.nixlore.dev>
-In-Reply-To: <574472@nixpkgs.nixlore.dev>
-References: <574472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.165 -> 0.2.167
+Date: Thu, 15 Oct 2026 14:11:27 +0000
+Message-ID: <574348.merged.1792073487@nixpkgs.nixlore.dev>
+In-Reply-To: <574348@nixpkgs.nixlore.dev>
+References: <574348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574472/commits/bc5e5b3c267cba4f68a6d636abb8d1d794ac1fa9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574348
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fhirpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fhirpy/default.nix b/pkgs/development/python-modules/fhirpy/default.nix
-index c3737a5fa2b8..af65b9a08553 100644
---- a/pkgs/development/python-modules/fhirpy/default.nix
-+++ b/pkgs/development/python-modules/fhirpy/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "fhirpy";
--  version = "2.2.0";
-+  version = "2.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "beda-software";
-     repo = "fhir-py";
-     tag = "v${version}";
--    hash = "sha256-C6ttVEYsnOzA4PFtq0wHfXrGSvpXOj0/oTuVDtx19qc=";
-+    hash = "sha256-thPUxsK0Nnvk4WGWQ4QuBmBrggL95G4G9Izx0oY8X8c=";
-   };
- 
-   build-system = [ flit-core ];
+Merged into master as 98185c8e616ac70504b7a6349a63cea6fdacf5a6.
