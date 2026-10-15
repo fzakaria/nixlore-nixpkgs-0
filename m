@@ -1,76 +1,54 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: muCommander through 1.6.2 Path Traversal via Archive Extraction to FTP/SFTP
-Date: Thu, 15 Oct 2026 07:02:38 +0000
-Message-ID: <574307@nixpkgs.nixlore.dev>
+Subject: M17n-lib: uninitialized stack read in iso-2022 compound text utf-8 decoding
+Date: Thu, 15 Oct 2026 07:02:40 +0000
+Message-ID: <574308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574308
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3038)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3039)
 
-## [CVE-2026-110231](https://tracker.security.nixos.org/suggestions/by-id/52775) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-110231))
+## [CVE-2026-109854](https://tracker.security.nixos.org/suggestions/by-id/52983) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-109854))
 
-**5.6 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**2.5 LOW** | CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
-**muCommander through 1.6.2 Path Traversal via Archive Extraction to FTP/SFTP**
-muCommander through 1.6.2 contains a path traversal vulnerability in UnpackJob that allows attackers to write files outside the destination folder by bypassing its ZipSlip check with unnormalized remote paths. Attackers can craft TAR or ZIP entries like ../../.ssh/authorized_keys that, when extracted to FTP or SFTP folders, create or overwrite files writable by the user's remote account.
+**M17n-lib: uninitialized stack read in iso-2022 compound text utf-8 decoding**
+A flaw was found in m17n-lib. An attacker who supplies crafted input to an application processing ISO-2022 encoded text can cause the library to read uninitialized memory from the stack. If the application exposes or returns the decoded output, this flaw can result in unexpected behavior and limited information disclosure.
 
 ### References
 
-- https://hackmd.io/@1ExmmukzRMWN7B4gQ4W-4Q/ryH-CfoiMl (`third-party-advisory`)
-- https://github.com/mucommander/mucommander/blob/3bc2118e13681a8018b84a06f1c5fea4a3f940f7/mucommander-core/src/main/java/com/mucommander/job/impl/UnpackJob.java#L233-L256 (`technical-description`)
-- https://github.com/mucommander/mucommander/blob/3bc2118e13681a8018b84a06f1c5fea4a3f940f7/mucommander-commons-file/src/main/java/com/mucommander/commons/file/AbstractFile.java#L1021-L1023 (`technical-description`)
-- https://github.com/mucommander/mucommander/blob/3bc2118e13681a8018b84a06f1c5fea4a3f940f7/mucommander-protocol-sftp/src/main/java/com/mucommander/commons/file/protocol/sftp/SFTPFile.java#L586-L622 (`technical-description`)
-- [1.6.2-1 Release Notes](https://github.com/mucommander/mucommander/releases/tag/1.6.2-1) (`release-notes`)
-- [VulnCheck Advisory: muCommander through 1.6.2 Path Traversal via Archive Extraction to FTP/SFTP](https://www.vulncheck.com/advisories/mucommander-through-1.6.2-path-traversal-via-archive-extraction-to-ftp-sftp) (`third-party-advisory`)
+- https://access.redhat.com/security/cve/CVE-2026-109854 (`vdb-entry`, `x_refsource_REDHAT`)
+- [RHBZ#2550285](https://bugzilla.redhat.com/show_bug.cgi?id=2550285) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://cgit.git.savannah.nongnu.org/cgit/m17n/m17n-lib.git/commit/?id=f3b85087f90189f91c04ba1b62c5f0b879ff2b20
+- https://lists.gnu.org/archive/html/m17n-list/2026-10/msg00001.html
 
 ## Affected packages
 
-- `mucommander` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mucommander+in%3Atitle+-%3E+in%3Atitle))
-  - 1.5.2-1@master
-  - 1.5.2-1@release-25.11
-  - 1.5.2-1@release-26.05
-
-## Affected package maintainers
-
-@jiegec
+- `m17n_lib` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+m17n_lib+in%3Atitle+-%3E+in%3Atitle))
+  - 1.8.6@master
+  - 1.8.6@release-25.11
+  - 1.8.6@release-26.05
 
 # Next steps
 
@@ -78,4 +56,4 @@ muCommander through 1.6.2 contains a path traversal vulnerability in UnpackJob t
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/574307
+GitHub: https://github.com/NixOS/nixpkgs/issues/574308
