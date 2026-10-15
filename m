@@ -1,15 +1,27 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop caniko
-Date: Thu, 15 Oct 2026 12:35:05 +0000
-Message-ID: <573772.closed.1792067705@nixpkgs.nixlore.dev>
-In-Reply-To: <573772@nixpkgs.nixlore.dev>
-References: <573772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wxpython_4_3: init at 4.3.2, kicad: use wxwidgets_3_3
+Date: Thu, 15 Oct 2026 12:35:08 +0000
+Message-ID: <573953.rc4283005397@nixpkgs.nixlore.dev>
+In-Reply-To: <573953.patch.6136fcb8bd24@nixpkgs.nixlore.dev>
+References: <573953@nixpkgs.nixlore.dev> <573953.patch.6136fcb8bd24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573772
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573953#discussion_r4283005397
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/wxpython/4.3.nix b/pkgs/development/python-modules/wxpython/4.3.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "wxpython";
+> +  version = "4.3.2";
+> +  pyproject = false;
+> +
+> +  src = fetchPypi {
+
+Why not fetch from the primary source?
