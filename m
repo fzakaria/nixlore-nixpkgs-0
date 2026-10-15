@@ -1,40 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mistral Vibe < 2.25.5 Permission Bypass via Bash Line Continuation
-Date: Thu, 15 Oct 2026 07:01:38 +0000
-Message-ID: <574301@nixpkgs.nixlore.dev>
+Subject: libsndfile WAV Parsing wavlike.c wavlike_subchunk_parse uninitialized variable
+Date: Thu, 15 Oct 2026 07:01:39 +0000
+Message-ID: <574302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574302
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3032)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3033)
 
-## [CVE-2026-109428](https://tracker.security.nixos.org/suggestions/by-id/53629) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-109428))
+## [CVE-2026-109828](https://tracker.security.nixos.org/suggestions/by-id/53655) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-109828))
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,27 +48,25 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**Mistral Vibe < 2.25.5 Permission Bypass via Bash Line Continuation**
-Mistral Vibe before 2.25.5 contains a permission validation bypass vulnerability that allows attackers to execute unauthorized commands by exploiting a parsing discrepancy between tree-sitter-bash and bash in handling backslash-newline line continuations in the _extract_commands() function of bash.py. Attackers can craft a command string where tree-sitter-bash extracts only an allowlisted prefix such as cd while bash joins the line continuation into a materially different and hidden command such as a curl request, causing resolve_permission to grant ALWAYS permission while bash executes unauthorized arbitrary commands.
+**libsndfile WAV Parsing wavlike.c wavlike_subchunk_parse uninitialized variable**
+A vulnerability was found in libsndfile up to 1.2.2. This issue affects the function wavlike_subchunk_parse of the file src/wavlike.c of the component WAV Parsing. Performing a manipulation results in use of uninitialized variable. Remote exploitation of the attack is possible. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.
 
 ### References
 
-- [Release Notes](https://github.com/mistralai/mistral-vibe/releases/tag/v2.25.5) (`release-notes`)
-- [Pull Request](https://github.com/mistralai/mistral-vibe/pull/1111) (`issue-tracking`, `patch`)
-- [Patch Commit](https://github.com/mistralai/mistral-vibe/commit/c069ffa1e12fb5f2487b489217c40ab97721d553) (`issue-tracking`, `patch`)
-- [VulnCheck Advisory: Mistral Vibe < 2.25.5 Permission Bypass via Bash Line Continuation](https://www.vulncheck.com/advisories/mistral-vibe-permission-bypass-via-bash-line-continuation) (`third-party-advisory`)
+- [VDB-417466 | libsndfile WAV Parsing wavlike.c wavlike_subchunk_parse uninitialized variable](https://vuldb.com/vuln/417466) (`technical-description`, `vdb-entry`)
+- [VDB-417466 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/417466/cti) (`permissions-required`, `signature`)
+- [CVE-2026-109828 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-109828) (`third-party-advisory`)
+- [Submit #1002209 | libsndfile b9103bd48b6c8fb517ae737fe3baee0c718b804c Use of Uninitialized Resource](https://vuldb.com/submit/1002209) (`third-party-advisory`)
+- https://github.com/libsndfile/libsndfile/issues/1169 (`issue-tracking`, `exploit`)
+- https://github.com/libsndfile/libsndfile/ (`product`)
 
 ## Affected packages
 
-- `mistral-vibe` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mistral-vibe+in%3Atitle+-%3E+in%3Atitle))
-  - 2.25.0@master
-  - 2.10.1@release-26.05
-
-## Affected package maintainers
-
-@mana-byte, @shikanime, @GaetanLepage
+- `libsndfile` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libsndfile+in%3Atitle+-%3E+in%3Atitle))
+  - 1.2.2@master
+  - 1.2.2@release-25.11
+  - 1.2.2@release-26.05
 
 # Next steps
 
@@ -75,4 +74,4 @@ Mistral Vibe before 2.25.5 contains a permission validation bypass vulnerability
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/574301
+GitHub: https://github.com/NixOS/nixpkgs/issues/574302
