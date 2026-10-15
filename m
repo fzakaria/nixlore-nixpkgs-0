@@ -1,49 +1,42 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs: remove `nghttp3` and `ngtcp2` from requisites
-Date: Thu, 15 Oct 2026 10:13:01 +0000
-Message-ID: <574405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: remove `nghttp3` and `ngtcp2` from requisites
+Date: Thu, 15 Oct 2026 10:13:02 +0000
+Message-ID: <574405.patch.d83dcc115108@nixpkgs.nixlore.dev>
+In-Reply-To: <574405@nixpkgs.nixlore.dev>
+References: <574405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574405/commits/d83dcc115108116ee68d257ba47bcca8e4e9278a
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those are only used when QUIC support is enabled, but it is disabled by default and we are not enabling it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Those are only used when QUIC support is enabled, but it is disabled by
+default and we are not enabling it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574405
-base-commit: 902c6d3c92b046d7223ca8616a89c6adf0dcd402
+ pkgs/development/web/nodejs/nodejs.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index d0d7b0f4e500..ed7609db9c62 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -19,8 +19,6 @@
+   merve,
+   nbytes,
+   nghttp2,
+-  nghttp3,
+-  ngtcp2,
+   openssl,
+   simdjson,
+   simdutf,
+@@ -138,8 +136,6 @@ let
+       brotli
+       libuv
+       nghttp2
+-      nghttp3
+-      ngtcp2
+       openssl
+       uvwasi
+       zlib
