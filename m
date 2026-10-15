@@ -1,19 +1,27 @@
-From: "rseichter" <rseichter@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gitea service module proposal: Add "openFirewall" support
-Date: Thu, 15 Oct 2026 07:26:37 +0000
-Message-ID: <574024.c6186849198@nixpkgs.nixlore.dev>
-In-Reply-To: <574024@nixpkgs.nixlore.dev>
-References: <574024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] rocmPackages: 7.2.3 -> 10.1.0
+Date: Thu, 15 Oct 2026 07:31:39 +0000
+Message-ID: <573885.rc4280261123@nixpkgs.nixlore.dev>
+In-Reply-To: <573885.patch.f9b059f43ce8@nixpkgs.nixlore.dev>
+References: <573885@nixpkgs.nixlore.dev> <573885.patch.f9b059f43ce8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574024#issuecomment-6186849198
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885#discussion_r4280261123
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does that already take care of forwardimg the git user to gitea itself?
+> diff --git a/pkgs/development/rocm-modules/clr/default.nix b/pkgs/development/rocm-modules/clr/default.nix
+> @@ -212,6 +212,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> +    # CLR 10.1 installs a distro-style ICD vendor file (bare "libamdocl64.so")
+> +    # and an ld.so.conf.d snippet pointing at /opt/rocm/lib into $out/etc.
+> +    # Neither works here, and the NixOS amdgpu module puts both $out and $icd
+> +    # into hardware.graphics.extraPackages, so the vendor file would collide
+> +    # with the one $icd provides below. Remove them; rmdir fails loudly if a
+> +    # future release adds anything else under $out/etc.
+> +    rm $out/etc/OpenCL/vendors/amdocl64.icd $out/etc/ld.so.conf.d/10-rocm-opencl.conf
 
-Gitea distinguishes users based on their SSH keys. The file `~gitea/.ssh/authorized_keys`is populated with users' 1..n respective public keys (entered via the Gitea web UI) as needed, which takes care of the OpenSSH server side of things. When accessing `ssh://gitea@host.example.com/foo`, the SSH key used allows Gitea to map the operation to an individual Gitea user. No further configuration or tooling is necessary. I only run vanilla OpenSSH with Gitea on my machines.
-
-Which brings me to HTTPS access: Gitea _can_ run behind a proxy like NGINX, and admins may have different reasons to choose this setup. I have opted for this myself on occasion. However, Gitea can just as well manage TLS certificates and HTTPS connections all on its own. It only takes a couple of entries in `app.ini` to specify the desired protocol and certificate/key files. That's of course a simpler approach to setup a Gitea instance, and it's the one I typically choose.
+To facilitate maintenance update the comment to point at the upstream issue and drop most of the slop. opencl cmake code that introduces the files: https://github.com/ROCm/rocm-systems/blob/therock-10.1/projects/clr/opencl/CMakeLists.txt#L124-L143. The change was introduced more that a year ago.
