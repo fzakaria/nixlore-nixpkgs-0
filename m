@@ -1,49 +1,42 @@
-From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
+From: "Dvd-Znf" <email@dvdznf.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] komac: 2.16.0 -> 2.17.1
-Date: Thu, 15 Oct 2026 12:09:32 +0000
-Message-ID: <574429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] komac: 2.16.0 -> 2.17.1
+Date: Thu, 15 Oct 2026 12:09:33 +0000
+Message-ID: <574429.patch.01674633f78c@nixpkgs.nixlore.dev>
+In-Reply-To: <574429@nixpkgs.nixlore.dev>
+References: <574429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574429/commits/01674633f78cecdac908aceebc58ba48f0f1558c
 X-GitHub-Login: Dvd-Znf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/russellbanks/Komac/releases/tag/v2.17.1
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574429
-base-commit: 75086465208befb2a228a3f770582db0a5a9ad24
+ pkgs/by-name/ko/komac/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ko/komac/package.nix b/pkgs/by-name/ko/komac/package.nix
+index 33cd33eb900c..e60d413f71ed 100644
+--- a/pkgs/by-name/ko/komac/package.nix
++++ b/pkgs/by-name/ko/komac/package.nix
+@@ -16,16 +16,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "komac";
+-  version = "2.16.0";
++  version = "2.17.1";
+ 
+   src = fetchFromGitHub {
+     owner = "russellbanks";
+     repo = "Komac";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-joPF92qeK+L+JfPcILbfQQXXOL11hiPDt4JNXouPCK0=";
++    hash = "sha256-3WhdMvQX6tFC5UHU8+/8+6kXzPRwVybIdhOyUA9w1Ek=";
+   };
+ 
+-  cargoHash = "sha256-bmesjvXX++Kn47E+KpHKYF/lpIcNXtVzH4s/AMHDmhc=";
++  cargoHash = "sha256-zbEzUFomMBzQNCwXkS9srEJTQJ7ucebzYZpmeLBQhmg=";
+ 
+   nativeBuildInputs = [
+     pkg-config
