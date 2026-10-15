@@ -1,27 +1,19 @@
-From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
+From: "BerriJ" <BerriJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komac: 2.16.0 -> 2.17.1
-Date: Thu, 15 Oct 2026 12:17:52 +0000
-Message-ID: <574429.c6191853986@nixpkgs.nixlore.dev>
-In-Reply-To: <574429@nixpkgs.nixlore.dev>
-References: <574429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-workspace-icons: 1.2.0 -> 1.4.0
+Date: Thu, 15 Oct 2026 12:18:57 +0000
+Message-ID: <574410.r5532960344@nixpkgs.nixlore.dev>
+In-Reply-To: <574410@nixpkgs.nixlore.dev>
+References: <574410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574429#issuecomment-6191853986
-X-GitHub-Login: Dvd-Znf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574410#pullrequestreview-5532960344
+X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested on x86 with cosmic 1.9.0, nixos-unstable. Works as expected.
 
-Command: `nixpkgs-review pr 574429`
-Commit: `01674633f78cecdac908aceebc58ba48f0f1558c`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- komac
+Reviewed-by: BerriJ <BerriJ@users.noreply.github.com>
