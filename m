@@ -1,153 +1,134 @@
-From: "Frederic Ruget" <fred@atlant.is>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yb: 0.5.2 -> 0.7.2
-Date: Thu, 15 Oct 2026 08:17:25 +0000
-Message-ID: <574353.patch.098bec6b8e39@nixpkgs.nixlore.dev>
-In-Reply-To: <574353@nixpkgs.nixlore.dev>
-References: <574353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mysqlclient: 2.2.7 -> 2.3.0
+Date: Thu, 15 Oct 2026 08:17:59 +0000
+Message-ID: <574133.c6187680719@nixpkgs.nixlore.dev>
+In-Reply-To: <574133@nixpkgs.nixlore.dev>
+References: <574133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574353/commits/098bec6b8e3907c725389f2674bf0991c60c6079
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574133#issuecomment-6187680719
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/douzebis/yb/blob/v0.7.2/CHANGELOG.md
+## `nixpkgs-review` result
 
-- buildInputs: libfido2, for post-quantum stores (FIDO2 hmac-secret),
-  new in 0.7.0; also for the test harness.
-- yb now generates its bash completion with the fixes the recipe used to
-  patch in; drop the substituteInPlace.
-- Release builds ignore YB_FIXTURE (simulated YubiKey for tests).  The VM
-  test checks that the packaged yb ignores it, and runs yb_cli_tests
-  against a yb built with the test-fixture feature, from the same
-  source, kept in the test derivation's libexec (not in PATH).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Command: `nixpkgs-review pr 574133`
+Commit: `1a9f7f5e4ef68828a85141769d6fb2706e7de518`
+
 ---
- nixos/tests/yb.nix             |  8 +++++--
- pkgs/by-name/yb/yb/package.nix | 43 +++++++++++++++++-----------------
- 2 files changed, 28 insertions(+), 23 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/tests/yb.nix b/nixos/tests/yb.nix
-index f4c903cb8225..bf6f51d6d8c6 100644
---- a/nixos/tests/yb.nix
-+++ b/nixos/tests/yb.nix
-@@ -34,9 +34,13 @@ pkgs.testers.nixosTest {
-     if "test result: ok" not in out:
-       raise Exception("hardware_piv_tests failed:\n" + out)
- 
--    # Tier-2: CLI subprocess tests against the Nix-built yb binary.
-+    # The packaged yb ignores YB_FIXTURE: a nonexistent file is not read.
-+    machine.succeed("YB_FIXTURE=/nonexistent yb list-readers")
-+
-+    # Tier-2: CLI subprocess tests against a yb built, from the same source,
-+    # with the test-fixture feature, which honors YB_FIXTURE.
-     out = machine.succeed(
--      "YB_BIN=${pkgs.yb}/bin/yb yb_cli_tests --test-threads=1 2>&1"
-+      "YB_BIN=${ybPivHarnessTests}/libexec/yb-test-fixture yb_cli_tests --test-threads=1 2>&1"
-     )
-     print(out)
-     if "test result: ok" not in out:
-diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
-index ce02f7d3e1c4..1e78f956c7ae 100644
---- a/pkgs/by-name/yb/yb/package.nix
-+++ b/pkgs/by-name/yb/yb/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   installShellFiles,
-   versionCheckHook,
-+  libfido2,
-   pcsclite,
-   pkg-config,
-   nix-update-script,
-@@ -13,18 +14,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yb";
--  version = "0.5.2";
-+  version = "0.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "douzebis";
-     repo = "yb";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-orxQvETUKfSqV1d4vQzvOpCaHP8d7BWZyqBoVl8kVVg=";
-+    hash = "sha256-3PspMWi61nlSaTlQTH9/wQkkklKp3xOA0rC14cXPdeI=";
-   };
- 
-   cargoRoot = "rust";
- 
--  cargoHash = "sha256-7jwkoMtWcD9RtGbJrmKQv4yUN9z+5DgdtZEUDA3MWCQ=";
-+  cargoHash = "sha256-s4CtsFNv9iDsoZzDQ1tFbTCVGOsev7e2Neo21FMKMsE=";
- 
-   # Build and test only the yb crate (not the yb-piv-harness test harness,
-   # which requires a virtual smart card and runs in the NixOS VM test below).
-@@ -47,24 +48,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     installShellFiles
-   ];
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ];
-+  buildInputs = [ libfido2 ] ++ lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    # Bash completion: patch two clap_complete quirks:
--    #   1. Add `compopt -o filenames` so path arguments complete correctly.
--    #   2. Replace $2 (bash-tokenized word) with the actual typed text up to
--    #      the cursor, so arguments with spaces (e.g. --reader "Yubico YubiKey
--    #      OTP+FIDO+CCID 00 00") complete correctly.
--    YB_COMPLETE=bash $out/bin/yb > _yb.bash
--    substituteInPlace _yb.bash \
--      --replace-fail '    ) )' '    ) )
--    compopt -o filenames 2>/dev/null' \
--      --replace-fail 'words[COMP_CWORD]="$2"' 'local _cur="''${COMP_LINE:0:''${COMP_POINT}}"
--        _cur="''${_cur##* }"
--        words[COMP_CWORD]="''${_cur}"'
-     installShellCompletion --cmd yb \
--      --bash _yb.bash \
--      --zsh  <(YB_COMPLETE=zsh  $out/bin/yb) \
-+      --bash <(YB_COMPLETE=bash $out/bin/yb) \
-+      --zsh <(YB_COMPLETE=zsh $out/bin/yb) \
-       --fish <(YB_COMPLETE=fish $out/bin/yb)
- 
-     # Man pages (generated by the yb-gen-man helper binary, also in this crate).
-@@ -79,7 +68,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   passthru = {
-     # The tier-2 test binaries (hardware_piv_tests, yb_cli_tests), run by the
-     # NixOS VM test against a virtual smart card.  They reuse this package's
--    # source and vendored dependencies.
-+    # source and vendored dependencies.  Also a yb built with the
-+    # test-fixture feature, which honors YB_FIXTURE (a simulated YubiKey,
-+    # for yb_cli_tests); the packaged yb ignores it.  Kept out of PATH.
-     ybPivHarnessTests = rustPlatform.buildRustPackage {
-       pname = "yb-piv-harness-tests";
-       inherit (finalAttrs)
-@@ -91,8 +82,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-       buildAndTestSubdir = "rust/yb-piv-harness";
-       cargoBuildFlags = [
-+        "-p"
-+        "yb-piv-harness"
-+        "-p"
-+        "yb"
-         "--features"
--        "integration-tests"
-+        "yb-piv-harness/integration-tests,yb/test-fixture"
-       ];
- 
-       nativeBuildInputs = [
-@@ -100,7 +95,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         # littlefs2-sys (under piv-authenticator) runs bindgen.
-         rustPlatform.bindgenHook
-       ];
--      buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ];
-+      buildInputs = [ libfido2 ] ++ lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ];
-+
-+      postInstall = ''
-+        mkdir -p $out/libexec
-+        mv $out/bin/yb $out/libexec/yb-test-fixture
-+        rm $out/bin/yb-gen-man
-+      '';
- 
-       doCheck = false;
-     };
+  ✅ 108 packages built:
+
+- breeze-hacked-cursor-theme
+- arx-libertatis
+- capitaine-cursors
+- arc-theme
+- catppuccin-cursors
+- asciidoc-full-with-plugins
+- asciidoc-full
+- adapta-gtk-theme
+- ceph (ceph-client, ceph-dev, libceph)
+- dblatexFull
+- ceph-csi
+- diagrams-as-code
+- cwltool
+- clevis
+- fim
+- disorderfs
+- find-billy
+- hackneyed
+- hikounomizu
+- inkscape
+- flexget
+- inkscape-with-extensions
+- cinnamon-screensaver
+- iso-flags
+- iso-flags-png-320x240
+- inkscape-extensions.textext
+- k40-whisperer
+- lastversion
+- fittrackee
+- luksmeta
+- lyra-cursors
+- inventree
+- rep (kakounePlugins.rep)
+- material-cursors
+- mate-utils
+- numix-cursor-theme
+- mate-panel-with-applets
+- pdftowrite
+- convertx
+- mlflow-server
+- pip-audit
+- mnemosyne
+- poetryPlugins.poeblix
+- poetry
+- poetryPlugins.poetry-plugin-migrate
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-export
+- powerdns-admin
+- poetryPlugins.poetry-audit-plugin
+- python313Packages.cherrypy
+- python313Packages.cachecontrol
+- python313Packages.diagrams
+- python313Packages.cherrypy-cors
+- frigate
+- python313Packages.flask-mysqldb
+- python313Packages.firebase-admin
+- python313Packages.lastversion
+- python313Packages.cwl-utils
+- python313Packages.mysqlclient
+- python313Packages.osc-diagram
+- python313Packages.mkdocs-rss-plugin
+- python313Packages.pyalgotrade
+- python313Packages.pytest-services
+- python313Packages.cwl-upgrader
+- python313Packages.schema-salad
+- python313Packages.pywebcopy
+- python313Packages.jaraco-net
+- python313Packages.pylxd
+- python313Packages.ws4py
+- python314Packages.cachecontrol
+- python314Packages.cherrypy
+- python314Packages.cherrypy-cors
+- python314Packages.cwl-upgrader
+- python313Packages.staticmap3
+- python314Packages.cwl-utils
+- python314Packages.firebase-admin
+- python314Packages.flask-mysqldb
+- python314Packages.diagrams
+- python314Packages.jaraco-net
+- python314Packages.lastversion
+- python314Packages.jaraco-abode
+- python314Packages.mysqlclient
+- python314Packages.mkdocs-rss-plugin
+- python314Packages.pyalgotrade
+- python314Packages.osc-diagram
+- python314Packages.pytest-services
+- python314Packages.pylxd
+- python314Packages.schema-salad
+- python314Packages.pywebcopy
+- paperless-ngx
+- python314Packages.staticmap3
+- python314Packages.ws4py
+- python313Packages.sphinx-toolbox
+- python313Packages.jaraco-abode
+- python314Packages.slack-bolt
+- sambaFull (samba4Full)
+- qemu_full
+- tang
+- python313Packages.slack-bolt
+- python314Packages.sphinx-toolbox
+- sabnzbd
+- volantes-cursors
+- wpa_supplicant_gui
+- vimix-cursors
+- scoutsuite
+- pytrainer
+- tests.home-assistant-components.abode
