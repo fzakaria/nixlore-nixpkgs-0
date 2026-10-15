@@ -1,15 +1,17 @@
-From: "iv-nn" <iv-nn@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bookorbit: 3.2.0 -> 3.4.0
-Date: Thu, 15 Oct 2026 10:37:21 +0000
-Message-ID: <573797.c6190104152@nixpkgs.nixlore.dev>
-In-Reply-To: <573797@nixpkgs.nixlore.dev>
-References: <573797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] factor-lang: 0.101 -> 0.102; Switch to pcre2; mark old versions for removal
+Date: Thu, 15 Oct 2026 10:49:46 +0000
+Message-ID: <573955.rc4282041380@nixpkgs.nixlore.dev>
+In-Reply-To: <573955.rc4278647414@nixpkgs.nixlore.dev>
+References: <573955@nixpkgs.nixlore.dev> <573955.rc4278647414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573797#issuecomment-6190104152
-X-GitHub-Login: iv-nn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573955#discussion_r4282041380
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also tried another route, bumping `@swc/core` to 1.16.17 and setting `SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK`. It works but it requires using `sed` on `pnpm-lock.yaml` so it's not cleaner.
+> diff --git a/pkgs/development/compilers/factor-lang/unwrapped.nix b/pkgs/development/compilers/factor-lang/unwrapped.nix
+
+I will get to it right after this release. So, we have a whole release cycle for testing and before stabilising in the next release. How does that sound?
