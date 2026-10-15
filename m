@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 2.4.2 -> 2.4.4
-Date: Thu, 15 Oct 2026 00:58:38 +0000
-Message-ID: <574171.merged.1792025918@nixpkgs.nixlore.dev>
-In-Reply-To: <574171@nixpkgs.nixlore.dev>
-References: <574171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.navbar-card: 1.6.1 -> 1.7.1
+Date: Thu, 15 Oct 2026 01:01:42 +0000
+Message-ID: <574167.merged.1792026102@nixpkgs.nixlore.dev>
+In-Reply-To: <574167@nixpkgs.nixlore.dev>
+References: <574167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574171
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574167
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef8ffae6db93cb5d2448882969c6dcdbf8e0b9d2.
+Merged into master as b2b085039a436cea4b393b72b6bba93d7c544d60.
