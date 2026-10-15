@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memtest86plus: 8.10 -> 9.00
-Date: Thu, 15 Oct 2026 19:19:19 +0000
-Message-ID: <574570.patch.abb3cc4fae4a@nixpkgs.nixlore.dev>
-In-Reply-To: <574570@nixpkgs.nixlore.dev>
-References: <574570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromaprint: 1.6.1 -> 1.6.2
+Date: Thu, 15 Oct 2026 19:19:50 +0000
+Message-ID: <574561.c6200369187@nixpkgs.nixlore.dev>
+In-Reply-To: <574561@nixpkgs.nixlore.dev>
+References: <574561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574570/commits/abb3cc4fae4ad53b0bf33f1fe836aaba835b1044
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574561#issuecomment-6200369187
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memtest86plus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/memtest86plus/package.nix b/pkgs/by-name/me/memtest86plus/package.nix
-index 0d94df1bc8bf..91e9537f0ea1 100644
---- a/pkgs/by-name/me/memtest86plus/package.nix
-+++ b/pkgs/by-name/me/memtest86plus/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "memtest86+";
--  version = "8.10";
-+  version = "9.00";
- 
-   src = fetchFromGitHub {
-     owner = "memtest86plus";
-     repo = "memtest86plus";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-gRJmPrJGxb5c2fQxVBL/TFplQpmqHw98MUrWzJKpct0=";
-+    hash = "sha256-+IX0QyeYwbCqy3ewMEMCFjfFA1RfEgULfr+gxSLQrFw=";
-   };
- 
-   # Binaries are booted directly by BIOS/UEFI or bootloader
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+
+Command: `nixpkgs-review pr 574561 -p chromaprint`
+Commit: [`91fd09ce7850721582fea65afa46756565a9e672`](https://github.com/NixOS/nixpkgs/commit/91fd09ce7850721582fea65afa46756565a9e672) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91fd09ce7850721582fea65afa46756565a9e672..pull/574561/head))
+Merge: [`c4be1866d135365bf3b5b717ac37bca8d5775a48`](https://github.com/NixOS/nixpkgs/commit/c4be1866d135365bf3b5b717ac37bca8d5775a48)
+
+Triggered by @quantenzitrone (74491719)
+Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/38792083867/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- chromaprint
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- chromaprint
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- chromaprint
