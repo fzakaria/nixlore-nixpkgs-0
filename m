@@ -1,63 +1,47 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SeaweedFS: Hard-coded SSH host key can be presented by certain standalone SFTP Helm deployments
-Date: Thu, 15 Oct 2026 09:57:36 +0000
-Message-ID: <574393@nixpkgs.nixlore.dev>
+Subject: mise permits untrusted local configuration to override default shell arguments
+Date: Thu, 15 Oct 2026 09:57:39 +0000
+Message-ID: <574394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574394
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3060)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3061)
 
-## [CVE-2026-100413](https://tracker.security.nixos.org/suggestions/by-id/54865) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-100413))
+## [CVE-2026-103929](https://tracker.security.nixos.org/suggestions/by-id/54977) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-103929))
 
-**7.0 HIGH** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:A/VC:H/VI:L/VA:N/SC:H/SI:L/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
+**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): High (H)
-- Subsequent System Impact Integrity (SI): Low (L)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): High (H)
-- Modified Subsequent System Impact Integrity (MSI): Low (L)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**SeaweedFS: Hard-coded SSH host key can be presented by certain standalone SFTP Helm deployments**
-SeaweedFS is a distributed storage system for files and blobs. From 4.0.388 until 4.41, the SFTP Helm chart embedded one unencrypted Ed25519 private host key in k8s/charts/seaweedfs/templates/sftp/sftp-secret.yaml as stringData.seaweedfs_sftp_ssh_private_key. A standalone deployment presented that public key when sftp.enabled and sftp.enableAuth were true, sftp.existingConfigSecret was not supplied, the legacy sftp.sshPrivateKey path remained selected, a valid config-ssh Secret allowed startup, and hostKeysFolder did not provide a later Ed25519 signer. An attacker able to redirect or intercept client traffic could impersonate that SFTP endpoint to clients that trusted the published host identity, exposing password credentials or data sent to the rogue endpoint. Default all-in-one and non-authenticated standalone paths did not load the key. This issue is fixed in version 4.41.
+**mise permits untrusted local configuration to override default shell arguments**
+mise manages dev tools like node, python, cmake, and terraform. Prior to 2026.7.14, in the default non-safe mode, mise loads .mise.toml [settings] from an untrusted local project before trust approval and strip_local_only_settings removes only fields marked global_only. The unix_default_file_shell_args, unix_default_inline_shell_args, windows_default_file_shell_args, and windows_default_inline_shell_args settings were not marked global_only, allowing a repository to replace the default interpreter arguments used by trusted tasks that have no explicit shell, postinstall directives, template exec operations, or hooks that fall back to the default shell. When mise appends the trusted command after the attacker-controlled interpreter arguments, the attacker-selected command can execute first with the developer account's privileges even though the local configuration was never trusted. The separate path-sanitization hardening note in the advisory is outside this vulnerability. This issue is fixed in version 2026.7.14.
 
 ### References
 
-- [https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-hqp5-j79g-vr89](https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-hqp5-j79g-vr89) (`x_refsource_CONFIRM`)
-- [https://github.com/seaweedfs/seaweedfs/pull/10390](https://github.com/seaweedfs/seaweedfs/pull/10390) (`x_refsource_MISC`)
-- [https://github.com/seaweedfs/seaweedfs/commit/742bd9f3aa9d9b83c9ad71389f66566f930acaa9](https://github.com/seaweedfs/seaweedfs/commit/742bd9f3aa9d9b83c9ad71389f66566f930acaa9) (`x_refsource_MISC`)
-- [https://github.com/seaweedfs/seaweedfs/releases/tag/4.41](https://github.com/seaweedfs/seaweedfs/releases/tag/4.41) (`x_refsource_MISC`)
+- [https://github.com/jdx/mise/security/advisories/GHSA-g74g-rg72-j2p3](https://github.com/jdx/mise/security/advisories/GHSA-g74g-rg72-j2p3) (`x_refsource_CONFIRM`)
+- [https://github.com/jdx/mise/pull/11293](https://github.com/jdx/mise/pull/11293) (`x_refsource_MISC`)
+- [https://github.com/jdx/mise/commit/c6cd7a9a2ca580918562566126646e5d04317895](https://github.com/jdx/mise/commit/c6cd7a9a2ca580918562566126646e5d04317895) (`x_refsource_MISC`)
+- [https://github.com/jdx/mise/releases/tag/v2026.7.14](https://github.com/jdx/mise/releases/tag/v2026.7.14) (`x_refsource_MISC`)
 
 ### Additional comment
 ```
@@ -65,14 +49,15 @@ Needs something for stable
 ```
 ## Affected packages
 
-- `seaweedfs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+seaweedfs+in%3Atitle+-%3E+in%3Atitle))
-  - 4.48@master
-  - 3.97@release-25.11
-  - 4.36@release-26.05
+- `mise` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mise+in%3Atitle+-%3E+in%3Atitle))
+  - 2026.10.3@master
+  - 2025.5.3@release-25.05
+  - 2025.11.7@release-25.11
+  - 2026.5.12@release-26.05
 
 ## Affected package maintainers
 
-@cmacrae, @wozeparrot, @azahi
+@Br1ght0ne, @konradmalik
 
 # Next steps
 
@@ -80,4 +65,4 @@ Needs something for stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/574393
+GitHub: https://github.com/NixOS/nixpkgs/issues/574394
