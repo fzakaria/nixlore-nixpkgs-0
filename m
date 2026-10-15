@@ -1,15 +1,23 @@
 From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nextflow: 26.04.6 -> 26.10.0
-Date: Thu, 15 Oct 2026 12:52:14 +0000
-Message-ID: <574322.closed.1792068734@nixpkgs.nixlore.dev>
-In-Reply-To: <574322@nixpkgs.nixlore.dev>
-References: <574322@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2026 12:52:46 +0000
+Message-ID: <574322.rc4283178459@nixpkgs.nixlore.dev>
+In-Reply-To: <574322.rc4281800881@nixpkgs.nixlore.dev>
+References: <574322@nixpkgs.nixlore.dev> <574322.rc4281800881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574322#discussion_r4283178459
 X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ne/nextflow/package.nix b/pkgs/by-name/ne/nextflow/package.nix
+> @@ -63,6 +62,9 @@ stdenv.mkDerivation (finalAttrs: {
+>                  launcher = launcher.replaceFirst(\"/nix/store/.*/bin/bash\", \"/bin/bash\")" \
+>        --replace-fail "binding.trace_cmd = getTraceCommand(interpreter)" \
+>          "binding.trace_cmd = containerBuilder != null ? getTraceCommand(interpreter).replaceFirst(\"/nix/store/.*/bin/bash\", \"/bin/bash\") : getTraceCommand(interpreter)"
+> +
+> +    # Also need to prevent foojay from trying to download OpenJDK:
+
+Updated to use `substituteInPlace --replace-fail`.
