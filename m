@@ -1,15 +1,20 @@
-From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] semble: init at 0.3.3
-Date: Wed, 07 Oct 2026 16:04:10 +0000
-Message-ID: <530834.c6041770403@nixpkgs.nixlore.dev>
-In-Reply-To: <530834@nixpkgs.nixlore.dev>
-References: <530834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.saxonche: 12.9.0 -> 13.1.0
+Date: Thu, 15 Oct 2026 15:09:57 +0000
+Message-ID: <530779.rc4284745316@nixpkgs.nixlore.dev>
+In-Reply-To: <530779.patch.32be25861ab1@nixpkgs.nixlore.dev>
+References: <530779@nixpkgs.nixlore.dev> <530779.patch.32be25861ab1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530834#issuecomment-6041770403
-X-GitHub-Login: gbr-ufs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530779#discussion_r4284745316
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone is still looking for this, it's packaged over at [llm-agents.nix](https://github.com/numtide/llm-agents.nix/blob/main/packages/semble/package.nix).
+> diff --git a/pkgs/development/python-modules/saxonche/default.nix b/pkgs/development/python-modules/saxonche/default.nix
+> @@ -19,13 +22,12 @@ buildPythonPackage rec {
+
+```suggestion
+  disabled = python.implementation != "cpython";
+```
