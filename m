@@ -1,17 +1,15 @@
-From: "223740" <223740@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uniffi-bindgen: init at 0.32.2
-Date: Thu, 15 Oct 2026 08:22:01 +0000
-Message-ID: <572064.c6187748351@nixpkgs.nixlore.dev>
-In-Reply-To: <572064@nixpkgs.nixlore.dev>
-References: <572064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquidsoap: 2.4.5 -> 2.4.6
+Date: Thu, 15 Oct 2026 09:03:58 +0000
+Message-ID: <572223.merged.1792055038@nixpkgs.nixlore.dev>
+In-Reply-To: <572223@nixpkgs.nixlore.dev>
+References: <572223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572064#issuecomment-6187748351
-X-GitHub-Login: 223740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572223
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good . One minor issue : the maintainer entry declares a GPG key, but the commit adding it appears to be unsigned. Plz either sign that commit with the declared key or remove the key entry :)
-
-Thanks, should now be fixed :)
+Merged into master as 2d50882a5212a7d43c9d164c61a65df53179bb36.
