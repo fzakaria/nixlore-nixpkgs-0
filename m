@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.17.0 -> 0.17.1
+Subject: Re: [PATCH 0/2] lib.isFunction, lib.functionArgs: fix correctness when taking nested functors
 Date: Thu, 15 Oct 2026 22:47:46 +0000
-Message-ID: <574582.merged.1792104466@nixpkgs.nixlore.dev>
-In-Reply-To: <574582@nixpkgs.nixlore.dev>
-References: <574582@nixpkgs.nixlore.dev>
+Message-ID: <574597.c6203874334@nixpkgs.nixlore.dev>
+In-Reply-To: <574597@nixpkgs.nixlore.dev>
+References: <574597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574582
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574597#issuecomment-6203874334
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 9af65d08b1f05bcec392065d59a34cc65eb06b6b.
+Tests added.
