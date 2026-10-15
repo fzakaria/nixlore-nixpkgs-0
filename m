@@ -1,27 +1,30 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openlogi: 0.6.25 -> 0.8.14
-Date: Thu, 15 Oct 2026 16:34:20 +0000
-Message-ID: <573733.rc4285656997@nixpkgs.nixlore.dev>
-In-Reply-To: <573733.rc4271914146@nixpkgs.nixlore.dev>
-References: <573733@nixpkgs.nixlore.dev> <573733.rc4271914146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geobug: 0.9.1 -> 0.9.2
+Date: Thu, 15 Oct 2026 16:54:44 +0000
+Message-ID: <573619.c6197536296@nixpkgs.nixlore.dev>
+In-Reply-To: <573619@nixpkgs.nixlore.dev>
+References: <573619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573733#discussion_r4285656997
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573619#issuecomment-6197536296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openlogi/package.nix b/pkgs/by-name/op/openlogi/package.nix
-> @@ -11,60 +12,60 @@
-> [...]
-> -    # EPERM before the binary runs. Strip it — tests don't need the bundle.
-> +    # Drop the dev-only macOS cargo runner; it re-bundles test binaries and fails in the sandbox.
->      substituteInPlace .cargo/config.toml \
-> -      --replace-fail 'runner = "scripts/cargo-run-macos.sh"' ""
-> +      --replace-fail 'runner = ".cargo/run-macos.sh"' ""
-> +  ''
-> +  # cargo-bundle 0.12 rejects the flat osx_* keys. Drop on the next bump
-> +  # (removed upstream in AprilNEA/OpenLogi@b98fa46).
+@Luflosi wants to merge this PR.
 
-http://github.com/AprilNEA/OpenLogi/releases/tag/v0.8.14 is released, which, I believe, included this fix. I think it's better to bump the package to 0.8.14 directly
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Luflosi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Luflosi is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
