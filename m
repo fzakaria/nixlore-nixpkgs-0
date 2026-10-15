@@ -1,15 +1,50 @@
-From: "asmundo" <asmundo@users.noreply.github.com>
+From: "josecg23" <josecg23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.sdk_11_0: 11.0.100-rc.1.26425.128 -> 11.0.100-rc.2.26504.105
-Date: Thu, 15 Oct 2026 07:54:35 +0000
-Message-ID: <574290.closed.1792050875@nixpkgs.nixlore.dev>
-In-Reply-To: <574290@nixpkgs.nixlore.dev>
-References: <574290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librevna: fix FileChooser error
+Date: Thu, 15 Oct 2026 07:54:47 +0000
+Message-ID: <574337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574290
-X-GitHub-Login: asmundo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574337
+X-GitHub-Login: josecg23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Add a patch for fixing the following error while running LibreVNA-GUI and trying to save/load a calibration:
+``(LibreVNA-GUI:27685): GLib-GIO-ERROR **: 15:19:02.734: Settings schema 'org.gtk.Settings.FileChooser' is not installed``
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574337
+base-commit: 85fff3c6012c7552855854aa77c78c12a7277575
