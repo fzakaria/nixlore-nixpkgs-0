@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lixPackageSets.lix_2_95.lix: drop unsupported option mimalloc
-Date: Thu, 15 Oct 2026 18:39:12 +0000
-Message-ID: <573942.rc4286883733@nixpkgs.nixlore.dev>
-In-Reply-To: <573942.rc4284418373@nixpkgs.nixlore.dev>
-References: <573942@nixpkgs.nixlore.dev> <573942.rc4284418373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: 1.63.0 -> 1.64.1
+Date: Thu, 15 Oct 2026 18:43:07 +0000
+Message-ID: <573911.c6199632819@nixpkgs.nixlore.dev>
+In-Reply-To: <573911@nixpkgs.nixlore.dev>
+References: <573911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573942#discussion_r4286883733
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573911#issuecomment-6199632819
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-
-We always wait a bit of time and bump it some weeks after.
+I let a nixpkgs-review run locally for a while and it looked pretty good, but I canceled it after close to 2 hours.
