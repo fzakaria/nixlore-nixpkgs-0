@@ -1,63 +1,72 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/42] kmodigest: init at 0.1.0
-Date: Thu, 15 Oct 2026 11:29:45 +0000
-Message-ID: <574418.patch.50935bcfd810@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/42] linux: generate deterministic module signatures and certificates
+Date: Thu, 15 Oct 2026 11:29:46 +0000
+Message-ID: <574418.patch.c736bb8bdbad@nixpkgs.nixlore.dev>
 In-Reply-To: <574418@nixpkgs.nixlore.dev>
 References: <574418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574418/commits/50935bcfd810bed9cb28145d9eb96fb6df113984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574418/commits/c736bb8bdbadbff46b308d7c755a7b7bcda04900
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/km/kmodigest/package.nix | 38 +++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/km/kmodigest/package.nix
+ pkgs/os-specific/linux/kernel/build.nix         | 8 ++++++++
+ pkgs/os-specific/linux/kernel/common-config.nix | 4 +++-
+ pkgs/os-specific/linux/kernel/common-flags.nix  | 7 +++++++
+ 3 files changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/km/kmodigest/package.nix b/pkgs/by-name/km/kmodigest/package.nix
-new file mode 100644
-index 000000000000..9b087428ae8d
---- /dev/null
-+++ b/pkgs/by-name/km/kmodigest/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
+diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
+index 5cc6c7a9a2d7..a7b00d8d307e 100644
+--- a/pkgs/os-specific/linux/kernel/build.nix
++++ b/pkgs/os-specific/linux/kernel/build.nix
+@@ -551,6 +551,14 @@ lib.makeOverridable (
+ 
+       # Delete empty directories
+       find -empty -type d -delete
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "kmodigest";
-+  version = "0.1.0";
++      if [[ -v modules ]]; then
++        # Replace the individual kmodigest single‐module certificates (see
++        # `common-flags.nix`) with a concatenated `modules.cer`.
++        cd -- "$modules/lib/modules/${modDirVersion}"
++        sed 's/$/\.cer/' modules.order | xargs -d'\n' cat > modules.cer
++        sed 's/$/\.cer/' modules.order | xargs -d'\n' rm
++      fi
+     '';
+ 
+     stripDebugList = [
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 02d28d4d69b4..49a2f5abd1cd 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -857,7 +857,9 @@ let
+       HW_RANDOM = yes;
+ 
+       MODULE_SIG = yes;
+-      MODULE_SIG_ALL = no;
++      # We use kmodigest to produce a deterministic single‐module
++      # certificate for each module. This prevents the kernel from
++      # generating its own ephemeral module signing key at build time.
+       MODULE_SIG_KEY = freeform "";
+ 
+       # Support ECDSA and ML‐DSA module signatures.
+diff --git a/pkgs/os-specific/linux/kernel/common-flags.nix b/pkgs/os-specific/linux/kernel/common-flags.nix
+index 7e5b72d490d0..a6601ff5463b 100644
+--- a/pkgs/os-specific/linux/kernel/common-flags.nix
++++ b/pkgs/os-specific/linux/kernel/common-flags.nix
+@@ -24,6 +24,13 @@
+   "HOSTLD=${lib.getExe' buildPackages.stdenv.cc.bintools "${buildPackages.stdenv.cc.targetPrefix}ld"}"
+   "ARCH=${stdenv.hostPlatform.linuxArch}"
+   "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
 +
-+  src = fetchFromGitHub {
-+    owner = "emilazy";
-+    repo = "boot-security-tools";
-+    tag = "kmodigest/v${finalAttrs.version}";
-+    hash = "sha256-DXgDf6GHEz6N3YWwsBIQOZm7m5OCoJMeK+357zcU5tc=";
-+  };
-+
-+  cargoHash = "sha256-tTsPubllIqtCoVGk81ZK34NkuqElm6OQjwWp4xdt/Ek=";
-+
-+  buildAndTestSubdir = "kmodigest";
-+
-+  useNextest = true;
-+
-+  cargoTestFlags = [ "--max-fail=all" ];
-+
-+  strictDeps = true;
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Tool to produce deterministic Linux kernel module signatures and certificates";
-+    homepage = "https://github.com/emilazy/boot-security-tools/tree/main/kmodigest";
-+    license = lib.licenses.blueOak100;
-+    sourceProvenance = [ lib.sourceTypes.fromSource ];
-+    teams = [ lib.teams.boot-security ];
-+    mainProgram = "kmodigest";
-+  };
-+})
++  # Override the kernel module signing rule to use kmodigest instead.
++  # This works for both in‐tree and external modules. Because not every
++  # external module package has structured attributes enabled yet, we
++  # need to use the Kbuild `$(space)` variable to keep this from
++  # splitting into multiple arguments.
++  "cmd_sign=${lib.getExe buildPackages.kmodigest}$(space)$@"
+ ]
+ # Add the built in headers the kernel needs
+ ++ lib.optionals (stdenv.cc.isClang) (
