@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailpit: 1.31.4 -> 1.31.6
-Date: Thu, 15 Oct 2026 22:03:06 +0000
-Message-ID: <574630.patch.67dbe218f2a4@nixpkgs.nixlore.dev>
-In-Reply-To: <574630@nixpkgs.nixlore.dev>
-References: <574630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-sage: init at 1.3.0
+Date: Thu, 15 Oct 2026 22:06:31 +0000
+Message-ID: <574620.c6203261478@nixpkgs.nixlore.dev>
+In-Reply-To: <574620@nixpkgs.nixlore.dev>
+References: <574620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574630/commits/67dbe218f2a4d48c9463d3354e72c809fb04d86c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574620#issuecomment-6203261478
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
-index 88b5c3e011f5..9fe5294c2e58 100644
---- a/pkgs/by-name/ma/mailpit/source.nix
-+++ b/pkgs/by-name/ma/mailpit/source.nix
-@@ -1,6 +1,6 @@
- {
--  version = "1.31.4";
--  hash = "sha256-39zLKLLLa/PvVth3QyxylZd3ZLiuzk/QWLDi2NMD1G8=";
--  npmDepsHash = "sha256-2DyhtKKGLx+6BQI7XpPhWibipdaK4izV3oOgIKZiMTc=";
--  vendorHash = "sha256-6XbYOO/W0ytuDtOxxQpi/mosvjDSmdErAPZVZFwio1o=";
-+  version = "1.31.6";
-+  hash = "sha256-kk5OGfOP259BGkhrin9oQDkDBrb/6h2aGSNpLWfoIVQ=";
-+  npmDepsHash = "sha256-dwsxvCpRM04lY5PK0kWHkRE9JtLHcqYuES504e4wV4U=";
-+  vendorHash = "sha256-Blim2ekjovEQXdiRBOavTWGo5TVzokvrQMQS5Y9fyFU=";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574620`
+Commit: `a5bef0cac272204aa5839d5aae1658404fe67c96`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- zsh-sage
