@@ -1,47 +1,65 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Mio" <mio@mio19.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-sage: init at 1.3.0
-Date: Thu, 15 Oct 2026 21:34:07 +0000
-Message-ID: <574620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-sage: init at 1.3.0
+Date: Thu, 15 Oct 2026 21:34:08 +0000
+Message-ID: <574620.patch.a5bef0cac272@nixpkgs.nixlore.dev>
+In-Reply-To: <574620@nixpkgs.nixlore.dev>
+References: <574620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574620/commits/a5bef0cac272204aa5839d5aae1658404fe67c96
 X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574620
-base-commit: 62794d0e6b1d289e3cae6aa945510f0414cd497e
+ pkgs/by-name/zs/zsh-sage/package.nix | 40 ++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/zs/zsh-sage/package.nix
+
+diff --git a/pkgs/by-name/zs/zsh-sage/package.nix b/pkgs/by-name/zs/zsh-sage/package.nix
+new file mode 100644
+index 000000000000..e82c6e76281d
+--- /dev/null
++++ b/pkgs/by-name/zs/zsh-sage/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "zsh-sage";
++  version = "1.3.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "UtsavMandal2022";
++    repo = "zsh-sage";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-mh3p7dUaR5iiy/xAf1zUFs1V12dBvLfV3xp4aB2TkYU=";
++  };
++
++  strictDeps = true;
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/zsh-sage
++    cp -r * $out/share/zsh-sage/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Intelligent zsh autosuggestions with multi-signal ranking and confidence-colored ghost text";
++    homepage = "https://github.com/UtsavMandal2022/zsh-sage";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = [ lib.maintainers.mio ];
++  };
++})
