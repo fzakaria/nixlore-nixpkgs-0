@@ -1,54 +1,57 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: M17n-lib: uninitialized stack read in iso-2022 compound text utf-8 decoding
-Date: Thu, 15 Oct 2026 07:02:40 +0000
-Message-ID: <574308@nixpkgs.nixlore.dev>
+Subject: MultiTail: Shell injection in execute-on-match command handling
+Date: Thu, 15 Oct 2026 07:02:42 +0000
+Message-ID: <574309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574309
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3039)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3040)
 
-## [CVE-2026-109854](https://tracker.security.nixos.org/suggestions/by-id/52983) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-109854))
+## [CVE-2026-55601](https://tracker.security.nixos.org/suggestions/by-id/52989) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-55601))
 
-**2.5 LOW** | CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N
+**7.3 HIGH** | CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): None (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): Low (L)
+- Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**M17n-lib: uninitialized stack read in iso-2022 compound text utf-8 decoding**
-A flaw was found in m17n-lib. An attacker who supplies crafted input to an application processing ISO-2022 encoded text can cause the library to read uninitialized memory from the stack. If the application exposes or returns the decoded output, this flaw can result in unexpected behavior and limited information disclosure.
+**MultiTail: Shell injection in execute-on-match command handling**
+MultiTail is a utility for monitoring multiple log files in one terminal. In version 7.1.5 and earlier, the -ex and -eX execute-on-match feature appended attacker-controlled matched input to a configured command inside double quotes, then check_filter_exec() in mt.c passed the constructed command through execute_program() in exec.c to sh -c. Partial escaping left shell metacharacters such as command substitution active, allowing an attacker who could influence monitored input to execute commands as the user running MultiTail. No fixed release is available as of this review.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-109854 (`vdb-entry`, `x_refsource_REDHAT`)
-- [RHBZ#2550285](https://bugzilla.redhat.com/show_bug.cgi?id=2550285) (`issue-tracking`, `x_refsource_REDHAT`)
-- https://cgit.git.savannah.nongnu.org/cgit/m17n/m17n-lib.git/commit/?id=f3b85087f90189f91c04ba1b62c5f0b879ff2b20
-- https://lists.gnu.org/archive/html/m17n-list/2026-10/msg00001.html
+- [https://github.com/folkertvanheusden/multitail/security/advisories/GHSA-54vm-wwx8-856h](https://github.com/folkertvanheusden/multitail/security/advisories/GHSA-54vm-wwx8-856h) (`exploit`, `x_refsource_CONFIRM`)
+- [https://github.com/folkertvanheusden/multitail/issues/56](https://github.com/folkertvanheusden/multitail/issues/56) (`x_refsource_MISC`)
+- [https://github.com/folkertvanheusden/multitail/commit/84f304e140261034e33796bab81e9bf4f09d153c](https://github.com/folkertvanheusden/multitail/commit/84f304e140261034e33796bab81e9bf4f09d153c) (`x_refsource_MISC`)
 
 ## Affected packages
 
-- `m17n_lib` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+m17n_lib+in%3Atitle+-%3E+in%3Atitle))
-  - 1.8.6@master
-  - 1.8.6@release-25.11
-  - 1.8.6@release-26.05
+- `multitail` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+multitail+in%3Atitle+-%3E+in%3Atitle))
+  - 7.1.5@master
+  - 7.1.5@release-25.11
+  - 7.1.5@release-26.05
+
+## Affected package maintainers
+
+@matthiasbeyer
 
 # Next steps
 
@@ -56,4 +59,4 @@ A flaw was found in m17n-lib. An attacker who supplies crafted input to an appli
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/574308
+GitHub: https://github.com/NixOS/nixpkgs/issues/574309
