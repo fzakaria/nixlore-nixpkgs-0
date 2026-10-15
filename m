@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.checkdmarc: 6.0.3 -> 6.0.4
-Date: Thu, 15 Oct 2026 08:09:42 +0000
-Message-ID: <574347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.checkdmarc: 6.0.3 -> 6.0.4
+Date: Thu, 15 Oct 2026 08:09:43 +0000
+Message-ID: <574347.patch.efd9a3c58ab2@nixpkgs.nixlore.dev>
+In-Reply-To: <574347@nixpkgs.nixlore.dev>
+References: <574347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574347/commits/efd9a3c58ab26af62dcfb61211d25925ba9fb76b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/domainaware/checkdmarc/compare/6.0.3...6.0.4
 
 Changelog: https://github.com/domainaware/checkdmarc/blob/6.0.4/CHANGELOG.md
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574347
-base-commit: e103e2e5432c6647558fafa86a7bb901446e2700
+ pkgs/development/python-modules/checkdmarc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/checkdmarc/default.nix b/pkgs/development/python-modules/checkdmarc/default.nix
+index 3549016ba893..524f926c6efa 100644
+--- a/pkgs/development/python-modules/checkdmarc/default.nix
++++ b/pkgs/development/python-modules/checkdmarc/default.nix
+@@ -23,14 +23,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "checkdmarc";
+-  version = "6.0.3";
++  version = "6.0.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "domainaware";
+     repo = "checkdmarc";
+     tag = finalAttrs.version;
+-    hash = "sha256-K+0dgpJRtfsrXdyjL84TOv/Bju0nXK4jenAdbjx9D8s=";
++    hash = "sha256-14+B2LgOmAlkHG/Ioxyh/CibuYPomc5GuB0TBqi6emI=";
+   };
+ 
+   pythonRelaxDeps = [
