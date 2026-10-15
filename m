@@ -1,28 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages.nvcomp: 5.3.0 -> 6.0.0, add gpuCheck
-Date: Thu, 15 Oct 2026 06:28:46 +0000
-Message-ID: <574138.c6185972615@nixpkgs.nixlore.dev>
-In-Reply-To: <574138@nixpkgs.nixlore.dev>
-References: <574138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] brave: 1.97.56 -> 1.97.57
+Date: Thu, 15 Oct 2026 06:32:18 +0000
+Message-ID: <574231.merged.1792045938@nixpkgs.nixlore.dev>
+In-Reply-To: <574231@nixpkgs.nixlore.dev>
+References: <574231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574138#issuecomment-6185972615
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574231
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574138 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --additional-package cudaPackages.nvcomp.gpuCheck`
-Commit: `de02de0054a51a805943dceb19f8e1d8ef2e99f2`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- cudaPackages.nvcomp
-- cudaPackages.nvcomp.gpuCheck
+Merged into release-26.05 as f71d5cc4bdb4527b5e97eea7c68abd38f0e50fc8.
