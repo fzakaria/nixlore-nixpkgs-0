@@ -1,17 +1,21 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: 5.8.8 -> 5.8.9
-Date: Thu, 15 Oct 2026 08:11:36 +0000
-Message-ID: <574021.r5530047344@nixpkgs.nixlore.dev>
-In-Reply-To: <574021@nixpkgs.nixlore.dev>
-References: <574021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] factor-lang: 0.101 -> 0.102; Switch to pcre2; mark old versions for removal
+Date: Thu, 15 Oct 2026 08:35:21 +0000
+Message-ID: <573955.rc4280797671@nixpkgs.nixlore.dev>
+In-Reply-To: <573955.patch.275edd7c71a6@nixpkgs.nixlore.dev>
+References: <573955@nixpkgs.nixlore.dev> <573955.patch.275edd7c71a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574021#pullrequestreview-5530047344
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573955#discussion_r4280797671
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/factor-lang/wrapper.nix b/pkgs/development/compilers/factor-lang/wrapper.nix
+> @@ -63,17 +65,29 @@ let
+>      ++ extraLibs
+>      ++ binPackages
+>      ++ (lib.flatten (map (v: v.extraLibs or [ ]) extraVocabs))
 
-Reviewed-by: britter <britter@users.noreply.github.com>
+aside: `builtins.concatMap`?
