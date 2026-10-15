@@ -1,26 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
-Date: Thu, 15 Oct 2026 03:16:14 +0000
-Message-ID: <534821.r5527618833@nixpkgs.nixlore.dev>
-In-Reply-To: <534821@nixpkgs.nixlore.dev>
-References: <534821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dpdk: 25.07 -> 26.03
+Date: Thu, 15 Oct 2026 11:19:37 +0000
+Message-ID: <534604.c6190824279@nixpkgs.nixlore.dev>
+In-Reply-To: <534604@nixpkgs.nixlore.dev>
+References: <534604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#pullrequestreview-5527618833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534604#issuecomment-6190824279
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Successfully created backport PR for `release-26.05`:
+- #574413
