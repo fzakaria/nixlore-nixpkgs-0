@@ -1,49 +1,53 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnat-bootstrap: revert patchelf version temporarily
-Date: Thu, 15 Oct 2026 06:14:40 +0000
-Message-ID: <574271.patch.6cd13711c3e5@nixpkgs.nixlore.dev>
-In-Reply-To: <574271@nixpkgs.nixlore.dev>
-References: <574271@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/6]_cosh:_0.4.0_=E2=86=92_0.4.1;_vimPlugins.cosh:_init_?= =?utf-8?q?at_0.4.1?=
+Date: Thu, 15 Oct 2026 06:16:01 +0000
+Message-ID: <574272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574271/commits/6cd13711c3e572c983ea6f908d61810acd00f3d9
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574272
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/348675339/step/4/log/tail
----
- .../development/compilers/gnat-bootstrap/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Just found `/usr/bin/ssh-*` paths in the lib code.
 
-diff --git a/pkgs/development/compilers/gnat-bootstrap/default.nix b/pkgs/development/compilers/gnat-bootstrap/default.nix
-index 1a710e765b2e..f776ef6ef102 100644
---- a/pkgs/development/compilers/gnat-bootstrap/default.nix
-+++ b/pkgs/development/compilers/gnat-bootstrap/default.nix
-@@ -2,6 +2,8 @@
-   stdenv,
-   lib,
-   autoPatchelfHook,
-+  patchelf,
-+  fetchurl,
-   fetchzip,
-   xz,
-   ncurses5,
-@@ -141,6 +143,16 @@ stdenv.mkDerivation (
-       zlib
-     ]
-     ++ lib.optionals stdenv.buildPlatform.isLinux [
-+      #FIXME: avoid pulling explicit patchelf after resolving https://github.com/NixOS/patchelf/pull/672
-+      (patchelf.overrideAttrs (
-+        finalAttrs: previousAttrs: {
-+          version = "0.15.2";
-+          src = fetchurl {
-+            url = "https://github.com/NixOS/patchelf/releases/download/${finalAttrs.version}/patchelf-${finalAttrs.version}.tar.bz2";
-+            hash = "sha256-F3RfVkFZyOIo/EEtplogSLhGxLa0Igt3y/IkFuAvLXw=";
-+          };
-+        }
-+      ))
-       autoPatchelfHook
-       glibc
-     ]
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574272
+base-commit: 09063bd1f2b36fd9fd793c36dfade7bd40a93dfc
