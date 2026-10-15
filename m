@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librevna: fix FileChooser error
-Date: Thu, 15 Oct 2026 07:59:49 +0000
-Message-ID: <574337.closed.1792051189@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2026 07:59:51 +0000
+Message-ID: <574337.reopened.1792051191@nixpkgs.nixlore.dev>
 In-Reply-To: <574337@nixpkgs.nixlore.dev>
 References: <574337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
