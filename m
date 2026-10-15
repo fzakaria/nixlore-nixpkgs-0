@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-gnupg: 0.5.6 -> 0.5.7
-Date: Thu, 15 Oct 2026 11:55:11 +0000
-Message-ID: <574137.merged.1792065311@nixpkgs.nixlore.dev>
-In-Reply-To: <574137@nixpkgs.nixlore.dev>
-References: <574137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.licenses.helpers: handle string and list licenses correctly
+Date: Thu, 15 Oct 2026 11:56:09 +0000
+Message-ID: <574361.rc4282638368@nixpkgs.nixlore.dev>
+In-Reply-To: <574361.patch.aafc4bd3b487@nixpkgs.nixlore.dev>
+References: <574361@nixpkgs.nixlore.dev> <574361.patch.aafc4bd3b487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574137
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574361#discussion_r4282638368
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90982cb874c2e1f3084d95a66518f84ee8b20a79.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -95,20 +95,7 @@ let
+> [...]
+> -      if isList attrs.meta.license then
+> -        any (l: elem l list) attrs.meta.license
+> -      else if attrs.meta.license ? "licenseType" then
+> -        containsListLicenses attrs.meta.license
+> -      else
+> -        elem attrs.meta.license list
+> -    );
+> +    list: attrs: attrs ? meta.license && containsLicenses list attrs.meta.license;
+
+Nit - we should partially apply `containsLicenses list` in a let variable, for the case of a nonempty allowlist / blocklist.
