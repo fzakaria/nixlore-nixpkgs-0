@@ -1,44 +1,33 @@
 From: "Steve Purcell" <steve@sanityinc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lstk: 1.4.0 -> 1.4.1
-Date: Thu, 15 Oct 2026 13:59:19 +0000
-Message-ID: <574469.patch.54630604e68a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lstk: set release version flag when building binary
+Date: Thu, 15 Oct 2026 13:59:20 +0000
+Message-ID: <574469.patch.33261f7bee08@nixpkgs.nixlore.dev>
 In-Reply-To: <574469@nixpkgs.nixlore.dev>
 References: <574469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574469/commits/54630604e68a97bc8297492dbaad2443ec2fdfd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574469/commits/33261f7bee0828b789074d10583a2e46fdd0f9f0
 X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ls/lstk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ls/lstk/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/ls/lstk/package.nix b/pkgs/by-name/ls/lstk/package.nix
-index 332bd85a9762..d52ef067de85 100644
+index d52ef067de85..025a84eb19fe 100644
 --- a/pkgs/by-name/ls/lstk/package.nix
 +++ b/pkgs/by-name/ls/lstk/package.nix
-@@ -7,7 +7,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "lstk";
--  version = "1.4.0";
-+  version = "1.4.1";
+@@ -24,6 +24,10 @@ buildGoModule (finalAttrs: {
  
-   __structuredAttrs = true;
+   __darwinAllowLocalNetworking = true;
  
-@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
-     owner = "localstack";
-     repo = "lstk";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-kSGK45O0ktPuJgDvQTIo4H7R9zw63y2JTyQqtzcdpvs=";
-+    sha256 = "sha256-VmfqtkTQQpONPz7ls3vUuu0pEUsRVqBHlBmPudxAuIY=";
-   };
++  ldflags = [
++    "-X github.com/localstack/lstk/internal/version.version=${finalAttrs.version}"
++  ];
++
+   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
  
--  vendorHash = "sha256-Jdgip/Ltr/stDFlcaCZ7hoBrVZCc/NkN6EgXUSW7Pwk=";
-+  vendorHash = "sha256-5pN2n3gwO7NrREs8fccyAFZS3ZPF+mFR11IB9My3+zs=";
- 
-   excludedPackages = "test/integration";
- 
+   passthru.updateScript = nix-update-script { };
