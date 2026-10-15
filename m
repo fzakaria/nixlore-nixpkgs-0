@@ -1,50 +1,53 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "codingcoffee" <codingcoffee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.concurrent-log-handler: 0.9.29 -> 0.9.30
-Date: Thu, 15 Oct 2026 16:50:16 +0000
-Message-ID: <574120.c6197446232@nixpkgs.nixlore.dev>
-In-Reply-To: <574120@nixpkgs.nixlore.dev>
-References: <574120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] handy: 0.9.6 -> 0.9.8
+Date: Thu, 15 Oct 2026 16:55:44 +0000
+Message-ID: <574526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574120#issuecomment-6197446232
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574526
+X-GitHub-Login: codingcoffee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The `frontendDeps` hashes for `aarch64-darwin` is still `lib.fakeHash` because I don't have access to the platform. @philocalyst, could you push the correct hash.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Changelog: 
+- 0.9.7 -> https://github.com/cjpais/Handy/releases/tag/v0.9.7
+- 0.9.8 -> https://github.com/cjpais/Handy/releases/tag/v0.9.8
 
-Command: `nixpkgs-review pr 574120`
-Commit: [`4718725655a90a20be9c67af8bb7cf68e3a240f7`](https://github.com/NixOS/nixpkgs/commit/4718725655a90a20be9c67af8bb7cf68e3a240f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4718725655a90a20be9c67af8bb7cf68e3a240f7..pull/574120/head))
-Merge: [`c1e4458f3919831c80b7c7c8d5706c96ba95d09d`](https://github.com/NixOS/nixpkgs/commit/c1e4458f3919831c80b7c7c8d5706c96ba95d09d)
+## Things done
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38730450608/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.concurrent-log-handler
-- python314Packages.concurrent-log-handler
-- paperless-ngx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python314Packages.concurrent-log-handler
-- python313Packages.concurrent-log-handler
-- paperless-ngx
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- paperless-ngx
-- python313Packages.concurrent-log-handler
-- python314Packages.concurrent-log-handler
+GitHub: https://github.com/NixOS/nixpkgs/pull/574526
+base-commit: d1c92bb2246856948aab01e376e3a928b4a53bcb
