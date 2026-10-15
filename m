@@ -1,15 +1,27 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] urna: init at 0.5.6
-Date: Thu, 15 Oct 2026 19:29:49 +0000
-Message-ID: <574086.closed.1792092589@nixpkgs.nixlore.dev>
-In-Reply-To: <574086@nixpkgs.nixlore.dev>
-References: <574086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar-app-font: 3.0.5 -> 3.0.7
+Date: Thu, 15 Oct 2026 19:39:15 +0000
+Message-ID: <574113.c6200727037@nixpkgs.nixlore.dev>
+In-Reply-To: <574113@nixpkgs.nixlore.dev>
+References: <574113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574086
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574113#issuecomment-6200727037
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574113`
+Commit: `852c8b101cc739e484c4368535230568529aed91`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sketchybar-app-font
