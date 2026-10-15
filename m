@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ssh: add `programs.ssh.hosts` to specify `Host ...` defintions
-Date: Thu, 15 Oct 2026 07:30:12 +0000
-Message-ID: <570368.merged.1792049412@nixpkgs.nixlore.dev>
-In-Reply-To: <570368@nixpkgs.nixlore.dev>
-References: <570368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: convert commandLineArgs usage from warning to throw
+Date: Thu, 15 Oct 2026 08:03:35 +0000
+Message-ID: <570229.merged.1792051415@nixpkgs.nixlore.dev>
+In-Reply-To: <570229@nixpkgs.nixlore.dev>
+References: <570229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570368
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570229
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f40c19bb9a5c21414ec8b41bb79eadc9a4bbefb0.
+Merged into master as dc789ede0d44228fdd34777968ed956cb16e6263.
