@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chainsaw: 2.16.5 -> 2.17.1
-Date: Thu, 15 Oct 2026 16:26:25 +0000
-Message-ID: <574486.r5536465192@nixpkgs.nixlore.dev>
-In-Reply-To: <574486@nixpkgs.nixlore.dev>
-References: <574486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuls: 0.41.0 -> 0.42.0
+Date: Thu, 15 Oct 2026 16:27:11 +0000
+Message-ID: <574490.r5536476893@nixpkgs.nixlore.dev>
+In-Reply-To: <574490@nixpkgs.nixlore.dev>
+References: <574490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574486#pullrequestreview-5536465192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574490#pullrequestreview-5536476893
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
