@@ -1,60 +1,57 @@
-From: "Leona Maroni" <lm@flyingcircus.io>
+From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: add option to define worker processes
-Date: Thu, 15 Oct 2026 12:53:02 +0000
-Message-ID: <574444.patch.fadcd3f7eff4@nixpkgs.nixlore.dev>
-In-Reply-To: <574444@nixpkgs.nixlore.dev>
-References: <574444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-26.05] {samply, jotdown, typical, skate, python-launcher}: adopt
+Date: Thu, 15 Oct 2026 12:53:23 +0000
+Message-ID: <574445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574444/commits/fadcd3f7eff47545826112f1dae8bf001a5dffe1
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574445
+X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2611.section.md    |  2 ++
- nixos/modules/services/web-servers/nginx/default.nix | 10 ++++++++++
- 2 files changed, 12 insertions(+)
+Manual backport of #565527 to `release-26.05` (the bot backport failed on a cherry-pick conflict in jotdown).
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index ba0ca252488e..c1f25bf68ce1 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -344,6 +344,8 @@
- 
- - `services.sickbeard` has been removed because all remaining compatible forks were removed from Nixpkgs due to security concerns. See [#560697](https://github.com/NixOS/nixpkgs/issues/560697) for details.
- 
-+- `services.nginx` has a new option to set the number of worker processes to launch. It's set by default to `auto` instead of the previous default `1`.
-+
- - `services.komodo-periphery` has been updated to support version 2.0.0. Some options have been renamed to match the new configuration structure; compatibility aliases are provided for the renamed options. The `passkeys` and `outbound.onboardingKey` options have been removed; use `passkeyFiles`, `auth.privateKey`/`auth.corePublicKeys`, or `outbound.onboardingKeyFile` instead. New outbound mode configuration is available under `outbound.*`.
- 
- - `services.pdfding` has been updated to support pdfding version 1.14.0. The automated backup functionality `services.pdfding.backup` option has been removed.
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 7a0773e38514..8f3c33cbcd08 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -195,6 +195,8 @@ let
-         error_log ${cfg.logError};
-         daemon off;
- 
-+        worker_processes ${cfg.workerProcesses};
-+
-         # load_module is a main-context directive that must precede events{}/http{}.
-         ${optionalString (
-           (cfg.package.dynamicModules or [ ]) != [ ]
-@@ -720,6 +722,14 @@ in
-         '';
-       };
- 
-+      workerProcesses = mkOption {
-+        type = types.either types.ints.positive (types.enum [ "auto" ]);
-+        default = "auto";
-+        description = ''
-+          Defines the number of worker processes.
-+        '';
-+      };
-+
-       defaultListen = mkOption {
-         type =
-           with types;
+Also includes 957cb8c0e608 from #517353 ("jotdown: add cli feature"): on `release-26.05` jotdown builds without the `cli` feature, so `$out` is empty and there is no `jotdown` binary. With it the adopt commits cherry-pick cleanly.
+
+## AI disclosure
+
+The backport was prepared with Claude Code (Claude Opus 5.5): it cherry-picked the commits, found the missing jotdown binary while building, and drafted this description. I reviewed the result before submitting.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+`nix-build -A samply -A jotdown -A typical -A skate -A python-launcher` succeeded on x86_64-linux and `--version` was run on all five binaries.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574445
+base-commit: b3b23200b0c2b84eb5e2eadd586c0a2989e1ad07
