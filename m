@@ -1,13 +1,13 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werf-bin: init at 3.11.0
-Date: Thu, 15 Oct 2026 22:22:31 +0000
-Message-ID: <573842.c6203496870@nixpkgs.nixlore.dev>
-In-Reply-To: <573842@nixpkgs.nixlore.dev>
-References: <573842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nzbhydra2: 8.9.0 -> 9.1.1
+Date: Thu, 15 Oct 2026 22:58:21 +0000
+Message-ID: <574030.c6204020647@nixpkgs.nixlore.dev>
+In-Reply-To: <574030@nixpkgs.nixlore.dev>
+References: <574030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573842#issuecomment-6203496870
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574030#issuecomment-6204020647
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 573842`
-Commit: `a49eb194cf12371ac8afb7dc823d782e607f042c`
+Command: `nixpkgs-review pr 574030 --package nzbhydra2 --package nixosTests.nzbhydra2`
+Commit: `21bd337a4baf34b957c163444f07515758a2af62`
 
 ---
 ### `x86_64-linux`
 
+  ✅ 1 test built:
+
+- nixosTests.nzbhydra2
+
   ✅ 1 package built:
 
-- werf-bin
+- nzbhydra2
