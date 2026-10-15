@@ -1,15 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
-Date: Thu, 15 Oct 2026 12:12:55 +0000
-Message-ID: <563157.c6191762659@nixpkgs.nixlore.dev>
-In-Reply-To: <563157@nixpkgs.nixlore.dev>
-References: <563157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/OWNERS: request docs team for doc/ changes
+Date: Thu, 15 Oct 2026 12:37:16 +0000
+Message-ID: <563270.c6192208648@nixpkgs.nixlore.dev>
+In-Reply-To: <563270@nixpkgs.nixlore.dev>
+References: <563270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-6191762659
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563270#issuecomment-6192208648
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-7.14 picked up this composable kernels change https://github.com/ROCm/rocm-libraries/pull/5945 that reorganizes directories and make targets breaking the current sub build logic in nixpkgs.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2026-10-14-documentation-team-meeting-notes/80573/1
