@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poethepoet: 0.48.0 -> 0.49.0
-Date: Thu, 15 Oct 2026 06:20:08 +0000
-Message-ID: <574274.patch.c2e58099f8ce@nixpkgs.nixlore.dev>
-In-Reply-To: <574274@nixpkgs.nixlore.dev>
-References: <574274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.scikit-learn: 1.9.0 -> 1.9.1
+Date: Thu, 15 Oct 2026 06:21:25 +0000
+Message-ID: <574275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574274/commits/c2e58099f8ceb934e30d2914a42508135d577a9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574275
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/poethepoet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://scikit-learn.org/stable/whats_new/v1.9.html#version-1-9-1
 
-diff --git a/pkgs/by-name/po/poethepoet/package.nix b/pkgs/by-name/po/poethepoet/package.nix
-index 878dbcee059e..6df05a751df5 100644
---- a/pkgs/by-name/po/poethepoet/package.nix
-+++ b/pkgs/by-name/po/poethepoet/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "poethepoet";
--  version = "0.48.0";
-+  version = "0.49.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nat-n";
-     repo = "poethepoet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vxbdNzjPp7Jhfd2XDfjMYQ8iDiaIn6DfL/mCOLdjRtA=";
-+    hash = "sha256-aUNBTeOKvYTvcjX1/85r+SDlK8bhznIGgaqRpGobQUc=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574275
+base-commit: a6bddcd3a9b9e9962ddacfaa9cc9b603e4b2abc9
