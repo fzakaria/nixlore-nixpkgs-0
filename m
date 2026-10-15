@@ -1,53 +1,54 @@
-From: "justanoobcoder" <justanoobcoder@users.noreply.github.com>
+From: "Nguyen Hong Hiep" <syaorancode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5-lotus: 5.0.2 -> 5.0.3
-Date: Thu, 15 Oct 2026 04:25:28 +0000
-Message-ID: <574240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx5-lotus: 5.0.2 -> 5.0.3
+Date: Thu, 15 Oct 2026 04:25:29 +0000
+Message-ID: <574240.patch.b7b3876ced48@nixpkgs.nixlore.dev>
+In-Reply-To: <574240@nixpkgs.nixlore.dev>
+References: <574240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574240/commits/b7b3876ced487f02a5fef8edf815ea433d9e7dcc
 X-GitHub-Login: justanoobcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- Update hash
-- Add `libevdev` dependency
-
-Changelogs: https://github.com/LotusInputMethod/fcitx5-lotus/compare/v5.0.2...v5.0.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574240
-base-commit: 2ebb5e07650b0d0cc7bcbe22f4fc4b561572b87f
+ pkgs/by-name/fc/fcitx5-lotus/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fc/fcitx5-lotus/package.nix b/pkgs/by-name/fc/fcitx5-lotus/package.nix
+index 0cb98ab9165b..1f627aadd7c9 100644
+--- a/pkgs/by-name/fc/fcitx5-lotus/package.nix
++++ b/pkgs/by-name/fc/fcitx5-lotus/package.nix
+@@ -8,6 +8,7 @@
+   gettext,
+   hicolor-icon-theme,
+   kdePackages,
++  libevdev,
+   libinput,
+   nix-update-script,
+   pkg-config,
+@@ -27,13 +28,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fcitx5-lotus";
+-  version = "5.0.2";
++  version = "5.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "LotusInputMethod";
+     repo = "fcitx5-lotus";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zhlo+MEKkgCPAmaM70R9n1I6z8CK53AIA8ecQb7wuRo=";
++    hash = "sha256-XTyXzO0rF0zkW9li0sFBSAf+qakU9uFxl1CrQVlbMms=";
+   };
+ 
+   passthru = {
+@@ -53,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     acl
+     fcitx5
+     kdePackages.extra-cmake-modules
++    libevdev
+     libinput
+     pythonEnv
+     qt6.qtbase
