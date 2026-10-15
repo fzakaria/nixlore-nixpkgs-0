@@ -1,19 +1,19 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-pup: 1.26.0 -> 1.27.1
-Date: Thu, 15 Oct 2026 06:58:11 +0000
-Message-ID: <574251.r5529302126@nixpkgs.nixlore.dev>
-In-Reply-To: <574251@nixpkgs.nixlore.dev>
-References: <574251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: 26.1007.{21434,30912} -> 26.1007.71326
+Date: Thu, 15 Oct 2026 06:59:10 +0000
+Message-ID: <574177.r5529310517@nixpkgs.nixlore.dev>
+In-Reply-To: <574177@nixpkgs.nixlore.dev>
+References: <574177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574251#pullrequestreview-5529302126
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574177#pullrequestreview-5529310517
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
+LGTM, thank you!
 
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
