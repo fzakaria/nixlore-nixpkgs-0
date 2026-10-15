@@ -1,34 +1,26 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.153.0 -> 1.154.0
-Date: Thu, 15 Oct 2026 02:49:42 +0000
-Message-ID: <574223.c6183269179@nixpkgs.nixlore.dev>
-In-Reply-To: <574223@nixpkgs.nixlore.dev>
-References: <574223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shairport-sync: 5.5.2 -> 5.6, nqptp: 1.2.8 -> 1.2.9
+Date: Thu, 15 Oct 2026 02:53:03 +0000
+Message-ID: <574221.rc4278527740@nixpkgs.nixlore.dev>
+In-Reply-To: <574221.patch.fbd0c4475cd4@nixpkgs.nixlore.dev>
+References: <574221@nixpkgs.nixlore.dev> <574221.patch.fbd0c4475cd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574223#issuecomment-6183269179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574221#discussion_r4278527740
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sh/shairport-sync/package.nix b/pkgs/by-name/sh/shairport-sync/package.nix
+> @@ -88,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      openssl
+>      popt
+>      libconfig
+> +    ffmpeg
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Regular build now seems to need this.
 
-Command: `nixpkgs-review pr 574223 --additional-package victoriametrics.tests`
-Commit: `3131d5a2b09dd7ddc70299b03580e19e719f4fc4`
-
----
-### `x86_64-linux`
-
-  ✅ 3 tests built:
-
-- victoriametrics.tests.external-promscrape-config
-- victoriametrics.tests.vmalert
-- victoriametrics.tests.remote-write
-
-  ✅ 2 packages built:
-
-- victoriametrics
-- vmagent
+```
+> configure: error: FFmpeg requires libavutil -- libavutil-dev suggested
+```
