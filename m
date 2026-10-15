@@ -1,51 +1,46 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/apache-httpd: escape hostName in logging directives
-Date: Thu, 15 Oct 2026 14:11:32 +0000
-Message-ID: <574473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/apache-httpd: escape hostName in logging directives
+Date: Thu, 15 Oct 2026 14:11:33 +0000
+Message-ID: <574473.patch.a634012cc2d0@nixpkgs.nixlore.dev>
+In-Reply-To: <574473@nixpkgs.nixlore.dev>
+References: <574473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574473/commits/a634012cc2d0dd54d8432b8d0d9b352cdec6ccfa
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hostName can optionally start with https://, which would result in invalid logging file paths.
+hostName can optionally start with https://, which would result in
+invalid logging file paths.
 
 Sanitize slashes from the file path.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574473
-base-commit: 98185c8e616ac70504b7a6349a63cea6fdacf5a6
+ nixos/modules/services/web-servers/apache-httpd/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index f102db4b3c0d..69e5b27f3b29 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -248,6 +248,8 @@ let
+       </VirtualHost>
+     '';
+ 
++  escapeFileName = replaceString "/" "-";
++
+   mkVHostCommonConf =
+     hostOpts:
+     let
+@@ -281,8 +283,8 @@ let
+     in
+     ''
+       ${optionalString cfg.logPerVirtualHost ''
+-        ErrorLog ${cfg.logDir}/error-${hostOpts.hostName}.log
+-        CustomLog ${cfg.logDir}/access-${hostOpts.hostName}.log ${hostOpts.logFormat}
++        ErrorLog ${cfg.logDir}/error-${escapeFileName hostOpts.hostName}.log
++        CustomLog ${cfg.logDir}/access-${escapeFileName hostOpts.hostName}.log ${hostOpts.logFormat}
+       ''}
+ 
+       ${optionalString (hostOpts.robotsEntries != "") ''
