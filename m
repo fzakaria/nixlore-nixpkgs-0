@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] beamPackages.hex: 2.5.2 -> 2.5.3
-Date: Thu, 15 Oct 2026 03:23:23 +0000
-Message-ID: <574232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beamPackages.hex: 2.5.2 -> 2.5.3
+Date: Thu, 15 Oct 2026 03:23:24 +0000
+Message-ID: <574232.patch.311175eb3666@nixpkgs.nixlore.dev>
+In-Reply-To: <574232@nixpkgs.nixlore.dev>
+References: <574232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574232/commits/311175eb3666b519680177fd83096931860e2eae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #574226.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/hexpm/hex/compare/v2.5.2...v2.5.3
+(cherry picked from commit 6fac5f2eb10cb1e5e5979a980bbd4821f837c22c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574232
-base-commit: 26f4107e47e3ad0ffd0db220469ba83b6f6d96e8
+ pkgs/development/beam-modules/hex/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/beam-modules/hex/default.nix b/pkgs/development/beam-modules/hex/default.nix
+index 1f254864877f..1685808ee388 100644
+--- a/pkgs/development/beam-modules/hex/default.nix
++++ b/pkgs/development/beam-modules/hex/default.nix
+@@ -18,13 +18,13 @@ let
+     self:
+     stdenv.mkDerivation rec {
+       pname = "hex";
+-      version = "2.5.2";
++      version = "2.5.3";
+ 
+       src = fetchFromGitHub {
+         owner = "hexpm";
+         repo = "hex";
+         rev = "v${version}";
+-        sha256 = "sha256-7g4axCdKQw4zfezUu5XggMG+ejeV8/6/rWGzNLlCTyQ=";
++        sha256 = "sha256-ckqHN6SCFOKZd9XBxMQB/qzt0g6cCYMm1gA0LYtKsHE=";
+       };
+ 
+       setupHook = writeText "setupHook.sh" ''
