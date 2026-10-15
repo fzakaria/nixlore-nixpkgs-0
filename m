@@ -1,15 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] girara,zathuraPkgs: cleanup and modernize
-Date: Thu, 15 Oct 2026 20:30:23 +0000
-Message-ID: <568046.c6201650060@nixpkgs.nixlore.dev>
-In-Reply-To: <568046@nixpkgs.nixlore.dev>
-References: <568046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubeschema: init at 0-unstable-2025-01-13
+Date: Thu, 15 Oct 2026 20:30:53 +0000
+Message-ID: <567746.c6201659046@nixpkgs.nixlore.dev>
+In-Reply-To: <567746@nixpkgs.nixlore.dev>
+References: <567746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568046#issuecomment-6201650060
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567746#issuecomment-6201659046
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to build on darwin, needs a rebase and reformat
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, the requirement that the package have a realistic chance at being used by other people. For this reason I will close this PR for the time being.
+
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, you could make your own public repo with a `flake.nix` file, which anyone can easily incorporate into their config. The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
