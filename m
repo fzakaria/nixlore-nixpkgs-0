@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mint-l-theme: 2.0.8 -> 2.0.9
-Date: Thu, 15 Oct 2026 15:46:00 +0000
-Message-ID: <574485.merged.1792079160@nixpkgs.nixlore.dev>
-In-Reply-To: <574485@nixpkgs.nixlore.dev>
-References: <574485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gthumb: 3.12.11 -> 4.0
+Date: Thu, 15 Oct 2026 15:46:12 +0000
+Message-ID: <574468.r5535883425@nixpkgs.nixlore.dev>
+In-Reply-To: <574468@nixpkgs.nixlore.dev>
+References: <574468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574485
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574468#pullrequestreview-5535883425
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b04f261d0cf8295f8dd2e7b7d73da4481e954407.
+Approved.
+
+Tested on x86_64-linux.
+
+Reviewed-by: Holiu618 <Holiu618@users.noreply.github.com>
