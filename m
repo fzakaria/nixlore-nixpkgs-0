@@ -1,17 +1,16 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.comet-ml: 3.58.6 -> 3.58.8
-Date: Thu, 15 Oct 2026 09:41:47 +0000
-Message-ID: <568644.r5531111431@nixpkgs.nixlore.dev>
-In-Reply-To: <568644@nixpkgs.nixlore.dev>
-References: <568644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: fix build by reviving Firefox 140
+Date: Thu, 15 Oct 2026 10:20:02 +0000
+Message-ID: <569006.c6189809123@nixpkgs.nixlore.dev>
+In-Reply-To: <569006@nixpkgs.nixlore.dev>
+References: <569006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568644#pullrequestreview-5531111431
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569006#issuecomment-6189809123
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jherland <jherland@users.noreply.github.com>
+The maintainers chose the [PR using a prebuilt binary Firefox](https://github.com/NixOS/nixpkgs/pull/572466) over this one. Soon™️ zotero will be unbroken on unstable.
+You have to allow Firefox as insecure and unfree package, more precisely the string `firefox-esr-140-bin-unwrapped`.
