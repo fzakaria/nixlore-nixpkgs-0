@@ -1,46 +1,54 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] deskflow: drop dead legacytests invocation and doc postInstall step
+Subject: [PATCH 0/1] quickwit: 0.8.2 -> 0.9.1
 Date: Thu, 15 Oct 2026 19:16:23 +0000
-Message-ID: <574567.patch.5fcc3cf465c3@nixpkgs.nixlore.dev>
-In-Reply-To: <574567@nixpkgs.nixlore.dev>
-References: <574567@nixpkgs.nixlore.dev>
+Message-ID: <574568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574567/commits/5fcc3cf465c352c2ce3ee96df5b0571449690179
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574568
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream v1.27.0 removes the standalone `legacytests` binary (its
-cases are now covered by ctest) and moves README.md/doc/user/configuration.md
-to docs/Readme.md and docs/Configuration.md, which the upstream CMake
-install installs automatically. Drop the checkPhase invocation and
-postInstall step that reference the old layout ahead of the version
-bump.
+I haven't been able to finish compiling because it OOM'ed at 100GB. Perhaps someone can point a machine with more resources at it.
 
-(cherry picked from commit b6a246fb19a35ef12e4d4dc623726e4643f9c0cf)
+Unbreaks (?) the build, and removes ~10k lines of Cargo.lock from the monorepo.
+Perhaps it will have an influence on nixpkgs' tarball size too.
+
+CC previous PR participants: @TomaSajt and @happysalada
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/de/deskflow/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/pkgs/by-name/de/deskflow/package.nix b/pkgs/by-name/de/deskflow/package.nix
-index eb0ac58bd12a..9455fe9cfd3b 100644
---- a/pkgs/by-name/de/deskflow/package.nix
-+++ b/pkgs/by-name/de/deskflow/package.nix
-@@ -122,15 +122,10 @@ stdenv.mkDerivation (finalAttrs: {
-     export QT_QPA_PLATFORM=offscreen
-     ctest --test-dir  "src/unittests" --output-on-failure \
-       --exclude-regex "OSX(KeyState|Clipboard)Tests"
--    ./bin/legacytests
- 
-     runHook postCheck
-   '';
- 
--  postInstall = ''
--    install -Dm644 ../README.md ../doc/user/configuration.md -t $out/share/doc/deskflow
--  '';
--
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
-       "--version-regex"
+GitHub: https://github.com/NixOS/nixpkgs/pull/574568
+base-commit: 163e10b4a38c567cfa8aa698a461c7e44b5426f4
