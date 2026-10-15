@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] euro-office-desktopeditors: 9.3.1-dev.1 -> 9.3.5-2
-Date: Thu, 15 Oct 2026 19:37:14 +0000
-Message-ID: <573504.merged.1792093034@nixpkgs.nixlore.dev>
-In-Reply-To: <573504@nixpkgs.nixlore.dev>
-References: <573504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sunsynk-api-client: init at 1.4.0
+Date: Thu, 15 Oct 2026 19:45:11 +0000
+Message-ID: <573470.merged.1792093511@nixpkgs.nixlore.dev>
+In-Reply-To: <573470@nixpkgs.nixlore.dev>
+References: <573470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573504
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573470
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 073b72126ac352a841cd37b97dacba472079a68b.
+Merged into master as e77cea7b735634ecc73094b75585b09485e16957.
