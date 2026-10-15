@@ -1,44 +1,49 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.153.0 -> 1.154.0
-Date: Thu, 15 Oct 2026 02:37:53 +0000
-Message-ID: <574223.patch.3131d5a2b09d@nixpkgs.nixlore.dev>
-In-Reply-To: <574223@nixpkgs.nixlore.dev>
-References: <574223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] versitygw: 1.8.0 -> 1.9.0
+Date: Thu, 15 Oct 2026 02:41:06 +0000
+Message-ID: <574224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574223/commits/3131d5a2b09dd7ddc70299b03580e19e719f4fc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574224
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.154.0
----
- pkgs/by-name/vi/victoriametrics/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Changelog: https://github.com/versity/versitygw/releases/tag/v1.9.0
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index c57e0e2cc8ac..442f473361ee 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -14,18 +14,16 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.153.0";
-+  version = "1.154.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mp6BEoTsG0MJMOEUOVX0NcNlQRYNBKdGADTIlkWfexw=";
-+    hash = "sha256-1c9hltpsAg7tHa+h0ROMql6Zc+Q2yTSULBtzf8RPlaE=";
-   };
- 
-   vendorHash = null;
--  # cgo enabled to work around https://github.com/VictoriaMetrics/VictoriaMetrics/issues/11683
--  env.CGO_ENABLED = 1;
- 
-   subPackages =
-     lib.optionals withServer [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574224
+base-commit: ddc4f6e886bd0718488284afd60098838dcbf4ff
