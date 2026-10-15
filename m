@@ -1,38 +1,21 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "asmundo" <asmundo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chafa: add libwebp to buildInputs
-Date: Thu, 15 Oct 2026 05:57:25 +0000
-Message-ID: <574263.patch.8b764df137ad@nixpkgs.nixlore.dev>
-In-Reply-To: <574263@nixpkgs.nixlore.dev>
-References: <574263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dotnet_10: 10.0.12 -> 10.0.13
+Date: Thu, 15 Oct 2026 05:57:40 +0000
+Message-ID: <574264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574263/commits/8b764df137ad6d11b75e8359119b6484c1f47ef9
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574264
+X-GitHub-Login: asmundo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chafa/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Summary
+- Bump dotnet_10 from 10.0.12 to 10.0.13
 
-diff --git a/pkgs/by-name/ch/chafa/package.nix b/pkgs/by-name/ch/chafa/package.nix
-index 8112c3b06529..6b7e869e6c46 100644
---- a/pkgs/by-name/ch/chafa/package.nix
-+++ b/pkgs/by-name/ch/chafa/package.nix
-@@ -11,6 +11,7 @@
-   libavif,
-   libjxl,
-   librsvg,
-+  libwebp,
-   libxslt,
-   libxml2,
-   docbook_xml_dtd_412,
-@@ -57,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libavif
-     libjxl
-     librsvg
-+    libwebp
-   ];
- 
-   patches = [ ./xmlcatalog_patch.patch ];
+## Test plan
+- [ ] `nix build .#dotnet-sdk_10`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574264
+base-commit: 6122f6bf0a6a3b805c6ab2c3aad9dd7c4f80473e
