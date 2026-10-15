@@ -1,47 +1,50 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.74.0 -> 0.76.0
-Date: Thu, 15 Oct 2026 17:19:50 +0000
-Message-ID: <574259.c6198022072@nixpkgs.nixlore.dev>
-In-Reply-To: <574259@nixpkgs.nixlore.dev>
-References: <574259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] direnv: 2.37.1 -> 2.38.2
+Date: Thu, 15 Oct 2026 17:21:32 +0000
+Message-ID: <574532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574259#issuecomment-6198022072
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574532
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/direnv/direnv/releases/tag/v2.38.1
+https://github.com/direnv/direnv/releases/tag/v2.38.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+## Things done
 
-Command: `nixpkgs-review pr 574259`
-Commit: [`70061a8fc98970996529a5f2e8a8785d7bdf6a8e`](https://github.com/NixOS/nixpkgs/commit/70061a8fc98970996529a5f2e8a8785d7bdf6a8e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70061a8fc98970996529a5f2e8a8785d7bdf6a8e..pull/574259/head))
-Merge: [`197d8942dbbe48c69bc7f774f47d772bee37bde2`](https://github.com/NixOS/nixpkgs/commit/197d8942dbbe48c69bc7f774f47d772bee37bde2)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38773761286/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lazytrivy
-- trivy
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lazytrivy
-- trivy
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- lazytrivy
-- trivy
+GitHub: https://github.com/NixOS/nixpkgs/pull/574532
+base-commit: 9e247246f5cae5ea21e1b27075751092f5ff16f5
