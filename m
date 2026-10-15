@@ -1,15 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cudaPackages.cuda_tileiras: init
-Date: Thu, 15 Oct 2026 14:22:22 +0000
-Message-ID: <571916.merged.1792074142@nixpkgs.nixlore.dev>
-In-Reply-To: <571916@nixpkgs.nixlore.dev>
-References: <571916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gn: 0-unstable-2026-08-14 -> 0-unstable-2026-10-23
+Date: Thu, 15 Oct 2026 14:52:52 +0000
+Message-ID: <571986.c6195016719@nixpkgs.nixlore.dev>
+In-Reply-To: <571986@nixpkgs.nixlore.dev>
+References: <571986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571916
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571986#issuecomment-6195016719
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11123d1b34e483489ff2b660a0e3c0ee23a2dd23.
+Since chromium sped up their release cycle (one major release every two weeks instead of four weeks), we also get twice as many gn bumps. The next chromium major release will take place on Tuesday.
+
+I'll be busy getting the major release going. Feel free to merge this PR on your own. Or don't. It doesn't really matter.
+
+I am wondering if we want to artificially slow down our gn to only update every 4 weeks (like it used to) or even 8 weeks (chromium LTS/electron) to reduce the workload again.
