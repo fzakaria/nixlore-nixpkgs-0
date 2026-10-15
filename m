@@ -1,79 +1,65 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "junknewera" <junknewera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/iotop: wrapper's target executable is not elf
-Date: Thu, 15 Oct 2026 23:11:36 +0000
-Message-ID: <574639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: disable PIE for static builds
+Date: Thu, 15 Oct 2026 23:12:07 +0000
+Message-ID: <574640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574639
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574640
+X-GitHub-Login: junknewera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+On aarch64-linux, `pkgsStatic.qemu-user` builds, but every binary segfaults immediately, even `qemu-x86_64 --version`:
 
-- Unstable (26.11)
-
-### Describe the bug
-
-iotop's setcap wrapper fails the elf check re-added in #570085
-
-### Steps to reproduce
-
-programs.iotop.enable = true;
-
-### Expected behaviour
-
-builds fine
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-Checking that Nix store paths of all wrapped programs exist and are ELF executables... FAIL
-The target executable /nix/store/2p1h395majnl3wwd2rlq0r2szsajh9ck-iotop-0.6/bin/iotop is not an ELF! This is a security risk.
-Script wrappers (e.g. bash or python) are commonly susceptible to dangerous env var injections.
+```
+Program received signal SIGSEGV, Segmentation fault.
+0x0000fffff7bebf34 in __init_libc ()
+#1  0x0000fffff7bec1a0 in __libc_start_main ()
 ```
 
-### Additional context
+QEMU links with `-static-pie` (`QEMU_LDFLAGS: -static-pie ...` in the configure summary), and the static stdenv adds `-static` through `NIX_CFLAGS_LINK`. With both flags, gcc picks `crt1.o` instead of `rcrt1.o`, so the self-relocation code (`_dlstart`) isn't linked in and the PIE runs unrelocated.
 
-- Broken after #570085
+The x86_64-linux build on Hydra is already a plain static executable (`file` says "statically linked", not "static-pie linked"), so passing `--disable-pie` for static builds makes aarch64 match it. Only `pkgsStatic` is affected; regular `qemu` derivations don't change.
 
-### System metadata
+Tested on aarch64-linux (ThinkPad X13s) with the patched `qemu-x86_64`: `--version`, a dynamically linked x86_64 `hello` (PIE), and a static non-PIE Go binary (which loads at 0x400000 like qemu itself) all run fine.
 
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.9, NixOS, 26.11 (Zokor), 26.11.20261014.319e4ce`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.3`
- - nixpkgs: `/nix/store/5vs4qbrqmz85cghh9iphcwybaxgjpqvq-source`
+`boot.binfmt.preferStaticEmulators = true` uses this, so it is currently broken on aarch64 hosts.
 
+I used Claude Code (Claude Opus 5.5) to debug this and draft the commit and this description; I reviewed and tested the change myself.
 
-### Notify maintainers
+## Things done
 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/574639
+GitHub: https://github.com/NixOS/nixpkgs/pull/574640
+base-commit: e78e82ac171756c699b9745e4a6b7abe5a8dcbae
