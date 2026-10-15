@@ -1,50 +1,49 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.299 -> 2.1.300
+Subject: [PATCH 0/1] chafa: add libwebp to buildInputs
 Date: Thu, 15 Oct 2026 05:57:24 +0000
-Message-ID: <574261.c6185544347@nixpkgs.nixlore.dev>
-In-Reply-To: <574261@nixpkgs.nixlore.dev>
-References: <574261@nixpkgs.nixlore.dev>
+Message-ID: <574263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574261#issuecomment-6185544347
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574263
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Resolves https://github.com/NixOS/nixpkgs/issues/574058 (after backporting to release-26.05).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+## Things done
 
-Command: `nixpkgs-review pr 574261`
-Commit: [`20dc1fa285e3897a3f248ac0483153b85a934a22`](https://github.com/NixOS/nixpkgs/commit/20dc1fa285e3897a3f248ac0483153b85a934a22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/20dc1fa285e3897a3f248ac0483153b85a934a22..pull/574261/head))
-Merge: [`7eaac3f4fedf8a7518cb4efef93bc291d5c70f8f`](https://github.com/NixOS/nixpkgs/commit/7eaac3f4fedf8a7518cb4efef93bc291d5c70f8f)
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/38689140371/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/574263
+base-commit: 6122f6bf0a6a3b805c6ab2c3aad9dd7c4f80473e
