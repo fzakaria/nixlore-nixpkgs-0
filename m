@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubescape: 4.0.15 -> 4.0.16
-Date: Thu, 15 Oct 2026 07:29:25 +0000
-Message-ID: <574317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubescape: 4.0.15 -> 4.0.16
+Date: Thu, 15 Oct 2026 07:29:26 +0000
+Message-ID: <574317.patch.1e61f647a7b6@nixpkgs.nixlore.dev>
+In-Reply-To: <574317@nixpkgs.nixlore.dev>
+References: <574317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574317/commits/1e61f647a7b61763cdfa94a8fca9419d5da09895
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,33 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/kubescape/kubescape/compare/v4.0.15...v4.0.16
 
 Changelog: https://github.com/kubescape/kubescape/releases/tag/v4.0.16
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574317
-base-commit: 43db1d097195418ac03118e0f97c26ce120b6f30
+ pkgs/by-name/ku/kubescape/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ku/kubescape/package.nix b/pkgs/by-name/ku/kubescape/package.nix
+index 33e30bb943bb..c662dfa5d372 100644
+--- a/pkgs/by-name/ku/kubescape/package.nix
++++ b/pkgs/by-name/ku/kubescape/package.nix
+@@ -9,18 +9,18 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "kubescape";
+-  version = "4.0.15";
++  version = "4.0.16";
+ 
+   src = fetchFromGitHub {
+     owner = "kubescape";
+     repo = "kubescape";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4WQvIdUPkiN4buqFDJRzY2CHe6EfJcOv1tT2/IETilE=";
++    hash = "sha256-Cp1Or9lQrlE/8nlBfjhLUrqXibeH0rAsw/8niKfF7P8=";
+     fetchSubmodules = true;
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-dpci0KYQBuUTgGdQ95rQqahX4TtkycJ3ZcEmQXrCLu0=";
++  vendorHash = "sha256-cjH5+tu0mGApQbhNz+JnrirflzBmpfPYTd32WxjpT+8=";
+ 
+   subPackages = [ "." ];
+ 
