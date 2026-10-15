@@ -1,42 +1,43 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridcraft: init at 0.7.0
-Date: Thu, 15 Oct 2026 02:10:31 +0000
-Message-ID: <572121.c6182802341@nixpkgs.nixlore.dev>
-In-Reply-To: <572121@nixpkgs.nixlore.dev>
-References: <572121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browsers: 0.7.5 -> 1.0.4
+Date: Thu, 15 Oct 2026 03:40:45 +0000
+Message-ID: <572351.rc4278764171@nixpkgs.nixlore.dev>
+In-Reply-To: <572351.patch.5728d3bb8517@nixpkgs.nixlore.dev>
+References: <572351@nixpkgs.nixlore.dev> <572351.patch.5728d3bb8517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572121#issuecomment-6182802341
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572351#discussion_r4278764171
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/br/browsers/package.nix b/pkgs/by-name/br/browsers/package.nix
+> @@ -1,66 +1,151 @@
+> [...]
+>      description = "Open the right browser at the right time";
+>      homepage = "https://browsers.software";
+>      changelog = "https://github.com/Browsers-software/browsers/blob/${finalAttrs.version}/CHANGELOG.md";
+> -    license = lib.licenses.mit;
+> +    license = with lib.licenses; [
+> +      mit
+> +      asl20
+> +    ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+we have spdx license combinators now
 
-Command: `nixpkgs-review pr 572121`
-Commit: [`75f7373766220eec0aaae341ffde4c24cb0a21ad`](https://github.com/NixOS/nixpkgs/commit/75f7373766220eec0aaae341ffde4c24cb0a21ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75f7373766220eec0aaae341ffde4c24cb0a21ad..pull/572121/head))
-Merge: [`d40c5407099f926874718c2f35a6d60e7a3bc9a9`](https://github.com/NixOS/nixpkgs/commit/d40c5407099f926874718c2f35a6d60e7a3bc9a9)
-
-Triggered by @sophronesis (13190573)
-Logs: https://github.com/sophronesis/nixpkgs-review-gha/actions/runs/38652922005/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- gridcraft
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- gridcraft
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- gridcraft
+```suggestion
+    license = 
+      with lib.licenses; 
+      OR [
+        mit
+        asl20
+      ];
+```
+or if you want to have more compact formatting
+```suggestion
+    license = lib.licenses.OR [
+      lib.licenses.mit
+      lib.licenses.asl20
+    ];
+```
