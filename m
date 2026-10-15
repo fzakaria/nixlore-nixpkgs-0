@@ -1,31 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atuin: fix e2e tests in unsandboxed darwin builds
-Date: Thu, 15 Oct 2026 20:37:23 +0000
-Message-ID: <574509.rc4288024378@nixpkgs.nixlore.dev>
-In-Reply-To: <574509.patch.1304fdf1d8bf@nixpkgs.nixlore.dev>
-References: <574509@nixpkgs.nixlore.dev> <574509.patch.1304fdf1d8bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] command-not-found: init package
+Date: Thu, 15 Oct 2026 20:38:05 +0000
+Message-ID: <574536.rc4288030266@nixpkgs.nixlore.dev>
+In-Reply-To: <574536.patch.0d86b7ea3a31@nixpkgs.nixlore.dev>
+References: <574536@nixpkgs.nixlore.dev> <574536.patch.0d86b7ea3a31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574509#discussion_r4288024378
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574536#discussion_r4288030266
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
-> @@ -76,6 +76,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->    preCheck = ''
->      export HOME=$(mktemp -d)
-> +    # The e2e tests start interactive bash, which sources the host's
-> +    # /etc/bashrc where the build is not sandboxed (the darwin default).
-> +    # The NixOS/nix-darwin one resets PATH, so the shell integration runs the
-> +    # system atuin instead of the one under test and no output is captured.
+> diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
+> @@ -68,23 +61,23 @@ in
+>    config = lib.mkIf cfg.enable {
+>      programs.bash.interactiveShellInit = ''
+>        command_not_found_handle() {
+> -        '${commandNotFound}/bin/command-not-found' "$@"
+> +        '${cfg.package}/bin/command-not-found' "$@"
 
 ```suggestion
-    # The e2e tests start an interactive bash, which sources the host's
-    # /etc/bashrc when the build is not sandboxed (the darwin default).
-    # The nix-darwin config resets PATH, so if the user has atuin installed,
-    # the shell integration runs the system atuin instead of the one currently building
-    # and no output is captured.
+        '${lib.getExe cfg.package}' "$@"
 ```
