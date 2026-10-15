@@ -1,57 +1,47 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "Noah Hellman" <noah@hllmn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-26.05] {samply, jotdown, typical, skate, python-launcher}: adopt
-Date: Thu, 15 Oct 2026 12:53:23 +0000
-Message-ID: <574445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] jotdown: add cli feature
+Date: Thu, 15 Oct 2026 12:53:24 +0000
+Message-ID: <574445.patch.231341b24f72@nixpkgs.nixlore.dev>
+In-Reply-To: <574445@nixpkgs.nixlore.dev>
+References: <574445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574445/commits/231341b24f72534d19994bd74809cc54a21bb39b
 X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #565527 to `release-26.05` (the bot backport failed on a cherry-pick conflict in jotdown).
+derivation is currently empty, cli feature is required to produce binary
+since version 0.10:
 
-Also includes 957cb8c0e608 from #517353 ("jotdown: add cli feature"): on `release-26.05` jotdown builds without the `cli` feature, so `$out` is empty and there is no `jotdown` binary. With it the adopt commits cherry-pick cleanly.
+    https://github.com/hellux/jotdown/releases/tag/0.10.0
 
-## AI disclosure
-
-The backport was prepared with Claude Code (Claude Opus 5.5): it cherry-picked the commits, found the missing jotdown binary while building, and drafted this description. I reviewed the result before submitting.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-`nix-build -A samply -A jotdown -A typical -A skate -A python-launcher` succeeded on x86_64-linux and `--version` was run on all five binaries.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 957cb8c0e6088176c9817af63ba2bdd1130a7c2c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574445
-base-commit: b3b23200b0c2b84eb5e2eadd586c0a2989e1ad07
+ pkgs/by-name/jo/jotdown/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/jo/jotdown/package.nix b/pkgs/by-name/jo/jotdown/package.nix
+index 1c17d0815e58..6ac1e06b8f86 100644
+--- a/pkgs/by-name/jo/jotdown/package.nix
++++ b/pkgs/by-name/jo/jotdown/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  versionCheckHook,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -16,6 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
+ 
+   cargoHash = "sha256-yuzjyP1iy6pgUJev1dJPjU85A3W5n7G2B+Pa1R47KiQ=";
++  buildFeatures = [ "cli" ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
+ 
+   meta = {
+     description = "Minimal Djot CLI";
