@@ -1,27 +1,57 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "heizeisaburou" <heizeisaburou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/tests/strings.sh: accept Nix and Lix error wording
-Date: Thu, 15 Oct 2026 01:31:19 +0000
-Message-ID: <574183.c6182313748@nixpkgs.nixlore.dev>
-In-Reply-To: <574183@nixpkgs.nixlore.dev>
-References: <574183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uxsm: init at 0.1.0
+Date: Thu, 15 Oct 2026 01:32:09 +0000
+Message-ID: <574216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574183#issuecomment-6182313748
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574216
+X-GitHub-Login: heizeisaburou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also don't think that test authors should have to verify errors paths under two (or more) implementations by hand and I think it's a loss you would stop writing tests for that.
+uxsm is an X11 session manager for `systemd --user`, the X11 counterpart of uwsm (already in nixpkgs): it runs the window manager as a user service, prepares the session environment and starts the XDG autostart entries.
 
-Mostly what I was reacting to was the inclusion of error messages from implementations other than the official one. I like the solution you and @xokdvium settled on; this one doesn't make me marginally less likely to do anything good. 🙂
+Homepage: https://github.com/heizeisaburou/uxsm
 
-> If adding Lix to the CI is contentious
+Supersedes #567642, which was closed because its description did not follow the template.
 
-I don't contend it, at least. This is an issue for nixpkgs-ci to approve or disapprove. I'll only note that any change that could cause a PR to raise an error in CI that would not be found locally without running an unofficial Nix clone is a change that does impose some cost on contributors (the cost of resubmitting one's PR to comply), and noble as the thought is, that particular cost isn't one that the CppLix maintainers in Nixpkgs can shoulder. Determining whether that cost is acceptable is out of scope for me, as long as someone is doing the weighing and this isn't a diffusion of responsibility thing.
+I am the upstream author; the first commit adds me to the maintainer list.
 
-> Finally and interestingly, I think what you are questioning here is the nixpkgs' decades-scale reproducibility promise, whether we (@NixOS/nixpkgs) are willing to depend on a single evaluator's continued buildability and stable semantics, or want a second implementation as a hedge. Back when I was maintainer of CppNix in Nixpkgs, we did not have this choice.
+This PR was prepared with Claude Code (Claude Opus 5.5): it wrote the package recipe, the commit messages and this description, and ran the builds and tests ticked below. I have reviewed all of it and take responsibility for it.
 
-Your history with Nixpkgs predates mine, I believe. So all of this I hold very lightly. But in my mind to date, the reproducibility promise applied to evaluation of Nixpkgs on ancient evaluators, not to being able to execute the unit tests or other CI infrastructure on same. (Reasonable counterargument: how does one verify this promise without running the tests? Perhaps this is not a distinction worth drawing. Still, this is the first time I can remember a concern being raised about whether Nixpkgs's shell script unit tests specifically can be executed with a decade-old Nix.)
+## Things done
 
-Regardless, a policy of, ‘Let's not couple tightly to specific Nix error messages, for a variety of good reasons, only one of which is specific to CppLix users,’ seems to make everyone happy here, so that's the primary lesson I'm taking away from this.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574216
+base-commit: ddc4f6e886bd0718488284afd60098838dcbf4ff
