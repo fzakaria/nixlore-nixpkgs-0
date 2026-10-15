@@ -1,55 +1,71 @@
-From: "ooonea" <ooonea@users.noreply.github.com>
+From: "ooonea" <35407790+ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nvidia: use nvidia-modprobe to create device nodes
-Date: Thu, 15 Oct 2026 20:20:51 +0000
-Message-ID: <574587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nvidia: use nvidia-modprobe to create device nodes
+Date: Thu, 15 Oct 2026 20:20:52 +0000
+Message-ID: <574587.patch.07880405bb6b@nixpkgs.nixlore.dev>
+In-Reply-To: <574587@nixpkgs.nixlore.dev>
+References: <574587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574587/commits/07880405bb6be41717fa9e646bb045f9cd404771
 X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The unconditional `mknod` commands fail when the driver has already created its nodes, and leave stale UVM major numbers after module reloads (#285148). Use NVIDIA’s native helper to handle existing nodes and the driver’s device-file parameters. Preserve GPU minor enumeration, create the reverse-link directory first, and run only for module add events.
+Use the native helper to handle existing nodes and driver device-file parameters, including stale UVM major numbers. Create the reverse-link directory before the module add handlers, keep GPU minor enumeration, and do not recreate nodes on remove events. Backport the independently prepared helper fix for concurrent device creation.
 
-Backport the companion concurrent-creation fix prepared for NVIDIA/nvidia-modprobe: [450f0c15](https://github.com/ooonea/nvidia-modprobe/commit/450f0c15ad9229fe5f4d3f80ae4d95e42d9c038e). It accepts `EEXIST` only for the requested character device and preserves genuine creation and permission failures.
-
-Validation: official formatter unchanged; packaged 595.71.05 built with the identical patch bytes and hash through a local fetchpatch URL; 24 actual-source cases pass for both 595.71.05 and 615.71.09 (two concurrent cases fail before the change). The real packaged helper and extracted rule commands pass isolated filesystem scenarios covering GPU minors 0/3, existing nodes, custom ownership/mode, changed UVM majors, `EPERM` and remove events. Proprietary, open and datacenter module evaluations and all three generated-rule syntax checks pass. Standard initrd rules are separate; no hardware boot or module reload was performed. The final remote patch fetch must pass before this PR is opened.
-
-Prepared with assistance from OpenAI Codex (gpt-6.1-sol).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (gpt-6.1-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574587
-base-commit: fe13242281a67641c0102cdb1087f0ebe586c7df
+ nixos/modules/hardware/video/nvidia.nix     | 12 ++++++------
+ pkgs/by-name/nv/nvidia-modprobe/package.nix |  8 ++++++++
+ 2 files changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 91424fbb643d..77461de17ca5 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -456,12 +456,12 @@ in
+             "L+ /run/nvidia-docker/bin - - - - ${nvidia_x11.bin}/origBin"
+           ];
+           services.udev.extraRules = ''
+-            # Create /dev/nvidia-uvm when the nvidia-uvm module is loaded.
+-            KERNEL=="nvidia", RUN+="${pkgs.runtimeShell} -c 'mknod -m 666 /dev/nvidiactl c 195 255'"
+-            KERNEL=="nvidia", RUN+="${pkgs.runtimeShell} -c 'for i in $$(cat /proc/driver/nvidia/gpus/*/information | grep Minor | cut -d \  -f 4); do mknod -m 666 /dev/nvidia$${i} c 195 $${i}; done'"
+-            KERNEL=="nvidia_modeset", RUN+="${pkgs.runtimeShell} -c 'mknod -m 666 /dev/nvidia-modeset c 195 254'"
+-            KERNEL=="nvidia_uvm", RUN+="${pkgs.runtimeShell} -c 'mknod -m 666 /dev/nvidia-uvm c $$(grep nvidia-uvm /proc/devices | cut -d \  -f 1) 0'"
+-            KERNEL=="nvidia_uvm", RUN+="${pkgs.runtimeShell} -c 'mknod -m 666 /dev/nvidia-uvm-tools c $$(grep nvidia-uvm /proc/devices | cut -d \  -f 1) 1'"
++            # nvidia-modprobe honors the driver's device-file parameters.
++            ACTION=="add", SUBSYSTEM=="module", KERNEL=="nvidia|nvidia_modeset|nvidia_uvm", RUN+="${pkgs.coreutils}/bin/mkdir -m 755 -p /dev/char"
++            ACTION=="add", SUBSYSTEM=="module", KERNEL=="nvidia", RUN+="${pkgs.nvidia-modprobe}/bin/nvidia-modprobe -c 255"
++            ACTION=="add", SUBSYSTEM=="module", KERNEL=="nvidia", RUN+="${pkgs.runtimeShell} -c 'for i in $$(cat /proc/driver/nvidia/gpus/*/information | grep Minor | cut -d \  -f 4); do ${pkgs.nvidia-modprobe}/bin/nvidia-modprobe -c $${i} || exit; done'"
++            ACTION=="add", SUBSYSTEM=="module", KERNEL=="nvidia_modeset", RUN+="${pkgs.nvidia-modprobe}/bin/nvidia-modprobe -m"
++            ACTION=="add", SUBSYSTEM=="module", KERNEL=="nvidia_uvm", RUN+="${pkgs.nvidia-modprobe}/bin/nvidia-modprobe -u -c 0"
+           '';
+           hardware.graphics =
+             let
+diff --git a/pkgs/by-name/nv/nvidia-modprobe/package.nix b/pkgs/by-name/nv/nvidia-modprobe/package.nix
+index b1c9c7f9c0d9..84ed230b36c1 100644
+--- a/pkgs/by-name/nv/nvidia-modprobe/package.nix
++++ b/pkgs/by-name/nv/nvidia-modprobe/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   gnum4,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+@@ -15,6 +16,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-XVWvnUZkEqEh3UjPIU6DaZuYU9DvjfIMsWbLJ78jJWs=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/ooonea/nvidia-modprobe/commit/450f0c15ad9229fe5f4d3f80ae4d95e42d9c038e.patch";
++      hash = "sha256-SKJqt2MJDQxzRnfGcgB9oJHyt6Rwrm4hLh9zgIPEv/0=";
++    })
++  ];
++
+   nativeBuildInputs = [ gnum4 ];
+ 
+   postPatch = ''
