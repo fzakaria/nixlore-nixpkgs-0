@@ -1,35 +1,34 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_16/42]_linux/common-config:_reserve_space_for_built?= =?utf-8?q?=E2=80=90in_certificates?=
-Date: Thu, 15 Oct 2026 11:29:43 +0000
-Message-ID: <574418.patch.7c55b2624c16@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/42] linux/common-config: increase kernel log buffer size to 1 MiB
+Date: Thu, 15 Oct 2026 11:29:44 +0000
+Message-ID: <574418.patch.64b544341cde@nixpkgs.nixlore.dev>
 In-Reply-To: <574418@nixpkgs.nixlore.dev>
 References: <574418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574418/commits/7c55b2624c16e92875800b510c35661f98b78c9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574418/commits/64b544341cdeb5c1792b90c2158b65d368690eca
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/os-specific/linux/kernel/common-config.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 13b2e0c637f2..d025cbb9c4a3 100644
+index d025cbb9c4a3..02d28d4d69b4 100644
 --- a/pkgs/os-specific/linux/kernel/common-config.nix
 +++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -864,6 +864,12 @@ let
-       CRYPTO_ECDSA = yes;
-       CRYPTO_MLDSA = whenAtLeast "7.0" yes;
- 
-+      # Reserve enough space for 12000 single‐module certificates.
-+      # Current `allmodconfig` builds produce in the region of ~7500 to
-+      # ~9000 in‐tree modules, so this should be sufficient margin.
-+      SYSTEM_EXTRA_CERTIFICATE = yes;
-+      SYSTEM_EXTRA_CERTIFICATE_SIZE = freeform (toString (12000 * 260));
+@@ -1165,6 +1165,11 @@ let
+         useZstd = stdenv.buildPlatform.is64bit;
+       in
+       {
++        # Increase the default kernel log buffer size to 1 MiB. This
++        # prevents it from filling up with lines about loading X.509
++        # certificates when using single‐module certificates.
++        LOG_BUF_SHIFT = freeform "20";
 +
-       SECONDARY_TRUSTED_KEYRING = yes;
-       SYSTEM_BLACKLIST_KEYRING = yes;
+         # The default target assumes uncompressed on RISC-V.
+         KERNEL_UNCOMPRESSED = lib.mkIf stdenv.hostPlatform.isRiscV yes;
  
