@@ -1,15 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "NONPLAYT" <NONPLAYT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upsies: 2026.08.09 -> 2026.10.14
-Date: Thu, 15 Oct 2026 09:23:52 +0000
-Message-ID: <574265.merged.1792056232@nixpkgs.nixlore.dev>
-In-Reply-To: <574265@nixpkgs.nixlore.dev>
-References: <574265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riven: init at 1.3.2
+Date: Thu, 15 Oct 2026 09:24:29 +0000
+Message-ID: <574363.c6188837104@nixpkgs.nixlore.dev>
+In-Reply-To: <574363@nixpkgs.nixlore.dev>
+References: <574363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574265
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574363#issuecomment-6188837104
+X-GitHub-Login: NONPLAYT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0653872a712d6613ccec1191ee037c9f7a50f3c9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574363`
+Commit: `4624e7e5e47efd71dbc481e905884b8ccffc1d52`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- riven
