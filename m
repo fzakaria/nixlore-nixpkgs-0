@@ -1,15 +1,17 @@
-From: "georgkrause" <georgkrause@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tine: init at 0.6.2
-Date: Tue, 13 Oct 2026 19:13:48 +0000
-Message-ID: <544077.c6153207533@nixpkgs.nixlore.dev>
-In-Reply-To: <544077@nixpkgs.nixlore.dev>
-References: <544077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] geoserver: 2.28.4 -> 3.0.0
+Date: Thu, 15 Oct 2026 11:40:14 +0000
+Message-ID: <544111.r5532511365@nixpkgs.nixlore.dev>
+In-Reply-To: <544111@nixpkgs.nixlore.dev>
+References: <544111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544077#issuecomment-6153207533
-X-GitHub-Login: georgkrause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544111#pullrequestreview-5532511365
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea to name this package `tine-outliner`, its describing and avoids clashes.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
