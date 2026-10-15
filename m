@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherpad-lite: mark vulnerable
-Date: Thu, 15 Oct 2026 11:25:24 +0000
-Message-ID: <572883.c6190926073@nixpkgs.nixlore.dev>
-In-Reply-To: <572883@nixpkgs.nixlore.dev>
-References: <572883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: 3.14.1 -> 3.15.1
+Date: Thu, 15 Oct 2026 11:25:49 +0000
+Message-ID: <572832.c6190933597@nixpkgs.nixlore.dev>
+In-Reply-To: <572832@nixpkgs.nixlore.dev>
+References: <572832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572883#issuecomment-6190926073
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572832#issuecomment-6190933597
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #574416
+> @autra , #572939 is now merged. You can drop shapely commit from this PR.
+
+Sorry, #572939 was merged to staging, we might want to wait until it hits master.
