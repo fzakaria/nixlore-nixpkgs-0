@@ -1,15 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] buildPythonPackage: fix <pkg>.overridePythonAttrs correctness regarding meta.problems.unsupportedPython
-Date: Wed, 14 Oct 2026 22:43:11 +0000
-Message-ID: <570621.c6180143564@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2026 00:08:47 +0000
+Message-ID: <570621.c6181279692@nixpkgs.nixlore.dev>
 In-Reply-To: <570621@nixpkgs.nixlore.dev>
 References: <570621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570621#issuecomment-6180143564
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570621#issuecomment-6181279692
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The net overhead increase after simplification is less than 0.01%, which is worthwhile.
+Be aware that if you're comparing something like cpuTime for that number, it's non-deterministic.
+
+Still looks good to me, though.
