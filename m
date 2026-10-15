@@ -1,40 +1,15 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atuin: fix forced system libraries
-Date: Thu, 15 Oct 2026 14:01:29 +0000
-Message-ID: <574471.patch.d72a4ce6039f@nixpkgs.nixlore.dev>
-In-Reply-To: <574471@nixpkgs.nixlore.dev>
-References: <574471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] freerdp: 3.31.1 -> 3.32.0
+Date: Thu, 15 Oct 2026 14:02:53 +0000
+Message-ID: <574282.merged.1792072973@nixpkgs.nixlore.dev>
+In-Reply-To: <574282@nixpkgs.nixlore.dev>
+References: <574282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574471/commits/d72a4ce6039f5564468b1e3692cb496df50f0094
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574282
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atuin/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
-index cbd861321beb..981c7a67218a 100644
---- a/pkgs/by-name/at/atuin/package.nix
-+++ b/pkgs/by-name/at/atuin/package.nix
-@@ -8,6 +8,8 @@
-   nix-update-script,
-   nixosTests,
-   openssl,
-+  zstd,
-+  sqlite,
-   pkg-config,
-   rustPlatform,
-   stdenv,
-@@ -46,6 +48,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [
-     openssl
-+    zstd
-+    sqlite
-   ];
- 
-   # e2e_pty tests drive an interactive bash (needs readline), run `clear`,
+Merged into release-26.05 as 20a05758bd997bf95eb0a73a8ef608a3fea2c8a3.
