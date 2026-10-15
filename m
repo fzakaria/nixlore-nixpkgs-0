@@ -1,51 +1,29 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lzip: Do not do extension-based unpack detection
-Date: Thu, 15 Oct 2026 15:00:19 +0000
-Message-ID: <574492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lzip: Do not do extension-based detection let the program do it itself
+Date: Thu, 15 Oct 2026 15:00:20 +0000
+Message-ID: <574492.patch.672112dd1b7d@nixpkgs.nixlore.dev>
+In-Reply-To: <574492@nixpkgs.nixlore.dev>
+References: <574492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574492/commits/672112dd1b7d52f00ded56d3eb12b191d66944ae
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-let the program do it itself, it knows what an lzip file looks like. Extensions are not always there.
-
-## Things done
-
-Let it do its own detection so that things do not fail if there is no extension.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574492
-base-commit: 204ece8e8472288729ae04adca20727085271894
+ pkgs/by-name/lz/lzip/lzip-setup-hook.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/lz/lzip/lzip-setup-hook.sh b/pkgs/by-name/lz/lzip/lzip-setup-hook.sh
+index 092ad7737dd1..0349a9d3f587 100644
+--- a/pkgs/by-name/lz/lzip/lzip-setup-hook.sh
++++ b/pkgs/by-name/lz/lzip/lzip-setup-hook.sh
+@@ -1,5 +1,5 @@
+ lzipUnpackCmdHook() {
+-    [[ "$1" = *.tar.lz ]] && tar --lzip -xf "$1"
++    tar --lzip -xf "$1"
+ }
+ 
+ unpackCmdHooks+=(lzipUnpackCmdHook)
