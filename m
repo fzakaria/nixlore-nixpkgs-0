@@ -1,15 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-bundle: 0.9.0 -> 0.12.0
-Date: Thu, 15 Oct 2026 13:56:24 +0000
-Message-ID: <567563.c6193818419@nixpkgs.nixlore.dev>
-In-Reply-To: <567563@nixpkgs.nixlore.dev>
-References: <567563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-cli: mitigate upstream issue 629
+Date: Thu, 15 Oct 2026 14:02:41 +0000
+Message-ID: <567839.merged.1792072961@nixpkgs.nixlore.dev>
+In-Reply-To: <567839@nixpkgs.nixlore.dev>
+References: <567839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567563#issuecomment-6193818419
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567839
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[this was caused by schema changes not anything wrong with the packaging]
+Merged into master as fb8527ac626581f982bc2040db561617dc32f576.
