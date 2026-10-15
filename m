@@ -1,17 +1,15 @@
-From: "9bingyin" <9bingyin@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] bun: build from source
-Date: Wed, 14 Oct 2026 17:03:03 +0000
-Message-ID: <555390.c6173812092@nixpkgs.nixlore.dev>
-In-Reply-To: <555390@nixpkgs.nixlore.dev>
-References: <555390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raddebugger: init at v0.9.29-alpha
+Date: Thu, 15 Oct 2026 06:49:06 +0000
+Message-ID: <555219.c6186262837@nixpkgs.nixlore.dev>
+In-Reply-To: <555219@nixpkgs.nixlore.dev>
+References: <555219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390#issuecomment-6173812092
-X-GitHub-Login: 9bingyin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555219#issuecomment-6186262837
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any progress on this? Bun 1.4.3 is already out and this could really improve the delivery of bun in nixpkgs.
-
-I see. I'll follow up once https://github.com/NixOS/nixpkgs/pull/569018 lands on master
+Pushed the changes and rebased to master, tyvm
