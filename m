@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zizmor: 1.30.1 -> 1.31.0
-Date: Thu, 15 Oct 2026 16:14:09 +0000
-Message-ID: <574442.merged.1792080849@nixpkgs.nixlore.dev>
-In-Reply-To: <574442@nixpkgs.nixlore.dev>
-References: <574442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zizmor: 1.30.1 -> 1.31.0
+Date: Thu, 15 Oct 2026 16:14:32 +0000
+Message-ID: <574519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574442
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574519
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65c1cceda1b6c5247ce408aaab9e4f11b050a4ec.
+Bot-based backport to `release-26.05`, triggered by a label in #574442.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574519
+base-commit: 8c9d3ddc98643e6cf51e22f833a8740fcee7fa56
