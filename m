@@ -1,51 +1,58 @@
 From: "Hugo Sales" <hugo+nixpkgs@hsal.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opencascade-occt: build with -fno-ipa-cp-clone on GCC 16
-Date: Thu, 15 Oct 2026 23:41:09 +0000
-Message-ID: <574647.patch.965c85ca4bd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opencascade-occt: check point classification after install
+Date: Thu, 15 Oct 2026 23:41:10 +0000
+Message-ID: <574647.patch.f7949826e129@nixpkgs.nixlore.dev>
 In-Reply-To: <574647@nixpkgs.nixlore.dev>
 References: <574647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574647/commits/965c85ca4bd0dca89d253fa0624a38b493eb747c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574647/commits/f7949826e12943e6e0b380816fa6117b6ade2152
 X-GitHub-Login: someonewithpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 16 at -O3 miscompiles BRepClass3d_SClassifier::Perform. IPA-CP
-redirects the recursive NCollection_UBTree::Select of the point
-selector walk to the clone made for the line selector, so classifying
-a point on an edge or vertex of a solid segfaults in
-Extrema_ExtCC::Perform. FreeCAD hits it in booleans and isInside.
-
-The OCCT code is valid. OCCT 8.0 made Select iterative and is not
-affected, so the flag only applies to versions before 8.
-
-GCC bug: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127917
+Classifying a point on an edge of a box segfaults when GCC 16
+miscompiles BRepClass3d_SClassifier::Perform. Run that case through
+DRAWEXE so a miscompiled build fails instead of crashing FreeCAD
+later.
 ---
- pkgs/by-name/op/opencascade-occt/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/by-name/op/opencascade-occt/package.nix | 25 ++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
 diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
-index e01148ddb6ef..1629f28f83ef 100644
+index 1629f28f83ef..f8c6f710376e 100644
 --- a/pkgs/by-name/op/opencascade-occt/package.nix
 +++ b/pkgs/by-name/op/opencascade-occt/package.nix
-@@ -60,7 +60,17 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional withVtk vtk;
+@@ -84,6 +84,31 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "3RDPARTY_VTK_INCLUDE_DIR" "${lib.getDev vtk}/include/vtk")
+   ];
  
--  env.NIX_CFLAGS_COMPILE = "-fpermissive";
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    [ "-fpermissive" ]
-+    # GCC 16 IPA-CP cloning miscompiles BRepClass3d_SClassifier::Perform, so classifying a point on an edge segfaults
-+    # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127917
-+    # OCCT 8 walks the tree iteratively and is not affected
-+    ++ lib.optional (
-+      stdenv.cc.isGNU
-+      && lib.versionAtLeast stdenv.cc.version "16"
-+      && lib.versionOlder finalAttrs.version "8"
-+    ) "-fno-ipa-cp-clone"
-+  );
-   cmakeFlags = [
-     (lib.cmakeBool "USE_RAPIDJSON" true)
-     # Enable exception handling for release builds.
++  # Classifying a point on an edge segfaults when the build is miscompiled, as with GCC 16 without -fno-ipa-cp-clone
++  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    export LD_LIBRARY_PATH=$out/lib CASROOT=$out
++    export CSF_OCCTResourcePath=$out/share/opencascade/resources
++    export DRAWHOME=$CSF_OCCTResourcePath/DrawResources
++    export DRAWDEFAULT=$DRAWHOME/DrawDefault CSF_DrawPluginDefaults=$DRAWHOME
++    export CSF_StandardDefaults=$CSF_OCCTResourcePath/StdResource
++    export CSF_PluginDefaults=$CSF_OCCTResourcePath/StdResource
++    cat > classify.tcl <<'EOF'
++    pload MODELING
++    box b 10 10 10
++    point p 0 0 5
++    puts [bclassify b p]
++    exit
++    EOF
++    result=$($out/bin/DRAWEXE -b -f classify.tcl 2>&1)
++    echo "$result"
++    [[ $result == *"The point is ON shape"* ]]
++
++    runHook postInstallCheck
++  '';
++
+   passthru = {
+     tests = {
+       withVtk = opencascade-occt.override { withVtk = true; };
