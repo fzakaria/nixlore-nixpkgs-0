@@ -1,50 +1,46 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <niklas@benaco.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] moonfire-nvr.ui: Fix UI not being built at all
-Date: Thu, 15 Oct 2026 23:04:37 +0000
-Message-ID: <574636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] moonfire-nvr.ui: Fix UI not being built at all
+Date: Thu, 15 Oct 2026 23:04:38 +0000
+Message-ID: <574636.patch.c36bd3e4e78f@nixpkgs.nixlore.dev>
+In-Reply-To: <574636@nixpkgs.nixlore.dev>
+References: <574636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574636/commits/c36bd3e4e78f2cdc2dc48521306d5b94d56d83ea
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `public` dir copied so far only contained Vite's static files, not the actual build output files built by it.
+The `public` dir copied so far only contained Vite's static files,
+not the actual build output files built by it.
 
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Opus 5.5 in Zoo Code, human review
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574636
-base-commit: efb16cc13b54f12633e466fb15615d5073c483dc
+ pkgs/by-name/mo/moonfire-nvr/ui.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mo/moonfire-nvr/ui.nix b/pkgs/by-name/mo/moonfire-nvr/ui.nix
+index b66bbf87a45a..e60a6fde6f1d 100644
+--- a/pkgs/by-name/mo/moonfire-nvr/ui.nix
++++ b/pkgs/by-name/mo/moonfire-nvr/ui.nix
+@@ -27,10 +27,18 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-U/SHOVlx0kj1hfl09KcPg3CQZX9HZE5SghVEThWL1RA=";
+   };
+ 
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm run build
++
++    runHook postBuild
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 
+-    cp -r public $out
++    cp -r dist $out
+ 
+     runHook postInstall
+   '';
