@@ -1,15 +1,25 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tela-circle-icon-theme: remove broken symlinks
-Date: Thu, 15 Oct 2026 08:32:17 +0000
-Message-ID: <571518.merged.1792053137@nixpkgs.nixlore.dev>
-In-Reply-To: <571518@nixpkgs.nixlore.dev>
-References: <571518@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/18]_linux:_trivial_builder_clean=E2=80=90ups?=
+Date: Thu, 15 Oct 2026 08:47:15 +0000
+Message-ID: <571141.rc4280917495@nixpkgs.nixlore.dev>
+In-Reply-To: <571141.patch.f64e61c6941c@nixpkgs.nixlore.dev>
+References: <571141@nixpkgs.nixlore.dev> <571141.patch.f64e61c6941c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571518
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571141#discussion_r4280917495
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7529d323f8f9926b38df356da2483c2a4e759d00.
+> diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
+> @@ -382,8 +382,8 @@ lib.makeOverridable (
+>        # from a `try-run` call from the Makefile
+>        rm -f $dev/lib/modules/${modDirVersion}/build/.[0-9]*.d
+>  
+> -      # Keep some extra files on some arches (powerpc, aarch64)
+> -      for f in arch/powerpc/lib/crtsavres.o arch/arm64/kernel/ftrace-mod.o; do
+> +      # Keep an extra file on powerpc
+> +      for f in arch/powerpc/lib/crtsavres.o; do
+
+This is only one static value now, so it doesn't need to be a loop any more.
