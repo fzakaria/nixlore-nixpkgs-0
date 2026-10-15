@@ -1,27 +1,17 @@
-From: "no-mood" <no-mood@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epic-games-launcher: init at 0.121.0
-Date: Thu, 15 Oct 2026 14:44:11 +0000
-Message-ID: <574139.rc4284441674@nixpkgs.nixlore.dev>
-In-Reply-To: <574139.rc4282544687@nixpkgs.nixlore.dev>
-References: <574139@nixpkgs.nixlore.dev> <574139.rc4282544687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 53.0 -> 54.0
+Date: Thu, 15 Oct 2026 14:44:15 +0000
+Message-ID: <574147.c6194831218@nixpkgs.nixlore.dev>
+In-Reply-To: <574147@nixpkgs.nixlore.dev>
+References: <574147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574139#discussion_r4284441674
-X-GitHub-Login: no-mood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574147#issuecomment-6194831218
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epic-games-launcher/package.nix b/pkgs/by-name/ep/epic-games-launcher/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +
-> +  passthru.updateScript = ./update.sh;
-> +
-> +  meta = {
-> +    description = "Desktop client for the Epic Games Store";
-> +    homepage = "https://launcher.epicgames.com/";
-> +    license = lib.licenses.unfree;
-> +    maintainers = [ ];
+This has the wrong cargoHash as far as I can tell.
 
-Added myself to the maintainer list in the first commit
+Please see: https://github.com/NixOS/nixpkgs/pull/574484
