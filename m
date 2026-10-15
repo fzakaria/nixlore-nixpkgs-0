@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.vue.volar: 3.3.12 -> 3.3.13
-Date: Thu, 15 Oct 2026 00:36:45 +0000
-Message-ID: <574206.patch.ace4f89133d0@nixpkgs.nixlore.dev>
-In-Reply-To: <574206@nixpkgs.nixlore.dev>
-References: <574206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/tests/strings.sh: accept Nix and Lix error wording
+Date: Thu, 15 Oct 2026 00:36:51 +0000
+Message-ID: <574183.rc4277772641@nixpkgs.nixlore.dev>
+In-Reply-To: <574183.rc4277398069@nixpkgs.nixlore.dev>
+References: <574183@nixpkgs.nixlore.dev> <574183.rc4277398069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574206/commits/ace4f89133d0906a3e843bbdce13106226abd753
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574183#discussion_r4277772641
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/tests/strings.sh b/lib/tests/strings.sh
+> @@ -42,19 +42,31 @@ expectSuccess() {
+> [...]
+> +    die "Error was $stderr, but none of these regexes matched: ${expectedErrorRegexes[*]}"
+>  }
+> 
+> -expectFailure 'escapeShellArg /does-not-exist' "error: path '/does-not-exist' does not exist"
+> +# Nix and Lix have different wording here.
+> +expectFailure 'escapeShellArg /does-not-exist' \
+> +    "error: path '/does-not-exist' does not exist" \
+> +    "error: getting status of '/does-not-exist': No such file or directory"
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 1a1bca0b80f7..9cc1507d45f7 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5296,8 +5296,8 @@ let
-         mktplcRef = {
-           name = "volar";
-           publisher = "Vue";
--          version = "3.3.12";
--          hash = "sha256-IYQNPJFGOMHffDogLZ5VtYWw52h6zRPt3YL+fvgtXrQ=";
-+          version = "3.3.13";
-+          hash = "sha256-k5oXAxSreUgW4A6RfdftKaosRI3JyC0jpxJg3ZK+v6A=";
-         };
-         meta = {
-           changelog = "https://github.com/vuejs/language-tools/blob/master/CHANGELOG.md";
+Done.
