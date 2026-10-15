@@ -1,15 +1,17 @@
-From: "strangeglyph" <strangeglyph@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] fluxer-server: init at 0-unstable-2026-10-25
-Date: Thu, 15 Oct 2026 10:10:20 +0000
-Message-ID: <569846.c6189638115@nixpkgs.nixlore.dev>
-In-Reply-To: <569846@nixpkgs.nixlore.dev>
-References: <569846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: enable types doc-comments rendering for the nixpkgs manual
+Date: Thu, 15 Oct 2026 12:37:09 +0000
+Message-ID: <569842.c6192206395@nixpkgs.nixlore.dev>
+In-Reply-To: <569842@nixpkgs.nixlore.dev>
+References: <569842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569846#issuecomment-6189638115
-X-GitHub-Login: strangeglyph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569842#issuecomment-6192206395
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is ready for review now
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2026-10-14-documentation-team-meeting-notes/80573/1
