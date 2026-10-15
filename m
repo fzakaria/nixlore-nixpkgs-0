@@ -1,15 +1,19 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sl: make use of lib.licenses.sl
-Date: Wed, 14 Oct 2026 22:54:11 +0000
-Message-ID: <540727.merged.1792018451@nixpkgs.nixlore.dev>
-In-Reply-To: <540727@nixpkgs.nixlore.dev>
-References: <540727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages: add license information
+Date: Thu, 15 Oct 2026 20:18:33 +0000
+Message-ID: <540767.r5539346071@nixpkgs.nixlore.dev>
+In-Reply-To: <540767@nixpkgs.nixlore.dev>
+References: <540767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540727
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540767#pullrequestreview-5539346071
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f96b57c828a1ebc74854cb67cb8e13c5a0a8d17a.
+Approved.
+
+All looks good! Maybe you can add me as contributor to the commit (spent a few hours digging through licenses ;-p)
+
+Reviewed-by: Kupac <Kupac@users.noreply.github.com>
