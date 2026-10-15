@@ -1,19 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gram: fixed darwin build
-Date: Thu, 15 Oct 2026 20:22:59 +0000
-Message-ID: <574545.r5539398266@nixpkgs.nixlore.dev>
-In-Reply-To: <574545@nixpkgs.nixlore.dev>
-References: <574545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.*: convert all sha256 to hash in all fetchers
+Date: Thu, 15 Oct 2026 20:25:35 +0000
+Message-ID: <574448.r5539426275@nixpkgs.nixlore.dev>
+In-Reply-To: <574448@nixpkgs.nixlore.dev>
+References: <574448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574545#pullrequestreview-5539398266
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574448#pullrequestreview-5539426275
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thank you!
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
