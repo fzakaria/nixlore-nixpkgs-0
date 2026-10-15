@@ -1,43 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firebase-tools: 15.32.1 -> 15.34.0
-Date: Thu, 15 Oct 2026 06:40:39 +0000
-Message-ID: <574283.patch.b3a785aff2de@nixpkgs.nixlore.dev>
-In-Reply-To: <574283@nixpkgs.nixlore.dev>
-References: <574283@nixpkgs.nixlore.dev>
+Subject: Shaarli through 0.16.9 SSRF via Thumbnail Retrieval update-thumbnail Route
+Date: Thu, 15 Oct 2026 06:40:54 +0000
+Message-ID: <574284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574283/commits/b3a785aff2dec173b5fc30f444f60d4e5ee564fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574284
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firebase-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3020)
 
-diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
-index ac0ef67ffbde..04d48be9da85 100644
---- a/pkgs/by-name/fi/firebase-tools/package.nix
-+++ b/pkgs/by-name/fi/firebase-tools/package.nix
-@@ -11,17 +11,17 @@
- 
- buildNpmPackage rec {
-   pname = "firebase-tools";
--  version = "15.32.1";
-+  version = "15.34.0";
-   nodejs = nodejs_22;
- 
-   src = fetchFromGitHub {
-     owner = "firebase";
-     repo = "firebase-tools";
-     tag = "v${version}";
--    hash = "sha256-TvTrQhZ1Qf3URW7kGvuHhoBny8q0KNHbURBaNtz7nDo=";
-+    hash = "sha256-5pbsXZxPh3v98DpZif9+LLhPMu7EmZiWqO7RV78b4Gc=";
-   };
- 
--  npmDepsHash = "sha256-XtH5geTPYN3tChwWPtGTvdhaRxTjxE7ySSN4ZGQomI4=";
-+  npmDepsHash = "sha256-NEbG5YFq8ywclklQNZM/Bz7I430u7haZKzjhUQAnOqQ=";
- 
-   # No more package-lock.json in upstream src
-   postPatch = ''
+## [CVE-2026-110225](https://tracker.security.nixos.org/suggestions/by-id/54132) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-110225))
+
+**5.1 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**Shaarli through 0.16.9 SSRF via Thumbnail Retrieval update-thumbnail Route**
+Shaarli through 0.16.9 contains a server-side request forgery vulnerability that allows authenticated users to make the server request internal addresses by fetching bookmark thumbnails without private-address checks. Attackers can create bookmarks pointing to loopback, private, or cloud metadata addresses and trigger ThumbnailsController::ajaxUpdate or saving to send blind GET requests, with open_shaarli exposing this to any visitor.
+
+### References
+
+- https://hackmd.io/@1ExmmukzRMWN7B4gQ4W-4Q/shaarli-open-mode-thumbnail-fetch-ssrf (`third-party-advisory`)
+- https://github.com/shaarli/Shaarli/blob/bfeadb4e5856702c05279bb2a5c405f2ed802015/application/front/controller/admin/ThumbnailsController.php#L46-L64 (`technical-description`)
+- https://github.com/shaarli/Shaarli/blob/bfeadb4e5856702c05279bb2a5c405f2ed802015/application/Thumbnailer.php#L82-L98 (`technical-description`)
+- https://github.com/shaarli/Shaarli (`product`)
+- [VulnCheck Advisory: Shaarli through 0.16.9 SSRF via Thumbnail Retrieval update-thumbnail Route](https://www.vulncheck.com/advisories/shaarli-through-0.16.9-ssrf-via-thumbnail-retrieval-update-thumbnail-route) (`third-party-advisory`)
+
+## Affected packages
+
+- `shaarli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+shaarli+in%3Atitle+-%3E+in%3Atitle))
+  - 0.16.7@master
+  - 0.15.0@release-25.05
+  - 0.16.0@release-25.11
+  - 0.16.3@release-26.05
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/574284
