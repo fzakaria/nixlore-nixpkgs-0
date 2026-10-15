@@ -1,31 +1,17 @@
-From: "Ortley" <ortley@proton.me>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ace-of-penguins: fix .desktop Exec path
-Date: Thu, 15 Oct 2026 16:35:42 +0000
-Message-ID: <574522.patch.2d56e9d91e3d@nixpkgs.nixlore.dev>
-In-Reply-To: <574522@nixpkgs.nixlore.dev>
-References: <574522@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zathuraPkgs.zathura_core
+Date: Thu, 15 Oct 2026 16:37:20 +0000
+Message-ID: <574439.c6197193000@nixpkgs.nixlore.dev>
+In-Reply-To: <574439@nixpkgs.nixlore.dev>
+References: <574439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574522/commits/2d56e9d91e3db4ac349a9ea0f1a5a09b18543b9d
-X-GitHub-Login: Ortley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574439#issuecomment-6197193000
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/ace-of-penguins/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Ah, right. Sorry about that. ~~Check dependencies are necessary even if `doCheck = false;` because tests are now built unconditionally. I'll have to address this in #568046. Maybe I'll also get to enable tests on darwin.~~
 
-diff --git a/pkgs/by-name/ac/ace-of-penguins/package.nix b/pkgs/by-name/ac/ace-of-penguins/package.nix
-index 1f552e78cf05..8c8bee96de61 100644
---- a/pkgs/by-name/ac/ace-of-penguins/package.nix
-+++ b/pkgs/by-name/ac/ace-of-penguins/package.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-     let
-       generateItem = gameName: {
-         name = "ace-of-penguins-${gameName}";
--        exec = "${placeholder "out"}/bin/${gameName}";
-+        exec = gameName;
-         comment = "Ace of Penguins ${gameName} Card Game";
-         desktopName = gameName;
-         genericName = gameName;
+I misremembered: tests can still be controlled with the `tests-x11` and `tests-wayland` meson flags. I'd appreciate it if you could try #568046. It would also be helpful if you could try with `doCheck = true;` for girara and zathura_core.
