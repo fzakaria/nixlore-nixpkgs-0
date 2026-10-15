@@ -1,17 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: strip codex-voice-host
-Date: Thu, 15 Oct 2026 19:10:36 +0000
-Message-ID: <574525.r5538561076@nixpkgs.nixlore.dev>
-In-Reply-To: <574525@nixpkgs.nixlore.dev>
-References: <574525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 16.1.0 -> 16.2.0
+Date: Thu, 15 Oct 2026 19:10:50 +0000
+Message-ID: <574510.merged.1792091450@nixpkgs.nixlore.dev>
+In-Reply-To: <574510@nixpkgs.nixlore.dev>
+References: <574510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574525#pullrequestreview-5538561076
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574510
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+Merged into master as 48752ce043f693c1b57296b2f27cc392900f33f1.
