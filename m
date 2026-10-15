@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "felissedano" <felissedano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mujoco: 3.15.0 -> 3.16.0
-Date: Thu, 15 Oct 2026 00:26:02 +0000
-Message-ID: <573986.merged.1792023962@nixpkgs.nixlore.dev>
-In-Reply-To: <573986@nixpkgs.nixlore.dev>
-References: <573986@nixpkgs.nixlore.dev>
+Subject: Re: jetuml: crash on startup
+Date: Thu, 15 Oct 2026 00:59:34 +0000
+Message-ID: <573956.c6181921559@nixpkgs.nixlore.dev>
+In-Reply-To: <573956@nixpkgs.nixlore.dev>
+References: <573956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573986
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573956#issuecomment-6181921559
+X-GitHub-Login: felissedano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d84bc5f89fe6b91f9f3581079335def30e2be11f.
+Yeah it is very likely to be the issue of jdk version mismatch. The derivation uses nixpkgs' `jdk` package which is still on java 21 despite the lts version should be java 25 now. Thanks for pointing it out, I will look into it.
