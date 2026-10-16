@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: add UDP port 21820 in service module
-Date: Fri, 16 Oct 2026 18:01:33 +0000
-Message-ID: <551721.merged.1792173693@nixpkgs.nixlore.dev>
-In-Reply-To: <551721@nixpkgs.nixlore.dev>
-References: <551721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchCargoVendor: make crates URL configurable
+Date: Fri, 16 Oct 2026 18:04:41 +0000
+Message-ID: <551591.r5551808689@nixpkgs.nixlore.dev>
+In-Reply-To: <551591@nixpkgs.nixlore.dev>
+References: <551591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551721
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551591#pullrequestreview-5551808689
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2156ea2f1a65ab234006a22cc62eca151a1b0ca6.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
