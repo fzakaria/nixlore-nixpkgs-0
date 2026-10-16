@@ -1,58 +1,92 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/37] python3Packages.airthings-ble: 1.2.0 -> 1.3.1
-Date: Fri, 16 Oct 2026 21:01:49 +0000
-Message-ID: <574983.patch.35aa93e3b190@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/37] python3Packages.arcam-fmj: 3.0.0 -> 3.0.1.post1
+Date: Fri, 16 Oct 2026 21:01:50 +0000
+Message-ID: <574983.patch.832a66ee9ea8@nixpkgs.nixlore.dev>
 In-Reply-To: <574983@nixpkgs.nixlore.dev>
 References: <574983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/35aa93e3b190b27dd6dfb95dd910a2c4ddf902ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/832a66ee9ea8fcb2a3875a60cae0adaca8a9b259
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vincegio/airthings-ble/compare/1.2.0...1.3.1
+Diff: https://github.com/elupus/arcam_fmj/compare/3.0.0...3.0.1.post1
 
-Changelog: https://github.com/vincegio/airthings-ble/releases/tag/1.3.1
+Changelog: https://github.com/elupus/arcam_fmj/releases/tag/3.0.1.post1
 ---
- pkgs/development/python-modules/airthings-ble/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/arcam-fmj/default.nix      | 29 +++++++------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/airthings-ble/default.nix b/pkgs/development/python-modules/airthings-ble/default.nix
-index b8a9bfab784c..24a46372ab24 100644
---- a/pkgs/development/python-modules/airthings-ble/default.nix
-+++ b/pkgs/development/python-modules/airthings-ble/default.nix
-@@ -7,6 +7,7 @@
-   cbor2,
+diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
+index f76f57f12fe7..024ca0a5fa4a 100644
+--- a/pkgs/development/python-modules/arcam-fmj/default.nix
++++ b/pkgs/development/python-modules/arcam-fmj/default.nix
+@@ -3,12 +3,13 @@
+   buildPythonPackage,
+   pythonAtLeast,
    fetchFromGitHub,
-   poetry-core,
+-  setuptools,
++  hatchling,
++  uv-dynamic-versioning,
+   aiohttp,
+   attrs,
+   defusedxml,
+   serialx,
+-  pytest-asyncio_0,
 +  pytest-asyncio,
-   pytest-cov-stub,
+   pytest-aiohttp,
+   pytest-mock,
    pytestCheckHook,
-   pythonOlder,
-@@ -14,14 +15,14 @@
+@@ -16,17 +17,20 @@
  
  buildPythonPackage rec {
-   pname = "airthings-ble";
--  version = "1.2.0";
-+  version = "1.3.1";
+   pname = "arcam-fmj";
+-  version = "3.0.0";
++  version = "3.0.1.post1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "vincegio";
-     repo = "airthings-ble";
+     owner = "elupus";
+     repo = "arcam_fmj";
      tag = version;
--    hash = "sha256-y6vpkq3u5JKImwxevMupUVVAclUcsyrqxoIOYRK0YGQ=";
-+    hash = "sha256-W9Cy5iOwQKDeyr40w/U4V61YyW7LprS24rxkHZL0OCY=";
+-    hash = "sha256-LHNJSvXcc14SJtPckqnZRaRl06po8vZoaIuP+W/jT5k=";
++    hash = "sha256-hq1+RRF7ZQndsFNw+A6gLpLS2OCuMmjnCoYopSk6XiM=";
    };
  
-   build-system = [ poetry-core ];
-@@ -36,6 +37,7 @@ buildPythonPackage rec {
+-  build-system = [ setuptools ];
++  build-system = [
++    hatchling
++    uv-dynamic-versioning
++  ];
+ 
+   dependencies = [
+     aiohttp
+@@ -36,25 +40,12 @@ buildPythonPackage rec {
    ];
  
    nativeCheckInputs = [
+-    pytest-asyncio_0
 +    pytest-asyncio
-     pytest-cov-stub
+     pytest-aiohttp
+     pytest-mock
      pytestCheckHook
    ];
+ 
+-  disabledTests = lib.optionals (pythonAtLeast "3.12") [
+-    # stuck on EpollSelector.poll()
+-    "test_power"
+-    "test_multiple"
+-    "test_invalid_command"
+-    "test_state"
+-    "test_silent_server_request"
+-    "test_silent_server_disconnect"
+-    "test_heartbeat"
+-    "test_cancellation"
+-    "test_unsupported_zone"
+-  ];
+-
+   pythonImportsCheck = [
+     "arcam.fmj"
+     "arcam.fmj.client"
