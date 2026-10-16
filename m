@@ -1,87 +1,57 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] bulwark: 1.14.2 -> 1.22.1, nixos/bulwark: remove default policies and refer to upstream; update upstream config references, bulwark-plugins: add missing plugins from extension store, bulwark-plugins: update
-Date: Fri, 16 Oct 2026 17:47:11 +0000
-Message-ID: <574920@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] bulwark: 1.14.2 -> 1.22.0
+Date: Fri, 16 Oct 2026 17:47:12 +0000
+Message-ID: <574920.patch.487ab26427ee@nixpkgs.nixlore.dev>
+In-Reply-To: <574920@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/487ab26427ee1f980e519586cc70c556b12b0fe5
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bulwark to 1.22.2
-
-[Changelog v1.15.0](https://github.com/bulwarkmail/webmail/releases/tag/1.15.0)
-[Changelog v1.16.0](https://github.com/bulwarkmail/webmail/releases/tag/1.16.0)
-[Changelog v1.17.0](https://github.com/bulwarkmail/webmail/releases/tag/1.17.0)
-[Changelog v1.17.1](https://github.com/bulwarkmail/webmail/releases/tag/1.17.1)
-[Changelog v1.17.2](https://github.com/bulwarkmail/webmail/releases/tag/1.17.2)
-[Changelog v1.18.0](https://github.com/bulwarkmail/webmail/releases/tag/1.18.0)
-[Changelog v1.19.0](https://github.com/bulwarkmail/webmail/releases/tag/1.19.0)
-[Changelog v1.19.1](https://github.com/bulwarkmail/webmail/releases/tag/1.19.1)
-[Changelog v1.20.0](https://github.com/bulwarkmail/webmail/releases/tag/1.20.0)
-[Changelog v1.21.0](https://github.com/bulwarkmail/webmail/releases/tag/1.21.0)
-[Changelog v1.21.1](https://github.com/bulwarkmail/webmail/releases/tag/1.21.1)
-[Changelog v1.21.2](https://github.com/bulwarkmail/webmail/releases/tag/1.21.2)
-[Changelog v1.21.3](https://github.com/bulwarkmail/webmail/releases/tag/1.21.3)
-[Changelog v1.22.0](https://github.com/bulwarkmail/webmail/releases/tag/1.22.0)
-[Changelog v1.22.1](https://github.com/bulwarkmail/webmail/releases/tag/1.22.1)
-[Changelog v1.22.2](https://github.com/bulwarkmail/webmail/releases/tag/1.22.2)
-Diff: [https://github.com/bulwarkmail/webmail/compare/1.14.2...1.22.2](https://github.com/bulwarkmail/webmail/compare/1.14.2...1.22.2)
-
-## Plugins
-
-### Official plugins
-
-Now mostly fetched from GitHub tags and some have been updated to newer versions, unfortunately, there is no changelog.
-
-### pgp-true-end-to-end
-
-Updated to  v2.0.1
-
-[Changelog v2.0.1](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.1)
-[Changelog v2.0.2](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.2)
-[Changelog v2.0.3](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.3)
-[Changelog v2.1.0](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.1.0)
-Diff: [https://github.com/paulhenry46/pgp-plugin/compare/2.0.0...2.1.0](https://github.com/paulhenry46/pgp-plugin/compare/2.0.0...2.1.0)
-
-### New plugins
-
-I added all missing plugins from the official extension store
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574920
-base-commit: 1eb11bb1e8b58b3de37332a744665ec5b9fc023e
+ pkgs/by-name/bu/bulwark/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bu/bulwark/package.nix b/pkgs/by-name/bu/bulwark/package.nix
+index 535a50344026..8ca4d14f85ab 100644
+--- a/pkgs/by-name/bu/bulwark/package.nix
++++ b/pkgs/by-name/bu/bulwark/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "bulwark";
+-  version = "1.14.2";
++  version = "1.22.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bulwarkmail";
+     repo = "webmail";
+     tag = finalAttrs.version;
+-    hash = "sha256-fVYFas6YWt3IEXPFodduTLDk4jtGUaZpgSGXP7yUZcQ=";
++    hash = "sha256-RA0lM/lg3m4ooJqRC3XdkTw/7evIH+dm+oZfHBEeaSE=";
+     leaveDotGit = true;
+     postFetch = ''
+       cd "$out"
+@@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
+   };
+-  npmDepsHash = "sha256-0a/41q/e7h6FdBSJKhVPBHxEFsUdPLaA4yIpptBeQIU=";
++  npmDepsHash = "sha256-vr9t2zRfp2hvvE03Bomdb63cyPB5c25F30Tws2UbzsM=";
+ 
+   strictDeps = true;
+ 
+@@ -50,6 +50,9 @@ buildNpmPackage (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
+ 
++    node scripts/build-pst-worker.mjs
++    node scripts/build-store-worker.mjs
++    node scripts/build-plugin-sandbox.mjs
+     NEXT_TELEMETRY_DISABLED=1 GIT_COMMIT=$(cat COMMIT) node_modules/.bin/next build --webpack
+ 
+     runHook postBuild
