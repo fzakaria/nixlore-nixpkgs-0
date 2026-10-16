@@ -1,17 +1,41 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored OpenSSL libraries
-Date: Fri, 16 Oct 2026 11:44:36 +0000
-Message-ID: <570550.c6214766355@nixpkgs.nixlore.dev>
-In-Reply-To: <570550@nixpkgs.nixlore.dev>
-References: <570550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocron: 0.11.0 -> 0.13.3
+Date: Fri, 16 Oct 2026 13:19:07 +0000
+Message-ID: <570412.c6216381493@nixpkgs.nixlore.dev>
+In-Reply-To: <570412@nixpkgs.nixlore.dev>
+References: <570412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-6214766355
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570412#issuecomment-6216381493
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `tor-browser` does in fact vendor openssl (we have a binary package), but that looks fine, it is actually currently _newer_ than what we have in nixpkgs.
+## :white_check_mark: `nixpkgs-review` result
 
-(im one of our tor-browser maintainers.) indeed it does. i don't mind pulling in our openssl instead; it's just used for the `tor` binary within tor browser. i haven't felt too pressed about getting to it since tor-browser updates at least every two weeks, and they pull the latest openssl at time of update at that point, so they're rarely far behind. but we probably should pull in our own openssl, or even our `tor` (since that updates faster, and ive talked to the tor browser team and confirmed it poses no privacy risk) to fix this soon.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 570412`
+Commit: [`7b2000fd341d7764baaa24038b933c886cd41dbd`](https://github.com/NixOS/nixpkgs/commit/7b2000fd341d7764baaa24038b933c886cd41dbd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b2000fd341d7764baaa24038b933c886cd41dbd..pull/570412/head))
+Merge: [`6870a8f55a69ad404d60e7b180209a1f17498378`](https://github.com/NixOS/nixpkgs/commit/6870a8f55a69ad404d60e7b180209a1f17498378)
+
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/38906369779/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gocron
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gocron
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
