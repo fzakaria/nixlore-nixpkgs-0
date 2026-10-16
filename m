@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minimax-mcp: 0-unstable-2026-03-19 -> 0-unstable-2026-08-20
-Date: Fri, 16 Oct 2026 23:11:07 +0000
-Message-ID: <568836.rc4300134218@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 23:13:06 +0000
+Message-ID: <568836.rc4300145037@nixpkgs.nixlore.dev>
 In-Reply-To: <568836.rc4299239216@nixpkgs.nixlore.dev>
 References: <568836@nixpkgs.nixlore.dev> <568836.rc4299239216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568836#discussion_r4300134218
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568836#discussion_r4300145037
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    mcp
 > +    mcp_2
 
-Why should it not be allowed? This is a leaf package.
+Use `overrideScope`.
