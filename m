@@ -1,26 +1,26 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean-lsp-mcp: 0.28.1 -> 0.31.0
-Date: Fri, 16 Oct 2026 20:51:49 +0000
-Message-ID: <568834.rc4299224176@nixpkgs.nixlore.dev>
-In-Reply-To: <568834.patch.29bc96b1dbcb@nixpkgs.nixlore.dev>
-References: <568834@nixpkgs.nixlore.dev> <568834.patch.29bc96b1dbcb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimax-mcp: 0-unstable-2026-03-19 -> 0-unstable-2026-08-20
+Date: Fri, 16 Oct 2026 20:53:17 +0000
+Message-ID: <568836.rc4299239216@nixpkgs.nixlore.dev>
+In-Reply-To: <568836.patch.531c49e8f1d8@nixpkgs.nixlore.dev>
+References: <568836@nixpkgs.nixlore.dev> <568836.patch.531c49e8f1d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568834#discussion_r4299224176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568836#discussion_r4299239216
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/lean-lsp-mcp/package.nix b/pkgs/by-name/le/lean-lsp-mcp/package.nix
-> @@ -15,21 +15,22 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> diff --git a/pkgs/by-name/mi/minimax-mcp/package.nix b/pkgs/by-name/mi/minimax-mcp/package.nix
+> @@ -6,20 +6,20 @@
 > [...]
 >    };
 >  
->    build-system = with python3Packages; [ setuptools ];
+>    pyproject = true;
+>    build-system = [ python3Packages.setuptools ];
 >  
 >    dependencies = with python3Packages; [
->      leanclient
 > -    mcp
 > +    mcp_2
 
