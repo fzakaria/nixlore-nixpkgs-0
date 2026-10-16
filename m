@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sope: 5.12.11 -> 5.12.12
-Date: Fri, 16 Oct 2026 20:20:42 +0000
-Message-ID: <574666.merged.1792182042@nixpkgs.nixlore.dev>
-In-Reply-To: <574666@nixpkgs.nixlore.dev>
-References: <574666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.70.6 -> 1.71.0
+Date: Fri, 16 Oct 2026 20:21:04 +0000
+Message-ID: <574959.c6223968667@nixpkgs.nixlore.dev>
+In-Reply-To: <574959@nixpkgs.nixlore.dev>
+References: <574959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574666
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574959#issuecomment-6223968667
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 334900f5a16c26093eb29e9bf1db315d05f730f0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574959`
+Commit: `c9b066226fc27cf75a4dd0025d16eebd1bae785a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nerva
