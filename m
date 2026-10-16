@@ -1,47 +1,30 @@
-From: "Tyce Herrman" <Tyce.Herrman@pm.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] harper-desktop: keep installation checks compatible with strict sandboxing
-Date: Fri, 16 Oct 2026 21:18:50 +0000
-Message-ID: <574988.patch.47d776493069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] harper-desktop: check installed bundle version and executable
+Date: Fri, 16 Oct 2026 21:25:31 +0000
+Message-ID: <574988.c6225000442@nixpkgs.nixlore.dev>
 In-Reply-To: <574988@nixpkgs.nixlore.dev>
 References: <574988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574988/commits/47d776493069a20bd6f33a0d3a339af6b83d7e00
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574988#issuecomment-6225000442
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Validate signatures separately because Apple codesign requires host access and rcodesign cannot verify complete bundles.
+## :x: `nixpkgs-review` result
 
-Assisted-by: Codex (GPT-6)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 574988`
+Commit: [`d59fcb5dc3cbf85d2d6835cb2a204acef95922f0`](https://github.com/NixOS/nixpkgs/commit/d59fcb5dc3cbf85d2d6835cb2a204acef95922f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d59fcb5dc3cbf85d2d6835cb2a204acef95922f0..pull/574988/head))
+Merge: [`65c71737c474817ecfbe64faff10d7b7f51ba948`](https://github.com/NixOS/nixpkgs/commit/65c71737c474817ecfbe64faff10d7b7f51ba948)
+
+Triggered by @TyceHerrman (22066434)
+Logs: https://github.com/TyceHerrman/nixpkgs-review-gha/actions/runs/38968499613/attempts/1
+
 ---
- pkgs/by-name/ha/harper-desktop/package.nix | 8 --------
- 1 file changed, 8 deletions(-)
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
 
-diff --git a/pkgs/by-name/ha/harper-desktop/package.nix b/pkgs/by-name/ha/harper-desktop/package.nix
-index 960487f82cb5..b592e3074cb3 100644
---- a/pkgs/by-name/ha/harper-desktop/package.nix
-+++ b/pkgs/by-name/ha/harper-desktop/package.nix
-@@ -38,11 +38,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   # stable macOS Accessibility permissions.
-   dontFixup = true;
- 
--  # Apple's verifier is required to check the complete signed app bundle.
--  sandboxProfile = ''
--    (allow file-read* process-exec (literal "/usr/bin/codesign"))
--  '';
--
-   nativeInstallCheckInputs = [ re-plistbuddy ];
-   doInstallCheck = true;
-   installCheckPhase = ''
-@@ -60,9 +55,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     test -n "$executable"
-     test -x "$app/Contents/MacOS/$executable"
- 
--    # rcodesign verify only supports individual Mach-O files, not app bundles.
--    /usr/bin/codesign --verify --deep --strict --verbose=2 "$app"
--
-     runHook postInstallCheck
-   '';
- 
+- harper-desktop
