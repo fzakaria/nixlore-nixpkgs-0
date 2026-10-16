@@ -1,24 +1,64 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python314Packages.mcdreforged: 2.15.7 -> 2.16.0
-Date: Fri, 16 Oct 2026 03:21:54 +0000
-Message-ID: <574688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.mcdreforged: 2.15.7 -> 2.16.0
+Date: Fri, 16 Oct 2026 03:21:55 +0000
+Message-ID: <574688.patch.1443708d7577@nixpkgs.nixlore.dev>
+In-Reply-To: <574688@nixpkgs.nixlore.dev>
+References: <574688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574688/commits/1443708d7577c44aaca020e49bbc2f6b425dc1df
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #574315.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4592b108487c60b774523a967599223bbd43bf28)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574688
-base-commit: 51c53e812c722c48c778ea3c610b2ebfda66c7f5
+ pkgs/development/python-modules/mcdreforged/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mcdreforged/default.nix b/pkgs/development/python-modules/mcdreforged/default.nix
+index 0187158c128d..217e9ac7e4eb 100644
+--- a/pkgs/development/python-modules/mcdreforged/default.nix
++++ b/pkgs/development/python-modules/mcdreforged/default.nix
+@@ -12,23 +12,25 @@
+   pathspec,
+   prompt-toolkit,
+   psutil,
++  pydantic,
+   requests,
+   resolvelib,
+   ruamel-yaml,
+   setuptools,
+   typing-extensions,
++  wcwidth,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mcdreforged";
+-  version = "2.15.7";
++  version = "2.16.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "MCDReforged";
+     repo = "MCDReforged";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-e1JrDh8Zio+TCVCVvH8tBE/tY5ja3Nr3dCQRJwRqYh4=";
++    hash = "sha256-D/g3mLXEAOYimSjNrAfM3mIyTZenbkLKmanhfmV1InI=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -41,10 +43,12 @@ buildPythonPackage (finalAttrs: {
+     pathspec
+     prompt-toolkit
+     psutil
++    pydantic
+     requests
+     resolvelib
+     ruamel-yaml
+     typing-extensions
++    wcwidth
+   ];
+ 
+   nativeCheckInputs = [
