@@ -1,52 +1,93 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <gliczy.h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scx.rustcheds: 1.1.2 -> 1.1.4
-Date: Fri, 16 Oct 2026 20:26:22 +0000
-Message-ID: <574970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scx.rustcheds: 1.1.2 -> 1.1.4
+Date: Fri, 16 Oct 2026 20:26:23 +0000
+Message-ID: <574970.patch.64bb92e10636@nixpkgs.nixlore.dev>
+In-Reply-To: <574970@nixpkgs.nixlore.dev>
+References: <574970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574970/commits/64bb92e106366cc84098f1b8570013780740c7e3
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sched-ext/scx/compare/v1.1.2...v1.1.4
-Changelog: https://github.com/sched-ext/scx/releases/tag/v1.1.4
+Pin llvmPackages_22 to fix build for scx_mavd:
 
-scx_lavd had a regression in 1.1.3 (https://github.com/NixOS/nixpkgs/issues/555996) which should be fixed in 1.1.4, @zimward could you test and confirm if that's the case?
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+scx_rustscheds>   called `Resu
+lt::unwrap()` on an `Err` value: scx_mavd registers cid-form struct_ops
+sched_ext_ops_cid but is built with clang 21.1.8, and clang before 22
+mishandles arena memory (memset() on it is lowered without the address
+space cast), which cid-form schedulers dependon. Use clang >= 22, or set
+SCX_ALLOW_OLD_CLANG=1 to build anyway.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574970
-base-commit: ea245723a8b280a36a8a294e136f835088a51a6c
+ pkgs/os-specific/linux/scx/scx_rustscheds.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+index da76c1e1336f..23c932f028da 100644
+--- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   rustPlatform,
+-  llvmPackages,
++  llvmPackages_22, # scx_mavd fails to build on clang <= 21. FIXME: Remove once llvmPackages defaults to clang >= 22
+   pkg-config,
+   installShellFiles,
+   elfutils,
+@@ -17,16 +17,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "scx_rustscheds";
+-  version = "1.1.2";
++  version = "1.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "sched-ext";
+     repo = "scx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-igrmrfimVOEJnFxMr9ghN6lAHwEBSFLLVrB2MQ72PXI=";
++    hash = "sha256-V+YokID74tDLR1urSeinsX3HePLBP9HFeo/NYMolH1A=";
+   };
+ 
+-  cargoHash = "sha256-CTEVdvw6aG/fFas2Fk3x9o4Sp2k3lHO/OLwUM8t9UjE=";
++  cargoHash = "sha256-ZXn8wko5rthNkpu6BaVciKDYb1CXUQvfSmH3iSSjLZ0=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   env = {
+-    BPF_CLANG = lib.getExe llvmPackages.clang;
++    BPF_CLANG = lib.getExe llvmPackages_22.clang;
+     RUSTFLAGS = lib.concatStringsSep " " [
+       "-C relocation-model=pic"
+       "-C link-args=-lelf"
+@@ -96,18 +96,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   passthru.tests.basic = nixosTests.scx;
+   passthru.updateScript = nix-update-script { };
+   passthru.schedulers = [
++    "scx_arena_libarena_selftests" # tool
+     "scx_beerland"
+     "scx_bpfland"
+     "scx_cake"
+     "scx_chaos"
+-    "scx_characterize"
++    "scx_characterize" # tool
+     "scx_cosmos"
++    "scx_eevdf"
+     "scx_flash"
+     "scx_flow"
+     "scx_forge"
+     "scx_lavd"
+     "scx_layered"
++    "scx_mavd"
+     "scx_mitosis"
++    "scx_mlfq"
++    "scx_nitosis"
+     "scx_p2dq"
+     "scx_pandemonium"
+     "scx_rlfifo"
