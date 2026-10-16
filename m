@@ -1,92 +1,189 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github: Bump actions/create-github-app-token from 3.2.0 to 3.3.0
-Date: Fri, 16 Oct 2026 11:24:36 +0000
-Message-ID: <574807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github: Bump actions/create-github-app-token from 3.2.0 to 3.3.0
+Date: Fri, 16 Oct 2026 11:24:37 +0000
+Message-ID: <574807.patch.68ceec67cf33@nixpkgs.nixlore.dev>
+In-Reply-To: <574807@nixpkgs.nixlore.dev>
+References: <574807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574807/commits/68ceec67cf339a374a5b9eefff8a16acb429a368
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 3.2.0 to 3.3.0.
-
-Release notes
-*Sourced from actions/create-github-app-token's releases <https://github.com/actions/create-github-app-token/releases>.*
-<blockquote>
-<h2>v3.3.0</h2>
-<h2>3.3.0 <https://github.com/actions/create-github-app-token/compare/v3.2.0...v3.3.0> (2026-10-12)</h2>
-<h3>Features</h3>
-
-- update permission inputs (#399 <https://redirect.github.com/actions/create-github-app-token/issues/399>) (a47236f <https://github.com/actions/create-github-app-token/commit/a47236f79f79fcbc3532af49fe3a5ded89529b6e>)
-
-<h3>Bug Fixes</h3>
-
-- **deps:** bump nested undici from 6.24.0 to 6.29.0 (#403 <https://redirect.github.com/actions/create-github-app-token/issues/403>) (12461a3 <https://github.com/actions/create-github-app-token/commit/12461a3a794e67c032f1eff5bb95ece9427eb4fb>)
-- **deps:** bump the production-dependencies group across 1 directory with 3 updates (#395 <https://redirect.github.com/actions/create-github-app-token/issues/395>) (a69c19d <https://github.com/actions/create-github-app-token/commit/a69c19ddfdf8e1ab093900e0064524ce9309c807>)
-
-</blockquote>
-
-Changelog
-*Sourced from actions/create-github-app-token's changelog <https://github.com/actions/create-github-app-token/blob/main/CHANGELOG.md>.*
-<blockquote>
-<h1>Changelog</h1>
-<h2>3.3.0 <https://github.com/actions/create-github-app-token/compare/v3.2.0...v3.3.0> (2026-10-12)</h2>
-<h3>Features</h3>
-
-- update permission inputs (#399 <https://redirect.github.com/actions/create-github-app-token/issues/399>) (a47236f <https://github.com/actions/create-github-app-token/commit/a47236f79f79fcbc3532af49fe3a5ded89529b6e>)
-
-<h3>Bug Fixes</h3>
-
-- **deps:** bump nested undici from 6.24.0 to 6.29.0 (#403 <https://redirect.github.com/actions/create-github-app-token/issues/403>) (12461a3 <https://github.com/actions/create-github-app-token/commit/12461a3a794e67c032f1eff5bb95ece9427eb4fb>)
-- **deps:** bump the production-dependencies group across 1 directory with 3 updates (#395 <https://redirect.github.com/actions/create-github-app-token/issues/395>) (a69c19d <https://github.com/actions/create-github-app-token/commit/a69c19ddfdf8e1ab093900e0064524ce9309c807>)
-
-<h2>3.2.0 <https://github.com/actions/create-github-app-token/compare/v3.1.1...v3.2.0> (2026-05-12)</h2>
-<h3>Features</h3>
-
-- add support for enterprise-level GitHub Apps (#263 <https://redirect.github.com/actions/create-github-app-token/issues/263>) (952a2a7 <https://github.com/actions/create-github-app-token/commit/952a2a7073df6bfa5f49bc469ec895b6ec1acea4>)
-- support full repository names in `repositories` input (#372 <https://redirect.github.com/actions/create-github-app-token/issues/372>) (85eb8dd <https://github.com/actions/create-github-app-token/commit/85eb8dd41472213aed25d1a126460e0069138ab6>)
-
-<h3>Bug Fixes</h3>
-
-- **deps:** bump `@​actions/core` from 3.0.0 to 3.0.1 in the production-dependencies group (#364 <https://redirect.github.com/actions/create-github-app-token/issues/364>) (43e5c34 <https://github.com/actions/create-github-app-token/commit/43e5c345bfd4d4f3ecea019ad0042001a09dd857>)
-- validate private-key input (#376 <https://redirect.github.com/actions/create-github-app-token/issues/376>) (f24bbd8 <https://github.com/actions/create-github-app-token/commit/f24bbd89643991c0de27ae823c01791b2c6bafdd>)
-
-</blockquote>
-
-Commits
-
-- `64ab729` <https://github.com/actions/create-github-app-token/commit/64ab729a6294000f5aa4a4bc0b73d1f32bc45510> chore(main): release 3.3.0 (#402 <https://redirect.github.com/actions/create-github-app-token/issues/402>)
-- `f3a828e` <https://github.com/actions/create-github-app-token/commit/f3a828e4b91180d3a46ac1f4b43fa8384b0dea07> ci: create signed dist commits in release workflow (#404 <https://redirect.github.com/actions/create-github-app-token/issues/404>)
-- `655017f` <https://github.com/actions/create-github-app-token/commit/655017ffa7c6b0c6e4210729fa6bce35cacd8ca0> docs: clarify when owner grants access to all repositories (#378 <https://redirect.github.com/actions/create-github-app-token/issues/378>)
-- `12461a3` <https://github.com/actions/create-github-app-token/commit/12461a3a794e67c032f1eff5bb95ece9427eb4fb> fix(deps): bump nested undici from 6.24.0 to 6.29.0 (#403 <https://redirect.github.com/actions/create-github-app-token/issues/403>)
-- `a47236f` <https://github.com/actions/create-github-app-token/commit/a47236f79f79fcbc3532af49fe3a5ded89529b6e> feat: update permission inputs (#399 <https://redirect.github.com/actions/create-github-app-token/issues/399>)
-- `a69c19d` <https://github.com/actions/create-github-app-token/commit/a69c19ddfdf8e1ab093900e0064524ce9309c807> fix(deps): bump the production-dependencies group across 1 directory with 3 u...
-- `d5cb7ae` <https://github.com/actions/create-github-app-token/commit/d5cb7ae41d64331820d88810a4878e0942ec992a> build(deps): bump actions/checkout from 6 to 7 (#384 <https://redirect.github.com/actions/create-github-app-token/issues/384>)
-- `575da86` <https://github.com/actions/create-github-app-token/commit/575da866bd0a42d7f234a8645831d55573252b09> build(deps): bump stefanzweifel/git-auto-commit-action from 7.1.0 to 7.2.0 in...
-- `e85f677` <https://github.com/actions/create-github-app-token/commit/e85f677b44da0d1f08115ce52cdfd8fd2c69874a> test: omit stack traces from snapshots (#401 <https://redirect.github.com/actions/create-github-app-token/issues/401>)
-- `9419396` <https://github.com/actions/create-github-app-token/commit/9419396df4d5672241cfb593dadc19758e54a204> build(deps-dev): bump c8 from 11.0.0 to 12.0.0 (#400 <https://redirect.github.com/actions/create-github-app-token/issues/400>)
-- Additional commits viewable in compare view <https://github.com/actions/create-github-app-token/compare/bcd2ba49218906704ab6c1aa796996da409d3eb1...64ab729a6294000f5aa4a4bc0b73d1f32bc45510>
-
-[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/create-github-app-token&package-manager=github_actions&previous-version=3.2.0&new-version=3.3.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-
-Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
-
-[//]: # (dependabot-automerge-start)
-[//]: # (dependabot-automerge-end)
+- [Release notes](https://github.com/actions/create-github-app-token/releases)
+- [Changelog](https://github.com/actions/create-github-app-token/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/actions/create-github-app-token/compare/bcd2ba49218906704ab6c1aa796996da409d3eb1...64ab729a6294000f5aa4a4bc0b73d1f32bc45510)
 
 ---
+updated-dependencies:
+- dependency-name: actions/create-github-app-token
+  dependency-version: 3.3.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-Dependabot commands and options
-You can trigger Dependabot actions by commenting on this PR:
-- `@dependabot rebase` will rebase this PR
-- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
-- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
-- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
-
+Signed-off-by: dependabot[bot] <support@github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574807
-base-commit: 979454adac0666af3be92cac17671becff748ea0
+ .github/workflows/backport.yml            | 2 +-
+ .github/workflows/bot.yml                 | 2 +-
+ .github/workflows/check.yml               | 6 +++---
+ .github/workflows/comment.yml             | 2 +-
+ .github/workflows/edited.yml              | 2 +-
+ .github/workflows/eval.yml                | 2 +-
+ .github/workflows/periodic-merge.yml      | 2 +-
+ .github/workflows/pull-request-target.yml | 2 +-
+ .github/workflows/review.yml              | 2 +-
+ .github/workflows/teams.yml               | 2 +-
+ 10 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 728c8e7bfff4..eb6ef7738e22 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -27,7 +27,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+         id: app-token
+         with:
+           client-id: ${{ vars.NIXPKGS_CI_CLIENT_ID }}
+diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
+index b2e91ad485bf..1b1dd75895d0 100644
+--- a/.github/workflows/bot.yml
++++ b/.github/workflows/bot.yml
+@@ -53,7 +53,7 @@ jobs:
+         working-directory: ci/github-script
+ 
+       # Use a GitHub App, because it has much higher rate limits: 12,500 instead of 5,000 req / hour.
+-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+         if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_CLIENT_ID
+         id: app-token
+         with:
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index e426cfeda106..fd7e9e294693 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -58,7 +58,7 @@ jobs:
+         run: npm ci --package-lock-only=false --no-audit bottleneck
+         working-directory: trusted/ci/github-script
+ 
+-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+         if: github.event_name != 'pull_request' && vars.NIXPKGS_COMMIT_CHECK_CLIENT_ID
+         id: app-token
+         with:
+@@ -108,7 +108,7 @@ jobs:
+           sparse-checkout: |
+             ci/github-script
+ 
+-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+         if: github.event_name != 'pull_request' && vars.NIXPKGS_MANUAL_EDIT_CHECK_CLIENT_ID
+         id: app-token
+         with:
+@@ -158,7 +158,7 @@ jobs:
+         run: npm ci --package-lock-only=false --no-audit bottleneck
+         working-directory: trusted/ci/github-script
+ 
+-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+         if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_CLIENT_ID
+         id: app-token
+         with:
+diff --git a/.github/workflows/comment.yml b/.github/workflows/comment.yml
+index 53d20b6927f8..da3a94fd6923 100644
+--- a/.github/workflows/comment.yml
++++ b/.github/workflows/comment.yml
+@@ -30,7 +30,7 @@ jobs:
+             ci/github-script
+ 
+       # Use the GitHub App to make sure the reaction happens with the same user who will later merge.
+-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+         if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_CLIENT_ID
+         id: app-token
+         with:
+diff --git a/.github/workflows/edited.yml b/.github/workflows/edited.yml
+index f6dcb7e8807e..bc5ec77b9da7 100644
+--- a/.github/workflows/edited.yml
++++ b/.github/workflows/edited.yml
+@@ -36,7 +36,7 @@ jobs:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+       # We only need Pull Requests: write here, but the app is also used for backports.
+-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+         id: app-token
+         with:
+           client-id: ${{ vars.NIXPKGS_CI_CLIENT_ID }}
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 16a758aba5f9..657df90fe3d3 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -354,7 +354,7 @@ jobs:
+               target_url
+             })
+ 
+-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+         if: github.event_name == 'pull_request_target' && vars.NIXPKGS_BRANCH_CHECK_CLIENT_ID
+         id: app-token
+         with:
+diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
+index 9398f3ea2310..2d2d7c72f27d 100644
+--- a/.github/workflows/periodic-merge.yml
++++ b/.github/workflows/periodic-merge.yml
+@@ -26,7 +26,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+         id: app-token
+         with:
+           client-id: ${{ vars.NIXPKGS_CI_CLIENT_ID }}
+diff --git a/.github/workflows/pull-request-target.yml b/.github/workflows/pull-request-target.yml
+index 8bfb565d67b3..2d64b00dd2e2 100644
+--- a/.github/workflows/pull-request-target.yml
++++ b/.github/workflows/pull-request-target.yml
+@@ -45,7 +45,7 @@ jobs:
+ 
+       # It's fine to reuse this app in the 'eval / compare' job,
+       # because this job has to run before that one.
+-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+         if: vars.NIXPKGS_BRANCH_CHECK_CLIENT_ID && github.actor != 'dependabot[bot]'
+         id: app-token
+         with:
+diff --git a/.github/workflows/review.yml b/.github/workflows/review.yml
+index bc7bfc55434a..e9dec9c42d5e 100644
+--- a/.github/workflows/review.yml
++++ b/.github/workflows/review.yml
+@@ -27,7 +27,7 @@ jobs:
+             ci/github-script
+ 
+       # Use the GitHub App to make sure the reaction happens with the same user who will later merge.
+-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+         if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_CLIENT_ID
+         id: app-token
+         with:
+diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
+index eda50cf4f98a..fff33a4bb12e 100644
+--- a/.github/workflows/teams.yml
++++ b/.github/workflows/teams.yml
+@@ -19,7 +19,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered and to
+       # request team member lists.
+-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+         id: app-token
+         with:
+           client-id: ${{ vars.NIXPKGS_CI_CLIENT_ID }}
