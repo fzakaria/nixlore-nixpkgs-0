@@ -1,32 +1,53 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinchflat: mark with knownVulnerabilities
-Date: Fri, 16 Oct 2026 13:43:14 +0000
-Message-ID: <574849.patch.99a4982badda@nixpkgs.nixlore.dev>
-In-Reply-To: <574849@nixpkgs.nixlore.dev>
-References: <574849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] limo: fix build
+Date: Fri, 16 Oct 2026 13:45:41 +0000
+Message-ID: <574850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574849/commits/99a4982badda78e2a58d816faad26410c173d478
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574850
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lack of upstream maintenance means dependency vulnerabilities are not being addressed
----
- pkgs/by-name/pi/pinchflat/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+limo: fix build
+GCC 16 reduced its transitive standard-library includes, which broke limo's reliance on implicit headers.
+Add a patch to adds the missing includes.
 
-diff --git a/pkgs/by-name/pi/pinchflat/package.nix b/pkgs/by-name/pi/pinchflat/package.nix
-index 832c86480641..e509ac90ef0d 100644
---- a/pkgs/by-name/pi/pinchflat/package.nix
-+++ b/pkgs/by-name/pi/pinchflat/package.nix
-@@ -89,5 +89,8 @@ beamPackages.mixRelease rec {
-     maintainers = with lib.maintainers; [ charludo ];
-     platforms = lib.platforms.unix;
-     mainProgram = "pinchflat";
-+    knownVulnerabilities = [
-+      "multiple CVEs in dependencies. consider `pinchflat-ngx` fork as an alternative"
-+    ];
-   };
- }
+Closes #574214
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574850
+base-commit: 9e2958c7476b72a8a4db238f8eaf8cd38cf9284e
