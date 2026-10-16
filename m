@@ -1,15 +1,27 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixosTests.bittorrent
-Date: Fri, 25 Sep 2026 16:38:04 +0000
-Message-ID: <495821.c5835940036@nixpkgs.nixlore.dev>
-In-Reply-To: <495821@nixpkgs.nixlore.dev>
-References: <495821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] various: use installFonts hook
+Date: Fri, 16 Oct 2026 04:03:36 +0000
+Message-ID: <495715.rc4290810875@nixpkgs.nixlore.dev>
+In-Reply-To: <495715.rc3269367235@nixpkgs.nixlore.dev>
+References: <495715@nixpkgs.nixlore.dev> <495715.rc3269367235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495821#issuecomment-5835940036
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#discussion_r4290810875
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should just drop iptables support from the module and the package and require nftables.
+> diff --git a/pkgs/by-name/kh/khmeros/package.nix b/pkgs/by-name/kh/khmeros/package.nix
+> @@ -13,14 +14,7 @@ stdenvNoCC.mkDerivation rec {
+> [...]
+> -    runHook preInstall
+> -
+> -    mkdir -p $out/share/fonts
+> -    cp *.ttf $out/share/fonts
+> -
+> -    runHook postInstall
+> -  '';
+> +  nativeBuildInputs = [ installFonts ];
+
+Thanks, but the khmeros tarball doesn't contain a `__MACOSX` directory, only the `.ttf` files and Debian's `.pc/` quilt metadata, and the output only has `share/fonts/truetype/*.ttf`. `rm -r __MACOSX` would fail here since the directory doesn't exist. Did you mean a different package?
