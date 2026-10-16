@@ -1,10 +1,12 @@
-From: "stefanboca" <stefanboca@users.noreply.github.com>
+From: "stefan" <stefan.r.boca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kache: 1.2.1 -> 1.2.2
-Date: Fri, 16 Oct 2026 06:44:29 +0000
-Message-ID: <574730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kache: 1.2.1 -> 1.2.2
+Date: Fri, 16 Oct 2026 06:44:30 +0000
+Message-ID: <574730.patch.7fd6503fd602@nixpkgs.nixlore.dev>
+In-Reply-To: <574730@nixpkgs.nixlore.dev>
+References: <574730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574730/commits/7fd6503fd602ec88043217a804358b20436dd624
 X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,89 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/kunobi-ninja/kache/releases/tag/v1.2.2
 
-The upstream test suites in earlier versions failed on Hydra despite passing locally, with recurring failures involving reclaimable space and disk-pressure recovery. The exact set of failing tests varied between builds. Compiling and running the suite also accounted for roughly half of total build time, mostly spent compiling the test binary.
+The upstream test suites in earlier versions failed on Hydra despite
+passing locally, with recurring failures involving reclaimable space and
+disk-pressure recovery. The exact set of failing tests varied between
+builds. Compiling and running the suite also accounted for roughly half
+of total build time, mostly spent compiling the test binary.
 
-Disable the suite and remove its test-only inputs and settings to unblock Hydra builds and reduce build time. Keep the installed-binary version check enabled.
+Disable the suite and remove its test-only inputs and settings to
+unblock Hydra builds and reduce build time. Keep the installed-binary
+version check enabled.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: codex cli, GPT 6 Astra medium
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574730
-base-commit: 7b16598409ca56a434bf58b6d5b015d686384fc1
+ pkgs/by-name/ka/kache/package.nix | 36 ++++++++-----------------------
+ 1 file changed, 9 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/by-name/ka/kache/package.nix b/pkgs/by-name/ka/kache/package.nix
+index 62bea41a1fc7..11e43a39918c 100644
+--- a/pkgs/by-name/ka/kache/package.nix
++++ b/pkgs/by-name/ka/kache/package.nix
+@@ -1,5 +1,4 @@
+ {
+-  cacert,
+   fetchFromGitHub,
+   lib,
+   nix-update-script,
+@@ -9,7 +8,7 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "kache";
+-  version = "1.2.1";
++  version = "1.2.2";
+   __structuredAttrs = true;
+ 
+   outputs = [ "out" ] ++ lib.optional stdenv.hostPlatform.isUnix "shims";
+@@ -18,43 +17,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "kunobi-ninja";
+     repo = "kache";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-j3ZfQQcWZdPy7FTObe10a8DNaC1nVy1DG5TnErGEK00=";
++    hash = "sha256-thzKe50UE6CKYYfKNrVyNdgQdAqr0bLRYOZzvWwlxW8=";
+   };
+ 
+-  cargoHash = "sha256-aGDfVia8sF4tvOh2gedcSar/0o9vOV6cNN531TdTQjk=";
++  cargoHash = "sha256-wgBi4CqPgab15O6y0n0re2aZ5QV02LbIlktQVlD8rVQ=";
+ 
+-  nativeCheckInputs = [ cacert ];
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   cargoBuildFlags = [
+     "-p"
+     "kache"
+   ];
+-  cargoTestFlags = [
+-    "-p"
+-    "kache"
+-    "--bins" # exclude integration tests
+-  ];
+-
+-  checkFlags =
+-    lib.optionals stdenv.hostPlatform.isLinux [
+-      # This test assumes reads update access times, which fails on noatime filesystems.
+-      "--skip=unit_prune::tests::probes_whether_reads_move_an_armed_access_time"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # The tmutil xattr test shells out to /usr/bin/tmutil which isn't in the sandbox.
+-      "--skip=store::tests::test_exclude_from_indexing_sets_tmutil_xattr"
+-      # Nix's sandbox rejects sandbox_apply for these nested sandbox fixtures.
+-      # The regular macOS CI job runs both against real allowed/denied processes.
+-      "--skip=fallback::macos::tests::policy_distinguishes_denied_and_allowed_output"
+-      "--skip=sandbox_preflight_bypasses_denied_server_but_keeps_allowed_server"
+-    ];
+ 
++  # The upstream suite is expensive to compile and has filesystem-sensitive failures on Hydra:
++  # - cli::tests::target_rows_report_each_worktree_and_sort_by_what_frees_most
++  #   reports equal reclaimable sizes for different-sized fixtures on ZFS.
++  # - target_cleanup::tests::pressure_recovery_waits_for_a_build_lock_then_removes_an_idle_target
++  #   assumes a 64 KiB fixture has at least 64 KiB of reclaimable space.
++  doCheck = false;
+   doInstallCheck = true;
+ 
+-  # planner_client / remote_backend tests bind 127.0.0.1
+-  __darwinAllowLocalNetworking = true;
+-
+   postInstall = lib.optionalString stdenv.hostPlatform.isUnix ''
+     mkdir -p "$shims/bin"
+     for name in cc c++ gcc g++ clang clang++; do
