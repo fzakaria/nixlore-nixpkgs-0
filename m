@@ -1,44 +1,47 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "santiagolxx" <santiagolxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python314Packages.mcdreforged: 2.15.7 -> 2.16.0
-Date: Fri, 16 Oct 2026 03:33:37 +0000
-Message-ID: <574688.c6207477739@nixpkgs.nixlore.dev>
-In-Reply-To: <574688@nixpkgs.nixlore.dev>
-References: <574688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] cubiclauncher: init at 36.0.0
+Date: Fri, 16 Oct 2026 03:34:58 +0000
+Message-ID: <574690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574688#issuecomment-6207477739
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574690
+X-GitHub-Login: santiagolxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 574688`
-Commit: [`1443708d7577c44aaca020e49bbc2f6b425dc1df`](https://github.com/NixOS/nixpkgs/commit/1443708d7577c44aaca020e49bbc2f6b425dc1df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1443708d7577c44aaca020e49bbc2f6b425dc1df..pull/574688/head))
-Merge: [`63871edc0f64b39164c9a804859cd1614b583669`](https://github.com/NixOS/nixpkgs/commit/63871edc0f64b39164c9a804859cd1614b583669)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/38845676184/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- mcdreforged (python313Packages.mcdreforged)
-- python314Packages.mcdreforged
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- mcdreforged (python313Packages.mcdreforged)
-- python314Packages.mcdreforged
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- mcdreforged (python313Packages.mcdreforged)
-- python314Packages.mcdreforged
+GitHub: https://github.com/NixOS/nixpkgs/pull/574690
+base-commit: 2e3c185146783fc4081c6c631b7039e43c291e4f
