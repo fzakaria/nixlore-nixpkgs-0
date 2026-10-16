@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/treewide: use `lib.getExe` or `lib.getExe'` when possible
-Date: Fri, 16 Oct 2026 17:18:34 +0000
-Message-ID: <567511.merged.1792171114@nixpkgs.nixlore.dev>
-In-Reply-To: <567511@nixpkgs.nixlore.dev>
-References: <567511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blackbox-terminal: 0.14.0-unstable-2025-08-29 -> 0.15.2
+Date: Fri, 16 Oct 2026 22:37:26 +0000
+Message-ID: <567193.c6226008433@nixpkgs.nixlore.dev>
+In-Reply-To: <567193@nixpkgs.nixlore.dev>
+References: <567193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567511
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567193#issuecomment-6226008433
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76bd0dd48c283def8cee73bbcddfef2d48e59035.
+Weird. If I try to build this normally or fetch the source tarball using wget, I get HTTP error 406. If I manually press the link in a browser the download works normally.
