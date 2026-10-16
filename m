@@ -1,56 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PrismKitty" <PrismKitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.airgradient: 0.10.0 -> 0.11.0
-Date: Fri, 16 Oct 2026 19:58:14 +0000
-Message-ID: <574952.c6223590146@nixpkgs.nixlore.dev>
-In-Reply-To: <574952@nixpkgs.nixlore.dev>
-References: <574952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] orca-slicer: drop gcc-unwrapped
+Date: Fri, 16 Oct 2026 19:58:25 +0000
+Message-ID: <574908.c6223592749@nixpkgs.nixlore.dev>
+In-Reply-To: <574908@nixpkgs.nixlore.dev>
+References: <574908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574952#issuecomment-6223590146
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574908#issuecomment-6223592749
+X-GitHub-Login: PrismKitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@bjornfor I've reproduced it on stock nixos-26.05.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+2.3.2 doesn't crash at startup, but with the Bambu network plugin installed (02.03.00.62) it aborts when you send a job to the printer:
 
-Command: `nixpkgs-review pr 574952`
-Commit: `4448eeaf8893e867be4ed0bb055ff3bb6b3b6780`
+```
+$ nix build github:NixOS/nixpkgs/26f4107e47e3ad0ffd0db220469ba83b6f6d96e8#orca-slicer
+$ ./result/bin/orca-slicer
+free(): invalid size
+abort (core dumped)  ./result/bin/orca-slicer
+```
 
----
-### `x86_64-linux`
+The backtrace matches the one in #557126:
 
-  ❌ 1 package failed to build:
+```
+#0-#5  libc.so.6                    (malloc_printerr -> abort)
+#6     std::locale::_Impl::~_Impl   (.orca-slicer-wrapped)
+#7     libstdc++.so.6.0.34
+```
 
-- tests.home-assistant-components.airgradient
+So the backport is needed. 2.4.x reaches the bug at startup, and 2.3.2 reaches it on send.
 
-  ✅ 2 packages built:
-
-- python314Packages.airgradient
-- python313Packages.airgradient
-
----
-
-tests.home-assistant-components.airgradient
-<pre>2026-10-16 19:57:50.800 DEBUG    MainThread homeassistant.components.sensor:entity_platform.py:1178 Not adding entity Display brightness because it&#x27;s disabled
-2026-10-16 19:57:50.800 DEBUG    MainThread homeassistant.loader:loader.py:1030 Component switch import took 0.000 seconds (loaded_executor=False)
-2026-10-16 19:57:50.800 INFO     MainThread homeassistant.setup:setup.py:393 Setting up switch
-2026-10-16 19:57:50.800 DEBUG    MainThread homeassistant.loader:loader.py:1219 Importing platforms for switch executor=[] loop=[&#x27;condition&#x27;, &#x27;trigger&#x27;] took 0.00s
-2026-10-16 19:57:50.800 INFO     MainThread homeassistant.components.switch:entity_platform.py:484 Setting up airgradient.switch
-2026-10-16 19:57:50.800 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new switch.airgradient entity: switch.airgradient_post_data_to_airgradient
---------------------------- snapshot report summary ----------------------------
-4 snapshots failed. 146 snapshots passed. 24 snapshots unused.
-
-Re-run pytest with --snapshot-update to delete unused snapshots.
-=========================== short test summary info ============================
-FAILED tests/components/airgradient/test_diagnostics.py::test_diagnostics_polling_instance - AssertionError: assert [+ received] == [- snapshot]
-FAILED tests/components/airgradient/test_diagnostics.py::test_v1_diagnostics - AssertionError: assert [+ received] == [- snapshot]
-FAILED tests/components/airgradient/test_select.py::test_all_entities[indoor] - AssertionError: assert [+ received] == [- snapshot]
-FAILED tests/components/airgradient/test_sensor.py::test_all_entities[indoor] - AssertionError: assert [+ received] == [- snapshot]
-FAILED tests/components/airgradient/test_update.py::test_all_entities - assert []
-FAILED tests/components/airgradient/test_update.py::test_v1_update_uses_model - AssertionError: Expected get_latest_firmware_version to have been awaited o...
-FAILED tests/components/airgradient/test_update.py::test_update_mechanism - AttributeError: &#x27;NoneType&#x27; object has no attribute &#x27;state&#x27;
-FAILED tests/components/airgradient/test_update.py::test_update_errors - AttributeError: &#x27;NoneType&#x27; object has no attribute &#x27;state&#x27;
-========================= 8 failed, 79 passed in 4.48s =========================</pre>
+@zraexy thanks for pushing the fix through!
