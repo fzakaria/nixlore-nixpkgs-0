@@ -1,30 +1,47 @@
-From: "Felix Zieger" <67903933+felixzieger@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/bulwark: provide writable cache directory
-Date: Fri, 16 Oct 2026 15:13:42 +0000
-Message-ID: <574870.patch.7324b55c71a4@nixpkgs.nixlore.dev>
-In-Reply-To: <574870@nixpkgs.nixlore.dev>
-References: <574870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 2.14.0 -> 2.15.0
+Date: Fri, 16 Oct 2026 15:13:51 +0000
+Message-ID: <574818.c6218549617@nixpkgs.nixlore.dev>
+In-Reply-To: <574818@nixpkgs.nixlore.dev>
+References: <574818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574870/commits/7324b55c71a46fc9512f1c85951ac7e2ff5f7720
-X-GitHub-Login: felixzieger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574818#issuecomment-6218549617
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/bulwark.nix | 1 +
- 1 file changed, 1 insertion(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-index 916c96a4a832..11862bfa742d 100644
---- a/nixos/modules/services/web-apps/bulwark.nix
-+++ b/nixos/modules/services/web-apps/bulwark.nix
-@@ -656,6 +656,7 @@ in
- 
-         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-         StateDirectory = "bulwark";
-+        CacheDirectory = "bulwark";
-         BindReadOnlyPaths = [
-           "/nix/store"
-         ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 574818`
+Commit: [`cbd6ec62c4bcdbe0409310f1cb70856a7fbdb006`](https://github.com/NixOS/nixpkgs/commit/cbd6ec62c4bcdbe0409310f1cb70856a7fbdb006) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cbd6ec62c4bcdbe0409310f1cb70856a7fbdb006..pull/574818/head))
+Merge: [`f1eb24ee54d9477b34254fd89f55689d669466e5`](https://github.com/NixOS/nixpkgs/commit/f1eb24ee54d9477b34254fd89f55689d669466e5)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38921136921/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- golangci-lint
+- golangci-lint-langserver
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- golangci-lint
+- golangci-lint-langserver
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- golangci-lint
+- golangci-lint-langserver
