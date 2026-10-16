@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli-unwrapped: 2.27.1 -> 2.31.1
-Date: Fri, 16 Oct 2026 06:42:24 +0000
-Message-ID: <574695.merged.1792132944@nixpkgs.nixlore.dev>
-In-Reply-To: <574695@nixpkgs.nixlore.dev>
-References: <574695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmatrix: 0.3.3 -> 0.4.0
+Date: Fri, 16 Oct 2026 06:43:07 +0000
+Message-ID: <574728.c6209739118@nixpkgs.nixlore.dev>
+In-Reply-To: <574728@nixpkgs.nixlore.dev>
+References: <574728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574695
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574728#issuecomment-6209739118
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b16598409ca56a434bf58b6d5b015d686384fc1.
+lgtm
