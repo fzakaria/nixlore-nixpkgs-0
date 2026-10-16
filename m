@@ -1,39 +1,41 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] versatiles: add updateScript
+Subject: [PATCH 1/1] netbird: 0.81.1 -> 0.81.2
 Date: Fri, 16 Oct 2026 13:33:43 +0000
-Message-ID: <574844.patch.73eb61ee7f3e@nixpkgs.nixlore.dev>
-In-Reply-To: <574844@nixpkgs.nixlore.dev>
-References: <574844@nixpkgs.nixlore.dev>
+Message-ID: <574845.patch.eeb7cc9f4051@nixpkgs.nixlore.dev>
+In-Reply-To: <574845@nixpkgs.nixlore.dev>
+References: <574845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574844/commits/73eb61ee7f3ef3a21aa2d2124b1d0119debc5c65
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574845/commits/eeb7cc9f4051cb5239b5dd19920ad13fda6d08e9
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/netbirdio/netbird/releases/tag/v0.81.2
 ---
- pkgs/by-name/ve/versatiles/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ne/netbird/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ve/versatiles/package.nix b/pkgs/by-name/ve/versatiles/package.nix
-index eb4bd5d294b4..4cd5d9513916 100644
---- a/pkgs/by-name/ve/versatiles/package.nix
-+++ b/pkgs/by-name/ve/versatiles/package.nix
-@@ -5,6 +5,7 @@
-   pkg-config,
-   rustPlatform,
-   versionCheckHook,
-+  nix-update-script,
- }:
+diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
+index d0d0c4f12b92..ce8abbf97fbe 100644
+--- a/pkgs/by-name/ne/netbird/package.nix
++++ b/pkgs/by-name/ne/netbird/package.nix
+@@ -78,7 +78,7 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "netbird-${componentName}";
+-  version = "0.81.1";
++  version = "0.81.2";
  
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -58,6 +59,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckProgramArg = "--version";
-   doInstallCheck = true;
+   __structuredAttrs = true;
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Toolbox for converting, checking and serving map tiles in various formats";
-     longDescription = ''
+@@ -86,7 +86,7 @@ buildGoModule (finalAttrs: {
+     owner = "netbirdio";
+     repo = "netbird";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zXuOun7cplqMEQNUuX/qv7uUlII+OdOsEVcgjjSMo/M=";
++    hash = "sha256-khQ3BXvHkPfHfy9+bk/dKFPvUAT3l4pj8SoQIDS+yLA=";
+   };
+ 
+   overrideModAttrs = final: prev: {
