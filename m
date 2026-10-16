@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solaar: 1.1.19 -> 1.1.20
-Date: Fri, 16 Oct 2026 18:27:32 +0000
-Message-ID: <536409.c6222088280@nixpkgs.nixlore.dev>
-In-Reply-To: <536409@nixpkgs.nixlore.dev>
-References: <536409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wgpu-py: 0.31.0 -> 0.31.1, python3Packages.rendercanvas: 2.5.2 -> 2.6.3
+Date: Fri, 16 Oct 2026 23:49:06 +0000
+Message-ID: <536378.c6226857003@nixpkgs.nixlore.dev>
+In-Reply-To: <536378@nixpkgs.nixlore.dev>
+References: <536378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536409#issuecomment-6222088280
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536378#issuecomment-6226857003
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #574929
+Bump occurred in https://github.com/NixOS/nixpkgs/pull/571616
