@@ -1,65 +1,30 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] wechat: 4.1.13.8 -> 4.1.13.26
-Date: Fri, 16 Oct 2026 06:19:14 +0000
-Message-ID: <574719.patch.b6c6226b61cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] wechat: add moraxyc as maintainer
+Date: Fri, 16 Oct 2026 06:19:15 +0000
+Message-ID: <574719.patch.a1b2eaf6387f@nixpkgs.nixlore.dev>
 In-Reply-To: <574719@nixpkgs.nixlore.dev>
 References: <574719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574719/commits/b6c6226b61cd0e89b684f832a6336fb7804a93c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574719/commits/a1b2eaf6387faf227d1d94f061dd60ff95d40b8d
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/wechat/sources.json | 28 +++++++++++++++++++---------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+ pkgs/by-name/we/wechat/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/we/wechat/sources.json b/pkgs/by-name/we/wechat/sources.json
-index 37938d8aa106..58bbb51fdc44 100644
---- a/pkgs/by-name/we/wechat/sources.json
-+++ b/pkgs/by-name/we/wechat/sources.json
-@@ -1,23 +1,33 @@
- {
-   "aarch64-darwin": {
--    "version": "4.1.13.59-269627",
-+    "version": "4.1.15.55-270135",
-     "src": {
--      "url": "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.1.13.59_269627.dmg",
--      "hash": "sha256-45zrtADGKikIfN+BQRMR74Pnmr4VHfXShamWEnOTdOk="
-+      "url": "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.1.15.55_270135.dmg",
-+      "hash": "sha256-zuo1XVyTQZZY93f90QEPmxnRT6ttxVKvnCCM3a1/JI8="
-     }
-   },
-   "x86_64-linux": {
--    "version": "4.1.13.8",
-+    "version": "4.1.13.26",
-     "src": {
--      "url": "https://web.archive.org/web/20260818044436if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage",
--      "hash": "sha256-RX26ArkbAxzdRBLu4HT7v/udnQax5Q/Bgi00hw4RSZA="
-+      "url": "https://web.archive.org/web/20261016045027id_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage",
-+      "hash": "sha256-RSYYC8qYASh5FZmvEi/0eVACpXFaUQ9qZUgOK+aHQkQ="
-+    },
-+    "upstream": {
-+      "url": "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage",
-+      "x-cos-hash-crc64ecma": "8546959459320172836",
-+      "x-cos-version-id": "MTg0NDQ5NTIyNzg5OTU1OTExNTE"
-     }
-   },
-   "aarch64-linux": {
--    "version": "4.1.13.8",
-+    "version": "4.1.13.26",
-     "src": {
--      "url": "https://web.archive.org/web/20260818044444if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage",
--      "hash": "sha256-RLHhac3wSS1C9rx3GsA07Tp1EzxSf2LLBMyPtrECnUY="
-+      "url": "https://web.archive.org/web/20261019063855id_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage",
-+      "hash": "sha256-Awe3ndJWX7C6w63S7e4QzrKjwgcSAOZriE4ZxM1I/0g="
-+    },
-+    "upstream": {
-+      "url": "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage",
-+      "x-cos-hash-crc64ecma": "2533586403816119198",
-+      "x-cos-version-id": "MTg0NDQ5NTIyNzg5NjUzODMzNTc"
-     }
-   }
- }
+diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
+index c7c76eef6436..9917455f4f4a 100644
+--- a/pkgs/by-name/we/wechat/package.nix
++++ b/pkgs/by-name/we/wechat/package.nix
+@@ -20,6 +20,7 @@ let
+     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+     maintainers = with lib.maintainers; [
+       larry0x
++      moraxyc
+       prince213
+     ];
+     mainProgram = "wechat";
