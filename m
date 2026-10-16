@@ -1,43 +1,77 @@
-From: "nanoyaki" <contact@nanoyaki.space>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] phpantom-lsp: de-vendor zstd
-Date: Fri, 16 Oct 2026 18:35:59 +0000
-Message-ID: <574930.patch.f3063c738ee8@nixpkgs.nixlore.dev>
-In-Reply-To: <574930@nixpkgs.nixlore.dev>
-References: <574930@nixpkgs.nixlore.dev>
+Subject: Tracking: drop mbedtls
+Date: Fri, 16 Oct 2026 18:36:27 +0000
+Message-ID: <574931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574930/commits/f3063c738ee892a20cc8e44e36000672dd4c7f90
-X-GitHub-Login: nanoyaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574931
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpantom-lsp/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Upstream intends to cease development of mbedtls by April 2027.
+https://lists.trustedfirmware.org/archives/list/mbed-tls@lists.trustedfirmware.org/thread/YPIGCB7WN6GCHOGEGKOJXUYAP7OK527W/#BSRM3JY6JFNWWEHKMY4JQQON5QB3LP5U
 
-diff --git a/pkgs/by-name/ph/phpantom-lsp/package.nix b/pkgs/by-name/ph/phpantom-lsp/package.nix
-index ee2928dfcec7..bdb6ba1ac905 100644
---- a/pkgs/by-name/ph/phpantom-lsp/package.nix
-+++ b/pkgs/by-name/ph/phpantom-lsp/package.nix
-@@ -5,6 +5,8 @@
-   versionCheckHook,
-   _experimental-update-script-combinators,
-   nix-update-script,
-+  pkg-config,
-+  zstd,
- }:
- let
-   stubsSrc = fetchFromGitHub {
-@@ -38,6 +40,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-PH2Q38v2eX51jwHjGEObbaiJKZdv4qf/8eup0d97Iis=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  env.ZSTD_SYS_USE_PKG_CONFIG = "1";
-+  buildInputs = [ zstd ];
-+
-   checkFlags = [
-     "--test"
-     "completion_inheritance"
+Let's already start trying to reduce mbedtls usage as much as possible to reduce fallout later on.
+
+### Direct dependencies
+
+- [ ] gauche
+- [ ] gaucheBootstrap
+- [ ] obs-studio
+- [ ] linphonePackages.bctoolbox
+- [ ] linphonePackages.bc-mbedtls
+- [ ] godot
+- [ ] haxe
+- [ ] dillo
+- [x] dislocker: https://github.com/NixOS/nixpkgs/pull/575164
+- [ ] dolphin-emu
+- [ ] dolphin-emu-primehack
+- [ ] emacsPackages.jabber
+- [ ] hashlink
+- [ ] hyperhdr
+- [ ] hyperion-ng
+- [ ] imhex
+- [ ] l8w8
+- [ ] lib60870
+- [ ] libajantv2
+- [ ] libiec61850
+- [ ] librist
+- [ ] lutris
+- [ ] nanomq
+- [ ] neko
+- [ ] nng
+- [ ] ocsp-server
+- [ ] open62541
+- [ ] openrgb
+- [ ] palera1n
+- [ ] picotool
+- [ ] pihole-ftl
+- [ ] pragtical
+- [ ] ps3netsrv
+- [ ] retroarch-bare
+- [ ] shadowsocks-libev
+- [ ] shaka-packager
+- [ ] sratoolkit
+- [ ] srsran
+- [ ] vde2
+- [ ] ocamlPackages.bytesrw
+- [ ] python3Packages.pynng
+- [ ] rPackages.nanonext
+
+### Vendored mbedtls
+
+- [ ] canokey-qemu
+- [ ] canokey-usbip
+- [ ] l8w8jwt
+- [ ] openthread-border-router
+
+### Other uses/needs closer investigation
+
+- [ ] ledfx
+- [ ] micropython
+- [ ] privoxy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/574931
