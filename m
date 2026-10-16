@@ -1,42 +1,68 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "kunkka19xx" <kunkka19xx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcodes: 1.6.2 -> 2.1.0, add maintainer
-Date: Fri, 16 Oct 2026 07:33:50 +0000
-Message-ID: <574604.c6210486868@nixpkgs.nixlore.dev>
-In-Reply-To: <574604@nixpkgs.nixlore.dev>
-References: <574604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lookapp: 0.7.1 -> 0.7.5
+Date: Fri, 16 Oct 2026 07:34:04 +0000
+Message-ID: <574744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574604#issuecomment-6210486868
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574744
+X-GitHub-Login: kunkka19xx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### What changes:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+- Builds `apps/linows/gpui` - the shell that ships since 0.7.3. 
+**WebKitGTK, GTK** and friends are dropped. inputs are now what **gpui** links, plus an **rpath** for the Vulkan loader, libglvnd and libwayland, which wgpu and the Wayland client open at runtime.
 
-Command: `nixpkgs-review pr 574604`
-Commit: [`d4f7f9bebf01fc90881895c08c67f47afb1ed7e1`](https://github.com/NixOS/nixpkgs/commit/d4f7f9bebf01fc90881895c08c67f47afb1ed7e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4f7f9bebf01fc90881895c08c67f47afb1ed7e1..pull/574604/head))
-Merge: [`4bfff819723856db7f00e7af3dad6630ceef3fd3`](https://github.com/NixOS/nixpkgs/commit/4bfff819723856db7f00e7af3dad6630ceef3fd3)
+- The lockfile carries one git dependency, `gpui_ce_wgpu` from kunkka19xx/gpui-ce.
+It is the proposed upstream pipeline-cache change for gpui-ce and goes away once that lands in a release.
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/38865762046/attempts/1
+- Adds **aarch64-darwin**
+
+- Adds `update.sh` which runs `nix-update` for Linux and prefetches the darwin zip, since that fetchurl cannot be built from a Linux updater.
+
+### Tested: 
+
+`nix-build -A lookapp` on x86_64-linux (tests pass), `lookapp --version`, `nixpkgs-vet`, `nixfmt`. Not tested on a Mac yet.
+
+cc @Teamofeyy
+
+Changelog: https://github.com/kunkka19xx/look/releases/tag/v0.7.5
+
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- xcodes
+GitHub: https://github.com/NixOS/nixpkgs/pull/574744
+base-commit: 38bcbabb8801324c9b373b40d13a7f924b1d1f58
