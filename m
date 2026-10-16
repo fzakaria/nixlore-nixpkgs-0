@@ -1,60 +1,47 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/forgejo: simplify actions test flow
-Date: Fri, 16 Oct 2026 17:26:24 +0000
-Message-ID: <574853.rc4297391710@nixpkgs.nixlore.dev>
-In-Reply-To: <574853.patch.5b9a7ee68b95@nixpkgs.nixlore.dev>
-References: <574853@nixpkgs.nixlore.dev> <574853.patch.5b9a7ee68b95@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencadstudio,opencadstudio-web: init 2026.46
+Date: Fri, 16 Oct 2026 17:28:11 +0000
+Message-ID: <574732.c6221032909@nixpkgs.nixlore.dev>
+In-Reply-To: <574732@nixpkgs.nixlore.dev>
+References: <574732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574853#discussion_r4297391710
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574732#issuecomment-6221032909
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
+## :white_check_mark: `nixpkgs-review` result for [#574732](https://github.com/NixOS/nixpkgs/pull/574732)
 
-```diff
-diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
-index 4f1040daaa41..7c39fac06e47 100644
---- a/nixos/tests/forgejo.nix
-+++ b/nixos/tests/forgejo.nix
-@@ -240,10 +240,10 @@ let
-               server.fail("curl --fail http://localhost:3000/metrics")
-               server.succeed('curl --fail http://localhost:3000/metrics -H "Authorization: Bearer ${metricSecret}"')
- 
--          def poll_workflow_action_status(id: int = 0) -> bool:
-+          def poll_workflow_action_status(_) -> bool:
-               try:
-                   response = server.succeed("curl --fail http://localhost:3000/api/v1/repos/test/repo/actions/tasks")
--                  status = json.loads(response).get("workflow_runs")[id].get("status")
-+                  status = json.loads(response).get("workflow_runs")[0].get("status")
- 
-               except IndexError:
-                   status = "???"
-@@ -271,14 +271,6 @@ let
-               client.succeed("git -C /tmp/repo commit -m 'Add dummy workflow'")
-               client.succeed("git -C /tmp/repo push origin main")
- 
--              # enable actions feature for this repository, defaults to disabled
--              server.succeed(
--                  "curl --fail -X PATCH http://localhost:3000/api/v1/repos/test/repo "
--                  + "-H 'Accept: application/json' -H 'Content-Type: application/json' "
--                  + f"-H 'Authorization: token {api_token}'"
--                  + ' -d \'{"has_actions":true}\'''
--              )
--
-               runner_registration_response = server.succeed(
-                   "curl --fail http://localhost:3000/api/v1/admin/actions/runners "
-                   + f"-H 'Authorization: token {api_token}' "
-@@ -294,7 +286,7 @@ let
-               server.succeed("journalctl -o cat -u forgejo-runner-test.service | grep -q 'declared successfully'")
- 
-               with server.nested("Waiting for the workflow run to be successful"):
--                  retry(poll_workflow_action_status)
-+                  retry(poll_workflow_action_status, 180)
- 
-           with subtest("Testing backup service"):
-               server.succeed("${serverSystem}/specialisation/dump/bin/switch-to-configuration test")
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
 
-```
+Command: `nixpkgs-review pr 574732`
+Commit: [`4976197b5966e6a743555b809a6c194e442698c9`](https://github.com/NixOS/nixpkgs/commit/4976197b5966e6a743555b809a6c194e442698c9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4976197b5966e6a743555b809a6c194e442698c9..pull/574732/head))
+Merge: [`42a0dc8e3bf8d95bdf64f9fa9c3fc73fc26f985c`](https://github.com/NixOS/nixpkgs/commit/42a0dc8e3bf8d95bdf64f9fa9c3fc73fc26f985c)
+
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/38892078167/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencadstudio
+- opencadstudio-web
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencadstudio
+- opencadstudio-web
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- opencadstudio
+- opencadstudio-web
