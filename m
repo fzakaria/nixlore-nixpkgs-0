@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sarunint" <sarunint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdarr: 2.87.01 -> 3.06.00
-Date: Fri, 16 Oct 2026 11:45:36 +0000
-Message-ID: <572724.c6214786501@nixpkgs.nixlore.dev>
-In-Reply-To: <572724@nixpkgs.nixlore.dev>
-References: <572724@nixpkgs.nixlore.dev>
+Subject: Re: musescore: Unable to find ffmpeg install directory
+Date: Fri, 16 Oct 2026 12:09:51 +0000
+Message-ID: <573042.c6215199243@nixpkgs.nixlore.dev>
+In-Reply-To: <573042@nixpkgs.nixlore.dev>
+References: <573042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572724#issuecomment-6214786501
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573042#issuecomment-6215199243
+X-GitHub-Login: sarunint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7770
+Yeah, that is very weird. I'll check the code for possible explanation for it.
