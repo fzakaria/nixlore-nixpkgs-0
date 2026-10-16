@@ -1,49 +1,45 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "bitbloxhub" <45184892+bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaziPlugins.bookmarks: patch to work with newer yazi
-Date: Fri, 16 Oct 2026 21:38:59 +0000
-Message-ID: <574998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaziPlugins.bookmarks: patch to work with newer yazi
+Date: Fri, 16 Oct 2026 21:39:00 +0000
+Message-ID: <574998.patch.840f8583e2f3@nixpkgs.nixlore.dev>
+In-Reply-To: <574998@nixpkgs.nixlore.dev>
+References: <574998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574998/commits/840f8583e2f3887d4a78cf71a15a02f04812abdf
 X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See https://github.com/dedukun/bookmarks.yazi/issues/67
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574998
-base-commit: 7939f5434d6ddcd322c139385fa39e40d881137f
+ pkgs/by-name/ya/yazi/plugins/bookmarks/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/ya/yazi/plugins/bookmarks/default.nix b/pkgs/by-name/ya/yazi/plugins/bookmarks/default.nix
+index bb97c06b595e..85a230e6dc0b 100644
+--- a/pkgs/by-name/ya/yazi/plugins/bookmarks/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/bookmarks/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   mkYaziPlugin,
+ }:
+ mkYaziPlugin {
+@@ -14,6 +15,13 @@ mkYaziPlugin {
+     hash = "sha256-GQFBRB2aQqmmuKZ0BpcCAC4r0JFKqIANZNhUC98SlwY=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/sidhantunnithan/bookmarks.yazi/commit/f60eec36bdf2327efbcdd0db3405ad4e5359e774.patch";
++      hash = "sha256-XNPPH7ajl3V6eZkbpRWsMXihbJt8LbrY5eNwnOsAcUo=";
++    })
++  ];
++
+   meta = {
+     description = "Yazi plugin that adds the basic functionality of vi-like marks";
+     homepage = "https://github.com/dedukun/bookmarks.yazi";
