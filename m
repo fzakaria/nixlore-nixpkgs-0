@@ -1,32 +1,66 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry: 2.4.3 -> 2.5.1
-Date: Fri, 16 Oct 2026 19:52:47 +0000
-Message-ID: <574954.c6223502432@nixpkgs.nixlore.dev>
-In-Reply-To: <574954@nixpkgs.nixlore.dev>
-References: <574954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minio-client: fix eval after minio test drop
+Date: Fri, 16 Oct 2026 19:53:06 +0000
+Message-ID: <574962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574954#issuecomment-6223502432
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574962
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Without the chnage the eval fails as:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+    $ nix build --no-link -f. minio-client.tests
+    error:
+       … while evaluating the attribute 'minio'
+         at pkgs/by-name/mi/minio-client/package.nix:34:3:
+           33|
+           34|   passthru.tests.minio = nixosTests.minio;
+             |   ^
+           35|
 
-Command: `nixpkgs-review pr 574954`
-Commit: `0c70e8d5194afbd109cb79da05d24de752a38aea`
+       error: attribute 'minio' missing
+       at pkgs/by-name/mi/minio-client/package.nix:34:26:
+           33|
+           34|   passthru.tests.minio = nixosTests.minio;
+             |                          ^
+           35|
+       Did you mean one of mimir or munin?
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 6 packages built:
-
-- poetryPlugins.poetry-plugin-export
-- poetryPlugins.poetry-plugin-up
-- poetryPlugins.poetry-plugin-shell
-- poetry
-- poetryPlugins.poetry-plugin-migrate
-- poetryPlugins.poeblix
+GitHub: https://github.com/NixOS/nixpkgs/pull/574962
+base-commit: 81646421452b083a41c060405100b3e99d636931
