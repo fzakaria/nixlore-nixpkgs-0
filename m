@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nickel: nix_2_31 -> nix_2_34
-Date: Fri, 16 Oct 2026 01:21:41 +0000
-Message-ID: <574009.merged.1792113701@nixpkgs.nixlore.dev>
-In-Reply-To: <574009@nixpkgs.nixlore.dev>
-References: <574009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luajit_2_1: 2.1.1785763465 -> 2.1.1791890110, and more
+Date: Fri, 16 Oct 2026 03:09:41 +0000
+Message-ID: <573867.r5542557486@nixpkgs.nixlore.dev>
+In-Reply-To: <573867@nixpkgs.nixlore.dev>
+References: <573867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574009
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573867#pullrequestreview-5542557486
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f28cd36e94602f4013c8818116527a971b8379e6.
+Approved.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
