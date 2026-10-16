@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheepforce" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] umpire: 2025.12.0 -> 2026.07.2
-Date: Fri, 16 Oct 2026 13:36:51 +0000
-Message-ID: <574846.patch.822d2cfa5a38@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] sirius: fix Python module build with umpire 2026.07+
+Date: Fri, 16 Oct 2026 13:36:52 +0000
+Message-ID: <574846.patch.0760b9b8141e@nixpkgs.nixlore.dev>
 In-Reply-To: <574846@nixpkgs.nixlore.dev>
 References: <574846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574846/commits/822d2cfa5a38f18bbc14a15d8ce572f5793cba6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574846/commits/0760b9b8141e7228413c3b1345922448a9042773
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-By: GLM-5.2 in Kilo-Code 7.8.8
 ---
- pkgs/by-name/um/umpire/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/si/sirius/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/um/umpire/package.nix b/pkgs/by-name/um/umpire/package.nix
-index 862e916fde63..4f12dd9f9fa9 100644
---- a/pkgs/by-name/um/umpire/package.nix
-+++ b/pkgs/by-name/um/umpire/package.nix
-@@ -26,7 +26,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "umpire";
--  version = "2025.12.0";
-+  version = "2026.07.2";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "LLNL";
-     repo = "umpire";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9lGI5SKpDIIzZvsG/yKopfXS1PuHOQB9bwSuML2Xh/8=";
-+    hash = "sha256-ZYF0/O+TkeqWhxSNvJFSAav778zSLml8rANcgadNNx8=";
-     fetchSubmodules = true;
+diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
+index f0784fadc7ab..99e785836334 100644
+--- a/pkgs/by-name/si/sirius/package.nix
++++ b/pkgs/by-name/si/sirius/package.nix
+@@ -65,6 +65,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-cq4ajtAJXfIH1B866FYhgROMSwd7nsbXf/6kbSwJAso=";
    };
  
++  postPatch = ''
++    # The Python module's CMakeLists.txt forces C++17, but the bundled camp
++    # library in umpire >= 2026.07 uses C++20 concepts. The main library
++    # already uses C++20 (set in the root CMakeLists.txt), so align the
++    # Python module to avoid compilation errors.
++    substituteInPlace python_module/CMakeLists.txt \
++      --replace-fail "set(CMAKE_CXX_STANDARD 17)" "set(CMAKE_CXX_STANDARD 20)"
++  '';
++
+   outputs = [
+     "out"
+     "dev"
