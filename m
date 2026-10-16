@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] writers.writeLua: use Lua 5.5
-Date: Fri, 16 Oct 2026 00:25:54 +0000
-Message-ID: <574652.r5541524186@nixpkgs.nixlore.dev>
-In-Reply-To: <574652@nixpkgs.nixlore.dev>
-References: <574652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] writers.makeLuaWriter: honor libraries
+Date: Fri, 16 Oct 2026 00:26:02 +0000
+Message-ID: <574653.r5541524907@nixpkgs.nixlore.dev>
+In-Reply-To: <574653@nixpkgs.nixlore.dev>
+References: <574653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574652#pullrequestreview-5541524186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574653#pullrequestreview-5541524907
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
