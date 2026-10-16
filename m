@@ -1,38 +1,44 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raylib: 6.0 -> 6.2; raylib-games: 2026-05-07 -> 0-unstable-2026-08-13
-Date: Fri, 16 Oct 2026 16:05:16 +0000
-Message-ID: <574886.c6219522933@nixpkgs.nixlore.dev>
-In-Reply-To: <574886@nixpkgs.nixlore.dev>
-References: <574886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nak: 0.21.0 -> 0.21.2
+Date: Fri, 16 Oct 2026 16:06:49 +0000
+Message-ID: <574889.c6219553565@nixpkgs.nixlore.dev>
+In-Reply-To: <574889@nixpkgs.nixlore.dev>
+References: <574889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574886#issuecomment-6219522933
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574889#issuecomment-6219553565
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### `aarch64-darwin` (sandbox = relaxed)
-> ❌ 5 packages failed to build:
-> 
->     * python313Packages.raylib
-> 
->     * python313Packages.raylib.dist
-> 
->     * python314Packages.raylib
-> 
->     * python314Packages.raylib.dist
-> 
->     * raylib-games
+## :white_check_mark: `nixpkgs-review` result
 
-```
-$ hydra-check --arch aarch64-darwin python313Packages.raylib
-Build Status for python313Packages.raylib.aarch64-darwin on jobset nixpkgs/unstable
-https://hydra.nixos.org/job/nixpkgs/unstable/python313Packages.raylib.aarch64-darwin
-✖ (Failed)  python3.13-raylib-6.0.1.0  2026-10-15  https://hydra.nixos.org/build/349264203
-✖ (Failed)  python3.13-raylib-6.0.1.0  2026-09-29  https://hydra.nixos.org/build/347221773
-✖ (Failed)  python3.13-raylib-6.0.1.0  2026-09-14  https://hydra.nixos.org/build/345365152
-✖ (Failed)  python3.13-raylib-6.0.1.0  2026-09-08  https://hydra.nixos.org/build/344979707
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
 
-Already failing.
+Command: `nixpkgs-review pr 574889`
+Commit: [`dc1fc16c922ec89661b1d1fdacf4ab0391dd9e2f`](https://github.com/NixOS/nixpkgs/commit/dc1fc16c922ec89661b1d1fdacf4ab0391dd9e2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc1fc16c922ec89661b1d1fdacf4ab0391dd9e2f..pull/574889/head))
+Merge: [`5d1d5ea92c5884dabdf47d3ae7cdbaa21a02b0e1`](https://github.com/NixOS/nixpkgs/commit/5d1d5ea92c5884dabdf47d3ae7cdbaa21a02b0e1)
+
+Logs: https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/38928639824/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nak
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nak
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nak
