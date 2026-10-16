@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stevelr" <stevelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kchat: 3.5.1 -> 3.5.2
-Date: Fri, 16 Oct 2026 08:13:01 +0000
-Message-ID: <574665.merged.1792138381@nixpkgs.nixlore.dev>
-In-Reply-To: <574665@nixpkgs.nixlore.dev>
-References: <574665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] extra-container: 0.14 -> 0.17, new maintainer, new repo
+Date: Fri, 16 Oct 2026 08:14:03 +0000
+Message-ID: <574747.c6211130238@nixpkgs.nixlore.dev>
+In-Reply-To: <574747@nixpkgs.nixlore.dev>
+References: <574747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574665
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574747#issuecomment-6211130238
+X-GitHub-Login: stevelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fdf430542fd93bd1b7ea945be06a208950b55bc.
+@numinit could you please take a look? This is the manual backport of #573790 that you merged and added the `backport release-26.05` label. The automatic backport failed on the release-notes commit, which I omitted. Thanks!
