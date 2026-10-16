@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-gmessages: 26.09 -> 26.10
-Date: Fri, 16 Oct 2026 20:44:55 +0000
-Message-ID: <574895.merged.1792183495@nixpkgs.nixlore.dev>
-In-Reply-To: <574895@nixpkgs.nixlore.dev>
-References: <574895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.watchfiles: 1.2.0 -> 1.3.0
+Date: Fri, 16 Oct 2026 20:45:47 +0000
+Message-ID: <574977.r5553495493@nixpkgs.nixlore.dev>
+In-Reply-To: <574977@nixpkgs.nixlore.dev>
+References: <574977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574895
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574977#pullrequestreview-5553495493
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1328b8aee853f6d7dd53d8ec949d59c7c222163.
+The PR's base branch is set to `master`, but this PR causes 2179 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
