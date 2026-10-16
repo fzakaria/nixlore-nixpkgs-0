@@ -1,49 +1,37 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] logisim-evolution: 4.1.0 -> 5.0.0
-Date: Fri, 16 Oct 2026 22:18:38 +0000
-Message-ID: <575009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logisim-evolution: 4.1.0 -> 5.0.0
+Date: Fri, 16 Oct 2026 22:18:39 +0000
+Message-ID: <575009.patch.b94867a3d662@nixpkgs.nixlore.dev>
+In-Reply-To: <575009@nixpkgs.nixlore.dev>
+References: <575009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575009/commits/b94867a3d662f73aba296b22b08680725f2d0559
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/logisim-evolution/logisim-evolution/releases/tag/v5.0.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575009
-base-commit: d5e8500e0918127ffe319407258a8ac1a7f3b8bd
+ pkgs/by-name/lo/logisim-evolution/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lo/logisim-evolution/package.nix b/pkgs/by-name/lo/logisim-evolution/package.nix
+index b51f73cfb6f4..06d7eb3bd8d4 100644
+--- a/pkgs/by-name/lo/logisim-evolution/package.nix
++++ b/pkgs/by-name/lo/logisim-evolution/package.nix
+@@ -20,11 +20,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "logisim-evolution";
+-  version = "4.1.0";
++  version = "5.0.0";
+ 
+   src = fetchurl {
+     url = "${repourl}/releases/download/v${finalAttrs.version}/logisim-evolution-${finalAttrs.version}-all.jar";
+-    hash = "sha256-/mOGoyF6WRvMMRpO2knh9Do4m0md09D29A80T8hfJXc=";
++    hash = "sha256-azaOiUdCwEzIOqmDD4abyrAZDt5N9DrW/s24mzojpBw=";
+   };
+   dontUnpack = true;
+ 
