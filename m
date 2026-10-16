@@ -1,17 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openlogi: 0.6.25 -> 0.8.14
-Date: Fri, 16 Oct 2026 21:22:39 +0000
-Message-ID: <573733.r5553842103@nixpkgs.nixlore.dev>
-In-Reply-To: <573733@nixpkgs.nixlore.dev>
-References: <573733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coverage: 7.15.4 -> 7.16.2
+Date: Fri, 16 Oct 2026 21:26:23 +0000
+Message-ID: <573651.merged.1792185983@nixpkgs.nixlore.dev>
+In-Reply-To: <573651@nixpkgs.nixlore.dev>
+References: <573651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573733#pullrequestreview-5553842103
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573651
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
+Merged into master as d44d9cf812d28540409bb1b4d16a57cc9d96518e.
