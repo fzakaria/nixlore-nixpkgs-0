@@ -1,17 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/treewide: use `lib.getExe` or `lib.getExe'` when possible
-Date: Fri, 16 Oct 2026 11:09:45 +0000
-Message-ID: <567511.c6214201370@nixpkgs.nixlore.dev>
-In-Reply-To: <567511@nixpkgs.nixlore.dev>
-References: <567511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkding: add darwin support
+Date: Fri, 16 Oct 2026 11:57:02 +0000
+Message-ID: <567455.c6214974949@nixpkgs.nixlore.dev>
+In-Reply-To: <567455@nixpkgs.nixlore.dev>
+References: <567455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567511#issuecomment-6214201370
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567455#issuecomment-6214974949
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is anything else missing for a merge?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Changes on force-push: `git range-diff e8e0658e91^...e8e0658e91 9f608b0e^...9f608b0e`
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3405
