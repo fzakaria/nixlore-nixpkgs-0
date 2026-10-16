@@ -1,34 +1,197 @@
 From: "Santiagolxx" <149891004+santiagolxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] maintainers: add staFF6773
-Date: Fri, 16 Oct 2026 03:35:00 +0000
-Message-ID: <574690.patch.12be898a9137@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] cubiclauncher: init at 36.0.0
+Date: Fri, 16 Oct 2026 03:35:01 +0000
+Message-ID: <574690.patch.129f4f49b041@nixpkgs.nixlore.dev>
 In-Reply-To: <574690@nixpkgs.nixlore.dev>
 References: <574690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574690/commits/12be898a913732808950aa1152bbc64c9cb4ce45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574690/commits/129f4f49b04107f121798cebbae40f50d7aeba6e
 X-GitHub-Login: santiagolxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/cu/cubiclauncher/package.nix | 172 ++++++++++++++++++++++
+ 1 file changed, 172 insertions(+)
+ create mode 100644 pkgs/by-name/cu/cubiclauncher/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 22a18e31e71c..a84624846d47 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -28028,6 +28028,11 @@
-     githubId = 7512804;
-     name = "Martin Langlotz";
-   };
-+  staFF6773 = {
-+    github = "staFF6773";
-+    githubId = 108166164;
-+    name = "Notstaff";
+diff --git a/pkgs/by-name/cu/cubiclauncher/package.nix b/pkgs/by-name/cu/cubiclauncher/package.nix
+new file mode 100644
+index 000000000000..d180384b41c5
+--- /dev/null
++++ b/pkgs/by-name/cu/cubiclauncher/package.nix
+@@ -0,0 +1,172 @@
++{
++  lib,
++  stdenv,
++  stdenvNoCC,
++  rustPlatform,
++  fetchFromGitHub,
++  alsa-lib,
++  bun,
++  cargo-tauri,
++  desktop-file-utils,
++  glib-networking,
++  gtk3,
++  libgbm,
++  libglvnd,
++  libpulseaudio,
++  libsoup_3,
++  libx11,
++  libxcursor,
++  libxi,
++  libxinerama,
++  libxrandr,
++  libxxf86vm,
++  makeWrapper,
++  mesa,
++  nodejs,
++  openssl,
++  pipewire,
++  pkg-config,
++  wayland,
++  webkitgtk_4_1,
++  writableTmpDirAsHomeHook,
++  wrapGAppsHook4,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cubiclauncher";
++  version = "36.0.0";
++
++  src = fetchFromGitHub {
++    owner = "CubicLauncherDevs";
++    repo = "CubicLauncher";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WhWM0eEY36GfmD/EFlPzrXxNxSuxspweu1gQwumjZiI=";
 +  };
-   stapelberg = {
-     name = "Michael Stapelberg";
-     github = "stapelberg";
++
++  cargoHash = "sha256-7HByN/N9XaWt06vhEkwc3JslfMY3as68PJbBfWMEba4=";
++
++  # Bun's lockfile has no npm-compatible lockfile, so vendor node_modules in a
++  # fixed-output derivation. Keep per-platform hashes for optional native deps.
++  nodeModules = stdenvNoCC.mkDerivation {
++    pname = "${finalAttrs.pname}-node-modules";
++    inherit (finalAttrs) version src;
++
++    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
++      "GIT_PROXY_COMMAND"
++      "SOCKS_SERVER"
++    ];
++
++    nativeBuildInputs = [
++      bun
++      writableTmpDirAsHomeHook
++    ];
++
++    dontConfigure = true;
++    dontFixup = true;
++
++    buildPhase = ''
++      runHook preBuild
++      bun install --frozen-lockfile --allow-scripts --no-progress
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p "$out"
++      cp -r node_modules "$out/node_modules"
++      runHook postInstall
++    '';
++
++    outputHashMode = "recursive";
++    outputHashAlgo = "sha256";
++    outputHash = {
++      x86_64-linux = "sha256-iznqcE94oIL7yM8FqX9fO6OHdmR1j8splPOi4fQ3sNI=";
++      aarch64-linux = "sha256-GrQ4QZ0bcrDL4kvapQdfxmMMTCjJvuvC31o7tPBwk/8=";
++    }.${stdenv.hostPlatform.system}
++      or (throw "Unsupported system ${stdenv.hostPlatform.system}");
++  };
++
++  postPatch = ''
++    cp -r ${finalAttrs.nodeModules}/node_modules .
++    chmod -R +w node_modules
++    patchShebangs --build node_modules
++
++    # Nix manages application updates, so updater artifacts are not needed.
++    substituteInPlace src-tauri/tauri.conf.json \
++      --replace-fail '"createUpdaterArtifacts": true' \
++                  '"createUpdaterArtifacts": false'
++  '';
++
++  nativeBuildInputs = [
++    bun
++    cargo-tauri.hook
++    makeWrapper
++    nodejs
++    pkg-config
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    desktop-file-utils
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    glib-networking
++    gtk3
++    libsoup_3
++    webkitgtk_4_1
++  ];
++
++  # OpenAL and GLFW load these libraries dynamically at runtime.
++  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [
++      alsa-lib
++      libpulseaudio
++      pipewire
++      libx11
++      libxcursor
++      libxi
++      libxinerama
++      libxrandr
++      libxxf86vm
++    ]}")
++  '';
++
++  # wrapGAppsHook4 creates a C wrapper; put a shell wrapper around it for EGL
++  # selection and NVIDIA/Wayland WebKit workarounds.
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    mv "$out/bin/cubiclauncher" "$out/bin/.cubiclauncher-gtk-wrapped"
++    makeShellWrapper "$out/bin/.cubiclauncher-gtk-wrapped" "$out/bin/cubiclauncher" \
++      --run 'if ! { [ -e /sys/module/nvidia ] || [ -e /proc/driver/nvidia ] || command -v nvidia-smi >/dev/null 2>&1; }; then
++        export __EGL_VENDOR_LIBRARY_FILENAMES="''${__EGL_VENDOR_LIBRARY_FILENAMES:-${mesa}/share/glvnd/egl_vendor.d/50_mesa.json}"
++        export LIBGL_DRIVERS_PATH="''${LIBGL_DRIVERS_PATH:-${mesa}/lib/dri}"
++        export GBM_BACKENDS_PATH="''${GBM_BACKENDS_PATH:-${mesa}/lib/gbm}"
++        export LD_LIBRARY_PATH="${lib.makeLibraryPath [ libglvnd libgbm wayland mesa ]}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
++      elif [ -z "''${CUBICLAUNCHER_WEBKIT_SOFTWARE:-}" ]; then
++        if [ "''${XDG_SESSION_TYPE:-}" = "wayland" ] || [ -n "''${WAYLAND_DISPLAY:-}" ]; then
++          CUBICLAUNCHER_WEBKIT_SOFTWARE=1
++        fi
++      fi
++      if [ "''${CUBICLAUNCHER_WEBKIT_SOFTWARE:-0}" = "1" ]; then
++        export __NV_DISABLE_EXPLICIT_SYNC="''${__NV_DISABLE_EXPLICIT_SYNC:-1}"
++        export WEBKIT_DISABLE_DMABUF_RENDERER="''${WEBKIT_DISABLE_DMABUF_RENDERER:-1}"
++      fi'
++  '';
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    if [ -f "$out/share/applications/cubiclauncher.desktop" ]; then
++      desktop-file-edit \
++        --set-key Exec --set-value "$out/bin/cubiclauncher" \
++        --set-key Icon --set-value "$out/share/icons/hicolor/128x128/apps/cubiclauncher.png" \
++        "$out/share/applications/cubiclauncher.desktop"
++    fi
++  '';
++
++  meta = {
++    description = "Open-source Minecraft: Java Edition launcher";
++    homepage = "https://github.com/CubicLauncherDevs/CubicLauncher";
++    changelog = "https://github.com/CubicLauncherDevs/CubicLauncher/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ santiagolxx staFF6773 ];
++    mainProgram = "cubiclauncher";
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
++  };
++})
