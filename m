@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nom: 3.3.2 -> 3.3.3
-Date: Fri, 16 Oct 2026 12:04:44 +0000
-Message-ID: <574741.r5547519624@nixpkgs.nixlore.dev>
-In-Reply-To: <574741@nixpkgs.nixlore.dev>
-References: <574741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.30.0 -> 2.31.0
+Date: Fri, 16 Oct 2026 12:04:47 +0000
+Message-ID: <574813.r5547520043@nixpkgs.nixlore.dev>
+In-Reply-To: <574813@nixpkgs.nixlore.dev>
+References: <574813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574741#pullrequestreview-5547519624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574813#pullrequestreview-5547520043
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
