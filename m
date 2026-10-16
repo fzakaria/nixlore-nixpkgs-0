@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: fix eval of pkgsStatic on darwin
-Date: Fri, 16 Oct 2026 06:01:19 +0000
-Message-ID: <574706.c6209172781@nixpkgs.nixlore.dev>
-In-Reply-To: <574706@nixpkgs.nixlore.dev>
-References: <574706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] chafa: add libwebp to buildInputs
+Date: Fri, 16 Oct 2026 06:01:38 +0000
+Message-ID: <574703.r5543658427@nixpkgs.nixlore.dev>
+In-Reply-To: <574703@nixpkgs.nixlore.dev>
+References: <574703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574706#issuecomment-6209172781
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574703#pullrequestreview-5543658427
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, it does.  While I don't really know whether omitting the input really makes sense on static darwin, let's fix the eval first, and interested parties can improve it later.
+Approved.
+
+mdfried failure is preexisting: https://hydra.nixos.org/job/nixpkgs/nixpkgs-26.05-darwin/mdfried.x86_64-darwin
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
