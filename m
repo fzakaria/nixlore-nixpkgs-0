@@ -1,18 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-10-08
-Date: Fri, 16 Oct 2026 08:43:07 +0000
-Message-ID: <571813.c6211637996@nixpkgs.nixlore.dev>
-In-Reply-To: <571813@nixpkgs.nixlore.dev>
-References: <571813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesh-llm, skippy-native-runtime: init at 0.80.0
+Date: Fri, 16 Oct 2026 08:45:02 +0000
+Message-ID: <571722.c6211676141@nixpkgs.nixlore.dev>
+In-Reply-To: <571722@nixpkgs.nixlore.dev>
+References: <571722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813#issuecomment-6211637996
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571722#issuecomment-6211676141
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another regression which I do not consider blocking:
-- [ ] `handbrake` didn't survive some ffmpeg changes
-  https://hydra.nixos.org/build/349266371/step/1/log/tail
-  Maintainers: @Anton-Latukha @wmertens
+Pushed a few fixes:
+- mesh-llm-rocm now has rocm-smi on PATH, which mesh-llm needs to detect AMD GPUs.
+- The service gets hostname on its PATH until Mesh-LLM/mesh-llm#2444 is released, and the VM test checks the host name.
+- Added MemoryDenyWriteExecute; GPU inference still works on CUDA (Jetson Orin Nano) and Vulkan. I left out DeviceAllow, since it makes the Jetson silently fall back to the CPU.
+
+Apart from mesh-llm-rocm, the packages are unchanged.
