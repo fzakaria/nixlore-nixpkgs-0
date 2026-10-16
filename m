@@ -1,38 +1,53 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/writers: clarify Lua 5.5 migration limits
-Date: Fri, 16 Oct 2026 00:25:10 +0000
-Message-ID: <574652.patch.118fef8e58e3@nixpkgs.nixlore.dev>
-In-Reply-To: <574652@nixpkgs.nixlore.dev>
-References: <574652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] writers.makeLuaWriter: honor libraries
+Date: Fri, 16 Oct 2026 00:25:16 +0000
+Message-ID: <574653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574652/commits/118fef8e58e33522fc92c2e500e98a0f0ad248fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574653
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Name the removed compatibility globals and current luacheck limits so
-runtime support is not confused with build-time validation. Explain
-how to retain the legacy binary output layout.
+Honor `makeLuaWriter`'s `libraries` argument by running scripts through the selected interpreter's package environment. This fixes missing Lua and C modules while preserving wrapper arguments and the no-library path.
+
+Part of #570322. Depends on https://github.com/NixOS/nixpkgs/pull/574652. The migration commit is included until that PR lands.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 Assisted-by: Codex (GPT-6.1-Sol)
----
- doc/release-notes/rl-2611.section.md | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index ab4596fbd8ed..8716e32cbb79 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -258,7 +258,10 @@
- - `lua`, `lua5` and `luaPackages` now resolve to Lua 5.5.
- 
- - `writers.writeLua` and `writers.writeLuaBin` now use Lua 5.5 (`lua5_5`) instead of `lua5_2_compat`.
-+  Replace compatibility globals such as `loadstring` and `unpack` with `load` and `table.unpack`.
-+  Luacheck 1.2.0 rejects `global` declarations and flags `table.create`, so some valid Lua 5.5 scripts still fail the build-time check.
-   To retain the previous interpreter, use `pkgs.writers.makeLuaWriter pkgs.lua5_2_compat pkgs.lua5_2_compat.pkgs pkgs.buildPackages.lua5_2_compat.pkgs`.
-+  For a `writeLuaBin` replacement, pass `"/bin/<name>"` as the output name.
- 
- - `luaPackages.lrexlib-pcre` has been removed as part of the process to fully migrate from the end-of-life PRCE library to PCRE2. `luaPackages.lrexlib-pcre2` and multiple other versions of lrexlib can be used instead.
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574653
+base-commit: ebbcc0393f8bc32a873e85f20451723c9e2aa4ea
