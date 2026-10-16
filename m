@@ -1,16 +1,26 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wfview: fix build on Qt 6.11.1
-Date: Fri, 16 Oct 2026 10:55:21 +0000
-Message-ID: <543974.c6213949980@nixpkgs.nixlore.dev>
-In-Reply-To: <543974@nixpkgs.nixlore.dev>
-References: <543974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/imapgoose: init module
+Date: Fri, 16 Oct 2026 16:05:52 +0000
+Message-ID: <543668.r5550408169@nixpkgs.nixlore.dev>
+In-Reply-To: <543668@nixpkgs.nixlore.dev>
+References: <543668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543974#issuecomment-6213949980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543668#pullrequestreview-5550408169
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #574798
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
