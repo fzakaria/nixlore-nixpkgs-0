@@ -1,27 +1,30 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimax-mcp: 0-unstable-2026-03-19 -> 0-unstable-2026-08-20
-Date: Fri, 16 Oct 2026 20:53:17 +0000
-Message-ID: <568836.rc4299239216@nixpkgs.nixlore.dev>
-In-Reply-To: <568836.patch.531c49e8f1d8@nixpkgs.nixlore.dev>
-References: <568836@nixpkgs.nixlore.dev> <568836.patch.531c49e8f1d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3Packages.litellm: 1.102.1 -> 1.106.2
+Date: Fri, 16 Oct 2026 22:39:54 +0000
+Message-ID: <568832.rc4299978677@nixpkgs.nixlore.dev>
+In-Reply-To: <568832.patch.10b26007398d@nixpkgs.nixlore.dev>
+References: <568832@nixpkgs.nixlore.dev> <568832.patch.10b26007398d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568836#discussion_r4299239216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832#discussion_r4299978677
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/minimax-mcp/package.nix b/pkgs/by-name/mi/minimax-mcp/package.nix
-> @@ -6,20 +6,20 @@
+> diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
+> @@ -127,10 +149,11 @@ buildPythonPackage rec {
 > [...]
->    };
->  
->    pyproject = true;
->    build-system = [ python3Packages.setuptools ];
->  
->    dependencies = with python3Packages; [
-> -    mcp
-> +    mcp_2
+>        fastapi-sso
+>        gunicorn
+> +      httpx2
+>        inquirerpy
+>        # FIXME package litellm-enterprise
+>        # FIXME package litellm-proxy-extras
+> -      mcp
+> +      mcp_2
 
-This is not allowed.
+```suggestion
+      mcp
+```
+versioned attrs are not allowed in Python package dependencies
