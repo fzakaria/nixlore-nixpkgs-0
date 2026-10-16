@@ -1,13 +1,13 @@
-From: "HugoMartel" <HugoMartel@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
-Date: Thu, 15 Oct 2026 23:19:28 +0000
-Message-ID: <544993.rc4289247616@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 07:48:05 +0000
+Message-ID: <544993.rc4292116419@nixpkgs.nixlore.dev>
 In-Reply-To: <544993.rc4274665575@nixpkgs.nixlore.dev>
 References: <544993@nixpkgs.nixlore.dev> <544993.rc4274665575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r4289247616
-X-GitHub-Login: HugoMartel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r4292116419
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      exec = "rocqide";
 > +      icon = "coq";
 
-According to the `coq` derivation with `buildIde = true`, they do:
-https://github.com/NixOS/nixpkgs/blob/e78e82ac171756c699b9745e4a6b7abe5a8dcbae/pkgs/applications/science/logic/coq/default.nix#L319
-
-I don't know if you have more trust in Anthropic or in the original `coq` derivation authors (which probably includes you 😄)
-
-I can't really test it myself since I use a rather weird setup without desktop icons. (could install a vm and install GNOME and nix but well...)
+I also don't see icons in my setup (i3), but I recall having seen the CoqIDE icon in an XFCE menu in the past, so let's indeed reproduce this solution.
