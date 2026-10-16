@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] critiq: init at 1.12.6
-Date: Thu, 15 Oct 2026 22:19:39 +0000
-Message-ID: <501812.merged.1792102779@nixpkgs.nixlore.dev>
-In-Reply-To: <501812@nixpkgs.nixlore.dev>
-References: <501812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitcomet: add darwin support
+Date: Fri, 16 Oct 2026 07:22:47 +0000
+Message-ID: <501784.c6210316824@nixpkgs.nixlore.dev>
+In-Reply-To: <501784@nixpkgs.nixlore.dev>
+References: <501784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501812
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501784#issuecomment-6210316824
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d22208f9477b7d7f3ac26ca13db7e6585eb47c31.
+@Havunen I noticed this was closed. Was that intentional? Following SuperSandro2000's comment, I rebased it onto the merged package (now 0.2.3), so it only adds Darwin support. It now builds on aarch64-darwin; the last missing piece was symlinking `gpui-ce` so `gpui_ce_apple`'s build script can find it. I'm happy to reopen it, or leave it if you'd rather handle Darwin support yourself.
