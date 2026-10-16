@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: do not put both static and shared libdir in `zlib.pc`
+Subject: Re: [PATCH 0/1] ocamlPackages.digestif: 1.3.1 -> 1.4.0
 Date: Fri, 16 Oct 2026 06:51:47 +0000
-Message-ID: <574432.c6209861034@nixpkgs.nixlore.dev>
-In-Reply-To: <574432@nixpkgs.nixlore.dev>
-References: <574432@nixpkgs.nixlore.dev>
+Message-ID: <574520.merged.1792133507@nixpkgs.nixlore.dev>
+In-Reply-To: <574520@nixpkgs.nixlore.dev>
+References: <574520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574432#issuecomment-6209861034
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574520
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well it all works well when `*.a` and `*.so` are put into the same path.  That's normal for almost all distros...
+Merged into master as 7caea4b67e3450f42f394dc2db5dddc37c4f0b4a.
