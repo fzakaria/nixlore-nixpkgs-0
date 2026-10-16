@@ -1,17 +1,15 @@
-From: "jontxux" <jontxux@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-full: fix wayland support without a GUI
-Date: Thu, 15 Oct 2026 21:47:28 +0000
-Message-ID: <571887.c6202967694@nixpkgs.nixlore.dev>
-In-Reply-To: <571887@nixpkgs.nixlore.dev>
-References: <571887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rchitect: 0.4.10 -> 0.5.2
+Date: Fri, 16 Oct 2026 06:13:03 +0000
+Message-ID: <571906.c6209326765@nixpkgs.nixlore.dev>
+In-Reply-To: <571906@nixpkgs.nixlore.dev>
+References: <571906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571887#issuecomment-6202967694
-X-GitHub-Login: jontxux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571906#issuecomment-6209326765
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! I think the split is right as it is. In nixpkgs `wayland` is built with `-Dscanner=false`, as `wayland-scanner` is a separate derivation, so the manual's advice to add `wayland` to `nativeBuildInputs` predates that split. Vim ships only the protocol XML files, and `src/auto/wayland/Makefile` runs `wayland-scanner` from `PATH` at build time with no pkg-config lookup, so `nativeBuildInputs` is enough for it. `wayland` is only needed for linking `libwayland-client`, so it belongs in `buildInputs`.
-
-Disclosure: drafted with Claude Code (claude-opus-5-5); I checked it against the sources.
+Closed in favour of #574718
