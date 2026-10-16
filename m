@@ -1,36 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprpolkitagent: 0.1.3 -> 0.2.0
-Date: Fri, 16 Oct 2026 05:42:58 +0000
-Message-ID: <574711.c6208951272@nixpkgs.nixlore.dev>
-In-Reply-To: <574711@nixpkgs.nixlore.dev>
-References: <574711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xpra: 6.5.4 -> 6.5.5
+Date: Fri, 16 Oct 2026 05:47:45 +0000
+Message-ID: <574712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574711#issuecomment-6208951272
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574712
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bump, fix finalAttrs, and drop maintenance.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+## Things done
 
-Command: `nixpkgs-review pr 574711`
-Commit: [`7dfe0023505e6a7080fb1b2127f9884931ff2191`](https://github.com/NixOS/nixpkgs/commit/7dfe0023505e6a7080fb1b2127f9884931ff2191) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7dfe0023505e6a7080fb1b2127f9884931ff2191..pull/574711/head))
-Merge: [`2def78907c1633ba91e29b6a0fa653224d81a48b`](https://github.com/NixOS/nixpkgs/commit/2def78907c1633ba91e29b6a0fa653224d81a48b)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @magicquark (198001825)
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/38856774055/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- hyprpolkitagent
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- hyprpolkitagent
+GitHub: https://github.com/NixOS/nixpkgs/pull/574712
+base-commit: 714f0f14e95f6e8243453a9f26d20489a8c33fc5
