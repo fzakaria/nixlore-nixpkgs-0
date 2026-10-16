@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcl9Packages.rl_json: 0.17.7 -> 0.17.8
-Date: Fri, 16 Oct 2026 22:46:15 +0000
-Message-ID: <575020.patch.7a829fb19d3e@nixpkgs.nixlore.dev>
-In-Reply-To: <575020@nixpkgs.nixlore.dev>
-References: <575020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freebsd.compat: Fix build on Darwin
+Date: Fri, 16 Oct 2026 22:50:35 +0000
+Message-ID: <574986.merged.1792191035@nixpkgs.nixlore.dev>
+In-Reply-To: <574986@nixpkgs.nixlore.dev>
+References: <574986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575020/commits/7a829fb19d3e94158b9ddece1f3bc9e45deb1fed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574986
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix b/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
-index 048ff5198197..963a975565f7 100644
---- a/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
-+++ b/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rl_json";
--  version = "0.17.7";
-+  version = "0.17.8";
- 
-   src = fetchFromGitHub {
-     owner = "RubyLane";
-     repo = "rl_json";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-n1UWkMiBDsXny3avjtICfGVZnIn8DHCpYWh85/2sXi4=";
-+    hash = "sha256-VN/hLjSVe1e7utIKsNZ0yG2ffW063UOIyezd7DKQ3Go=";
-     fetchSubmodules = true;
-   };
- 
+Merged into master as 283bfb6f5ad18b1ca13524b88c74a4b581027d23.
