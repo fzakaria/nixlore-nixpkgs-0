@@ -1,64 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.aiohomematic: 2026.9.2 -> 2026.10.5
-Date: Fri, 16 Oct 2026 17:48:41 +0000
-Message-ID: <574921.patch.a9eafca7fd50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.aiohomematic-config: 2026.8.1 -> 2026.10.1
+Date: Fri, 16 Oct 2026 17:48:42 +0000
+Message-ID: <574921.patch.ca2eec13791d@nixpkgs.nixlore.dev>
 In-Reply-To: <574921@nixpkgs.nixlore.dev>
 References: <574921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574921/commits/a9eafca7fd508ec688992ec42f13225e7577a401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574921/commits/ca2eec13791d0966ab2344540027352b37b65d23
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/aiohomematic/compare/2026.9.2...2026.10.5
+Diff: https://github.com/sukramj/aiohomematic-config/compare/2026.8.1...2026.10.1
 
-Changelog: https://github.com/SukramJ/aiohomematic/blob/2026.10.5/changelog.md
+Changelog: https://github.com/sukramj/aiohomematic-config/blob/2026.10.1/changelog.md
 ---
- pkgs/development/python-modules/aiohomematic/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/aiohomematic-config/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohomematic/default.nix b/pkgs/development/python-modules/aiohomematic/default.nix
-index 579660be9bbd..4b342ee50189 100644
---- a/pkgs/development/python-modules/aiohomematic/default.nix
-+++ b/pkgs/development/python-modules/aiohomematic/default.nix
-@@ -4,10 +4,10 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   freezegun,
-+  godevccu,
-   openccu-data,
-   orjson,
-   pydantic,
--  pydevccu,
-   pytest-asyncio,
-   pytest-socket,
-   pytest-xdist,
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/aiohomematic-config/default.nix b/pkgs/development/python-modules/aiohomematic-config/default.nix
+index 52d2be67fd4f..15eb3f94558f 100644
+--- a/pkgs/development/python-modules/aiohomematic-config/default.nix
++++ b/pkgs/development/python-modules/aiohomematic-config/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "aiohomematic";
--  version = "2026.9.2";
-+  version = "2026.10.5";
+   pname = "aiohomematic-config";
+-  version = "2026.8.1";
++  version = "2026.10.1";
    pyproject = true;
-   __structuredAttrs = true;
  
-@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "SukramJ";
-     repo = "aiohomematic";
+   src = fetchFromGitHub {
+     owner = "sukramj";
+     repo = "aiohomematic-config";
      tag = finalAttrs.version;
--    hash = "sha256-lcQcYYPvR4gbsBZNQBBjxWO1w8q8bdNIDENe5t2sz78=";
-+    hash = "sha256-PLEht1xJkhJpGTWViiX9gX4GtGjhzcBYJMZZ7l0CGbY=";
+-    hash = "sha256-Rype4Ojs74mvKwN1e/E+NuUxFknS8HTlyIxcW82x3KY=";
++    hash = "sha256-cZVq5IlVkKOaX+A5zEy1Cf78TmcUgzYIO2BzHDPJ0So=";
    };
  
    build-system = [ setuptools ];
-@@ -44,7 +44,7 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [
-     freezegun
--    pydevccu
-+    godevccu
-     pytest-asyncio
-     pytest-xdist
-     pytest-socket
