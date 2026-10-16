@@ -1,26 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moonshine: modernize package
-Date: Fri, 16 Oct 2026 12:03:42 +0000
-Message-ID: <560431.r5547510150@nixpkgs.nixlore.dev>
-In-Reply-To: <560431@nixpkgs.nixlore.dev>
-References: <560431@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 12:07:36 +0000
+Message-ID: <560431.rc4294477887@nixpkgs.nixlore.dev>
+In-Reply-To: <560431.r5547547372@nixpkgs.nixlore.dev>
+References: <560431@nixpkgs.nixlore.dev> <560431.r5547547372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560431#pullrequestreview-5547510150
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560431#discussion_r4294477887
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/tests/moonshine.nix b/nixos/tests/moonshine.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +
+> +  testScript =
+> +    { nodes, ... }:
+> +    assert nodes.machine.networking.firewall.allowedTCPPorts == tcpPorts;
+> +    assert nodes.machine.networking.firewall.allowedUDPPorts == udpPorts;
+> +    assert nodes.machine.networking.firewall.interfaces.eth0.allowedTCPPorts == tcpPorts;
+> +    assert nodes.machine.networking.firewall.interfaces.eth0.allowedUDPPorts == udpPorts;
+> +    ''
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+```suggestion
+    { nodes, ... }:
+    ''
+```
+We can trust the module system to work
