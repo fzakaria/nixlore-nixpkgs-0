@@ -1,37 +1,41 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 155.0.8059.79-1 -> 155.0.8059.84-1
+Subject: [PATCH 28/37] home-assistant-custom-components.yandex-station: 3.22.1 -> 3.22.3
 Date: Fri, 16 Oct 2026 21:02:14 +0000
-Message-ID: <574971.r5553665716@nixpkgs.nixlore.dev>
-In-Reply-To: <574971@nixpkgs.nixlore.dev>
-References: <574971@nixpkgs.nixlore.dev>
+Message-ID: <574983.patch.ff1c56e5f30d@nixpkgs.nixlore.dev>
+In-Reply-To: <574983@nixpkgs.nixlore.dev>
+References: <574983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574971#pullrequestreview-5553665716
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/ff1c56e5f30d80bc0c6abf470e858cb43e42ba54
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Diff: https://github.com/AlexxIT/YandexStation/compare/v3.22.1...v3.22.3
 
-~~~shellSession
-$ nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/smz85zfxbm9ih4dw7mw3irp9wkb6wknm-vm-test-run-chromium-ungoogled
-~~~
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574971`
-Commit: `1d5b0f892b7a2c473f86b7d423550b64b8c32de0`
-
+Changelog: https://github.com/AlexxIT/YandexStation/releases/tag/v3.22.3
 ---
-### `x86_64-linux`
+ .../custom-components/yandex-station/package.nix              | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  ✅ 2 packages built:
-
-- ungoogled-chromium
-- vscode-extensions.yzane.markdown-pdf
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+diff --git a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
+index 2513b0864f0c..3aec68d517c4 100644
+--- a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
+@@ -10,13 +10,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "AlexxIT";
+   domain = "yandex_station";
+-  version = "3.22.1";
++  version = "3.22.3";
+ 
+   src = fetchFromGitHub {
+     owner = "AlexxIT";
+     repo = "YandexStation";
+     tag = "v${version}";
+-    hash = "sha256-EzW+nyFTTjCsx8RBg9c193GAIRJivwrw96keSdVRIX0=";
++    hash = "sha256-xQRgklLCE18GdMFBNDJjxoiqitBedCbAHhP/v7zD2DM=";
+   };
+ 
+   dependencies = [
