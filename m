@@ -1,33 +1,35 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-slack: 26.09.1 -> 26.10
-Date: Fri, 16 Oct 2026 17:54:49 +0000
-Message-ID: <574901.r5551667252@nixpkgs.nixlore.dev>
-In-Reply-To: <574901@nixpkgs.nixlore.dev>
-References: <574901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] home-assistant-custom-components.homematicip_local: 2.11.1 -> 2.12.0
+Date: Fri, 16 Oct 2026 17:55:44 +0000
+Message-ID: <574921.c6221522761@nixpkgs.nixlore.dev>
+In-Reply-To: <574921@nixpkgs.nixlore.dev>
+References: <574921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574901#pullrequestreview-5551667252
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574921#issuecomment-6221522761
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-`allowInsecure` due to libolm vulnerabilities
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 574901 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
-Commit: `043fe14f892bc104cb0e56c0cd4a3a8c14ca40e6`
+Command: `nixpkgs-review pr 574921`
+Commit: `0a7cec25115bb25ab3f39dc68f2082319aa67a42`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 9 packages built:
 
-- mautrix-slack
-
-Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>
+- godevccu
+- python314Packages.aiohomematic-test-support
+- python314Packages.openccu-data
+- python313Packages.aiohomematic-test-support
+- python313Packages.openccu-data
+- python314Packages.aiohomematic
+- python314Packages.aiohomematic-config
+- python314Packages.openccu-loom-client
+- home-assistant-custom-components.homematicip_local
