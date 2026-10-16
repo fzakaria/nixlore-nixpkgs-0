@@ -1,31 +1,17 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cef-binary: strip debug infos
-Date: Fri, 16 Oct 2026 12:44:29 +0000
-Message-ID: <574830.patch.0bdcc4e32012@nixpkgs.nixlore.dev>
-In-Reply-To: <574830@nixpkgs.nixlore.dev>
-References: <574830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rssguard: 4.8.6 -> 5.2.5, modernize, add Darwin support
+Date: Fri, 16 Oct 2026 12:44:49 +0000
+Message-ID: <574680.c6215779937@nixpkgs.nixlore.dev>
+In-Reply-To: <574680@nixpkgs.nixlore.dev>
+References: <574680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574830/commits/0bdcc4e32012d94e034d6d7182ea70457a28dec9
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574680#issuecomment-6215779937
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/cef-binary/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Yes, it's untested. I don't have Darwin devices. The build log gives me the confidence that it will work as intended, but obviously would appreciate Darwin users to verify. I'm willing to drop the commit otherwise.
 
-diff --git a/pkgs/by-name/ce/cef-binary/package.nix b/pkgs/by-name/ce/cef-binary/package.nix
-index 2d2ef6d5b7bd..233460413970 100644
---- a/pkgs/by-name/ce/cef-binary/package.nix
-+++ b/pkgs/by-name/ce/cef-binary/package.nix
-@@ -90,7 +90,7 @@ stdenv.mkDerivation {
-     hash = selectSystem srcHashes;
-   };
- 
--  dontStrip = true;
-+  stripDebugList = [ "Release" ];
- 
-   dontPatchELF = true;
- 
+The motivation for this MR is to deal with the build errors with the bot this year: https://nixpkgs-update-logs.nixos.org/rssguard/
