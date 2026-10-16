@@ -1,49 +1,24 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariokart64recomp: fix building with gcc16
-Date: Fri, 16 Oct 2026 22:19:31 +0000
-Message-ID: <575010.patch.178b0455ab6d@nixpkgs.nixlore.dev>
-In-Reply-To: <575010@nixpkgs.nixlore.dev>
-References: <575010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] uvwasi: fix pkg-config integration
+Date: Fri, 16 Oct 2026 22:19:32 +0000
+Message-ID: <575011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575010/commits/178b0455ab6db4126480a66a9d88c55350ff6d80
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575011
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mariokart64recomp/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Bot-based backport to `staging-26.05`, triggered by a label in #575002.
 
-diff --git a/pkgs/by-name/ma/mariokart64recomp/package.nix b/pkgs/by-name/ma/mariokart64recomp/package.nix
-index ed08a573c88e..86474d576c5f 100644
---- a/pkgs/by-name/ma/mariokart64recomp/package.nix
-+++ b/pkgs/by-name/ma/mariokart64recomp/package.nix
-@@ -17,6 +17,7 @@
-   makeDesktopItem,
-   n64recomp,
-   directx-shader-compiler,
-+  fetchpatch,
- }:
- 
- let
-@@ -57,6 +58,18 @@ llvmPackages_19.stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  patches = [
-+    # Fix building with gcc16
-+    (fetchpatch {
-+      name = "rmlui-cstdint.patch";
-+      url = "https://github.com/mikke89/RmlUi/commit/8c27b0a5cb601a3c57ecddc6ce8769ca93a97cb8.patch";
-+      stripLen = 1;
-+      extraPrefix = "lib/RmlUi/";
-+      hash = "sha256-oIyPlnBsLcrGIbylT16i5SLttyXmzF5ZP1js/JDRG3o=";
-+    })
-+  ];
- 
-   nativeBuildInputs = [
-     cmake
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575011
+base-commit: 1a7924122822b35b52bca2e83598986dbfe3e79a
