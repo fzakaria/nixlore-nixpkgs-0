@@ -1,15 +1,15 @@
-From: "sarunint" <sarunint@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore: Unable to find ffmpeg install directory
-Date: Fri, 16 Oct 2026 13:38:51 +0000
-Message-ID: <573042.c6216740336@nixpkgs.nixlore.dev>
-In-Reply-To: <573042@nixpkgs.nixlore.dev>
-References: <573042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinchflat-ngx: init at 2026.10.15
+Date: Fri, 16 Oct 2026 13:46:03 +0000
+Message-ID: <573009.merged.1792158363@nixpkgs.nixlore.dev>
+In-Reply-To: <573009@nixpkgs.nixlore.dev>
+References: <573009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573042#issuecomment-6216740336
-X-GitHub-Login: sarunint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573009
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar Is there an entry about FFmpeg in your `~/.config/MuseScore/MuseScore4.ini`?
+Merged into master as e5a8858251f6de2d5def96abb61cc664dec2915c.
