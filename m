@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marc Philipp" <mail@marcphilipp.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] podman: 5.8.8 -> 5.8.9
-Date: Fri, 16 Oct 2026 07:20:52 +0000
-Message-ID: <574740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podman: 5.8.8 -> 5.8.9
+Date: Fri, 16 Oct 2026 07:20:53 +0000
+Message-ID: <574740.patch.d607a24266e9@nixpkgs.nixlore.dev>
+In-Reply-To: <574740@nixpkgs.nixlore.dev>
+References: <574740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574740/commits/d607a24266e99978c597f955b6388101c90c55b1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #574021.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 071f0f5b556cc23eddf2792ad257e7c7c072bc1e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574740
-base-commit: 2c3354b5b4104fff2f3a386ed68fed3e9febd034
+ pkgs/by-name/po/podman/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
+index 0eb18959fbbd..47c2dec2b40e 100644
+--- a/pkgs/by-name/po/podman/package.nix
++++ b/pkgs/by-name/po/podman/package.nix
+@@ -42,13 +42,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "podman";
+-  version = "5.8.8";
++  version = "5.8.9";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "podman";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fl2/HyUh2EBbSw6O50H04Bltu2ZNF1Fay9XNNzKVpSE=";
++    hash = "sha256-nIWwG5QyIent0vJtEm8zDQLbqfTZmD4oKMbf2N5r2wA=";
+   };
+ 
+   patches = [
