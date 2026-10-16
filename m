@@ -1,47 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.idapro: 0.0.10 -> 0.0.11, python3Packages.ida-domain: 0.5.1 -> 0.5.1-dev.2
-Date: Fri, 16 Oct 2026 19:44:21 +0000
-Message-ID: <574955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ida-domain: 0.5.1 -> 0.5.1-dev.2
+Date: Fri, 16 Oct 2026 19:44:22 +0000
+Message-ID: <574955.patch.1292a9c6146a@nixpkgs.nixlore.dev>
+In-Reply-To: <574955@nixpkgs.nixlore.dev>
+References: <574955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574955/commits/1292a9c6146ae71cbcef6ccde3aecc3cb7c11516
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/HexRaysSA/ida-domain/compare/v0.5.1...v0.5.1-dev.2
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/HexRaysSA/ida-domain/releases/tag/v0.5.1-dev.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574955
-base-commit: b3a66f357ceddc0647a8a3f39925b9d9b2d0bc58
+ pkgs/development/python-modules/ida-domain/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ida-domain/default.nix b/pkgs/development/python-modules/ida-domain/default.nix
+index cf35a33dfb84..db4fc17b8c2d 100644
+--- a/pkgs/development/python-modules/ida-domain/default.nix
++++ b/pkgs/development/python-modules/ida-domain/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "ida-domain";
+-  version = "0.5.1";
++  version = "0.5.1-dev.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "HexRaysSA";
+     repo = "ida-domain";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vlVJnRaRNMelQ3w1SgCDvtIQJKBuULLOqKKdAvDK2y4=";
++    hash = "sha256-3kZvyrke3YYrXg7h0njnLk+vTpqc896tGi+WisYJSrk=";
+   };
+ 
+   build-system = [ hatchling ];
