@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/37] python3Packages.aiomelcloudhome: 0.2.4 -> 0.3.1
-Date: Fri, 16 Oct 2026 21:01:47 +0000
-Message-ID: <574983.patch.6ae5d5c1b7a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/37] python3Packages.aionanoleaf2: 1.0.4 -> 1.2.0
+Date: Fri, 16 Oct 2026 21:01:48 +0000
+Message-ID: <574983.patch.d49181478f8a@nixpkgs.nixlore.dev>
 In-Reply-To: <574983@nixpkgs.nixlore.dev>
 References: <574983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/6ae5d5c1b7a3e29472b9390318d3d4dc104026d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/d49181478f8a71ee3caf3742b37039765b2536ca
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/erwindouna/aiomelcloudhome/compare/v0.2.4...v0.3.1
+Diff: https://github.com/loebi-ch/aionanoleaf2/compare/v1.0.4...v1.2.0
 
-Changelog: https://github.com/erwindouna/aiomelcloudhome/releases/tag/v0.3.1
+Changelog: https://github.com/loebi-ch/aionanoleaf2/releases/tag/v1.2.0
 ---
- pkgs/development/python-modules/aiomelcloudhome/default.nix | 4 ++--
+ pkgs/development/python-modules/aionanoleaf2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiomelcloudhome/default.nix b/pkgs/development/python-modules/aiomelcloudhome/default.nix
-index 6c4999e75f86..41a07542d392 100644
---- a/pkgs/development/python-modules/aiomelcloudhome/default.nix
-+++ b/pkgs/development/python-modules/aiomelcloudhome/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/aionanoleaf2/default.nix b/pkgs/development/python-modules/aionanoleaf2/default.nix
+index 12fc9bf1228c..4cea6b47d985 100644
+--- a/pkgs/development/python-modules/aionanoleaf2/default.nix
++++ b/pkgs/development/python-modules/aionanoleaf2/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "aiomelcloudhome";
--  version = "0.2.4";
-+  version = "0.3.1";
+   pname = "aionanoleaf2";
+-  version = "1.0.4";
++  version = "1.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "erwindouna";
-     repo = "aiomelcloudhome";
+     owner = "loebi-ch";
+     repo = "aionanoleaf2";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-epGyC9Ur6+UnccXjlTg6JZDTA0muDbbQrf9sy4+wJJQ=";
-+    hash = "sha256-VN+9iERmAzTeqlJyCyktrh3Cwm2AR9LBhO0L4vfHsgE=";
+-    hash = "sha256-K2pGJe+oEmvQoKZZMFtTeVujm6xu2NPpBIDNzzH6u34=";
++    hash = "sha256-+t7CqNNFc6otuAeEwBaW2Oq8HLDibsVuUvxZV22XPOU=";
    };
  
-   build-system = [ hatchling ];
+   build-system = [ setuptools ];
