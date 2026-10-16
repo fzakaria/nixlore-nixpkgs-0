@@ -1,12 +1,12 @@
 From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/dnscache: run under systemd natively without mutable state
-Date: Fri, 16 Oct 2026 01:42:08 +0000
-Message-ID: <574229.rc4290032490@nixpkgs.nixlore.dev>
-In-Reply-To: <574229.rc4289909410@nixpkgs.nixlore.dev>
-References: <574229@nixpkgs.nixlore.dev> <574229.rc4289909410@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 01:45:11 +0000
+Message-ID: <574229.rc4290048763@nixpkgs.nixlore.dev>
+In-Reply-To: <574229.rc4289930053@nixpkgs.nixlore.dev>
+References: <574229@nixpkgs.nixlore.dev> <574229.rc4289930053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#discussion_r4290032490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#discussion_r4290048763
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/tests/dnscache.nix b/nixos/tests/dnscache.nix
 > @@ -0,0 +1,35 @@
-> +{ ... }:
-> +{
-> +  name = "dnscache";
+> [...]
+> +      '';
+> +    };
+> +  };
 > +
-> +  # Run local authoritative server (tinydns) and point dnscache at it. tinydns
-> +  # listens on 127.0.0.2, dnscache on 127.0.0.1, so they share port 53 on
-> +  # distinct loopback addresses.
+> +  testScript = ''
+> +    machine.wait_for_unit("tinydns.service")
+> +    machine.wait_for_unit("dnscache.service")
+> +    machine.wait_until_succeeds("DNSCACHEIP=127.0.0.1 dnsqr a www.example.com | grep -F 1.2.3.4")
 
-Sure, I'll do it.
+It is documented here:
+https://cr.yp.to/djbdns/resolve.html
