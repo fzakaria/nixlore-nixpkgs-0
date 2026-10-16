@@ -1,59 +1,76 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github: Bump actions/upload-artifact from 7.0.1 to 7.0.2
-Date: Fri, 16 Oct 2026 11:24:17 +0000
-Message-ID: <574805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github: Bump actions/upload-artifact from 7.0.1 to 7.0.2
+Date: Fri, 16 Oct 2026 11:24:18 +0000
+Message-ID: <574805.patch.c8da02114f7e@nixpkgs.nixlore.dev>
+In-Reply-To: <574805@nixpkgs.nixlore.dev>
+References: <574805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574805/commits/c8da02114f7ea50c9909dd4afb8d2679192286ea
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 7.0.1 to 7.0.2.
-
-Release notes
-*Sourced from actions/upload-artifact's releases <https://github.com/actions/upload-artifact/releases>.*
-<blockquote>
-<h2>v7.0.2</h2>
-<h2>What's Changed</h2>
-
-- Improves artifact download retries when the service returns HTTP 429 (rate limiting), including honoring valid Retry-After headers.
-- Updates `@​actions/artifact` to v6.3.1.
-
-<h2>New Contributors</h2>
-
-- `@​tunc-d` <https://github.com/tunc-d> made their first contribution in actions/upload-artifact#821 <https://redirect.github.com/actions/upload-artifact/pull/821>
-
-**Full Changelog**: https://github.com/actions/upload-artifact/compare/v7.0.1...v7.0.2 <https://github.com/actions/upload-artifact/compare/v7.0.1...v7.0.2>
-</blockquote>
-
-Commits
-
-- `cf430e0` <https://github.com/actions/upload-artifact/commit/cf430e030ddbb5b0abf93d22962f4752f3646cd9> Merge pull request #822 <https://redirect.github.com/actions/upload-artifact/issues/822> from actions/tunc-d-prepare-upload-v7-0-2
-- `c2acded` <https://github.com/actions/upload-artifact/commit/c2acdedd35a8824a1552c7137f8c18288c3ea469> chore: prepare v7.0.2 release
-- `4687c1b` <https://github.com/actions/upload-artifact/commit/4687c1bbaa0a58abb517d90b4bbade6754c80c1a> Merge pull request #821 <https://redirect.github.com/actions/upload-artifact/issues/821> from actions/tunc-d-upload-artifact-package-bump
-- `8cbe1be` <https://github.com/actions/upload-artifact/commit/8cbe1bebdb858105d8fdd88f81404d4de4595719> Bump `@​actions/artifact` to 6.3.1
-- See full diff in compare view <https://github.com/actions/upload-artifact/compare/043fb46d1a93c77aae656e7c1c64a875d1fc6a0a...cf430e030ddbb5b0abf93d22962f4752f3646cd9>
-
-[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/upload-artifact&package-manager=github_actions&previous-version=7.0.1&new-version=7.0.2)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-
-Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
-
-[//]: # (dependabot-automerge-start)
-[//]: # (dependabot-automerge-end)
+- [Release notes](https://github.com/actions/upload-artifact/releases)
+- [Commits](https://github.com/actions/upload-artifact/compare/043fb46d1a93c77aae656e7c1c64a875d1fc6a0a...cf430e030ddbb5b0abf93d22962f4752f3646cd9)
 
 ---
+updated-dependencies:
+- dependency-name: actions/upload-artifact
+  dependency-version: 7.0.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-Dependabot commands and options
-You can trigger Dependabot actions by commenting on this PR:
-- `@dependabot rebase` will rebase this PR
-- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
-- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
-- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
-
+Signed-off-by: dependabot[bot] <support@github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574805
-base-commit: 979454adac0666af3be92cac17671becff748ea0
+ .github/workflows/build.yml | 2 +-
+ .github/workflows/eval.yml  | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index c85a3989219e..92679db2de82 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -101,7 +101,7 @@ jobs:
+         if: |
+           contains(matrix.builds, 'manual-nixos') && !cancelled() &&
+           contains(fromJSON(inputs.baseBranch).type, 'primary')
+-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+         with:
+           name: ${{ inputs.artifact-prefix }}nixos-manual-${{ matrix.system }}
+           path: nixos-manual
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 16a758aba5f9..8a46c02349e6 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -244,7 +244,7 @@ jobs:
+             --out-link diff
+ 
+       - name: Upload outpaths diff and stats
+-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+         with:
+           name: ${{ inputs.artifact-prefix }}${{ matrix.version && format('{0}-', matrix.version) || '' }}diff-${{ matrix.system }}
+           path: diff/*
+@@ -281,7 +281,7 @@ jobs:
+             --out-link combined
+ 
+       - name: Upload the maintainer list
+-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+         with:
+           name: ${{ inputs.artifact-prefix }}maintainers
+           path: combined/maintainers.json
+@@ -304,7 +304,7 @@ jobs:
+           cat comparison/step-summary.md >> "$GITHUB_STEP_SUMMARY"
+ 
+       - name: Upload the comparison results
+-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+         with:
+           name: ${{ inputs.artifact-prefix }}comparison
+           path: comparison/*
