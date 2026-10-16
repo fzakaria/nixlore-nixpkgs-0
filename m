@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/jellystat: init module
-Date: Fri, 16 Oct 2026 11:46:27 +0000
-Message-ID: <552946.c6214802302@nixpkgs.nixlore.dev>
-In-Reply-To: <552946@nixpkgs.nixlore.dev>
-References: <552946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/soju: Replace enableMessageLogging with messageStoreDriver
+Date: Fri, 16 Oct 2026 15:41:58 +0000
+Message-ID: <552962.c6219086189@nixpkgs.nixlore.dev>
+In-Reply-To: <552962@nixpkgs.nixlore.dev>
+References: <552962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552946#issuecomment-6214802302
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552962#issuecomment-6219086189
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7771
+Fixed the merge conflict
