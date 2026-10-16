@@ -1,50 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kiro-cli-unwrapped: 2.27.1 -> 2.31.1
-Date: Fri, 16 Oct 2026 03:53:53 +0000
-Message-ID: <574695.patch.74740a71d54d@nixpkgs.nixlore.dev>
-In-Reply-To: <574695@nixpkgs.nixlore.dev>
-References: <574695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlist: 4.2.6 -> 4.2.7
+Date: Fri, 16 Oct 2026 03:55:46 +0000
+Message-ID: <574644.c6207721466@nixpkgs.nixlore.dev>
+In-Reply-To: <574644@nixpkgs.nixlore.dev>
+References: <574644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574695/commits/74740a71d54d337d147d4f3b0bee2e89e0bd45a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574644#issuecomment-6207721466
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kiro-cli-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/ki/kiro-cli-unwrapped/package.nix b/pkgs/by-name/ki/kiro-cli-unwrapped/package.nix
-index 9a8c25b8ac6d..c102bd3644c6 100644
---- a/pkgs/by-name/ki/kiro-cli-unwrapped/package.nix
-+++ b/pkgs/by-name/ki/kiro-cli-unwrapped/package.nix
-@@ -17,7 +17,7 @@
- # That is handled by the kiro-cli package, which wraps this one in an FHS env.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kiro-cli-unwrapped";
--  version = "2.27.1";
-+  version = "2.31.1";
- 
-   __structuredAttrs = true;
- 
-@@ -25,15 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
-     {
-       x86_64-linux = fetchurl {
-         url = "https://desktop-release.q.us-east-1.amazonaws.com/${finalAttrs.version}/kirocli-x86_64-linux.tar.gz";
--        hash = "sha256-PA1yaKS/tz+OgngiBJl4+leOAgsnGvwQIcdTJgLUXZk=";
-+        hash = "sha256-Iu70wZxCeCMWsOJM3TOZAkdg7skFa0KYdRy5nzN5Ws4=";
-       };
-       aarch64-linux = fetchurl {
-         url = "https://desktop-release.q.us-east-1.amazonaws.com/${finalAttrs.version}/kirocli-aarch64-linux.tar.gz";
--        hash = "sha256-M61UYsMRG6TvUn8dWL2gip0Zl+Cuc4QafCynNOvLotA=";
-+        hash = "sha256-zz/HaBzKlnfhjA0iNx/mDXkhynPqnXUdePnLRwwNzm0=";
-       };
-       aarch64-darwin = fetchurl {
-         url = "https://desktop-release.q.us-east-1.amazonaws.com/${finalAttrs.version}/Kiro%20CLI.dmg";
--        hash = "sha256-hQ2hPgZn9bxO9kVSa1ugilDchELNkrrR/8dUanzoGVw=";
-+        hash = "sha256-BiziggHqDe00Ox9LvhQaDzOLoS3imNyjiAyxb3XTLpg=";
-       };
-     }
-     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
