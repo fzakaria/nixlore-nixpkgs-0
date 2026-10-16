@@ -1,68 +1,178 @@
-From: "kunkka19xx" <kunkka19xx@users.noreply.github.com>
+From: "kunkka19xx" <nobita079x@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lookapp: 0.7.1 -> 0.7.5
-Date: Fri, 16 Oct 2026 07:34:04 +0000
-Message-ID: <574744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lookapp: 0.7.1 -> 0.7.5
+Date: Fri, 16 Oct 2026 07:34:05 +0000
+Message-ID: <574744.patch.31e2d8975214@nixpkgs.nixlore.dev>
+In-Reply-To: <574744@nixpkgs.nixlore.dev>
+References: <574744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574744/commits/31e2d89752149c4e39d7a0df9fcedc5fdcff6b61
 X-GitHub-Login: kunkka19xx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### What changes:
-
-- Builds `apps/linows/gpui` - the shell that ships since 0.7.3. 
-**WebKitGTK, GTK** and friends are dropped. inputs are now what **gpui** links, plus an **rpath** for the Vulkan loader, libglvnd and libwayland, which wgpu and the Wayland client open at runtime.
-
-- The lockfile carries one git dependency, `gpui_ce_wgpu` from kunkka19xx/gpui-ce.
-It is the proposed upstream pipeline-cache change for gpui-ce and goes away once that lands in a release.
-
-- Adds **aarch64-darwin**
-
-- Adds `update.sh` which runs `nix-update` for Linux and prefetches the darwin zip, since that fetchurl cannot be built from a Linux updater.
-
-### Tested: 
-
-`nix-build -A lookapp` on x86_64-linux (tests pass), `lookapp --version`, `nixpkgs-vet`, `nixfmt`. Not tested on a Mac yet.
-
-cc @Teamofeyy
-
-Changelog: https://github.com/kunkka19xx/look/releases/tag/v0.7.5
-
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574744
-base-commit: 38bcbabb8801324c9b373b40d13a7f924b1d1f58
+ pkgs/by-name/lo/lookapp/package.nix | 110 +++++++++++++---------------
+ 1 file changed, 52 insertions(+), 58 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lookapp/package.nix b/pkgs/by-name/lo/lookapp/package.nix
+index 5f2bc569c9d3..3102a55d1fdc 100644
+--- a/pkgs/by-name/lo/lookapp/package.nix
++++ b/pkgs/by-name/lo/lookapp/package.nix
+@@ -4,31 +4,39 @@
+   fetchFromGitHub,
+   nix-update-script,
+   pkg-config,
+-  wrapGAppsHook3,
+-  webkitgtk_4_1,
+-  gtk3,
+-  libsoup_3,
+-  glib,
+-  cairo,
+-  pango,
+-  gdk-pixbuf,
+-  harfbuzz,
++  makeBinaryWrapper,
++  libxkbcommon,
++  libxcb,
++  libxau,
++  libxdmcp,
++  wayland,
++  vulkan-loader,
++  libglvnd,
+   alsa-lib,
+-  dbus,
+-  openssl,
+-  libappindicator,
+-  xdg-utils,
+   fontconfig,
++  freetype,
++  xdg-utils,
+   curl,
+   procps,
+-  copyDesktopItems,
+-  makeDesktopItem,
++  glib,
+   sqlite,
+ }:
+ 
++let
++  # Opened at runtime, never linked: wgpu loads the Vulkan loader and GL,
++  # gpui's Wayland and X11 clients load the rest. An rpath keeps them out of
++  # the environment of every app Look launches.
++  runtimeLibs = [
++    vulkan-loader
++    libglvnd
++    wayland
++    libxkbcommon
++    libxcb
++  ];
++in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lookapp";
+-  version = "0.7.1";
++  version = "0.7.5";
+ 
+   __structuredAttrs = true;
+ 
+@@ -36,71 +44,57 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "kunkka19xx";
+     repo = "look";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-o0ljBn4b2d+Mcelrx4Zr4RdwozYt3fB1e7kEYCRtmgA=";
++    hash = "sha256-5qQAsNjgBkmhFgdNh40TLBWOcywu4wnE0cE4t2XFbQQ=";
+   };
+ 
+-  cargoRoot = "apps/linows/src-tauri";
+-  buildAndTestSubdir = finalAttrs.cargoRoot;
++  cargoRoot = "apps/linows";
++  buildAndTestSubdir = "apps/linows/gpui";
++
++  cargoHash = "sha256-HjbaMHNkbCJNNT7HTBt/Wxv8HP1kb92HwPcb82PSq7U=";
+ 
+-  cargoHash = "sha256-dCeeUHbDQUBTTfJrwb7UOdxOdl6z6jSNm7GwH6BrYAQ=";
++  # The workspace version lags the tag; a release takes it from here.
++  env.LOOK_VERSION = finalAttrs.version;
+ 
+   nativeBuildInputs = [
+-    copyDesktopItems
+     pkg-config
+-    wrapGAppsHook3
++    makeBinaryWrapper
+   ];
+ 
+   buildInputs = [
+-    webkitgtk_4_1
+-    gtk3
+-    libsoup_3
+-    glib
+-    cairo
+-    pango
+-    gdk-pixbuf
+-    harfbuzz
++    libxkbcommon
++    libxcb
++    libxau
++    libxdmcp
+     alsa-lib
+-    dbus
+-    openssl
+-    libappindicator
++    fontconfig
++    freetype
+     sqlite
+   ];
+ 
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "lookapp";
+-      desktopName = "Look";
+-      comment = "Keyboard-first desktop launcher";
+-      exec = "lookapp";
+-      icon = "look";
+-      categories = [ "Utility" ];
+-      startupWMClass = "Look";
+-    })
+-  ];
++  postInstall = ''
++    install -Dm644 $src/packaging/linux/lookapp.desktop \
++      -t $out/share/applications
++    for size in 32 64 128; do
++      install -Dm644 $src/apps/linows/icons/''${size}x''${size}.png \
++        $out/share/icons/hicolor/''${size}x''${size}/apps/lookapp.png
++    done
++    install -Dm644 $src/apps/linows/icons/128x128@2x.png \
++      $out/share/icons/hicolor/256x256/apps/lookapp.png
++  '';
+ 
+-  preFixup = ''
+-    gappsWrapperArgs+=(
++  postFixup = ''
++    patchelf --add-rpath ${lib.makeLibraryPath runtimeLibs} $out/bin/lookapp
++    wrapProgram $out/bin/lookapp \
+       --prefix PATH : ${
+         lib.makeBinPath [
+           xdg-utils
+           fontconfig
+           curl
+           procps
++          # gdbus backs the Wayland hotkey registration.
+           glib
+         ]
+       }
+-    )
+-  '';
+-
+-  postInstall = ''
+-    for size in 32 128 256; do
+-      icon="$src/apps/linows/src-tauri/icons/''${size}x''${size}.png"
+-      if [ -f "$icon" ]; then
+-        mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps
+-        cp "$icon" \
+-          "$out/share/icons/hicolor/''${size}x''${size}/apps/look.png"
+-      fi
+-    done
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
