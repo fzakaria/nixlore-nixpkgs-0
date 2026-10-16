@@ -1,19 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.300 -> 2.1.301
-Date: Fri, 16 Oct 2026 05:00:25 +0000
-Message-ID: <574646.r5543256629@nixpkgs.nixlore.dev>
-In-Reply-To: <574646@nixpkgs.nixlore.dev>
-References: <574646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.dopplerhq_doppler: 1.21.5 -> 1.22.0
+Date: Fri, 16 Oct 2026 05:07:02 +0000
+Message-ID: <574672.merged.1792127222@nixpkgs.nixlore.dev>
+In-Reply-To: <574672@nixpkgs.nixlore.dev>
+References: <574672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574646#pullrequestreview-5543256629
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574672
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
+Merged into master as 41b49b866b89bff036b6d1f564246a9a8191d70f.
