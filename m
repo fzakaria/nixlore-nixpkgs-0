@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github: Bump actions/upload-artifact from 7.0.1 to 7.0.2
-Date: Fri, 16 Oct 2026 23:07:01 +0000
-Message-ID: <574805.c6226359536@nixpkgs.nixlore.dev>
-In-Reply-To: <574805@nixpkgs.nixlore.dev>
-References: <574805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github: Bump actions/download-artifact from 8.0.1 to 8.0.2
+Date: Fri, 16 Oct 2026 23:07:38 +0000
+Message-ID: <574806.merged.1792192058@nixpkgs.nixlore.dev>
+In-Reply-To: <574806@nixpkgs.nixlore.dev>
+References: <574806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574805#issuecomment-6226359536
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574806
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #575024
+Merged into master as cd8ae31c3a585cdc474bf2a1ae150ae05dfae04c.
