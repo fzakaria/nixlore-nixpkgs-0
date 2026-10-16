@@ -1,49 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/37] python3Packages.deebot-client: 18.6.0 -> 18.7.0
-Date: Fri, 16 Oct 2026 21:01:51 +0000
-Message-ID: <574983.patch.d2ddcdbc1272@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/37] python3Packages.py-opendisplay: 7.17.1 -> 7.18.1
+Date: Fri, 16 Oct 2026 21:01:52 +0000
+Message-ID: <574983.patch.e361ac61c4a5@nixpkgs.nixlore.dev>
 In-Reply-To: <574983@nixpkgs.nixlore.dev>
 References: <574983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/d2ddcdbc1272afe49a01ff3b7900b9acdcb9967c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/e361ac61c4a547d157b12250168edba76a3b3767
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DeebotUniverse/client.py/compare/18.6.0...18.7.0
+Diff: https://github.com/OpenDisplay/py-opendisplay/compare/v7.17.1...v7.18.1
 
-Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/18.7.0
+Changelog: https://github.com/OpenDisplay/py-opendisplay/releases/tag/v7.18.1
 ---
- pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/py-opendisplay/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index 7a9806cc273e..3b505ac49088 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/development/python-modules/py-opendisplay/default.nix b/pkgs/development/python-modules/py-opendisplay/default.nix
+index 02323fb5997b..592c0ff10167 100644
+--- a/pkgs/development/python-modules/py-opendisplay/default.nix
++++ b/pkgs/development/python-modules/py-opendisplay/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "deebot-client";
--  version = "18.6.0";
-+  version = "18.7.0";
+   pname = "py-opendisplay";
+-  version = "7.17.1";
++  version = "7.18.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.14";
-@@ -33,12 +33,12 @@ buildPythonPackage (finalAttrs: {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     tag = finalAttrs.version;
--    hash = "sha256-keO5pDzaIc/55xqCig10JWWJPkaLXmu03K969WDt8gQ=";
-+    hash = "sha256-Eqq/4YruOxtgIeoHX0XedUCk1gf+KLN1uEhgAsGzSQk=";
+   src = fetchFromGitHub {
+     owner = "OpenDisplay";
+     repo = "py-opendisplay";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-V6KtUPN7WGnSduEmNW6mM1YBtkOH9SF64fTMpGwDd6U=";
++    hash = "sha256-qNhOb+3tAsX/ED7YO5SC9N7sMpVWkcKa1sBT+bvtW9w=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-0nTAuAcA5G1zBuDZkMALbfJS+WBIjvc5GyTQWBTxZUw=";
-+    hash = "sha256-zbwQgI+fXn2xVwbunt5cq5vykBgE0cUR/7tpBPyfJ/I=";
-   };
- 
-   nativeBuildInputs = [
+   build-system = [ hatchling ];
