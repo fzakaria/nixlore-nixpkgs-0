@@ -1,64 +1,49 @@
-From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bisq2: 2.1.13 -> 2.1.14
-Date: Fri, 16 Oct 2026 13:40:05 +0000
-Message-ID: <574848.patch.d2f575249dcf@nixpkgs.nixlore.dev>
-In-Reply-To: <574848@nixpkgs.nixlore.dev>
-References: <574848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinchflat: mark with knownVulnerabilities
+Date: Fri, 16 Oct 2026 13:43:13 +0000
+Message-ID: <574849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574848/commits/d2f575249dcf4a012d14d897b5a25f0371e7905c
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574849
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bisq2/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+lack of upstream maintenance means dependency vulnerabilities are not being addressed
 
-diff --git a/pkgs/by-name/bi/bisq2/package.nix b/pkgs/by-name/bi/bisq2/package.nix
-index 375a4475aed4..cffcf06a56f4 100644
---- a/pkgs/by-name/bi/bisq2/package.nix
-+++ b/pkgs/by-name/bi/bisq2/package.nix
-@@ -26,7 +26,7 @@
- }:
- 
- let
--  version = "2.1.13";
-+  version = "2.1.14";
- 
-   jdk = zulu25.override { enableJavaFX = true; };
- 
-@@ -50,12 +50,12 @@ let
-   publicKey = {
-     "E222AA02" = fetchurl {
-       url = "https://github.com/bisq-network/bisq2/releases/download/v${version}/E222AA02.asc";
--      hash = "sha256-31uBpe/+0QQwFyAsoCt1TUWRm0PHfCFOGOx1M16efoE=";
-+      hash = "sha256-a+fUJT8nXqhOIULiXxdqVoTymE4qBIHiU7i0YJpI1RU=";
-     };
- 
-     "387C8307" = fetchurl {
-       url = "https://github.com/bisq-network/bisq2/releases/download/v${version}/387C8307.asc";
--      hash = "sha256-PrRYZLT0xv82dUscOBgQGKNf6zwzWUDhriAffZbNpmI=";
-+      hash = "sha256-9tdyU9ezFRINlInvvAj6JrUQB8i4LIs9q7ZWQhDaenU=";
-     };
-   };
- 
-@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # nixpkgs-update: no auto update
-   src = fetchurl {
-     url = "https://github.com/bisq-network/bisq2/releases/download/v${version}/Bisq-${version}.deb";
--    hash = "sha256-B708w9aC5ERXCE1QnIMPkvl8clJbhyKW7+GC7Fdkyno=";
-+    hash = "sha256-Tp+0+XSnqlG736mpWoXleHi80j7Xq61iJ+unEUuVh0E=";
- 
-     # Verify the upstream Debian package prior to extraction.
-     # See https://bisq.wiki/Bisq_2#Installation
-@@ -102,7 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   signature = fetchurl {
-     url = "https://github.com/bisq-network/bisq2/releases/download/v${version}/Bisq-${version}.deb.asc";
--    hash = "sha256-8FQ/HVWYENCbqtG4MD40QF6eQp3iUyqPNfZkRMAUc2A=";
-+    hash = "sha256-Ia6Ps2ftzmquTQmDSg+Tr26yPdnvUqhRAlUmGOg+lEk=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574849
+base-commit: 307cf886cd7ca5668d015380a6fdd0c5c1f9f610
