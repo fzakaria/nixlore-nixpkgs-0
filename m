@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] chafa: add libwebp to buildInputs
-Date: Fri, 16 Oct 2026 05:10:34 +0000
-Message-ID: <574703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chafa: add libwebp to buildInputs
+Date: Fri, 16 Oct 2026 05:10:35 +0000
+Message-ID: <574703.patch.24273d757e2e@nixpkgs.nixlore.dev>
+In-Reply-To: <574703@nixpkgs.nixlore.dev>
+References: <574703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574703/commits/24273d757e2ed22809962b49e490a484292ff85d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #574263.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8b764df137ad6d11b75e8359119b6484c1f47ef9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574703
-base-commit: dfcef3e68e8e014f9508786f651c703bc0d016c0
+ pkgs/by-name/ch/chafa/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ch/chafa/package.nix b/pkgs/by-name/ch/chafa/package.nix
+index 2136dbe5c279..c7dc8216eff6 100644
+--- a/pkgs/by-name/ch/chafa/package.nix
++++ b/pkgs/by-name/ch/chafa/package.nix
+@@ -11,6 +11,7 @@
+   libavif,
+   libjxl,
+   librsvg,
++  libwebp,
+   libxslt,
+   libxml2,
+   docbook_xml_dtd_412,
+@@ -54,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libavif
+     libjxl
+     librsvg
++    libwebp
+   ];
+ 
+   patches = [ ./xmlcatalog_patch.patch ];
