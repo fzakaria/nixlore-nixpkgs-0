@@ -1,38 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] raylib: 6.0 -> 6.2
-Date: Fri, 16 Oct 2026 15:50:36 +0000
-Message-ID: <574886.patch.f9f3703e39bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] raylib-games: 2026-05-07 -> 0-unstable-2026-08-13
+Date: Fri, 16 Oct 2026 15:50:37 +0000
+Message-ID: <574886.patch.bf5d2b4e21b6@nixpkgs.nixlore.dev>
 In-Reply-To: <574886@nixpkgs.nixlore.dev>
 References: <574886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574886/commits/f9f3703e39bba3e7de9d291cb84b2c20ff26d8cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574886/commits/bf5d2b4e21b6350aff3ee70129fac1606ffccd33
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/raylib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ra/raylib-games/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ra/raylib/package.nix b/pkgs/by-name/ra/raylib/package.nix
-index e08181297cb8..c769c5281bb7 100644
---- a/pkgs/by-name/ra/raylib/package.nix
-+++ b/pkgs/by-name/ra/raylib/package.nix
-@@ -38,13 +38,13 @@ lib.checkListOfEnum "raylib: platform"
-       __structuredAttrs = true;
+diff --git a/pkgs/by-name/ra/raylib-games/package.nix b/pkgs/by-name/ra/raylib-games/package.nix
+index ae24ae776976..28d63c9a986a 100644
+--- a/pkgs/by-name/ra/raylib-games/package.nix
++++ b/pkgs/by-name/ra/raylib-games/package.nix
+@@ -3,17 +3,18 @@
+   stdenv,
+   fetchFromGitHub,
+   raylib,
++  nix-update-script,
+ }:
  
-       pname = "raylib";
--      version = "6.0";
-+      version = "6.2";
+ stdenv.mkDerivation {
+   pname = "raylib-games";
+-  version = "2026-05-07";
++  version = "0-unstable-2026-08-13";
  
-       src = fetchFromGitHub {
-         owner = "raysan5";
-         repo = "raylib";
-         rev = finalAttrs.version;
--        hash = "sha256-8+6MDTMc7Spix4ndAUzp51Q5iWcl7pQmyXuV2RutnOk=";
-+        hash = "sha256-z885D8MdNdx/sOG+xMfk2gwZfaIrgMnbW7Xx1Ee4f6M=";
-       };
+   src = fetchFromGitHub {
+     owner = "raysan5";
+     repo = "raylib-games";
+-    rev = "2175f1fe857aa91a749b66482359545f28cc596f";
+-    hash = "sha256-gmCbBcS5tlq6jySvDPUqZz4ONyDkSeUdgAd20c5sUls=";
++    rev = "318688c759eaf391b36b9f893355c038fcf56419";
++    hash = "sha256-KVxpYNdFMOxzDQ4PHC4uBYVl+ng1WF5mEYBxeK4Mv5k=";
+   };
  
-       # autoPatchelfHook is needed for appendRunpaths
+   buildInputs = [ raylib ];
+@@ -52,10 +53,16 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Collection of games made with raylib";
+     homepage = "https://www.raylib.com/games.html";
+     license = lib.licenses.zlib;
+-    inherit (raylib.meta) platforms;
++    inherit (raylib.meta)
++      platforms
++      maintainers
++      teams
++      ;
+   };
+ }
