@@ -1,58 +1,35 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xpra: 6.5.4 -> 6.5.5
-Date: Fri, 16 Oct 2026 05:47:46 +0000
-Message-ID: <574712.patch.4ecea581a8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xpra: drop numinit as maintainer
+Date: Fri, 16 Oct 2026 05:47:47 +0000
+Message-ID: <574712.patch.24049158fbbd@nixpkgs.nixlore.dev>
 In-Reply-To: <574712@nixpkgs.nixlore.dev>
 References: <574712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574712/commits/4ecea581a8dc3bf0c9aa889c413eccbb2bc20e3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574712/commits/24049158fbbd035b47b36411513e8ea2c7effd1e
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This project helped get me into NixOS, thanks for the memories:
+
+https://github.com/numinit/armokweb
+
+I don't maintain or use it much anymore, sadly.
 ---
- pkgs/by-name/xp/xpra/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/xp/xpra/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/xp/xpra/package.nix b/pkgs/by-name/xp/xpra/package.nix
-index 70c6c5986b38..df55a20e8d31 100644
+index df55a20e8d31..576684efde32 100644
 --- a/pkgs/by-name/xp/xpra/package.nix
 +++ b/pkgs/by-name/xp/xpra/package.nix
-@@ -102,16 +102,16 @@ let
-     stdenv = if withNvenc then cudaPackages.backendStdenv else stdenv;
-   };
- in
--effectiveBuildPythonApplication rec {
-+effectiveBuildPythonApplication (finalAttrs: {
-   pname = "xpra";
--  version = "6.5.4";
-+  version = "6.5.5";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "Xpra-org";
-     repo = "xpra";
--    tag = "v${version}";
--    hash = "sha256-TXqnheJjq3WZZffbEPjS5/u/02OlJkDJ9IqyCabYr1E=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/QtrpTcVPCUzcPPTR5YXD9jhcZ2Qg6XZ1K3RGQ2XmVo=";
-   };
- 
-   patches = [
-@@ -296,7 +296,7 @@ effectiveBuildPythonApplication rec {
-   meta = {
-     homepage = "https://github.com/Xpra-org/xpra";
-     description = "Persistent remote applications for X";
--    changelog = "https://github.com/Xpra-org/xpra/releases/tag/v${version}";
-+    changelog = "https://github.com/Xpra-org/xpra/releases/tag/v${finalAttrs.version}";
+@@ -300,7 +300,6 @@ effectiveBuildPythonApplication (finalAttrs: {
      platforms = lib.platforms.linux;
      license = lib.licenses.gpl2Only;
      maintainers = with lib.maintainers; [
-@@ -304,4 +304,4 @@ effectiveBuildPythonApplication rec {
+-      numinit
        mvnetbiz
      ];
    };
--}
-+})
