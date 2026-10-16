@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcodes: 1.6.2 -> 2.1.0, add maintainer
-Date: Fri, 16 Oct 2026 06:59:31 +0000
-Message-ID: <574604.c6209968906@nixpkgs.nixlore.dev>
-In-Reply-To: <574604@nixpkgs.nixlore.dev>
-References: <574604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pgrx: fix forced system libraries
+Date: Fri, 16 Oct 2026 07:00:04 +0000
+Message-ID: <574648.merged.1792134004@nixpkgs.nixlore.dev>
+In-Reply-To: <574648@nixpkgs.nixlore.dev>
+References: <574648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574604#issuecomment-6209968906
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574648
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7768
+Merged into master as f7f86e27e87323ca0b98323996833e8eead30853.
