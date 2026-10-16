@@ -1,60 +1,49 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-*: set guileImportsCheck
-Date: Fri, 16 Oct 2026 21:15:07 +0000
-Message-ID: <574978.c6224826933@nixpkgs.nixlore.dev>
-In-Reply-To: <574978@nixpkgs.nixlore.dev>
-References: <574978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 2.12.0 -> 2.13.0
+Date: Fri, 16 Oct 2026 21:17:42 +0000
+Message-ID: <574884.c6224876721@nixpkgs.nixlore.dev>
+In-Reply-To: <574884@nixpkgs.nixlore.dev>
+References: <574884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574978#issuecomment-6224826933
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574884#issuecomment-6224876721
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
 
-Command: `nixpkgs-review pr 574978 --tests`
-Commit: `4f74cfdbb74a5a60421b9bd5b143540aaf591964`
+Command: `nixpkgs-review pr 574884`
+Commit: [`83232f380f922874235581238ea3721aff3af5d1`](https://github.com/NixOS/nixpkgs/commit/83232f380f922874235581238ea3721aff3af5d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83232f380f922874235581238ea3721aff3af5d1..pull/574884/head))
+Merge: [`9e46dd64fa398f3bc6af38d55adb77c292636422`](https://github.com/NixOS/nixpkgs/commit/9e46dd64fa398f3bc6af38d55adb77c292636422)
+
+Triggered by @MasterEvarior (36074738)
+Logs: https://github.com/MasterEvarior/nixpkgs-review-gha/actions/runs/38966019039/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-  ⏩ 1 package blacklisted:
+- harper
+- vscode-extensions.elijah-potter.harper
 
-- tests.writers.simple.guile
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
 
-  ✅ 2 tests built:
+- harper
+- vscode-extensions.elijah-potter.harper
 
-- guix.tests.guix.basic
-- guix.tests.guix.publish
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  ✅ 25 packages built:
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
 
-- disarchive
-- guile-zstd
-- guile-lib
-- guile-fibers
-- guile-sjson
-- guile-sqlite3
-- guile-zlib
-- guile-semver
-- guile-config
-- guile-quickcheck
-- guile-lzlib
-- guile-lzma
-- guile-reader
-- gnu-shepherd
-- guile-gnutls
-- guile-websocket
-- guile-goblins
-- guile-hoot
-- g-wrap
-- haunt
-- guile-avahi
-- guix
-- guile-hall
-- guile-lsp-server
-- skribilo
+- harper
+- vscode-extensions.elijah-potter.harper
