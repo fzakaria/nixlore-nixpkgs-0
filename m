@@ -1,49 +1,97 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: =?utf-8?q?Agust=C3=ADn_Rojas?= <88162822+agustinrojas1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cef-binary: strip debug infos
-Date: Fri, 16 Oct 2026 12:44:28 +0000
-Message-ID: <574830@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] whykey: init at 2.4.0
+Date: Fri, 16 Oct 2026 12:44:29 +0000
+Message-ID: <574829.patch.7782ddebbfea@nixpkgs.nixlore.dev>
+In-Reply-To: <574829@nixpkgs.nixlore.dev>
+References: <574829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574830
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574829/commits/7782ddebbfea3024d1a400632dfcdb057eae6784
+X-GitHub-Login: agustinrojas1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #574456
+whykey explains where a key combination is handled on Linux: which layer
+(remapper, compositor or window manager, terminal, TTY, input method,
+multiplexer, application) takes it, and the file and line that bind it.
 
-## Things done
+https://github.com/agustinrojas1/whykey
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574830
-base-commit: 1ff7e405d343dac875ad9f209895a7fe85a2a0af
+ pkgs/by-name/wh/whykey/package.nix | 65 ++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/wh/whykey/package.nix
+
+diff --git a/pkgs/by-name/wh/whykey/package.nix b/pkgs/by-name/wh/whykey/package.nix
+new file mode 100644
+index 000000000000..6cadc382e3b2
+--- /dev/null
++++ b/pkgs/by-name/wh/whykey/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  installShellFiles,
++  python3,
++  util-linux,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "whykey";
++  version = "2.4.0";
++
++  src = fetchFromGitHub {
++    owner = "agustinrojas1";
++    repo = "whykey";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-grcCXr12UvBWQuTxiKBwWn4p7NDKsgfnLaUaBWBIM7I=";
++  };
++
++  cargoHash = "sha256-tjQx88IIAm+f2bvba1zRolqcWeutfKPTr4j1I8ynqWM=";
++
++  # The editor extensions and their test fixtures are `#!/usr/bin/env python3`
++  # scripts; the tests run them, and the installed extensions need python3.
++  postPatch = ''
++    patchShebangs extensions tests/fixtures
++  '';
++
++  nativeBuildInputs = [ installShellFiles ];
++  buildInputs = [ python3 ];
++  nativeCheckInputs = [
++    python3
++    util-linux
++  ];
++
++  checkFlags = [
++    # Spawns `sleep` with argv[0] set to `vim`, which the multi-call coreutils
++    # binary rejects as an unknown program.
++    "--skip=layers::application::tests::unmapped_vim_keeps_the_key_flowing_as_uncertain"
++  ];
++
++  postInstall = ''
++    install -Dm755 extensions/whykey-nvim extensions/whykey-vscode extensions/whykey-emacs -t $out/bin
++    # whykey-vscode looks for its defaults table in ../share/whykey.
++    install -Dm644 extensions/whykey-vscode-defaults.json -t $out/share/whykey
++    installManPage whykey.1
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Explain where a Linux key combination is handled";
++    homepage = "https://github.com/agustinrojas1/whykey";
++    changelog = "https://github.com/agustinrojas1/whykey/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ agustinrojas1 ];
++    mainProgram = "whykey";
++    platforms = lib.platforms.linux;
++  };
++})
