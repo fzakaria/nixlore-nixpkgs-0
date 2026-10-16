@@ -1,19 +1,27 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mucommander: 1.5.2-1 -> 1.6.2-1
-Date: Fri, 16 Oct 2026 06:18:12 +0000
-Message-ID: <574359.c6209397122@nixpkgs.nixlore.dev>
-In-Reply-To: <574359@nixpkgs.nixlore.dev>
-References: <574359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klee: 3.2 -> 3.3
+Date: Fri, 16 Oct 2026 06:19:19 +0000
+Message-ID: <574551.c6209411468@nixpkgs.nixlore.dev>
+In-Reply-To: <574551@nixpkgs.nixlore.dev>
+References: <574551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574359#issuecomment-6209397122
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574551#issuecomment-6209411468
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Diff LGTM. Is there any breaking changes or other changes that should be mentioned in release notes?
+## `nixpkgs-review` result
 
-Breaking changes: no.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I think most of the changes are minor:  mucommander 1.5.2→1.6.2 adds an alternative SMBJ-based SMB2/3 back end, optional lexicographical sorting, Ctrl-click breadcrumb navigation, YAML custom commands, locale-aware (ICU4J) name sorting, and aarch64 Linux/Windows packages, and fixes a startup NPE, second-tab freezes, and bugs in NTFS filename handling, clipboard name/path copy, and macOS trash.
+Command: `nixpkgs-review pr 574551`
+Commit: `38d6e9ec78f7e1fbf28438a41c7782c113cf1b72`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- klee
