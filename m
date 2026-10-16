@@ -1,17 +1,21 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "alpblkba" <alpblkba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblk: init at 0-unstable-2026-06-30
-Date: Thu, 15 Oct 2026 22:58:26 +0000
-Message-ID: <562370.rc4289118667@nixpkgs.nixlore.dev>
-In-Reply-To: <562370.patch.d15d89ec0c3c@nixpkgs.nixlore.dev>
-References: <562370@nixpkgs.nixlore.dev> <562370.patch.d15d89ec0c3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki-mac-helper: fix version
+Date: Fri, 16 Oct 2026 00:15:59 +0000
+Message-ID: <562409.c6205040292@nixpkgs.nixlore.dev>
+In-Reply-To: <562409@nixpkgs.nixlore.dev>
+References: <562409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562370#discussion_r4289118667
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562409#issuecomment-6205040292
+X-GitHub-Login: alpblkba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liblk/package.nix b/pkgs/by-name/li/liblk/package.nix
+Thanks for the approval, @euank!
 
-oh, just noticed, this isn't a program? there's lk-dump and lk-patch in bin/
+I noticed that the GitHub Actions workflow expired while awaiting approval to run. The change has already been tested locally on `aarch64-darwin`, including a successful Anki build.
+
+Could a maintainer help with getting CI running again so the PR can proceed? Please let me know if anything else is needed on my end.
+
+Thanks
