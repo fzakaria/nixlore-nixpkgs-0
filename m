@@ -1,92 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/37] python3Packages.arcam-fmj: 3.0.0 -> 3.0.1.post1
-Date: Fri, 16 Oct 2026 21:01:50 +0000
-Message-ID: <574983.patch.832a66ee9ea8@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/37] python3Packages.deebot-client: 18.6.0 -> 18.7.0
+Date: Fri, 16 Oct 2026 21:01:51 +0000
+Message-ID: <574983.patch.d2ddcdbc1272@nixpkgs.nixlore.dev>
 In-Reply-To: <574983@nixpkgs.nixlore.dev>
 References: <574983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/832a66ee9ea8fcb2a3875a60cae0adaca8a9b259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/d2ddcdbc1272afe49a01ff3b7900b9acdcb9967c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/elupus/arcam_fmj/compare/3.0.0...3.0.1.post1
+Diff: https://github.com/DeebotUniverse/client.py/compare/18.6.0...18.7.0
 
-Changelog: https://github.com/elupus/arcam_fmj/releases/tag/3.0.1.post1
+Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/18.7.0
 ---
- .../python-modules/arcam-fmj/default.nix      | 29 +++++++------------
- 1 file changed, 10 insertions(+), 19 deletions(-)
+ pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
-index f76f57f12fe7..024ca0a5fa4a 100644
---- a/pkgs/development/python-modules/arcam-fmj/default.nix
-+++ b/pkgs/development/python-modules/arcam-fmj/default.nix
-@@ -3,12 +3,13 @@
-   buildPythonPackage,
-   pythonAtLeast,
-   fetchFromGitHub,
--  setuptools,
-+  hatchling,
-+  uv-dynamic-versioning,
-   aiohttp,
-   attrs,
-   defusedxml,
-   serialx,
--  pytest-asyncio_0,
-+  pytest-asyncio,
-   pytest-aiohttp,
-   pytest-mock,
-   pytestCheckHook,
-@@ -16,17 +17,20 @@
+diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
+index 7a9806cc273e..3b505ac49088 100644
+--- a/pkgs/development/python-modules/deebot-client/default.nix
++++ b/pkgs/development/python-modules/deebot-client/default.nix
+@@ -24,7 +24,7 @@
  
- buildPythonPackage rec {
-   pname = "arcam-fmj";
--  version = "3.0.0";
-+  version = "3.0.1.post1";
+ buildPythonPackage (finalAttrs: {
+   pname = "deebot-client";
+-  version = "18.6.0";
++  version = "18.7.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "elupus";
-     repo = "arcam_fmj";
-     tag = version;
--    hash = "sha256-LHNJSvXcc14SJtPckqnZRaRl06po8vZoaIuP+W/jT5k=";
-+    hash = "sha256-hq1+RRF7ZQndsFNw+A6gLpLS2OCuMmjnCoYopSk6XiM=";
+   disabled = pythonOlder "3.14";
+@@ -33,12 +33,12 @@ buildPythonPackage (finalAttrs: {
+     owner = "DeebotUniverse";
+     repo = "client.py";
+     tag = finalAttrs.version;
+-    hash = "sha256-keO5pDzaIc/55xqCig10JWWJPkaLXmu03K969WDt8gQ=";
++    hash = "sha256-Eqq/4YruOxtgIeoHX0XedUCk1gf+KLN1uEhgAsGzSQk=";
    };
  
--  build-system = [ setuptools ];
-+  build-system = [
-+    hatchling
-+    uv-dynamic-versioning
-+  ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-0nTAuAcA5G1zBuDZkMALbfJS+WBIjvc5GyTQWBTxZUw=";
++    hash = "sha256-zbwQgI+fXn2xVwbunt5cq5vykBgE0cUR/7tpBPyfJ/I=";
+   };
  
-   dependencies = [
-     aiohttp
-@@ -36,25 +40,12 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
--    pytest-asyncio_0
-+    pytest-asyncio
-     pytest-aiohttp
-     pytest-mock
-     pytestCheckHook
-   ];
- 
--  disabledTests = lib.optionals (pythonAtLeast "3.12") [
--    # stuck on EpollSelector.poll()
--    "test_power"
--    "test_multiple"
--    "test_invalid_command"
--    "test_state"
--    "test_silent_server_request"
--    "test_silent_server_disconnect"
--    "test_heartbeat"
--    "test_cancellation"
--    "test_unsupported_zone"
--  ];
--
-   pythonImportsCheck = [
-     "arcam.fmj"
-     "arcam.fmj.client"
+   nativeBuildInputs = [
