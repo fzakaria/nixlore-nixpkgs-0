@@ -1,30 +1,59 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored OpenSSL libraries
-Date: Fri, 16 Oct 2026 09:28:05 +0000
-Message-ID: <570550.c6212447246@nixpkgs.nixlore.dev>
-In-Reply-To: <570550@nixpkgs.nixlore.dev>
-References: <570550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox: 4.7.1 -> 4.7.3
+Date: Fri, 16 Oct 2026 09:47:40 +0000
+Message-ID: <570360.r5545953068@nixpkgs.nixlore.dev>
+In-Reply-To: <570360@nixpkgs.nixlore.dev>
+References: <570360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-6212447246
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570360#pullrequestreview-5545953068
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went through the list and grabbed versions with an adaptation of the earlier posted script. I added version numbers to the issue body. A lot of the "unknown" fields are ones where either grabbing version data failed, or just loading the so failed already.
+Approved.
 
-Of the ones where grabbing version worked, the problematic ones are:
-* [ ] archipelago.out: **3.0.2**
-* [ ] julia_112.out: **3.5.6**
-* [ ] julia-bin.out: **3.5.6**
-* [ ] julia.out: **3.5.6**
-* [ ] pgsql-tools.out: **3.0.2**
-* [ ] wasabibackend.out: **3.0.15**
-* [ ] wasabiwallet.out: **3.0.15**
+## `nixpkgs-review` result
 
-3.0.2 and 3.0.15 are both from September 2024 and unacceptable. 3.5.6 is slightly less bad, from April 2026.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`tor-browser` does in fact vendor openssl (we have a binary package), but that looks fine, it is actually currently *newer* than what we have in nixpkgs.
+Command: `nixpkgs-review pr 570360`
+Commit: `7ff689dc6536ccb01ad1ef915348e565dceb9ca3`
 
-Stuff showing as 3.5.8 has a decent chance to just be the nixpkgs openssl, but there is no guarantee for that.
+---
+### `x86_64-linux`
+
+  ✅ 29 packages built:
+
+- netbox (netbox_4_7)
+- netboxPlugins.netbox-attachments
+- netboxPlugins.netbox-bgp
+- netboxPlugins.netbox-cable-labels
+- netboxPlugins.netbox-contract
+- netboxPlugins.netbox-custom-objects
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-facts
+- netboxPlugins.netbox-floorplan-plugin
+- netboxPlugins.netbox-fms
+- netboxPlugins.netbox-interface-synchronization
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-notices
+- netboxPlugins.netbox-peering-manager
+- netboxPlugins.netbox-plugin-prometheus-sd
+- netboxPlugins.netbox-qrcode
+- netboxPlugins.netbox-reorder-rack
+- netboxPlugins.netbox-rir-manager
+- netboxPlugins.netbox-routing
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- netboxPlugins.netbox-sqids
+- netboxPlugins.netbox-topology-views
+- netboxPlugins.netbox-wdm
+- netboxPlugins.netbox-documents
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>
