@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.watchfiles: 1.2.0 -> 1.3.0
-Date: Fri, 16 Oct 2026 20:40:05 +0000
-Message-ID: <574977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.watchfiles: 1.2.0 -> 1.3.0
+Date: Fri, 16 Oct 2026 20:40:06 +0000
+Message-ID: <574977.patch.5e13a83dfeff@nixpkgs.nixlore.dev>
+In-Reply-To: <574977@nixpkgs.nixlore.dev>
+References: <574977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574977/commits/5e13a83dfeff6f9cffb79661e45dc46b11a5379e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,34 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/samuelcolvin/watchfiles/compare/v1.2.0...v1.3.0
 
 Changelog: https://github.com/samuelcolvin/watchfiles/releases/tag/v1.3.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574977
-base-commit: d35dd9aa75ccb31bee87c932d99b8b737d27f22c
+ pkgs/development/python-modules/watchfiles/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/watchfiles/default.nix b/pkgs/development/python-modules/watchfiles/default.nix
+index b48753ee4de9..ecc132689c9d 100644
+--- a/pkgs/development/python-modules/watchfiles/default.nix
++++ b/pkgs/development/python-modules/watchfiles/default.nix
+@@ -13,19 +13,19 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "watchfiles";
+-  version = "1.2.0";
++  version = "1.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "samuelcolvin";
+     repo = "watchfiles";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gfH/8o3WsGL4Qki5kRrWpQLyk85HgTtR6iImInPYthg=";
++    hash = "sha256-PR1tog0O2AeTyWUILSty+Ja/gNsT09TGPQ+r/3DEp7w=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname src version;
+-    hash = "sha256-GFGhEXW0M23G0NB4Bu1FXV9Bmdt9weznHHSD/6rBSjI=";
++    hash = "sha256-O+bogdo5OjeCb2YBc96uC+i0zrmzm/0YVxaRf70/eUk=";
+   };
+ 
+   nativeBuildInputs = [
