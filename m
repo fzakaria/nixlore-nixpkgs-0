@@ -1,44 +1,55 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atuin: fix e2e tests in unsandboxed darwin builds
-Date: Fri, 16 Oct 2026 01:27:04 +0000
-Message-ID: <574509.c6205922220@nixpkgs.nixlore.dev>
-In-Reply-To: <574509@nixpkgs.nixlore.dev>
-References: <574509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: strip codex-voice-host
+Date: Fri, 16 Oct 2026 01:29:47 +0000
+Message-ID: <574525.c6205952567@nixpkgs.nixlore.dev>
+In-Reply-To: <574525@nixpkgs.nixlore.dev>
+References: <574525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574509#issuecomment-6205922220
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574525#issuecomment-6205952567
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · d1c92bb2246856948aab01e376e3a928b4a53bcb → 4e80bbca47f2fd4a3ed320f55b690fb32ebca634
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Expand this for a reproducible command.
+```sh
+npb --base d1c92bb2246856948aab01e376e3a928b4a53bcb --head 77d2ee0ea0d210eee42b458819e9cea9ec1ff6f1 --patch 77d2ee0ea0d210eee42b458819e9cea9ec1ff6f1...4e80bbca47f2fd4a3ed320f55b690fb32ebca634 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Command: `nixpkgs-review pr 574509`
-Commit: [`14d2383ce2cb0527f4b9f90fd766c951fd4f093f`](https://github.com/NixOS/nixpkgs/commit/14d2383ce2cb0527f4b9f90fd766c951fd4f093f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14d2383ce2cb0527f4b9f90fd766c951fd4f093f..pull/574509/head))
-Merge: [`481edd9d3a0dd644f793d48e19dd52e5443f309b`](https://github.com/NixOS/nixpkgs/commit/481edd9d3a0dd644f793d48e19dd52e5443f309b)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38830687832/attempts/1
-
----
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+✅ → ✅ · 6 packages
+- `chatgpt`
+- `codex-acp`
+- `codex.tests.app-server-daemon`
+- `codex.tests.voice-runtime`
+- `codex`
+- `t3code`
 
-- atuin
-
----
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+✅ → ✅ · 6 packages
+- `chatgpt`
+- `codex-acp`
+- `codex.tests.app-server-daemon`
+- `codex.tests.voice-runtime`
+- `codex`
+- `t3code`
 
-- atuin
+### `aarch64-darwin`
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- atuin
+✅ → ✅ · 4 packages
+- `codex-acp`
+- `codex.tests.voice-runtime`
+- `codex`
+- `t3code`
