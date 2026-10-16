@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cryolitia PukNgae" <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pvextractor: 0.4 -> 0.5
+Subject: [PATCH 1/1] wfview: fix build on Qt 6.11.1
 Date: Fri, 16 Oct 2026 10:55:20 +0000
-Message-ID: <574797.patch.064b437fe135@nixpkgs.nixlore.dev>
-In-Reply-To: <574797@nixpkgs.nixlore.dev>
-References: <574797@nixpkgs.nixlore.dev>
+Message-ID: <574798.patch.0b2ed53b3e10@nixpkgs.nixlore.dev>
+In-Reply-To: <574798@nixpkgs.nixlore.dev>
+References: <574798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574797/commits/064b437fe1359d3d2121d456e0924ca67e59e6a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574798/commits/0b2ed53b3e1059aa6faa76199e31c0a4faa9df46
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit a44cb2f821a6bcd3bcc80f23cb96a4193fd5d2e1)
 ---
- pkgs/development/python-modules/pvextractor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wf/wfview/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pvextractor/default.nix b/pkgs/development/python-modules/pvextractor/default.nix
-index 7dd38332cfeb..d2a2cc7f2e2c 100644
---- a/pkgs/development/python-modules/pvextractor/default.nix
-+++ b/pkgs/development/python-modules/pvextractor/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/by-name/wf/wfview/package.nix b/pkgs/by-name/wf/wfview/package.nix
+index 80913e12940d..956e24f1e7f7 100644
+--- a/pkgs/by-name/wf/wfview/package.nix
++++ b/pkgs/by-name/wf/wfview/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  fetchpatch2,
+   eigen,
+   hidapi,
+   libopus,
+@@ -27,6 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
+     # Remove syscalls during build to make it reproducible
+     # We also need to adjust some header paths for darwin
+     ./remove-hard-encodings.patch
++
++    # Fix build with Qt 6.11.1, https://gitlab.com/eliggett/wfview/-/merge_requests/51
++    (fetchpatch2 {
++      url = "https://gitlab.com/Cryolitia/wfview/-/commit/b26c898c219df8935dcb85969465ed995f64d875.patch";
++      hash = "sha256-KXWz6gdaPewq+RLhhkZT3CYz6yqbVXMubAUfabhgqX0=";
++    })
+   ];
  
- buildPythonPackage rec {
-   pname = "pvextractor";
--  version = "0.4";
-+  version = "0.5";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "radio-astro-tools";
-     repo = "pvextractor";
-     tag = "v${version}";
--    hash = "sha256-TjwoTtoGWU6C6HdFuS+gJj69PUnfchPHs7UjFqwftVQ=";
-+    hash = "sha256-jhzu1PDLNWel1/s/Y+5h0mIIXV1DpQC7NV4kawG0dRU=";
-   };
- 
-   buildInputs = [ pyqt-builder ];
+   buildInputs = [
