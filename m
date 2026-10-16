@@ -1,55 +1,45 @@
-From: "rlp10" <rlp10@users.noreply.github.com>
+From: "Richard Parsons" <rp@clsolicitors.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typesetter: updated to 0.16.1
-Date: Fri, 16 Oct 2026 17:43:43 +0000
-Message-ID: <574919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typesetter: updated to 0.16.1
+Date: Fri, 16 Oct 2026 17:43:44 +0000
+Message-ID: <574919.patch.d6c66087db10@nixpkgs.nixlore.dev>
+In-Reply-To: <574919@nixpkgs.nixlore.dev>
+References: <574919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574919/commits/d6c66087db10de8eda5fe06a28a4e6e618b0a0aa
 X-GitHub-Login: rlp10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated typesetter to 0.16.1, and updated the relevant hashes.
-
-I've built the package on my Linux machine, and it works.
-
-I didn't vibecode anything.
-
-This is my first pull request, so sorry I don't entirely understand all the requirements below.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574919
-base-commit: 935d00d190045a8e40a5df9d808c5f75acd3546e
+ pkgs/by-name/ty/typesetter/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ty/typesetter/package.nix b/pkgs/by-name/ty/typesetter/package.nix
+index 721cf04e4cd9..759e9523a5bd 100644
+--- a/pkgs/by-name/ty/typesetter/package.nix
++++ b/pkgs/by-name/ty/typesetter/package.nix
+@@ -31,19 +31,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "typesetter";
+-  version = "0.15.2";
++  version = "0.16.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromCodeberg {
+     owner = "haydn";
+     repo = "typesetter";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ck7kW2dVBvl0zbXurTXaxQetWZ57mVSmVl1mE3zg2YE=";
++    hash = "sha256-3eOGQAGrVnYwC3zm9fIJzdQzeRnkuyHThcNvlFbGkJ0=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-n50EBOcwrbFPQAxfxK3fQWPSp/g6DRIbETOlS+ooWgo=";
++    hash = "sha256-kUqobaM6IVzkqrvAdXpy9bDxXo+PxjYLdxzIvH9fp/w=";
+   };
+ 
+   strictDeps = true;
