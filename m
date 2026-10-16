@@ -1,15 +1,27 @@
-From: "suorcd" <suorcd@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] angie: 1.12.2 -> 1.12.3
-Date: Fri, 16 Oct 2026 18:50:38 +0000
-Message-ID: <574911.closed.1792176638@nixpkgs.nixlore.dev>
-In-Reply-To: <574911@nixpkgs.nixlore.dev>
-References: <574911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rssguard: 4.8.6 -> 5.2.5, modernize, add Darwin support
+Date: Fri, 16 Oct 2026 18:50:49 +0000
+Message-ID: <574680.rc4298185487@nixpkgs.nixlore.dev>
+In-Reply-To: <574680.rc4297942016@nixpkgs.nixlore.dev>
+References: <574680@nixpkgs.nixlore.dev> <574680.rc4297942016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574911
-X-GitHub-Login: suorcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574680#discussion_r4298185487
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/rs/rssguard/package.nix b/pkgs/by-name/rs/rssguard/package.nix
+> @@ -2,62 +2,118 @@
+> [...]
+> +    wrapGAppsHook4
+> +    writableTmpDirAsHomeHook
+> +  ];
+> +
+>    buildInputs = [
+> +    mpv-unwrapped
+> +    qt6.qt5compat
+>      qt6.qtbase
+
+add `zlib` and `icu` to this list as well.
