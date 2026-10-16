@@ -1,27 +1,19 @@
-From: "linusemr618" <linusemr618@users.noreply.github.com>
+From: "PrismKitty" <PrismKitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.9.0
-Date: Fri, 16 Oct 2026 12:09:24 +0000
-Message-ID: <557198.rc4294491740@nixpkgs.nixlore.dev>
-In-Reply-To: <557198.rc4289711298@nixpkgs.nixlore.dev>
-References: <557198@nixpkgs.nixlore.dev> <557198.rc4289711298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: drop gcc-unwrapped
+Date: Fri, 16 Oct 2026 15:45:45 +0000
+Message-ID: <557126.c6219158020@nixpkgs.nixlore.dev>
+In-Reply-To: <557126@nixpkgs.nixlore.dev>
+References: <557126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557198#discussion_r4294491740
-X-GitHub-Login: linusemr618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557126#issuecomment-6219158020
+X-GitHub-Login: PrismKitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-drive-cli/package.nix b/pkgs/by-name/pr/proton-drive-cli/package.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ProtonDriveApps";
-> +    repo = "sdk";
-> +    tag = "cli/v${finalAttrs.version}";
-> +    hash = "sha256-PzLNFh6gbCQ3XbQ6RvUyykGgUV2DM7R65pIxs5grSrY=";
-> +  };
-> +
-> +  passthru = {
+@liberodark @zraexy this has approvals from two of the package's maintainers and the merge-bot eligible label
 
-Done 👍
+**Action:** Could someone please trigger the merge bot?
+
+It would also help to backport it to release-26.05. Until then, anyone on stable who uses the Bambu network plugin has to override orca-slicer, which means building it from source on every channel bump
