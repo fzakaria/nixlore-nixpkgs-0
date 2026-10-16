@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zigscient: 0.17.0 -> 0.17.1
-Date: Fri, 16 Oct 2026 07:36:46 +0000
-Message-ID: <574745.patch.32acc9340853@nixpkgs.nixlore.dev>
-In-Reply-To: <574745@nixpkgs.nixlore.dev>
-References: <574745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 6.12.0 -> 7.0.1
+Date: Fri, 16 Oct 2026 07:41:07 +0000
+Message-ID: <574708.c6210597650@nixpkgs.nixlore.dev>
+In-Reply-To: <574708@nixpkgs.nixlore.dev>
+References: <574708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574745/commits/32acc93408538b4ae076ebe875cfbd61e3bda51e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574708#issuecomment-6210597650
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zigscient/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@konradmalik wants to merge this PR.
 
-diff --git a/pkgs/by-name/zi/zigscient/package.nix b/pkgs/by-name/zi/zigscient/package.nix
-index b4b1d856a8d3..e079bfd4cd65 100644
---- a/pkgs/by-name/zi/zigscient/package.nix
-+++ b/pkgs/by-name/zi/zigscient/package.nix
-@@ -7,7 +7,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zigscient";
--  version = "0.17.0";
-+  version = "0.17.1";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "llogick";
-     repo = "zigscient";
-     tag = finalAttrs.version;
--    hash = "sha256-tWgUZm9kW8B/tCIx5g2N4mVRiqKxLy+YuxBv0iSvLds=";
-+    hash = "sha256-YlR4X0Y9xF6MgRMYpMlvVwb6u2MqDaIjVWnG6Ko+e4I=";
-   };
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: konradmalik is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
