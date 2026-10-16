@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] hyprland: use makeBinaryWrapper
-Date: Fri, 16 Oct 2026 20:35:00 +0000
-Message-ID: <574974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprland: use makeBinaryWrapper
+Date: Fri, 16 Oct 2026 20:35:01 +0000
+Message-ID: <574974.patch.947b4a36f4b0@nixpkgs.nixlore.dev>
+In-Reply-To: <574974@nixpkgs.nixlore.dev>
+References: <574974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574974/commits/947b4a36f4b08517e44cfbb4adbc0b6a57ce3d9d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #573247.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 698c6234852b85fc3ec2be1fc67eb0416eec0417)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574974
-base-commit: 297e74f7be8d60aa21ab50f1fd3ce1a03e4682a9
+ pkgs/by-name/hy/hyprland/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
+index d7034ce9cb8e..c60f7d7016ae 100644
+--- a/pkgs/by-name/hy/hyprland/package.nix
++++ b/pkgs/by-name/hy/hyprland/package.nix
+@@ -4,7 +4,7 @@
+   stdenvAdapters,
+   fetchFromGitHub,
+   pkg-config,
+-  makeWrapper,
++  makeBinaryWrapper,
+   cmake,
+   aquamarine,
+   binutils,
+@@ -129,7 +129,7 @@ customStdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     hyprwayland-scanner
+     hyprwire
+-    makeWrapper
++    makeBinaryWrapper
+     cmake
+     pkg-config
+     wayland-scanner
