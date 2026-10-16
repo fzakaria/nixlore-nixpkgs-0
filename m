@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: move the haskell specific logic into haskell
-Date: Fri, 16 Oct 2026 07:08:32 +0000
-Message-ID: <471148.c6210100324@nixpkgs.nixlore.dev>
-In-Reply-To: <471148@nixpkgs.nixlore.dev>
-References: <471148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gixy: 0.1.21 -> 0.13.0; RFC: switch to maintained fork
+Date: Fri, 16 Oct 2026 09:23:27 +0000
+Message-ID: <471466.c6212364792@nixpkgs.nixlore.dev>
+In-Reply-To: <471466@nixpkgs.nixlore.dev>
+References: <471466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471148#issuecomment-6210100324
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466#issuecomment-6212364792
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still missing motivation: *Why* do we need to move things out of the release file? These packages should only be built by hydra, but not be available in the package set like this - so the natural place seems to be the release file. What's wrong with that?
+I'm now allowing structured configuration of gixy skips and arbitrary args from the nginx module. I've sampled GitHub for reasons why people disable the linter, and it comes down to being unable to disable individual checks, which we hereby enable.
