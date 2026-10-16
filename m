@@ -1,27 +1,25 @@
-From: "tomasz-feliksik" <tomasz-feliksik@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openlogi: 0.6.25 -> 0.8.14
-Date: Fri, 16 Oct 2026 16:46:25 +0000
-Message-ID: <573733.rc4297045040@nixpkgs.nixlore.dev>
-In-Reply-To: <573733.rc4271914146@nixpkgs.nixlore.dev>
-References: <573733@nixpkgs.nixlore.dev> <573733.rc4271914146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] factor-lang: 0.101 -> 0.102; Switch to pcre2; mark old versions for removal
+Date: Fri, 16 Oct 2026 16:49:23 +0000
+Message-ID: <573955.c6220361121@nixpkgs.nixlore.dev>
+In-Reply-To: <573955@nixpkgs.nixlore.dev>
+References: <573955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573733#discussion_r4297045040
-X-GitHub-Login: tomasz-feliksik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573955#issuecomment-6220361121
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openlogi/package.nix b/pkgs/by-name/op/openlogi/package.nix
-> @@ -11,60 +12,60 @@
-> [...]
-> -    # EPERM before the binary runs. Strip it — tests don't need the bundle.
-> +    # Drop the dev-only macOS cargo runner; it re-bundles test binaries and fails in the sandbox.
->      substituteInPlace .cargo/config.toml \
-> -      --replace-fail 'runner = "scripts/cargo-run-macos.sh"' ""
-> +      --replace-fail 'runner = ".cargo/run-macos.sh"' ""
-> +  ''
-> +  # cargo-bundle 0.12 rejects the flat osx_* keys. Drop on the next bump
-> +  # (removed upstream in AprilNEA/OpenLogi@b98fa46).
+> I forgot that I wrote the `hello-world` test _in_ Nixpkgs earlier this year too…
+> 
+> ```
+> Cannot resolve C library function
+> Library: DLL" libsqlite3.so.0"
+> ...
+> ```
+> 
+> Will try again with `pkgs.factor-lang.tests.hello-world`
 
-yes, that makes sense - thank you ;)
+`hello-world` is missing `sqlite` in `extraLibs`, as it is not part of the default set of libraries.
