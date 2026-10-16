@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.alibabacloud-gateway-oss-util: 0.0.13 -> 0.0.14
-Date: Fri, 16 Oct 2026 19:44:51 +0000
-Message-ID: <574956.patch.3f7fe35d9a68@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.alibabacloud-gateway-oss: 0.0.29 -> 0.0.30
+Date: Fri, 16 Oct 2026 19:44:52 +0000
+Message-ID: <574956.patch.8581dfe84c62@nixpkgs.nixlore.dev>
 In-Reply-To: <574956@nixpkgs.nixlore.dev>
 References: <574956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574956/commits/3f7fe35d9a680df2eee1450f39de972e025f4b2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574956/commits/8581dfe84c628b92cb652a4345fa66163a67f440
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/alibabacloud-gateway-oss-util/default.nix  | 4 ++--
+ .../python-modules/alibabacloud-gateway-oss/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alibabacloud-gateway-oss-util/default.nix b/pkgs/development/python-modules/alibabacloud-gateway-oss-util/default.nix
-index 508fa9515da4..37ea0b2ffc89 100644
---- a/pkgs/development/python-modules/alibabacloud-gateway-oss-util/default.nix
-+++ b/pkgs/development/python-modules/alibabacloud-gateway-oss-util/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/alibabacloud-gateway-oss/default.nix b/pkgs/development/python-modules/alibabacloud-gateway-oss/default.nix
+index 4e3df395d334..e559558f8ece 100644
+--- a/pkgs/development/python-modules/alibabacloud-gateway-oss/default.nix
++++ b/pkgs/development/python-modules/alibabacloud-gateway-oss/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "alibabacloud-gateway-oss-util";
--  version = "0.0.13";
-+  version = "0.0.14";
+   pname = "alibabacloud-gateway-oss";
+-  version = "0.0.29";
++  version = "0.0.30";
    pyproject = true;
  
    __structuredAttrs = true;
-@@ -15,7 +15,7 @@ buildPythonPackage (finalAttrs: {
+@@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
    src = fetchPypi {
-     pname = "alibabacloud_gateway_oss_util";
+     pname = "alibabacloud_gateway_oss";
      inherit (finalAttrs) version;
--    hash = "sha256-RlWx2oGOieifxcs0UHhapFVZT5XYJAR3EXPJuJXtMDc=";
-+    hash = "sha256-OHOjPeo3RKaFvnctxK00XmlGZSMVU5kozIY3S3vfy50=";
+-    hash = "sha256-fsjqL3+DvHIBMm1sI2DHj9CSvBkxxYJNNotG1Nh3m+4=";
++    hash = "sha256-Z/h4Ap+11sinnmOsYcm6l2rM6sjb1vBWi16jJjoi6gU=";
    };
  
    build-system = [ setuptools ];
