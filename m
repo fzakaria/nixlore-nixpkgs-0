@@ -1,44 +1,88 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/incus: adapt apparmor rules
-Date: Fri, 16 Oct 2026 15:43:19 +0000
-Message-ID: <574882.patch.1efc9519d914@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] incus: switch fetchpatch2 to fetchpatch
+Date: Fri, 16 Oct 2026 15:43:20 +0000
+Message-ID: <574882.patch.05a6d941b7fe@nixpkgs.nixlore.dev>
 In-Reply-To: <574882@nixpkgs.nixlore.dev>
 References: <574882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574882/commits/1efc9519d9147ebdbbe1107ea04470be64e3f0f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574882/commits/05a6d941b7fefff940d967fdffeb06bcf88f1bc8
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Talked to some people earlier this year and fetchpatch still seems to
+be the preffered version.
+Since we currently don't have patches it's an opportunity to switch.
 ---
- nixos/modules/virtualisation/incus.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/in/incus/client.nix  | 4 ++--
+ pkgs/by-name/in/incus/generic.nix | 4 ++--
+ pkgs/by-name/in/incus/lts.nix     | 1 -
+ pkgs/by-name/in/incus/package.nix | 1 -
+ 4 files changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-index fae12c3714d2..e66f6ad87bd2 100644
---- a/nixos/modules/virtualisation/incus.nix
-+++ b/nixos/modules/virtualisation/incus.nix
-@@ -402,15 +402,18 @@ in
-       includes."abstractions/base" = ''
-         # Allow incusd's various AA profiles to load dynamic libraries from Nix store
-         # https://discuss.linuxcontainers.org/t/creating-new-containers-vms-blocked-by-apparmor-on-nixos/21908/6
--        mr /nix/store/*/lib/*.so*,
-+        mr /nix/store/*/lib/**.so*,
-         r ${pkgs.stdenv.cc.libc}/lib/gconv/gconv-modules,
-         r ${pkgs.stdenv.cc.libc}/lib/gconv/gconv-modules.d/,
-         r ${pkgs.stdenv.cc.libc}/lib/gconv/gconv-modules.d/gconv-modules-extra.conf,
+diff --git a/pkgs/by-name/in/incus/client.nix b/pkgs/by-name/in/incus/client.nix
+index beaec29e15c8..46d95a0a6bbc 100644
+--- a/pkgs/by-name/in/incus/client.nix
++++ b/pkgs/by-name/in/incus/client.nix
+@@ -9,11 +9,11 @@
+   lib,
+   buildGoModule,
+   installShellFiles,
+-  fetchpatch2,
++  fetchpatch,
+ }:
+ let
+   pname = "incus${lib.optionalString lts "-lts"}-client";
+-  evaluatedPatches = if lib.isFunction patches then patches fetchpatch2 else patches;
++  evaluatedPatches = if lib.isFunction patches then patches fetchpatch else patches;
+ in
  
-+        r /nix/store/*-etc-os-release,
-+
-         # Support use of VM instance
-         mrix ${pkgs.qemu_kvm}/bin/*,
--        k ${OVMF2MB.fd}/FV/*.fd,
--        k ${pkgs.OVMFFull.fd}/FV/*.fd,
-+        r ${pkgs.qemu_kvm}/share/qemu/**,
-+        rk ${OVMF2MB.fd}/FV/*.fd,
-+        rk ${pkgs.OVMFFull.fd}/FV/*.fd,
-       ''
-       + lib.optionalString pkgs.stdenv.hostPlatform.isx86_64 ''
-         k ${pkgs.seabios-qemu}/share/seabios/bios.bin,
+ buildGoModule {
+diff --git a/pkgs/by-name/in/incus/generic.nix b/pkgs/by-name/in/incus/generic.nix
+index 827280a10bab..ed4e81edcfd3 100644
+--- a/pkgs/by-name/in/incus/generic.nix
++++ b/pkgs/by-name/in/incus/generic.nix
+@@ -14,7 +14,7 @@
+   stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+-  fetchpatch2,
++  fetchpatch,
+   acl,
+   buildPackages,
+   cowsql,
+@@ -52,7 +52,7 @@ let
+       sphinxext-opengraph
+     ]
+   );
+-  evaluatedPatches = if lib.isFunction patches then patches fetchpatch2 else patches;
++  evaluatedPatches = if lib.isFunction patches then patches fetchpatch else patches;
+ in
+ 
+ buildGoModule (finalAttrs: {
+diff --git a/pkgs/by-name/in/incus/lts.nix b/pkgs/by-name/in/incus/lts.nix
+index b08c4b720844..9f592350416e 100644
+--- a/pkgs/by-name/in/incus/lts.nix
++++ b/pkgs/by-name/in/incus/lts.nix
+@@ -2,7 +2,6 @@ import ./generic.nix {
+   hash = "sha256-LYQ7PFYLjXGqztovhvfJ9XR7xpinPvMvKZgiqsAUvbc=";
+   version = "7.0.2";
+   vendorHash = "sha256-huplVEZrpV5jI2nXJcmtFeY5SPDBSYwoZ1EtvEUY5Q0=";
+-  patches = fetchpatch2: [ ];
+   lts = true;
+   nixUpdateExtraArgs = [
+     "--version-regex=^v(7\\.0\\.[0-9]+)$"
+diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
+index a6ca1f8765ec..a27d61a7b0e4 100644
+--- a/pkgs/by-name/in/incus/package.nix
++++ b/pkgs/by-name/in/incus/package.nix
+@@ -2,7 +2,6 @@ import ./generic.nix {
+   hash = "sha256-Kqz1fF/0jvqOtYqYSPI37M5vmqNrpfdZx2isbLcJTJg=";
+   version = "7.5.1";
+   vendorHash = "sha256-erg2ull2Dvw4lXIcjDyS/HVObqYUIh7k4GUsTJ61giY=";
+-  patches = fetchpatch2: [ ];
+   nixUpdateExtraArgs = [
+     "--override-filename=pkgs/by-name/in/incus/package.nix"
+   ];
