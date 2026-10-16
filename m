@@ -1,22 +1,26 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/forgejo: remove gitea-actions-runner compatibility test
-Date: Fri, 16 Oct 2026 14:03:43 +0000
-Message-ID: <574596.rc4295493730@nixpkgs.nixlore.dev>
-In-Reply-To: <574596.rc4294612146@nixpkgs.nixlore.dev>
-References: <574596@nixpkgs.nixlore.dev> <574596.rc4294612146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/forgejo: simplify actions test flow
+Date: Fri, 16 Oct 2026 14:03:57 +0000
+Message-ID: <574853.r5548860301@nixpkgs.nixlore.dev>
+In-Reply-To: <574853@nixpkgs.nixlore.dev>
+References: <574853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574596#discussion_r4295493730
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574853#pullrequestreview-5548860301
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-> @@ -123,6 +123,8 @@
->  
->  - `landrun` was updated to `0.1.17`, which included breaking changes, reference the [breaking changes](https://github.com/Zouuup/landrun/releases/tag/v0.1.17) section in the `landrun` release notes.
->  
-> +- `services.gitea-actions-runner` is no longer compatible with the `pkgs.forgejo-runner` executable, migrate to `services.forgejo-runner`.
+Thanks for contributing to the documentation.
 
-moved in #574853
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
