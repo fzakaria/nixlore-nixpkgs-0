@@ -1,49 +1,50 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libx11: 1.8.13 -> 1.8.14
-Date: Fri, 16 Oct 2026 21:30:20 +0000
-Message-ID: <574991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libx11: 1.8.13 -> 1.8.14
+Date: Fri, 16 Oct 2026 21:30:21 +0000
+Message-ID: <574991.patch.e7fb77e13dcf@nixpkgs.nixlore.dev>
+In-Reply-To: <574991@nixpkgs.nixlore.dev>
+References: <574991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574991/commits/e7fb77e13dcfd9196c6bc944972e6ab1bda33339
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.x.org/archives/xorg/2026-October/062301.html.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574991
-base-commit: a20f3f6fae8e4353f2953801e373c0d5427293f5
+ pkgs/by-name/li/libx11/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/li/libx11/package.nix b/pkgs/by-name/li/libx11/package.nix
+index aaf77bf3a701..08e2b297af61 100644
+--- a/pkgs/by-name/li/libx11/package.nix
++++ b/pkgs/by-name/li/libx11/package.nix
+@@ -14,7 +14,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libx11";
+-  version = "1.8.13";
++  version = "1.8.14";
+ 
+   outputs = [
+     "out"
+@@ -24,17 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/lib/libX11-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-aWBvSFwsB8FO9k91t7sybUhYevM3ldmrPmB8C1+U8Rw=";
++    hash = "sha256-u8eMRiFxdGVcKzKxOK0RnzrBX1CAi00LOiZ3pLGvyVA=";
+   };
+ 
+-  patches = [
+-    # fixes CVE-2026-88806
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/6d4432b13c0b3b6a644c13de9c793a14db48d545.patch";
+-      hash = "sha256-ahsf/DYeaOjkd9TcH9ZkfzB9qAaj4jRNi1AGyjoIycY=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
