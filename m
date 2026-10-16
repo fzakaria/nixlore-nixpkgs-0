@@ -1,19 +1,17 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rimsort: 1.14.1 -> 1.17.1, add twstagg as maintainer, drop patches for upstream env hooks
-Date: Fri, 16 Oct 2026 17:47:31 +0000
-Message-ID: <574912.r5551559626@nixpkgs.nixlore.dev>
-In-Reply-To: <574912@nixpkgs.nixlore.dev>
-References: <574912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: remove benaryorg
+Date: Fri, 16 Oct 2026 17:47:50 +0000
+Message-ID: <574904.c6221374960@nixpkgs.nixlore.dev>
+In-Reply-To: <574904@nixpkgs.nixlore.dev>
+References: <574904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574912#pullrequestreview-5551559626
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574904#issuecomment-6221374960
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@benaryorg That's a shame, you're a great co-maintainer!
 
-Both the addition to the maintainer list and the `rimsort` update LGTM. The package now works better than ever. I reviewed the upstream patches together with @twstagg, and the changes here were discussed beforehand.
-
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+Would you be up to collaborating on the `ceph` nix package in a non-Github way, e.g. in an automatically pulling fork on a forge of your choice?
