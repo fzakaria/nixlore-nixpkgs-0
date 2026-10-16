@@ -1,27 +1,27 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/dnscache: run under systemd natively without mutable state
-Date: Fri, 16 Oct 2026 01:36:56 +0000
-Message-ID: <574229.rc4290007324@nixpkgs.nixlore.dev>
-In-Reply-To: <574229.patch.ce0fa970c37a@nixpkgs.nixlore.dev>
-References: <574229@nixpkgs.nixlore.dev> <574229.patch.ce0fa970c37a@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 01:41:59 +0000
+Message-ID: <574229.rc4290031667@nixpkgs.nixlore.dev>
+In-Reply-To: <574229.rc4289889938@nixpkgs.nixlore.dev>
+References: <574229@nixpkgs.nixlore.dev> <574229.rc4289889938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#discussion_r4290007324
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#discussion_r4290031667
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/dnscache.nix b/nixos/modules/services/networking/dnscache.nix
-> @@ -105,21 +122,27 @@ in
+> @@ -89,6 +90,22 @@ in
 > [...]
-> +      };
-> +      serviceConfig = {
-> +        StandardInput = "file:/dev/urandom";
-> +        # djbdns softlimit: -d DATALIMIT and -o250 open files.
-> +        LimitDATA = 3000000;
-> +        LimitNOFILE = 250;
-> +        ExecStart = "${lib.getExe' pkgs.daemontools "envuidgid"} dnscache ${lib.getExe' cfg.package "dnscache"}";
-> +      };
+> +          Shell commands run after the dnscache root directory has been
+> +          assembled. They execute during the build of the root with the
+> +          directory available as `$out`, allowing extra files to be
+> +          created.
+> +        '';
+> +        example = lib.literalExpression ''
+> +          '''
+> +            echo 1.2.3.4 > "$out/servers/example.org"
 
-this feels like it's unnecessarily inlining a lot of what `dnscache-conf` already handles.  what about moving the existing `ExecStartPre` into a `runCommand` so that `dnscache-conf` can still do a lot of this stuff for us?
+Well, the whole idea of `postBuild` is to play with patched `dnscache`. As far as I know, existing options cover all knobs of stock `dnscache`.
