@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockpit-dockermanager: 1.0.8.2 -> 1.0.9.1
-Date: Fri, 16 Oct 2026 01:01:04 +0000
-Message-ID: <574660.patch.5f1af8c34c37@nixpkgs.nixlore.dev>
-In-Reply-To: <574660@nixpkgs.nixlore.dev>
-References: <574660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buzz-cli: fix darwin UUID reproducibility
+Date: Fri, 16 Oct 2026 01:03:25 +0000
+Message-ID: <574661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574660/commits/5f1af8c34c37814ca1cc1f0df2164db73beba17a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574661
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cockpit-dockermanager/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+UUID change was triggered by ring debug info that included build paths.
 
-diff --git a/pkgs/by-name/co/cockpit-dockermanager/package.nix b/pkgs/by-name/co/cockpit-dockermanager/package.nix
-index 3e31a28c3b42..6edcef7ade4b 100644
---- a/pkgs/by-name/co/cockpit-dockermanager/package.nix
-+++ b/pkgs/by-name/co/cockpit-dockermanager/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cockpit-dockermanager";
--  version = "1.0.8.2";
-+  version = "1.0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "chrisjbawden";
-     repo = "cockpit-dockermanager";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NYRLlS9mk1OOlpX3L8ezl6Cvn2kP9+8YDLzuCb54pso=";
-+    hash = "sha256-guqyXG9X/bvtethpAQmsp8HTVAhnHAAP+sEriqaaGbc=";
-   };
- 
-   __structuredAttrs = true;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574661
+base-commit: 4d0d78acea8ae33ee1d6f7ff7272e4a4ccf9846f
