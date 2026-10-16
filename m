@@ -1,48 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-data: 0.38.20231116 -> 0-unstable-2026-10-08
-Date: Fri, 16 Oct 2026 04:19:53 +0000
-Message-ID: <567367.c6207991233@nixpkgs.nixlore.dev>
-In-Reply-To: <567367@nixpkgs.nixlore.dev>
-References: <567367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: 17.2 -> 18.1
+Date: Fri, 16 Oct 2026 10:17:43 +0000
+Message-ID: <567170.r5546327832@nixpkgs.nixlore.dev>
+In-Reply-To: <567170@nixpkgs.nixlore.dev>
+References: <567170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567367#issuecomment-6207991233
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567170#pullrequestreview-5546327832
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+Built and checked local machine. Verified basic debug and thread debugging functionality successfully.
 
-Command: `nixpkgs-review pr 567367`
-Commit: [`a541b0feb7c375a85ebc37ccbd130df90c6c155f`](https://github.com/NixOS/nixpkgs/commit/a541b0feb7c375a85ebc37ccbd130df90c6c155f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a541b0feb7c375a85ebc37ccbd130df90c6c155f..pull/567367/head))
-Merge: [`cc40612e51a5ac64004aff842dfba64fbb4721ae`](https://github.com/NixOS/nixpkgs/commit/cc40612e51a5ac64004aff842dfba64fbb4721ae)
-
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/38849566897/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- rime-data
-- rime-ls
-- fcitx5-rime
-- ibus-engines.rime
-
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- rime-data
-- rime-ls
-- fcitx5-rime
-- ibus-engines.rime
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- rime-data
+Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>
