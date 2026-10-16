@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stackit-cli: 0.74.0 -> 0.75.0
-Date: Fri, 16 Oct 2026 13:09:14 +0000
-Message-ID: <574840.patch.0e864570f90c@nixpkgs.nixlore.dev>
-In-Reply-To: <574840@nixpkgs.nixlore.dev>
-References: <574840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spsdk-mcu-link: 0.6.14 -> 0.6.18
+Date: Fri, 16 Oct 2026 13:19:50 +0000
+Message-ID: <574724.c6216394360@nixpkgs.nixlore.dev>
+In-Reply-To: <574724@nixpkgs.nixlore.dev>
+References: <574724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574840/commits/0e864570f90c9af97b1ab785cb00114cb1cc7920
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574724#issuecomment-6216394360
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stackit-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stackit-cli/package.nix b/pkgs/by-name/st/stackit-cli/package.nix
-index 5d64b53ace51..af73ef1cbf52 100644
---- a/pkgs/by-name/st/stackit-cli/package.nix
-+++ b/pkgs/by-name/st/stackit-cli/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "stackit-cli";
--  version = "0.74.0";
-+  version = "0.75.0";
- 
-   src = fetchFromGitHub {
-     owner = "stackitcloud";
-     repo = "stackit-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-bpxHim1wE47qLGxqHR2qiT/povkge9KU5gtNxV1LEAQ=";
-+    hash = "sha256-wqj2KTaUEdKxcls3nnf1f7r9ZmwvV9+TDxntDY05Urg=";
-   };
- 
--  vendorHash = "sha256-tWNLBJbgokFQTWOZIHBl7TFSu2sO/dhIzvesl+bGsXw=";
-+  vendorHash = "sha256-hlazwByipI8q0v+8o4HorHVDdCXHw9nFbJMZ9ObluIU=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574724`
+Commit: `43c3cee81cc4b26b3d2103ec7b8223e1b5dc6872`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.spsdk-mcu-link
+- python313Packages.spsdk-mcu-link
+- python313Packages.spsdk
+- python314Packages.spsdk
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- python313Packages.spsdk-mcu-link
+- python314Packages.spsdk-mcu-link
+- python314Packages.spsdk
+- python313Packages.spsdk
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python313Packages.spsdk-mcu-link
+- python314Packages.spsdk-mcu-link
+- python313Packages.spsdk
+- python314Packages.spsdk
