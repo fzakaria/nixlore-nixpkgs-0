@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql19Packages.pg_hint_plan: init at 1.9.0
-Date: Fri, 16 Oct 2026 07:20:15 +0000
-Message-ID: <574736.c6210279442@nixpkgs.nixlore.dev>
-In-Reply-To: <574736@nixpkgs.nixlore.dev>
-References: <574736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.iamdata: 0.1.202610151 -> 0.1.202610161
+Date: Fri, 16 Oct 2026 07:20:31 +0000
+Message-ID: <574738.c6210283444@nixpkgs.nixlore.dev>
+In-Reply-To: <574738@nixpkgs.nixlore.dev>
+References: <574738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574736#issuecomment-6210279442
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574738#issuecomment-6210283444
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,41 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 574736`
-Commit: `4595163f51b30e2c229185bec5f2a6f2beae43b7`
+Command: `nixpkgs-review pr 574738`
+Commit: `1c2caa45cecb578a4ae633ebae6e214f7ecc08df`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  ✅ 5 packages built:
 
-- postgresql14Packages.pg_hint_plan
-- postgresql15Packages.pg_hint_plan
-- postgresql16Packages.pg_hint_plan
-- postgresql17Packages.pg_hint_plan
-- postgresqlPackages.pg_hint_plan (postgresql18Packages.pg_hint_plan)
-- postgresql19Packages.pg_hint_plan
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql14Packages.pg_hint_plan
-- postgresql15Packages.pg_hint_plan
-- postgresql16Packages.pg_hint_plan
-- postgresql17Packages.pg_hint_plan
-- postgresqlPackages.pg_hint_plan (postgresql18Packages.pg_hint_plan)
-- postgresql19Packages.pg_hint_plan
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql14Packages.pg_hint_plan
-- postgresql15Packages.pg_hint_plan
-- postgresql16Packages.pg_hint_plan
-- postgresql17Packages.pg_hint_plan
-- postgresqlPackages.pg_hint_plan (postgresql18Packages.pg_hint_plan)
-- postgresql19Packages.pg_hint_plan
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- prowler
