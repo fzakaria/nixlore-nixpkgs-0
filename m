@@ -1,41 +1,95 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/37] home-assistant-custom-components.meshcore: 3.0.1 -> 3.0.3
-Date: Fri, 16 Oct 2026 21:02:05 +0000
-Message-ID: <574983.patch.3405d24c17ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/37] python3Packages.omnikinverter: 1.0.0 -> 2.0.0
+Date: Fri, 16 Oct 2026 21:02:06 +0000
+Message-ID: <574983.patch.623c47544954@nixpkgs.nixlore.dev>
 In-Reply-To: <574983@nixpkgs.nixlore.dev>
 References: <574983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/3405d24c17ae74f07d45736bf43c78567a32179a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/623c475449545258f8e85617d222bbdbe857448d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/meshcore-dev/meshcore-ha/compare/v3.0.1...v3.0.3
+Diff: https://github.com/klaasnicolaas/python-omnikinverter/compare/v1.0.0...v2.0.0
 
-Changelog: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v3.0.3
+Changelog: https://github.com/klaasnicolaas/python-omnikinverter/releases/tag/v2.0.0
 ---
- .../home-assistant/custom-components/meshcore/package.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/omnikinverter/default.nix  | 28 +++++++++++--------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/meshcore/package.nix b/pkgs/servers/home-assistant/custom-components/meshcore/package.nix
-index 5611fc752c20..311d3ae8eba7 100644
---- a/pkgs/servers/home-assistant/custom-components/meshcore/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/meshcore/package.nix
-@@ -15,13 +15,13 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "meshcore-dev";
-   domain = "meshcore";
--  version = "3.0.1";
-+  version = "3.0.3";
+diff --git a/pkgs/development/python-modules/omnikinverter/default.nix b/pkgs/development/python-modules/omnikinverter/default.nix
+index 128509699079..a8b2a1554f4a 100644
+--- a/pkgs/development/python-modules/omnikinverter/default.nix
++++ b/pkgs/development/python-modules/omnikinverter/default.nix
+@@ -4,36 +4,41 @@
+   aresponses,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
++  pyprojectVersionPatchHook,
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
++  syrupy,
++  uv-build,
+   yarl,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "omnikinverter";
+-  version = "1.0.0";
++  version = "2.0.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "meshcore-dev";
-     repo = "meshcore-ha";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-psPwZcMypAXf5vMvJZcSwPRxxbHkqEW3BwbTrw7u2qc=";
-+    hash = "sha256-G1mrYz40Z4Lrk5OBhk2i3knYA+tjfDFXYQibn2E5Y+A=";
+     owner = "klaasnicolaas";
+     repo = "python-omnikinverter";
+-    tag = "v${version}";
+-    hash = "sha256-W9VeRhsCXLLgOgvJcNNCGNmPvakPtKHAtwQAGtYJbcY=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-kx/9WnSJR7GuZiOKYq/4L0Jb1Mg1E47zlJuURNgvY9M=";
    };
  
-   dependencies = [
+   __darwinAllowLocalNetworking = true;
+ 
+   postPatch = ''
+-    # Upstream doesn't set a version for the pyproject.toml
+     substituteInPlace pyproject.toml \
+-      --replace "0.0.0" "${version}"
++      --replace-fail 'uv_build>=0.12.13,<0.13' uv_build
+   '';
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  nativeBuildInputs = [
++    pyprojectVersionPatchHook
++  ];
++
++  build-system = [ uv-build ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     yarl
+   ];
+@@ -43,6 +48,7 @@ buildPythonPackage rec {
+     pytest-asyncio
+     pytest-cov-stub
+     pytestCheckHook
++    syrupy
+   ];
+ 
+   pythonImportsCheck = [ "omnikinverter" ];
+@@ -50,8 +56,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python module for the Omnik Inverter";
+     homepage = "https://github.com/klaasnicolaas/python-omnikinverter";
+-    changelog = "https://github.com/klaasnicolaas/python-omnikinverter/releases/tag/v${version}";
++    changelog = "https://github.com/klaasnicolaas/python-omnikinverter/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
