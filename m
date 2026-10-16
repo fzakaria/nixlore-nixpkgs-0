@@ -1,38 +1,38 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pijul: add missing system libgs
-Date: Fri, 16 Oct 2026 18:42:46 +0000
-Message-ID: <574934.patch.cae142d91312@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] zellij-unwrapped: add missing system libs
+Date: Fri, 16 Oct 2026 18:42:47 +0000
+Message-ID: <574934.patch.bcb4380339a6@nixpkgs.nixlore.dev>
 In-Reply-To: <574934@nixpkgs.nixlore.dev>
 References: <574934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574934/commits/cae142d913128c0b04e46fcd18fbd44db338cfb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574934/commits/bcb4380339a6dd8b4ae66fc995b6b2676fd9a812
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pijul/package.nix | 2 ++
+ pkgs/by-name/ze/zellij-unwrapped/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/pi/pijul/package.nix b/pkgs/by-name/pi/pijul/package.nix
-index 364bafd1d51f..6783e8a1096b 100644
---- a/pkgs/by-name/pi/pijul/package.nix
-+++ b/pkgs/by-name/pi/pijul/package.nix
-@@ -5,6 +5,7 @@
-   rustPlatform,
-   installShellFiles,
-   pkg-config,
-+  aws-lc,
-   dbus,
-   libsodium,
+diff --git a/pkgs/by-name/ze/zellij-unwrapped/package.nix b/pkgs/by-name/ze/zellij-unwrapped/package.nix
+index 9e00367bd95f..c68b21904540 100644
+--- a/pkgs/by-name/ze/zellij-unwrapped/package.nix
++++ b/pkgs/by-name/ze/zellij-unwrapped/package.nix
+@@ -8,6 +8,7 @@
+   curl,
+   libssh2,
    openssl,
-@@ -34,6 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     pkg-config
-   ];
-   buildInputs = [
-+    aws-lc
-     dbus
++  sqlite,
+   writableTmpDirAsHomeHook,
+   versionCheckHook,
+   nix-update-script,
+@@ -52,6 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     curl
+     libssh2
      openssl
-     libsodium
++    sqlite
+   ];
+ 
+   nativeCheckInputs = [
