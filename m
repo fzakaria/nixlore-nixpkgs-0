@@ -1,22 +1,36 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pnpm_*: various updates
-Date: Fri, 16 Oct 2026 20:49:33 +0000
-Message-ID: <569968.c6224428262@nixpkgs.nixlore.dev>
-In-Reply-To: <569968@nixpkgs.nixlore.dev>
-References: <569968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode, opencode-desktop: 1.19.0 -> 2.0.32
+Date: Fri, 16 Oct 2026 21:44:58 +0000
+Message-ID: <569770.rc4299651082@nixpkgs.nixlore.dev>
+In-Reply-To: <569770.patch.5253ee8797e6@nixpkgs.nixlore.dev>
+References: <569770@nixpkgs.nixlore.dev> <569770.patch.5253ee8797e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569968#issuecomment-6224428262
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569770#discussion_r4299651082
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-went looking around for others that were similarly affected and saw https://github.com/NetBSD/pkgsrc-wip/commit/a7821a808072cbe01d16b642f852d5ff5b25044a recently updated pnpm to 12.12.0 by:
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -104,116 +104,82 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    darwin.autoSignDarwinBinariesHook
+>    ];
+>  
+> +  env.MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
+> +  env.OPENCODE_DISABLE_MODELS_FETCH = true;
+> +  env.OPENCODE_VERSION = finalAttrs.version;
+> +  env.OPENCODE_CHANNEL = "prod";
+> +  env.NODE_OPTIONS = "--max-old-space-size=4096";
 
-- Fetching enhanced-resolve, graceful-fs, and tapable directly from npm
-- Using esbuild to generate cas-loader.mjs.inc before the Cargo build
-
-The implementation is in https://github.com/NetBSD/pkgsrc-wip/blob/master/pnpm/Makefile
-
-if that's a route worth investigating further, a small note that they don't apply pnpm's graceful-fs patch. I checked it though and it only adds EBUSY to the errors retried by copyFile() so I don't think that should matter
+```suggestion
+  env = {
+    MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
+    OPENCODE_DISABLE_MODELS_FETCH = true;
+    OPENCODE_VERSION = finalAttrs.version;
+    OPENCODE_CHANNEL = "prod";
+    NODE_OPTIONS = "--max-old-space-size=4096";
+  };
+```
+Please don't reorder everything for the sake of reordering
