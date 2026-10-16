@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cairosvg: 2.9.0 -> 2.9.1
-Date: Fri, 16 Oct 2026 11:33:04 +0000
-Message-ID: <573284.c6214573724@nixpkgs.nixlore.dev>
-In-Reply-To: <573284@nixpkgs.nixlore.dev>
-References: <573284@nixpkgs.nixlore.dev>
+Subject: Re: fail2ban: Dovecot jail does not work since dovecot2.service was removed
+Date: Fri, 16 Oct 2026 11:38:13 +0000
+Message-ID: <573528.closed.1792150693@nixpkgs.nixlore.dev>
+In-Reply-To: <573528@nixpkgs.nixlore.dev>
+References: <573528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573284#issuecomment-6214573724
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573528
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 1a7924122822
+Closed.
