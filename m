@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prl-tools: 27.0.2-58673 -> 27.0.3-58680
-Date: Fri, 16 Oct 2026 12:59:23 +0000
-Message-ID: <574838.patch.f71f948c98f8@nixpkgs.nixlore.dev>
-In-Reply-To: <574838@nixpkgs.nixlore.dev>
-References: <574838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-core-utils: 7.4.0 -> 7.5.1
+Date: Fri, 16 Oct 2026 13:00:03 +0000
+Message-ID: <574795.c6216039745@nixpkgs.nixlore.dev>
+In-Reply-To: <574795@nixpkgs.nixlore.dev>
+References: <574795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574838/commits/f71f948c98f80039698d11d92c7674ba49079cab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574795#issuecomment-6216039745
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prl-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@aduh95 wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/prl-tools/package.nix b/pkgs/by-name/pr/prl-tools/package.nix
-index 56e245a568e6..19a610c9d2da 100644
---- a/pkgs/by-name/pr/prl-tools/package.nix
-+++ b/pkgs/by-name/pr/prl-tools/package.nix
-@@ -44,13 +44,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prl-tools";
--  version = "27.0.2-58673";
-+  version = "27.0.3-58680";
- 
-   # We download the full distribution to extract prl-tools-lin.iso from
-   # => ${dmg}/Parallels\ Desktop.app/Contents/Resources/Tools/prl-tools-lin.iso
-   src = fetchurl {
-     url = "https://download.parallels.com/desktop/v${lib.versions.major finalAttrs.version}/${finalAttrs.version}/ParallelsDesktop-${finalAttrs.version}.dmg";
--    hash = "sha256-/buPuva2r9dxSpLdNI9Qg/YTk0Y82XRwFt2XhF24wh0=";
-+    hash = "sha256-MBF1rZS8hXWts/TO0k6XB6MowOQiAzDMTpK9Habaa+o=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: aduh95 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
