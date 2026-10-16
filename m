@@ -1,15 +1,15 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wfview: Won't compile
-Date: Fri, 16 Oct 2026 10:55:16 +0000
-Message-ID: <562961.c6213948462@nixpkgs.nixlore.dev>
-In-Reply-To: <562961@nixpkgs.nixlore.dev>
-References: <562961@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Fri, 16 Oct 2026 22:09:58 +0000
+Message-ID: <562905.c6225658982@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562961#issuecomment-6213948462
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6225658982
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-need backport: https://github.com/NixOS/nixpkgs/pull/543974
+Periodic merge from `master` into [`staging-nixos`](https://github.com/NixOS/nixpkgs/tree/staging-nixos) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/38973907898).
