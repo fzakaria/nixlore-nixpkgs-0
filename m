@@ -1,27 +1,15 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ziggity: init at 0.62.0
-Date: Fri, 16 Oct 2026 19:56:33 +0000
-Message-ID: <570288.c6223563524@nixpkgs.nixlore.dev>
-In-Reply-To: <570288@nixpkgs.nixlore.dev>
-References: <570288@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored OpenSSL libraries
+Date: Fri, 16 Oct 2026 20:00:22 +0000
+Message-ID: <570550.c6223624492@nixpkgs.nixlore.dev>
+In-Reply-To: <570550@nixpkgs.nixlore.dev>
+References: <570550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570288#issuecomment-6223563524
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-6223624492
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 570288`
-Commit: `fd334683d276b6f126bc8888bc27b7958477ded1`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ziggity
+The main problem is that it is a game of whack-a-mole since we must rely upon two steps to occur: 1. upstream must bump openssl, then 2. nixpkgs must bump to the new version. It is generally preferred to just symlink our openssl if possible so that it just stays up-to-date. Otherwise I will be pinging you and it will be annoying.
