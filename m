@@ -1,54 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/37] home-assistant-custom-components.llm_intents: 1.10.2 -> 1.10.3
-Date: Fri, 16 Oct 2026 21:02:04 +0000
-Message-ID: <574983.patch.a8cac929e3c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/37] home-assistant-custom-components.meshcore: 3.0.1 -> 3.0.3
+Date: Fri, 16 Oct 2026 21:02:05 +0000
+Message-ID: <574983.patch.3405d24c17ae@nixpkgs.nixlore.dev>
 In-Reply-To: <574983@nixpkgs.nixlore.dev>
 References: <574983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/a8cac929e3c48d45d311ab7eb5a1f6fbf90e56f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/3405d24c17ae74f07d45736bf43c78567a32179a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/skye-harris/llm_intents/compare/1.10.2...1.10.3
+Diff: https://github.com/meshcore-dev/meshcore-ha/compare/v3.0.1...v3.0.3
 
-Changelog: https://github.com/skye-harris/llm_intents/releases/tag/1.10.3
+Changelog: https://github.com/meshcore-dev/meshcore-ha/releases/tag/v3.0.3
 ---
- .../custom-components/llm_intents/package.nix               | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../home-assistant/custom-components/meshcore/package.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/llm_intents/package.nix b/pkgs/servers/home-assistant/custom-components/llm_intents/package.nix
-index 73596813c4eb..f5f8636010aa 100644
---- a/pkgs/servers/home-assistant/custom-components/llm_intents/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/llm_intents/package.nix
-@@ -3,6 +3,7 @@
-   buildHomeAssistantComponent,
-   fetchFromGitHub,
-   sympy,
-+  wikipedia-api,
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytest-freezer,
-@@ -13,17 +14,18 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/meshcore/package.nix b/pkgs/servers/home-assistant/custom-components/meshcore/package.nix
+index 5611fc752c20..311d3ae8eba7 100644
+--- a/pkgs/servers/home-assistant/custom-components/meshcore/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/meshcore/package.nix
+@@ -15,13 +15,13 @@
  buildHomeAssistantComponent (finalAttrs: {
-   owner = "skye-harris";
-   domain = "llm_intents";
--  version = "1.10.2";
-+  version = "1.10.3";
+   owner = "meshcore-dev";
+   domain = "meshcore";
+-  version = "3.0.1";
++  version = "3.0.3";
  
    src = fetchFromGitHub {
-     inherit (finalAttrs) owner;
-     repo = "llm_intents";
-     tag = finalAttrs.version;
--    hash = "sha256-R92E4/89EapxlxQdlKbvuHg9CcVgvNXGpcDr7tvr46E=";
-+    hash = "sha256-6YwANxkYHX8KqT3Snioq/YzL7ftdL8NGUGNygrYgrbQ=";
+     owner = "meshcore-dev";
+     repo = "meshcore-ha";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-psPwZcMypAXf5vMvJZcSwPRxxbHkqEW3BwbTrw7u2qc=";
++    hash = "sha256-G1mrYz40Z4Lrk5OBhk2i3knYA+tjfDFXYQibn2E5Y+A=";
    };
  
    dependencies = [
-     sympy
-+    wikipedia-api
-   ];
- 
-   nativeCheckInputs = [
