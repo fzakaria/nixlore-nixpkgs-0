@@ -1,55 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.rchitect: 0.4.10 -> 0.5.2, python3Packages.radian: 0.6.15 -> 0.7.1, radianWrapper: Convert to structuredAttrs
-Date: Fri, 16 Oct 2026 06:35:05 +0000
-Message-ID: <574718.c6209627506@nixpkgs.nixlore.dev>
-In-Reply-To: <574718@nixpkgs.nixlore.dev>
-References: <574718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli-unwrapped: 2.27.1 -> 2.31.1
+Date: Fri, 16 Oct 2026 06:35:44 +0000
+Message-ID: <574695.c6209636047@nixpkgs.nixlore.dev>
+In-Reply-To: <574695@nixpkgs.nixlore.dev>
+References: <574695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574718#issuecomment-6209627506
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574695#issuecomment-6209636047
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@philipmw wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: philipmw is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: philipmw is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 574718`
-Commit: [`b5d3d3e040523f40b6b077bece8ead78d6bd742f`](https://github.com/NixOS/nixpkgs/commit/b5d3d3e040523f40b6b077bece8ead78d6bd742f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b5d3d3e040523f40b6b077bece8ead78d6bd742f..pull/574718/head))
-Merge: [`9a3410cafe945c0092f9cd732b8687cd641b1994`](https://github.com/NixOS/nixpkgs/commit/9a3410cafe945c0092f9cd732b8687cd641b1994)
-
-Triggered by @savyajha (3996019)
-Logs: https://github.com/savyajha/nixpkgs-review-gha/actions/runs/38861223554/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- radian
-- python314Packages.rchitect
-- vscode-extensions.reditorsupport.r
-- python313Packages.rchitect
-
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- radian
-- python314Packages.rchitect
-- vscode-extensions.reditorsupport.r
-- python313Packages.rchitect
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
-
-- python313Packages.rchitect
-- python314Packages.rchitect
-- radian
-- vscode-extensions.reditorsupport.r
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
