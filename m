@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python314Packages.mcdreforged: 2.15.7 -> 2.16.0
-Date: Fri, 16 Oct 2026 04:50:25 +0000
-Message-ID: <574688.merged.1792126225@nixpkgs.nixlore.dev>
-In-Reply-To: <574688@nixpkgs.nixlore.dev>
-References: <574688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype-onnx: 1.1.0 -> 1.1.1
+Date: Fri, 16 Oct 2026 04:51:06 +0000
+Message-ID: <574611.r5543202718@nixpkgs.nixlore.dev>
+In-Reply-To: <574611@nixpkgs.nixlore.dev>
+References: <574611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574688
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574611#pullrequestreview-5543202718
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as dfcef3e68e8e014f9508786f651c703bc0d016c0.
+Approved.
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>
