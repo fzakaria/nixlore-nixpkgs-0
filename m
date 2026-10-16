@@ -1,27 +1,53 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sso-cli: only add getent to nativeCheckInputs on Linux
-Date: Fri, 16 Oct 2026 03:04:45 +0000
-Message-ID: <574682.c6207096420@nixpkgs.nixlore.dev>
-In-Reply-To: <574682@nixpkgs.nixlore.dev>
-References: <574682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechatScripts.*: convert all sha256 to hash in all fetchers
+Date: Fri, 16 Oct 2026 03:05:26 +0000
+Message-ID: <574684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574682#issuecomment-6207096420
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574684
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This change is automated with the [`sha256-rewrite.py` script](https://gist.github.com/ShadowRZ/f8060cb2365d9855df35aa92b57bee57), running in `pkgs/applications/networking/irc/weechat/scripts/`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changes are applied on top of https://github.com/NixOS/nixpkgs/commit/3802d5da7360b12ec0cd3ebc3d6755fa6588ae37.
 
-Command: `nixpkgs-review pr 574682`
-Commit: `54ef73950503e7bad297c029fb40e9d7b8ab0e4b`
+Part of #325892
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- aws-sso-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/574684
+base-commit: 9ff15d6420046e78a734833cb8c601da61fae16b
