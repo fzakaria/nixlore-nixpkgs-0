@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uefisettings: 0-unstable-2026-10-02 -> 0-unstable-2026-10-13
-Date: Fri, 16 Oct 2026 12:37:52 +0000
-Message-ID: <574826.patch.af7bc2deb372@nixpkgs.nixlore.dev>
-In-Reply-To: <574826@nixpkgs.nixlore.dev>
-References: <574826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] borgbackup: revert sphinxBuilders hack
+Date: Fri, 16 Oct 2026 12:43:36 +0000
+Message-ID: <574827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574826/commits/af7bc2deb3721a948e714818b393e2f912d5c47d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574827
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ue/uefisettings/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+partially reverts https://github.com/NixOS/nixpkgs/pull/573482. the correct fix is now on staging: https://github.com/NixOS/nixpkgs/pull/573479, so we can send a revert to staging.
 
-diff --git a/pkgs/by-name/ue/uefisettings/package.nix b/pkgs/by-name/ue/uefisettings/package.nix
-index d920d23b6879..ce39957e8afc 100644
---- a/pkgs/by-name/ue/uefisettings/package.nix
-+++ b/pkgs/by-name/ue/uefisettings/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "uefisettings";
--  version = "0-unstable-2026-10-02";
-+  version = "0-unstable-2026-10-13";
- 
-   src = fetchFromGitHub {
-     owner = "linuxboot";
-     repo = "uefisettings";
--    rev = "bfd6e9c74719ce26a2f6c8cc5be8913b62dac3cb";
--    hash = "sha256-kcVwK8kOlT/9OcL+6BBhn7wDCtrySo42BAIQu5EUP+U=";
-+    rev = "a568f5420894ec4884ffce84d8e377aaf83f0639";
-+    hash = "sha256-boRqHFU/UpNdFgHIoRTIlx79rMapZ8RGcuqGFNysXKI=";
-   };
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=main" ]; };
- 
--  cargoHash = "sha256-qxWC/OmHwsdLa4CefrJIJD6AEBx19zyQNrSAE+lX6uU=";
-+  cargoHash = "sha256-6aCCOyHuyp/cZXOZZnmDTcw+rB8bfcUNg/uhjEWfFPM=";
- 
-   checkFlags = [
-     # Expects filesystem access to /proc and rootfs
+i don't have the resources to build this on top of this pr (over a thousand derivations to build up to borg, including heavy hitters like llvm and rustc), but i did effectively the same build in https://github.com/NixOS/nixpkgs/pull/573479 which worked fine.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574827
+base-commit: 744164a394845711c88995ec6d7b0b28e8660733
