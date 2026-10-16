@@ -1,47 +1,49 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariokart64recomp: fix building with gcc16
-Date: Fri, 16 Oct 2026 22:19:30 +0000
-Message-ID: <575010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariokart64recomp: fix building with gcc16
+Date: Fri, 16 Oct 2026 22:19:31 +0000
+Message-ID: <575010.patch.178b0455ab6d@nixpkgs.nixlore.dev>
+In-Reply-To: <575010@nixpkgs.nixlore.dev>
+References: <575010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575010/commits/178b0455ab6db4126480a66a9d88c55350ff6d80
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575010
-base-commit: d5e8500e0918127ffe319407258a8ac1a7f3b8bd
+ pkgs/by-name/ma/mariokart64recomp/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/by-name/ma/mariokart64recomp/package.nix b/pkgs/by-name/ma/mariokart64recomp/package.nix
+index ed08a573c88e..86474d576c5f 100644
+--- a/pkgs/by-name/ma/mariokart64recomp/package.nix
++++ b/pkgs/by-name/ma/mariokart64recomp/package.nix
+@@ -17,6 +17,7 @@
+   makeDesktopItem,
+   n64recomp,
+   directx-shader-compiler,
++  fetchpatch,
+ }:
+ 
+ let
+@@ -57,6 +58,18 @@ llvmPackages_19.stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   strictDeps = true;
++  __structuredAttrs = true;
++
++  patches = [
++    # Fix building with gcc16
++    (fetchpatch {
++      name = "rmlui-cstdint.patch";
++      url = "https://github.com/mikke89/RmlUi/commit/8c27b0a5cb601a3c57ecddc6ce8769ca93a97cb8.patch";
++      stripLen = 1;
++      extraPrefix = "lib/RmlUi/";
++      hash = "sha256-oIyPlnBsLcrGIbylT16i5SLttyXmzF5ZP1js/JDRG3o=";
++    })
++  ];
+ 
+   nativeBuildInputs = [
+     cmake
