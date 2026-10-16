@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fingerd: init at 0.2.2-unstable-2025-11-20 and add NixOS module
-Date: Fri, 16 Oct 2026 12:19:35 +0000
-Message-ID: <515621.r5547665607@nixpkgs.nixlore.dev>
-In-Reply-To: <515621@nixpkgs.nixlore.dev>
-References: <515621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] thunderbird-appointment: init at 1.4.1
+Date: Fri, 16 Oct 2026 17:11:33 +0000
+Message-ID: <515641.c6220747876@nixpkgs.nixlore.dev>
+In-Reply-To: <515641@nixpkgs.nixlore.dev>
+References: <515641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515621#pullrequestreview-5547665607
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515641#issuecomment-6220747876
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+llm-assisted because I used it to fix some conflicts with the package + some deeper integration back and forth since i got a server. all reviewed by yours truly, just a heads-up!
