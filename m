@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpc: fix license
-Date: Thu, 15 Oct 2026 21:11:24 +0000
-Message-ID: <571051.merged.1792098684@nixpkgs.nixlore.dev>
-In-Reply-To: <571051@nixpkgs.nixlore.dev>
-References: <571051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: be consistent about whether updated packages need to have maintainers
+Date: Fri, 16 Oct 2026 23:51:47 +0000
+Message-ID: <570838.c6226891309@nixpkgs.nixlore.dev>
+In-Reply-To: <570838@nixpkgs.nixlore.dev>
+References: <570838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571051
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570838#issuecomment-6226891309
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1e4ccf9a155c5a5a484fac726ac8f6705925b9f.
+cc @andir, since i just saw https://github.com/NixOS/nixpkgs/pull/531180 and https://github.com/NixOS/nixpkgs-vet/pull/310 which is in tension with this PR.
