@@ -1,27 +1,23 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.ogr_fdw: init at 1.1.9
-Date: Fri, 16 Oct 2026 09:41:23 +0000
-Message-ID: <568163.rc4293135207@nixpkgs.nixlore.dev>
-In-Reply-To: <568163.rc4291694696@nixpkgs.nixlore.dev>
-References: <568163@nixpkgs.nixlore.dev> <568163.rc4291694696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zammad: 7.1.3 -> 7.2.2
+Date: Fri, 16 Oct 2026 12:23:56 +0000
+Message-ID: <568263.c6215430032@nixpkgs.nixlore.dev>
+In-Reply-To: <568263@nixpkgs.nixlore.dev>
+References: <568263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568163#discussion_r4293135207
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568263#issuecomment-6215430032
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/ogr_fdw/fix_makefile_install.patch b/pkgs/servers/sql/postgresql/ext/ogr_fdw/fix_makefile_install.patch
-> @@ -0,0 +1,25 @@
-> [...]
-> + 	rm -f ogr_fdw_info$(X) ogr_fdw_info.o stringbuffer.o
-> +
-> +-install-exe: all
-> ++$(DESTDIR)$(bindir):
-> ++	mkdir -p $(DESTDIR)$(bindir)
-> ++
-> ++install-exe: all $(DESTDIR)$(bindir)
-> + 	$(INSTALL_PROGRAM) ogr_fdw_info$(X) '$(DESTDIR)$(bindir)'
+Zammad 6.5.5 was released yesterday. They backport security fixes there, also no mention of dropping elasticsearch with that version. But they do note:
 
-Yes, in this case I think the installdirs (which install depends on) actually does the job.
+> Zammad 6.5 has reached end of support. This exceptional release is intended as a temporary security measure and does not extend its support lifecycle.
+
+>  All self-hosted users: We strongly recommend upgrading to Zammad 7.2.2 as soon as possible.
+
+https://zammad.com/en/product/releases/6-5-5
+
+What do you think, shall we backport that release as well? @teutat3s @NetaliDev
