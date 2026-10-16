@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xnviewmp: 1.12.1 -> 1.12.2
-Date: Fri, 16 Oct 2026 07:21:00 +0000
-Message-ID: <574742.patch.6c32fc6e480f@nixpkgs.nixlore.dev>
-In-Reply-To: <574742@nixpkgs.nixlore.dev>
-References: <574742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 6.12.0 -> 7.0.1
+Date: Fri, 16 Oct 2026 07:22:33 +0000
+Message-ID: <574708.c6210313586@nixpkgs.nixlore.dev>
+In-Reply-To: <574708@nixpkgs.nixlore.dev>
+References: <574708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574742/commits/6c32fc6e480ff0a2041bdf24f5d0af8136125a75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574708#issuecomment-6210313586
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xn/xnviewmp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xn/xnviewmp/package.nix b/pkgs/by-name/xn/xnviewmp/package.nix
-index 436271c8fc6a..a3c5acfd4da3 100644
---- a/pkgs/by-name/xn/xnviewmp/package.nix
-+++ b/pkgs/by-name/xn/xnviewmp/package.nix
-@@ -25,11 +25,11 @@ let
- in
- appimageTools.wrapType2 rec {
-   pname = "xnviewmp";
--  version = "1.12.1";
-+  version = "1.12.2";
- 
-   src = fetchurl {
-     url = "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-${version}.glibc2.34-x86_64.AppImage";
--    hash = "sha256-3iAi6/+GEaFiobk1n1aciHidOmdyDkmGKAgXvbqddQc=";
-+    hash = "sha256-K7S5cdwATPdaiLzQBLgn2kzEmrYRTqAfizpQKg30qCE=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 574708`
+Commit: [`b9396877205929c9104d20eeec79d353033cb048`](https://github.com/NixOS/nixpkgs/commit/b9396877205929c9104d20eeec79d353033cb048) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9396877205929c9104d20eeec79d353033cb048..pull/574708/head))
+Merge: [`3cef1e13ba780a0f19ec89e31287b8a8b07bd768`](https://github.com/NixOS/nixpkgs/commit/3cef1e13ba780a0f19ec89e31287b8a8b07bd768)
+
+Triggered by @konradmalik (13033392)
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/38865305071/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- usage
+- hk
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- usage
+- hk
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- hk
+- usage
