@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.markitdown: 0.1.7 -> 0.1.8
-Date: Thu, 15 Oct 2026 20:26:50 +0000
-Message-ID: <569291.merged.1792096010@nixpkgs.nixlore.dev>
-In-Reply-To: <569291@nixpkgs.nixlore.dev>
-References: <569291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] contract: fileSecrets
+Date: Fri, 16 Oct 2026 07:46:21 +0000
+Message-ID: <569488.c6210681551@nixpkgs.nixlore.dev>
+In-Reply-To: <569488@nixpkgs.nixlore.dev>
+References: <569488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569291
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569488#issuecomment-6210681551
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1e2193616e31b2be41260f17adbc79958955f3d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7769
