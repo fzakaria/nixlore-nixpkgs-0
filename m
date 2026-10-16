@@ -1,19 +1,17 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go2tv: 2.6.1 -> 2.8.0
-Date: Fri, 16 Oct 2026 21:32:56 +0000
-Message-ID: <572293.r5553947915@nixpkgs.nixlore.dev>
-In-Reply-To: <572293@nixpkgs.nixlore.dev>
-References: <572293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2026-07-05 -> 2026.10.15-8431.b4a7c36
+Date: Fri, 16 Oct 2026 21:51:31 +0000
+Message-ID: <572172.c6225374761@nixpkgs.nixlore.dev>
+In-Reply-To: <572172@nixpkgs.nixlore.dev>
+References: <572172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572293#pullrequestreview-5553947915
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572172#issuecomment-6225374761
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> And BTW, do you mind if I add myself as a co-maintainer?
 
-tested on x86_64, with unstable at 26.11pre1090327.7fd4004d0511 with google tv.
-
-Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>
+Not at all, please add yourself!
