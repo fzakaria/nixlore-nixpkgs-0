@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] uvwasi: fix pkg-config integration
-Date: Fri, 16 Oct 2026 22:19:32 +0000
-Message-ID: <575011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uvwasi: fix pkg-config integration
+Date: Fri, 16 Oct 2026 22:19:33 +0000
+Message-ID: <575011.patch.a3264d6193b0@nixpkgs.nixlore.dev>
+In-Reply-To: <575011@nixpkgs.nixlore.dev>
+References: <575011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575011/commits/a3264d6193b0cbe379dfc727998aa22fbedae0cf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #575002.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4355ec72805b8b4436cddcf229345a87fb804678)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575011
-base-commit: 1a7924122822b35b52bca2e83598986dbfe3e79a
+ pkgs/by-name/uv/uvwasi/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/uv/uvwasi/package.nix b/pkgs/by-name/uv/uvwasi/package.nix
+index 5194fdc7ab07..8d1448b3fdca 100644
+--- a/pkgs/by-name/uv/uvwasi/package.nix
++++ b/pkgs/by-name/uv/uvwasi/package.nix
+@@ -28,6 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/nodejs/uvwasi/commit/0820128569533c855d60c0f6382acbb14aa62ad2.patch?full_index=1";
+       hash = "sha256-psjivoarqisOuCdVJAWuFH0aITzwb/obmal3ewVXvG4=";
+     })
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/uvwasi/commit/fe602a6911207efd8dcfc070a752bcf76813c978.patch?full_index=1";
++      hash = "sha256-MyFvRuEhcqZR+Bz2pY9vani8U1iyQrDeni2kKKnJGEI=";
++    })
+   ];
+   postPatch = lib.optionalString static ''
+     substituteInPlace CMakeLists.txt --replace-fail 'TARGETS uvwasi_a uvwasi' 'TARGETS uvwasi_a'
+@@ -44,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     validatePkgConfig
+   ];
+-  buildInputs = [
++  propagatedBuildInputs = [
+     libuv
+   ];
+ 
