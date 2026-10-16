@@ -1,27 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dnscache: run under systemd natively without mutable state
-Date: Fri, 16 Oct 2026 01:47:17 +0000
-Message-ID: <574229.rc4290058773@nixpkgs.nixlore.dev>
-In-Reply-To: <574229.rc4290007324@nixpkgs.nixlore.dev>
-References: <574229@nixpkgs.nixlore.dev> <574229.rc4290007324@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_cosh:_0.4.0_=E2=86=92_0.4.1;_vimPlugins.cosh:_i?= =?utf-8?q?nit_at_0.4.1?=
+Date: Fri, 16 Oct 2026 02:15:56 +0000
+Message-ID: <574272.c6206531713@nixpkgs.nixlore.dev>
+In-Reply-To: <574272@nixpkgs.nixlore.dev>
+References: <574272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#discussion_r4290058773
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574272#issuecomment-6206531713
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnscache.nix b/nixos/modules/services/networking/dnscache.nix
-> @@ -105,21 +122,27 @@ in
-> [...]
-> +      };
-> +      serviceConfig = {
-> +        StandardInput = "file:/dev/urandom";
-> +        # djbdns softlimit: -d DATALIMIT and -o250 open files.
-> +        LimitDATA = 3000000;
-> +        LimitNOFILE = 250;
-> +        ExecStart = "${lib.getExe' pkgs.daemontools "envuidgid"} dnscache ${lib.getExe' cfg.package "dnscache"}";
-> +      };
-
-`dnscache-conf` does a lot of stuff that we don't need. It sets the run directory, writes `run` script which invokes bunch intermediate processes. If we are using systemd anyway, we might as well use declarative syntax for limits instead of having them buried in `run` script.
+I saw the Vim issue just before bed last night while tinkering. I think there is as conflict on who “owns” `*.ch` files…
