@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxpm: 3.5.19 -> 3.5.20
-Date: Fri, 16 Oct 2026 21:39:29 +0000
-Message-ID: <574997.reopened.1792186769@nixpkgs.nixlore.dev>
-In-Reply-To: <574997@nixpkgs.nixlore.dev>
-References: <574997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] angie: 1.12.3 -> 1.12.4
+Date: Fri, 16 Oct 2026 21:40:01 +0000
+Message-ID: <575000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575000
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Bot-based backport to `release-26.05`, triggered by a label in #574938.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575000
+base-commit: 50247c22ba2bc10b1a87aa6bba3e28f3122b9c90
