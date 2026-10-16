@@ -1,55 +1,42 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 155.0.8059.79 -> 155.0.8059.84
+Subject: [PATCH 3/3] buzz-cli: add the buzz-relay NixOS test
 Date: Fri, 16 Oct 2026 15:28:37 +0000
-Message-ID: <574871.c6218842678@nixpkgs.nixlore.dev>
-In-Reply-To: <574871@nixpkgs.nixlore.dev>
-References: <574871@nixpkgs.nixlore.dev>
+Message-ID: <574877.patch.6b050ae45be9@nixpkgs.nixlore.dev>
+In-Reply-To: <574877@nixpkgs.nixlore.dev>
+References: <574877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574871#issuecomment-6218842678
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574877/commits/6b050ae45be9e11d6f7d2f78a6184d5cda7a4ef2
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+It sends and reads a message with buzz on a closed relay.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
-
-Command: `nixpkgs-review pr 574871`
-Commit: [`ccc46fce24a60bbe11b3c6f98af59f785dd9f9b8`](https://github.com/NixOS/nixpkgs/commit/ccc46fce24a60bbe11b3c6f98af59f785dd9f9b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ccc46fce24a60bbe11b3c6f98af59f785dd9f9b8..pull/574871/head))
-Merge: [`fe5a19cbf488c8fb5b0ee92a49e2280977d04ed8`](https://github.com/NixOS/nixpkgs/commit/fe5a19cbf488c8fb5b0ee92a49e2280977d04ed8)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/38923534915/attempts/1
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-### `x86_64-linux`
+ pkgs/by-name/bu/buzz-cli/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
+diff --git a/pkgs/by-name/bu/buzz-cli/package.nix b/pkgs/by-name/bu/buzz-cli/package.nix
+index 8947a12113a0..aa5df989faef 100644
+--- a/pkgs/by-name/bu/buzz-cli/package.nix
++++ b/pkgs/by-name/bu/buzz-cli/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   lib,
+   nix-update-script,
++  nixosTests,
+   pkg-config,
+   runCommand,
+   rustPlatform,
+@@ -62,6 +63,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         "^desktop-v(\\d+\\.\\d+\\.\\d+)$"
+       ];
+     };
++    # Sends and reads a message on a closed relay as a member.
++    tests.buzz-relay = nixosTests.buzz-relay;
+     # `buzz pack` works without a relay: a minimal persona pack validates and
+     # inspects, and one that points at a missing persona file is rejected.
+     tests.persona-pack = runCommand "buzz-cli-persona-pack" { } ''
