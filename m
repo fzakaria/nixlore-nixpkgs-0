@@ -1,41 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/37] home-assistant-custom-components.xiaomi_gateway3: 4.2.4 -> 4.3.0
-Date: Fri, 16 Oct 2026 21:02:13 +0000
-Message-ID: <574983.patch.41c4edc3b013@nixpkgs.nixlore.dev>
-In-Reply-To: <574983@nixpkgs.nixlore.dev>
-References: <574983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 155.0.8059.79-1 -> 155.0.8059.84-1
+Date: Fri, 16 Oct 2026 21:02:14 +0000
+Message-ID: <574971.r5553665716@nixpkgs.nixlore.dev>
+In-Reply-To: <574971@nixpkgs.nixlore.dev>
+References: <574971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/41c4edc3b013d54d22f8e9d903a86ca56a6ce3c4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574971#pullrequestreview-5553665716
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AlexxIT/XiaomiGateway3/compare/v4.2.4...v4.3.0
+Approved.
 
-Changelog: https://github.com/AlexxIT/XiaomiGateway3/releases/tag/v4.3.0
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/smz85zfxbm9ih4dw7mw3irp9wkb6wknm-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574971`
+Commit: `1d5b0f892b7a2c473f86b7d423550b64b8c32de0`
+
 ---
- .../custom-components/xiaomi_gateway3/package.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_gateway3/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_gateway3/package.nix
-index 451231b56cb6..b82bd7a0b58a 100644
---- a/pkgs/servers/home-assistant/custom-components/xiaomi_gateway3/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/xiaomi_gateway3/package.nix
-@@ -9,13 +9,13 @@
- buildHomeAssistantComponent rec {
-   owner = "AlexxIT";
-   domain = "xiaomi_gateway3";
--  version = "4.2.4";
-+  version = "4.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "AlexxIT";
-     repo = "XiaomiGateway3";
-     rev = "v${version}";
--    hash = "sha256-0z0pFEx1eWUsrWYaqU2UQ1aL8K0b/n6Z40Uny75h2xo=";
-+    hash = "sha256-J9V6LF/wbftUuFw9LpEmFDrZPMbPkV0gvvbRvv98nzU=";
-   };
- 
-   dependencies = [ zigpy ];
+  ✅ 2 packages built:
+
+- ungoogled-chromium
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
