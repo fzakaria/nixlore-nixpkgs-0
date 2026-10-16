@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: use makeBinaryWrapper
-Date: Fri, 16 Oct 2026 17:20:04 +0000
-Message-ID: <574531.c6220893923@nixpkgs.nixlore.dev>
-In-Reply-To: <574531@nixpkgs.nixlore.dev>
-References: <574531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shairport-sync: 5.5.2 -> 5.6, nqptp: 1.2.8 -> 1.2.9
+Date: Fri, 16 Oct 2026 18:01:01 +0000
+Message-ID: <574221.c6221620552@nixpkgs.nixlore.dev>
+In-Reply-To: <574221@nixpkgs.nixlore.dev>
+References: <574221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574531#issuecomment-6220893923
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574221#issuecomment-6221620552
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> What happens worst case? The audio stream crashes? 🤷🏼
 
-https://discourse.nixos.org/t/ensure-wrapper-integrity-failure-for-espanso/80586/2
+Worst case is probably you have to delete state and re-pair? I also 🤷
