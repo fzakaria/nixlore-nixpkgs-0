@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcl8Packages.rl_json: 0.17.7 -> 0.17.8
-Date: Fri, 16 Oct 2026 22:41:15 +0000
-Message-ID: <575018.patch.3bf64f5affae@nixpkgs.nixlore.dev>
-In-Reply-To: <575018@nixpkgs.nixlore.dev>
-References: <575018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maptool: remove LD_LIBRARY_PATH hack
+Date: Fri, 16 Oct 2026 22:41:33 +0000
+Message-ID: <575019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575018/commits/3bf64f5affaee6de6ad4614ef83c58bd1dfff9b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575019
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Unnecessary after 40000008f2a5f2657938d9758b8fa52d428a4d3a.
 
-diff --git a/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix b/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
-index 048ff5198197..963a975565f7 100644
---- a/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
-+++ b/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rl_json";
--  version = "0.17.7";
-+  version = "0.17.8";
- 
-   src = fetchFromGitHub {
-     owner = "RubyLane";
-     repo = "rl_json";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-n1UWkMiBDsXny3avjtICfGVZnIn8DHCpYWh85/2sXi4=";
-+    hash = "sha256-VN/hLjSVe1e7utIKsNZ0yG2ffW063UOIyezd7DKQ3Go=";
-     fetchSubmodules = true;
-   };
- 
+We can also exclude the bundled JavaFX JARs from the result, since we use Nixpkgs'.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575019
+base-commit: 2002be5f9f92ee9cdc0278d2708064feddef3ddd
