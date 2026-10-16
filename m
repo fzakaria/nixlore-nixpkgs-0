@@ -1,47 +1,31 @@
-From: "gutworm" <gutworm@users.noreply.github.com>
+From: "mannerbund" <apostalimus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Remove maintainer
-Date: Fri, 16 Oct 2026 12:21:34 +0000
-Message-ID: <574821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eglot-booster: remove myself from maintainers
+Date: Fri, 16 Oct 2026 12:21:35 +0000
+Message-ID: <574821.patch.5908e24d0184@nixpkgs.nixlore.dev>
+In-Reply-To: <574821@nixpkgs.nixlore.dev>
+References: <574821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574821/commits/5908e24d01840e05f3a255c644c922904c249f7c
 X-GitHub-Login: gutworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Author has archived the repository and it is no longer developed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574821
-base-commit: abbfb5456e111a2459a50d02a0f1b087e1ce37da
+ .../elisp-packages/manual-packages/eglot-booster/package.nix    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eglot-booster/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eglot-booster/package.nix
+index e11936f7e5a3..606d24281786 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eglot-booster/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eglot-booster/package.nix
+@@ -22,6 +22,6 @@ melpaBuild {
+     homepage = "https://github.com/jdtsmith/eglot-booster";
+     description = "Boost eglot using lsp-booster";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ mannerbund ];
++    maintainers = [ ];
+   };
+ }
