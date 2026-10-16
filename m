@@ -1,50 +1,58 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.rchitect: 0.4.10 -> 0.5.2, python3Packages.radian: 0.6.15 -> 0.7.1, radianWrapper: Convert to structuredAttrs
-Date: Fri, 16 Oct 2026 06:11:56 +0000
-Message-ID: <574718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.rchitect: 0.4.10 -> 0.5.2
+Date: Fri, 16 Oct 2026 06:11:57 +0000
+Message-ID: <574718.patch.cfb5748d8e7c@nixpkgs.nixlore.dev>
+In-Reply-To: <574718@nixpkgs.nixlore.dev>
+References: <574718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574718/commits/cfb5748d8e7ccb5763429fb54c033422121aa531
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-radian: https://github.com/randy3k/radian/compare/v0.6.15...v0.7.1
-rchitect: https://github.com/randy3k/rchitect/compare/v0.4.10...v0.5.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574718
-base-commit: 2d9fcea894a38dcf605a691e296b793f455ea004
+ .../python-modules/rchitect/default.nix            | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rchitect/default.nix b/pkgs/development/python-modules/rchitect/default.nix
+index 1dd16968b254..fb839bf21fc3 100644
+--- a/pkgs/development/python-modules/rchitect/default.nix
++++ b/pkgs/development/python-modules/rchitect/default.nix
+@@ -13,18 +13,20 @@
+   six,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "rchitect";
+-  version = "0.4.10";
++  version = "0.5.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "randy3k";
+     repo = "rchitect";
+-    tag = "v${version}";
+-    hash = "sha256-CTXvca687RL1aFxf7jptcNIKPUcugzFdVTSyApcaWS4=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/p77OoEJWc7aME7itWkwZAHJW7sNEB1iAUwvbCis//U=";
+   };
+ 
++  __structuredAttrs = true;
++
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace '"pytest-runner"' ""
+@@ -58,8 +60,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Interoperate R with Python";
+     homepage = "https://github.com/randy3k/rchitect";
+-    changelog = "https://github.com/randy3k/rchitect/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/randy3k/rchitect/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ savyajha ];
+   };
+-}
++})
