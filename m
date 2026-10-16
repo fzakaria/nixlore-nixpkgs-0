@@ -1,10 +1,12 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maptool: remove LD_LIBRARY_PATH hack
-Date: Fri, 16 Oct 2026 22:41:33 +0000
-Message-ID: <575019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maptool: remove LD_LIBRARY_PATH hack
+Date: Fri, 16 Oct 2026 22:41:34 +0000
+Message-ID: <575019.patch.517cf239a895@nixpkgs.nixlore.dev>
+In-Reply-To: <575019@nixpkgs.nixlore.dev>
+References: <575019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575019/commits/517cf239a8951b35afd5ec1c6c7e0952cd104618
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Unnecessary after 40000008f2a5f2657938d9758b8fa52d428a4d3a.
 
-We can also exclude the bundled JavaFX JARs from the result, since we use Nixpkgs'.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+We can also exclude the bundled JavaFX JARs from the result, since we
+use Nixpkgs'.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575019
-base-commit: 2002be5f9f92ee9cdc0278d2708064feddef3ddd
+ pkgs/by-name/ma/maptool/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/maptool/package.nix b/pkgs/by-name/ma/maptool/package.nix
+index 7d4dcbec66bb..091cd5c02b2a 100644
+--- a/pkgs/by-name/ma/maptool/package.nix
++++ b/pkgs/by-name/ma/maptool/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   copyDesktopItems,
+   fetchurl,
+-  ffmpeg,
+   gitUpdater,
+   jre,
+   libarchive,
+@@ -117,6 +116,7 @@ stdenvNoCC.mkDerivation {
+     dest=$out/${appClasspath}
+     install -dm755 "$dest"
+     bsdtar -xf "$src" -C "$dest" --strip-components 4 opt/maptool/lib/app/{'*.jar',readme}
++    rm -rf "$dest"/javafx-*.jar
+ 
+     dest=$out/share/icons/hicolor/256x256/apps
+     install -dm755 "$dest"
+@@ -126,7 +126,6 @@ stdenvNoCC.mkDerivation {
+     install -dm755 "$dest"
+     makeWrapper ${lib.getExe jre} "$dest"/${binName} \
+       "''${gappsWrapperArgs[@]}" \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ ffmpeg ]} \
+       --add-flags "${lib.concatStringsSep " " jvmArgs} net.rptools.maptool.client.LaunchInstructions"
+ 
+     runHook postInstall
