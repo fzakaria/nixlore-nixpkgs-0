@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: 37.0.0 -> 37.0.0p1
-Date: Fri, 16 Oct 2026 06:26:37 +0000
-Message-ID: <574477.merged.1792131997@nixpkgs.nixlore.dev>
-In-Reply-To: <574477@nixpkgs.nixlore.dev>
-References: <574477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isabelle-components.isabelle-linter: bring isabelle-linter in-sync with nixpkgs' isabelle and add tests
+Date: Fri, 16 Oct 2026 06:37:47 +0000
+Message-ID: <574437.c6209663085@nixpkgs.nixlore.dev>
+In-Reply-To: <574437@nixpkgs.nixlore.dev>
+References: <574437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574477
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574437#issuecomment-6209663085
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f9b15801ce031266f0de87a31f9097284514677.
+Thank you for the suggestions/review; they seem sensible to me and I was unaware of `writableTmpDirAsHomeHook`!
