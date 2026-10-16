@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-combined: remove boot-stage1
-Date: Fri, 16 Oct 2026 12:07:09 +0000
-Message-ID: <574756.c6215155805@nixpkgs.nixlore.dev>
-In-Reply-To: <574756@nixpkgs.nixlore.dev>
-References: <574756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numkong: 7.8.4 -> 7.8.5
+Date: Fri, 16 Oct 2026 12:08:14 +0000
+Message-ID: <574766.merged.1792152494@nixpkgs.nixlore.dev>
+In-Reply-To: <574766@nixpkgs.nixlore.dev>
+References: <574766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574756#issuecomment-6215155805
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574766
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me merge for now.  That certainly doesn't prevent later fixing and reverting this.
+Merged into master as 1c8eee32f688a40c6ed0bd9ea8ab1dcd7a87cd4d.
