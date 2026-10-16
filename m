@@ -1,20 +1,20 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "jontxux" <jontxux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesh-llm, skippy-native-runtime: init at 0.80.0
-Date: Fri, 16 Oct 2026 08:45:02 +0000
-Message-ID: <571722.c6211676141@nixpkgs.nixlore.dev>
-In-Reply-To: <571722@nixpkgs.nixlore.dev>
-References: <571722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-full: fix wayland support without a GUI
+Date: Fri, 16 Oct 2026 09:26:16 +0000
+Message-ID: <571887.c6212415679@nixpkgs.nixlore.dev>
+In-Reply-To: <571887@nixpkgs.nixlore.dev>
+References: <571887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571722#issuecomment-6211676141
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571887#issuecomment-6212415679
+X-GitHub-Login: jontxux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a few fixes:
-- mesh-llm-rocm now has rocm-smi on PATH, which mesh-llm needs to detect AMD GPUs.
-- The service gets hostname on its PATH until Mesh-LLM/mesh-llm#2444 is released, and the VM test checks the host name.
-- Added MemoryDenyWriteExecute; GPU inference still works on CUDA (Jetson Orin Nano) and Vulkan. I left out DeviceAllow, since it makes the Jetson silently fall back to the CPU.
+Thanks for the review! I checked this and I think the current split is right:
 
-Apart from mesh-llm-rocm, the packages are unchanged.
+- Vim's `configure` looks up `wayland-client` through pkg-config, and `wayland-client.pc` comes from `wayland`, so `wayland` goes in `buildInputs`.
+- The only build-time tool is `wayland-scanner`, which `src/auto/wayland/Makefile` runs to generate the data-control protocol code. In nixpkgs that binary lives in the separate `wayland-scanner` package, already in `nativeBuildInputs`; `wayland` has no binaries, only the libraries.
+
+The stdenv manual paragraph you quoted seems to predate the `wayland-scanner` split: today it would say `wayland-scanner` rather than `wayland` for `nativeBuildInputs`.
