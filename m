@@ -1,15 +1,15 @@
 From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codexbar: 0.65.0 -> 0.76.0
-Date: Fri, 16 Oct 2026 17:11:43 +0000
-Message-ID: <574583.merged.1792170703@nixpkgs.nixlore.dev>
-In-Reply-To: <574583@nixpkgs.nixlore.dev>
-References: <574583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stakk: 3.0.3 -> 3.0.6
+Date: Fri, 16 Oct 2026 17:12:03 +0000
+Message-ID: <574791.merged.1792170723@nixpkgs.nixlore.dev>
+In-Reply-To: <574791@nixpkgs.nixlore.dev>
+References: <574791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574791
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f115439918689df812dc90b476a33b31aeac8bd2.
+Merged into master as 2e7fd92b0f96e39fe698e660adabec12c7bb9748.
