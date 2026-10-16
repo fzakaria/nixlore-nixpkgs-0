@@ -1,40 +1,61 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "Tyce Herrman" <Tyce.Herrman@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] harper-desktop: 2.11.0 -> 2.13.0
-Date: Fri, 16 Oct 2026 21:18:47 +0000
-Message-ID: <574988.patch.6fed84c1e186@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] harper-desktop: check installed bundle version and signature
+Date: Fri, 16 Oct 2026 21:18:48 +0000
+Message-ID: <574988.patch.d59fcb5dc3cb@nixpkgs.nixlore.dev>
 In-Reply-To: <574988@nixpkgs.nixlore.dev>
 References: <574988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574988/commits/6fed84c1e186f40f8be80e9e8c582c3afed52e05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574988/commits/d59fcb5dc3cbf85d2d6835cb2a204acef95922f0
 X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Automattic/harper/releases/tag/v2.13.0
+Assisted-by: Codex (GPT-6)
 ---
- pkgs/by-name/ha/harper-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ha/harper-desktop/package.nix | 24 ++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
 diff --git a/pkgs/by-name/ha/harper-desktop/package.nix b/pkgs/by-name/ha/harper-desktop/package.nix
-index a8531bc7f3a0..751e8d60146d 100644
+index 751e8d60146d..4be9ff4b332b 100644
 --- a/pkgs/by-name/ha/harper-desktop/package.nix
 +++ b/pkgs/by-name/ha/harper-desktop/package.nix
-@@ -8,14 +8,14 @@
+@@ -4,6 +4,7 @@
+   fetchurl,
+   undmg,
+   nix-update-script,
++  re-plistbuddy,
+ }:
  
  stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "harper-desktop";
--  version = "2.11.0";
-+  version = "2.13.0";
+@@ -37,6 +38,29 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   # stable macOS Accessibility permissions.
+   dontFixup = true;
  
-   __structuredAttrs = true;
-   strictDeps = true;
++  nativeInstallCheckInputs = [ re-plistbuddy ];
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    app="$out/Applications/Harper.app"
++    plist="$app/Contents/Info.plist"
++    bundleVersion=$(PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")
++    if [[ "$bundleVersion" != "$version" ]]; then
++      echo "Expected Harper version $version, found $bundleVersion" >&2
++      exit 1
++    fi
++
++    executable=$(PlistBuddy -c 'Print :CFBundleExecutable' "$plist")
++    test -n "$executable"
++    test -x "$app/Contents/MacOS/$executable"
++
++    # rcodesign verify only supports individual Mach-O files, not app bundles.
++    /usr/bin/codesign --verify --deep --strict --verbose=2 "$app"
++
++    runHook postInstallCheck
++  '';
++
+   passthru.updateScript = nix-update-script { };
  
-   src = fetchurl {
-     url = "https://github.com/Automattic/harper/releases/download/v${finalAttrs.version}/Harper_${finalAttrs.version}_universal.dmg";
--    hash = "sha256-eNrAsEW98pCMx+UoHQA+InSKp/b54FVE0KXf8VHNfok=";
-+    hash = "sha256-Kcg+S403OrPFMnLfwSFSOzOMjg/3OdrA5ABlAYWiBUU=";
-   };
- 
-   sourceRoot = ".";
+   meta = {
