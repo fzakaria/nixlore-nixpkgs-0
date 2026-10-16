@@ -1,51 +1,61 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] d-seams: enable on darwin
-Date: Fri, 16 Oct 2026 04:56:36 +0000
-Message-ID: <574701.patch.1a17eee69d95@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] d-seams: add cage count test
+Date: Fri, 16 Oct 2026 04:56:37 +0000
+Message-ID: <574701.patch.09da22c12470@nixpkgs.nixlore.dev>
 In-Reply-To: <574701@nixpkgs.nixlore.dev>
 References: <574701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574701/commits/1a17eee69d95aa94b222edd1a28981145f53c49a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574701/commits/09da22c12470a1128deac3be18be4bff8a77aaf9
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream's meson.build adds -D_LIBCPP_DISABLE_AVAILABILITY on macOS
-for conda, which ships a newer libc++. Against the system libc++ that
-makes libyodaLib reference std::__hash_memory, which it doesn't
-export, so every test failed to load. Drop the flag.
+Run seams on upstream's GenIce sI and sII unit cells and check the
+textbook cage counts: 2 small cages for sI, 16 small and 8 large
+for sII.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/d-/d-seams/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/d-/d-seams/package.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/by-name/d-/d-seams/package.nix b/pkgs/by-name/d-/d-seams/package.nix
-index 1ff233e5c662..fb62d88736de 100644
+index fb62d88736de..1e7456fb9efe 100644
 --- a/pkgs/by-name/d-/d-seams/package.nix
 +++ b/pkgs/by-name/d-/d-seams/package.nix
-@@ -23,6 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-9tLjz+HrdJN0Ok1ByH/URGDnfFMCxtDec0bsQpb1EC4=";
-   };
+@@ -10,6 +10,7 @@
+   lapack,
+   catch2_3,
+   minimage,
++  runCommand,
+ }:
  
-+  # Upstream disables libc++ availability checks for conda's newer libc++.
-+  # We link the system libc++, so the checks must stay on.
-+  postPatch = ''
-+    substituteInPlace meson.build \
-+      --replace-fail "_args += ['-D_LIBCPP_DISABLE_AVAILABILITY']" ""
-+  '';
+ stdenv.mkDerivation (finalAttrs: {
+@@ -57,6 +58,25 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dwith_minimage=enabled"
+   ];
+ 
++  # A clathrate unit cell has a known number of cages: sI has 2 small (5^12),
++  # sII has 16 small and 8 large (5^12 6^4).
++  passthru.tests.cages =
++    runCommand "d-seams-test-cages" { nativeBuildInputs = [ finalAttrs.finalPackage ]; }
++      ''
++        traj=${finalAttrs.src}/input/traj
 +
-   doCheck = true;
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -55,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
++        check() {
++          echo "$1"
++          [[ "$1" == *"cages $2 "* ]] || { echo "expected $2 cages"; exit 1; }
++        }
++
++        check "$(seams cages $traj/genice_sI.lammpstrj --graph cutoff --signature 512)" 2
++        check "$(seams cages $traj/genice_sII.lammpstrj --graph cutoff --signature 512)" 16
++        check "$(seams cages $traj/genice_sII.lammpstrj --graph cutoff --signature 51264)" 8
++
++        touch $out
++      '';
++
+   meta = {
+     description = "Deferred Structural Elucidation Analysis for Molecular Simulations";
      homepage = "https://dseams.info";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ iedame ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     mainProgram = "seams";
-   };
- })
