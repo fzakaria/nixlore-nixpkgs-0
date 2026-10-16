@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osmium: 0.0.42-alpha -> 0.1.2
-Date: Fri, 16 Oct 2026 14:51:31 +0000
-Message-ID: <574865.patch.413cc5cc0e64@nixpkgs.nixlore.dev>
-In-Reply-To: <574865@nixpkgs.nixlore.dev>
-References: <574865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackit-cli: 0.74.0 -> 0.75.0
+Date: Fri, 16 Oct 2026 14:52:03 +0000
+Message-ID: <574840.c6218139181@nixpkgs.nixlore.dev>
+In-Reply-To: <574840@nixpkgs.nixlore.dev>
+References: <574840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574865/commits/413cc5cc0e64443ede330baf4ef2c58d2d2cc08c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574840#issuecomment-6218139181
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osmium/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@DerRockWolf wants to merge this PR.
 
-diff --git a/pkgs/by-name/os/osmium/package.nix b/pkgs/by-name/os/osmium/package.nix
-index 1ce500cd6955..d4e3da6b2efe 100644
---- a/pkgs/by-name/os/osmium/package.nix
-+++ b/pkgs/by-name/os/osmium/package.nix
-@@ -32,11 +32,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "osmium";
--  version = "0.0.42-alpha";
-+  version = "0.1.2";
- 
-   src = fetchurl {
-     url = "https://updater.osmium.chat/Osmium-${finalAttrs.version}-x64.tar.gz";
--    hash = "sha256-AI9hrCHa0gfI/m7zGUzAagyypgfKSgm2cVnn9LH1I0g=";
-+    hash = "sha256-SKuC7pCK2g400h++22upl+Z1Ux4qVEoPk5XxcSmuDoA=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: DerRockWolf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: DerRockWolf is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
