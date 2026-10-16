@@ -1,15 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] composefs: fix check with restricted listxattr
-Date: Fri, 16 Oct 2026 12:16:20 +0000
-Message-ID: <573977.c6215305100@nixpkgs.nixlore.dev>
-In-Reply-To: <573977@nixpkgs.nixlore.dev>
-References: <573977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.manim: 0.21.0 -> 0.22.0
+Date: Fri, 16 Oct 2026 12:23:27 +0000
+Message-ID: <574051.merged.1792153407@nixpkgs.nixlore.dev>
+In-Reply-To: <574051@nixpkgs.nixlore.dev>
+References: <574051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573977#issuecomment-6215305100
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574051
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed, although it is quite annoying that I can't actually test this issue locally :|
+Merged into master as e90de68efedbc3a632a0e555b944405fd520c617.
