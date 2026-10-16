@@ -1,36 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure-lsp: 2026.07.06-14.34.19 -> 2026.10.15-11.42.38
-Date: Fri, 16 Oct 2026 05:50:20 +0000
-Message-ID: <574714.patch.49636df95b2c@nixpkgs.nixlore.dev>
-In-Reply-To: <574714@nixpkgs.nixlore.dev>
-References: <574714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] base91: 0.3.2 -> 0.3.3
+Date: Fri, 16 Oct 2026 05:51:12 +0000
+Message-ID: <574715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574714/commits/49636df95b2ce94566c24e424c79d0cbdcbd5d7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574715
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clojure-lsp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/douzebis/base91/blob/v0.3.3/CHANGELOG.md
 
-diff --git a/pkgs/by-name/cl/clojure-lsp/package.nix b/pkgs/by-name/cl/clojure-lsp/package.nix
-index e3ba66964d9f..15ba9746e48c 100644
---- a/pkgs/by-name/cl/clojure-lsp/package.nix
-+++ b/pkgs/by-name/cl/clojure-lsp/package.nix
-@@ -9,11 +9,11 @@
- 
- buildGraalvmNativeImage (finalAttrs: {
-   pname = "clojure-lsp";
--  version = "2026.07.06-14.34.19";
-+  version = "2026.10.15-11.42.38";
- 
-   src = fetchurl {
-     url = "https://github.com/clojure-lsp/clojure-lsp/releases/download/${finalAttrs.version}/clojure-lsp-standalone.jar";
--    hash = "sha256-GU92OeKzKm42Qy+6fMSpsSj0WInSrQVyVVFSPxZNaEY=";
-+    hash = "sha256-ttTVSxtTvq93G3kfjZ+M/qa7YTrg3zNwiebXOHGOF5s=";
-   };
- 
-   strictDeps = true;
+No change to the command: same options, same output.  0.3.3 adds the
+SIMD variant to the Python bindings (`python3Packages.pybase91`, #504526)
+and rebuilds the C library on the Rust code (`libbase91`, #504524); both
+take this package's `src` and `cargoDeps`.
+
+Packaging: the arguments only used by `passthru` are grouped under a
+comment, and `__structuredAttrs` moves next to `pname` and `version`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - (No package depends on `base91` in master: built it directly; the
+    check phase runs its tests, `versionCheckHook` passes.)
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+## AI disclosure
+
+This update was prepared with Claude Code (Claude Opus 5.5): the packaging
+changes, the commit message and this description were drafted with it and
+reviewed by me, the maintainer, who is responsible for them.  The commit
+carries an `Assisted-by:` trailer.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574715
+base-commit: 2c80e51f12a6f540416e5d1e1bff85be89a5e603
