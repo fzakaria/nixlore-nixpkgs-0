@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luarocks: use Lua 5.5 by default
+Subject: Re: [PATCH 0/2] writers.writeLua: use Lua 5.5
 Date: Fri, 16 Oct 2026 00:25:54 +0000
-Message-ID: <574651.r5541524196@nixpkgs.nixlore.dev>
-In-Reply-To: <574651@nixpkgs.nixlore.dev>
-References: <574651@nixpkgs.nixlore.dev>
+Message-ID: <574652.r5541524186@nixpkgs.nixlore.dev>
+In-Reply-To: <574652@nixpkgs.nixlore.dev>
+References: <574652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574651#pullrequestreview-5541524196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574652#pullrequestreview-5541524186
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
