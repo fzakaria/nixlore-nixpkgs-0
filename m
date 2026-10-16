@@ -1,15 +1,16 @@
-From: "NONPLAYT" <NONPLAYT@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] divinemc: init at 26.2
-Date: Thu, 15 Oct 2026 00:32:12 +0000
-Message-ID: <543912.closed.1792024332@nixpkgs.nixlore.dev>
-In-Reply-To: <543912@nixpkgs.nixlore.dev>
-References: <543912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wfview: fix build on Qt 6.11.1
+Date: Fri, 16 Oct 2026 10:55:21 +0000
+Message-ID: <543974.c6213949980@nixpkgs.nixlore.dev>
+In-Reply-To: <543974@nixpkgs.nixlore.dev>
+References: <543974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543912
-X-GitHub-Login: NONPLAYT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543974#issuecomment-6213949980
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #574798
