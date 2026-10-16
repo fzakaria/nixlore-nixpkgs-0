@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z3: 5.1.0 -> 5.3.1
-Date: Fri, 16 Oct 2026 06:47:05 +0000
-Message-ID: <574726.c6209796284@nixpkgs.nixlore.dev>
-In-Reply-To: <574726@nixpkgs.nixlore.dev>
-References: <574726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmatrix: 0.3.3 -> 0.4.0
+Date: Fri, 16 Oct 2026 06:48:10 +0000
+Message-ID: <574728.r5544003401@nixpkgs.nixlore.dev>
+In-Reply-To: <574728@nixpkgs.nixlore.dev>
+References: <574728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574726#issuecomment-6209796284
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574728#pullrequestreview-5544003401
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drafting because fstar still needs the old build system...
+Approved.
+
+Reviewed-by: yaaaarn <yaaaarn@users.noreply.github.com>
