@@ -1,17 +1,19 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "boborbt" <boborbt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _7zip-zstd: inherit _7zz setupHook
-Date: Thu, 15 Oct 2026 23:41:33 +0000
-Message-ID: <574502.r5541229431@nixpkgs.nixlore.dev>
-In-Reply-To: <574502@nixpkgs.nixlore.dev>
-References: <574502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vorssaint: init at 3.4.1
+Date: Fri, 16 Oct 2026 00:28:59 +0000
+Message-ID: <574546.c6205206562@nixpkgs.nixlore.dev>
+In-Reply-To: <574546@nixpkgs.nixlore.dev>
+References: <574546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574502#pullrequestreview-5541229431
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574546#issuecomment-6205206562
+X-GitHub-Login: boborbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you for the clarification @GraysonTinker, I previously did not actually understand what was required and I assumed you were referring to the failing CI tests. 
 
-Reviewed-by: ccicnce113424 <ccicnce113424@users.noreply.github.com>
+If I understand correctly I was missing the Assisted-by trailer on my original commit. I added that and force pushed it. 
+
+I hope this fixes the problem. Thank you again for your support.
