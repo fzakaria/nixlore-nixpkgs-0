@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] element-{desktop,web-unwrapped}: 1.12.29 -> 1.12.30
-Date: Fri, 16 Oct 2026 18:49:33 +0000
-Message-ID: <573166.merged.1792176573@nixpkgs.nixlore.dev>
-In-Reply-To: <573166@nixpkgs.nixlore.dev>
-References: <573166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: use makeBinaryWrapper
+Date: Fri, 16 Oct 2026 20:34:27 +0000
+Message-ID: <573247.c6224187933@nixpkgs.nixlore.dev>
+In-Reply-To: <573247@nixpkgs.nixlore.dev>
+References: <573247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573166
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573247#issuecomment-6224187933
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 06889e34c1c7f6c74ed1126100919007f8dd86ac.
+This should get a backport for the security issues it fixes.
