@@ -1,37 +1,60 @@
 From: "Arnaud TANGUY" <arn.tanguy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add arntanguy
-Date: Fri, 16 Oct 2026 14:58:47 +0000
-Message-ID: <574867.patch.4d08c9c958fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mpark-variant: init at 1.4.0
+Date: Fri, 16 Oct 2026 14:58:48 +0000
+Message-ID: <574867.patch.2629e4f4c6de@nixpkgs.nixlore.dev>
 In-Reply-To: <574867@nixpkgs.nixlore.dev>
 References: <574867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574867/commits/4d08c9c958fc385fa90a7fc09cd21648bdfa28d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574867/commits/2629e4f4c6de61417e3d4e081038c5ff04aa5893
 X-GitHub-Login: arntanguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/mp/mpark-variant/package.nix | 35 +++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/mp/mpark-variant/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 514b833f5708..213d7594f4c4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2498,6 +2498,14 @@
-     githubId = 37151054;
-     name = "Arnout Kroeze";
-   };
-+  arntanguy = {
-+    email = "arn.tanguy@gmail.com";
-+    matrix = "@arntanguy:matrix.org";
-+    github = "arntanguy";
-+    githubId = 67139;
-+    name = "Arnaud Tanguy";
-+    keys = [ { fingerprint = "64DF 9BCB F1C4 E405 20C8  F7C2 2B28 88B3 0874 2120"; } ];
+diff --git a/pkgs/by-name/mp/mpark-variant/package.nix b/pkgs/by-name/mp/mpark-variant/package.nix
+new file mode 100644
+index 000000000000..67966f984c40
+--- /dev/null
++++ b/pkgs/by-name/mp/mpark-variant/package.nix
+@@ -0,0 +1,35 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  cmake,
++}:
++
++stdenv.mkDerivation {
++  pname = "mpark-variant";
++  version = "v1.4.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "mpark";
++    repo = "variant";
++    tag = "v1.4.0";
++    hash = "sha256-RAIJTLFtvQFFyTapIwCHWT3IlyXMe8cEWdjRfHFp6D8=";
 +  };
-   arobyn = {
-     email = "shados@shados.net";
-     github = "Shados";
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "C++17 `std::variant` for C++11/14/17";
++    homepage = "https://github.com/mpark/variant";
++    license = licenses.bsl11;
++    platforms = platforms.all;
++    maintainers = with lib.maintainers; [ arntanguy ];
++  };
++}
