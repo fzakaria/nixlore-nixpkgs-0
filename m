@@ -1,49 +1,58 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xpra: 6.5.4 -> 6.5.5
-Date: Fri, 16 Oct 2026 05:47:45 +0000
-Message-ID: <574712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xpra: 6.5.4 -> 6.5.5
+Date: Fri, 16 Oct 2026 05:47:46 +0000
+Message-ID: <574712.patch.4ecea581a8dc@nixpkgs.nixlore.dev>
+In-Reply-To: <574712@nixpkgs.nixlore.dev>
+References: <574712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574712/commits/4ecea581a8dc3bf0c9aa889c413eccbb2bc20e3f
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump, fix finalAttrs, and drop maintenance.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574712
-base-commit: 714f0f14e95f6e8243453a9f26d20489a8c33fc5
+ pkgs/by-name/xp/xpra/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/xp/xpra/package.nix b/pkgs/by-name/xp/xpra/package.nix
+index 70c6c5986b38..df55a20e8d31 100644
+--- a/pkgs/by-name/xp/xpra/package.nix
++++ b/pkgs/by-name/xp/xpra/package.nix
+@@ -102,16 +102,16 @@ let
+     stdenv = if withNvenc then cudaPackages.backendStdenv else stdenv;
+   };
+ in
+-effectiveBuildPythonApplication rec {
++effectiveBuildPythonApplication (finalAttrs: {
+   pname = "xpra";
+-  version = "6.5.4";
++  version = "6.5.5";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "Xpra-org";
+     repo = "xpra";
+-    tag = "v${version}";
+-    hash = "sha256-TXqnheJjq3WZZffbEPjS5/u/02OlJkDJ9IqyCabYr1E=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/QtrpTcVPCUzcPPTR5YXD9jhcZ2Qg6XZ1K3RGQ2XmVo=";
+   };
+ 
+   patches = [
+@@ -296,7 +296,7 @@ effectiveBuildPythonApplication rec {
+   meta = {
+     homepage = "https://github.com/Xpra-org/xpra";
+     description = "Persistent remote applications for X";
+-    changelog = "https://github.com/Xpra-org/xpra/releases/tag/v${version}";
++    changelog = "https://github.com/Xpra-org/xpra/releases/tag/v${finalAttrs.version}";
+     platforms = lib.platforms.linux;
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [
+@@ -304,4 +304,4 @@ effectiveBuildPythonApplication rec {
+       mvnetbiz
+     ];
+   };
+-}
++})
