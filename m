@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresqlPackages.ogr_fdw: init at 1.1.9
-Date: Fri, 16 Oct 2026 07:57:46 +0000
-Message-ID: <568163.rc4292194208@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 08:06:53 +0000
+Message-ID: <568163.rc4292273781@nixpkgs.nixlore.dev>
 In-Reply-To: <568163.rc4291694696@nixpkgs.nixlore.dev>
 References: <568163@nixpkgs.nixlore.dev> <568163.rc4291694696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568163#discussion_r4292194208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568163#discussion_r4292273781
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > ++install-exe: all $(DESTDIR)$(bindir)
 > + 	$(INSTALL_PROGRAM) ogr_fdw_info$(X) '$(DESTDIR)$(bindir)'
 
-Granted, i did not test this, but my assumption is that `INSTALL_PROGRAM` will just create the missing directory in that case. But maybe I'm entirely mistaken.
+Maybe the `installdirs` rule is the more important one, though, just a few lines down from my example:
 
-This syntax is used, for example, here:
+https://github.com/postgres/postgres/blob/eb7cc1d09e742d369540016455d0f55c619106f2/src/bin/psql/Makefile#L71-L72
 
-https://github.com/postgres/postgres/blob/eb7cc1d09e742d369540016455d0f55c619106f2/src/bin/psql/Makefile#L68
+(anyway, this PR is fine for me, that's why I approved it)
