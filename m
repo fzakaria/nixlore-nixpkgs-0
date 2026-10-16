@@ -1,40 +1,69 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "Tyce Herrman" <Tyce.Herrman@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] whatcable: 1.2.1 -> 1.5.0
-Date: Fri, 16 Oct 2026 22:32:55 +0000
-Message-ID: <575017.patch.4a124e82e280@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] whatcable: check installed app and bundled CLI
+Date: Fri, 16 Oct 2026 22:32:56 +0000
+Message-ID: <575017.patch.2319dd89405d@nixpkgs.nixlore.dev>
 In-Reply-To: <575017@nixpkgs.nixlore.dev>
 References: <575017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575017/commits/4a124e82e280fcf20f78379c176ab9550ab6ee8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575017/commits/2319dd89405d68daef32659f4e73029293acd46f
 X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/darrylmorley/whatcable/releases/tag/v1.5.0
+Assisted-by: Codex (GPT-6)
 ---
- pkgs/by-name/wh/whatcable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wh/whatcable/package.nix | 33 ++++++++++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/wh/whatcable/package.nix b/pkgs/by-name/wh/whatcable/package.nix
-index b8726c783c0e..ec74171916b2 100644
+index ec74171916b2..a9bf77ee8295 100644
 --- a/pkgs/by-name/wh/whatcable/package.nix
 +++ b/pkgs/by-name/wh/whatcable/package.nix
-@@ -10,14 +10,14 @@
+@@ -35,13 +35,44 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "whatcable";
--  version = "1.2.1";
-+  version = "1.5.0";
+-  nativeInstallCheckInputs = [ versionCheckHook ];
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    re-plistbuddy
++  ];
+   versionCheckProgram = writeShellScript "whatcable-version-check" ''
+     ${lib.getExe' re-plistbuddy "PlistBuddy"} -c "Print :CFBundleShortVersionString" "$1"
+   '';
+   versionCheckProgramArg = [ "${placeholder "out"}/Applications/WhatCable.app/Contents/Info.plist" ];
+   doInstallCheck = true;
  
-   strictDeps = true;
-   __structuredAttrs = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    app="$out/Applications/WhatCable.app"
++    executable=$(PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
++    test -n "$executable"
++    test -x "$app/Contents/MacOS/$executable"
++    test -x "$app/Contents/Helpers/whatcable"
++    test -L "$out/bin/whatcable"
++    test "$(readlink "$out/bin/whatcable")" = "$app/Contents/Helpers/whatcable"
++
++    # Execute a disposable copy outside the app bundle so macOS does not add
++    # protected com.apple.macl metadata to the output. Keep the plist and Swift
++    # resource bundles next to it: the CLI uses them for its version and help.
++    mkdir cli-test
++    cp "$out/bin/whatcable" cli-test/whatcable
++    cp "$app/Contents/Info.plist" cli-test/
++    cp -R "$app/Contents/Resources/"*.bundle cli-test/
++
++    # These modes exit before hardware probing or launching the GUI.
++    cliVersion=$(cli-test/whatcable --version)
++    test "$cliVersion" = "$version"
++    cli-test/whatcable --help > help.txt
++    grep -F 'Usage: whatcable [options]' help.txt
++
++    runHook postInstallCheck
++  '';
++
+   passthru.updateScript = nix-update-script { };
  
-   src = fetchzip {
-     url = "https://github.com/darrylmorley/whatcable/releases/download/v${finalAttrs.version}/WhatCable.zip";
--    hash = "sha256-znu0y7rj7HYxTs3Kr9hR44461NoROMKGX0KHsaNfAes=";
-+    hash = "sha256-iiUeQSYFOwJYv3LtVygBTkA/00r4r72XlpypScMCpLM=";
-   };
- 
-   dontPatch = true;
+   meta = {
