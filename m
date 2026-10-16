@@ -1,47 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.alibabacloud-rds20140815: 16.0.0 -> 16.0.1
-Date: Fri, 16 Oct 2026 19:44:49 +0000
-Message-ID: <574956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.alibabacloud-rds20140815: 16.0.0 -> 16.0.1
+Date: Fri, 16 Oct 2026 19:44:50 +0000
+Message-ID: <574956.patch.2d7d2d99706c@nixpkgs.nixlore.dev>
+In-Reply-To: <574956@nixpkgs.nixlore.dev>
+References: <574956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574956/commits/2d7d2d99706c5580be7ec08bb15e6ccd51c02ee0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574956
-base-commit: 34915c94283ceb7ae7de97e0c944af133640c830
+ .../python-modules/alibabacloud-rds20140815/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/alibabacloud-rds20140815/default.nix b/pkgs/development/python-modules/alibabacloud-rds20140815/default.nix
+index 8d2091dcd6cc..054bf7a13f65 100644
+--- a/pkgs/development/python-modules/alibabacloud-rds20140815/default.nix
++++ b/pkgs/development/python-modules/alibabacloud-rds20140815/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "alibabacloud-rds20140815";
+-  version = "16.0.0";
++  version = "16.0.1";
+   pyproject = true;
+ 
+   __structuredAttrs = true;
+@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchPypi {
+     pname = "alibabacloud_rds20140815";
+     inherit (finalAttrs) version;
+-    hash = "sha256-thTj0+SQmDmUBdIzJ8Ny0//HYsB0xJBtaCRjAzY254Q=";
++    hash = "sha256-0r5389UCmIaRueYGBMM6a23wAVgRd5R6Wk77rvvv8H8=";
+   };
+ 
+   build-system = [ setuptools ];
