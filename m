@@ -1,50 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: 0.12.2 -> 0.12.3
-Date: Fri, 16 Oct 2026 12:49:43 +0000
-Message-ID: <574834.patch.84fb05a78dd4@nixpkgs.nixlore.dev>
-In-Reply-To: <574834@nixpkgs.nixlore.dev>
-References: <574834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-core-utils: 7.4.0 -> 7.5.1
+Date: Fri, 16 Oct 2026 12:50:36 +0000
+Message-ID: <574795.c6215877766@nixpkgs.nixlore.dev>
+In-Reply-To: <574795@nixpkgs.nixlore.dev>
+References: <574795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574834/commits/84fb05a78dd49c77eedf520619c2d79f00216b6a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574795#issuecomment-6215877766
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/open-webui/open-webui/compare/v0.12.2...v0.12.3
+## `nixpkgs-review` result
 
-Changelog: https://github.com/open-webui/open-webui/blob/v0.12.3/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574795`
+Commit: `0c2e30fbb32e002273e6b21f0c07936f97b98eeb`
+
 ---
- pkgs/by-name/op/open-webui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index 46a1e0dff7aa..6125df0212d0 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -8,13 +8,13 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.12.2";
-+  version = "0.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     tag = "v${version}";
--    hash = "sha256-e7A2wcOoRQAKKZiXr/mGcgicjWHlkUuhkvsGw70CuIo=";
-+    hash = "sha256-UQhaXOJhgP8icVLX0Uctloq6mSMzy7pQhcIZTV162vk=";
-   };
- 
-   # we need datasets_3 for SpeechT5 embeddings
-@@ -35,7 +35,7 @@ let
-       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
-     };
- 
--    npmDepsHash = "sha256-4rZUxkp/VMc3sp5fittjs5BxdJ4qGTqfVjeABxuHrgw=";
-+    npmDepsHash = "sha256-AhZ6y7BExh7+CpCEo0gDeeu0eJ78SXzYG7HkqkCb0+s=";
- 
-     npmFlags = [ "--force" ];
- 
+  ✅ 1 package built:
+
+- node-core-utils
