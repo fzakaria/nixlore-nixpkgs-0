@@ -1,13 +1,13 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresqlPackages.ogr_fdw: init at 1.1.9
-Date: Fri, 16 Oct 2026 07:43:34 +0000
-Message-ID: <568163.rc4292082546@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 07:57:46 +0000
+Message-ID: <568163.rc4292194208@nixpkgs.nixlore.dev>
 In-Reply-To: <568163.rc4291694696@nixpkgs.nixlore.dev>
 References: <568163@nixpkgs.nixlore.dev> <568163.rc4291694696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568163#discussion_r4292082546
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568163#discussion_r4292194208
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > ++install-exe: all $(DESTDIR)$(bindir)
 > + 	$(INSTALL_PROGRAM) ogr_fdw_info$(X) '$(DESTDIR)$(bindir)'
 
-Do you have an example for me to study? For some reason this dir didn't exist and I had to create it. Maybe those projects creates it elsewhere?
+Granted, i did not test this, but my assumption is that `INSTALL_PROGRAM` will just create the missing directory in that case. But maybe I'm entirely mistaken.
 
-Also, on other distro, this resolves to /var/lib/postgresl/bin or something like that, which already exists.
+This syntax is used, for example, here:
+
+https://github.com/postgres/postgres/blob/eb7cc1d09e742d369540016455d0f55c619106f2/src/bin/psql/Makefile#L68
