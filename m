@@ -1,30 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] harper-desktop: check installed bundle version and executable
-Date: Fri, 16 Oct 2026 21:34:03 +0000
-Message-ID: <574988.c6225130002@nixpkgs.nixlore.dev>
-In-Reply-To: <574988@nixpkgs.nixlore.dev>
-References: <574988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.wandb: 0.30.0 -> 0.31.0
+Date: Fri, 16 Oct 2026 21:34:07 +0000
+Message-ID: <574994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574988#issuecomment-6225130002
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574994
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+## Things done
 
-Command: `nixpkgs-review pr 574988`
-Commit: [`953e224444831fdb5c51e73c76082f6f1ead98e9`](https://github.com/NixOS/nixpkgs/commit/953e224444831fdb5c51e73c76082f6f1ead98e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/953e224444831fdb5c51e73c76082f6f1ead98e9..pull/574988/head))
-Merge: [`f262773a90ceadd8c16a9b4c8aa864f49edc8249`](https://github.com/NixOS/nixpkgs/commit/f262773a90ceadd8c16a9b4c8aa864f49edc8249)
+Diff: https://github.com/wandb/wandb/compare/v0.30.0...v0.31.0
+Changelog: https://github.com/wandb/wandb/blob/v0.31.0/CHANGELOG.md
 
-Triggered by @TyceHerrman (22066434)
-Logs: https://github.com/TyceHerrman/nixpkgs-review-gha/actions/runs/38969479074/attempts/1
+Assisted-by: Claude Code (claude-opus-5-5)
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
-:x: 1 package failed to build:
-
-- harper-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/574994
+base-commit: e732dc930907c40468cbf2be30f39caa64a546f3
