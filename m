@@ -1,38 +1,24 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox: disable nixpkgs-update for wrapper
-Date: Fri, 16 Oct 2026 03:16:36 +0000
-Message-ID: <574687.patch.5f6c687f539c@nixpkgs.nixlore.dev>
-In-Reply-To: <574687@nixpkgs.nixlore.dev>
-References: <574687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python314Packages.mcdreforged: 2.15.7 -> 2.16.0
+Date: Fri, 16 Oct 2026 03:21:54 +0000
+Message-ID: <574688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574687/commits/5f6c687f539c7c13fad1ea438a6bc7c4d86685ac
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574688
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bumps are done on -unwrapped.
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #574315.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 531a99487c85..96688f3d6c90 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -1,3 +1,4 @@
-+# nixpkgs-update: no auto update
- {
-   stdenv,
-   lib,
-@@ -228,6 +229,9 @@ let
-       strictDeps = true;
-       inherit pname version;
- 
-+      # Keep update tools from treating the wrapper as the source package.
-+      pos = __curPos;
-+
-       desktopItem = makeDesktopItem (
-         {
-           name = launcherName;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574688
+base-commit: 51c53e812c722c48c778ea3c610b2ebfda66c7f5
