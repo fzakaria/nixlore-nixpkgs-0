@@ -1,89 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/37] python3Packages.wikipedia-api: 0.9.0 -> 0.16.0
-Date: Fri, 16 Oct 2026 21:02:03 +0000
-Message-ID: <574983.patch.c0f9f8d7c1dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/37] home-assistant-custom-components.llm_intents: 1.10.2 -> 1.10.3
+Date: Fri, 16 Oct 2026 21:02:04 +0000
+Message-ID: <574983.patch.a8cac929e3c4@nixpkgs.nixlore.dev>
 In-Reply-To: <574983@nixpkgs.nixlore.dev>
 References: <574983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/c0f9f8d7c1dc3db9685414afc8de0ecdae825130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574983/commits/a8cac929e3c48d45d311ab7eb5a1f6fbf90e56f6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/martin-majlis/Wikipedia-API/compare/v0.9.0...v0.16.0
+Diff: https://github.com/skye-harris/llm_intents/compare/1.10.2...1.10.3
 
-Changelog: https://github.com/martin-majlis/Wikipedia-API/blob/v0.16.0/CHANGES.rst
+Changelog: https://github.com/skye-harris/llm_intents/releases/tag/1.10.3
 ---
- .../python-modules/wikipedia-api/default.nix  | 41 +++++++++++++++----
- 1 file changed, 34 insertions(+), 7 deletions(-)
+ .../custom-components/llm_intents/package.nix               | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wikipedia-api/default.nix b/pkgs/development/python-modules/wikipedia-api/default.nix
-index bd3ec4f13d50..529a108ba776 100644
---- a/pkgs/development/python-modules/wikipedia-api/default.nix
-+++ b/pkgs/development/python-modules/wikipedia-api/default.nix
-@@ -1,29 +1,56 @@
- {
-   lib,
-   buildPythonPackage,
-+  click,
+diff --git a/pkgs/servers/home-assistant/custom-components/llm_intents/package.nix b/pkgs/servers/home-assistant/custom-components/llm_intents/package.nix
+index 73596813c4eb..f5f8636010aa 100644
+--- a/pkgs/servers/home-assistant/custom-components/llm_intents/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/llm_intents/package.nix
+@@ -3,6 +3,7 @@
+   buildHomeAssistantComponent,
    fetchFromGitHub,
-+  hatchling,
-+  httpx,
-+  pytest-asyncio,
-+  pytest-recording,
-   pytestCheckHook,
--  requests,
--  setuptools,
-+  respx,
-+  tenacity,
- }:
- 
- buildPythonPackage rec {
-   pname = "wikipedia-api";
--  version = "0.9.0";
-+  version = "0.16.0";
-   pyproject = true;
+   sympy,
++  wikipedia-api,
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytest-freezer,
+@@ -13,17 +14,18 @@
+ buildHomeAssistantComponent (finalAttrs: {
+   owner = "skye-harris";
+   domain = "llm_intents";
+-  version = "1.10.2";
++  version = "1.10.3";
  
    src = fetchFromGitHub {
-     owner = "martin-majlis";
-     repo = "Wikipedia-API";
-     tag = "v${version}";
--    hash = "sha256-kIZnKb0dzvXBgK1UNoG0gVIy5BvHnOjZbRo+xsLeQ/g=";
-+    hash = "sha256-UpRC/Itt//lFhXXtxAlzpqKwj54TZ8MSNm6pYnpyzzU=";
+     inherit (finalAttrs) owner;
+     repo = "llm_intents";
+     tag = finalAttrs.version;
+-    hash = "sha256-R92E4/89EapxlxQdlKbvuHg9CcVgvNXGpcDr7tvr46E=";
++    hash = "sha256-6YwANxkYHX8KqT3Snioq/YzL7ftdL8NGUGNygrYgrbQ=";
    };
  
--  build-system = [ setuptools ];
-+  build-system = [ hatchling ];
+   dependencies = [
+     sympy
++    wikipedia-api
+   ];
  
--  dependencies = [ requests ];
-+  preConfigure = ''
-+    make process-readme
-+  '';
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonRelaxDeps = true;
-+
-+  dependencies = [
-+    click
-+    httpx
-+    tenacity
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytest-recording
-+    pytestCheckHook
-+    respx
-+  ];
-+
-+  disabledTests = [
-+    # wikipediaapi.exceptions.wiki_connection_error.WikiConnectionError: https://en.wikipedia.org/w/api.php
-+    "test_search_with_enum_parameters"
-+    "test_search_with_mixed_parameters"
-+    "test_search_with_string_parameters"
-+  ];
- 
-   pythonImportsCheck = [ "wikipediaapi" ];
- 
+   nativeCheckInputs = [
