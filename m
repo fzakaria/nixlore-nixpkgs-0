@@ -1,68 +1,51 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] d-seams: 2.10.0 -> 2.11.0
-Date: Fri, 16 Oct 2026 04:56:35 +0000
-Message-ID: <574701.patch.17324120efb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] d-seams: enable on darwin
+Date: Fri, 16 Oct 2026 04:56:36 +0000
+Message-ID: <574701.patch.1a17eee69d95@nixpkgs.nixlore.dev>
 In-Reply-To: <574701@nixpkgs.nixlore.dev>
 References: <574701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574701/commits/17324120efb5ee14f3b1cbde6210838fad25d53b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574701/commits/1a17eee69d95aa94b222edd1a28981145f53c49a
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.11.0 adds the linkcell and minimage Meson subprojects. minimage
-gives the minimum image in tilted cells, without it the triclinic
-distance tests fail, so use the new minimage package. linkcell is
-only a faster neighbour search; keep it disabled for now.
-
-Changelog: https://github.com/d-SEAMS/seams-core/releases/tag/v2.11.0
+Upstream's meson.build adds -D_LIBCPP_DISABLE_AVAILABILITY on macOS
+for conda, which ships a newer libc++. Against the system libc++ that
+makes libyodaLib reference std::__hash_memory, which it doesn't
+export, so every test failed to load. Drop the flag.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/d-/d-seams/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/d-/d-seams/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/d-/d-seams/package.nix b/pkgs/by-name/d-/d-seams/package.nix
-index 7144673c5862..1ff233e5c662 100644
+index 1ff233e5c662..fb62d88736de 100644
 --- a/pkgs/by-name/d-/d-seams/package.nix
 +++ b/pkgs/by-name/d-/d-seams/package.nix
-@@ -9,17 +9,18 @@
-   blas,
-   lapack,
-   catch2_3,
-+  minimage,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "d-seams";
--  version = "2.10.0";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "d-SEAMS";
-     repo = "seams-core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gtDD0Nc3pC+7eLtH8h+c7j1E9OSGwUWip+Nu0LTOEmw=";
-+    hash = "sha256-9tLjz+HrdJN0Ok1ByH/URGDnfFMCxtDec0bsQpb1EC4=";
+@@ -23,6 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-9tLjz+HrdJN0Ok1ByH/URGDnfFMCxtDec0bsQpb1EC4=";
    };
  
++  # Upstream disables libc++ availability checks for conda's newer libc++.
++  # We link the system libc++, so the checks must stay on.
++  postPatch = ''
++    substituteInPlace meson.build \
++      --replace-fail "_args += ['-D_LIBCPP_DISABLE_AVAILABILITY']" ""
++  '';
++
    doCheck = true;
-@@ -37,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     blas
-     lapack
-     catch2_3
-+    minimage
-   ];
- 
-   mesonFlags = [
-@@ -44,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dwith_ira=disabled"
-     "-Dwith_sphericart=disabled"
-     "-Dwith_nauty=disabled"
-+    "-Dwith_linkcell=disabled"
-+    "-Dwith_minimage=enabled"
-   ];
- 
-   meta = {
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -55,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://dseams.info";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ iedame ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     mainProgram = "seams";
+   };
+ })
