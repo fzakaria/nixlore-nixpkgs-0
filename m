@@ -1,19 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rssguard: 4.8.6 -> 5.2.5, modernize, add Darwin support
-Date: Fri, 16 Oct 2026 12:26:22 +0000
-Message-ID: <574680.c6215470506@nixpkgs.nixlore.dev>
-In-Reply-To: <574680@nixpkgs.nixlore.dev>
-References: <574680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.30.0 -> 2.31.0
+Date: Fri, 16 Oct 2026 12:27:16 +0000
+Message-ID: <574813.merged.1792153636@nixpkgs.nixlore.dev>
+In-Reply-To: <574813@nixpkgs.nixlore.dev>
+References: <574813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574680#issuecomment-6215470506
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574813
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keenanweaver 
-
-> It helped me add Darwin support (untested)
-
-so that’s not tested at all? What gives you confidence to add that change if not? If it is tested could you update the description?
+Merged into master as 58dd3fc571a924182770a165118e8d627244722b.
