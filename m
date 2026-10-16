@@ -1,26 +1,23 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] versatiles: 5.1.0 -> 5.4.0
+Subject: [PATCH 0/1] netbird: 0.81.1 -> 0.81.2
 Date: Fri, 16 Oct 2026 13:33:42 +0000
-Message-ID: <574844@nixpkgs.nixlore.dev>
+Message-ID: <574845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574844
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574845
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/versatiles-org/versatiles-rs/releases/tag/v5.2.0
-- https://github.com/versatiles-org/versatiles-rs/releases/tag/v5.3.0
-- https://github.com/versatiles-org/versatiles-rs/releases/tag/v5.4.0
+Changelog: https://github.com/netbirdio/netbird/releases/tag/v0.81.2
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -48,5 +45,5 @@ Changelogs:
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574844
-base-commit: db34bed52bb1bd3537664e962dfa7c916af167be
+GitHub: https://github.com/NixOS/nixpkgs/pull/574845
+base-commit: 307cf886cd7ca5668d015380a6fdd0c5c1f9f610
