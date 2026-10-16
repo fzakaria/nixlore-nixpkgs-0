@@ -1,43 +1,53 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luarocks-packages-updater: make Lua 5.5 available
-Date: Fri, 16 Oct 2026 00:24:56 +0000
-Message-ID: <574650.patch.ea22db5e3890@nixpkgs.nixlore.dev>
-In-Reply-To: <574650@nixpkgs.nixlore.dev>
-References: <574650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luarocks: use Lua 5.5 by default
+Date: Fri, 16 Oct 2026 00:25:06 +0000
+Message-ID: <574651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574650/commits/ea22db5e3890e05660c3bf607be3450ab2dbc2c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574651
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Lua 5.5 to the existing interpreter search path so CSV rows can
-request it through LuaRocks' version-checked lookup. Keep older
-interpreters, caller overrides and the generator default unchanged.
+Use Lua 5.5 for the ordinary top-level LuaRocks command, so it builds and installs rocks for Lua 5.5 by default. Keep `lua52Packages.luarocks` available and leave the independent `luarocks-nix` generator on Lua 5.2.
+
+Part of #570322.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 Assisted-by: Codex (GPT-6.1-Sol)
----
- pkgs/by-name/lu/luarocks-packages-updater/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/lu/luarocks-packages-updater/package.nix b/pkgs/by-name/lu/luarocks-packages-updater/package.nix
-index 1f799449c282..02995a01e254 100644
---- a/pkgs/by-name/lu/luarocks-packages-updater/package.nix
-+++ b/pkgs/by-name/lu/luarocks-packages-updater/package.nix
-@@ -10,6 +10,7 @@
-   lua5_2,
-   lua5_3,
-   lua5_4,
-+  lua5_5,
-   luajit,
- }:
- let
-@@ -23,6 +24,7 @@ let
-     lua5_2
-     lua5_3
-     lua5_4
-+    lua5_5
-     luajit
-   ];
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574651
+base-commit: ebbcc0393f8bc32a873e85f20451723c9e2aa4ea
