@@ -1,34 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.wandb: add GaetanLepage to maintainers
-Date: Fri, 16 Oct 2026 21:34:09 +0000
-Message-ID: <574994.patch.45ec9893ffea@nixpkgs.nixlore.dev>
-In-Reply-To: <574994@nixpkgs.nixlore.dev>
-References: <574994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxrender: 0.9.12 -> 0.9.13
+Date: Fri, 16 Oct 2026 21:35:23 +0000
+Message-ID: <574995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574994/commits/45ec9893ffea1314bd04c19f1eaa66e2cf097929
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574995
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wandb/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+See https://lists.x.org/archives/xorg/2026-October/062301.html.
 
-diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index 84cfc4c3fedf..c19607a3e26a 100644
---- a/pkgs/development/python-modules/wandb/default.nix
-+++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -483,7 +483,10 @@ buildPythonPackage (finalAttrs: {
-     homepage = "https://github.com/wandb/wandb";
-     changelog = "https://github.com/wandb/wandb/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ samuela ];
-+    maintainers = with lib.maintainers; [
-+      GaetanLepage
-+      samuela
-+    ];
-     mainProgram = "wandb";
-     broken = wandb-symon.meta.broken || wandb-core.meta.broken;
-   };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574995
+base-commit: a20f3f6fae8e4353f2953801e373c0d5427293f5
