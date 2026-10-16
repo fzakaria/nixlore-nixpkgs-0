@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wezterm: 0-unstable-2026-09-29 -> 0-unstable-2026-10-10
-Date: Fri, 16 Oct 2026 02:11:50 +0000
-Message-ID: <574676.patch.53d4ea45eee1@nixpkgs.nixlore.dev>
-In-Reply-To: <574676@nixpkgs.nixlore.dev>
-References: <574676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enumer: wrap GO path, and reduce bin size
+Date: Fri, 16 Oct 2026 02:17:54 +0000
+Message-ID: <574673.rc4290212182@nixpkgs.nixlore.dev>
+In-Reply-To: <574673.patch.804d3117191b@nixpkgs.nixlore.dev>
+References: <574673@nixpkgs.nixlore.dev> <574673.patch.804d3117191b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574676/commits/53d4ea45eee1b0a05fe1ff7bd2b3ebf3b46e508d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574673#discussion_r4290212182
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wezterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/en/enumer/package.nix b/pkgs/by-name/en/enumer/package.nix
+> @@ -17,6 +19,22 @@ buildGoModule (finalAttrs: {
+> [...]
+>  
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +  ];
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
 
-diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
-index c97fed74abd3..d2e067ef8129 100644
---- a/pkgs/by-name/we/wezterm/package.nix
-+++ b/pkgs/by-name/we/wezterm/package.nix
-@@ -29,14 +29,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wezterm";
--  version = "0-unstable-2026-09-29";
-+  version = "0-unstable-2026-10-10";
- 
-   src = fetchFromGitHub {
-     owner = "wezterm";
-     repo = "wezterm";
--    rev = "cab25161054c50fd6c705db4ceefef0f1e5a9575";
-+    rev = "e2a98e1b8af156988ad0ac778658ac27b60a55fb";
-     fetchSubmodules = true;
--    hash = "sha256-u1cB9tKZ0nVmV8UHi6zq0esnSFX4flh3K0JjIQh5CE8=";
-+    hash = "sha256-8jRfyP39boYVxDYJush0Rc9EFwDvRL75gTMLliihTU8=";
-   };
- 
-   postPatch = ''
+```suggestion
+
+```
+nit: `-s` implies `-w`
