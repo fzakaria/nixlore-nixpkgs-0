@@ -1,22 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/forgejo: remove gitea-actions-runner compatibility test
-Date: Fri, 16 Oct 2026 12:24:26 +0000
-Message-ID: <574596.rc4294612146@nixpkgs.nixlore.dev>
-In-Reply-To: <574596.patch.0fe8f06799e8@nixpkgs.nixlore.dev>
-References: <574596@nixpkgs.nixlore.dev> <574596.patch.0fe8f06799e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.*: convert all sha256 to hash in all fetchers, convert all rev to tag where possible
+Date: Fri, 16 Oct 2026 12:25:53 +0000
+Message-ID: <574698.c6215462732@nixpkgs.nixlore.dev>
+In-Reply-To: <574698@nixpkgs.nixlore.dev>
+References: <574698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574596#discussion_r4294612146
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574698#issuecomment-6215462732
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-> @@ -123,6 +123,8 @@
->  
->  - `landrun` was updated to `0.1.17`, which included breaking changes, reference the [breaking changes](https://github.com/Zouuup/landrun/releases/tag/v0.1.17) section in the `landrun` release notes.
->  
-> +- `services.gitea-actions-runner` is no longer compatible with the `pkgs.forgejo-runner` executable, migrate to `services.forgejo-runner`.
+thanks a lot! would it be possible to also change the `rev` to `tag` for supported fetchers?
 
-Those are the release notes for nixpkgs, not NixOS. This belongs in [`nixos/doc/manual/release-notes/rl-2611.section.md`](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2611.section.md)
+if not this can already be merged as is :)
