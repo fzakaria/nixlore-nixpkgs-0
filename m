@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fast-float: 8.3.1 -> 8.3.2
-Date: Fri, 16 Oct 2026 01:14:14 +0000
-Message-ID: <574664.patch.fc2d1b4c82b0@nixpkgs.nixlore.dev>
-In-Reply-To: <574664@nixpkgs.nixlore.dev>
-References: <574664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucc: gate building NCCL on unsupported systems
+Date: Fri, 16 Oct 2026 01:14:47 +0000
+Message-ID: <574662.c6205773367@nixpkgs.nixlore.dev>
+In-Reply-To: <574662@nixpkgs.nixlore.dev>
+References: <574662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574664/commits/fc2d1b4c82b0633b100f5708372807aa51483ff0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574662#issuecomment-6205773367
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fast-float/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+this change was split off from https://github.com/NixOS/nixpkgs/pull/515928#pullrequestreview-5395789435
 
-diff --git a/pkgs/by-name/fa/fast-float/package.nix b/pkgs/by-name/fa/fast-float/package.nix
-index fb52e639281d..6bcc7673e6a4 100644
---- a/pkgs/by-name/fa/fast-float/package.nix
-+++ b/pkgs/by-name/fa/fast-float/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fast-float";
--  version = "8.3.1";
-+  version = "8.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "fastfloat";
-     repo = "fast_float";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-cVDWNRaVSFLhl3wy9psLSCY/UwmuTm3QDS6l1se1Mjg=";
-+    hash = "sha256-HnxLKPATEMGZoUvsbtEv/inmQr4AzwWfChP3UDDeUJA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+it is a prereq to the other PR to add Jetson support
