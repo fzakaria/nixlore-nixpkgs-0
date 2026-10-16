@@ -1,55 +1,75 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] luarocks-packages-updater: reject invalid output and report failed updates
-Date: Fri, 16 Oct 2026 14:18:18 +0000
-Message-ID: <574856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] luarocks-packages-updater: validate generated Nix before replacing output
+Date: Fri, 16 Oct 2026 14:18:19 +0000
+Message-ID: <574856.patch.0e1094e4ce02@nixpkgs.nixlore.dev>
+In-Reply-To: <574856@nixpkgs.nixlore.dev>
+References: <574856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574856/commits/0e1094e4ce026f1654c75fa3d75fbfe2f7d06c9c
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reject malformed generator output before it can overwrite generated-packages.nix, and return a failure status when any row cannot regenerate, even if its previous expression is retained. Per-package commit mode still attempts the remaining rows and keeps successful updates.
+Reject malformed or empty generator output as a row failure, including source-prefetch diagnostics emitted with a successful exit status. Format the assembled file before copying it so a formatter failure cannot overwrite the previous file.
 
-Part of https://github.com/NixOS/nixpkgs/issues/570322. This does not change the generator interpreter or generated package selections.
-
-Validated on x86_64-linux with an updater build and CLI checks covering failure status, fallback preservation, successful commits and formatter failures. A Lua 5.5-driven run attempted all 189 rows, correctly exited 1 for 21 failed rows, and retained parseable output; this is not a successful Lua 5.5 migration.
-
-Assisted by Codex (GPT-6.1 Sol). Verification included local Python probes with controlled generator failures and the real CLI, formatter and temporary Git repositories.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (GPT-6.1 Sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574856
-base-commit: ec63f4b01f177b7d8c92e7002e2d9292f886b67c
+ .../lu/luarocks-packages-updater/updater.py     | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
+index 76d2a760ce90..becc1194c2d5 100755
+--- a/pkgs/by-name/lu/luarocks-packages-updater/updater.py
++++ b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
+@@ -243,7 +243,7 @@ class LuaEditor(nixpkgs_plugin_update.Editor):
+                 commit_files(self.nixpkgs_repo, msg, [args.outfile])
+ 
+     def generate_nix(self, results: list[tuple[LuaPlugin, str]], outfilename: str):
+-        with tempfile.NamedTemporaryFile("w+") as f:
++        with tempfile.NamedTemporaryFile("w+", suffix=".nix") as f:
+             f.write(HEADER)
+             header2 = textwrap.dedent(
+                 """
+@@ -266,15 +266,14 @@ class LuaEditor(nixpkgs_plugin_update.Editor):
+             f.write(FOOTER)
+             f.flush()
+ 
++            subprocess.run(["nixfmt", f.name], check=True)
++
+             # if everything went fine, move the generated file to its destination
+             # using copy since move doesn't work across disks
+             shutil.copy(f.name, outfilename)
+ 
+         print(f"updated {outfilename}")
+ 
+-        # Format the generated file with nixfmt
+-        subprocess.run(["nixfmt", outfilename], check=True)
+-
+     @property
+     def attr_path(self):
+         return "luaPackages"
+@@ -525,13 +524,21 @@ def generate_pkg_nix(plug: LuaPlugin):
+                 cmd.append(f"--lua-dir={lua_dir}")
+ 
+         output = run_luarocks(cmd)
++        subprocess.run(
++            ["nixfmt", "-"],
++            input=output,
++            text=True,
++            stdout=subprocess.DEVNULL,
++            stderr=subprocess.PIPE,
++            check=True,
++        )
+         ## FIXME: luarocks nix command output isn't formatted properly
+         output = normalize_license_metadata(output)
+         output = "callPackage(\n" + output.strip() + ") {};\n\n"
+         return (plug, output, None)
+     except subprocess.CalledProcessError as e:
+         log.error("Failed to generate nix expression for %s: %s", plug.name, e)
+-        return (plug, None, str(e))
++        return (plug, None, e.stderr or str(e))
+ 
+ 
+ def main():
