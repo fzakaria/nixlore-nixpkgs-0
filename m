@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gst_all_1.gst-plugins-bad: refactor mesonFlags and add support for additional plugins
-Date: Thu, 15 Oct 2026 01:01:55 +0000
-Message-ID: <551844.c6181949801@nixpkgs.nixlore.dev>
-In-Reply-To: <551844@nixpkgs.nixlore.dev>
-References: <551844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: add UDP port 21820 in service module
+Date: Fri, 16 Oct 2026 18:01:33 +0000
+Message-ID: <551721.merged.1792173693@nixpkgs.nixlore.dev>
+In-Reply-To: <551721@nixpkgs.nixlore.dev>
+References: <551721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551844#issuecomment-6181949801
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551721
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just realized it might be necessary to test a few more combinations of enable features to make sure there aren't any more failing tests lurking around - so far, I've only tested the tests with the default config.
+Merged into master as 2156ea2f1a65ab234006a22cc62eca151a1b0ca6.
