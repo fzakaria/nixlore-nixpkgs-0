@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nftables: switch location of rules to be removed to `/run`
-Date: Mon, 12 Oct 2026 15:18:09 +0000
-Message-ID: <551381.merged.1791818289@nixpkgs.nixlore.dev>
-In-Reply-To: <551381@nixpkgs.nixlore.dev>
-References: <551381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Proton VPN: update Linux and Darwin packages
+Date: Fri, 16 Oct 2026 18:39:00 +0000
+Message-ID: <551532.c6222286369@nixpkgs.nixlore.dev>
+In-Reply-To: <551532@nixpkgs.nixlore.dev>
+References: <551532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551532#issuecomment-6222286369
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c6e4f5def92285abcce7bf7d41371289fb50136.
+@schembriaiden Hey https://github.com/NixOS/nixpkgs/pull/399775 is now merged!
