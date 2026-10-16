@@ -1,67 +1,58 @@
-From: "Hleb Shauchenka" <me@marleb.org>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.etc: check that symlinks to directories survive activation
-Date: Fri, 16 Oct 2026 19:22:17 +0000
-Message-ID: <574946.patch.8a9dc0481520@nixpkgs.nixlore.dev>
-In-Reply-To: <574946@nixpkgs.nixlore.dev>
-References: <574946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ungoogled-chromium: 155.0.8059.79-1 -> 155.0.8059.84-1
+Date: Fri, 16 Oct 2026 19:22:27 +0000
+Message-ID: <574947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574946/commits/8a9dc04815208f43310a9217d36b3d25ae04d1c4
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574947
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A second activation watches /etc with inotify and fails if the symlink
-to a directory gets deleted instead of replaced.
+Same underlying changes as #574820
 
-Assisted-by: oh-my-pi (Claude Opus 5.5)
+https://chromereleases.googleblog.com/2026/10/stable-channel-update-for-desktop_01886704284.html
+
+This update includes 10 security fixes.
+
+CVEs:
+CVE-2026-110922 CVE-2026-110913 CVE-2026-110919 CVE-2026-110918
+CVE-2026-110917 CVE-2026-110921 CVE-2026-110920 CVE-2026-110916
+CVE-2026-110915 CVE-2026-110914
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/system/etc/test.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/nixos/modules/system/etc/test.nix b/nixos/modules/system/etc/test.nix
-index 9d07bbbf548e..16435d068d04 100644
---- a/nixos/modules/system/etc/test.nix
-+++ b/nixos/modules/system/etc/test.nix
-@@ -3,6 +3,7 @@
-   coreutils,
-   fakechroot,
-   fakeroot,
-+  inotify-tools,
-   evalMinimalConfig,
-   pkgsModule,
-   runCommand,
-@@ -25,6 +26,7 @@ let
-         text = hostsText;
-         mode = "0751";
-       };
-+      environment.etc."dirlink".source = dirlinkTarget;
-     }
-   );
-   passwdText = ''
-@@ -35,6 +37,7 @@ let
-     ::1 localhost
-     # testing...
-   '';
-+  dirlinkTarget = runCommand "dirlink-target" { } "mkdir $out";
- in
- lib.recurseIntoAttrs {
-   test-etc-vm = vmTools.runInLinuxVM (
-@@ -46,6 +49,16 @@ lib.recurseIntoAttrs {
-       diff /etc/passwd ${writeText "expected-passwd" passwdText}
-       [[ 751 = $(stat --format %a /etc/hosts) ]]
-       diff /etc/hosts ${writeText "expected-hosts" hostsText}
-+      [[ -L /etc/dirlink && -d /etc/dirlink ]]
-+      # A second activation must replace the symlink to a directory atomically, never remove it.
-+      ${inotify-tools}/bin/inotifywait --monitor --event delete --format %f --outfile deleted /etc 2> inotify.log &
-+      until grep -q "Watches established" inotify.log; do sleep 0.1; done
-+      ${node.config.system.build.etcActivationCommands}
-+      kill $!
-+      if grep -qx dirlink deleted; then
-+        echo "/etc/dirlink was removed during activation"
-+        exit 1
-+      fi
-       set +x
-       touch $out
-     ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/574947
+base-commit: dd23df26c3d89b63463e1a977e9248548b5fa00b
