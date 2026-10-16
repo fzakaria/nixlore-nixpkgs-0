@@ -1,25 +1,38 @@
-From: "suorcd" <suorcd@users.noreply.github.com>
+From: "suorcd" <github@bobot.lol>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] angie: 1.12.2 -> 1.12.3
-Date: Fri, 16 Oct 2026 17:01:42 +0000
-Message-ID: <574911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] angie: 1.12.2 -> 1.12.3
+Date: Fri, 16 Oct 2026 17:01:43 +0000
+Message-ID: <574911.patch.b9e42d1a3fd0@nixpkgs.nixlore.dev>
+In-Reply-To: <574911@nixpkgs.nixlore.dev>
+References: <574911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574911/commits/b9e42d1a3fd0193fca79157743638474a27dae07
 X-GitHub-Login: suorcd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #573705 to release-26.05.
-
-1.12.3 is a bugfix-only maintenance release. All 11 entries in upstream `CHANGES` for it are bugfixes, there are no security fixes, and there are no breaking changes. `release-26.05` currently ships 1.12.2, so this brings the branch up to the same patch level as master.
-
-The cherry-pick changes only `version` and the source `hash` in `pkgs/servers/http/angie/default.nix`. This branch's own `meta` (`homepage`, `maintainers`) is unchanged.
-
-Built and tested on x86_64-linux from this branch. It is a real rebuild rather than a cache hit, since this branch's `pkgs/servers/http/nginx/generic.nix` predates master's dynamic-module support, so angie built to a fresh store path with both local patches applied. `nix-build -A angie.passthru.tests` then built all three tests, 64 `must succeed` steps across them and 0 failures, with the three VM runs finishing in 7.46 s, 9.45 s and 9.88 s. The load-bearing check `jq -e '.angie.version' | grep '1.12.3'` passed, as did the HTTP/3 200 and HTTP/3 404 assertions. No `Test failed`, no `FAIL` and no `Traceback` in the transcript, and the `[error]` lines are nginx logging the deliberate 404s and refused upstreams that the tests count.
-
-**AI assistance.** The cherry-pick and the test runs are the submitter's. This text was drafted with Hermes Agent (deepseek-flash) and reviewed by the submitter before posting.
-
+Assisted-by: Hermes Agent (deepseek-flash)
+(cherry picked from commit 00c642b2d68e1bfd33755abb4fe1ec41fc0aad05)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574911
-base-commit: 06889e34c1c7f6c74ed1126100919007f8dd86ac
+ pkgs/servers/http/angie/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
+index 6b5334142c9b..e86a35a19a00 100644
+--- a/pkgs/servers/http/angie/default.nix
++++ b/pkgs/servers/http/angie/default.nix
+@@ -9,11 +9,11 @@
+ 
+ callPackage ../nginx/generic.nix args rec {
+   pname = "angie";
+-  version = "1.12.2";
++  version = "1.12.3";
+ 
+   src = fetchurl {
+     url = "https://download.angie.software/files/angie-${version}.tar.gz";
+-    hash = "sha256-TwpRsd6N2fCSSLKEW7+k308DSHe/kvYF5Jn9f/8Jx3w=";
++    hash = "sha256-CTQ/z9ighdq443RftWjg6xbJKErWNkB9L7y/z+qLN4g=";
+   };
+ 
+   configureFlags = lib.optionals withAcme [
