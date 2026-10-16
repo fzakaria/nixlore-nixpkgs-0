@@ -1,19 +1,19 @@
-From: "boborbt" <boborbt@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vorssaint: init at 3.4.1
-Date: Fri, 16 Oct 2026 00:28:59 +0000
-Message-ID: <574546.c6205206562@nixpkgs.nixlore.dev>
-In-Reply-To: <574546@nixpkgs.nixlore.dev>
-References: <574546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: strip codex-voice-host
+Date: Fri, 16 Oct 2026 00:30:55 +0000
+Message-ID: <574525.r5541554517@nixpkgs.nixlore.dev>
+In-Reply-To: <574525@nixpkgs.nixlore.dev>
+References: <574525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574546#issuecomment-6205206562
-X-GitHub-Login: boborbt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574525#pullrequestreview-5541554517
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the clarification @GraysonTinker, I previously did not actually understand what was required and I assumed you were referring to the failing CI tests. 
+Approved.
 
-If I understand correctly I was missing the Assisted-by trailer on my original commit. I added that and force pushed it. 
+Confirmed voice still works on darwin and passthru tests pass.
 
-I hope this fixes the problem. Thank you again for your support.
+Reviewed-by: booxter <booxter@users.noreply.github.com>
