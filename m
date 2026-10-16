@@ -1,26 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pokerth: update to 2.1.10 and add Darwin support
-Date: Fri, 16 Oct 2026 12:21:21 +0000
-Message-ID: <522047.r5547683669@nixpkgs.nixlore.dev>
-In-Reply-To: <522047@nixpkgs.nixlore.dev>
-References: <522047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedink: add macOS app bundles
+Date: Fri, 16 Oct 2026 12:55:44 +0000
+Message-ID: <522055.c6215966118@nixpkgs.nixlore.dev>
+In-Reply-To: <522055@nixpkgs.nixlore.dev>
+References: <522055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522047#pullrequestreview-5547683669
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522055#issuecomment-6215966118
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+I checked this build again on darwin and after carefully comparing with the tarball build I found some issues: translations are lost. the GNU release tarball adds `dink/l10n/*/LC_MESSAGES/dink.mo` for 13 languages: `ca, da, de, eo, es, fi, fr, hr, hu, mk, nl, sv and tr`. The data's own Makefile explains it: "Not using Git because that doesn't ship the .mo files". The git checkout also adds a stray `dink/Story/.gitignore` to the installed data.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+The release tarball shipped `freedink-gnulib.mo` for about 40 locales, while the Git build ships none.
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+FreeDinkedit.app bundle exits unexpectedly.
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+The new PR title also is a little misleading because freedink already supports darwin, without an .app bundle though, so that is something I'd like to have available.
