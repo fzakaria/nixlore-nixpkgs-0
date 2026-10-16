@@ -1,13 +1,13 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] roadrunner: 2025.1.15 -> 3.0.0
-Date: Fri, 16 Oct 2026 04:11:48 +0000
-Message-ID: <574340.rc4290849762@nixpkgs.nixlore.dev>
-In-Reply-To: <574340.patch.eedcabca843b@nixpkgs.nixlore.dev>
-References: <574340@nixpkgs.nixlore.dev> <574340.patch.eedcabca843b@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 04:17:06 +0000
+Message-ID: <574340.rc4290874322@nixpkgs.nixlore.dev>
+In-Reply-To: <574340.rc4290849762@nixpkgs.nixlore.dev>
+References: <574340@nixpkgs.nixlore.dev> <574340.rc4290849762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574340#discussion_r4290849762
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574340#discussion_r4290874322
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  - The AMQP driver requires named connections with `config.connection`, and `config.version` has been removed.
 > +  - The TCP plugin is not supported; applications using `tcp:` must stay on RoadRunner v2025.
 
-Then, should we keep a roadrunner_2025?
+I've thought about this, but I'm not sure it's worth doing. Maybe pinning it to 26.05 is good enough, since it's not an LTS release. And as for PHP...I think we should try to stick with a relatively recent runtime whenever possible.
