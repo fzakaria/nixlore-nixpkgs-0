@@ -1,31 +1,47 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] asciidoc: use --replace-fail when cross-compiling
-Date: Fri, 16 Oct 2026 08:02:48 +0000
-Message-ID: <574749.patch.c6d31ac934dc@nixpkgs.nixlore.dev>
-In-Reply-To: <574749@nixpkgs.nixlore.dev>
-References: <574749@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/26] php{Extensions,Packages}: use tag instead of rev
+Date: Fri, 16 Oct 2026 08:04:34 +0000
+Message-ID: <574750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574749/commits/c6d31ac934dc96686ab73cc237b1ecd724401c8c
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574750
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asciidoc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/as/asciidoc/package.nix b/pkgs/by-name/as/asciidoc/package.nix
-index d15f90e1b08d..00f030301e14 100644
---- a/pkgs/by-name/as/asciidoc/package.nix
-+++ b/pkgs/by-name/as/asciidoc/package.nix
-@@ -291,7 +291,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-   + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-     # We want to use asciidoc from the build platform to build the documentation.
-     substituteInPlace Makefile.in \
--      --replace "python3 -m asciidoc.a2x" "${lib.getExe' buildPackages.asciidoc "a2x"}"
-+      --replace-fail "python3 -m asciidoc.a2x" "${lib.getExe' buildPackages.asciidoc "a2x"}"
-   '';
- 
-   build-system = with python3.pythonOnBuildForHost.pkgs; [ setuptools ];
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574750
+base-commit: 77a2675641ab07b82c9bf16b808877413e427822
