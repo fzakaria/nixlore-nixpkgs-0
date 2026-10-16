@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fpc: add Darwin support
-Date: Fri, 16 Oct 2026 12:19:54 +0000
-Message-ID: <523511.r5547668607@nixpkgs.nixlore.dev>
-In-Reply-To: <523511@nixpkgs.nixlore.dev>
-References: <523511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] seafile-server: init at 13.0.28 and add NixOS module
+Date: Fri, 16 Oct 2026 14:09:01 +0000
+Message-ID: <523494.r5548921773@nixpkgs.nixlore.dev>
+In-Reply-To: <523494@nixpkgs.nixlore.dev>
+References: <523494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523511#pullrequestreview-5547668607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523494#pullrequestreview-5548921773
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
