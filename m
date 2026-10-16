@@ -1,15 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] electron: allow use of suid sandbox
-Date: Thu, 15 Oct 2026 20:57:31 +0000
-Message-ID: <560945.c6202123739@nixpkgs.nixlore.dev>
-In-Reply-To: <560945@nixpkgs.nixlore.dev>
-References: <560945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwmblocks: fix build with a custom conf
+Date: Fri, 16 Oct 2026 05:56:58 +0000
+Message-ID: <560665.r5543626392@nixpkgs.nixlore.dev>
+In-Reply-To: <560665@nixpkgs.nixlore.dev>
+References: <560665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560945#issuecomment-6202123739
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560665#pullrequestreview-5543626392
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More of an observation, but iirc the SUID sandbox has been on its way out for a while in favor of unprivileged user namespaces. Poking around it's hard to see what the exact status of that is, as all chromium issues I have found for it haven't been updated in years. So I don't quite know what is and is not missing.
+Approved.
+
+good change. I tried this out and it works.
+
+Reviewed-by: evanwporter <evanwporter@users.noreply.github.com>
