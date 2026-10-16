@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.aiohomematic-config: 2026.8.1 -> 2026.10.1
-Date: Fri, 16 Oct 2026 17:48:42 +0000
-Message-ID: <574921.patch.ca2eec13791d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] godevccu: 0.9.0 -> 0.10.1
+Date: Fri, 16 Oct 2026 17:48:43 +0000
+Message-ID: <574921.patch.67c04c305cfa@nixpkgs.nixlore.dev>
 In-Reply-To: <574921@nixpkgs.nixlore.dev>
 References: <574921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574921/commits/ca2eec13791d0966ab2344540027352b37b65d23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574921/commits/67c04c305cfa875273fb36a077c0ebcbee56e3c2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sukramj/aiohomematic-config/compare/2026.8.1...2026.10.1
+Diff: https://github.com/SukramJ/godevccu/compare/v0.9.0...v0.10.1
 
-Changelog: https://github.com/sukramj/aiohomematic-config/blob/2026.10.1/changelog.md
+Changelog: https://github.com/SukramJ/godevccu/blob/v0.10.1/CHANGELOG.md
 ---
- .../python-modules/aiohomematic-config/default.nix            | 4 ++--
+ pkgs/by-name/go/godevccu/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohomematic-config/default.nix b/pkgs/development/python-modules/aiohomematic-config/default.nix
-index 52d2be67fd4f..15eb3f94558f 100644
---- a/pkgs/development/python-modules/aiohomematic-config/default.nix
-+++ b/pkgs/development/python-modules/aiohomematic-config/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/go/godevccu/package.nix b/pkgs/by-name/go/godevccu/package.nix
+index a4f50abcbe7e..4fe158a46b75 100644
+--- a/pkgs/by-name/go/godevccu/package.nix
++++ b/pkgs/by-name/go/godevccu/package.nix
+@@ -7,14 +7,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "aiohomematic-config";
--  version = "2026.8.1";
-+  version = "2026.10.1";
-   pyproject = true;
+ buildGo127Module (finalAttrs: {
+   pname = "godevccu";
+-  version = "0.9.0";
++  version = "0.10.1";
+   __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "sukramj";
-     repo = "aiohomematic-config";
-     tag = finalAttrs.version;
--    hash = "sha256-Rype4Ojs74mvKwN1e/E+NuUxFknS8HTlyIxcW82x3KY=";
-+    hash = "sha256-cZVq5IlVkKOaX+A5zEy1Cf78TmcUgzYIO2BzHDPJ0So=";
+     owner = "SukramJ";
+     repo = "godevccu";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lf7xCnUIUTsh23S5LYvyD4QxZ3VmpJsCDlog5dhOuYs=";
++    hash = "sha256-S+hcvHnXoDRDUyLveSKbH/qaLs/+P7SradDextLcHZE=";
    };
  
-   build-system = [ setuptools ];
+   vendorHash = null;
