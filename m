@@ -1,15 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nuitka: 2.8.10 -> 4.1.2
-Date: Fri, 09 Oct 2026 18:09:29 +0000
-Message-ID: <478976.closed.1791569369@nixpkgs.nixlore.dev>
-In-Reply-To: <478976@nixpkgs.nixlore.dev>
-References: <478976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logisim-evolution: Add updateScript
+Date: Fri, 16 Oct 2026 21:55:57 +0000
+Message-ID: <479053.c6225443906@nixpkgs.nixlore.dev>
+In-Reply-To: <479053@nixpkgs.nixlore.dev>
+References: <479053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478976
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479053#issuecomment-6225443906
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi, i just came across this and it seems to be working. :)
+
+Going to resolve the merge conflict quickly and then merge this.
+
+Thanks a lot!
