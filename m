@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.vmware_avi: 32.1.3 -> 32.1.4
-Date: Fri, 16 Oct 2026 21:03:33 +0000
-Message-ID: <574823.merged.1792184613@nixpkgs.nixlore.dev>
-In-Reply-To: <574823@nixpkgs.nixlore.dev>
-References: <574823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] espanso: use makeBinaryWrapper
+Date: Fri, 16 Oct 2026 21:03:44 +0000
+Message-ID: <574973.r5553680759@nixpkgs.nixlore.dev>
+In-Reply-To: <574973@nixpkgs.nixlore.dev>
+References: <574973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574823
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574973#pullrequestreview-5553680759
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8fd4a07b0703d73c80abec9a657fb52f443d945.
+Approved.
+
+Reviewed-by: n8henrie <n8henrie@users.noreply.github.com>
