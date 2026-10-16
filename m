@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rav1e: enable structuredAttrs
-Date: Fri, 16 Oct 2026 18:39:11 +0000
-Message-ID: <574933.closed.1792175951@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 18:39:13 +0000
+Message-ID: <574933.reopened.1792175953@nixpkgs.nixlore.dev>
 In-Reply-To: <574933@nixpkgs.nixlore.dev>
 References: <574933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
