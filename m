@@ -1,63 +1,49 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.swoole: 6.1.8 -> 6.2.3
-Date: Fri, 16 Oct 2026 21:29:58 +0000
-Message-ID: <574990.patch.cf217864df53@nixpkgs.nixlore.dev>
-In-Reply-To: <574990@nixpkgs.nixlore.dev>
-References: <574990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libx11: 1.8.13 -> 1.8.14
+Date: Fri, 16 Oct 2026 21:30:20 +0000
+Message-ID: <574991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574990/commits/cf217864df53a1fd65d54275bde6cf46cdeb35a1
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574991
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../php-packages/swoole/default.nix           | 21 ++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+See https://lists.x.org/archives/xorg/2026-October/062301.html.
 
-diff --git a/pkgs/development/php-packages/swoole/default.nix b/pkgs/development/php-packages/swoole/default.nix
-index 5c7358630169..595dd33e8312 100644
---- a/pkgs/development/php-packages/swoole/default.nix
-+++ b/pkgs/development/php-packages/swoole/default.nix
-@@ -5,11 +5,13 @@
-   php,
-   valgrind,
-   pcre2,
-+  openssl,
-+  pkg-config,
-   fetchFromGitHub,
- }:
- 
- let
--  version = "6.1.8";
-+  version = "6.2.3";
- in
- buildPecl {
-   inherit version;
-@@ -19,10 +21,23 @@ buildPecl {
-     owner = "swoole";
-     repo = "swoole-src";
-     tag = "v${version}";
--    hash = "sha256-z/f3GLI/PQJJWcY968fOH00btDaKDx3M0Nb/IOjDgeY=";
-+    hash = "sha256-VAtFR90bnS0ipta/BSOmmcEGTB+rzIQ83hm4lmrPJVI=";
-   };
- 
--  buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ valgrind ];
-+  # sw_usleep is undefined in the non-futex (Darwin) path
-+  # https://github.com/swoole/swoole-src/issues/6243
-+  postPatch = ''
-+    substituteInPlace src/core/misc.cc \
-+      --replace-fail "sw_usleep(1000);" "usleep(1000);"
-+  '';
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    openssl
-+    pcre2
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ valgrind ];
- 
-   # tests require internet access
-   doCheck = false;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574991
+base-commit: a20f3f6fae8e4353f2953801e373c0d5427293f5
