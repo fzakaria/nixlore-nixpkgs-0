@@ -1,30 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] python3Packages.gradio: mark broken
-Date: Fri, 16 Oct 2026 22:08:16 +0000
-Message-ID: <575004.patch.22f9d5c5cf6e@nixpkgs.nixlore.dev>
-In-Reply-To: <575004@nixpkgs.nixlore.dev>
-References: <575004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix: fix build in Darwin sandbox
+Date: Fri, 16 Oct 2026 22:09:35 +0000
+Message-ID: <575005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575004/commits/22f9d5c5cf6e6f67d8b46b01ab11f7d4c894a515
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575005
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gradio/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+- The default NIX_STATE_DIR is not accessible, so override with env var.
+- Recursive Nix tests fail in the sandbox, so disable on Darwin
 
-diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
-index b763c67cd9fb..ede774967a31 100644
---- a/pkgs/development/python-modules/gradio/default.nix
-+++ b/pkgs/development/python-modules/gradio/default.nix
-@@ -483,6 +483,7 @@ buildPythonPackage (finalAttrs: {
-   };
- 
-   meta = {
-+    broken = lib.versionAtLeast mcp.version "2"; # https://github.com/gradio-app/gradio/pull/13921
-     homepage = "https://www.gradio.app/";
-     changelog = "https://github.com/gradio-app/gradio/releases/tag/${finalAttrs.src.tag}";
-     description = "Python library for easily interacting with trained machine learning models";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575005
+base-commit: d5e8500e0918127ffe319407258a8ac1a7f3b8bd
