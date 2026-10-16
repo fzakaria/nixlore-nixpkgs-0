@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-health-check: 4.8.0 -> 4.10.0
-Date: Fri, 16 Oct 2026 17:00:34 +0000
-Message-ID: <574910.patch.5cad2bc751a6@nixpkgs.nixlore.dev>
-In-Reply-To: <574910@nixpkgs.nixlore.dev>
-References: <574910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper-desktop: 2.11.0 -> 2.13.0
+Date: Fri, 16 Oct 2026 17:01:32 +0000
+Message-ID: <574906.c6220573447@nixpkgs.nixlore.dev>
+In-Reply-To: <574906@nixpkgs.nixlore.dev>
+References: <574906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574910/commits/5cad2bc751a6d1cc6ce724b69d133aa67341df25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574906#issuecomment-6220573447
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-health-check/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/django-health-check/default.nix b/pkgs/development/python-modules/django-health-check/default.nix
-index 921c5ba00c37..4d91381d08e3 100644
---- a/pkgs/development/python-modules/django-health-check/default.nix
-+++ b/pkgs/development/python-modules/django-health-check/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "django-health-check";
--  version = "4.8.0";
-+  version = "4.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "codingjoe";
-     repo = "django-health-check";
-     tag = finalAttrs.version;
--    hash = "sha256-nz6ymaUz9FsNexFfMebVZ7+a1zExXCaDRC52Ly/OgP4=";
-+    hash = "sha256-l4/C6Z6SbNP4AZXDTl8WE45MXO6CN+RBwAOqsBhhZFQ=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 574906`
+Commit: [`6fed84c1e186f40f8be80e9e8c582c3afed52e05`](https://github.com/NixOS/nixpkgs/commit/6fed84c1e186f40f8be80e9e8c582c3afed52e05) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fed84c1e186f40f8be80e9e8c582c3afed52e05..pull/574906/head))
+Merge: [`1ae4851583255c20178e962248819bb012f19003`](https://github.com/NixOS/nixpkgs/commit/1ae4851583255c20178e962248819bb012f19003)
+
+Triggered by @TyceHerrman (22066434)
+Logs: https://github.com/TyceHerrman/nixpkgs-review-gha/actions/runs/38935879165/attempts/1
+
+Download packages from cache:
+
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://tyceherrman.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tyceherrman.cachix.org-1:O9aBx1h2nl8aS3yd1i7HXf+dqceCRYWQka2TaEAmQI8=
+  ' \
+  /nix/store/cyaxwsrrcgzaphjm4x3f33lx19r17mzk-harper-desktop-2.13.0
+```
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- harper-desktop
