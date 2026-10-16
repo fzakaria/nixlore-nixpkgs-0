@@ -1,38 +1,43 @@
 From: "nanoyaki" <contact@nanoyaki.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: update nanoyaki
-Date: Fri, 16 Oct 2026 18:35:58 +0000
-Message-ID: <574930.patch.640b51318c96@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] phpantom-lsp: de-vendor zstd
+Date: Fri, 16 Oct 2026 18:35:59 +0000
+Message-ID: <574930.patch.f3063c738ee8@nixpkgs.nixlore.dev>
 In-Reply-To: <574930@nixpkgs.nixlore.dev>
 References: <574930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574930/commits/640b51318c966b9afc3fcb4387bb61c27e9c8039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574930/commits/f3063c738ee892a20cc8e44e36000672dd4c7f90
 X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/by-name/ph/phpantom-lsp/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 514b833f5708..b40afb7e1a00 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20553,13 +20553,10 @@
-   };
-   nanoyaki = {
-     name = "Hana Kretzer";
--    email = "hanakretzer@nanoyaki.space";
-+    email = "contact@nanoyaki.space";
-     github = "nanoyaki";
-     githubId = 144328493;
--    keys = [
--      { fingerprint = "D89F 440C 6CD7 4753 090F  EC7A 4682 C5CB 4D9D EA3C"; }
--      { fingerprint = "5A1D C7CE 51DC 0A85 6DEA  41F7 31A8 CE0D 2E7D 30C3"; }
--    ];
-+    keys = [ { fingerprint = "Y/0kozwJjkoqpQPqm8lI0zvFuikIPm7hl2JRbcQTDh0"; } ];
-   };
-   naomieow = {
-     name = "Naomi Roberts";
+diff --git a/pkgs/by-name/ph/phpantom-lsp/package.nix b/pkgs/by-name/ph/phpantom-lsp/package.nix
+index ee2928dfcec7..bdb6ba1ac905 100644
+--- a/pkgs/by-name/ph/phpantom-lsp/package.nix
++++ b/pkgs/by-name/ph/phpantom-lsp/package.nix
+@@ -5,6 +5,8 @@
+   versionCheckHook,
+   _experimental-update-script-combinators,
+   nix-update-script,
++  pkg-config,
++  zstd,
+ }:
+ let
+   stubsSrc = fetchFromGitHub {
+@@ -38,6 +40,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-PH2Q38v2eX51jwHjGEObbaiJKZdv4qf/8eup0d97Iis=";
+ 
++  nativeBuildInputs = [ pkg-config ];
++
++  env.ZSTD_SYS_USE_PKG_CONFIG = "1";
++  buildInputs = [ zstd ];
++
+   checkFlags = [
+     "--test"
+     "completion_inheritance"
