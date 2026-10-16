@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] solaar: 1.1.19 -> 1.1.20
-Date: Fri, 16 Oct 2026 18:27:30 +0000
-Message-ID: <574929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solaar: 1.1.19 -> 1.1.20
+Date: Fri, 16 Oct 2026 18:27:31 +0000
+Message-ID: <574929.patch.5f2ef7a4ae43@nixpkgs.nixlore.dev>
+In-Reply-To: <574929@nixpkgs.nixlore.dev>
+References: <574929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574929/commits/5f2ef7a4ae43956bb506d7f99d573e10d57350e8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536409.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bec08ff32ea284caea70776e9f505056b7a2507b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574929
-base-commit: ed098d2f35e222edf6c9cbafb3f3a17f117c05d9
+ pkgs/by-name/so/solaar/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/so/solaar/package.nix b/pkgs/by-name/so/solaar/package.nix
+index 9dc5210eaf1c..3b7b629abaf6 100644
+--- a/pkgs/by-name/so/solaar/package.nix
++++ b/pkgs/by-name/so/solaar/package.nix
+@@ -20,14 +20,14 @@
+ # instead of adding this to `services.udev.packages` on NixOS,
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "solaar";
+-  version = "1.1.19";
++  version = "1.1.20";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "pwr-Solaar";
+     repo = "Solaar";
+     tag = finalAttrs.version;
+-    hash = "sha256-Z3rWGmFQmfJvsWiPgxQmfXMPHXAAiFneBaoSVIXnAV8=";
++    hash = "sha256-h/uiy0TtMicKch2cdXHur5DkvQun2sAw2HpFI7Qstqg=";
+   };
+ 
+   outputs = [
