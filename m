@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] far2l: _2.9.0-unstable-2026-09-27 -> 2.9.1-unstable-2026-10-10
-Date: Fri, 16 Oct 2026 12:29:53 +0000
-Message-ID: <573736.merged.1792153793@nixpkgs.nixlore.dev>
-In-Reply-To: <573736@nixpkgs.nixlore.dev>
-References: <573736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.installer.{simpleUefiGrub,simpleUefiGrubSpecialisation}: Raise ESP size
+Date: Fri, 16 Oct 2026 13:07:18 +0000
+Message-ID: <573582.c6216168326@nixpkgs.nixlore.dev>
+In-Reply-To: <573582@nixpkgs.nixlore.dev>
+References: <573582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573736
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573582#issuecomment-6216168326
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abbfb5456e111a2459a50d02a0f1b087e1ce37da.
+OfBorg failure of these on aarch64-linux is to be ignored, the hardware used just doesn't seem capable of *any* VM tests… Ran into that alot with Lomiri DE tests. :(
