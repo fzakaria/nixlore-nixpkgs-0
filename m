@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty-themes: 0-unstable-2026-10-04 -> 0-unstable-2026-10-08
-Date: Fri, 16 Oct 2026 00:29:54 +0000
-Message-ID: <574654.patch.a8f0fcc7a623@nixpkgs.nixlore.dev>
-In-Reply-To: <574654@nixpkgs.nixlore.dev>
-References: <574654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktailctl: 0.22.2 -> 0.22.3
+Date: Fri, 16 Oct 2026 00:34:45 +0000
+Message-ID: <574649.c6205279315@nixpkgs.nixlore.dev>
+In-Reply-To: <574649@nixpkgs.nixlore.dev>
+References: <574649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574654/commits/a8f0fcc7a6239877d835fc4ecdc0c02ce1c7fdb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574649#issuecomment-6205279315
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kitty-themes/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ki/kitty-themes/package.nix b/pkgs/by-name/ki/kitty-themes/package.nix
-index f8ecad2fead1..cc2fe314d5a4 100644
---- a/pkgs/by-name/ki/kitty-themes/package.nix
-+++ b/pkgs/by-name/ki/kitty-themes/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "kitty-themes";
--  version = "0-unstable-2026-10-04";
-+  version = "0-unstable-2026-10-08";
- 
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty-themes";
--    rev = "7e4f351ad4c2f02787f950ee4f3ec106513783e8";
--    hash = "sha256-SIQuNb15lM0a52S/aGuhTXK5hEbWzeVvaoa9WlmmtFI=";
-+    rev = "c9be61857a0973d57bd1c0d2e1f3f8415f991128";
-+    hash = "sha256-xsObuBGxjOJSHjqaw2uMu4D1bvB8w9M2Km6G4Jnldg0=";
-   };
- 
-   dontConfigure = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 574649`
+Commit: [`ad6eb3d1f89b118a8ec3ffb39f9bdcb76e263b19`](https://github.com/NixOS/nixpkgs/commit/ad6eb3d1f89b118a8ec3ffb39f9bdcb76e263b19) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad6eb3d1f89b118a8ec3ffb39f9bdcb76e263b19..pull/574649/head))
+Merge: [`ff5faa41c65f081faf8ed8531dacb585767f9256`](https://github.com/NixOS/nixpkgs/commit/ff5faa41c65f081faf8ed8531dacb585767f9256)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38829876357/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ktailctl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ktailctl
