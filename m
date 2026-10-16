@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-vertical-canvas: 1.6.5 -> 1.6.6
-Date: Fri, 16 Oct 2026 23:21:54 +0000
-Message-ID: <575031.patch.a0b4acd83cc9@nixpkgs.nixlore.dev>
-In-Reply-To: <575031@nixpkgs.nixlore.dev>
-References: <575031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calfnxt: init at 2.13.1
+Date: Fri, 16 Oct 2026 23:23:22 +0000
+Message-ID: <574957.c6226547347@nixpkgs.nixlore.dev>
+In-Reply-To: <574957@nixpkgs.nixlore.dev>
+References: <574957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575031/commits/a0b4acd83cc999727943929657a73fb17f1ceac8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574957#issuecomment-6226547347
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/obs-vertical-canvas.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix b/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
-index 29bf4fbddd6a..0821e30bb937 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "obs-vertical-canvas";
--  version = "1.6.5";
-+  version = "1.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "Aitum";
-     repo = "obs-vertical-canvas";
-     rev = version;
--    hash = "sha256-F28AqKOvBfalo5kG/pNzZ8lz4rcd7LRxdqq9g0lv+hA=";
-+    hash = "sha256-FhO1jhD9AROEaXtEKOBPh7EfQ+Kkb4R7roGFyoqc+Ao=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 574957`
+Commit: [`ad144e7eeebc85190cd3d9a466e426f49b9db3e5`](https://github.com/NixOS/nixpkgs/commit/ad144e7eeebc85190cd3d9a466e426f49b9db3e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad144e7eeebc85190cd3d9a466e426f49b9db3e5..pull/574957/head))
+Merge: [`6a7fe93c959d438ecaf2a4f94a0fcf082fc81bc2`](https://github.com/NixOS/nixpkgs/commit/6a7fe93c959d438ecaf2a4f94a0fcf082fc81bc2)
+
+Triggered by @stefanboca (45266795)
+Logs: https://github.com/stefanboca/nixpkgs-review-gha/actions/runs/38980740579/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- calfnxt
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- calfnxt
