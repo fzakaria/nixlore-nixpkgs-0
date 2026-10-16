@@ -1,23 +1,19 @@
-From: "avlnoir" <avlnoir@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-bilibili-stream: init at 2.1.5
-Date: Fri, 16 Oct 2026 11:01:47 +0000
-Message-ID: <574725.r5546873403@nixpkgs.nixlore.dev>
-In-Reply-To: <574725@nixpkgs.nixlore.dev>
-References: <574725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {wasabiwallet,wasabibackend}: drop
+Date: Fri, 16 Oct 2026 11:02:20 +0000
+Message-ID: <574796.r5546879902@nixpkgs.nixlore.dev>
+In-Reply-To: <574796@nixpkgs.nixlore.dev>
+References: <574796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574725#pullrequestreview-5546873403
-X-GitHub-Login: avlnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574796#pullrequestreview-5546879902
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, thanks for your work on this !
+LGTM (well, technically an release notes entry for the module, but to me it seems low profile enough that a throw should be enough and asking for one could be cosidered a nit. So i won't do that)
 
-One minor suggestion: the verification section could be a little shorter. 
-
-Hope to see more contributions from you :)
-
-Reviewed-by: avlnoir <avlnoir@users.noreply.github.com>
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
