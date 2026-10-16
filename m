@@ -1,46 +1,55 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] versatiles: 5.1.0 -> 5.4.0
-Date: Fri, 16 Oct 2026 13:33:44 +0000
-Message-ID: <574844.patch.4b3dfe9dad95@nixpkgs.nixlore.dev>
-In-Reply-To: <574844@nixpkgs.nixlore.dev>
-References: <574844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Update umpire, SIRIUS and LibVdwXC
+Date: Fri, 16 Oct 2026 13:36:50 +0000
+Message-ID: <574846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574844/commits/4b3dfe9dad958b02ddb4838217f4652cadd2ce30
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574846
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/versatiles-org/versatiles-rs/releases/tag/v5.2.0
-- https://github.com/versatiles-org/versatiles-rs/releases/tag/v5.3.0
-- https://github.com/versatiles-org/versatiles-rs/releases/tag/v5.4.0
----
- pkgs/by-name/ve/versatiles/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Supersedes #549642 and includes the required updates to reverse dependencies.
 
-diff --git a/pkgs/by-name/ve/versatiles/package.nix b/pkgs/by-name/ve/versatiles/package.nix
-index 4cd5d9513916..9a14ea31b416 100644
---- a/pkgs/by-name/ve/versatiles/package.nix
-+++ b/pkgs/by-name/ve/versatiles/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "versatiles";
--  version = "5.1.0";
-+  version = "5.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "versatiles-org";
-     repo = "versatiles-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M7HGsrmE6sg4wTjl97+7lRE8/jf45svfvdSc1WMC1yI=";
-+    hash = "sha256-4PgwyLIQteBgt2PAG1Aav5CZxtTHc2Y/qM95cWd9YvA=";
-   };
- 
--  cargoHash = "sha256-gwY8cgc+conuYElgSlGj7Rcdi8MBWcVPuzlSOPT5ByI=";
-+  cargoHash = "sha256-VsinNDQguSnJVO7NkaKQiXFhSVX4qenuP8gv5rlQ4GY=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Updates SIRIUS and LibVdwXC to their latest releases and fixes a minor issue in the CMAKE files of Sirius' python bindings.
+Sirius 7.12 has a release tag but no GitHub release for some reasons :shrug:
+
+https://github.com/electronic-structure/SIRIUS/releases/tag/v7.11.1
+https://gitlab.com/libvdwxc/libvdwxc/-/releases/0.5.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574846
+base-commit: 43aa19d0b8ff855376a7db6472359932782c2529
