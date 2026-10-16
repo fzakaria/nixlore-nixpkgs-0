@@ -1,21 +1,19 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "wilhelmines" <wilhelmines@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 16.0.6 -> 17.0.1, forgejo-lts: 15.0.10 -> 15.0.11
-Date: Fri, 16 Oct 2026 12:23:16 +0000
-Message-ID: <574538.r5547704576@nixpkgs.nixlore.dev>
-In-Reply-To: <574538@nixpkgs.nixlore.dev>
-References: <574538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 4.15.0 -> 5.1.0
+Date: Fri, 16 Oct 2026 12:26:17 +0000
+Message-ID: <574372.r5547739061@nixpkgs.nixlore.dev>
+In-Reply-To: <574372@nixpkgs.nixlore.dev>
+References: <574372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574538#pullrequestreview-5547704576
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574372#pullrequestreview-5547739061
+X-GitHub-Login: wilhelmines
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is investigating issues with the upgrade.
+Approved.
 
-From forgejo matrix:
+@NixOS/nixpkgs-merge-bot merge
 
-> Attention: We currently advise against upgrading to Forgejo 17.0.0. An issue is currently being investigated that prevents pushing, merging, or other code operations in some cases.
-
-> If you haven't updated yet, please wait until the issue has been investigated more thoroughly, if possible.
+Reviewed-by: wilhelmines <wilhelmines@users.noreply.github.com>
