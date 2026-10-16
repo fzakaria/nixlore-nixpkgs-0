@@ -1,31 +1,27 @@
-From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus: Remove promqltest development binary
-Date: Fri, 16 Oct 2026 08:19:00 +0000
-Message-ID: <574757.patch.4cffa6291642@nixpkgs.nixlore.dev>
-In-Reply-To: <574757@nixpkgs.nixlore.dev>
-References: <574757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fail2ban: revert fix for dovecot filter's journalmatch
+Date: Fri, 16 Oct 2026 08:21:29 +0000
+Message-ID: <574752.c6211266393@nixpkgs.nixlore.dev>
+In-Reply-To: <574752@nixpkgs.nixlore.dev>
+References: <574752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574757/commits/4cffa62916423047788697422db929c4c791f9f1
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574752#issuecomment-6211266393
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This saves ~14mb in the output size.
----
- pkgs/by-name/pr/prometheus/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prometheus/package.nix b/pkgs/by-name/pr/prometheus/package.nix
-index dc63f695a9fb..37de166e1300 100644
---- a/pkgs/by-name/pr/prometheus/package.nix
-+++ b/pkgs/by-name/pr/prometheus/package.nix
-@@ -126,6 +126,7 @@ buildGoModule (finalAttrs: {
-   excludedPackages = [
-     "documentation/prometheus-mixin"
-     "internal/tools"
-+    "promql/promqltest/cmd/migrate"
-     "web/ui/mantine-ui/src/promql/tools"
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574752`
+Commit: `88eeebe8238bdd6083c253ff412ffd37369d2b01`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- fail2ban
