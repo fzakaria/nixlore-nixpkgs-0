@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored OpenSSL libraries
-Date: Fri, 16 Oct 2026 20:00:22 +0000
-Message-ID: <570550.c6223624492@nixpkgs.nixlore.dev>
-In-Reply-To: <570550@nixpkgs.nixlore.dev>
-References: <570550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "nixos/wrappers: enforce target executable is ELF"
+Date: Fri, 16 Oct 2026 20:35:46 +0000
+Message-ID: <570085.c6224208310@nixpkgs.nixlore.dev>
+In-Reply-To: <570085@nixpkgs.nixlore.dev>
+References: <570085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-6223624492
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570085#issuecomment-6224208310
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main problem is that it is a game of whack-a-mole since we must rely upon two steps to occur: 1. upstream must bump openssl, then 2. nixpkgs must bump to the new version. It is generally preferred to just symlink our openssl if possible so that it just stays up-to-date. Otherwise I will be pinging you and it will be annoying.
+Reminder for everyone running into it and fixing it: Fixes should get backported. This change is not on release-26.05 because it'd break stuff, but the fixes of stuff that was broken on unstable fix security issues that should not stay unaddressed on stable. So please backport your fixes.
