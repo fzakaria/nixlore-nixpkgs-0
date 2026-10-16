@@ -1,42 +1,38 @@
 From: "Kirill Samoylenkov" <geekiot+github@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ergohaven-entropy: 0.3.20 -> 0.4.0
-Date: Fri, 16 Oct 2026 08:01:45 +0000
-Message-ID: <574748.patch.08f8c7cd70f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ergohaven-entropy: install upstream v2 udev rule
+Date: Fri, 16 Oct 2026 08:01:46 +0000
+Message-ID: <574748.patch.b071bcc323fe@nixpkgs.nixlore.dev>
 In-Reply-To: <574748@nixpkgs.nixlore.dev>
 References: <574748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574748/commits/08f8c7cd70f2e27eb64b43aa6f24b7e9c431a72c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574748/commits/b071bcc323fe8f2b542a2aa11083b5a2d6cfc7da
 X-GitHub-Login: geekiot-hub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Entropy >= 0.3.5 validates the contents of 59-vial.rules at runtime
+(v2 marker, USB serial, BLE KERNELS=="0005:E126:*", SUBSYSTEM) and shows
+an upgrade banner when the shipped rule is outdated. Generate the
+canonical rule from upstream linux/udev/install-vial-rules.sh instead
+of the legacy USB-only one.
 ---
- pkgs/by-name/er/ergohaven-entropy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/er/ergohaven-entropy/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/er/ergohaven-entropy/package.nix b/pkgs/by-name/er/ergohaven-entropy/package.nix
-index 0fbfe3c5591b..274cf3d0546b 100644
+index 274cf3d0546b..0e81c5ef7b52 100644
 --- a/pkgs/by-name/er/ergohaven-entropy/package.nix
 +++ b/pkgs/by-name/er/ergohaven-entropy/package.nix
-@@ -35,16 +35,16 @@ in
+@@ -89,7 +89,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   postInstall = ''
+     mkdir -p $out/lib/udev/rules.d
+     cat > $out/lib/udev/rules.d/59-vial.rules << RULES
+-    KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{serial}=="*vial:f64c2b3c*", MODE="0660", GROUP="plugdev", TAG+="uaccess"
++    # Entropy Vial hidraw access v2
++    KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{serial}=="*vial:f64c2b3c*", MODE="0660", GROUP="plugdev", TAG+="uaccess", TAG+="udev-acl"
++    KERNEL=="hidraw*", SUBSYSTEM=="hidraw", KERNELS=="0005:E126:*", MODE="0660", GROUP="plugdev", TAG+="uaccess", TAG+="udev-acl"
+     RULES
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ergohaven-entropy";
--  version = "0.3.20";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "ergohaven";
-     repo = "entropy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8RvndwWHNnktqGXDzBOml8jBzHTH6SRtiwx/qIpuYq8=";
-+    hash = "sha256-WQ7QHBy7XpikEoihSLNv4IJ8uqawlqptnb+llZjkLQk=";
-   };
- 
--  cargoHash = "sha256-8Gbdf2BLF2QYDXwYp1rCUEfjE62/sQLc+6vm5avIppo=";
-+  cargoHash = "sha256-ux777GxggvnxP1Gqu7052G1LZnb2z3SAmRi3g48VkFA=";
- 
-   __structuredAttrs = true;
- 
+     icoFileToHiColorTheme $src/assets/entropy.ico entropy $out
