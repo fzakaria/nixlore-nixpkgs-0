@@ -1,32 +1,44 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dnscache: run under systemd natively without mutable state
-Date: Fri, 16 Oct 2026 01:21:05 +0000
-Message-ID: <574229.rc4289930053@nixpkgs.nixlore.dev>
-In-Reply-To: <574229.patch.bb25e4297292@nixpkgs.nixlore.dev>
-References: <574229@nixpkgs.nixlore.dev> <574229.patch.bb25e4297292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atuin: fix e2e tests in unsandboxed darwin builds
+Date: Fri, 16 Oct 2026 01:27:04 +0000
+Message-ID: <574509.c6205922220@nixpkgs.nixlore.dev>
+In-Reply-To: <574509@nixpkgs.nixlore.dev>
+References: <574509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#discussion_r4289930053
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574509#issuecomment-6205922220
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/dnscache.nix b/nixos/tests/dnscache.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +      '';
-> +    };
-> +  };
-> +
-> +  testScript = ''
-> +    machine.wait_for_unit("tinydns.service")
-> +    machine.wait_for_unit("dnscache.service")
-> +    machine.wait_until_succeeds("DNSCACHEIP=127.0.0.1 dnsqr a www.example.com | grep -F 1.2.3.4")
+## :white_check_mark: `nixpkgs-review` result
 
-clearer to avoid what seems to be an undocumented `DNSCACHEIP` env var in favor of `dnsq` with an explicit target server IP, I think?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
 
+Command: `nixpkgs-review pr 574509`
+Commit: [`14d2383ce2cb0527f4b9f90fd766c951fd4f093f`](https://github.com/NixOS/nixpkgs/commit/14d2383ce2cb0527f4b9f90fd766c951fd4f093f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14d2383ce2cb0527f4b9f90fd766c951fd4f093f..pull/574509/head))
+Merge: [`481edd9d3a0dd644f793d48e19dd52e5443f309b`](https://github.com/NixOS/nixpkgs/commit/481edd9d3a0dd644f793d48e19dd52e5443f309b)
 
-```suggestion
-    machine.wait_until_succeeds("dnsq a www.example.com 127.0.0.1 | grep -F 1.2.3.4")
-```
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38830687832/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atuin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atuin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- atuin
