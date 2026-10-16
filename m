@@ -1,17 +1,15 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: drop mbedtls
-Date: Fri, 16 Oct 2026 19:36:01 +0000
-Message-ID: <574931.c6223235333@nixpkgs.nixlore.dev>
-In-Reply-To: <574931@nixpkgs.nixlore.dev>
-References: <574931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/etc: replace symlinks to directories atomically
+Date: Fri, 16 Oct 2026 19:36:07 +0000
+Message-ID: <574946.closed.1792179367@nixpkgs.nixlore.dev>
+In-Reply-To: <574946@nixpkgs.nixlore.dev>
+References: <574946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574931#issuecomment-6223235333
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574946
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related PR's for imhex: 
-https://github.com/WerWolv/ImHex/pull/2849
-https://github.com/WerWolv/ImHex/pull/2811
+Closed without merging.
