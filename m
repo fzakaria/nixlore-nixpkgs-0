@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
-Date: Wed, 14 Oct 2026 04:12:18 +0000
-Message-ID: <519313.r5512972086@nixpkgs.nixlore.dev>
-In-Reply-To: <519313@nixpkgs.nixlore.dev>
-References: <519313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libremdb: init at 4.5.0
+Date: Fri, 16 Oct 2026 15:23:11 +0000
+Message-ID: <519187.rc4296275176@nixpkgs.nixlore.dev>
+In-Reply-To: <519187.rc3243595090@nixpkgs.nixlore.dev>
+References: <519187@nixpkgs.nixlore.dev> <519187.rc3243595090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#pullrequestreview-5512972086
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519187#discussion_r4296275176
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/li/libremdb/package.nix b/pkgs/by-name/li/libremdb/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  meta = {
+> +    description = "Free and open source IMDb frontend";
+> +    longDescription = ''
+> +      Privacy-respecting alternative frontend for IMDb, allowing users to browse
+> +      movie and television information without ads or tracking.
+> +    '';
+> +    homepage = "https://libremdb.iket.me";
+> +    changelog = "https://github.com/zyachel/libremdb/blob/main/CHANGELOG.md";
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Using `releases/tag/${finalAttrs.src.tag}` gives the changelog for the current version, instead of the global one with everything in it
