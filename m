@@ -1,50 +1,30 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maptool: remove LD_LIBRARY_PATH hack
-Date: Fri, 16 Oct 2026 22:41:34 +0000
-Message-ID: <575019.patch.517cf239a895@nixpkgs.nixlore.dev>
-In-Reply-To: <575019@nixpkgs.nixlore.dev>
-References: <575019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whatcable: check installed app and bundled CLI
+Date: Fri, 16 Oct 2026 22:45:20 +0000
+Message-ID: <575017.c6226104249@nixpkgs.nixlore.dev>
+In-Reply-To: <575017@nixpkgs.nixlore.dev>
+References: <575017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575019/commits/517cf239a8951b35afd5ec1c6c7e0952cd104618
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575017#issuecomment-6226104249
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unnecessary after 40000008f2a5f2657938d9758b8fa52d428a4d3a.
+## :white_check_mark: `nixpkgs-review` result
 
-We can also exclude the bundled JavaFX JARs from the result, since we
-use Nixpkgs'.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575017`
+Commit: [`5b3a96f1bc34c1a1aa2352a1863e1fab014942a0`](https://github.com/NixOS/nixpkgs/commit/5b3a96f1bc34c1a1aa2352a1863e1fab014942a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5b3a96f1bc34c1a1aa2352a1863e1fab014942a0..pull/575017/head))
+Merge: [`bab3f0a9e12c12353e31665a51d2fadbb90c2878`](https://github.com/NixOS/nixpkgs/commit/bab3f0a9e12c12353e31665a51d2fadbb90c2878)
+
+Triggered by @TyceHerrman (22066434)
+Logs: https://github.com/TyceHerrman/nixpkgs-review-gha/actions/runs/38976974259/attempts/1
+
 ---
- pkgs/by-name/ma/maptool/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/ma/maptool/package.nix b/pkgs/by-name/ma/maptool/package.nix
-index 7d4dcbec66bb..091cd5c02b2a 100644
---- a/pkgs/by-name/ma/maptool/package.nix
-+++ b/pkgs/by-name/ma/maptool/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   copyDesktopItems,
-   fetchurl,
--  ffmpeg,
-   gitUpdater,
-   jre,
-   libarchive,
-@@ -117,6 +116,7 @@ stdenvNoCC.mkDerivation {
-     dest=$out/${appClasspath}
-     install -dm755 "$dest"
-     bsdtar -xf "$src" -C "$dest" --strip-components 4 opt/maptool/lib/app/{'*.jar',readme}
-+    rm -rf "$dest"/javafx-*.jar
- 
-     dest=$out/share/icons/hicolor/256x256/apps
-     install -dm755 "$dest"
-@@ -126,7 +126,6 @@ stdenvNoCC.mkDerivation {
-     install -dm755 "$dest"
-     makeWrapper ${lib.getExe jre} "$dest"/${binName} \
-       "''${gappsWrapperArgs[@]}" \
--      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ ffmpeg ]} \
-       --add-flags "${lib.concatStringsSep " " jvmArgs} net.rptools.maptool.client.LaunchInstructions"
- 
-     runHook postInstall
+- whatcable
