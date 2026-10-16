@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pybigwig: 0.3.26 -> 0.3.28
-Date: Fri, 16 Oct 2026 04:31:27 +0000
-Message-ID: <574700.patch.b2499e2ae963@nixpkgs.nixlore.dev>
-In-Reply-To: <574700@nixpkgs.nixlore.dev>
-References: <574700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] openlist: 4.2.6 -> 4.2.7
+Date: Fri, 16 Oct 2026 04:33:53 +0000
+Message-ID: <574696.r5543108723@nixpkgs.nixlore.dev>
+In-Reply-To: <574696@nixpkgs.nixlore.dev>
+References: <574696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574700/commits/b2499e2ae9630da57b3d8ae5486f7d4a8fce1c1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574696#pullrequestreview-5543108723
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pybigwig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pybigwig/default.nix b/pkgs/development/python-modules/pybigwig/default.nix
-index 8a5fddb32061..b6518e8f3e50 100644
---- a/pkgs/development/python-modules/pybigwig/default.nix
-+++ b/pkgs/development/python-modules/pybigwig/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pybigwig";
--  version = "0.3.26";
-+  version = "0.3.28";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "deeptools";
-     repo = "pyBigWig";
-     tag = version;
--    hash = "sha256-JQ1A4wY1EwTXeSOeXy3YzLv45mdHUngjk01bf7slAzw=";
-+    hash = "sha256-iVyr9rMpTHjumCjBsXWT7e5IkyJitKx4jD4dRJafRkw=";
-   };
- 
-   buildInputs = [ zlib ];
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
