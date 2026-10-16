@@ -1,17 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.epaper-dithering: 6.0.0 -> 6.1.1
-Date: Fri, 16 Oct 2026 20:03:26 +0000
-Message-ID: <574619.r5553057405@nixpkgs.nixlore.dev>
-In-Reply-To: <574619@nixpkgs.nixlore.dev>
-References: <574619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.30.0 -> 1.32.0
+Date: Fri, 16 Oct 2026 20:03:37 +0000
+Message-ID: <574953.c6223676787@nixpkgs.nixlore.dev>
+In-Reply-To: <574953@nixpkgs.nixlore.dev>
+References: <574953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574619#pullrequestreview-5553057405
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574953#issuecomment-6223676787
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574953`
+Commit: `f93b696d7e19702c6ea0fc82036cf3f976587de0`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.alexapy
+- python314Packages.alexapy
