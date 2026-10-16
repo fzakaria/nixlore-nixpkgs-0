@@ -1,17 +1,35 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kamadoatsafebase" <kamadoatsafebase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.05] nar-serve: 0.7.0 -> 0.9.0
-Date: Fri, 16 Oct 2026 14:02:39 +0000
-Message-ID: <572590.c6217189862@nixpkgs.nixlore.dev>
-In-Reply-To: <572590@nixpkgs.nixlore.dev>
-References: <572590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.rtl8852bu: unstable-2025-05-18 -> unstable-2026-10-02; unbreak for kernel 6.18
+Date: Fri, 16 Oct 2026 15:17:42 +0000
+Message-ID: <572587.r5549812502@nixpkgs.nixlore.dev>
+In-Reply-To: <572587@nixpkgs.nixlore.dev>
+References: <572587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572590#issuecomment-6217189862
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572587#pullrequestreview-5549812502
+X-GitHub-Login: kamadoatsafebase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3407
+Thanks for this! I checked a few things:
+
+- The hash is correct, and the move to `rtl8852bu-20250826` is needed because the old repo is gone (404).
+- The `postPatch` substitutions still match the new Makefile.
+- I built it on x86_64-linux for linux_6_1 (6.1.189), linux_6_6 (6.6.158), linux_6_12 (6.12.112), the default kernel (6.18.55) and latest (7.2.9). All 5 build, and each output contains `8852bu.ko`. I didn't test it on real hardware.
+
+About the patch: on mainline kernels, `drvwrap` was removed in 6.8 (49a78b05d5ca, "USB: core: Use device_driver directly in struct usb_driver and usb_device_driver"), so upstream's `>= 6.8` check is correct there. The build failed because that change was backported to stable 6.1.188 and 6.6.157. With the patch, 6.1.0–6.1.187 and 6.6.0–6.6.156 would break, but nixpkgs doesn't ship those, so this is fine for us. Could you update the patch title or add a comment to explain the backport? A more exact check would also be good to send upstream:
+```c
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 6, 157)) || \
+    (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 188) && LINUX_VERSION_CODE < KERNEL_VERSION(6, 2, 0)) || \
+    (LINUX_VERSION_CODE < KERNEL_VERSION(2, 6, 19))
+```
+Small things:
+- The version should use the commit date, `unstable-2026-10-02`, not `2026-10-10`.
+- Typo in the comment: "rlt8832bu" should be "rtl8832bu".
+- Maybe move the 7.2 comment next to `meta` instead of above `pname`.
+- (Optional) `linuxPackages_latest` is already 7.2 now. If the in-tree driver covers these chips there, a follow-up could mark the package broken for kernels `>= 7.2`. It still builds there, though, so no need to do it in this PR.
+
+Reviewed-by: kamadoatsafebase <kamadoatsafebase@users.noreply.github.com>
