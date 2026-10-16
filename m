@@ -1,46 +1,50 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rssguard: 4.8.6 -> 5.2.5, modernize, add Darwin support
-Date: Fri, 16 Oct 2026 16:27:22 +0000
-Message-ID: <574680.rc4296878441@nixpkgs.nixlore.dev>
-In-Reply-To: <574680.patch.755df5e21170@nixpkgs.nixlore.dev>
-References: <574680@nixpkgs.nixlore.dev> <574680.patch.755df5e21170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-whatsapp: 26.09 -> 26.10
+Date: Fri, 16 Oct 2026 16:30:07 +0000
+Message-ID: <574897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574680#discussion_r4296878441
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574897
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rssguard/package.nix b/pkgs/by-name/rs/rssguard/package.nix
-> @@ -2,62 +2,118 @@
-> [...]
-> -    qt6.wrapQtAppsHook
-> +    qt6.qtwebengine
->    ];
->  
-> -  # This string must have quotes around Release or the package will break!
-> -  # See https://github.com/NixOS/nixpkgs/issues/563621
-> -  cmakeBuildType = "\"Release\"";
-> +  cmakeFlags =
+https://mau.fi/blog/2026-10-mautrix-release/
+https://github.com/mautrix/whatsapp/releases/v0.2610.0
 
-looking at [the build script](https://github.com/martinrotter/rssguard/blob/5.2.5/resources/scripts/github-actions/build-linux-mac.sh) there are missing items here. 
+## Things done
 
-* `IS_DEBUILD=false`: Seems to link to the stable docs instead of unstable.
-* `ENABLE_COMPRESSED_SITEMAP` This will require adding `zlib` to allow .tar.gz objects to be added/imported.
-* `ENABLE_ICU` for unicode requires `icu` to the `buildInputs`.
-* `ENABLE_MEDIAPLAYER_*` We need to choose the right media player for the right platform.
-* `ENABLE_TESTING` We should enable testing so that we can use `doCheck = true;`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```suggestion
-  cmakeFlags = [
-    (lib.cmakeBool "IS_DEVBUILD" false)
-    (lib.cmakeBool "ENABLE_ICU" true)
-    (lib.cmakeBool "ENABLE_COMPRESSED_SITEMAP" true)
-    (lib.cmakeBool "ENABLE_MEDIAPLAYER_LIBMPV" stdenv.hostPlatform.isLinux)
-    (lib.cmakeBool "ENABLE_MEDIAPLAYER_QTMULTIMEDIA" stdenv.hostPlatform.isDarwin)
-    (lib.cmakeBool "ENABLE_TESTING" true)
-  ] ++
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I left out `ENABLE_FORCE_BUNDLE_ICONS` as I think it's for appimages but up to you if you want to set it anyways since it's in the upstream release script.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574897
+base-commit: fd5660b3d30c3b85d1d1b3910bf228f771168485
