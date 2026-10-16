@@ -1,92 +1,41 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprpolkitagent: 0.1.3 -> 0.2.0
-Date: Fri, 16 Oct 2026 05:36:37 +0000
-Message-ID: <574711.patch.7dfe0023505e@nixpkgs.nixlore.dev>
-In-Reply-To: <574711@nixpkgs.nixlore.dev>
-References: <574711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 3.79.0 -> 3.86.0
+Date: Fri, 16 Oct 2026 05:36:55 +0000
+Message-ID: <574705.c6208879801@nixpkgs.nixlore.dev>
+In-Reply-To: <574705@nixpkgs.nixlore.dev>
+References: <574705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574711/commits/7dfe0023505e6a7080fb1b2127f9884931ff2191
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574705#issuecomment-6208879801
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/hyprwm/hyprpolkitagent/releases/tag/v0.2.0
----
- pkgs/by-name/hy/hyprpolkitagent/package.nix | 38 ++++++++++++++-------
- 1 file changed, 25 insertions(+), 13 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hyprpolkitagent/package.nix b/pkgs/by-name/hy/hyprpolkitagent/package.nix
-index 5c9b8f16b807..f4323f0ffb49 100644
---- a/pkgs/by-name/hy/hyprpolkitagent/package.nix
-+++ b/pkgs/by-name/hy/hyprpolkitagent/package.nix
-@@ -4,42 +4,54 @@
-   cmake,
-   pkg-config,
-   fetchFromGitHub,
--  hyprland-qt-support,
-   hyprutils,
--  kdePackages,
-+  hyprtoolkit,
-+  hyprgraphics,
-+  hyprlang,
-+  aquamarine,
-+  pixman,
-+  libdrm,
-+  sdbus-cpp_2,
-   polkit,
--  qt6,
-+  systemd,
-+  cairo,
-+  pango,
-+  libxkbcommon,
- }:
- gcc16Stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprpolkitagent";
--  version = "0.1.3";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprpolkitagent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-39xQ6iitVz9KVJz6PPRR+pkS5hBogq25BDd24eUDOQg=";
-+    hash = "sha256-Ygn+TD4GI3jSKCBNohgITdSicAgMCDq1lJzNN5QR/5o=";
-   };
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
--    qt6.wrapQtAppsHook
-   ];
- 
-   buildInputs = [
--    hyprland-qt-support
-     hyprutils
--    kdePackages.kirigami-addons
--    kdePackages.polkit-qt-1
-+    hyprtoolkit
-+    hyprgraphics
-+    hyprlang
-+    aquamarine
-+    pixman
-+    libdrm
-+    sdbus-cpp_2
-     polkit
--    qt6.qtbase
--    qt6.qtsvg
--    qt6.qtwayland
-+    systemd
-+    cairo
-+    pango
-+    libxkbcommon
-   ];
- 
-   meta = {
--    description = "Polkit authentication agent written in QT/QML";
-+    description = "Polkit authentication agent built with hyprtoolkit";
-     homepage = "https://github.com/hyprwm/hyprpolkitagent";
-     license = lib.licenses.bsd3;
-     teams = [ lib.teams.hyprland ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 574705`
+Commit: [`96da579f96d875988e51a8b0ece49065dc5a5674`](https://github.com/NixOS/nixpkgs/commit/96da579f96d875988e51a8b0ece49065dc5a5674) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96da579f96d875988e51a8b0ece49065dc5a5674..pull/574705/head))
+Merge: [`8285c22348ee8e760199e60f508a61036cdf2383`](https://github.com/NixOS/nixpkgs/commit/8285c22348ee8e760199e60f508a61036cdf2383)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/38855907067/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ghostfolio
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ghostfolio
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ghostfolio
