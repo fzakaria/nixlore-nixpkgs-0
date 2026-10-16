@@ -1,17 +1,27 @@
-From: "loispostula" <loispostula@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-lokiexplore-app: 2.6.0 -> 3.0.0
-Date: Fri, 16 Oct 2026 20:36:27 +0000
-Message-ID: <572906.r5553401886@nixpkgs.nixlore.dev>
-In-Reply-To: <572906@nixpkgs.nixlore.dev>
-References: <572906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oci-containers: add tmpFs option
+Date: Fri, 16 Oct 2026 20:39:19 +0000
+Message-ID: <572731.rc4299111753@nixpkgs.nixlore.dev>
+In-Reply-To: <572731.rc4240769637@nixpkgs.nixlore.dev>
+References: <572731@nixpkgs.nixlore.dev> <572731.rc4240769637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572906#pullrequestreview-5553401886
-X-GitHub-Login: loispostula
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572731#discussion_r4299111753
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+> @@ -459,47 +479,52 @@ let
+> [...]
+> -        ++ [ "--pull ${escapeShellArg container.pull}" ]
+> -        ++ map escapeShellArg container.extraOptions
+> -        ++ [ container.image ]
+> -        ++ map escapeShellArg container.cmd
+> -      );
+> +      script =
+> +        let
+> +          concatOptions = O: if O == [ ] then "" else ":" + (concatStringsSep "," O);
 
-Reviewed-by: loispostula <loispostula@users.noreply.github.com>
+tested on a local nixosconfiguration
