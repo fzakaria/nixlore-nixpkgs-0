@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "suorcd" <github@bobot.lol>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] angie: 1.12.2 -> 1.12.3
-Date: Fri, 16 Oct 2026 19:51:45 +0000
-Message-ID: <574960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] angie: 1.12.2 -> 1.12.3
+Date: Fri, 16 Oct 2026 19:51:46 +0000
+Message-ID: <574960.patch.0b49ce88055f@nixpkgs.nixlore.dev>
+In-Reply-To: <574960@nixpkgs.nixlore.dev>
+References: <574960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574960/commits/0b49ce88055f30dbf67f8936406f0e20923ba069
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #573705.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Hermes Agent (deepseek-flash)
+(cherry picked from commit 00c642b2d68e1bfd33755abb4fe1ec41fc0aad05)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574960
-base-commit: 06889e34c1c7f6c74ed1126100919007f8dd86ac
+ pkgs/servers/http/angie/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
+index 6b5334142c9b..e86a35a19a00 100644
+--- a/pkgs/servers/http/angie/default.nix
++++ b/pkgs/servers/http/angie/default.nix
+@@ -9,11 +9,11 @@
+ 
+ callPackage ../nginx/generic.nix args rec {
+   pname = "angie";
+-  version = "1.12.2";
++  version = "1.12.3";
+ 
+   src = fetchurl {
+     url = "https://download.angie.software/files/angie-${version}.tar.gz";
+-    hash = "sha256-TwpRsd6N2fCSSLKEW7+k308DSHe/kvYF5Jn9f/8Jx3w=";
++    hash = "sha256-CTQ/z9ighdq443RftWjg6xbJKErWNkB9L7y/z+qLN4g=";
+   };
+ 
+   configureFlags = lib.optionals withAcme [
