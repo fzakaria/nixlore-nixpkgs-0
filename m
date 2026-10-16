@@ -1,80 +1,51 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0.6.0 -> 0.7.1
-Date: Fri, 16 Oct 2026 19:15:39 +0000
-Message-ID: <574903.c6222896933@nixpkgs.nixlore.dev>
-In-Reply-To: <574903@nixpkgs.nixlore.dev>
-References: <574903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prefetch-npm-deps: enable structuredAttrs
+Date: Fri, 16 Oct 2026 19:15:53 +0000
+Message-ID: <574943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574903#issuecomment-6222896933
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574943
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+No change in CA hashes according to `nix store make-content-addressed`
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+Part of https://github.com/NixOS/nixpkgs/issues/205690
 
-Command: `nixpkgs-review pr 574903`
-Commit: [`90c5db29900b3cbae29e654679dd4eadd1f14eca`](https://github.com/NixOS/nixpkgs/commit/90c5db29900b3cbae29e654679dd4eadd1f14eca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90c5db29900b3cbae29e654679dd4eadd1f14eca..pull/574903/head))
-Merge: [`79e4dc51e655eb0d119752b621cd9716807e0313`](https://github.com/NixOS/nixpkgs/commit/79e4dc51e655eb0d119752b621cd9716807e0313)
+## Things done
 
-Logs: https://github.com/jchw-forks/nixpkgs-review-gha/actions/runs/38950717059/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-jchw.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-jchw.cachix.org-1:byUGMejZX29xJwAi/bE1KTC0CQs6QVGAMb4g/kFGsYk=
-  ' \
-  /nix/store/z7zw15ij1p8cspi9zf0zxjri3kkcvzq1-ruffle-0.7.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-jchw.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-jchw.cachix.org-1:byUGMejZX29xJwAi/bE1KTC0CQs6QVGAMb4g/kFGsYk=
-  ' \
-  /nix/store/jkkpaw1vkj9rflbr4nrm4x5mslqm3005-ruffle-0.7.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-jchw.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-jchw.cachix.org-1:byUGMejZX29xJwAi/bE1KTC0CQs6QVGAMb4g/kFGsYk=
-  ' \
-  /nix/store/j3xh113k9grvr28vjbzg93xgd89adfpx-ruffle-0.7.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ruffle
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ruffle
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ruffle
+GitHub: https://github.com/NixOS/nixpkgs/pull/574943
+base-commit: d35dd9aa75ccb31bee87c932d99b8b737d27f22c
