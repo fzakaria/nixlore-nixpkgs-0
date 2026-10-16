@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.30.0 -> 1.32.0
-Date: Fri, 16 Oct 2026 20:03:37 +0000
-Message-ID: <574953.c6223676787@nixpkgs.nixlore.dev>
-In-Reply-To: <574953@nixpkgs.nixlore.dev>
-References: <574953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher-unwrapped: fix icon transparency
+Date: Fri, 16 Oct 2026 20:03:40 +0000
+Message-ID: <574577.merged.1792181020@nixpkgs.nixlore.dev>
+In-Reply-To: <574577@nixpkgs.nixlore.dev>
+References: <574577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574953#issuecomment-6223676787
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574577
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574953`
-Commit: `f93b696d7e19702c6ea0fc82036cf3f976587de0`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.alexapy
-- python314Packages.alexapy
+Merged into master as 2b42d96958c2d028150a2281b95f38d3012543ef.
