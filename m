@@ -1,40 +1,30 @@
-From: "whoomee" <git@miglix.eu>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxi: 1.8.3 -> 1.8.4
-Date: Fri, 16 Oct 2026 21:33:48 +0000
-Message-ID: <574993.patch.e5a6d98bf0d9@nixpkgs.nixlore.dev>
-In-Reply-To: <574993@nixpkgs.nixlore.dev>
-References: <574993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] harper-desktop: check installed bundle version and executable
+Date: Fri, 16 Oct 2026 21:34:03 +0000
+Message-ID: <574988.c6225130002@nixpkgs.nixlore.dev>
+In-Reply-To: <574988@nixpkgs.nixlore.dev>
+References: <574988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574993/commits/e5a6d98bf0d97b39bf6cbef466b2762f69c8ef36
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574988#issuecomment-6225130002
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libxi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libxi/package.nix b/pkgs/by-name/li/libxi/package.nix
-index 0475ba395175..cbde12862a42 100644
---- a/pkgs/by-name/li/libxi/package.nix
-+++ b/pkgs/by-name/li/libxi/package.nix
-@@ -12,7 +12,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libxi";
--  version = "1.8.3";
-+  version = "1.8.4";
- 
-   outputs = [
-     "out"
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/lib/libXi-${finalAttrs.version}.tar.xz";
--    hash = "sha256-etYAVvAa9PeGz+k7OncHRHcRYm/I2iY3vscakECbq+U=";
-+    hash = "sha256-3dYFe4mpGQO8L4hNVchGdECQaUXkgsNlRyYN/yhmGvw=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 574988`
+Commit: [`953e224444831fdb5c51e73c76082f6f1ead98e9`](https://github.com/NixOS/nixpkgs/commit/953e224444831fdb5c51e73c76082f6f1ead98e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/953e224444831fdb5c51e73c76082f6f1ead98e9..pull/574988/head))
+Merge: [`f262773a90ceadd8c16a9b4c8aa864f49edc8249`](https://github.com/NixOS/nixpkgs/commit/f262773a90ceadd8c16a9b4c8aa864f49edc8249)
+
+Triggered by @TyceHerrman (22066434)
+Logs: https://github.com/TyceHerrman/nixpkgs-review-gha/actions/runs/38969479074/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- harper-desktop
