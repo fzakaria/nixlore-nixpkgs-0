@@ -1,55 +1,27 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: strip codex-voice-host
-Date: Fri, 16 Oct 2026 01:29:47 +0000
-Message-ID: <574525.c6205952567@nixpkgs.nixlore.dev>
-In-Reply-To: <574525@nixpkgs.nixlore.dev>
-References: <574525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/dnscache: run under systemd natively without mutable state
+Date: Fri, 16 Oct 2026 01:36:56 +0000
+Message-ID: <574229.rc4290007324@nixpkgs.nixlore.dev>
+In-Reply-To: <574229.patch.ce0fa970c37a@nixpkgs.nixlore.dev>
+References: <574229@nixpkgs.nixlore.dev> <574229.patch.ce0fa970c37a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574525#issuecomment-6205952567
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#discussion_r4290007324
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · d1c92bb2246856948aab01e376e3a928b4a53bcb → 4e80bbca47f2fd4a3ed320f55b690fb32ebca634
+> diff --git a/nixos/modules/services/networking/dnscache.nix b/nixos/modules/services/networking/dnscache.nix
+> @@ -105,21 +122,27 @@ in
+> [...]
+> +      };
+> +      serviceConfig = {
+> +        StandardInput = "file:/dev/urandom";
+> +        # djbdns softlimit: -d DATALIMIT and -o250 open files.
+> +        LimitDATA = 3000000;
+> +        LimitNOFILE = 250;
+> +        ExecStart = "${lib.getExe' pkgs.daemontools "envuidgid"} dnscache ${lib.getExe' cfg.package "dnscache"}";
+> +      };
 
-Expand this for a reproducible command.
-```sh
-npb --base d1c92bb2246856948aab01e376e3a928b4a53bcb --head 77d2ee0ea0d210eee42b458819e9cea9ec1ff6f1 --patch 77d2ee0ea0d210eee42b458819e9cea9ec1ff6f1...4e80bbca47f2fd4a3ed320f55b690fb32ebca634 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-✅ → ✅ · 6 packages
-- `chatgpt`
-- `codex-acp`
-- `codex.tests.app-server-daemon`
-- `codex.tests.voice-runtime`
-- `codex`
-- `t3code`
-
-### `aarch64-linux`
-
-✅ → ✅ · 6 packages
-- `chatgpt`
-- `codex-acp`
-- `codex.tests.app-server-daemon`
-- `codex.tests.voice-runtime`
-- `codex`
-- `t3code`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 4 packages
-- `codex-acp`
-- `codex.tests.voice-runtime`
-- `codex`
-- `t3code`
+this feels like it's unnecessarily inlining a lot of what `dnscache-conf` already handles.  what about moving the existing `ExecStartPre` into a `runCommand` so that `dnscache-conf` can still do a lot of this stuff for us?
