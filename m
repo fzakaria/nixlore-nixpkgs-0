@@ -1,15 +1,27 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 3.79.0 -> 3.86.0
-Date: Fri, 16 Oct 2026 05:39:08 +0000
-Message-ID: <574705.c6208906149@nixpkgs.nixlore.dev>
-In-Reply-To: <574705@nixpkgs.nixlore.dev>
-References: <574705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 7.2.10 -> 7.2.11
+Date: Fri, 16 Oct 2026 05:39:33 +0000
+Message-ID: <574702.c6208911234@nixpkgs.nixlore.dev>
+In-Reply-To: <574702@nixpkgs.nixlore.dev>
+References: <574702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574705#issuecomment-6208906149
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574702#issuecomment-6208911234
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574702 --package linux_zen`
+Commit: `12795a61cb9dfb47bcc909753bdda05b907aa665`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- linux_zen
