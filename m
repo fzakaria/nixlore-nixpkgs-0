@@ -1,51 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickwit: disable LTO, fix license
-Date: Fri, 16 Oct 2026 21:40:06 +0000
-Message-ID: <574858.c6225215950@nixpkgs.nixlore.dev>
-In-Reply-To: <574858@nixpkgs.nixlore.dev>
-References: <574858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.bookmarks: patch to work with newer yazi
+Date: Fri, 16 Oct 2026 21:40:34 +0000
+Message-ID: <574998.c6225222911@nixpkgs.nixlore.dev>
+In-Reply-To: <574998@nixpkgs.nixlore.dev>
+References: <574998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574858#issuecomment-6225215950
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574998#issuecomment-6225222911
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574858`
-Commit: `41e1f644f2a5e1f2a1139b51d41d0c3f68b6ef1b`
-
----
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- quickwit
-
----
-
-quickwit
-<pre>   Compiling quickwit-jaeger v0.9.1 (/build/source/quickwit/quickwit-jaeger)
-   Compiling ansi-str v0.9.0
-   Compiling console v0.16.4
-   Compiling quickwit-control-plane v0.9.1 (/build/source/quickwit/quickwit-control-plane)
-   Compiling tonic-reflection v0.14.6
-   Compiling tonic-health v0.14.6
-   Compiling retry-policies v0.5.2
-   Compiling elasticsearch-dsl v0.4.26
-   Compiling serde_qs v1.1.2
-   Compiling clap_lex v1.1.0
-   Compiling bytecount v0.6.9
-   Compiling procfs v0.18.0
-
-thread &#x27;main&#x27; (9857) panicked at cargo-auditable/src/rustc_wrapper.rs:35:10:
-rustc was terminated by a deadly signal
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-error: could not compile `quickwit-serve` (lib)
-
-Caused by:
-  process didn&#x27;t exit successfully: `/nix/store/hlb5ksyq1hf2zps2fvl4hjzhh6nd6j17-cargo-auditable-0.7.5/bin/cargo-auditable rustc --crate-name quickwit_serve --edition=2024 quickwit-serve/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C linker-plugin-lto -C codegen-units=1 --check-cfg &#x27;cfg(docsrs,test)&#x27; --check-cfg &#x27;cfg(feature, values(&quot;datafusion&quot;, &quot;jemalloc-profiled&quot;, &quot;lambda&quot;, &quot;pprof&quot;, &quot;quickwit-lambda-client&quot;, &quot;sqs-for-tests&quot;, &quot;testsuite&quot;))&#x27; -C metadata=0c276009e048fce1 -C extra-filename=-0cfb81a4acc5e74c --out-dir /build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps --target x86_64-unknown-linux-gnu -C linker=/nix/store/j1938gsbvbhkyz4kbmvjk56r479mkw3s-gcc-wrapper-16.2.0/bin/cc -L dependency=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps -L dependency=/build/source/quickwit/target/release/deps --extern anyhow=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libanyhow-5cf59d7474f2142b.rmeta --extern async_trait=/build/source/quickwit/target/release/deps/libasync_trait-a4f00d788d0afa29.so --extern base64=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libbase64-c04b5c0740ec7235.rmeta --extern bytes=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libbytes-5e06a597ae0546ee.rmeta --extern bytesize=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libbytesize-18d4083b2896f90f.rmeta --extern elasticsearch_dsl=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libelasticsearch_dsl-b9564ec0882678b8.rmeta --extern flate2=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libflate2-d762eed8655e4fda.rmeta --extern futures=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libfutures-38915c498d73a9f3.rmeta --extern futures_util=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libfutures_util-7751d95f02cbc018.rmeta --extern glob=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libglob-3b82284efeacf16c.rmeta --extern hex=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libhex-b9cb2e9eee5bea4f.rmeta --extern http=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libhttp-67f6e96797824399.rmeta --extern http_body=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libhttp_body-2bad41b2135f3a3f.rmeta --extern http_serde=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libhttp_serde-5365e3e0df3a53f8.rmeta --extern humantime=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libhumantime-0bae3e85aca4f528.rmeta --extern hyper_util=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libhyper_util-e29f049e7ec9f6a1.rmeta --extern itertools=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libitertools-33d4ec8195a6aa4f.rmeta --extern mime_guess=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libmime_guess-b06f80cc58d11615.rmeta --extern opentelemetry=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libopentelemetry-74e21d69d5bc1ec6.rmeta --extern percent_encoding=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libpercent_encoding-54826c983ff9d9ae.rmeta --extern prost=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libprost-d191757ea1d465ac.rmeta --extern prost_types=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libprost_types-bc207cf99d5cfe89.rmeta --extern quickwit_actors=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_actors-8ec4e509ab58993c.rmeta --extern quickwit_cluster=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_cluster-0437cfd216bd67b9.rmeta --extern quickwit_common=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_common-4f732d933d9624f9.rmeta --extern quickwit_compaction=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_compaction-bf3962ab416a6de8.rmeta --extern quickwit_config=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_config-a618854855a92495.rmeta --extern quickwit_control_plane=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_control_plane-1ad84f3d76947837.rmeta --extern quickwit_doc_mapper=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_doc_mapper-09b199e343ae08af.rmeta --extern quickwit_index_management=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_index_management-25dfddbf9c4290ab.rmeta --extern quickwit_indexing=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_indexing-76eafa1470d2419f.rmeta --extern quickwit_ingest=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_ingest-c4e0ca7aef616460.rmeta --extern quickwit_jaeger=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_jaeger-c246445181dca6a4.rmeta --extern quickwit_janitor=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_janitor-bb5b9f4c55bd7892.rmeta --extern quickwit_metastore=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_metastore-f68837555449748d.rmeta --extern quickwit_metrics=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_metrics-e715b382151e74ac.rmeta --extern quickwit_opentelemetry=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_opentelemetry-fa22bf39431b2aab.rmeta --extern quickwit_proto=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_proto-62905ac15eec0051.rmeta --extern quickwit_query=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_query-a5dab2b30d80af3a.rmeta --extern quickwit_search=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_search-46c1047b65ba5aa9.rmeta --extern quickwit_storage=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_storage-d553aab9d5af7639.rmeta --extern quickwit_telemetry_exporters=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_telemetry_exporters-106d1a21890da01b.rmeta --extern quickwit_transport=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libquickwit_transport-2c7c13b6167160b5.rmeta --extern regex=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libregex-cf76f3c9fb60d793.rmeta --extern rust_embed=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/librust_embed-9e003ecca0a4eb3c.rmeta --extern serde=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libserde-7c307a4ef3161fe6.rmeta --extern serde_json=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libserde_json-2fc9e54d3f112233.rmeta --extern serde_qs=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libserde_qs-8df542b7d3c54cba.rmeta --extern serde_with=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libserde_with-03154171c828cad7.rmeta --extern thiserror=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libthiserror-828d0e1985eebc4a.rmeta --extern tokio=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libtokio-18aea4ffbb219fcd.rmeta --extern tokio_rustls=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libtokio_rustls-00012756715384b2.rmeta --extern tokio_stream=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libtokio_stream-a2f19a45a986fcb6.rmeta --extern tokio_util=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libtokio_util-ed2f7703e1591c4c.rmeta --extern tonic=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libtonic-c22fb18909f6cc1f.rmeta --extern tonic_health=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libtonic_health-16518753a760bb67.rmeta --extern tonic_reflection=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libtonic_reflection-be09e3ff33e1471d.rmeta --extern tower=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libtower-bd9c764d5c813873.rmeta --extern tower_http=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libtower_http-858298142226733b.rmeta --extern tracing=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libtracing-79edbe4c2f3022a0.rmeta --extern tracing_opentelemetry=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libtracing_opentelemetry-00b0cc2b4288ddc7.rmeta --extern utoipa=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libutoipa-cf925d39b7bba646.rmeta --extern warp=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libwarp-3e5b2e637f2d0a75.rmeta --extern zstd=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/deps/libzstd-8a8d19cb95207251.rmeta --cfg tokio_unstable -L native=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/build/aws-lc-sys-0ba085a4e3c72a00/out -L native=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/build/ring-0f80a585f028bd6f/out -L native=/build/source/quickwit/target/x86_64-unknown-linux-gnu/release/build/zstd-sys-a4c3c2b0a254f2f7/out` (exit status: 101)</pre>
+https://discourse.nixos.org/t/help-configuring-yazi-bookmarks-plugin/80589/11
