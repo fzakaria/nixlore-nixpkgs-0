@@ -1,42 +1,25 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "suorcd" <suorcd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper-desktop: 2.11.0 -> 2.13.0
-Date: Fri, 16 Oct 2026 17:01:32 +0000
-Message-ID: <574906.c6220573447@nixpkgs.nixlore.dev>
-In-Reply-To: <574906@nixpkgs.nixlore.dev>
-References: <574906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] angie: 1.12.2 -> 1.12.3
+Date: Fri, 16 Oct 2026 17:01:42 +0000
+Message-ID: <574911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574906#issuecomment-6220573447
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574911
+X-GitHub-Login: suorcd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Backport of #573705 to release-26.05.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+1.12.3 is a bugfix-only maintenance release. All 11 entries in upstream `CHANGES` for it are bugfixes, there are no security fixes, and there are no breaking changes. `release-26.05` currently ships 1.12.2, so this brings the branch up to the same patch level as master.
 
-Command: `nixpkgs-review pr 574906`
-Commit: [`6fed84c1e186f40f8be80e9e8c582c3afed52e05`](https://github.com/NixOS/nixpkgs/commit/6fed84c1e186f40f8be80e9e8c582c3afed52e05) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fed84c1e186f40f8be80e9e8c582c3afed52e05..pull/574906/head))
-Merge: [`1ae4851583255c20178e962248819bb012f19003`](https://github.com/NixOS/nixpkgs/commit/1ae4851583255c20178e962248819bb012f19003)
+The cherry-pick changes only `version` and the source `hash` in `pkgs/servers/http/angie/default.nix`. This branch's own `meta` (`homepage`, `maintainers`) is unchanged.
 
-Triggered by @TyceHerrman (22066434)
-Logs: https://github.com/TyceHerrman/nixpkgs-review-gha/actions/runs/38935879165/attempts/1
+Built and tested on x86_64-linux from this branch. It is a real rebuild rather than a cache hit, since this branch's `pkgs/servers/http/nginx/generic.nix` predates master's dynamic-module support, so angie built to a fresh store path with both local patches applied. `nix-build -A angie.passthru.tests` then built all three tests, 64 `must succeed` steps across them and 0 failures, with the three VM runs finishing in 7.46 s, 9.45 s and 9.88 s. The load-bearing check `jq -e '.angie.version' | grep '1.12.3'` passed, as did the HTTP/3 200 and HTTP/3 404 assertions. No `Test failed`, no `FAIL` and no `Traceback` in the transcript, and the `[error]` lines are nginx logging the deliberate 404s and refused upstreams that the tests count.
 
-Download packages from cache:
+**AI assistance.** The cherry-pick and the test runs are the submitter's. This text was drafted with Hermes Agent (deepseek-flash) and reviewed by the submitter before posting.
 
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://tyceherrman.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tyceherrman.cachix.org-1:O9aBx1h2nl8aS3yd1i7HXf+dqceCRYWQka2TaEAmQI8=
-  ' \
-  /nix/store/cyaxwsrrcgzaphjm4x3f33lx19r17mzk-harper-desktop-2.13.0
-```
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- harper-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/574911
+base-commit: 06889e34c1c7f6c74ed1126100919007f8dd86ac
