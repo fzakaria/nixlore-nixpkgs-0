@@ -1,77 +1,41 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: netbsd.getent
-Date: Fri, 16 Oct 2026 13:47:05 +0000
-Message-ID: <574851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuios: 0.9.3 -> 0.10.0
+Date: Fri, 16 Oct 2026 13:48:53 +0000
+Message-ID: <574847.c6216926011@nixpkgs.nixlore.dev>
+In-Reply-To: <574847@nixpkgs.nixlore.dev>
+References: <574847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574851
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574847#issuecomment-6216926011
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
-
-`nix-build -A getent`
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/job/nixpkgs/unstable/netbsd.getent.aarch64-darwin
-
-### Relevant log output
-
-```console
-Running phase: unpackPhase
-unpacking source archive /nix/store/y6ilpnx0yx169872sicyzg1zh60q5y45-getent-netbsd-filtered-src
-source root is getent-netbsd-filtered-src
-Running phase: patchPhase
-applying patch /nix/store/qzj95i91h4y95q84wcavsdc0n6qnhgl7-getent.patch
-patching file usr.bin/getent/getent.c
-Hunk #8 FAILED at 361.
-Hunk #9 FAILED at 623.
-2 out of 9 hunks FAILED -- saving rejects to file usr.bin/getent/getent.c.rej
-```
-
-### Additional context
-
-Patch failure, so fails on all arches
-
-Broken in https://github.com/NixOS/nixpkgs/pull/573715 cc @Ericson2314 
-
-### System metadata
-
-hydra
-
-### Notify maintainers
-
-@alyssais 
+Command: `nixpkgs-review pr 574847`
+Commit: `674d114acd009350aaeab6e7ac56147017036392`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  ✅ 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- tuios
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/574851
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- tuios
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- tuios
