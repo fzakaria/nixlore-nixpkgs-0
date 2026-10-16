@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deploy-rs: 0-unstable-2026-09-14 -> 0-unstable-2026-10-07
-Date: Fri, 16 Oct 2026 14:23:14 +0000
-Message-ID: <574860.patch.db05bb38481f@nixpkgs.nixlore.dev>
-In-Reply-To: <574860@nixpkgs.nixlore.dev>
-References: <574860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linyaps-box: 2.2.1 -> 2.3.5
+Date: Fri, 16 Oct 2026 14:23:20 +0000
+Message-ID: <574854.c6217580143@nixpkgs.nixlore.dev>
+In-Reply-To: <574854@nixpkgs.nixlore.dev>
+References: <574854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574860/commits/db05bb38481f6733e805f8786599ff5536c0b40b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574854#issuecomment-6217580143
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3e9083f478957918475864af985b63d08d9c4cdf)
----
- pkgs/by-name/de/deploy-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/deploy-rs/package.nix b/pkgs/by-name/de/deploy-rs/package.nix
-index 0b1d3b22ae8d..3d9fb0e19e98 100644
---- a/pkgs/by-name/de/deploy-rs/package.nix
-+++ b/pkgs/by-name/de/deploy-rs/package.nix
-@@ -7,13 +7,13 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "deploy-rs";
--  version = "0-unstable-2026-09-14";
-+  version = "0-unstable-2026-10-07";
- 
-   src = fetchFromGitHub {
-     owner = "serokell";
-     repo = "deploy-rs";
--    rev = "e760371d631165e7d8de5b0dcf148e21ec4c16f0";
--    hash = "sha256-UXFQ7tFiwn8sPz0EV4CBB2PCf/ZiGIHWn/6MXk81Lxs=";
-+    rev = "45ba3f8c5cb28396fff71671806e2550b464ac86";
-+    hash = "sha256-TQiEqCAQ4bWppfeRGX4O3lwopsgsd2OvcOHTEQRRwEQ=";
-   };
- 
-   cargoHash = "sha256-ONGMdmkKGPJ+6KF2hkZQBefkug/C5ZEqPidKR6OkCbU=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 574854`
+Commit: [`89151d04e2eec38f978b7be4236772c80367f5d7`](https://github.com/NixOS/nixpkgs/commit/89151d04e2eec38f978b7be4236772c80367f5d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89151d04e2eec38f978b7be4236772c80367f5d7..pull/574854/head))
+Merge: [`5f80942b7ca61256ecd3c216e8041e041f09003f`](https://github.com/NixOS/nixpkgs/commit/5f80942b7ca61256ecd3c216e8041e041f09003f)
+
+Triggered by @HHR2020 (76608828)
+Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/38912856376/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- linyaps-box
+- linyaps
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- linyaps-box
+- linyaps
