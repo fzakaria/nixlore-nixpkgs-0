@@ -1,30 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] command-not-found: init package
-Date: Fri, 16 Oct 2026 21:51:34 +0000
-Message-ID: <574536.rc4299694645@nixpkgs.nixlore.dev>
-In-Reply-To: <574536.patch.0d86b7ea3a31@nixpkgs.nixlore.dev>
-References: <574536@nixpkgs.nixlore.dev> <574536.patch.0d86b7ea3a31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kernel updates for 2026-10-15
+Date: Fri, 16 Oct 2026 21:53:08 +0000
+Message-ID: <574411.c6225399370@nixpkgs.nixlore.dev>
+In-Reply-To: <574411@nixpkgs.nixlore.dev>
+References: <574411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574536#discussion_r4299694645
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574411#issuecomment-6225399370
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/command-not-found.nix b/nixos/tests/command-not-found.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +          message = "command-not-found should not conflict with minimal profile's definition.";
-> +        }
-> +      ];
-> +      imports = [ (modulesPath + "/profiles/minimal.nix") ];
-> +      programs.command-not-found.dbPath = lib.toFile "fake-db" "";
-> +    };
-> +
-> +  testScript = _: /* python */ ''
-
-
-```suggestion
-  testScript = /* python */ ''
-```
+@zowoq not sure I follow, what's the reason for pushing the second half to staging-next (and on release to release-26.05 rather than its staging-nixos counterpart)?
