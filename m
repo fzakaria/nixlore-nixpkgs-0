@@ -1,27 +1,27 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rssguard: 4.8.6 -> 5.2.5, modernize, add Darwin support
-Date: Fri, 16 Oct 2026 18:50:49 +0000
-Message-ID: <574680.rc4298185487@nixpkgs.nixlore.dev>
-In-Reply-To: <574680.rc4297942016@nixpkgs.nixlore.dev>
-References: <574680@nixpkgs.nixlore.dev> <574680.rc4297942016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpantom-lsp: de-vendor zstd
+Date: Fri, 16 Oct 2026 18:51:18 +0000
+Message-ID: <574930.c6222491249@nixpkgs.nixlore.dev>
+In-Reply-To: <574930@nixpkgs.nixlore.dev>
+References: <574930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574680#discussion_r4298185487
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574930#issuecomment-6222491249
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rssguard/package.nix b/pkgs/by-name/rs/rssguard/package.nix
-> @@ -2,62 +2,118 @@
-> [...]
-> +    wrapGAppsHook4
-> +    writableTmpDirAsHomeHook
-> +  ];
-> +
->    buildInputs = [
-> +    mpv-unwrapped
-> +    qt6.qt5compat
->      qt6.qtbase
+## `nixpkgs-review` result
 
-add `zlib` and `icu` to this list as well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574930`
+Commit: `f3063c738ee892a20cc8e44e36000672dd4c7f90`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- phpantom-lsp
