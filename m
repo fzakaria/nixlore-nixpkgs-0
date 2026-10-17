@@ -1,35 +1,35 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python3Packages.autarco: use syrupy_5
-Date: Sat, 17 Oct 2026 03:58:45 +0000
-Message-ID: <575117.patch.460db5817266@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python3Packages.python-homewizard-energy: use syrupy_5
+Date: Sat, 17 Oct 2026 03:58:46 +0000
+Message-ID: <575117.patch.780410c7205a@nixpkgs.nixlore.dev>
 In-Reply-To: <575117@nixpkgs.nixlore.dev>
 References: <575117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575117/commits/460db58172661df9b2cf71ad6a89ca6d1ed0cde2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575117/commits/780410c7205a906d3d993084d03efac526ccaefd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/autarco/default.nix | 4 ++--
+ .../python-modules/python-homewizard-energy/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/autarco/default.nix b/pkgs/development/python-modules/autarco/default.nix
-index 728524308c60..acebe7cae187 100644
---- a/pkgs/development/python-modules/autarco/default.nix
-+++ b/pkgs/development/python-modules/autarco/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
+index c2a5637f2815..3c710f1c8848 100644
+--- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
++++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
+@@ -14,7 +14,7 @@
    pytest-asyncio,
    pytest-cov-stub,
    pytestCheckHook,
 -  syrupy,
 +  syrupy_5,
-   yarl,
  }:
  
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
+ buildPythonPackage (finalAttrs: {
+@@ -53,7 +53,7 @@ buildPythonPackage (finalAttrs: {
      pytest-asyncio
      pytest-cov-stub
      pytestCheckHook
@@ -37,4 +37,4 @@ index 728524308c60..acebe7cae187 100644
 +    syrupy_5
    ];
  
-   pythonImportsCheck = [ "autarco" ];
+   pythonImportsCheck = [ "homewizard_energy" ];
