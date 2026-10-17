@@ -1,19 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "irgolic" <irgolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pgbouncer: 1.25.2 -> 1.26.1
-Date: Sat, 17 Oct 2026 16:47:42 +0000
-Message-ID: <575326.r5558868669@nixpkgs.nixlore.dev>
-In-Reply-To: <575326@nixpkgs.nixlore.dev>
-References: <575326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin-desktop: 2.0.0 -> 2.0.0-unstable-2026-08-31
+Date: Sat, 17 Oct 2026 16:48:12 +0000
+Message-ID: <575247.c6236968554@nixpkgs.nixlore.dev>
+In-Reply-To: <575247@nixpkgs.nixlore.dev>
+References: <575247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575326#pullrequestreview-5558868669
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575247#issuecomment-6236968554
+X-GitHub-Login: irgolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+I should mention, qtwebengine fails to build for me on current master (both on NixOS and macOS), so this build fails too – but it builds and runs fine against the qtwebengine on current nixos-unstable.
