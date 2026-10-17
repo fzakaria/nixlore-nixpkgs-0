@@ -1,58 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python3Packages.syrupy_5: init at 5.5.3
-Date: Sat, 17 Oct 2026 04:09:54 +0000
-Message-ID: <575117.c6229470755@nixpkgs.nixlore.dev>
-In-Reply-To: <575117@nixpkgs.nixlore.dev>
-References: <575117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-next-26.05] libarchive: fetch patch for test_create_child_environment test
+Date: Sat, 17 Oct 2026 04:18:50 +0000
+Message-ID: <575119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575117#issuecomment-6229470755
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575119
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-next-26.05`, triggered by a label in #574984.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 575117`
-Commit: `09bdbf42471fab45d1116300e017dd818ea5f481`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 32 packages built:
-
-- python313Packages.hdate
-- python313Packages.autarco
-- python313Packages.gotailwind
-- python313Packages.gios
-- python313Packages.p1monitor
-- python313Packages.nettigo-air-monitor
-- python313Packages.syrupy_5
-- python313Packages.nice-go
-- python313Packages.habiticalib
-- python313Packages.python-homewizard-energy
-- python314Packages.autarco
-- python314Packages.hdate
-- python314Packages.nettigo-air-monitor
-- python314Packages.gios
-- python314Packages.p1monitor
-- python314Packages.python-homewizard-energy
-- python314Packages.habiticalib
-- python314Packages.syrupy_5
-- python314Packages.nice-go
-- python314Packages.gotailwind
-- tests.home-assistant-components.gios
-- tests.home-assistant-components.autarco
-- tests.home-assistant-components.jewish_calendar
-- tests.home-assistant-components.homewizard
-- tests.home-assistant-components.nam
-- tests.home-assistant-components.p1_monitor
-- tests.home-assistant-components.nice_go
-- python314Packages.python-roborock
-- tests.home-assistant-components.habitica
-- tests.home-assistant-components.tailwind
-- python313Packages.python-roborock
-- tests.home-assistant-components.roborock
+GitHub: https://github.com/NixOS/nixpkgs/pull/575119
+base-commit: 96fde585ca46a23690a8017c2c477e4cb16f2b44
