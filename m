@@ -1,17 +1,15 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stasis: update license
-Date: Sat, 17 Oct 2026 20:08:53 +0000
-Message-ID: <575224.r5559839173@nixpkgs.nixlore.dev>
-In-Reply-To: <575224@nixpkgs.nixlore.dev>
-References: <575224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windmill: 1.601.1 -> 1.839.0
+Date: Sat, 17 Oct 2026 20:09:40 +0000
+Message-ID: <575365.c6240196900@nixpkgs.nixlore.dev>
+In-Reply-To: <575365@nixpkgs.nixlore.dev>
+References: <575365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575224#pullrequestreview-5559839173
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575365#issuecomment-6240196900
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>
+The diff looks good, would be nice if you can run a nixpkgs-review, otherwise will do so when j get time.
