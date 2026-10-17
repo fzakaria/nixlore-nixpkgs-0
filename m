@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vale-ls: add missing `zstd` depend
-Date: Sat, 17 Oct 2026 20:32:38 +0000
-Message-ID: <575384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vale-ls: add missing `zstd` depend
+Date: Sat, 17 Oct 2026 20:32:39 +0000
+Message-ID: <575384.patch.652667185f37@nixpkgs.nixlore.dev>
+In-Reply-To: <575384@nixpkgs.nixlore.dev>
+References: <575384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575384/commits/652667185f3720299c0c48bce3599262c83b748a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,27 @@ Content-Transfer-Encoding: 8bit
 Without the change the build fails in `staging` as:
 
 > The system library `libzstd` required by crate `zstd-sys` was not found.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575384
-base-commit: 77543b70184aae72c49dbdef0e7f4e718cd65060
+ pkgs/by-name/va/vale-ls/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/va/vale-ls/package.nix b/pkgs/by-name/va/vale-ls/package.nix
+index d9483b7966b2..b1507d67487f 100644
+--- a/pkgs/by-name/va/vale-ls/package.nix
++++ b/pkgs/by-name/va/vale-ls/package.nix
+@@ -6,6 +6,7 @@
+   rustPlatform,
+   pkg-config,
+   openssl,
++  zstd,
+   vale,
+ }:
+ 
+@@ -28,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [
+     openssl
++    zstd
+   ];
+ 
+   checkFlags = [
