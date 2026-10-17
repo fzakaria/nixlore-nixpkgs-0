@@ -1,27 +1,22 @@
-From: "Kihara777" <Kihara777@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-bilibili-stream: init at 2.1.5
-Date: Sat, 17 Oct 2026 12:34:03 +0000
-Message-ID: <574725.rc4302670855@nixpkgs.nixlore.dev>
-In-Reply-To: <574725.rc4302616305@nixpkgs.nixlore.dev>
-References: <574725@nixpkgs.nixlore.dev> <574725.rc4302616305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebase-memory-mcp: 0.11.0 -> 0.12.0
+Date: Sat, 17 Oct 2026 12:41:11 +0000
+Message-ID: <574836.rc4302687648@nixpkgs.nixlore.dev>
+In-Reply-To: <574836.rc4301989125@nixpkgs.nixlore.dev>
+References: <574836@nixpkgs.nixlore.dev> <574836.rc4301989125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574725#discussion_r4302670855
-X-GitHub-Login: Kihara777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574836#discussion_r4302687648
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-bilibili-stream.nix b/pkgs/applications/video/obs-studio/plugins/obs-bilibili-stream.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Zarosmm";
-> +    repo = "obs-bilibili-stream";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-cFIPbOHhafsH1YLV8wqnRZF+df3K/cEWP6h6KuZsqNc=";
-> +  };
-> +
-> +  strictDeps = true;
+> diff --git a/pkgs/by-name/co/codebase-memory-mcp/package.nix b/pkgs/by-name/co/codebase-memory-mcp/package.nix
 
-Thanks for the valuable suggestions, investigating...
+OK so I think the correct thing to do here would be to mark it as broken on `musl`. That said, all dependencies seem to build, and it actually doesn't seem to be an impossible feat:
+
+- The web UI mebed script needs patching to use `"${LD:-ld}"` instead of `ld` (should be upstreamed)
+- There are some overflow errors caught by the `musl-gcc` that somehow gets past the regular `gcc`, but these may also be genuine errors and could be fixed
+
+For now I'll just mark it as broken on `musl`, but now it got me interested, maybe a full `musl` build is doable.
