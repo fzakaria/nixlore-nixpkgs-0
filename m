@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.dulwich if Git has `withBreakingChanges = true`
-Date: Sat, 17 Oct 2026 17:38:14 +0000
-Message-ID: <574788.c6237807914@nixpkgs.nixlore.dev>
-In-Reply-To: <574788@nixpkgs.nixlore.dev>
-References: <574788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.cqueues: install for the selected Lua interpreter
+Date: Sat, 17 Oct 2026 17:45:41 +0000
+Message-ID: <574857.c6237933610@nixpkgs.nixlore.dev>
+In-Reply-To: <574857@nixpkgs.nixlore.dev>
+References: <574857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574788#issuecomment-6237807914
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574857#issuecomment-6237933610
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@me-and thank you. It's clearly an upstream issue. My inclination is to wait and see how upstream adapts to 3.0, but let me know if this is causing an immediate breakage so I can disable the failing tests.
+the rockspec mandates 5.5. I wonder if it's the maintainer intention. Might be worth syncing with him since he is active. Without the LLM, not sure one would have found the mistakes, e.g., `nix-build -A lua51Packages.cqueues` builds fine on master. There is a "regress" folder on the repo that acts as tests. Couldn't find a target in Makefile to launch them but would be nice if we could run them to catch those errors/ask maintainer to make it easier for us to run them.
