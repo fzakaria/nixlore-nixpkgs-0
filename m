@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libzip: enable strictDeps, enable structuredAttrs
-Date: Sat, 17 Oct 2026 21:41:54 +0000
-Message-ID: <572967.merged.1792273314@nixpkgs.nixlore.dev>
-In-Reply-To: <572967@nixpkgs.nixlore.dev>
-References: <572967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] craft-fonts: init at 0.1.0
+Date: Sat, 17 Oct 2026 21:55:19 +0000
+Message-ID: <572622.rc4304672948@nixpkgs.nixlore.dev>
+In-Reply-To: <572622.rc4304439627@nixpkgs.nixlore.dev>
+References: <572622@nixpkgs.nixlore.dev> <572622.rc4304439627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572967
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572622#discussion_r4304672948
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ae4a9218f037949df75ae6ef754befaba44dc98a.
+> diff --git a/pkgs/by-name/cr/craft-fonts/package.nix b/pkgs/by-name/cr/craft-fonts/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ installFonts ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    # ArtCraft build uses CRAFT_FONTS_DIR with upstream's fonts/ tree (not fontconfig paths).
+> +    cp -r fonts $out/fonts
+
+After double check, I will remove the hook, it's useless and could duplicate the font with my own script (with the right pattern for ArtCraft app)
