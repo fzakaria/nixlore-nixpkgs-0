@@ -1,80 +1,35 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Kasifrasi" <Kasifrasi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgpu-native: 27.0.4.0 -> 29.0.1.1
-Date: Sat, 17 Oct 2026 13:24:24 +0000
-Message-ID: <575046.c6234408080@nixpkgs.nixlore.dev>
-In-Reply-To: <575046@nixpkgs.nixlore.dev>
-References: <575046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readest: update to 0.12.20, switch Linux builds to CEF and fix URI handling
+Date: Sat, 17 Oct 2026 13:55:13 +0000
+Message-ID: <574874.c6234724828@nixpkgs.nixlore.dev>
+In-Reply-To: <574874@nixpkgs.nixlore.dev>
+References: <574874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575046#issuecomment-6234408080
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574874#issuecomment-6234724828
+X-GitHub-Login: Kasifrasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > Readest's WebKitGTK build had TTS/audio problems in my setup.
+> 
+> Could you please share more details about this and ideally provide instructions to reproduce it?
+> 
+> Switching to CEF seems pretty involved and I personally would rather we avoid it if we can, especially if upstream can fix the TTS issue, thus benefiting all users.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for reviewing! On my NixOS unstable system (26.11, x86_64), running Niri on Wayland with DankMaterialShell, PipeWire 1.6.9 (including pipewire-pulse) and WirePlumber 0.5.18, Readest's WebKitGTK build produced no TTS audio through Bluetooth headphones. Playback through the built-in speakers worked. Switching to CEF resolved this.
 
-Command: `nixpkgs-review pr 575046`
-Commit: `f112dad0843e73614d5031069e01c60d05e7e9b0`
+I haven't debugged the underlying cause further. Since upstream no longer targets WebKitGTK for Linux production builds and has started removing its compatibility workarounds, I don't think spending time debugging and fixing that configuration is worthwhile. I'd rather focus on testing the CEF backend upstream now ships:
 
----
-### `aarch64-darwin`
+[#6074](https://github.com/readest/readest/pull/6074) switches official Linux builds to CEF.
 
-  ❌ 2 packages failed to build:
+[#6083](https://github.com/readest/readest/pull/6083) does the same for upstream's own Nix package.
 
-- python313Packages.wgpu
-- python314Packages.wgpu
+[#6218](https://github.com/readest/readest/pull/6218) removes WebKitGTK-specific workarounds and makes production code assume Linux uses CEF, for example by enabling canvas filters for Linux and selecting Chromium-specific file reads based on the OS.
 
-  ✅ 3 packages built:
+These changes don't prove that our current build has major compatibility failures. However, as upstream increasingly relies on Chromium behavior, further incompatibilities become more likely. Staying with WebKitGTK would leave us responsible for checking that combination and potentially maintaining our own compatibility patches.
 
-- python313Packages.rendercanvas
-- python314Packages.rendercanvas
-- wgpu-native
+Upstream has already switched its Linux packages, including deb, rpm, AppImage, Flatpak and its own Nix package, to CEF. The [Cargo.toml comments](https://github.com/readest/readest/blob/v0.12.16/apps/readest-app/src-tauri/Cargo.toml#L17-L22) explicitly state that “every Linux build that ships runs on CEF” and that WebKitGTK is retained only for the WebDriver test harness.
 
----
-
-python313Packages.wgpu
-<pre>FAILED tests/test_wgpu_native_buffer.py::test_buffer_read_no_copy - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_buffer.py::test_create_buffer_with_data[4] - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_buffer.py::test_create_buffer_with_data[11] - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_buffer.py::test_create_buffer_with_data[20] - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_buffer.py::test_create_buffer_with_data[22] - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_buffer.py::test_create_buffer_with_data[10000] - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_errors.py::test_parse_shader_error1 - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_errors.py::test_parse_shader_error2 - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_errors.py::test_parse_shader_error3 - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_errors.py::test_parse_shader_error4 - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_errors.py::test_validate_shader_error1 - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_errors.py::test_validate_shader_error2 - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_query_set.py::test_create_query_set - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_query_set.py::test_create_query_buffer - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_query_set.py::test_compute_timestamps - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_query_set.py::test_render_timestamps - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_query_set.py::test_compute_timestamps_inside_passes - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_query_set.py::test_render_timestamps_inside_passes - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_texture.py::test_16bit_norm - RuntimeError: Request adapter failed (3): Validation Error
-====== 31 failed, 70 passed, 46 skipped, 1 deselected, 1 warning in 6.36s ======</pre>
-
-python314Packages.wgpu
-<pre>FAILED tests/test_wgpu_native_buffer.py::test_buffer_read_no_copy - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_buffer.py::test_create_buffer_with_data[4] - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_buffer.py::test_create_buffer_with_data[11] - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_buffer.py::test_create_buffer_with_data[20] - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_buffer.py::test_create_buffer_with_data[22] - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_buffer.py::test_create_buffer_with_data[10000] - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_errors.py::test_parse_shader_error1 - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_errors.py::test_parse_shader_error2 - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_errors.py::test_parse_shader_error3 - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_errors.py::test_parse_shader_error4 - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_errors.py::test_validate_shader_error1 - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_errors.py::test_validate_shader_error2 - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_query_set.py::test_create_query_set - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_query_set.py::test_create_query_buffer - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_query_set.py::test_compute_timestamps - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_query_set.py::test_render_timestamps - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_query_set.py::test_compute_timestamps_inside_passes - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_query_set.py::test_render_timestamps_inside_passes - RuntimeError: Request adapter failed (3): Validation Error
-FAILED tests/test_wgpu_native_texture.py::test_16bit_norm - RuntimeError: Request adapter failed (3): Validation Error
-====== 31 failed, 70 passed, 46 skipped, 1 deselected, 1 warning in 6.58s ======</pre>
+I know that this is a substantial packaging change that needs thorough testing, but I think we need to follow upstream's transition.
