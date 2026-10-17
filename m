@@ -1,57 +1,46 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] librist: 0.2.11 -> 0.2.20 and refactor
-Date: Sat, 17 Oct 2026 14:15:55 +0000
-Message-ID: <575279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] librist: specify and test meta.pkgConfigModules
+Date: Sat, 17 Oct 2026 14:15:56 +0000
+Message-ID: <575279.patch.713ce39d93a8@nixpkgs.nixlore.dev>
+In-Reply-To: <575279@nixpkgs.nixlore.dev>
+References: <575279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575279/commits/713ce39d93a8801d8ec80857f282d18e2934a4d3
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://code.videolan.org/rist/librist/-/blob/v0.2.20/NEWS?ref_type=tags
-
-Also:
-- move cmocka to checkInputs
-- specify and test meta.pkgConfigModules
-- add -dev output
-- add obs-studio and ffmpeg-headless to passthru.tests
-
-Closes #511381
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575279
-base-commit: fb8b20b20e4e758fee450ab5f869b5fbe94cc5c4
+ pkgs/by-name/li/librist/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/li/librist/package.nix b/pkgs/by-name/li/librist/package.nix
+index 918743e08e8f..4daa608a2d90 100644
+--- a/pkgs/by-name/li/librist/package.nix
++++ b/pkgs/by-name/li/librist/package.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   lib,
++  testers,
+   fetchFromGitLab,
+   meson,
+   ninja,
+@@ -45,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
+     mbedtls
+   ];
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta = {
+     description = "Library that can be used to easily add the RIST protocol to your application";
+     homepage = "https://code.videolan.org/rist/librist";
+@@ -55,5 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     maintainers = with lib.maintainers; [ raphaelr ];
+     platforms = lib.platforms.all;
++    pkgConfigModules = [ "librist" ];
+   };
+ })
