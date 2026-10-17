@@ -1,43 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keifu: 0.6.0 -> 0.7.0
-Date: Sat, 17 Oct 2026 15:52:24 +0000
-Message-ID: <575309.patch.b197b6cdd833@nixpkgs.nixlore.dev>
-In-Reply-To: <575309@nixpkgs.nixlore.dev>
-References: <575309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.gitlabhq_gitlab: 19.4.1 -> 19.5.0
+Date: Sat, 17 Oct 2026 15:54:32 +0000
+Message-ID: <575304.c6236150840@nixpkgs.nixlore.dev>
+In-Reply-To: <575304@nixpkgs.nixlore.dev>
+References: <575304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575309/commits/b197b6cdd833aae9b982f9758ab68301863d61dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575304#issuecomment-6236150840
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keifu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ke/keifu/package.nix b/pkgs/by-name/ke/keifu/package.nix
-index ac28ca06cb3b..82613b741609 100644
---- a/pkgs/by-name/ke/keifu/package.nix
-+++ b/pkgs/by-name/ke/keifu/package.nix
-@@ -15,17 +15,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "keifu";
--  version = "0.6.0";
-+  version = "0.7.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "trasta298";
-     repo = "keifu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bHKOItxZQk9sY1p3sxANJgor7QPRvanAA9OL370Ybbs=";
-+    hash = "sha256-IV6IAB5XarQ91PSi1/1cjjM+R4oGejVzvWNPPOK5NH4=";
-   };
- 
--  cargoHash = "sha256-qS9kSj7SaDtKJx3Zv5u4Xe0q0fzkRWbVv0fHSyjxVYc=";
-+  cargoHash = "sha256-WM+FLo+YH0gWIlSs2WfXjfGpNWN8Vk2fPQ9lIYxE88Y=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575304`
+Commit: [`d3a7eefd421bf9b1a6bb57a96f35d018f1905b5f`](https://github.com/NixOS/nixpkgs/commit/d3a7eefd421bf9b1a6bb57a96f35d018f1905b5f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3a7eefd421bf9b1a6bb57a96f35d018f1905b5f..pull/575304/head))
+Merge: [`7132be47d78344f400ef1da2422077d6351f5fd2`](https://github.com/NixOS/nixpkgs/commit/7132be47d78344f400ef1da2422077d6351f5fd2)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/39046742253/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.gitlabhq_gitlab
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.gitlabhq_gitlab
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.gitlabhq_gitlab
