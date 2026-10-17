@@ -1,19 +1,30 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] readest: update to 0.12.20, switch Linux builds to CEF and fix URI handling
-Date: Sat, 17 Oct 2026 05:38:47 +0000
-Message-ID: <574874.c6230274110@nixpkgs.nixlore.dev>
-In-Reply-To: <574874@nixpkgs.nixlore.dev>
-References: <574874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: fix riscv64-linux build
+Date: Sat, 17 Oct 2026 05:45:32 +0000
+Message-ID: <574723.c6230328544@nixpkgs.nixlore.dev>
+In-Reply-To: <574723@nixpkgs.nixlore.dev>
+References: <574723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574874#issuecomment-6230274110
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574723#issuecomment-6230328544
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Readest's WebKitGTK build had TTS/audio problems in my setup.
+@phip1611 wants to merge this PR.
 
-Could you please share more details about this and ideally provide instructions to reproduce it?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phip1611 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phip1611 is a maintainer of all touched packages on the master branch.
 
-Switching to CEF seems pretty involved and I personally would rather we avoid it if we can, especially if upstream can fix the TTS issue, thus benefiting all users.
+:x: Pull Request could not be merged (#305350)
