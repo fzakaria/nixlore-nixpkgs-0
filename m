@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 155.0.4283.45 -> 155.0.4283.62
-Date: Sat, 17 Oct 2026 03:31:01 +0000
-Message-ID: <575072.c6229066927@nixpkgs.nixlore.dev>
-In-Reply-To: <575072@nixpkgs.nixlore.dev>
-References: <575072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dblab: 0.52.0 -> 0.53.0
+Date: Sat, 17 Oct 2026 03:31:35 +0000
+Message-ID: <575091.c6229072298@nixpkgs.nixlore.dev>
+In-Reply-To: <575091@nixpkgs.nixlore.dev>
+References: <575091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575072#issuecomment-6229066927
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575091#issuecomment-6229072298
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #575108
+@NixOS/nixpkgs-merge-bot merge
