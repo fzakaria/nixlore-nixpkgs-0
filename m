@@ -1,44 +1,26 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fail2ban: include fix for CVE-2026-109786
-Date: Sat, 17 Oct 2026 01:06:58 +0000
-Message-ID: <574773.c6227749435@nixpkgs.nixlore.dev>
-In-Reply-To: <574773@nixpkgs.nixlore.dev>
-References: <574773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readest: update to 0.12.20, switch Linux builds to CEF and fix URI handling
+Date: Sat, 17 Oct 2026 01:07:22 +0000
+Message-ID: <574874.r5555252350@nixpkgs.nixlore.dev>
+In-Reply-To: <574874@nixpkgs.nixlore.dev>
+References: <574874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574773#issuecomment-6227749435
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574874#pullrequestreview-5555252350
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 574773`
-Commit: [`cf5553c7c88574974f9c03b729f595f3daa41a28`](https://github.com/NixOS/nixpkgs/commit/cf5553c7c88574974f9c03b729f595f3daa41a28) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf5553c7c88574974f9c03b729f595f3daa41a28..pull/574773/head))
-Merge: [`0ff553adb218ec7dd13d7f8ed31c528b548412cb`](https://github.com/NixOS/nixpkgs/commit/0ff553adb218ec7dd13d7f8ed31c528b548412cb)
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38989174077/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fail2ban
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fail2ban
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- fail2ban
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
