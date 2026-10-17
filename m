@@ -1,12 +1,12 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
-Date: Sat, 17 Oct 2026 15:49:36 +0000
-Message-ID: <563175.rc4303321586@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2026 15:50:19 +0000
+Message-ID: <563175.rc4303324767@nixpkgs.nixlore.dev>
 In-Reply-To: <563175.patch.569e3181317d@nixpkgs.nixlore.dev>
 References: <563175@nixpkgs.nixlore.dev> <563175.patch.569e3181317d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4303321586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4303324767
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,12 +26,12 @@ Content-Transfer-Encoding: 8bit
 
 nonblocking:
 
-Use `when-let*` which is more close to the existing style
+`restore-load-path` can also be (ab)used to handle `FONTCONFIG_FILE`.  Probably we need to rename it to `restore-path` first.
 
-```suggestion
-        (when-let* ((wrapper-fontconfig-file (getenv "emacsWithPackages_fontconfigFile")))
-          (setenv "emacsWithPackages_fontconfigFile" nil)
-          (when (equal (getenv "FONTCONFIG_FILE")
-                       wrapper-fontconfig-file)
-            (setenv "FONTCONFIG_FILE" nil)))
+I think this idea is pretty cool!
+
+```elisp
+;; (ab)use `restore-path' for single-value PATH-like variable
+(funcall restore-path
+         "FONTCONFIG_FILE" "emacsWithPackages_fontconfigFile")
 ```
