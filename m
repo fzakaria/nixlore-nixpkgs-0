@@ -1,26 +1,25 @@
 From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/sshd: default UsePAM to null when PAM isn't built-in
-Date: Sat, 17 Oct 2026 07:17:35 +0000
-Message-ID: <570978.c6231116070@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2026 07:32:15 +0000
+Message-ID: <570978.c6231245741@nixpkgs.nixlore.dev>
 In-Reply-To: <570978@nixpkgs.nixlore.dev>
 References: <570978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570978#issuecomment-6231116070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570978#issuecomment-6231245741
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like it! But I do worry about a subtle case.
+Another odd case I can think of: a NixOS configuration that initially uses openssh-without-pam that is considering migrating to openssh-with-pam might choose to enable it in package first before enabling UsePAM.
 
-Last time I tried OpenSSH without PAM, I lost SSH access, since OpenSSH only allowed login if the user had a password, even if I was doing pubkey authentication. Alas, my root user had no password set, so I couldn't SSH in!
+This would seem a reasonable path to an admin who reads sshd_config to see the default UsePAM (off), but they would be surprised to find that merely changing the package was enough for UsePAM to be enabled. 
 
-This PR handles this case, since it sets UsePAM=true if the package has withPAM.
+Again, that's pretty unusual, but for OpenSSH I would like to avoid surprises.
 
-However, if anyone out there is using NixOS's SSH module but with their own build of OpenSSH (e.g
- building from HEAD?), could this accidentally remove UsePAM from their config, and thus risk locking them out?
+I would hazard a guess that this is why upstream doesn't auto enable UsePAM even when PAM is available.
 
-I think the average NixOS module wouldn't worry about this, but for OpenSSH we should err towards caution. 
+That said, perhaps there is a surprise that led you to raise this PR? E.g. you tried switching to openssh-without-pam and ran into config related issue? If so, can we somehow add a NixOS assertion to catch this? 
 
-Itd be great if this PR also added a test to cover this case somehow. (And if someone else also thought about unusual ways this might lock out existing installations.)
+For OpenSSH, I'd much prefer catching config issues at evaluation time, rather than add some behaviour that's sometimes surprising/breaking when deployed.
