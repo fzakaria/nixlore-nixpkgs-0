@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Eric Wolf" <robo-eric@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] fail2ban: add Deric-W to maintainers
-Date: Sat, 17 Oct 2026 21:59:49 +0000
-Message-ID: <575416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Deric-W
+Date: Sat, 17 Oct 2026 21:59:50 +0000
+Message-ID: <575416.patch.f29d29b8c611@nixpkgs.nixlore.dev>
+In-Reply-To: <575416@nixpkgs.nixlore.dev>
+References: <575416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575416/commits/f29d29b8c611ed8f40b733785b90abf62980b5f3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #534775.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9a9ef8510964a85ad58dd0c0361166c22019f038)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575416
-base-commit: 6d6ec8c93f0b81724788a3798bf873b66ce6b311
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5dc70d01da7b..42f204dc1cc8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6709,6 +6709,13 @@
+     githubId = 77843198;
+     name = "Vasilis Manetas";
+   };
++  Deric-W = {
++    email = "robo-eric@gmx.de";
++    github = "Deric-W";
++    githubId = 42873573;
++    name = "Eric Wolf";
++    keys = [ { fingerprint = "ADAA B6F3 A955 5589 D66C  CE61 80D2 DA42 8A4A 537F"; } ];
++  };
+   DerickEddington = {
+     email = "derick.eddington@pm.me";
+     github = "DerickEddington";
