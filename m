@@ -1,15 +1,24 @@
-From: "activexray" <activexray@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enzyme: 0.0.302 -> 0.0.303
-Date: Sat, 17 Oct 2026 22:08:17 +0000
-Message-ID: <575262.c6241964304@nixpkgs.nixlore.dev>
-In-Reply-To: <575262@nixpkgs.nixlore.dev>
-References: <575262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] verible: fix build on aarch64-darwin
+Date: Sat, 17 Oct 2026 22:10:56 +0000
+Message-ID: <575419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575262#issuecomment-6241964304
-X-GitHub-Login: activexray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575419
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #541557.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575419
+base-commit: 6d6ec8c93f0b81724788a3798bf873b66ce6b311
