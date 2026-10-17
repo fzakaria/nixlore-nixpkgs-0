@@ -1,46 +1,42 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dufs: 0.46.0 -> 0.47.0
-Date: Sat, 17 Oct 2026 04:02:27 +0000
-Message-ID: <575118.patch.fab418a4038c@nixpkgs.nixlore.dev>
-In-Reply-To: <575118@nixpkgs.nixlore.dev>
-References: <575118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agent-browser: 0.38.2 -> 0.39.1
+Date: Sat, 17 Oct 2026 04:06:04 +0000
+Message-ID: <575085.c6229433480@nixpkgs.nixlore.dev>
+In-Reply-To: <575085@nixpkgs.nixlore.dev>
+References: <575085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575118/commits/fab418a4038c8c9e5deb160f8e43fcdfc21eff90
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575085#issuecomment-6229433480
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sigoden/dufs/compare/v0.46.0...v0.47.0
-Changelog: https://github.com/sigoden/dufs/blob/v0.47.0/CHANGELOG.md
+## :x: `nixpkgs-review` result
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575085`
+Commit: [`5d9e89fb55dc2e521695e2a7c95d4daedea2bd3e`](https://github.com/NixOS/nixpkgs/commit/5d9e89fb55dc2e521695e2a7c95d4daedea2bd3e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d9e89fb55dc2e521695e2a7c95d4daedea2bd3e..pull/575085/head))
+Merge: [`72c23a7f03d9bc7f2a381817e11b9e13ca8318b0`](https://github.com/NixOS/nixpkgs/commit/72c23a7f03d9bc7f2a381817e11b9e13ca8318b0)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/38994401862/attempts/2
+
 ---
- pkgs/by-name/du/dufs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/du/dufs/package.nix b/pkgs/by-name/du/dufs/package.nix
-index bec0a0a62b08..5083a39affc2 100644
---- a/pkgs/by-name/du/dufs/package.nix
-+++ b/pkgs/by-name/du/dufs/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dufs";
--  version = "0.46.0";
-+  version = "0.47.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigoden";
-     repo = "dufs";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Be7aJ5Bo5JSMcyyWsZ3ZamQ691TSIO4Ylxzil7UNJxk=";
-+    hash = "sha256-wGRu0E4uAlNtBIZ7C9O0S9VAjQjdn2M0/KV8mqgQWDU=";
-   };
- 
--  cargoHash = "sha256-H2ew+sb60UnXe3Dls9MSKwAk4hT/yLSbgZz6pVOkHQQ=";
-+  cargoHash = "sha256-DFJjJ8e3EdNC+4AcSXwNPOvJ6rbb7wZR44gmyZzDI2o=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- agent-browser
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- agent-browser
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- agent-browser
