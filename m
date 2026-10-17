@@ -1,31 +1,17 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] multiqc: use python_0
-Date: Sat, 17 Oct 2026 20:34:06 +0000
-Message-ID: <575385.patch.9daf563f021f@nixpkgs.nixlore.dev>
-In-Reply-To: <575385@nixpkgs.nixlore.dev>
-References: <575385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: add missing `zstd` depend
+Date: Sat, 17 Oct 2026 20:34:38 +0000
+Message-ID: <575382.r5559951333@nixpkgs.nixlore.dev>
+In-Reply-To: <575382@nixpkgs.nixlore.dev>
+References: <575382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575385/commits/9daf563f021f9f493d87001b4623afa3fcbab302
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575382#pullrequestreview-5559951333
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/multiqc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
-index 862733e361fa..0885ee98a621 100644
---- a/pkgs/by-name/mu/multiqc/package.nix
-+++ b/pkgs/by-name/mu/multiqc/package.nix
-@@ -53,7 +53,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     humanize
-     importlib-metadata
-     jinja2
--    kaleido
-+    kaleido_0
-     markdown
-     natsort
-     numpy
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
