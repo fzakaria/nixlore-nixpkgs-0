@@ -1,64 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.odfdo: 3.22.10 -> 3.27.1
-Date: Sat, 17 Oct 2026 00:18:36 +0000
-Message-ID: <575048.patch.4ff2e3482133@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.odsgenerator: 1.12.0 -> 1.16.0
+Date: Sat, 17 Oct 2026 00:18:37 +0000
+Message-ID: <575048.patch.914c4b3dcc8c@nixpkgs.nixlore.dev>
 In-Reply-To: <575048@nixpkgs.nixlore.dev>
 References: <575048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575048/commits/4ff2e34821335a4adba9faad65501ae5700f3298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575048/commits/914c4b3dcc8c6f793f1b6e57a3706dd4c3a553fb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jdum/odfdo/compare/v3.22.10...v3.27.1
-
-Changelog: https://github.com/jdum/odfdo/blob/v3.27.1/CHANGES.md
+Diff: https://github.com/jdum/odsgenerator/compare/v1.12.0...v1.16.0
 ---
- pkgs/development/python-modules/odfdo/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/odsgenerator/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/odfdo/default.nix b/pkgs/development/python-modules/odfdo/default.nix
-index 292a0dbf23db..cca8a4b078e8 100644
---- a/pkgs/development/python-modules/odfdo/default.nix
-+++ b/pkgs/development/python-modules/odfdo/default.nix
-@@ -5,23 +5,27 @@
-   pytestCheckHook,
-   lxml,
-   pillow,
-+  typing-extensions,
-   uv-build,
+diff --git a/pkgs/development/python-modules/odsgenerator/default.nix b/pkgs/development/python-modules/odsgenerator/default.nix
+index 8642be0be7ce..5e6f3aa3e7b3 100644
+--- a/pkgs/development/python-modules/odsgenerator/default.nix
++++ b/pkgs/development/python-modules/odsgenerator/default.nix
+@@ -9,14 +9,14 @@
  }:
  buildPythonPackage (finalAttrs: {
-   pname = "odfdo";
--  version = "3.22.10";
-+  version = "3.27.1";
+   pname = "odsgenerator";
+-  version = "1.12.0";
++  version = "1.16.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "jdum";
-     repo = "odfdo";
+     repo = "odsgenerator";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-H/aJhWqkQGtG7bppM1AxWo/GBGYR6qAF7d/nxrby30M=";
-+    hash = "sha256-vlIYTLMmRMusdgo10qM/fEJL/3lm5fqwjArIhSQOzQ4=";
+-    hash = "sha256-FfwyqNI5Hz2Muoe/VWgQigea6D042UoRbXDV9GNV4w4=";
++    hash = "sha256-yeLG84lK3inZvE934hzjAZ+155PGST5qNXUhzIh3UDg=";
    };
  
    build-system = [ uv-build ];
- 
--  dependencies = [ lxml ];
-+  dependencies = [
-+    lxml
-+    typing-extensions
-+  ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-@@ -29,6 +33,7 @@ buildPythonPackage (finalAttrs: {
+@@ -31,8 +31,6 @@ buildPythonPackage (finalAttrs: {
    ];
  
-   meta = {
-+    changelog = "https://github.com/jdum/odfdo/blob/${finalAttrs.src.tag}/CHANGES.md";
-     description = "OpenDocument Format (ODF, ISO/IEC 26300) library for Python";
-     homepage = "https://github.com/jdum/odfdo";
-     license = lib.licenses.asl20;
+   postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build>=0.9.0,<0.10.0" "uv_build"
+     substituteInPlace tests/test_cli.py \
+       --replace-fail '"odsgenerator"' "\"$out/bin/odsgenerator\""
+   '';
