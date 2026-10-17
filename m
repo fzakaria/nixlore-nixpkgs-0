@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.denon-rs232: 4.2.3 -> 4.3.1
-Date: Sat, 17 Oct 2026 07:23:12 +0000
-Message-ID: <575161.patch.d3d9cc265a84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.denon-rs232: remove diabled
+Date: Sat, 17 Oct 2026 07:23:13 +0000
+Message-ID: <575161.patch.23e5e70ae61b@nixpkgs.nixlore.dev>
 In-Reply-To: <575161@nixpkgs.nixlore.dev>
 References: <575161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575161/commits/d3d9cc265a84f67188e05b62c40ba5c10a8bf6e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575161/commits/23e5e70ae61bbefa43861ea254131b6c16138461
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/denon-rs232/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/denon-rs232/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/denon-rs232/default.nix b/pkgs/development/python-modules/denon-rs232/default.nix
-index 3b66dbf41463..a2eceb952665 100644
+index a2eceb952665..aa5448fdc167 100644
 --- a/pkgs/development/python-modules/denon-rs232/default.nix
 +++ b/pkgs/development/python-modules/denon-rs232/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "denon-rs232";
--  version = "4.2.3";
-+  version = "4.3.1";
+@@ -5,7 +5,6 @@
+   pytest-asyncio,
+   pytest-timeout,
+   pytestCheckHook,
+-  pythonOlder,
+   serialx,
+   uv-build,
+ }:
+@@ -15,8 +14,6 @@ buildPythonPackage (finalAttrs: {
+   version = "4.3.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
+-  disabled = pythonOlder "3.12";
+-
+   src = fetchFromGitHub {
      owner = "home-assistant-libs";
      repo = "denon-rs232";
-     tag = finalAttrs.version;
--    hash = "sha256-3GgXbhNVmMNZycgSoqqoFVWZp3pRCwy0V1Dagt8TpC8=";
-+    hash = "sha256-PIYzoMa2FQhdZGLGc955RN5/Gd0Vk7K+UzUoc0Wv/uM=";
-   };
- 
-   build-system = [ uv-build ];
