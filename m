@@ -1,40 +1,144 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] python3Packages.vehicle: use syrupy_5
-Date: Sat, 17 Oct 2026 03:58:50 +0000
-Message-ID: <575117.patch.c744b03c7699@nixpkgs.nixlore.dev>
-In-Reply-To: <575117@nixpkgs.nixlore.dev>
-References: <575117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 333 -> 334
+Date: Sat, 17 Oct 2026 03:58:51 +0000
+Message-ID: <575102.c6229357170@nixpkgs.nixlore.dev>
+In-Reply-To: <575102@nixpkgs.nixlore.dev>
+References: <575102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575117/commits/c744b03c7699b9605427dca787af46810a8102a4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575102#issuecomment-6229357170
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vehicle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 353adf2b445918e611dfe26e27876696d640f48f → 10e95310eb345b139546854c82854f8186b060a5
 
-diff --git a/pkgs/development/python-modules/vehicle/default.nix b/pkgs/development/python-modules/vehicle/default.nix
-index f93df8a084d2..f4fb5eb7936c 100644
---- a/pkgs/development/python-modules/vehicle/default.nix
-+++ b/pkgs/development/python-modules/vehicle/default.nix
-@@ -11,7 +11,7 @@
-   pytest-cov-stub,
-   pytestCheckHook,
-   rich,
--  syrupy,
-+  syrupy_5,
-   typer,
-   yarl,
- }:
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-     pytest-asyncio
-     pytest-cov-stub
-     pytestCheckHook
--    syrupy
-+    syrupy_5
-   ]
-   ++ lib.concatAttrValues optional-dependencies;
- 
+Expand this for a reproducible command.
+```sh
+npb --base 353adf2b445918e611dfe26e27876696d640f48f --head 87749ac35bd85768934115cde37ec5652907762e --patch 87749ac35bd85768934115cde37ec5652907762e...10e95310eb345b139546854c82854f8186b060a5 -s x86_64-lin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 35 packages
+- `diffoscopeMinimal`
+- `diffoscope`
+- `tests.dotnet.final-attrs.check-output`
+- `tests.dotnet.final-attrs.output-matches-const`
+- `tests.dotnet.final-attrs.override-has-no-effect`
+- `tests.dotnet.final-attrs.override-modifies-output`
+- `tests.dotnet.structured-attrs.check-output`
+- `tests.dotnet.use-dotnet-from-env.fallback`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-path-env`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-root-env`
+- `tests.replaceVars.replaceVars.succeeds-with-exemption`
+- `tests.replaceVars.replaceVars.succeeds`
+- `tests.replaceVars.replaceVarsWith.succeeds-with-exemption`
+- `tests.replaceVars.replaceVarsWith.succeeds`
+- `tests.substitute.legacySingleArg`
+- `tests.substitute.legacySingleReplace`
+- `tests.substitute.legacyString`
+- `tests.substitute.legacyVar`
+- `tests.substitute.substitutions`
+- `tests.testers.testEqualContents.emptyFileAndDir`
+- `tests.testers.testEqualContents.equalDir`
+- `tests.testers.testEqualContents.equalExe`
+- `tests.testers.testEqualContents.fileDiff`
+- `tests.testers.testEqualContents.fileMissing`
+- `tests.testers.testEqualContents.nonExistentPath`
+- `tests.testers.testEqualContents.unequalExeInDir`
+- `tests.testers.testEqualContents.unequalExe`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin`
+- `tests.writers.data.json`
+- `tests.writers.data.toml`
+- `tests.writers.data.yaml`
+
+### `aarch64-linux`
+
+✅ → ✅ · 35 packages
+- `diffoscopeMinimal`
+- `diffoscope`
+- `tests.dotnet.final-attrs.check-output`
+- `tests.dotnet.final-attrs.output-matches-const`
+- `tests.dotnet.final-attrs.override-has-no-effect`
+- `tests.dotnet.final-attrs.override-modifies-output`
+- `tests.dotnet.structured-attrs.check-output`
+- `tests.dotnet.use-dotnet-from-env.fallback`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-path-env`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-root-env`
+- `tests.replaceVars.replaceVars.succeeds-with-exemption`
+- `tests.replaceVars.replaceVars.succeeds`
+- `tests.replaceVars.replaceVarsWith.succeeds-with-exemption`
+- `tests.replaceVars.replaceVarsWith.succeeds`
+- `tests.substitute.legacySingleArg`
+- `tests.substitute.legacySingleReplace`
+- `tests.substitute.legacyString`
+- `tests.substitute.legacyVar`
+- `tests.substitute.substitutions`
+- `tests.testers.testEqualContents.emptyFileAndDir`
+- `tests.testers.testEqualContents.equalDir`
+- `tests.testers.testEqualContents.equalExe`
+- `tests.testers.testEqualContents.fileDiff`
+- `tests.testers.testEqualContents.fileMissing`
+- `tests.testers.testEqualContents.nonExistentPath`
+- `tests.testers.testEqualContents.unequalExeInDir`
+- `tests.testers.testEqualContents.unequalExe`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin`
+- `tests.writers.data.json`
+- `tests.writers.data.toml`
+- `tests.writers.data.yaml`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 35 packages
+- `diffoscopeMinimal`
+- `diffoscope`
+- `tests.dotnet.final-attrs.check-output`
+- `tests.dotnet.final-attrs.output-matches-const`
+- `tests.dotnet.final-attrs.override-has-no-effect`
+- `tests.dotnet.final-attrs.override-modifies-output`
+- `tests.dotnet.structured-attrs.check-output`
+- `tests.dotnet.use-dotnet-from-env.fallback`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-path-env`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-root-env`
+- `tests.replaceVars.replaceVars.succeeds-with-exemption`
+- `tests.replaceVars.replaceVars.succeeds`
+- `tests.replaceVars.replaceVarsWith.succeeds-with-exemption`
+- `tests.replaceVars.replaceVarsWith.succeeds`
+- `tests.substitute.legacySingleArg`
+- `tests.substitute.legacySingleReplace`
+- `tests.substitute.legacyString`
+- `tests.substitute.legacyVar`
+- `tests.substitute.substitutions`
+- `tests.testers.testEqualContents.emptyFileAndDir`
+- `tests.testers.testEqualContents.equalDir`
+- `tests.testers.testEqualContents.equalExe`
+- `tests.testers.testEqualContents.fileDiff`
+- `tests.testers.testEqualContents.fileMissing`
+- `tests.testers.testEqualContents.nonExistentPath`
+- `tests.testers.testEqualContents.unequalExeInDir`
+- `tests.testers.testEqualContents.unequalExe`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin`
+- `tests.writers.data.json`
+- `tests.writers.data.toml`
+- `tests.writers.data.yaml`
