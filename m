@@ -1,24 +1,70 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] xrizer: 0.5 -> 0.6
-Date: Sat, 17 Oct 2026 21:31:05 +0000
-Message-ID: <575405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xrizer: 0.5 -> 0.6
+Date: Sat, 17 Oct 2026 21:31:06 +0000
+Message-ID: <575405.patch.ac22893abcba@nixpkgs.nixlore.dev>
+In-Reply-To: <575405@nixpkgs.nixlore.dev>
+References: <575405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575405/commits/ac22893abcbad101b2bae79b5d563253ec4d63ec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #573377.
+https://github.com/Supreeeme/xrizer/releases/tag/v0.6
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit a61a96905ed95f0e09e7898894bdae1cb20b2243)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575405
-base-commit: ba0d478150b22604aee84b76d013582714f60779
+ pkgs/by-name/xr/xrizer/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/xr/xrizer/package.nix b/pkgs/by-name/xr/xrizer/package.nix
+index 7ddf369be4b9..f047acba84ac 100644
+--- a/pkgs/by-name/xr/xrizer/package.nix
++++ b/pkgs/by-name/xr/xrizer/package.nix
+@@ -1,6 +1,5 @@
+ {
+   fetchFromGitHub,
+-  fetchpatch2,
+   lib,
+   libGL,
+   libxkbcommon,
+@@ -21,16 +20,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "xrizer";
+-  version = "0.5";
++  version = "0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Supreeeme";
+     repo = "xrizer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-y/K+eXECUi9wGol0IUuIUI9hqhEN8GHaOO5i1xMFNQo=";
++    hash = "sha256-o8iZfY2WbaWS6c+RHvhbTePzZZAn0N1Iq39scp4AtRQ=";
+   };
+ 
+-  cargoHash = "sha256-btGPIujawY5NPmx7hGBxW5ZYi2RvboyQpfw6fA3c3jE=";
++  cargoHash = "sha256-HVeKLohd73oBoiQHZE5jGwDJeLvR4J8I5zRnYvZlHoA=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -44,9 +43,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     openxr-loader
+   ];
+ 
++  buildNoDefaultFeatures = true;
++  buildFeatures = [
++    "monado"
++  ];
++
++  env.XRIZER_VERSION = finalAttrs.version;
++
+   postPatch = ''
+-    substituteInPlace Cargo.toml \
+-      --replace-fail 'features = ["static"]' 'features = ["linked"]'
+     substituteInPlace src/graphics_backends/gl.rs \
+       --replace-fail 'libGLX.so.0' '${lib.getLib libGL}/lib/libGLX.so.0'
+   '';
