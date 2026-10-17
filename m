@@ -1,40 +1,57 @@
-From: "Defelo" <mail@defelo.de>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glance: 0.8.6 -> 0.8.7
-Date: Sat, 17 Oct 2026 14:14:14 +0000
-Message-ID: <575278.patch.0b99a5b1a5c6@nixpkgs.nixlore.dev>
-In-Reply-To: <575278@nixpkgs.nixlore.dev>
-References: <575278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] librist: 0.2.11 -> 0.2.20 and refactor
+Date: Sat, 17 Oct 2026 14:15:55 +0000
+Message-ID: <575279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575278/commits/0b99a5b1a5c625e00f6a71d5d9078b2dc436201e
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575279
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/glanceapp/glance/releases/tag/v0.8.7
-Diff: https://github.com/glanceapp/glance/compare/v0.8.6...v0.8.7
----
- pkgs/by-name/gl/glance/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://code.videolan.org/rist/librist/-/blob/v0.2.20/NEWS?ref_type=tags
 
-diff --git a/pkgs/by-name/gl/glance/package.nix b/pkgs/by-name/gl/glance/package.nix
-index 1ec486b75fcf..0fc564598d72 100644
---- a/pkgs/by-name/gl/glance/package.nix
-+++ b/pkgs/by-name/gl/glance/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "glance";
--  version = "0.8.6";
-+  version = "0.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "glanceapp";
-     repo = "glance";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qwDinEolS5YdWOmMjrDyEPM1yjXKg1ixeTgeFB6Bgsc=";
-+    hash = "sha256-M6HTqZOx0wH34r6NHC/j1u3XaVnAVAui4Zz/If8AuOI=";
-   };
- 
-   vendorHash = "sha256-LDrwxkWKNPWUiJOG3NAOquWstdYX88KiOe2LO42WliA=";
+Also:
+- move cmocka to checkInputs
+- specify and test meta.pkgConfigModules
+- add -dev output
+- add obs-studio and ffmpeg-headless to passthru.tests
+
+Closes #511381
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575279
+base-commit: fb8b20b20e4e758fee450ab5f869b5fbe94cc5c4
