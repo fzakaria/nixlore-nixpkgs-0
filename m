@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupatch: add patches for CVE-2026-56288, CVE-2026-56289
-Date: Sat, 17 Oct 2026 19:13:23 +0000
-Message-ID: <575363.c6239318929@nixpkgs.nixlore.dev>
-In-Reply-To: <575363@nixpkgs.nixlore.dev>
-References: <575363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: add patch for CVE-2025-46394
+Date: Sat, 17 Oct 2026 19:13:25 +0000
+Message-ID: <575361.c6239319312@nixpkgs.nixlore.dev>
+In-Reply-To: <575361@nixpkgs.nixlore.dev>
+References: <575361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575363#issuecomment-6239318929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575361#issuecomment-6239319312
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
