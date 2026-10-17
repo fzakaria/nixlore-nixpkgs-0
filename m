@@ -1,19 +1,17 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.10.11 -> 0.10.12
-Date: Sat, 17 Oct 2026 07:23:17 +0000
-Message-ID: <575106.r5556824145@nixpkgs.nixlore.dev>
-In-Reply-To: <575106@nixpkgs.nixlore.dev>
-References: <575106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-dropbox-api: 0.1.4 -> 0.1.6
+Date: Sat, 17 Oct 2026 07:23:31 +0000
+Message-ID: <575160.r5556825209@nixpkgs.nixlore.dev>
+In-Reply-To: <575160@nixpkgs.nixlore.dev>
+References: <575160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575106#pullrequestreview-5556824145
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575160#pullrequestreview-5556825209
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM.
-
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
