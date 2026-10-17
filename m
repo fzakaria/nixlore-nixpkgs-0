@@ -1,32 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.urllib3-future: skip tests that are incompatible with python-socks v3
-Date: Sat, 17 Oct 2026 20:38:31 +0000
-Message-ID: <575392.patch.a5f77575944c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.niquests: skip tests that are incompatible with python-socks v3
+Date: Sat, 17 Oct 2026 20:38:32 +0000
+Message-ID: <575392.patch.c26b61ef7a2c@nixpkgs.nixlore.dev>
 In-Reply-To: <575392@nixpkgs.nixlore.dev>
 References: <575392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575392/commits/a5f77575944c57d0ebe5bce3a542ee00393d1fe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575392/commits/c26b61ef7a2c701817de1e3d902f86b407f60047
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/urllib3-future/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/niquests/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
-index 186232836732..87d98db2e77f 100644
---- a/pkgs/development/python-modules/urllib3-future/default.nix
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -84,6 +84,9 @@ buildPythonPackage (finalAttrs: {
-   disabledTestPaths = [
-     # test connects to the internet
-     "test/contrib/test_resolver.py::test_url_resolver"
-+    # https://github.com/jawah/urllib3.future/issues/437
-+    "test/contrib/asynchronous/test_socks.py"
-+    "test/contrib/test_socks.py"
-   ];
+diff --git a/pkgs/development/python-modules/niquests/default.nix b/pkgs/development/python-modules/niquests/default.nix
+index c0da7f71d246..4fde1aa3d909 100644
+--- a/pkgs/development/python-modules/niquests/default.nix
++++ b/pkgs/development/python-modules/niquests/default.nix
+@@ -73,6 +73,8 @@ buildPythonPackage (finalAttrs: {
+   ++ finalAttrs.passthru.optional-dependencies.socks;
  
-   meta = {
+   disabledTestPaths = [
++    # broken by python-socks v3
++    "tests/test_lowlevel.py::test_use_proxy_from_environment"
+     # tests connect to the internet
+     "tests/test_requests.py"
+     # we don't care about coverage
