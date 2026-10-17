@@ -1,51 +1,55 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "yuannan" <brandon@emergence.ltd>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dislocker: switch to openssl
-Date: Sat, 17 Oct 2026 07:50:50 +0000
-Message-ID: <575164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dislocker: 0.7.3-unstable-2025-09-07 -> 0.7.3-unstable-2026-08-31
+Date: Sat, 17 Oct 2026 07:50:51 +0000
+Message-ID: <575164.patch.9cdd740cde4d@nixpkgs.nixlore.dev>
+In-Reply-To: <575164@nixpkgs.nixlore.dev>
+References: <575164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575164/commits/9cdd740cde4d323314878cc0d6676f52bff4d779
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/574931, https://github.com/Aorimn/dislocker/commit/9bfd16724f3109e6e964f407391200c63c8dc9f9
-
-Can't really check whether this thing is working, i don't have any bitlocker drives on hand, but the crypto binding tests are passing at least.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575164
-base-commit: a4ccde2b18fab5cf260f3a84028811a5c688af1f
+ pkgs/by-name/di/dislocker/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/di/dislocker/package.nix b/pkgs/by-name/di/dislocker/package.nix
+index cb6450ee6a2d..9b44fbdc4ada 100644
+--- a/pkgs/by-name/di/dislocker/package.nix
++++ b/pkgs/by-name/di/dislocker/package.nix
+@@ -6,17 +6,18 @@
+   pkg-config,
+   fuse3,
+   mbedtls,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dislocker";
+-  version = "0.7.3-unstable-2025-09-07";
++  version = "0.7.3-unstable-2026-08-31";
+ 
+   src = fetchFromGitHub {
+     owner = "Aorimn";
+     repo = "dislocker";
+-    rev = "4ff070f0ea9e56948ab316fb76b91f54dd6727aa";
+-    hash = "sha256-hrIt5D9YjBWs0Q9chWGQM2bo1SZ7qLCd898zFHWWcqA=";
++    rev = "0706462db88efe8df88150e4c3e4332b808f4581";
++    hash = "sha256-lH2BdMcseZDw5gtzY5V0Gyy4MS0I8Vlyb0uZkkZdcbM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,6 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   env.CFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-DFUSE_DARWIN_ENABLE_EXTENSIONS=0";
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
++
+   meta = {
+     description = "Read BitLocker encrypted partitions in Linux";
+     homepage = "https://github.com/Aorimn/dislocker";
