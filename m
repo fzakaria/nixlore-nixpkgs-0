@@ -1,54 +1,53 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "yueyinqiu" <yueyinqiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/manticore: Add package option
-Date: Sat, 17 Oct 2026 10:30:53 +0000
-Message-ID: <575204.patch.c3d47667acb2@nixpkgs.nixlore.dev>
-In-Reply-To: <575204@nixpkgs.nixlore.dev>
-References: <575204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] never-idle: init at 0.2.4
+Date: Sat, 17 Oct 2026 10:32:43 +0000
+Message-ID: <575205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575204/commits/c3d47667acb2002fff99e9ece9cb025544ca66a6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575205
+X-GitHub-Login: yueyinqiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 58b4c115867f30139461b407d7e837c2578b3ea4)
----
- nixos/modules/services/search/manticore.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Adds never-idle. (Also added myself into the maintainer list.)
 
-diff --git a/nixos/modules/services/search/manticore.nix b/nixos/modules/services/search/manticore.nix
-index 58814cc91b45..1598f2968f6d 100644
---- a/nixos/modules/services/search/manticore.nix
-+++ b/nixos/modules/services/search/manticore.nix
-@@ -45,6 +45,8 @@ in
- 
-       enable = lib.mkEnableOption "Manticoresearch";
- 
-+      package = lib.mkPackageOption pkgs "manticoresearch" { };
-+
-       settings = lib.mkOption {
-         default = {
-           searchd = {
-@@ -90,18 +92,18 @@ in
-   config = lib.mkIf cfg.enable {
- 
-     systemd = {
--      packages = [ pkgs.manticoresearch ];
-+      packages = [ cfg.package ];
-       services.manticore = {
-         wantedBy = [ "multi-user.target" ];
-         after = [ "network.target" ];
-         serviceConfig = {
-           ExecStart = [
-             ""
--            "${pkgs.manticoresearch}/bin/searchd --config ${configFile}"
-+            "${cfg.package}/bin/searchd --config ${configFile}"
-           ];
-           ExecStop = [
-             ""
--            "${pkgs.manticoresearch}/bin/searchd --config ${configFile} --stopwait"
-+            "${cfg.package}/bin/searchd --config ${configFile} --stopwait"
-           ];
-           ExecStartPre = [ "" ];
-           DynamicUser = true;
+NeverIdle simply wastes CPU, memory, and network resources, but it can be helpful in certain situations: I personally use it in a certain cluster to keep my containers active and thus prevent them from being reclaimed automatically by the manager.
+
+Homepage: https://github.com/layou233/NeverIdle
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575205
+base-commit: 88a489d714f1cec58b4c7e67c98d29435deec0c1
