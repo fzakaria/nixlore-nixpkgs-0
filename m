@@ -1,39 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bidsschematools: 2.0.0 -> 2.0.1
-Date: Sat, 17 Oct 2026 19:21:06 +0000
-Message-ID: <575369.patch.565987b0085a@nixpkgs.nixlore.dev>
-In-Reply-To: <575369@nixpkgs.nixlore.dev>
-References: <575369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] keepassxc: fix CVE-2026-69150
+Date: Sat, 17 Oct 2026 19:22:54 +0000
+Message-ID: <575370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575369/commits/565987b0085a9dba384dbeec45e30bb4bf231d1a
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575370
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bidsschematools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport of #575169
 
-diff --git a/pkgs/development/python-modules/bidsschematools/default.nix b/pkgs/development/python-modules/bidsschematools/default.nix
-index fdf1630a5323..3a1f6d03c6ef 100644
---- a/pkgs/development/python-modules/bidsschematools/default.nix
-+++ b/pkgs/development/python-modules/bidsschematools/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "bidsschematools";
--  version = "2.0.0";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bids-standard";
-     repo = "bids-specification";
-     tag = "schema-${finalAttrs.version}";
--    hash = "sha256-tcTaESSyVPn/By382I7TAMJGFxugi5qQwnMhcNWGtig=";
-+    hash = "sha256-bhlg2IMaU2wclJqtbaUXC2IKgP2vbA6QbJu/zVDKVsc=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/tools/schemacode";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575370
+base-commit: 86e81cde6c213b0afc32e49225f23a76940566af
