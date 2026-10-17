@@ -1,66 +1,96 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils: add patch for CVE-2026-6846
-Date: Sat, 17 Oct 2026 19:10:18 +0000
-Message-ID: <575360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils: add patch for CVE-2026-6846
+Date: Sat, 17 Oct 2026 19:10:19 +0000
+Message-ID: <575360.patch.b078acab33d8@nixpkgs.nixlore.dev>
+In-Reply-To: <575360@nixpkgs.nixlore.dev>
+References: <575360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575360/commits/b078acab33d88effae875da8d7b398c89037a646
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Target branch: `staging` (mass rebuild, `binutils` is part of stdenv).
-
-This change adds the upstream fix for CVE-2026-6846 to `binutils` 2.46 as an in-tree patch. `binutils` is part of stdenv bootstrap, thus it cannot use `fetchpatch`.
-
-- Bug: https://sourceware.org/bugzilla/show_bug.cgi?id=34049
-- Fix: https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=7a089e0302382f4d4e077941156e1eaa68d01393 (`bfd/xcofflink.c`)
-
-The upstream release 2.47 contains the fix. The open PR #529927 updates to 2.46.1, which does not seem to contain the fix (I did not fully verify this). Remove the patch when the package updates to 2.47 or later.
-
-Verification: staging is not in the binary cache, thus I built `binutils-unwrapped` with the patched package files on a `master` base (5f02ea8e996e) through `callPackage`. The package files are the same on `staging` and on that base. The patch applies cleanly to the 2.46 source.
-
-I built only on x86_64-linux, from a `master` base. I did not run `nixpkgs-review` or the NixOS tests.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Claude (an LLM) found the upstream fix commits and wrote the change and this description. The submitter examined and approved the change before this PR was opened.
-
 Assisted-by: Claude:claude-opus-5-5
-
-https://claude.ai/code/session_017suXJrdCohj4k1zNZaRkEg
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575360
-base-commit: 77543b70184aae72c49dbdef0e7f4e718cd65060
+ .../tools/misc/binutils/CVE-2026-6846.patch   | 52 +++++++++++++++++++
+ .../tools/misc/binutils/default.nix           |  6 +++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/binutils/CVE-2026-6846.patch
+
+diff --git a/pkgs/development/tools/misc/binutils/CVE-2026-6846.patch b/pkgs/development/tools/misc/binutils/CVE-2026-6846.patch
+new file mode 100644
+index 000000000000..603c3390ff0e
+--- /dev/null
++++ b/pkgs/development/tools/misc/binutils/CVE-2026-6846.patch
+@@ -0,0 +1,52 @@
++From 7a089e0302382f4d4e077941156e1eaa68d01393 Mon Sep 17 00:00:00 2001
++From: Alan Modra <amodra@gmail.com>
++Date: Mon, 6 Apr 2026 22:58:22 +0930
++Subject: [PATCH] PR 34049 buffer overflow in xcoff_link_add_symbols
++
++The fact that coffcode.h:coff_set_alignment_hook for rs6000 removes
++sections can result in target_index > section_count.  Thus any array
++indexed by target_index must not be sized by section_count.
++
++	PR ld/34049
++	* xcofflink.c (xcoff_link_add_symbols): Size reloc_info array
++	using max target_index.
++---
++ bfd/xcofflink.c | 15 ++++++++++++++-
++ 1 file changed, 14 insertions(+), 1 deletion(-)
++
++diff --git a/bfd/xcofflink.c b/bfd/xcofflink.c
++index 1781182fa6a..7f1c0df760f 100644
++--- a/bfd/xcofflink.c
+++++ b/bfd/xcofflink.c
++@@ -1335,6 +1335,7 @@ xcoff_link_add_symbols (bfd *abfd, struct bfd_link_info *info)
++   } *reloc_info = NULL;
++   bfd_size_type amt;
++   unsigned short visibility;
+++  unsigned int max_target_index;
++ 
++   keep_syms = obj_coff_keep_syms (abfd);
++ 
++@@ -1398,7 +1399,19 @@ xcoff_link_add_symbols (bfd *abfd, struct bfd_link_info *info)
++      order by VMA within a given section, so we handle this by
++      scanning along the relocs as we process the csects.  We index
++      into reloc_info using the section target_index.  */
++-  amt = abfd->section_count + 1;
+++  max_target_index = 0;
+++  for (o = abfd->section_last; o != NULL; o = o->prev)
+++    if (o->target_index != 0)
+++      {
+++	/* The last section added from the object file will have the
+++	   highest target_index.  See coffgen.c coff_real_object_p and
+++	   make_a_section_from_file.  Sections added by
+++	   xcoff_link_create_extra_sections will have a zero
+++	   target_index.  */
+++	max_target_index = o->target_index;
+++	break;
+++      }
+++  amt = max_target_index + 1;
++   amt *= sizeof (struct reloc_info_struct);
++   reloc_info = bfd_zmalloc (amt);
++   if (reloc_info == NULL)
++-- 
++2.43.7
++
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 30afe28c4a53..ba2bb45e99b7 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -120,6 +120,12 @@ stdenv.mkDerivation (finalAttrs: {
+     ./avr-size.patch
+ 
+     ./windres-locate-gcc.patch
++
++    # Fix a heap buffer overflow in `xcoff_link_add_symbols` (CVE-2026-6846).
++    # Remove when updating to 2.47 or later.
++    # https://sourceware.org/bugzilla/show_bug.cgi?id=34049
++    # https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=7a089e0302382f4d4e077941156e1eaa68d01393
++    ./CVE-2026-6846.patch
+   ];
+ 
+   outputs = [
