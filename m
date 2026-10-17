@@ -1,196 +1,325 @@
-From: "nPrevail" <nPrevail@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: solaar
-Date: Sat, 17 Oct 2026 22:00:06 +0000
-Message-ID: <575418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dulwich: 1.2.15 -> 1.2.17
+Date: Sat, 17 Oct 2026 22:00:09 +0000
+Message-ID: <575344.c6241868269@nixpkgs.nixlore.dev>
+In-Reply-To: <575344@nixpkgs.nixlore.dev>
+References: <575344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575418
-X-GitHub-Login: nPrevail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575344#issuecomment-6241868269
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
+Command: `nixpkgs-review pr 575344 --checkout commit`
+Commit: `1f3f82d3ffa301d4822586b8c218f414067518f8`
 
-Solaar won't build
+---
+### `aarch64-darwin`
 
-### Steps to reproduce
+  ⏩ 1 package marked as broken and skipped:
 
-Have Solaar in your config file.
+- openllm
 
-Run `sudo nixos-rebuild switch`
+  ❌ 4 packages failed to build:
 
-Error will pop up in konsole
+- python313Packages.hg-git
+- python313Packages.silver-platter
+- python314Packages.hg-git
+- python314Packages.silver-platter
 
-### Minimal reproducer
-```nix
+  ✅ 196 packages built:
 
-```
-### Expected behaviour
-
-Package won't build
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-============================= test session starts ==============================
-platform linux -- Python 3.13.15, pytest-9.0.3, pluggy-1.6.0
-rootdir: /build/source
-configfile: pyproject.toml
-plugins: mock-3.15.1, cov-nixpkgs-stub-1.0.0, xvfb-3.1.1
-collected 660 items                                                            
-
-tests/hid_parser/test_data.py ..                                         [  0%]
-tests/hidapi/test_hidapi.py .                                            [  0%]
-tests/logitech_receiver/test_base.py ................................    [  5%]
-tests/logitech_receiver/test_base_usb.py ...                             [  5%]
-tests/logitech_receiver/test_common.py ................................  [ 10%]
-tests/logitech_receiver/test_desktop_notifications.py ..F                [ 11%]
-tests/logitech_receiver/test_device.py ................................. [ 16%]
-....                                                                     [ 16%]
-tests/logitech_receiver/test_diversion.py ..........                     [ 18%]
-tests/logitech_receiver/test_hidpp10.py ................................ [ 23%]
-...................                                                      [ 25%]
-tests/logitech_receiver/test_hidpp20_complex.py ........................ [ 29%]
-........................................................................ [ 40%]
-......                                                                   [ 41%]
-tests/logitech_receiver/test_hidpp20_simple.py ......................... [ 45%]
-...............................................                          [ 52%]
-tests/logitech_receiver/test_notifications.py .......................... [ 56%]
-........................................                                 [ 62%]
-tests/logitech_receiver/test_receiver.py ............................... [ 66%]
-.......                                                                  [ 68%]
-tests/logitech_receiver/test_setting_templates.py ...................... [ 71%]
-........................................................................ [ 82%]
-...................................................                      [ 90%]
-tests/logitech_receiver/test_settings_validator.py ...........           [ 91%]
-tests/solaar/test_gtk.py ...                                             [ 92%]
-tests/solaar/ui/test_about_dialog.py ..                                  [ 92%]
-tests/solaar/ui/test_common.py ...                                       [ 92%]
-tests/solaar/ui/test_desktop_notifications.py ...F                       [ 93%]
-tests/solaar/ui/test_i18n.py s                                           [ 93%]
-tests/solaar/ui/test_pair_window.py .................................... [ 99%]
-....                                                                     [ 99%]
-tests/solaar/ui/test_probe.py .                                          [ 99%]
-tests/test_keysyms/test_keysymdef.py .                                   [100%]
-
-=================================== FAILURES ===================================
-__________________________________ test_show ___________________________________
-
-    def test_show():
-        dev = MockDevice()
-        reason = "unknown"
-        result = desktop_notifications.show(dev, reason)
->       assert result is not None if desktop_notifications.available else result is None
-E       assert False
-
-tests/logitech_receiver/test_desktop_notifications.py:29: AssertionError
------------------------------- Captured log call -------------------------------
-ERROR    logitech_receiver.desktop_notifications:desktop_notifications.py:91 showing <Notify.Notification object at 0x7ffff552d180 (NotifyNotification at 0x5555563844c0)>
-Traceback (most recent call last):
-  File "/nix/store/bybm2j4fnkc0lz2w0mxvm8rqjck47dyg-solaar-1.1.19/lib/python3.13/site-packages/logitech_receiver/desktop_notifications.py", line 89, in show
-    return n.show()
-           ~~~~~~^^
-gi.repository.GLib.GError: g-file-error-quark: Cannot spawn a message bus without a machine-id: Unable to load /nix/store/pgc3a4xwls7lklxmhvdgrb0zh5yjnhxs-glib-2.88.3/var/lib/dbus/machine-id or /etc/machine-id: Failed to open file “/nix/store/pgc3a4xwls7lklxmhvdgrb0zh5yjnhxs-glib-2.88.3/var/lib/dbus/machine-id”: No such file or directory (4)
-__________________________________ test_show ___________________________________
-
-    def test_show():
-        dev = MockDevice()
-        reason = "unknown"
-        available = desktop_notifications.init()
-    
-        result = desktop_notifications.show(dev, reason)
-        if available:
->           assert result is not None
-E           assert None is not None
-
-tests/solaar/ui/test_desktop_notifications.py:37: AssertionError
------------------------------- Captured log call -------------------------------
-WARNING  solaar.ui.icons:icons.py:50 failed to detect icons
-ERROR    solaar.ui.desktop_notifications:desktop_notifications.py:127 showing <Notify.Notification object at 0x7ffff5793280 (NotifyNotification at 0x5555564fda50)>
-Traceback (most recent call last):
-  File "/nix/store/bybm2j4fnkc0lz2w0mxvm8rqjck47dyg-solaar-1.1.19/lib/python3.13/site-packages/solaar/ui/desktop_notifications.py", line 125, in show
-    return n.show()
-           ~~~~~~^^
-gi.repository.GLib.GError: g-file-error-quark: Cannot spawn a message bus without a machine-id: Unable to load /nix/store/pgc3a4xwls7lklxmhvdgrb0zh5yjnhxs-glib-2.88.3/var/lib/dbus/machine-id or /etc/machine-id: Failed to open file “/nix/store/pgc3a4xwls7lklxmhvdgrb0zh5yjnhxs-glib-2.88.3/var/lib/dbus/machine-id”: No such file or directory (4)
-=============================== warnings summary ===============================
-../../nix/store/f2cncqa42w5hcf89xmpwnbya60gqxnw5-python3.13-pygobject-3.56.3/lib/python3.13/site-packages/gi/overrides/__init__.py:159
-  /nix/store/f2cncqa42w5hcf89xmpwnbya60gqxnw5-python3.13-pygobject-3.56.3/lib/python3.13/site-packages/gi/overrides/__init__.py:159: PyGIDeprecationWarning: GLib.unix_signal_add_full is deprecated; use GLibUnix.signal_add_full instead
-    value = getattr(proxy, attr)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/logitech_receiver/test_desktop_notifications.py::test_show - assert False
-FAILED tests/solaar/ui/test_desktop_notifications.py::test_show - assert None is not None
-============= 2 failed, 657 passed, 1 skipped, 1 warning in 2.27s ==============
-error: Cannot build '/nix/store/9vfgcn596h42k7kj66p8gql8n3m8afcq-solaar-1.1.19.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/bybm2j4fnkc0lz2w0mxvm8rqjck47dyg-solaar-1.1.19
-         /nix/store/bzdccyy15wzgqh9dr05d5l73cxffnl1x-solaar-1.1.19-dist
-         /nix/store/fsz4ksaj4rhkzw36a0rdwx94cnkngm6p-solaar-1.1.19-udev
-error: Cannot build '/nix/store/25hk7g2swlz374qaa92q23hjvxdk8v04-system-path.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/3gbbahgjbfxh7yzmni38k7bw6cdrd3b8-system-path
-error: Cannot build '/nix/store/f92mgda3waf1g00202ji421aqgpbciff-system-path.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/91ahmxpdli1fny5fbi9r72m8kgq5ciqc-system-path
-error: Cannot build '/nix/store/imhjvnbnqm4m30cnqc69pq3975pz0z8n-system-path.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/d20xi9rxr9yaax1nw71k7z1gfkbpkhq8-system-path
-error: Cannot build '/nix/store/lmxjnzpflw3kd3q7f6ik4d0n1l3h7wky-nixos-system-nixos-26.05.11985.26f4107e47e3.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/d0q91xbnk4vkaqf6m288sy2s7pi25sz4-nixos-system-nixos-26.05.11985.26f4107e47e3
-Command 'nix-build '<nixpkgs/nixos>' --attr config.system.build.toplevel --no-out-link' returned non-zero exit status 100.
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- system: `"x86_64-linux"`
- - host os: `Linux 7.2.9, NixOS, 26.05 (Yarara), 26.05.11985.26f4107e47e3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.9`
- - channels(root): `"nixos-26.05, unstable"`
- - nixpkgs: `/nix/store/77dysp5fl6b4mfnbh7h553fyiv8k5irg-nixos-26.05/nixos`
-
-### Notify maintainers
-
-@spinus
-@ysndr
-@oxalica
+- ankiAddons.crowdanki
+- bashate
+- barbicanclient
+- cabal2nix
+- breezy
+- dvc
+- git-dumper
+- dvc-with-remotes
+- devpi-client
+- heatclient
+- html5validator
+- ironicclient
+- jenkins-job-builder
+- klaus (python314Packages.klaus)
+- kolla
+- calendar-cli
+- glanceclient
+- manilaclient
+- haskellPackages.nvfetcher
+- mistralclient
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- nvchecker
+- luarocks-packages-updater
+- openstackclient
+- nvfetcher
+- pimsync
+- magnumclient
+- openstackclient-full
+- neutronclient
+- poetry
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poeblix
+- python313Packages.aodhclient
+- python313Packages.breezy
+- poetryPlugins.poetry-plugin-export
+- python313Packages.check-manifest
+- python313Packages.cliff
+- python313Packages.comet-ml
+- poetryPlugins.poetry-plugin-migrate
+- python313Packages.debtcollector
+- python313Packages.dulwich
+- prowler
+- python313Packages.dvc
+- python313Packages.dvc-studio-client
+- python313Packages.dvclive
+- python313Packages.gto
+- python313Packages.hacking
+- python313Packages.jenkins-job-builder
+- python313Packages.keystoneauth1
+- python313Packages.klaus
+- python313Packages.kserve-storage
+- python313Packages.caldav
+- python313Packages.cometx
+- python313Packages.nvchecker
+- python313Packages.openstackdocstheme
+- python313Packages.openstacksdk
+- python313Packages.os-client-config
+- python313Packages.osc-lib
+- python313Packages.osc-placement
+- python313Packages.oslo-concurrency
+- python313Packages.oslo-config
+- python313Packages.oslo-context
+- python313Packages.oslo-db
+- python313Packages.oslo-i18n
+- python313Packages.oslo-log
+- python313Packages.oslo-metrics
+- python313Packages.oslo-serialization
+- python313Packages.oslo-utils
+- python313Packages.osprofiler
+- python313Packages.otcextensions
+- python313Packages.pygerber
+- python313Packages.pyghmi
+- python313Packages.python-barbicanclient
+- python313Packages.python-cinderclient
+- python313Packages.python-designateclient
+- python313Packages.python-glanceclient
+- python313Packages.python-heatclient
+- python313Packages.python-ironicclient
+- python313Packages.python-jenkins
+- python313Packages.python-keystoneclient
+- python313Packages.python-magnumclient
+- python313Packages.python-manilaclient
+- python313Packages.python-mistralclient
+- python313Packages.python-neutronclient
+- python313Packages.dvc-hdfs
+- python313Packages.python-novaclient
+- python313Packages.python-openstackclient
+- python313Packages.python-octaviaclient
+- python313Packages.python-swiftclient
+- python313Packages.python-watcherclient
+- python313Packages.python-zaqarclient
+- python313Packages.python-zunclient
+- python313Packages.reno
+- python313Packages.scmrepo
+- python313Packages.simplekv
+- python313Packages.stestr
+- python313Packages.stestrCheckHook
+- python313Packages.python-troveclient
+- python313Packages.swh-journal
+- python313Packages.swh-model
+- python313Packages.swh-objstorage
+- python313Packages.swh-scanner
+- python313Packages.swh-scheduler
+- python313Packages.swh-storage
+- python313Packages.swh-web-client
+- python313Packages.tempest
+- python313Packages.swh-export
+- python314Packages.breezy
+- python314Packages.aodhclient
+- python314Packages.check-manifest
+- python314Packages.cliff
+- python314Packages.comet-ml
+- python314Packages.cometx
+- python314Packages.debtcollector
+- python314Packages.dulwich
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvc-studio-client
+- python314Packages.dvclive
+- python314Packages.gto
+- python314Packages.hacking
+- python314Packages.jenkins-job-builder
+- python314Packages.keystoneauth1
+- python314Packages.kserve-storage
+- python313Packages.mmcv
+- python314Packages.mmcv
+- python314Packages.nvchecker
+- python314Packages.openstackdocstheme
+- python314Packages.openstacksdk
+- python314Packages.os-client-config
+- python314Packages.osc-lib
+- python314Packages.osc-placement
+- python314Packages.oslo-concurrency
+- python314Packages.oslo-config
+- python314Packages.oslo-context
+- python314Packages.oslo-db
+- python314Packages.oslo-i18n
+- python314Packages.oslo-log
+- python314Packages.oslo-metrics
+- python314Packages.oslo-serialization
+- python314Packages.oslo-utils
+- python314Packages.osprofiler
+- python314Packages.otcextensions
+- python314Packages.pygerber
+- python314Packages.pyghmi
+- python314Packages.python-barbicanclient
+- python314Packages.python-cinderclient
+- python314Packages.python-designateclient
+- python314Packages.python-glanceclient
+- python314Packages.python-heatclient
+- python314Packages.python-ironicclient
+- python314Packages.python-jenkins
+- python314Packages.python-keystoneclient
+- python314Packages.python-magnumclient
+- python314Packages.python-manilaclient
+- python314Packages.python-mistralclient
+- python314Packages.python-neutronclient
+- python314Packages.python-novaclient
+- python314Packages.python-octaviaclient
+- python314Packages.python-openstackclient
+- python314Packages.python-swiftclient
+- python314Packages.python-troveclient
+- python314Packages.python-watcherclient
+- python314Packages.python-zaqarclient
+- python314Packages.python-zunclient
+- python314Packages.reno
+- python314Packages.scmrepo
+- python314Packages.simplekv
+- python314Packages.stestr
+- python314Packages.stestrCheckHook
+- python314Packages.swh-export
+- python314Packages.swh-journal
+- python314Packages.swh-model
+- python314Packages.swh-objstorage
+- python314Packages.swh-scanner
+- python314Packages.swh-scheduler
+- python314Packages.swh-storage
+- python314Packages.swh-web-client
+- python314Packages.tempest
+- python314Packages.caldav
+- python313Packages.mmengine
+- python314Packages.mmengine
+- sigil
+- swiftclient
+- troveclient
+- vcs2l
+- watcherclient
+- silver-platter
+- watchgha
+- xandikos
+- zunclient
+- reno
+- swh
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `aarch64-darwin`
 
-### I assert that this issue is relevant for Nixpkgs
+python313Packages.hg-git
+<pre>  File &quot;&lt;string&gt;&quot;, line 1, in &lt;lambda&gt;
+    import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File &quot;/nix/store/ydlh8id2c98nnlhiy87hwhalg501p1j5-python3-3.13.15/lib/python3.13/importlib/__init__.py&quot;, line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1395, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1331, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 935, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1023, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/nix/store/2fq9wi5l3pjf95k0x5m6xc86mn9x7hk1-python3.13-hg-git-1.2.0/lib/python3.13/site-packages/hggit/__init__.py&quot;, line 163, in &lt;module&gt;
+    from . import gitdirstate
+  File &quot;/nix/store/2fq9wi5l3pjf95k0x5m6xc86mn9x7hk1-python3.13-hg-git-1.2.0/lib/python3.13/site-packages/hggit/gitdirstate.py&quot;, line 19, in &lt;module&gt;
+    from . import gitrepo
+  File &quot;/nix/store/2fq9wi5l3pjf95k0x5m6xc86mn9x7hk1-python3.13-hg-git-1.2.0/lib/python3.13/site-packages/hggit/gitrepo.py&quot;, line 20, in &lt;module&gt;
+    class gitrepo(repository.peer):
+                  ^^^^^^^^^^^^^^^
+AttributeError: module &#x27;mercurial.interfaces.repository&#x27; has no attribute &#x27;peer&#x27;. Did you mean: &#x27;IPeer&#x27;?</pre>
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+python313Packages.silver-platter
+<pre>patching script interpreter paths in /nix/store/g28craxvp3a7kk56p9z39ngcfzvdz18b-python3.13-silver-platter-0.8.4-dist
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: silver_platter
+Running phase: pythonMetadataCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonMetadataCheckPhase&quot; }
+Executing pythonMetadataCheckPhase
+The &#x27;silver-platter&#x27; derivation has version &#x27;0.8.4&#x27; but .dist-info/METADATA specifies version &#x27;0.5.48&#x27;.
+This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
+Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation&#x27;s version.</pre>
 
-### Is this issue important to you?
+python314Packages.hg-git
+<pre>  File &quot;&lt;string&gt;&quot;, line 1, in &lt;lambda&gt;
+    import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File &quot;/nix/store/0kcws5blwbdyxqxjd1w8hjipz61xny3k-python3-3.14.7/lib/python3.14/importlib/__init__.py&quot;, line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1406, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1371, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1342, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 938, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 759, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 491, in _call_with_frames_removed
+  File &quot;/nix/store/1xqrfh1rql62glg3gawqc7zpzw342hwc-python3.14-hg-git-1.2.0/lib/python3.14/site-packages/hggit/__init__.py&quot;, line 163, in &lt;module&gt;
+    from . import gitdirstate
+  File &quot;/nix/store/1xqrfh1rql62glg3gawqc7zpzw342hwc-python3.14-hg-git-1.2.0/lib/python3.14/site-packages/hggit/gitdirstate.py&quot;, line 19, in &lt;module&gt;
+    from . import gitrepo
+  File &quot;/nix/store/1xqrfh1rql62glg3gawqc7zpzw342hwc-python3.14-hg-git-1.2.0/lib/python3.14/site-packages/hggit/gitrepo.py&quot;, line 20, in &lt;module&gt;
+    class gitrepo(repository.peer):
+                  ^^^^^^^^^^^^^^^
+AttributeError: module &#x27;mercurial.interfaces.repository&#x27; has no attribute &#x27;peer&#x27;. Did you mean: &#x27;IPeer&#x27;?</pre>
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/575418
+python314Packages.silver-platter
+<pre>patching script interpreter paths in /nix/store/7cxz6apyqiia8i00mx61nf77jbdjpvqy-python3.14-silver-platter-0.8.4-dist
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: silver_platter
+Running phase: pythonMetadataCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonMetadataCheckPhase&quot; }
+Executing pythonMetadataCheckPhase
+The &#x27;silver-platter&#x27; derivation has version &#x27;0.8.4&#x27; but .dist-info/METADATA specifies version &#x27;0.5.48&#x27;.
+This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
+Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation&#x27;s version.</pre>
