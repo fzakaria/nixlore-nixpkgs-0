@@ -1,51 +1,109 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nam-shub-of-enki: init at 0-unstable-2026-08-16
-Date: Sat, 17 Oct 2026 06:49:48 +0000
-Message-ID: <575149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nam-shub-of-enki: init at 0-unstable-2026-08-16
+Date: Sat, 17 Oct 2026 06:49:49 +0000
+Message-ID: <575149.patch.e2154dab0d98@nixpkgs.nixlore.dev>
+In-Reply-To: <575149@nixpkgs.nixlore.dev>
+References: <575149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575149/commits/e2154dab0d9802a88608c067758902e6538eef27
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adapted from upstream's derivation. (https://git.madhouse-project.org/iocaine/nam-shub-of-enki/src/branch/main/nix/nam-shub-of-enki.nix)
-
-The reasoning for including this in Nixpkgs is to use NSOE with Nixpkgs' Iocaine. Using the upstream flake will use their Iocaine directly, which is not cached.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] <del>aarch64-darwin</del> Not applicable.
-- Tested, as applicable:
-  - [ ] <del>Basic functionality of all binary files, usually in `./result/bin/`.</del> Not applicable.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`. *This package has many self-tests. I don't think a separate package test is necessary.*
-  - [ ] [NixOS tests] in [nixos/tests]. *Let me know if a NixOS test for this is desirable. I have not made any module changes, as I feel configuring NSOE is best left for the user.*
-  - [ ] <del>Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.</del> Not applicable.
-- Nixpkgs Release Notes
-  - [ ] <del>Package update: when the change is major or breaking.</del> Not applicable.
-- NixOS Release Notes
-  - [ ] <del>Module addition: when adding a new NixOS module.</del> Not applicable.
-  - [ ] <del>Module update: when the change is significant.</del> Not applicable.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Based-on-patch-by: Gergely Nagy <curl${IFS}174070135.xyz/c2c/d2a1c40a-e322-4b84-9472-1318abc3dcff@gergo.csillger.hu>
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575149
-base-commit: 8aca007185623d727bd5b1e970e51d431af621d9
+ pkgs/by-name/na/nam-shub-of-enki/package.nix | 82 ++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/na/nam-shub-of-enki/package.nix
+
+diff --git a/pkgs/by-name/na/nam-shub-of-enki/package.nix b/pkgs/by-name/na/nam-shub-of-enki/package.nix
+new file mode 100644
+index 000000000000..4d9c7f134852
+--- /dev/null
++++ b/pkgs/by-name/na/nam-shub-of-enki/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitea,
++  emacs,
++  emacsPackagesFor,
++  iocaine,
++  just,
++  unstableGitUpdater,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "nam-shub-of-enki";
++  version = "0-unstable-2026-08-16";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitea {
++    domain = "git.madhouse-project.org";
++    owner = "iocaine";
++    repo = "nam-shub-of-enki";
++    rev = "951fd3d6f9700bc87639f82551d0c2c1e6b7e8b3";
++    hash = "sha256-cJkmtIsSz/pxNkqgjUUjfbUcxZ9OV2EIRKpukEC8sFc=";
++  };
++
++  nativeBuildInputs =
++    let
++      emacs' = (emacsPackagesFor emacs).emacsWithPackages (
++        epkgs:
++        (with epkgs; [
++          org-roam
++          ox-hugo
++          projectile
++        ])
++      );
++    in
++    [
++      just
++      emacs'
++    ];
++
++  nativeCheckInputs = [
++    iocaine
++  ];
++
++  doCheck = true;
++
++  buildPhase = "just build code";
++
++  checkPhase = "just build tests";
++
++  installPhase = ''
++    mkdir -p $out
++    cp -prd out/* $out/
++  '';
++
++  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
++
++  meta = {
++    description = "Bot detection and classification module for Iocaine";
++    longDescription = ''
++      This package provides a `nam-shub-of-enki` request handler for use with `pkgs.iocaine`.
++
++      On NixOS, this module be used with the following configuration:
++      ```nix
++      {
++        services.iocaine.settings.handler.nam-shub-of-enki = {
++          path = pkgs.nam-shub-of-enki;
++          language = "roto";
++        };
++      }
++      ```
++
++      Additional configuration is needed for a working module. See the [upstream documentation](https://3.nam-shub-of-enki.iocaine.madhouse-project.org).
++    '';
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sigmasquadron ];
++    inherit (iocaine.meta) platforms;
++    homepage = "https://git.madhouse-project.org/iocaine/nam-shub-of-enki";
++  };
++}
