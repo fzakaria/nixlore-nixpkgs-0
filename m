@@ -1,62 +1,45 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] models-dev: 0.0.5-unstable-2026-10-02 -> 0.0.5-unstable-2026-10-17
-Date: Sat, 17 Oct 2026 00:25:26 +0000
-Message-ID: <575051.patch.5be09c69f641@nixpkgs.nixlore.dev>
-In-Reply-To: <575051@nixpkgs.nixlore.dev>
-References: <575051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openxcom-extended: init at 8.7.1; openxcom: update, modernize
+Date: Sat, 17 Oct 2026 00:34:40 +0000
+Message-ID: <575042.c6227402277@nixpkgs.nixlore.dev>
+In-Reply-To: <575042@nixpkgs.nixlore.dev>
+References: <575042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575051/commits/5be09c69f64166ce262802fddeff89b3be8b713f
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575042#issuecomment-6227402277
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anomalyco/models.dev/compare/e752025f46d6ab6357e7df98e169e7357b033293...d1853abfc1125d500cf04abaefc7b2839c8f43e1
----
- pkgs/by-name/mo/models-dev/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-index abc25b097da8..2be9ec901952 100644
---- a/pkgs/by-name/mo/models-dev/package.nix
-+++ b/pkgs/by-name/mo/models-dev/package.nix
-@@ -60,7 +60,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "models-dev";
--  version = "0.0.5-unstable-2026-10-02";
-+  version = "0.0.5-unstable-2026-10-17";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -68,16 +68,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "models.dev";
--    rev = "e752025f46d6ab6357e7df98e169e7357b033293";
--    hash = "sha256-A4iXr7hJo+0TTfNntx5f197XiSKPTIkiejjrBKzYTUQ=";
-+    rev = "d1853abfc1125d500cf04abaefc7b2839c8f43e1";
-+    hash = "sha256-C6qkWUUwv5NQ5iQGqC6a2N8axtOLzSDkbIhnHBs8ciA=";
-   };
- 
-+  node_modules = node_modules finalAttrs;
-+
-   nativeBuildInputs = [ bun ];
- 
-   configurePhase = ''
-     runHook preConfigure
- 
--    cp -R ${finalAttrs.passthru.node_modules}/. .
-+    cp -R $node_modules/. .
- 
-     runHook postConfigure
-   '';
-@@ -103,7 +105,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     jsonschema = "${finalAttrs.finalPackage}/dist/model-schema.json";
--    node_modules = node_modules finalAttrs;
-     updateScript = nix-update-script {
-       extraArgs = [
-         "--version=branch"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575042`
+Commit: [`916fdfeddb444b4effd03c42e08661dca20c648b`](https://github.com/NixOS/nixpkgs/commit/916fdfeddb444b4effd03c42e08661dca20c648b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/916fdfeddb444b4effd03c42e08661dca20c648b..pull/575042/head))
+Merge: [`beb2c2b1be75a10a8196ed0cf0dacb646e433d23`](https://github.com/NixOS/nixpkgs/commit/beb2c2b1be75a10a8196ed0cf0dacb646e433d23)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/38985754285/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- openxcom-extended
+- openxcom
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- openxcom
+- openxcom-extended
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- openxcom
+- openxcom-extended
