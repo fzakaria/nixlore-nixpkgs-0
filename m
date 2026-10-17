@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] firefly-iii: 6.7.7 -> 6.7.9; fix broken translations
-Date: Sat, 17 Oct 2026 16:44:01 +0000
-Message-ID: <575327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firefly-iii: include releaseTarball in updateScript
+Date: Sat, 17 Oct 2026 16:44:02 +0000
+Message-ID: <575327.patch.b82fa4b57020@nixpkgs.nixlore.dev>
+In-Reply-To: <575327@nixpkgs.nixlore.dev>
+References: <575327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575327/commits/b82fa4b570204d2f925f3f1abcdef6ceaf0fe912
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #575300.
+nix-update requires fetchzip to have a pname and version, otherwise it
+won't update the hash.
+Including the version also ensures that the hash is invalidated on update.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8cc96f91523e6e2bcd8c7e35f9e826a7a7cbeb30)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575327
-base-commit: 88d058d3aa8b797282d9342dd2d9a0c539c8a2ae
+ pkgs/by-name/fi/firefly-iii/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+index 52ad6fb4aa49..690620a9915d 100644
+--- a/pkgs/by-name/fi/firefly-iii/package.nix
++++ b/pkgs/by-name/fi/firefly-iii/package.nix
+@@ -17,6 +17,8 @@ let
+ 
+   # Release tarball contains translations downloaded from crowdin
+   releaseTarball = fetchzip {
++    pname = "firefly-iii-release-tarball";
++    inherit version;
+     url = "https://github.com/firefly-iii/firefly-iii/releases/download/v${version}/FireflyIII-v${version}.tar.gz";
+     stripRoot = false;
+     hash = "sha256-ejXSfrsmHfbR5KpVo9VxXEsJWZ2ejS55JPl9P/6QzH8=";
+@@ -68,8 +70,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     tests = nixosTests.firefly-iii;
+     updateScript = nix-update-script {
+       extraArgs = [
+-        "--version-regex"
+-        "v(\\d+\\.\\d+\\.\\d+)"
++        "--version-regex=v(\\d+\\.\\d+\\.\\d+)"
++        "--subpackage=releaseTarball"
+       ];
+     };
+   };
