@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncoid: fix missing user attribute in BindPaths
-Date: Sat, 17 Oct 2026 13:18:10 +0000
-Message-ID: <573177.c6234348342@nixpkgs.nixlore.dev>
-In-Reply-To: <573177@nixpkgs.nixlore.dev>
-References: <573177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: 2126.1.2 -> 2126.2
+Date: Sat, 17 Oct 2026 13:23:19 +0000
+Message-ID: <573143.merged.1792243399@nixpkgs.nixlore.dev>
+In-Reply-To: <573143@nixpkgs.nixlore.dev>
+References: <573143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573177#issuecomment-6234348342
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573143
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3414
+Merged into master as c8fda3681f419a7458ebea5b1bcaa7f8dd320d71.
