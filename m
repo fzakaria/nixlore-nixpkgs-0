@@ -1,15 +1,24 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] grafana: 13.0.9 -> 13.0.11
-Date: Sat, 17 Oct 2026 21:59:14 +0000
-Message-ID: <575194.merged.1792274354@nixpkgs.nixlore.dev>
-In-Reply-To: <575194@nixpkgs.nixlore.dev>
-References: <575194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] fail2ban: add Deric-W to maintainers
+Date: Sat, 17 Oct 2026 21:59:49 +0000
+Message-ID: <575416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575194
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6d6ec8c93f0b81724788a3798bf873b66ce6b311.
+Bot-based backport to `release-26.05`, triggered by a label in #534775.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575416
+base-commit: 6d6ec8c93f0b81724788a3798bf873b66ce6b311
