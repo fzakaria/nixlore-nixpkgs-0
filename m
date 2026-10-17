@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-talk-desktop: 2.3.2 -> 2.3.3
-Date: Sat, 17 Oct 2026 09:52:27 +0000
-Message-ID: <575197.patch.a183a6e62e5d@nixpkgs.nixlore.dev>
-In-Reply-To: <575197@nixpkgs.nixlore.dev>
-References: <575197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: 2026.07.22.0 -> 2026.10.07.0
+Date: Sat, 17 Oct 2026 09:52:28 +0000
+Message-ID: <575186.c6232497942@nixpkgs.nixlore.dev>
+In-Reply-To: <575186@nixpkgs.nixlore.dev>
+References: <575186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575197/commits/a183a6e62e5dea2ffa7efff9b2f440aa1edb17c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575186#issuecomment-6232497942
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextcloud-talk-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@patka-123 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-index 45bbf6859007..23ed767ee8fc 100644
---- a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-@@ -33,11 +33,11 @@
- }:
- let
-   pname = "nextcloud-talk-desktop";
--  version = "2.3.2"; # Ensure both hashes (Linux and Darwin) are updated!
-+  version = "2.3.3"; # Ensure both hashes (Linux and Darwin) are updated!
- 
-   hashes = {
--    linux = "sha256-F1PIsiMd+Ve9SX31PRB9D+cbsPZzJof6Yvq70CeqCm4=";
--    darwin = "sha256-0/Q6ybJFMxIguwppAwXVylyevdRqcK1xrI/dpwrFhmA=";
-+    linux = "sha256-grBgBV1kcovdEKzNOOMlqC9DKmxXDI1HiZiBwJLdTe0=";
-+    darwin = "sha256-IPN8LBmfeY4SlXodYc8YzNEM9x3DXlnGhTlV2iNEdtQ=";
-   };
- 
-   # Only x86_64-linux is supported with Darwin support being universal
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
