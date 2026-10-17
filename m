@@ -1,31 +1,45 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gomuks-desktop: fix build for gomuks 26.10
-Date: Sat, 17 Oct 2026 05:25:39 +0000
-Message-ID: <575134.patch.0a32f7b0126b@nixpkgs.nixlore.dev>
-In-Reply-To: <575134@nixpkgs.nixlore.dev>
-References: <575134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.2.78 -> 0.2.79
+Date: Sat, 17 Oct 2026 05:27:38 +0000
+Message-ID: <575122.r5556433733@nixpkgs.nixlore.dev>
+In-Reply-To: <575122@nixpkgs.nixlore.dev>
+References: <575122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575134/commits/0a32f7b0126b01fc51cca48d2642cb788c68b155
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575122#pullrequestreview-5556433733
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gomuks-desktop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/gomuks-desktop/package.nix b/pkgs/by-name/go/gomuks-desktop/package.nix
-index 758811da585f..3addabb37884 100644
---- a/pkgs/by-name/go/gomuks-desktop/package.nix
-+++ b/pkgs/by-name/go/gomuks-desktop/package.nix
-@@ -26,7 +26,7 @@ buildNpmPackage (finalAttrs: {
-   npmBuildScript = "package";
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-eAQev2MSzweUVofoLceFCrL1OMsqYXmegpHKgJwHDXA=";
-+  npmDepsHash = "sha256-w+/65kNUGPWat3ezh6vbsJQs0Q6wHJpaq3ofZtN9eEY=";
- 
-   patches = [
-     # allow specifying location of icons and gomuks-web binary at runtime
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575122`
+Commit: `bf1144600af2913959699b78ea031f3158f582b8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
