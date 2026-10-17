@@ -1,41 +1,28 @@
-From: "otakutyrant" <otakutyrant@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zhongdou-sans: 3.000 -> 3.001
-Date: Sat, 17 Oct 2026 09:01:27 +0000
-Message-ID: <575190.patch.501687ddb532@nixpkgs.nixlore.dev>
-In-Reply-To: <575190@nixpkgs.nixlore.dev>
-References: <575190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gmqtt: 0.7.0 -> 0.8.0
+Date: Sat, 17 Oct 2026 09:01:59 +0000
+Message-ID: <575172.c6232055387@nixpkgs.nixlore.dev>
+In-Reply-To: <575172@nixpkgs.nixlore.dev>
+References: <575172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575190/commits/501687ddb532ac6ca709bed3131466e81c95a957
-X-GitHub-Login: otakutyrant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575172#issuecomment-6232055387
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-5)
----
- pkgs/by-name/zh/zhongdou-sans/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zh/zhongdou-sans/package.nix b/pkgs/by-name/zh/zhongdou-sans/package.nix
-index 7ada15b6a93b..b74f9c1a4fad 100644
---- a/pkgs/by-name/zh/zhongdou-sans/package.nix
-+++ b/pkgs/by-name/zh/zhongdou-sans/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "zhongdou-sans";
--  version = "3.000";
-+  version = "3.001";
- 
-   # New nixpkgs packages use structured derivation attributes for safer builds.
-   __structuredAttrs = true;
-@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "otakutyrant";
-     repo = "Zhongdou-Sans";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jZPcmT5mqG6WAVEaq3QOpawMBQjx5M5H/TWBHgXMxc0=";
-+    hash = "sha256-0wk9OLPhlQbtFKPIWU3Pp/ursAyxvI7r5AzABG57LQs=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575172`
+Commit: `694b4b6f2dbb69ce18dd338185b04c2100b1017b`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.gmqtt
+- python314Packages.gmqtt
