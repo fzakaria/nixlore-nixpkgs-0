@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dislocker: 0.7.3-unstable-2025-09-07 -> 0.7.3-unstable-2026-08-31
-Date: Sat, 17 Oct 2026 14:09:43 +0000
-Message-ID: <574132.c6234892307@nixpkgs.nixlore.dev>
-In-Reply-To: <574132@nixpkgs.nixlore.dev>
-References: <574132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/dnscache: run under systemd natively without mutable state
+Date: Sat, 17 Oct 2026 14:32:57 +0000
+Message-ID: <574229.rc4303041940@nixpkgs.nixlore.dev>
+In-Reply-To: <574229.rc4289930053@nixpkgs.nixlore.dev>
+References: <574229@nixpkgs.nixlore.dev> <574229.rc4289930053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574132#issuecomment-6234892307
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#discussion_r4303041940
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #575277
+> diff --git a/nixos/tests/dnscache.nix b/nixos/tests/dnscache.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +      '';
+> +    };
+> +  };
+> +
+> +  testScript = ''
+> +    machine.wait_for_unit("tinydns.service")
+> +    machine.wait_for_unit("dnscache.service")
+> +    machine.wait_until_succeeds("DNSCACHEIP=127.0.0.1 dnsqr a www.example.com | grep -F 1.2.3.4")
+
+ah, okay, thanks for checking.
