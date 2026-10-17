@@ -1,24 +1,17 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: add normaliseNixPaths override
-Date: Sat, 17 Oct 2026 14:55:47 +0000
-Message-ID: <575237.rc4303125546@nixpkgs.nixlore.dev>
-In-Reply-To: <575237.patch.f417e826505e@nixpkgs.nixlore.dev>
-References: <575237@nixpkgs.nixlore.dev> <575237.patch.f417e826505e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold-unwrapped: add missing `zstd` depend
+Date: Sat, 17 Oct 2026 14:56:15 +0000
+Message-ID: <575283.r5558344871@nixpkgs.nixlore.dev>
+In-Reply-To: <575283@nixpkgs.nixlore.dev>
+References: <575283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575237#discussion_r4303125546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575283#pullrequestreview-5558344871
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bt/btop/package.nix b/pkgs/by-name/bt/btop/package.nix
-> @@ -25,6 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-3gECGBSWcGTYQkUlD4X2zrxZVvH2x2xfh5zdZ2jJbDQ=";
->    };
->  
-> +  patches = lib.optionals normaliseNixPaths [
-> +    (fetchpatch {
-> +      url = "https://raw.githubusercontent.com/NotAShelf/nyxexprs/refs/heads/main/pkgs/btop/patches/normalize_processes.patch";
+Approved.
 
-All I want to say why are we retrieving things from a contributor repo? This patch should either be upstreamed, or vendored in here.
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
