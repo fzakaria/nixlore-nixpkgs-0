@@ -1,55 +1,134 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotagents: init at 3.3.0
-Date: Sat, 17 Oct 2026 01:49:28 +0000
-Message-ID: <575079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotagents: init at 3.3.0
+Date: Sat, 17 Oct 2026 01:49:29 +0000
+Message-ID: <575079.patch.df316fd27730@nixpkgs.nixlore.dev>
+In-Reply-To: <575079@nixpkgs.nixlore.dev>
+References: <575079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575079/commits/df316fd27730fcd3103055e719be247e5bf2cadf
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [dotagents](https://github.com/getsentry/dotagents), Sentry's package manager for `.agents` directories ([docs](https://docs.sentry.io/ai/dotagents/)). You declare agent skill dependencies in `agents.toml`, lock their versions, and share the skills across a team.
+Package manager for .agents directories by Sentry. Declares agent skill
+dependencies in agents.toml, locks them, and shares them across a team.
 
-- Built from the pnpm workspace source, not the npm tarball. Only `@sentry/dotagents` and `@sentry/dotagents-lib` are kept, with production dependencies only (9.4 MB).
-- `git` goes on the wrapper's PATH, because dotagents uses it to fetch skill sources.
-- `versionCheckHook` runs during install check. I also ran `dotagents init`, `add getsentry/dotagents` and `list` in a scratch directory; they fetched from GitHub and worked.
+Built from the pnpm workspace source, keeping only the CLI and its
+library with production dependencies. git is added to PATH since skill
+sources are fetched through it.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-I used Claude Code (Claude Opus 5.5) to help write the derivation, the commit and this description. I reviewed all of it, and the results above come from builds and runs of the binary.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/getsentry/dotagents
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575079
-base-commit: cc6ed4817286788102f94523e17ff1eeaca2861c
+ pkgs/by-name/do/dotagents/package.nix | 101 ++++++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+ create mode 100644 pkgs/by-name/do/dotagents/package.nix
+
+diff --git a/pkgs/by-name/do/dotagents/package.nix b/pkgs/by-name/do/dotagents/package.nix
+new file mode 100644
+index 000000000000..28b4b0b727b0
+--- /dev/null
++++ b/pkgs/by-name/do/dotagents/package.nix
+@@ -0,0 +1,101 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  fetchPnpmDeps,
++  pnpm_10,
++  pnpmConfigHook,
++  nodejs-slim,
++  makeBinaryWrapper,
++  git,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "dotagents";
++  version = "3.3.0";
++
++  src = fetchFromGitHub {
++    owner = "getsentry";
++    repo = "dotagents";
++    tag = finalAttrs.version;
++    hash = "sha256-EnVCH0tKCUEcKu+CvkOgc3y9QM0k3rPeJbJ6qcfXVhI=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  pnpmWorkspaces = [ "@sentry/dotagents..." ];
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      pnpmWorkspaces
++      ;
++    pnpm = pnpm_10;
++    fetcherVersion = 4;
++    hash = "sha256-eDumJk2N7z5tvfvAkOWFUr1zZhaBQbA+yGtBf3OEKXg=";
++  };
++
++  nativeBuildInputs = [
++    nodejs-slim
++    pnpmConfigHook
++    pnpm_10
++    makeBinaryWrapper
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm --filter "@sentry/dotagents..." build
++
++    runHook postBuild
++  '';
++
++  preInstall = ''
++    rm -rf node_modules packages/*/node_modules
++    pnpm install \
++      --offline \
++      --ignore-scripts \
++      --filter="@sentry/dotagents..." \
++      --frozen-lockfile \
++      --prod
++    find packages/*/dist -type f \( -name "*.d.ts" -o -name "*.map" \) -delete
++    find node_modules packages/*/node_modules -xtype l -delete
++    rm node_modules/.modules.yaml
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,lib/dotagents/packages}
++    cp -r node_modules $out/lib/dotagents/
++    for pkg in dotagents dotagents-lib; do
++      mkdir -p $out/lib/dotagents/packages/$pkg
++      cp -r packages/$pkg/{package.json,dist,node_modules} $out/lib/dotagents/packages/$pkg/
++    done
++
++    makeWrapper ${lib.getExe nodejs-slim} $out/bin/dotagents \
++      --prefix PATH : ${lib.makeBinPath [ git ]} \
++      --add-flags $out/lib/dotagents/packages/dotagents/dist/cli/index.js
++
++    runHook postInstall
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Package manager for .agents directories";
++    homepage = "https://github.com/getsentry/dotagents";
++    changelog = "https://github.com/getsentry/dotagents/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ otavio ];
++    mainProgram = "dotagents";
++    platforms = nodejs-slim.meta.platforms;
++  };
++})
