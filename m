@@ -1,15 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "xoconoch" <xoconoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cambia: 0-unstable-2025-03-07 -> 0.2.1
-Date: Sat, 17 Oct 2026 11:17:32 +0000
-Message-ID: <567035.merged.1792235852@nixpkgs.nixlore.dev>
-In-Reply-To: <567035@nixpkgs.nixlore.dev>
-References: <567035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscadPackages.bosl2: 2.0.755 -> 2.0.779
+Date: Sat, 17 Oct 2026 16:55:41 +0000
+Message-ID: <567007.r5558915371@nixpkgs.nixlore.dev>
+In-Reply-To: <567007@nixpkgs.nixlore.dev>
+References: <567007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567035
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567007#pullrequestreview-5558915371
+X-GitHub-Login: xoconoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7dd17d7114b0fd5cec47ec285a186c444da0187.
+Approved.
+
+Reviewed-by: xoconoch <xoconoch@users.noreply.github.com>
