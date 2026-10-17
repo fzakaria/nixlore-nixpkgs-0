@@ -1,27 +1,19 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "felixzieger" <felixzieger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _3proxy: run test suite
-Date: Sat, 17 Oct 2026 22:02:34 +0000
-Message-ID: <574891.c6241892230@nixpkgs.nixlore.dev>
-In-Reply-To: <574891@nixpkgs.nixlore.dev>
-References: <574891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bulwark writable cache
+Date: Sat, 17 Oct 2026 22:02:52 +0000
+Message-ID: <574870.c6241895024@nixpkgs.nixlore.dev>
+In-Reply-To: <574870@nixpkgs.nixlore.dev>
+References: <574870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574891#issuecomment-6241892230
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574870#issuecomment-6241895024
+X-GitHub-Login: felixzieger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The logs you shared seem to be something different.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I have had a custom module and later the cache dir set up for quite a while, so I can't tell when this comes. The cache dir on my server is empty, so might not be an issue at all right now.
 
-Command: `nixpkgs-review pr 574891`
-Commit: `d3cfce79fd1ade3e7d3663c6cb35de42654aa034`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- _3proxy
+I'll close and switch to the upstream module. If the error comes back, I'll open another PR.
