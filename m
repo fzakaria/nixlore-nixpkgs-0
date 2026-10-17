@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridcraft: init at 0.7.0
-Date: Sat, 17 Oct 2026 20:44:05 +0000
-Message-ID: <572121.r5559994651@nixpkgs.nixlore.dev>
-In-Reply-To: <572121@nixpkgs.nixlore.dev>
-References: <572121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadcraft: init at 0.6.2
+Date: Sat, 17 Oct 2026 20:47:15 +0000
+Message-ID: <572118.merged.1792270035@nixpkgs.nixlore.dev>
+In-Reply-To: <572118@nixpkgs.nixlore.dev>
+References: <572118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572121#pullrequestreview-5559994651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572118
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to review and eventually merge this PR but I see some open threads. Are they fixed or not ?
+Merged into master as 5790c1c4fe22b50c276ea7da5b266969a0cfa340.
