@@ -1,62 +1,64 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg_9: add patches for CVE-2026-107675, CVE-2026-107676, CVE-2026-107677, CVE-2026-107696
-Date: Sat, 17 Oct 2026 19:10:24 +0000
-Message-ID: <575362.patch.0df7a903ba02@nixpkgs.nixlore.dev>
-In-Reply-To: <575362@nixpkgs.nixlore.dev>
-References: <575362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupatch: add patches for CVE-2026-56288, CVE-2026-56289
+Date: Sat, 17 Oct 2026 19:10:27 +0000
+Message-ID: <575363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575362/commits/0df7a903ba02d584a8d25098d8c166950e467b61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575363
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:claude-opus-5-5
----
- pkgs/development/libraries/ffmpeg/generic.nix | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
+Target branch: `staging` (mass rebuild, `gnupatch` is part of stdenv).
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 55e4bab926d4..e2b620554d13 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -525,6 +525,38 @@ stdenv.mkDerivation (
-           url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/c54710db21c1827dbc3e47658a562525af0fe528.patch";
-           hash = "sha256-ENpPDEHtl3kj/UF52hfV+LwvO7CUaK8UvTy+OAYlWFw=";
-         })
-+      ]
-+      ++ optionals (lib.versions.major version == "9") [
-+        # Security fixes from master. Remove when a 9.0.x release includes them.
-+        # https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24384
-+        (fetchpatch2 {
-+          name = "CVE-2026-107675.patch";
-+          url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/2b822b7fb6ed195546bc9fd9bdb794e98222bdce.patch";
-+          hash = "sha256-6fPflS8cFmK75HBAHwcdypGk0bIm8v9RTx1gLCcOyuw=";
-+        })
-+        # https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24590
-+        (fetchpatch2 {
-+          name = "CVE-2026-107676.patch";
-+          url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/2c2f6e96e31795ae95a8f8323a493ffbc493111f.patch";
-+          hash = "sha256-2k13kIv6ROpNpP6BJg9D7k7uFCJMZrtWOh/pAY+rfAw=";
-+        })
-+        # https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24592
-+        (fetchpatch2 {
-+          name = "CVE-2026-107677-1.patch";
-+          url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/ed27bfcbbbc0872c0195eaf4dd2c0c93b9f1778e.patch";
-+          hash = "sha256-SidmDp5Tb4gdBMwEv5+5n1oAcLkwgatpNMopiGV4nlI=";
-+        })
-+        (fetchpatch2 {
-+          name = "CVE-2026-107677-2.patch";
-+          url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/403dd2ee396dbafc727fc7bf552ff41233811316.patch";
-+          hash = "sha256-7mZe4c5gflcKOzSe+P0Rq0dRBXMidaw4t8Wdr7AjIaA=";
-+        })
-+        # https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24902
-+        (fetchpatch2 {
-+          name = "CVE-2026-107696.patch";
-+          url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/f5d4fd186c68913240c4f6e9cda98443e1518b34.patch";
-+          hash = "sha256-AQxSyIxnwwf/iFP6jJW1Uv6YvufJ2iC8XDv+JssO2yI=";
-+        })
-       ];
- 
-     configurePlatforms = [ ];
+This change adds the upstream fixes for CVE-2026-56288 and CVE-2026-56289 to `gnupatch` 2.8 as in-tree patches. `gnupatch` is part of stdenv bootstrap, thus it cannot use `fetchpatch`.
+
+- CVE-2026-56288: https://git.savannah.gnu.org/cgit/patch.git/commit/?id=e6d6a4e021660679d7fc9150f981d4920f722313 ("Avoid null pointer derefence with bad hunks", `src/pch.c`)
+- CVE-2026-56289: https://git.savannah.gnu.org/cgit/patch.git/commit/?id=faba04ef4f2b410257f76c1b9dc85e350929c4b9 ("Don't infloop on null ranges", `src/patch.c`)
+
+Verification: staging is not in the binary cache, thus I built `gnupatch` with the patched package file on a `master` base (5f02ea8e996e) through `callPackage`. The package file is the same on `staging` and on that base. The `doCheck` test suite ran during the build.
+
+I built only on x86_64-linux, from a `master` base. I did not run `nixpkgs-review` or the NixOS tests.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Claude (an LLM) found the upstream fix commits and wrote the change and this description. The submitter examined and approved the change before this PR was opened.
+
+Assisted-by: Claude:claude-opus-5-5
+
+https://claude.ai/code/session_017suXJrdCohj4k1zNZaRkEg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575363
+base-commit: d9d8cf81948ebd2a3696f6d8f443e3e8d9a78c22
