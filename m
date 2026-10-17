@@ -1,12 +1,12 @@
 From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/cuda: document third-party pre-built CUDA binary cache
-Date: Sat, 17 Oct 2026 11:48:21 +0000
-Message-ID: <561684.rc4302549932@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2026 11:51:25 +0000
+Message-ID: <561684.rc4302558863@nixpkgs.nixlore.dev>
 In-Reply-To: <561684.patch.1118dbf97b72@nixpkgs.nixlore.dev>
 References: <561684@nixpkgs.nixlore.dev> <561684.patch.1118dbf97b72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561684#discussion_r4302549932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561684#discussion_r4302558863
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
 > @@ -47,6 +47,27 @@ Certain CUDA capabilities are not targeted by default, including capabilities be
 > [...]
-> +Flox builds the [release-cuda jobset](https://github.com/nixos/nixpkgs/blob/master/pkgs/top-level/release-cuda.nix) and pushes the store paths to its public binary cache.
-> +
 > +| | |
 > +| --- | --- |
 > +| Cache URL | `https://cache.flox.dev` |
 > +| Public Key | `flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs=` |
 > +
 > +Flox evaluates and builds CUDA packages against revisions from its own Nixpkgs fork at `https://github.com/flox/nixpkgs`, which tracks the upstream `nixos-unstable` branch across four Flox-maintained branches (`unstable`, `staging`, `stable`, and `lts`). These branch names describe _Flox’s_ Nixpkgs update schedules, _not_ the stability of the software they reference. In general Flox’s `unstable` branch tracks upstream `nixos-unstable` most closely, sampling and updating on a daily schedule.
+> +
+> +Notably, Flox does not currently build against Nixpkgs [release channels](#how-channels-work), so users that pin to revisions from these channels are unlikely to get a cache hit from the Flox binary cache. Because different Nixpkgs revisions can produce different store paths for the same package, using a Nixpkgs revision that Flox builds against significantly increases the likelihood of a cache hit.
 
-Same here. Say the user observable effect first. Then Briefly mention why, if necessary.
-
-If there is no user observable effect, why should a user read this all? If you summarize what all of this means in the first sentence users can skim through the text much faster and understand what it means in the first couple of words. 
-I'm also not sure if we should write down what flox does currently into the nixpkgs manual.
+Same here. I think this should just be a cross reference, we are writing down again what flox does today. Tomorrow they do something else and who will update this place?
