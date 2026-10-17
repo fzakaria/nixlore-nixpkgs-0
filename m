@@ -1,29 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: revert conditional updateScript declaration
-Date: Sat, 17 Oct 2026 16:46:35 +0000
-Message-ID: <575312.rc4303549782@nixpkgs.nixlore.dev>
-In-Reply-To: <575312.patch.e11bf3a3efbe@nixpkgs.nixlore.dev>
-References: <575312@nixpkgs.nixlore.dev> <575312.patch.e11bf3a3efbe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pgbouncer: 1.25.2 -> 1.26.1
+Date: Sat, 17 Oct 2026 16:46:36 +0000
+Message-ID: <575326.c6236944940@nixpkgs.nixlore.dev>
+In-Reply-To: <575326@nixpkgs.nixlore.dev>
+References: <575326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575312#discussion_r4303549782
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575326#issuecomment-6236944940
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -240,7 +240,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->      "test-state-restore-fragmented"
->    ];
->  
-> -  passthru = lib.optionalAttrs (!cudaSupport && !rocmSupport && !vulkanSupport) {
-> +  passthru = {
->      updateScript = ./update.sh;
->    };
+## `nixpkgs-review` result
 
-let's use the one-liner
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-  passthru.updateScript = ./update.sh;
-```
+Command: `nixpkgs-review pr 575326`
+Commit: `740e7fb330def92c9c96ffe548ee20eae6fc5c3b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgbouncer
