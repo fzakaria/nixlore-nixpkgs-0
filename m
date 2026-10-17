@@ -1,21 +1,17 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bearssl: drop
-Date: Sat, 17 Oct 2026 08:03:33 +0000
-Message-ID: <575167.rc4301984452@nixpkgs.nixlore.dev>
-In-Reply-To: <575167.patch.16e010b89f49@nixpkgs.nixlore.dev>
-References: <575167@nixpkgs.nixlore.dev> <575167.patch.16e010b89f49@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2026 08:05:31 +0000
+Message-ID: <575167.r5556938987@nixpkgs.nixlore.dev>
+In-Reply-To: <575167@nixpkgs.nixlore.dev>
+References: <575167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575167#discussion_r4301984452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575167#pullrequestreview-5556938987
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/skaware-packages/s6-networking/default.nix b/pkgs/development/skaware-packages/s6-networking/default.nix
-> @@ -8,16 +8,14 @@
->  
->    # Whether to build the TLS/SSL tools and what library to use
->    # acceptable values: "bearssl", "libressl", false
+Changes requested.
 
-this comment is now wrong. Also, do you have a link or something documenting the supported SSL libs that could be put here?
+There is also a mention of `bearssl` in a doc comment in `lib/asserts.nix`, not sure if we want to adjust that to use something else (boring maybe?) as example
