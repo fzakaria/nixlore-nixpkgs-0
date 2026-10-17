@@ -1,41 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iotop: use makeBinaryWrapper to fix usage in security.wrappers
-Date: Sat, 17 Oct 2026 14:59:28 +0000
-Message-ID: <575294.patch.d403d0ffed8f@nixpkgs.nixlore.dev>
-In-Reply-To: <575294@nixpkgs.nixlore.dev>
-References: <575294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: add normaliseNixPaths override
+Date: Sat, 17 Oct 2026 15:00:03 +0000
+Message-ID: <575237.rc4303140962@nixpkgs.nixlore.dev>
+In-Reply-To: <575237.rc4303125546@nixpkgs.nixlore.dev>
+References: <575237@nixpkgs.nixlore.dev> <575237.rc4303125546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575294/commits/d403d0ffed8f3d1481524b83802d20e5aed02f15
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575237#discussion_r4303140962
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 65cd637259ea24a00d08f3d13cc5d4c394ef8b24)
----
- pkgs/by-name/io/iotop/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/bt/btop/package.nix b/pkgs/by-name/bt/btop/package.nix
+> @@ -25,6 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-3gECGBSWcGTYQkUlD4X2zrxZVvH2x2xfh5zdZ2jJbDQ=";
+>    };
+>  
+> +  patches = lib.optionals normaliseNixPaths [
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/NotAShelf/nyxexprs/refs/heads/main/pkgs/btop/patches/normalize_processes.patch";
 
-diff --git a/pkgs/by-name/io/iotop/package.nix b/pkgs/by-name/io/iotop/package.nix
-index c82d3138064b..e3c81982c868 100644
---- a/pkgs/by-name/io/iotop/package.nix
-+++ b/pkgs/by-name/io/iotop/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchurl,
-+  makeBinaryWrapper,
-   python3Packages,
-   fetchpatch,
- }:
-@@ -22,6 +23,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     })
-   ];
- 
-+  # use the binary wrapper to allow usage in security.wrappers via programs.iotop
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-   build-system = [ python3Packages.setuptools ];
- 
-   doCheck = false;
+Vendoring is preferred in most situations. Although I have seen this style of patching before, it's usually reserved for fetching patches from other distributions.
