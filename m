@@ -1,15 +1,15 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] emacs: backport tramp-get-connection-local-criteria
-Date: Sat, 17 Oct 2026 23:04:38 +0000
-Message-ID: <575423.merged.1792278278@nixpkgs.nixlore.dev>
-In-Reply-To: <575423@nixpkgs.nixlore.dev>
-References: <575423@nixpkgs.nixlore.dev>
+Subject: Re: emacs: CVE-2026-108976 backport broke tramp
+Date: Sat, 17 Oct 2026 23:05:43 +0000
+Message-ID: <575236.closed.1792278343@nixpkgs.nixlore.dev>
+In-Reply-To: <575236@nixpkgs.nixlore.dev>
+References: <575236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575236
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e4e25c73d832d905c2e62cc9645882c0a58b5fe2.
+Closed.
