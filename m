@@ -1,30 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromaprint: enable strictDeps, enable structuredAttrs
-Date: Sat, 17 Oct 2026 18:37:33 +0000
-Message-ID: <575039.c6238711405@nixpkgs.nixlore.dev>
-In-Reply-To: <575039@nixpkgs.nixlore.dev>
-References: <575039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: 0.13.2 -> 0.13.3
+Date: Sat, 17 Oct 2026 18:39:45 +0000
+Message-ID: <574754.c6238749009@nixpkgs.nixlore.dev>
+In-Reply-To: <574754@nixpkgs.nixlore.dev>
+References: <574754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575039#issuecomment-6238711405
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574754#issuecomment-6238749009
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@quantenzitrone wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: quantenzitrone is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: quantenzitrone is a maintainer of all touched packages on the staging branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfc8b68`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfc8b68b8d5385e0d2a5c41c2cb91a9a6cb08a5a))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
+Command: `nixpkgs-review pr 574754`
+Commit: [`6f1c6e4591402d765a6043bb6119bc2a481fef35`](https://github.com/NixOS/nixpkgs/commit/6f1c6e4591402d765a6043bb6119bc2a481fef35) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f1c6e4591402d765a6043bb6119bc2a481fef35..pull/574754/head))
+Merge: [`93ebbdfd239cfc0e43e77b98e203f18833c9f158`](https://github.com/NixOS/nixpkgs/commit/93ebbdfd239cfc0e43e77b98e203f18833c9f158)
+
+Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/39055494650/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spotifast
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spotifast
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- spotifast
