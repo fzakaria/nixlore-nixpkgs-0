@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xenia-canary: 0-unstable-2026-09-22 -> 0-unstable-2026-10-16
-Date: Sat, 17 Oct 2026 01:51:55 +0000
-Message-ID: <575080.patch.427824f4aa75@nixpkgs.nixlore.dev>
-In-Reply-To: <575080@nixpkgs.nixlore.dev>
-References: <575080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dolt: 2.4.2 -> 2.5.0
+Date: Sat, 17 Oct 2026 01:53:27 +0000
+Message-ID: <575081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575080/commits/427824f4aa75f7b699fb0d0977c1bfbda0eb37a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575081
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xenia-canary/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+dolt: 2.4.2 -> 2.5.0
+Diff: https://github.com/dolthub/dolt/compare/v2.4.2...v2.5.0
+Changelog: https://github.com/dolthub/dolt/releases/tag/v2.5.0
 
-diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
-index 6659a9934c00..3d6e69d536fe 100644
---- a/pkgs/by-name/xe/xenia-canary/package.nix
-+++ b/pkgs/by-name/xe/xenia-canary/package.nix
-@@ -33,14 +33,14 @@ let
- in
- llvmPackages_20.stdenv.mkDerivation {
-   pname = "xenia-canary";
--  version = "0-unstable-2026-09-22";
-+  version = "0-unstable-2026-10-16";
- 
-   src = fetchFromGitHub {
-     owner = "xenia-canary";
-     repo = "xenia-canary";
-     fetchSubmodules = true;
--    rev = "c9c8e483b13249ba5f0060fc4b36071da6d67261";
--    hash = "sha256-aXRR+U95/LnyY1EG7O69WD4vydFN0me5VBtQqROjGss=";
-+    rev = "dac2794ca72e20b2cb5e6ca9e765da8811a19d6d";
-+    hash = "sha256-UA9fVkvObrWvGBdYYoAKQdJBp4nHN5B+1mKTbWihJNg=";
-   };
- 
-   dontConfigure = true;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575081
+base-commit: cc6ed4817286788102f94523e17ff1eeaca2861c
