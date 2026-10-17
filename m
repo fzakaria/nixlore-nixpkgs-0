@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.phalcon: 5.22.1 -> 5.23.0
-Date: Sat, 17 Oct 2026 14:07:33 +0000
-Message-ID: <575128.merged.1792246053@nixpkgs.nixlore.dev>
-In-Reply-To: <575128@nixpkgs.nixlore.dev>
-References: <575128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] dislocker: 0.7.3-unstable-2025-09-07 -> 0.7.3-unstable-2026-08-31
+Date: Sat, 17 Oct 2026 14:09:39 +0000
+Message-ID: <575277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575128
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575277
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69c431b05763792d888e19714fdd2735dde166a3.
+Bot-based backport to `release-26.05`, triggered by a label in #574132.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575277
+base-commit: 896941ea656bb4ecb152f732a30721dbc002c781
