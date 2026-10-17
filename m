@@ -1,56 +1,47 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "Nader Hajlaoui" <hajlaoui.nader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] crcpp: 1.2.1.0 -> 1.2.3.0
-Date: Sat, 17 Oct 2026 09:05:22 +0000
-Message-ID: <575191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] crcpp: 1.2.1.0 -> 1.2.3.0
+Date: Sat, 17 Oct 2026 09:05:23 +0000
+Message-ID: <575191.patch.15a20a83b416@nixpkgs.nixlore.dev>
+In-Reply-To: <575191@nixpkgs.nixlore.dev>
+References: <575191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575191/commits/15a20a83b416c1fc5036fb3ae1d79778eb59f441
 X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1- Update crcpp from 1.2.1.0 to 1.2.3.0.
-
-Changelogs:
-  - https://github.com/d-bahr/CRCpp/releases/tag/release-1.2.2.0
-  - https://github.com/d-bahr/CRCpp/releases/tag/release-1.2.3.0
-
-2- Added myself as maintainer
-  
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575191
-base-commit: b7e34fc15f998b8a944444afc4f2297800832590
+ pkgs/by-name/cr/crcpp/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cr/crcpp/package.nix b/pkgs/by-name/cr/crcpp/package.nix
+index 422c6a7fc45f..3c7aca994162 100644
+--- a/pkgs/by-name/cr/crcpp/package.nix
++++ b/pkgs/by-name/cr/crcpp/package.nix
+@@ -7,15 +7,21 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "crcpp";
+-  version = "1.2.1.0";
++  version = "1.2.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "d-bahr";
+     repo = "CRCpp";
+-    rev = "release-${finalAttrs.version}";
+-    sha256 = "sha256-9oAG2MCeSsgA9x1mSU+xiKHUlUuPndIqQJnkrItgsAA=";
++    tag = "release-${finalAttrs.version}";
++    hash = "sha256-kzTNmVxN7iJ+fNS65g9UFvwtHUPntGa94bVqIr94aCE=";
+   };
+ 
++  # https://github.com/NixOS/nixpkgs/issues/144170
++  postPatch = ''
++    substituteInPlace cmake/CRCpp.pc.in \
++      --replace-fail 'includedir=''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@' 'includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@'
++  '';
++
+   nativeBuildInputs = [ cmake ];
+ 
+   doCheck = true;
