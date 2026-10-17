@@ -1,46 +1,39 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dulwich: 1.2.15 -> 1.2.17
-Date: Sat, 17 Oct 2026 18:07:05 +0000
-Message-ID: <575344.patch.1f3f82d3ffa3@nixpkgs.nixlore.dev>
-In-Reply-To: <575344@nixpkgs.nixlore.dev>
-References: <575344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: 3.26.4 -> 3.26.6, fix build
+Date: Sat, 17 Oct 2026 18:07:28 +0000
+Message-ID: <575319.c6238297267@nixpkgs.nixlore.dev>
+In-Reply-To: <575319@nixpkgs.nixlore.dev>
+References: <575319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575344/commits/1f3f82d3ffa301d4822586b8c218f414067518f8
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575319#issuecomment-6238297267
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dulwich/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#575319](https://github.com/NixOS/nixpkgs/pull/575319)
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index 4e6ca68cb483..89257a8fc291 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "dulwich";
--  version = "1.2.15";
-+  version = "1.2.17";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -33,12 +33,12 @@ buildPythonPackage (finalAttrs: {
-     owner = "jelmer";
-     repo = "dulwich";
-     tag = "dulwich-${finalAttrs.version}";
--    hash = "sha256-ZLTgVeY9seeElnRc0G7M+0bFx8b/9i5dMj4/61A/maY=";
-+    hash = "sha256-C7OXh5ahZUm59yBy82YIViHe57NRpdwqxSItvKiT63Q=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-X8sKVLTPQVjAcW+h1X/AsHW7UgwSOUbAa4VRZfhepM0=";
-+    hash = "sha256-1Vnx7mMuZ36zkrevltIKINued9IKJGJq3nbtYqhfkE4=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bdd2f00`](https://github.com/Defelo/nixpkgs-review-gha/commit/bdd2f007ca7a292c8525d3c4f5c1010e1302bf4c))
+
+Command: `nixpkgs-review pr 575319`
+Commit: [`950cb897dddf4ed47cb7fefc6858f3bf5e458f5b`](https://github.com/NixOS/nixpkgs/commit/950cb897dddf4ed47cb7fefc6858f3bf5e458f5b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/950cb897dddf4ed47cb7fefc6858f3bf5e458f5b..pull/575319/head))
+Merge: [`cf169119036e9075f590847003721578f6c37e8d`](https://github.com/NixOS/nixpkgs/commit/cf169119036e9075f590847003721578f6c37e8d)
+
+Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/39049266498/attempts/7
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hplip
+- hplipWithPlugin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hplip
+- hplipWithPlugin
