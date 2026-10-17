@@ -1,59 +1,36 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] emacs: backport tramp-get-connection-local-criteria
-Date: Sat, 17 Oct 2026 22:15:31 +0000
-Message-ID: <575423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: backport tramp-get-connection-local-criteria
+Date: Sat, 17 Oct 2026 22:15:32 +0000
+Message-ID: <575423.patch.31f0b04b756f@nixpkgs.nixlore.dev>
+In-Reply-To: <575423@nixpkgs.nixlore.dev>
+References: <575423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575423/commits/31f0b04b756f110f330279c5dfd3dd61f4f8d78d
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A CVE-2026-108976 fix[1] was backported to emacs30[2] and
-emacs30-macport[3].  Those backports are incomplete because the fix
-uses a new function tramp-get-connection-local-criteria which is not
-available in Emacs 30.  So in this patch we backport that new function
-tramp-get-connection-local-criteria from Emacs 31 to Emacs 30.
+This function is used in the CVE-2026-108976.patch.
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/575236
-
-[1]: https://cgit.git.savannah.gnu.org/cgit/emacs.git/commit/?h=emacs-31&id=044b0203267db3b7912325d076d79a79000afe75
-[2]: https://github.com/NixOS/nixpkgs/pull/573455
-[3]: https://github.com/NixOS/nixpkgs/pull/573469
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: master has Emacs 31 while stable has 30
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575423
-base-commit: 583fd2cb3ff3d41433daf3b97552536df9a9e3ca
+ pkgs/applications/editors/emacs/sources.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+index 2fdcd4c8d5a1..621558561b84 100644
+--- a/pkgs/applications/editors/emacs/sources.nix
++++ b/pkgs/applications/editors/emacs/sources.nix
+@@ -155,6 +155,10 @@ in
+         url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=abc802ee2eb0b1663349ddf22a461f8e54a383fb";
+         hash = "sha256-ViRD4E27WDs7lLO6YPNroMo3Zq5/ASqMlmNtVI1V/Lo=";
+       })
++      (builtins.path {
++        name = "backport-tramp-get-connection-local-criteria-30.patch";
++        path = ./backport-tramp-get-connection-local-criteria-30.patch;
++      })
+     ];
+   });
+ 
