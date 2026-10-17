@@ -1,27 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildPythonPackage: add pythonEnv passthru test
-Date: Sat, 17 Oct 2026 13:51:24 +0000
-Message-ID: <572557.rc4302892555@nixpkgs.nixlore.dev>
-In-Reply-To: <572557.patch.ca2a5e494831@nixpkgs.nixlore.dev>
-References: <572557@nixpkgs.nixlore.dev> <572557.patch.ca2a5e494831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scilab-bin: 6.1.1 -> 2027.0.0
+Date: Sat, 17 Oct 2026 13:53:47 +0000
+Message-ID: <572560.rc4302899582@nixpkgs.nixlore.dev>
+In-Reply-To: <572560.patch.ff3aa87b2956@nixpkgs.nixlore.dev>
+References: <572560@nixpkgs.nixlore.dev> <572560.patch.ff3aa87b2956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572557#discussion_r4302892555
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572560#discussion_r4302899582
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -434,7 +434,22 @@ lib.extendMkDerivation {
+> diff --git a/pkgs/by-name/sc/scilab-bin/package.nix b/pkgs/by-name/sc/scilab-bin/package.nix
+> @@ -119,7 +162,25 @@ let
 > [...]
-> -      // attrs.passthru or { };
-> +      // attrs.passthru or { }
-> +      // {
-> +        tests =
-> +          let
-> +            tests = attrs.passthru.tests or { };
-> +          in
-> +          lib.warnIf (isPythonModule finalAttrs.passthru && lib.isDerivation tests)
+> +      done
+> +    '';
+> +
+> +    # A small version test for scilab
+> +    passthru.tests.version = testers.testVersion {
+> +      package = finalAttrs.finalPackage;
+> +      command = "scilab -version";
+> +    };
 
-Using `if cond then warn foo x else x` is apparently better for eval performance https://github.com/NixOS/nixpkgs/pull/564651#issuecomment-6068755595
+Use version check hook.
