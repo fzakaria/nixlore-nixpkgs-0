@@ -1,42 +1,40 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] proto: enable structuredAttrs
-Date: Sat, 17 Oct 2026 15:07:26 +0000
-Message-ID: <575297.patch.5d54cb10b52a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ripasso-cursive: enable structuredAttrs
+Date: Sat, 17 Oct 2026 15:07:27 +0000
+Message-ID: <575297.patch.b82a8c1a47dc@nixpkgs.nixlore.dev>
 In-Reply-To: <575297@nixpkgs.nixlore.dev>
 References: <575297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575297/commits/5d54cb10b52abd4ae4661aba1768ceff1cfd8808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575297/commits/b82a8c1a47dcf6ad6197e59a82a3790364d14fb9
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/proto/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ri/ripasso-cursive/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-index 8603a83ec9c4..2b3b554b167f 100644
---- a/pkgs/by-name/pr/proto/package.nix
-+++ b/pkgs/by-name/pr/proto/package.nix
-@@ -14,6 +14,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "proto";
-   version = "0.64.0";
+diff --git a/pkgs/by-name/ri/ripasso-cursive/package.nix b/pkgs/by-name/ri/ripasso-cursive/package.nix
+index fb5e4b50300b..6a6f84a6935d 100644
+--- a/pkgs/by-name/ri/ripasso-cursive/package.nix
++++ b/pkgs/by-name/ri/ripasso-cursive/package.nix
+@@ -24,6 +24,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   version = "0.7.0";
+   pname = "ripasso-cursive";
  
 +  __structuredAttrs = true;
 +
    src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = "proto";
-@@ -38,8 +40,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Tests requires network access
-   doCheck = false;
-   cargoBuildFlags = [
--    "--bin proto"
--    "--bin proto-shim"
-+    "--bin=proto"
-+    "--bin=proto-shim"
+     owner = "cortex";
+     repo = "ripasso";
+@@ -37,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ./fix-tests.patch
    ];
  
-   postInstall = ''
+-  cargoBuildFlags = [ "-p ripasso-cursive" ];
++  cargoBuildFlags = [ "--package=ripasso-cursive" ];
+ 
+   nativeBuildInputs = [
+     gpgme
