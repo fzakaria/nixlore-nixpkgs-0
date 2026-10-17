@@ -1,49 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/49] treewide: remove redundant structuredAttrs/strictDeps from Python packages
-Date: Sat, 17 Oct 2026 12:31:16 +0000
-Message-ID: <575230@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/49] python3Packages.nftables: remove redundant structuredAttrs
+Date: Sat, 17 Oct 2026 12:31:17 +0000
+Message-ID: <575230.patch.70113404a5b7@nixpkgs.nixlore.dev>
+In-Reply-To: <575230@nixpkgs.nixlore.dev>
+References: <575230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575230/commits/70113404a5b766e031ba6cbbecd26decfa4b059c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup to https://github.com/NixOS/nixpkgs/pull/572961, split off from https://github.com/NixOS/nixpkgs/pull/564651
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575230
-base-commit: fb8b20b20e4e758fee450ab5f869b5fbe94cc5c4
+ pkgs/os-specific/linux/nftables/python.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nftables/python.nix b/pkgs/os-specific/linux/nftables/python.nix
+index 0a7856ea6535..072fe5730043 100644
+--- a/pkgs/os-specific/linux/nftables/python.nix
++++ b/pkgs/os-specific/linux/nftables/python.nix
+@@ -9,8 +9,6 @@ buildPythonPackage (finalAttrs: {
+   inherit (nftables) version src;
+   pyproject = true;
+ 
+-  __structuredAttrs = true;
+-
+   postPatch = ''
+     substituteInPlace "src/nftables.py" \
+       --replace-fail 'NFTABLES_VERSION = "0.1"' 'NFTABLES_VERSION = "${finalAttrs.version}"' \
