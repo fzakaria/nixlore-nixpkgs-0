@@ -1,17 +1,15 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/6]_cosh:_0.4.0_=E2=86=92_0.4.1;_vimPlugins.cosh:_i?= =?utf-8?q?nit_at_0.4.1?=
-Date: Sat, 17 Oct 2026 04:53:38 +0000
-Message-ID: <574272.rc4301450846@nixpkgs.nixlore.dev>
-In-Reply-To: <574272.rc4294527318@nixpkgs.nixlore.dev>
-References: <574272@nixpkgs.nixlore.dev> <574272.rc4294527318@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2026 05:08:17 +0000
+Message-ID: <574272.c6229981641@nixpkgs.nixlore.dev>
+In-Reply-To: <574272@nixpkgs.nixlore.dev>
+References: <574272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574272#discussion_r4301450846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574272#issuecomment-6229981641
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cosh/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/cosh/default.nix
-
-Patch resolves this
+For the public record, this is why I wish we had Gerrit, stacked diffs, or some other method of merging by patch. I really appreciate the reviews here since I messed up & missed some important things, but it’s unfortunate that `cosh` seems to be in a *mergable* state while we hone the issues of the Vim plugin. In a better model, we could have shipped the good stuff already (which would also make the surface area of review smaller).
