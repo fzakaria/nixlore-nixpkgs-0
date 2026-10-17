@@ -1,16 +1,20 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/frigate: drop the write^execute restriction
-Date: Sat, 17 Oct 2026 11:50:22 +0000
-Message-ID: <575222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/frigate: drop the write^execute restriction
+Date: Sat, 17 Oct 2026 11:50:23 +0000
+Message-ID: <575222.patch.d164db8ef3da@nixpkgs.nixlore.dev>
+In-Reply-To: <575222@nixpkgs.nixlore.dev>
+References: <575222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575222/commits/d164db8ef3daf5a973dbacc70c8617044f020fe2
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using OpenVINO as the model executor, this limitation prevents the model from being loaded at all with an exception as follows:
+When using OpenVINO as the model executor, this limitation prevents the
+model from being loaded at all with an exception as follows:
+
 ```
 Process frigate.detector:ov:
 Traceback (most recent call last):
@@ -49,41 +53,37 @@ RuntimeError: Exception from src/inference/src/cpp/core.cpp:132:
 Exception from src/inference/src/dev/plugin.cpp:59:
 can't protect
 ```
-Frigate continues running (because its supervisor process upon noticing a detector crash fails to kill the frigate process,) but detections will not work.
 
-## Things done
+Frigate continues running (because its supervisor process upon noticing
+a detector crash fails to kill the frigate process,) but detections will
+not work.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Tested my local setup with this change applied.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575222
-base-commit: 557f48e5754a84062df4437ad7988cfe6c0dc4f3
+ nixos/modules/services/video/frigate.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+index 7ca838b46d92..ecea71abbc36 100644
+--- a/nixos/modules/services/video/frigate.nix
++++ b/nixos/modules/services/video/frigate.nix
+@@ -148,6 +148,7 @@ let
+   withCoralUSB = any (d: d.type == "edgetpu" && hasPrefix "usb" d.device or "") detectors;
+   withCoralPCI = any (d: d.type == "edgetpu" && hasPrefix "pci" d.device or "") detectors;
+   withCoral = withCoralPCI || withCoralUSB;
++  withOpenVINO = any (d: d.type == "openvino") detectors;
+ in
+ 
+ {
+@@ -818,8 +819,9 @@ in
+         ProtectKernelTunables = true;
+         ProtectSystem = "strict";
+ 
+-        # No JIT compilation
+-        MemoryDenyWriteExecute = true;
++        # OpenVINO calls `mprotect(PROT_READ|PROT_WRITE|PROT_EXEC)` as confirmed by strace. See
++        # #575222.
++        MemoryDenyWriteExecute = !withOpenVINO;
+ 
+         # No ABI personality changes
+         LockPersonality = true;
