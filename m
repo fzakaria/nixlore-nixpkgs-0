@@ -1,17 +1,19 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/blocky: fix network resolution
-Date: Sat, 17 Oct 2026 08:06:40 +0000
-Message-ID: <573252.c6231544734@nixpkgs.nixlore.dev>
-In-Reply-To: <573252@nixpkgs.nixlore.dev>
-References: <573252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: switch default ABI to C++20
+Date: Sat, 17 Oct 2026 08:27:37 +0000
+Message-ID: <573511.r5557008738@nixpkgs.nixlore.dev>
+In-Reply-To: <573511@nixpkgs.nixlore.dev>
+References: <573511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573252#issuecomment-6231544734
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573511#pullrequestreview-5557008738
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/0xERR0R/blocky/pull/2313
+Approved.
 
-lets see how this works out ...
+Thanks for getting back to this and finding a good compromise.
+
+Reviewed-by: tobim <tobim@users.noreply.github.com>
