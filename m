@@ -1,49 +1,38 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] container: move env vars into env
-Date: Sat, 17 Oct 2026 12:21:47 +0000
-Message-ID: <575227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] container: move env vars into env
+Date: Sat, 17 Oct 2026 12:21:48 +0000
+Message-ID: <575227.patch.5e2bf48bec37@nixpkgs.nixlore.dev>
+In-Reply-To: <575227@nixpkgs.nixlore.dev>
+References: <575227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575227/commits/5e2bf48bec378089c5d99189dba35ea8237ee8e7
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Environment variables should live in `env` in preparation for `structuredAttrs`, otherwise they won't be exported.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575227
-base-commit: 0eedef77d27ba0a8f3b44508c7353673302656e3
+ pkgs/by-name/co/container/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/container/package.nix b/pkgs/by-name/co/container/package.nix
+index 352dcefb5838..b9abb47b07dd 100644
+--- a/pkgs/by-name/co/container/package.nix
++++ b/pkgs/by-name/co/container/package.nix
+@@ -67,10 +67,12 @@ stdenv.mkDerivation (finalAttrs: {
+   # macOS Nix store paths do not exist there
+   dontPatchShebangs = true;
+ 
+-  RELEASE_VERSION = finalAttrs.version;
++  env = {
++    RELEASE_VERSION = finalAttrs.version;
+ 
+-  # The release archive has no Git metadata
+-  GIT_COMMIT = "unknown";
++    # The release archive has no Git metadata
++    GIT_COMMIT = "unknown";
++  };
+ 
+   # SwiftPM's default installer does not provide upstream's plugin layout
+   installPhase = ''
