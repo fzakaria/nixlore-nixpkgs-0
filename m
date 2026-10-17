@@ -1,37 +1,96 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rcssmin: 1.2.2 -> 1.3.0
-Date: Sat, 17 Oct 2026 01:59:34 +0000
-Message-ID: <575082.patch.e7a43c0e4365@nixpkgs.nixlore.dev>
-In-Reply-To: <575082@nixpkgs.nixlore.dev>
-References: <575082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pre-commit: 4.6.2 -> 4.7.0
+Date: Sat, 17 Oct 2026 02:00:58 +0000
+Message-ID: <575067.c6228247215@nixpkgs.nixlore.dev>
+In-Reply-To: <575067@nixpkgs.nixlore.dev>
+References: <575067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575082/commits/e7a43c0e436581d1dc118e78cab0efbe887d53e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575067#issuecomment-6228247215
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rcssmin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/rcssmin/default.nix b/pkgs/development/python-modules/rcssmin/default.nix
-index d635e13706f4..1a0c62f7e059 100644
---- a/pkgs/development/python-modules/rcssmin/default.nix
-+++ b/pkgs/development/python-modules/rcssmin/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "rcssmin";
--  version = "1.2.2";
-+  version = "1.3.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gGmG6vdBRUXtwoodKVI+lWDknhUf9KM32dHwJx1uHMQ=";
-+    hash = "sha256-/xWjiQ6zUPGqnsNJmPkUxOL7E/lJSW98JegHV4KBrc8=";
-   };
- 
-   # The package does not ship tests, and the setup machinery confuses
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575067 --additional-package pre-commit.tests.check-meta-hooks`
+Commit: `d53586e36c03eec6f19458d0274a14a3923ebc46`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- pre-commit.tests.check-meta-hooks
+
+  :white_check_mark: 7 packages built:
+
+- changedetection-io
+- jj-pre-push
+- pre-commit
+- python313Packages.pyppeteer-ng
+- python314Packages.pyppeteer-ng
+- tt-smi
+- tt-system-tools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- pre-commit.tests.check-meta-hooks
+
+  :white_check_mark: 7 packages built:
+
+- changedetection-io
+- jj-pre-push
+- pre-commit
+- python313Packages.pyppeteer-ng
+- python314Packages.pyppeteer-ng
+- tt-smi
+- tt-system-tools
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- jj-pre-push
+
+  :white_check_mark: 1 test built:
+
+- pre-commit.tests.check-meta-hooks
+
+  :white_check_mark: 4 packages built:
+
+- changedetection-io
+- pre-commit
+- python313Packages.pyppeteer-ng
+- python314Packages.pyppeteer-ng
+
+---
+
+jj-pre-push
+<pre>Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built jj_pre_push-0.5.1-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pythonRuntimeDepsCheckHook&quot;}
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for jj_pre_push-0.5.1-py3-none-any.whl
+Finished executing pythonRuntimeDepsCheck
+Running phase: installPhase
+@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;installPhase&quot;}
+Executing pypaInstallPhase
+Successfully installed jj_pre_push-0.5.1-py3-none-any.whl
+Shell  not supported.
+Shell  not supported.
+Shell  not supported.
+ERROR: installShellCompletion: installShellCompletion: installed shell completion file `/nix/store/42hhff2khhavp8pk5lkms99s4sswbs9g-jj-pre-push-0.5.1/share/bash-completion/completions/jj-pre-push.bash&#x27; does not exist or has zero size</pre>
