@@ -1,29 +1,17 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python3Packages.mkPythonDerivation: warn if strictDeps or structuredAttrs are redundantly set to true
-Date: Sat, 17 Oct 2026 12:26:46 +0000
-Message-ID: <564651.rc4302652196@nixpkgs.nixlore.dev>
-In-Reply-To: <564651.patch.ba375ac045c0@nixpkgs.nixlore.dev>
-References: <564651@nixpkgs.nixlore.dev> <564651.patch.ba375ac045c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pumpkin: install whitelist.json into the data subdirectory pumpkin reads
+Date: Sat, 17 Oct 2026 19:12:02 +0000
+Message-ID: <564671.r5559585381@nixpkgs.nixlore.dev>
+In-Reply-To: <564671@nixpkgs.nixlore.dev>
+References: <564671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564651#discussion_r4302652196
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564671#pullrequestreview-5559585381
+X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -388,7 +388,17 @@ lib.extendMkDerivation {
-> [...]
-> +        if attrs.__structuredAttrs or false then
-> +          warn "Explicitly setting `__structuredAttrs = true;' for Python package ${name} is redundant" __structuredAttrs
-> +        else
-> +          __structuredAttrs;
-> +
-> +      strictDeps =
-> +        if attrs.strictDeps or false then
-> +          warn "Explicitly setting `strictDeps = true;' for Python package ${name} is redundant" strictDeps
+Approved.
 
-```suggestion
-          warn "Explicitly setting `strictDeps = true;` for Python package ${name} is redundant" strictDeps
-```
+Reviewed-by: DerGrumpf <DerGrumpf@users.noreply.github.com>
