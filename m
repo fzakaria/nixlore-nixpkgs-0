@@ -1,38 +1,59 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-7_0: 7.0.43 -> 7.0.45
-Date: Sat, 17 Oct 2026 22:13:46 +0000
-Message-ID: <575422.patch.60e06bfc9252@nixpkgs.nixlore.dev>
-In-Reply-To: <575422@nixpkgs.nixlore.dev>
-References: <575422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] emacs: backport tramp-get-connection-local-criteria
+Date: Sat, 17 Oct 2026 22:15:31 +0000
+Message-ID: <575423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575422/commits/60e06bfc9252e6154ceaa8af2f41b19d7c861a71
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575423
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mongodb.com/docs/manual/release-notes/7.0-changelog/#7045-changelog
+A CVE-2026-108976 fix[1] was backported to emacs30[2] and
+emacs30-macport[3].  Those backports are incomplete because the fix
+uses a new function tramp-get-connection-local-criteria which is not
+available in Emacs 30.  So in this patch we backport that new function
+tramp-get-connection-local-criteria from Emacs 31 to Emacs 30.
 
-Fixes: CVE-2026-96297
-Fixes: CVE-2026-103965
-(cherry picked from commit cd8156b96be8f1ba9086ff8a752ef0b6a24905ad)
+Fixes: https://github.com/NixOS/nixpkgs/issues/575236
+
+[1]: https://cgit.git.savannah.gnu.org/cgit/emacs.git/commit/?h=emacs-31&id=044b0203267db3b7912325d076d79a79000afe75
+[2]: https://github.com/NixOS/nixpkgs/pull/573455
+[3]: https://github.com/NixOS/nixpkgs/pull/573469
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/servers/nosql/mongodb/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/nosql/mongodb/7.0.nix b/pkgs/servers/nosql/mongodb/7.0.nix
-index 0f9b5cc1ed15..5099223e228b 100644
---- a/pkgs/servers/nosql/mongodb/7.0.nix
-+++ b/pkgs/servers/nosql/mongodb/7.0.nix
-@@ -21,8 +21,8 @@ let
- in
- buildMongoDB {
-   inherit avxSupport;
--  version = "7.0.43";
--  hash = "sha256-NPFMX3FpuQjEyQgSvP3YF/UvmXGe34eMAuXAAUj9pso=";
-+  version = "7.0.45";
-+  hash = "sha256-0gpJc+PSfb+hh8/rDetfP1KFqOQHmCF27LRmdmjSOp0=";
-   patches = [
-     # ModuleNotFoundError: No module named 'mongo_tooling_metrics':
-     # NameError: name 'SConsToolingMetrics' is not defined:
+GitHub: https://github.com/NixOS/nixpkgs/pull/575423
+base-commit: 583fd2cb3ff3d41433daf3b97552536df9a9e3ca
