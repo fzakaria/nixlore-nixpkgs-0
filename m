@@ -1,17 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] pythonPackages.*: remove redundant structuredAttrs
-Date: Fri, 16 Oct 2026 23:56:30 +0000
-Message-ID: <572961.c6226949007@nixpkgs.nixlore.dev>
-In-Reply-To: <572961@nixpkgs.nixlore.dev>
-References: <572961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rknn-toolkit-lite2: init at 2.5.0
+Date: Sat, 17 Oct 2026 00:34:25 +0000
+Message-ID: <572744.c6227399447@nixpkgs.nixlore.dev>
+In-Reply-To: <572744@nixpkgs.nixlore.dev>
+References: <572744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961#issuecomment-6226949007
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572744#issuecomment-6227399447
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to check for merge / eval conflicts (double structuredAttrs).
-
-This PR no longer covers all cases, but I'll make a new PR for the new ones that have snuck in, or do it as part of https://github.com/NixOS/nixpkgs/pull/564651 (I plan to extend that one to include structuredAttrs as well).
+I do not think I am supposed to accept PRs for such old python versions. The current python is 3.14, 3.12 is on the way out.
