@@ -1,15 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "blackheaven" <blackheaven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_2.1.0_=E2=86=92_2.2.0?=
-Date: Sat, 17 Oct 2026 13:03:13 +0000
-Message-ID: <574759.merged.1792242193@nixpkgs.nixlore.dev>
-In-Reply-To: <574759@nixpkgs.nixlore.dev>
-References: <574759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebase-memory-mcp: 0.11.0 -> 0.12.0
+Date: Sat, 17 Oct 2026 13:05:06 +0000
+Message-ID: <574836.r5557877677@nixpkgs.nixlore.dev>
+In-Reply-To: <574836@nixpkgs.nixlore.dev>
+References: <574836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574759
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574836#pullrequestreview-5557877677
+X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6633b670759e6d0819c900e1f73e7d2e7fa9a72b.
+Approved.
+
+Reviewed-by: blackheaven <blackheaven@users.noreply.github.com>
