@@ -1,29 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "otakutyrant" <otakutyrant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pysuezv2: 2.0.7 -> 2.0.8
-Date: Sat, 17 Oct 2026 09:01:07 +0000
-Message-ID: <575133.c6232045920@nixpkgs.nixlore.dev>
-In-Reply-To: <575133@nixpkgs.nixlore.dev>
-References: <575133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zhongdou-sans: init at 3.001
+Date: Sat, 17 Oct 2026 09:01:24 +0000
+Message-ID: <575190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575133#issuecomment-6232045920
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575190
+X-GitHub-Login: otakutyrant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds Zhongdou Sans 3.001, a CJK punctuation font that provides centered
+Simplified Chinese punctuation. The package builds the font from the tagged
+upstream source and runs the upstream release validator during the install
+check. Version 3.001 corrects centered comma, semicolon, and double corner
+quote geometry across the variable-font masters and adds an automated
+punctuation audit upstream.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This also registers `otakutyrant`, the font's author, as the package
+maintainer in a separate commit.
 
-Command: `nixpkgs-review pr 575133`
-Commit: `f3d2d6ecb7104d841a404d56bb646e8ddd7edee1`
+Upstream release: https://github.com/otakutyrant/Zhongdou-Sans/releases/tag/v3.001
+
+AI assistance disclosure: OpenAI Codex (GPT-5) was used to help prepare the
+package expression, validation workflow, commit messages, and this pull
+request summary. I reviewed the resulting changes and remain responsible for
+the contribution. The assisted commits also contain the required
+`Assisted-by:` trailers.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+    The package's install check validates the generated font's version, family,
+    and identifiers; its digest also matches the formal release artifact.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/tree/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/tree/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.pysuezv2
-- python313Packages.pysuezv2
-- tests.home-assistant-components.suez_water
+GitHub: https://github.com/NixOS/nixpkgs/pull/575190
+base-commit: 9ce540a120ef7ba67d2978843c8f06d012a654aa
