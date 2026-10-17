@@ -1,54 +1,52 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pleroma-bot: split into library and application
-Date: Sat, 17 Oct 2026 10:55:49 +0000
-Message-ID: <575211.patch.971d5a60aa65@nixpkgs.nixlore.dev>
-In-Reply-To: <575211@nixpkgs.nixlore.dev>
-References: <575211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] c-blosc2: 2.23.1 -> 3.3.5
+Date: Sat, 17 Oct 2026 10:58:01 +0000
+Message-ID: <575212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575211/commits/971d5a60aa65c344f8d53fa8a1c8e9bef833883e
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575212
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/pleroma-bot/package.nix | 1 +
- pkgs/top-level/all-packages.nix         | 2 --
- pkgs/top-level/python-packages.nix      | 2 ++
- 3 files changed, 3 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/pl/pleroma-bot/package.nix
+https://github.com/Blosc/c-blosc2/blob/main/RELEASE_NOTES.md
+https://github.com/Blosc/python-blosc2/blob/main/RELEASE_NOTES.md
 
-diff --git a/pkgs/by-name/pl/pleroma-bot/package.nix b/pkgs/by-name/pl/pleroma-bot/package.nix
-new file mode 100644
-index 000000000000..fc398d29518d
---- /dev/null
-+++ b/pkgs/by-name/pl/pleroma-bot/package.nix
-@@ -0,0 +1 @@
-+{ python3Packages }: python3Packages.toPythonApplication python3Packages.pleroma-bot
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 68f34679fd32..5696b74c4b32 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8831,8 +8831,6 @@ with pkgs;
- 
-   pinegrow6 = pinegrow.override { pinegrowVersion = "6"; };
- 
--  pleroma-bot = python3Packages.callPackage ../development/python-modules/pleroma-bot { };
--
-   pnglatex = with python3Packages; toPythonApplication pnglatex;
- 
-   polybarFull = polybar.override {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e9bf9956516..f8ceaba1f337 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13760,6 +13760,8 @@ self: super: with self; {
- 
-   playwrightcapture = callPackage ../development/python-modules/playwrightcapture { };
- 
-+  pleroma-bot = callPackage ../development/python-modules/pleroma-bot { };
-+
-   plexapi = callPackage ../development/python-modules/plexapi { };
- 
-   plexauth = callPackage ../development/python-modules/plexauth { };
+`nixpkgs-review` reveals no new failures on aarch64-linux
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575212
+base-commit: 58d34bfba2bb921cbe8df63cf4b8b9e5d44926da
