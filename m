@@ -1,41 +1,42 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] lsp-ai: enable structuredAttrs
-Date: Sat, 17 Oct 2026 15:07:25 +0000
-Message-ID: <575297.patch.361af79b2426@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] proto: enable structuredAttrs
+Date: Sat, 17 Oct 2026 15:07:26 +0000
+Message-ID: <575297.patch.5d54cb10b52a@nixpkgs.nixlore.dev>
 In-Reply-To: <575297@nixpkgs.nixlore.dev>
 References: <575297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575297/commits/361af79b24261a2d21dfaf12106bf6f7a0c8718e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575297/commits/5d54cb10b52abd4ae4661aba1768ceff1cfd8808
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ls/lsp-ai/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/pr/proto/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ls/lsp-ai/package.nix b/pkgs/by-name/ls/lsp-ai/package.nix
-index 85ab9766bfb9..eceda32d67b0 100644
---- a/pkgs/by-name/ls/lsp-ai/package.nix
-+++ b/pkgs/by-name/ls/lsp-ai/package.nix
-@@ -14,6 +14,9 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lsp-ai";
-   version = "0.7.1";
-+
+diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
+index 8603a83ec9c4..2b3b554b167f 100644
+--- a/pkgs/by-name/pr/proto/package.nix
++++ b/pkgs/by-name/pr/proto/package.nix
+@@ -14,6 +14,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "proto";
+   version = "0.64.0";
+ 
 +  __structuredAttrs = true;
 +
    src = fetchFromGitHub {
-     owner = "SilasMarvin";
-     repo = "lsp-ai";
-@@ -65,7 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # use system oniguruma since the bundled one fails to build with gcc15
-   env.RUSTONIG_SYSTEM_LIBONIG = 1;
+     owner = "moonrepo";
+     repo = "proto";
+@@ -38,8 +40,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # Tests requires network access
+   doCheck = false;
+   cargoBuildFlags = [
+-    "--bin proto"
+-    "--bin proto-shim"
++    "--bin=proto"
++    "--bin=proto-shim"
+   ];
  
--  cargoBuildFlags = [ "-p lsp-ai" ];
-+  cargoBuildFlags = [ "--package=lsp-ai" ];
- 
-   passthru.updateScript = gitUpdater {
-     rev-prefix = "v";
+   postInstall = ''
