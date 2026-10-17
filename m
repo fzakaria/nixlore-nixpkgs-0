@@ -1,70 +1,63 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pre-commit: fix dotnet tests in darwin sandbox
-Date: Sat, 17 Oct 2026 01:18:54 +0000
-Message-ID: <575067.patch.07498e136290@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pre-commit: check dotnet sdk availability instead of i686-linux check
+Date: Sat, 17 Oct 2026 01:18:55 +0000
+Message-ID: <575067.patch.d53586e36c03@nixpkgs.nixlore.dev>
 In-Reply-To: <575067@nixpkgs.nixlore.dev>
 References: <575067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575067/commits/07498e136290df3643f9a6b7454e7499fb9f1c83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575067/commits/d53586e36c03eec6f19458d0274a14a3923ebc46
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the source-built SDK, which patches the codesign path for the
-sandbox. Disable NuGet auditing so restore stays offline.
-
 Assisted-by: Codex, GPT-6.1-Sol medium
 ---
- pkgs/by-name/pr/pre-commit/package.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/by-name/pr/pre-commit/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
-index d6647ca48472..43b8a0a69191 100644
+index 43b8a0a69191..055b490b0fd2 100644
 --- a/pkgs/by-name/pr/pre-commit/package.nix
 +++ b/pkgs/by-name/pr/pre-commit/package.nix
-@@ -14,7 +14,7 @@
-   versionCheckHook,
-   writableTmpDirAsHomeHook,
-   coursier,
--  dotnet-sdk,
-+  dotnetCorePackages,
-   nodejs,
+@@ -28,6 +28,7 @@ let
  
-   # passthru
-@@ -25,6 +25,9 @@
- 
- let
-   i686Linux = stdenv.buildPlatform.system == "i686-linux";
-+
-+  # The source-built SDK patches codesign paths for the Darwin sandbox.
-+  dotnet-sdk = dotnetCorePackages.sdk_8_0-source;
+   # The source-built SDK patches codesign paths for the Darwin sandbox.
+   dotnet-sdk = dotnetCorePackages.sdk_8_0-source;
++  dotnetAvailable = lib.meta.availableOn stdenv.buildPlatform dotnet-sdk;
  in
  python3Packages.buildPythonApplication (finalAttrs: {
    pname = "pre-commit";
-@@ -97,6 +100,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -79,9 +80,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     # moved back to the main nativeCheckInputs list, don’t forget to re-enable the
+     # coursier-related test that is currently disabled on i686-linux.
+     coursier
+-    # i686-linux: dotnet-sdk not available
+-    dotnet-sdk
+-  ];
++  ]
++  ++ lib.optional dotnetAvailable dotnet-sdk;
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+@@ -100,7 +100,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
      patchShebangs pre_commit/resources/hook-tmpl
    '';
  
-+  env = lib.optionalAttrs (!i686Linux) {
-+    DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
-+
-+    # NuGet auditing requires network access.
-+    NuGetAudit = "false";
-+  };
-+
-   preCheck = ''
-     export GIT_AUTHOR_NAME=test GIT_COMMITTER_NAME=test \
-            GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_EMAIL=test@example.com \
-@@ -104,10 +114,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+-  env = lib.optionalAttrs (!i686Linux) {
++  env = lib.optionalAttrs dotnetAvailable {
+     DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
  
-     # Some CLI tests expect to run in a Git repository.
-     git init
--  ''
--  + lib.optionalString (!i686Linux) ''
--    # Resolve `.NET location: Not found` errors for dotnet tests
--    export DOTNET_ROOT="${dotnet-sdk}/share/dotnet"
-   '';
- 
-   disabledTests = [
+     # NuGet auditing requires network access.
+@@ -193,9 +193,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "test_docker_hook"
+     "test_docker_image_"
+   ]
++  ++ lib.optional (!dotnetAvailable) "test_dotnet_"
+   ++ lib.optionals i686Linux [
+-    # i686-linux: dotnet-sdk not available
+-    "test_dotnet_"
+     # From coursier_test.py:
+     "test_error_if_no_deps_or_channel"
+   ];
