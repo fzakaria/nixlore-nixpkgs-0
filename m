@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpl-gpu-rt: 26.3.0 -> 26.3.5
-Date: Fri, 16 Oct 2026 14:08:09 +0000
-Message-ID: <554139.merged.1792159689@nixpkgs.nixlore.dev>
-In-Reply-To: <554139@nixpkgs.nixlore.dev>
-References: <554139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pokemmo-installer: drop, pokemmo: init at 32920
+Date: Sat, 17 Oct 2026 18:41:20 +0000
+Message-ID: <554418.c6238776112@nixpkgs.nixlore.dev>
+In-Reply-To: <554418@nixpkgs.nixlore.dev>
+References: <554418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554139
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554418#issuecomment-6238776112
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec63f4b01f177b7d8c92e7002e2d9292f886b67c.
+@pbsds Everything should be resolved now.  Thanks for the review!
