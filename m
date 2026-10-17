@@ -1,15 +1,19 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0.0.5-unstable-2026-10-02 -> 0.0.5-unstable-2026-10-17
-Date: Sat, 17 Oct 2026 05:23:57 +0000
-Message-ID: <575051.c6230142180@nixpkgs.nixlore.dev>
-In-Reply-To: <575051@nixpkgs.nixlore.dev>
-References: <575051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readest: update to 0.12.20, switch Linux builds to CEF and fix URI handling
+Date: Sat, 17 Oct 2026 05:38:47 +0000
+Message-ID: <574874.c6230274110@nixpkgs.nixlore.dev>
+In-Reply-To: <574874@nixpkgs.nixlore.dev>
+References: <574874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575051#issuecomment-6230142180
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574874#issuecomment-6230274110
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`aarch64-linux` build errors unrelated to this package.
+> Readest's WebKitGTK build had TTS/audio problems in my setup.
+
+Could you please share more details about this and ideally provide instructions to reproduce it?
+
+Switching to CEF seems pretty involved and I personally would rather we avoid it if we can, especially if upstream can fix the TTS issue, thus benefiting all users.
