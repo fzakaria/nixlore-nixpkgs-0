@@ -1,34 +1,49 @@
-From: "ByteZ1337" <42820438+ByteZ1337@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] git-credential-manager: add creepycode to maintainers
-Date: Sat, 17 Oct 2026 12:39:42 +0000
-Message-ID: <575233.patch.3580da94ce68@nixpkgs.nixlore.dev>
-In-Reply-To: <575233@nixpkgs.nixlore.dev>
-References: <575233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] intel-graphics-compiler: 2.40.13 -> 2.41.15, intel-compute-runtime: 26.31.39395.13 -> 26.35.39758.17
+Date: Sat, 17 Oct 2026 12:41:00 +0000
+Message-ID: <575234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575233/commits/3580da94ce68acf8c5316575f7b44d08876c59e7
-X-GitHub-Login: ByteZ1337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575234
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-credential-manager/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+I have encountered crashes in igc when running the most recent frigate with OpenVINO detector. These crashes seem to be somewhat documented: https://github.com/blakeblackshear/frigate/discussions/24263 https://github.com/openvinotoolkit/openvino/issues/38101 and the recommended fix is to upgrade igc and icr packages.
 
-diff --git a/pkgs/by-name/gi/git-credential-manager/package.nix b/pkgs/by-name/gi/git-credential-manager/package.nix
-index d6c3cb8a5761..c865a763afc6 100644
---- a/pkgs/by-name/gi/git-credential-manager/package.nix
-+++ b/pkgs/by-name/gi/git-credential-manager/package.nix
-@@ -118,7 +118,10 @@ buildDotnetModule rec {
-     homepage = "https://github.com/git-ecosystem/git-credential-manager";
-     license = [ lib.licenses.mit ] ++ lib.optional withMsalBrokerSupport lib.licenses.unfree;
-     platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ _999eagle ];
-+    maintainers = with lib.maintainers; [
-+      _999eagle
-+      creepycode
-+    ];
-     longDescription = ''
-       git-credential-manager is a secure, cross-platform Git credential storage with authentication to GitHub, Azure Repos, and other popular Git hosting services.
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575234
+base-commit: c09aedd87f0acc5c9ec4e5dfe1048349cfe69ba0
