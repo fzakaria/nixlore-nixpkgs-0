@@ -1,159 +1,184 @@
 From: "Mani Arasteh" <mani.arasteh92@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Update package.nix
-Date: Sat, 17 Oct 2026 13:00:55 +0000
-Message-ID: <575246.patch.3f3423f364c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] beagleeditor: init at 26.4.2
+Date: Sat, 17 Oct 2026 13:00:56 +0000
+Message-ID: <575246.patch.eaa3e122a94b@nixpkgs.nixlore.dev>
 In-Reply-To: <575246@nixpkgs.nixlore.dev>
 References: <575246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575246/commits/3f3423f364c1f36748a1aabf40a583a70ccf662e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575246/commits/eaa3e122a94bfdb585e11c9b0af36de41f6ee2c0
 X-GitHub-Login: ManiProjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/be/beagleeditor/package.nix | 118 ++++++++++++++---------
- 1 file changed, 72 insertions(+), 46 deletions(-)
+ pkgs/by-name/be/beagleeditor/package.nix | 122 ++++++++++++++---------
+ 1 file changed, 75 insertions(+), 47 deletions(-)
 
 diff --git a/pkgs/by-name/be/beagleeditor/package.nix b/pkgs/by-name/be/beagleeditor/package.nix
-index 9f680c247477..7eef9312cc09 100644
+index 7eef9312cc09..671ea542e565 100644
 --- a/pkgs/by-name/be/beagleeditor/package.nix
 +++ b/pkgs/by-name/be/beagleeditor/package.nix
-@@ -1,64 +1,90 @@
--{ lib, stdenv, fetchFromGitHub, python3, pyinstaller, pip, makeWrapper }:
+@@ -1,4 +1,3 @@
+-
+ {
+   lib,
+   stdenv,
+@@ -7,6 +6,7 @@
+   bun,
+   nodejs,
+   pkg-config,
++  jq,
+   wrapGAppsHook3,
+   cargo-tauri,
+   gtk3,
+@@ -15,69 +15,97 @@
+   webkitgtk_4_1,
+   openssl,
+   zstd,
+-  darwin,
++  apple-sdk_15,
+ }:
  
--stdenv.mkDerivation rec {
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  bun,
-+  nodejs,
-+  pkg-config,
-+  wrapGAppsHook3,
-+  cargo-tauri,
-+  gtk3,
-+  glib,
-+  libsoup_3,
-+  webkitgtk_4_1,
-+  openssl,
-+  zstd,
-+  darwin,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "beagleeditor";
--  version = "2024.4.0.1";
-+  version = "26.4.1";
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "beagleeditor";
+-  version = "26.4.1";
++let
++  version = "26.4.2";
  
    src = fetchFromGitHub {
--    owner = "beaglesoftware";
-+    owner = "beagleeditor";
+     owner = "beagleeditor";
      repo = "editor";
--    rev = "refs/heads/main";
--    sha256 = "sha256-placeholder"; # Replace this with the actual hash from nix-prefetch-url
-+    tag = "v${finalAttrs.version}";
-+    hash = lib.fakeHash;
+-    tag = "v${finalAttrs.version}";
+-    hash = lib.fakeHash;
++    tag = "v${version}";
++    hash = "sha256-zNz409/PBe9rtCrQSSh1mhCCdhnZEwzPLnIF2jSYJsQ=";
    };
  
-+  sourceRoot = "${finalAttrs.src.name}/src-tauri";
+-  sourceRoot = "${finalAttrs.src.name}/src-tauri";
++  frontend = stdenv.mkDerivation {
++    pname = "beagleeditor-frontend";
++    inherit version;
++    inherit src;
 +
-+  cargoHash = lib.fakeHash;
++    nativeBuildInputs = [
++      bun
++      nodejs
++    ];
 +
++    buildPhase = ''
++      runHook preBuild
+ 
+-  cargoHash = lib.fakeHash;
++      export HOME="$TMPDIR"
++      export BUN_INSTALL_CACHE_DIR="$TMPDIR/bun-cache"
++
++      bun install
++      bun run build
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p "$out"
++      cp -r dist "$out/dist"
++
++      runHook postInstall
++    '';
++  };
++in
++rustPlatform.buildRustPackage {
++  pname = "beagleeditor";
++  inherit version src;
++
++  sourceRoot = "source/src-tauri";
++
++  cargoHash = "sha256-0LztXUG8puMxiYsHPHSpNIZKMvAejsldUAJN1+sT9I4=";
+ 
    nativeBuildInputs = [
--    pyinstaller
--    makeWrapper
-+    bun
-+    nodejs
-+    pkg-config
-+    cargo-tauri
-+  ] ++ lib.optionals stdenv.isLinux [
-+    wrapGAppsHook3
+-    bun
+-    nodejs
++    cargo-tauri.hook
+     pkg-config
+-    cargo-tauri
+-  ] ++ lib.optionals stdenv.isLinux [
++    jq
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     wrapGAppsHook3
    ];
  
--  buildInputs = [
--    python3
--  ];
-+  buildInputs =
-+    [
-+      openssl
-+      zstd
-+    ]
-+    ++ lib.optionals stdenv.isLinux [
-+      gtk3
-+      glib
-+      libsoup_3
-+      webkitgtk_4_1
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      darwin.apple_sdk.frameworks.AppKit
-+      darwin.apple_sdk.frameworks.WebKit
-+      darwin.apple_sdk.frameworks.Security
-+      darwin.apple_sdk.frameworks.CoreServices
-+    ];
+-  buildInputs =
+-    [
+-      openssl
+-      zstd
+-    ]
+-    ++ lib.optionals stdenv.isLinux [
+-      gtk3
+-      glib
+-      libsoup_3
+-      webkitgtk_4_1
+-    ]
+-    ++ lib.optionals stdenv.isDarwin [
+-      darwin.apple_sdk.frameworks.AppKit
+-      darwin.apple_sdk.frameworks.WebKit
+-      darwin.apple_sdk.frameworks.Security
+-      darwin.apple_sdk.frameworks.CoreServices
+-    ];
++  buildInputs = [
++    openssl
++    zstd
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    gtk3
++    glib
++    libsoup_3
++    webkitgtk_4_1
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    apple-sdk_15
++  ];
+ 
+-  preBuild = ''
+-    cd ..
+-    bun install --frozen-lockfile
+-    bun run build
+-    cd src-tauri
+-  '';
++  postPatch = ''
++    chmod -R u+w "$NIX_BUILD_TOP/source"
  
 -  buildPhase = ''
--    # Extract the tarball to a temporary directory
--    mkdir -p /tmp/beagleeditor-nix-setup
--    cp -r . /tmp/beagleeditor-nix-setup
--
--    # Download requirements.txt and install dependencies with pip
--    curl -o requirements.txt https://raw.githubusercontent.com/beaglesoftware/editor/refs/heads/main/requirements.txt
--    ${python3.executable} -m pip install --prefix=$out --upgrade pip
--    ${python3.executable} -m pip install --prefix=$out -r requirements.txt
-+  preBuild = ''
-+    cd ..
-+    bun install --frozen-lockfile
-+    bun run build
-+    cd src-tauri
-+  '';
+-    runHook preBuild
+-    cargo build --release --locked
+-    runHook postBuild
+-  '';
++    cp -r ${frontend}/dist ../dist
++
++    jq '
++      del(.build.beforeBuildCommand) |
++      .bundle.createUpdaterArtifacts = false |
++      .bundle.macOS += {
++        signingIdentity: null,
++        hardenedRuntime: false
++      }
++    ' tauri.conf.json > tauri.conf.json.tmp
  
--    # Run PyInstaller to build the binary
--    cd /tmp/beagleeditor-nix-setup
--    pyinstaller \
--      --add-data "syntax.py:." \
--      --add-data "autocomplete.py:." \
--      --add-data "splash.py:." \
--      --add-data "compile_c.sh:." \
--      --add-data "compile_cpp.sh:." \
--      --add-data "compile_c_cpp.bat:." \
--      --add-data "compile_cs.bat:." \
--      --add-data "splash.png:." \
--      -i ~/Downloads/Frame\\ 1-3.png \
--      --windowed \
--      --onefile BeagleEditor.py
-+  buildPhase = ''
-+    runHook preBuild
-+    cargo build --release --locked
-+    runHook postBuild
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 target/release/beagleeditor \
+-      "$out/bin/beagleeditor"
+-    runHook postInstall
++    mv tauri.conf.json.tmp tauri.conf.json
    '';
  
-   installPhase = ''
--    # Move the generated binary to the output directory
--    mkdir -p $out/bin/beagleeditor
--    mv dist/BeagleEditor $out/bin/beagleeditor
--
--    # Create a wrapper for better usage
--    makeWrapper $out/bin/beagleeditor $out/bin/beagleeditor-wrapper
-+    runHook preInstall
-+    install -Dm755 target/release/beagleeditor \
-+      "$out/bin/beagleeditor"
-+    runHook postInstall
-   '';
- 
--  meta = with lib; {
--    description = "BeagleEditor: A Python-based editor with custom tools";
--    homepage = "https://github.com/beaglesoftware/editor";
--    license = licenses.mit;
--    maintainers = with maintainers; [ your-nixpkgs-handle ];
-+  meta = {
-+    description = "A 'beagleful' editor";
-+    homepage = "https://github.com/beagleeditor/editor";
-+    license = lib.licenses.mit;
-+    mainProgram = "beagleeditor";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   meta = {
+@@ -87,4 +115,4 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     mainProgram = "beagleeditor";
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
    };
--}
-+})
+-})
++}
