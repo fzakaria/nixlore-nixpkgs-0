@@ -1,39 +1,41 @@
 From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] buildRustPackage: enable structuredAttrs by default
-Date: Sat, 17 Oct 2026 15:07:24 +0000
-Message-ID: <575297.patch.6f7727d4a209@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lsp-ai: enable structuredAttrs
+Date: Sat, 17 Oct 2026 15:07:25 +0000
+Message-ID: <575297.patch.361af79b2426@nixpkgs.nixlore.dev>
 In-Reply-To: <575297@nixpkgs.nixlore.dev>
 References: <575297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575297/commits/6f7727d4a209764e5d3fef3ddbcfc82314a072d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575297/commits/361af79b24261a2d21dfaf12106bf6f7a0c8718e
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/build-rust-package/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ls/lsp-ai/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-index 4239fac61b13..af27914ac405 100644
---- a/pkgs/build-support/rust/build-rust-package/default.nix
-+++ b/pkgs/build-support/rust/build-rust-package/default.nix
-@@ -69,6 +69,8 @@ lib.extendMkDerivation {
- 
-       depsExtraArgs ? { },
- 
-+      __structuredAttrs ? true,
+diff --git a/pkgs/by-name/ls/lsp-ai/package.nix b/pkgs/by-name/ls/lsp-ai/package.nix
+index 85ab9766bfb9..eceda32d67b0 100644
+--- a/pkgs/by-name/ls/lsp-ai/package.nix
++++ b/pkgs/by-name/ls/lsp-ai/package.nix
+@@ -14,6 +14,9 @@
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lsp-ai";
+   version = "0.7.1";
 +
-       # Needed to `pushd`/`popd` into a subdir of a tarball if this subdir
-       # contains a Cargo.toml, but isn't part of a workspace (which is e.g. the
-       # case for `rustfmt`/etc from the `rust-sources).
-@@ -169,6 +171,7 @@ lib.extendMkDerivation {
-       doCheck = args.doCheck or true;
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "SilasMarvin";
+     repo = "lsp-ai";
+@@ -65,7 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # use system oniguruma since the bundled one fails to build with gcc15
+   env.RUSTONIG_SYSTEM_LIBONIG = 1;
  
-       strictDeps = true;
-+      inherit __structuredAttrs;
+-  cargoBuildFlags = [ "-p lsp-ai" ];
++  cargoBuildFlags = [ "--package=lsp-ai" ];
  
-       meta = meta // {
-         badPlatforms = meta.badPlatforms or [ ] ++ rustc.badTargetPlatforms;
+   passthru.updateScript = gitUpdater {
+     rev-prefix = "v";
