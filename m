@@ -1,73 +1,30 @@
-From: "Anish Pallati" <i@anish.land>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sequoia-sq: 1.4.1 -> 1.5.0
-Date: Sat, 17 Oct 2026 17:50:48 +0000
-Message-ID: <575337.patch.1e75f447140b@nixpkgs.nixlore.dev>
-In-Reply-To: <575337@nixpkgs.nixlore.dev>
-References: <575337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-09-28 -> 0-unstable-2026-10-06
+Date: Sat, 17 Oct 2026 17:51:39 +0000
+Message-ID: <575322.c6238038812@nixpkgs.nixlore.dev>
+In-Reply-To: <575322@nixpkgs.nixlore.dev>
+References: <575322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575337/commits/1e75f447140bb770349b39b80987edf87f0fa0ff
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575322#issuecomment-6238038812
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/se/sequoia-sq/package.nix | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+@otavio wants to merge this PR.
 
-diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
-index 0e33e8830caf..805447d2d3bc 100644
---- a/pkgs/by-name/se/sequoia-sq/package.nix
-+++ b/pkgs/by-name/se/sequoia-sq/package.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sequoia-sq";
--  version = "1.4.1";
-+  version = "1.5.0";
- 
-   src = fetchFromGitLab {
-     owner = "sequoia-pgp";
-     repo = "sequoia-sq";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-sBmaSIzeDj5LHyS6zb46TXHH1mGidWFIs/RH6iu+TRY=";
-+    tag = "sequoia-sq/v${finalAttrs.version}";
-+    hash = "sha256-DLJ32QGFbCNcIDZnNAx+JCP7xvL+Qoy3Eju1/xCu/AA=";
-   };
- 
--  cargoHash = "sha256-OLlQFm+uLjL13+2NZjXVB8htl7FzRPDbrB5D4uH1AY4=";
-+  cargoHash = "sha256-mYrDtPE010isOdGpq70sRzB02y9Tiiei0S1McOM4AVM=";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -60,20 +60,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckProgramArg = "version";
- 
-   postInstall = ''
--    installManPage ${finalAttrs.env.ASSET_OUT_DIR}/man-pages/*.*
-+    installManPage tool/${finalAttrs.env.ASSET_OUT_DIR}/man-pages/*.*
-     installShellCompletion \
-       --cmd sq \
--      --bash ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/sq.bash \
--      --fish ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/sq.fish \
--      --zsh ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/_sq
-+      --bash tool/${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/sq.bash \
-+      --fish tool/${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/sq.fish \
-+      --zsh tool/${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/_sq
-   '';
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=sequoia-sq/v(.*)" ];
-+  };
- 
-   meta = {
-     description = "Command line application exposing a useful set of OpenPGP functionality for common tasks";
-     homepage = "https://sequoia-pgp.org/";
--    changelog = "https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/v${finalAttrs.version}/NEWS";
-+    changelog = "https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/${finalAttrs.src.tag}/tool/NEWS";
-     license = lib.licenses.lgpl2Plus;
-     maintainers = with lib.maintainers; [
-       doronbehar
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: otavio is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
