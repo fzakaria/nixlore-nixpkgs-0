@@ -1,31 +1,76 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "archandanime" <archandanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dawarich: 1.15.3 -> 1.16.0
-Date: Sat, 17 Oct 2026 12:32:44 +0000
-Message-ID: <575231.patch.3886545d8b8f@nixpkgs.nixlore.dev>
-In-Reply-To: <575231@nixpkgs.nixlore.dev>
-References: <575231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nixos-install: validate options requiring arguments
+Date: Sat, 17 Oct 2026 12:34:37 +0000
+Message-ID: <575232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575231/commits/3886545d8b8f1d4b3163b9e5a5877beb9087b20f
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575232
+X-GitHub-Login: archandanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Freika/dawarich/releases/tag/1.16.0
----
- pkgs/by-name/da/dawarich/sources.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Follow-up to commit f20cd90 (where `log()` was defined for missing argument errors).
 
-diff --git a/pkgs/by-name/da/dawarich/sources.json b/pkgs/by-name/da/dawarich/sources.json
-index 0f7b2b26a720..6c23c52a12cf 100644
---- a/pkgs/by-name/da/dawarich/sources.json
-+++ b/pkgs/by-name/da/dawarich/sources.json
-@@ -1,5 +1,5 @@
- {
--  "version": "1.15.3",
--  "hash": "sha256-FaPKk6Y9ayPk/cPAxcS1tvfjjJ8KqAYyx21yS/Sdeyo=",
-+  "version": "1.16.0",
-+  "hash": "sha256-2a1JnYhf7uizVcL7KkapAcPdyfefJxgjv6I/ALdxDkA=",
-   "npmHash": "sha256-Xe9FDNDJxx2Vt+ByXz8JX2cAPg+Y/sUeHeWePHEp0/0="
- }
+Options like `--file` and `--attr` properly check if an argument was provided:
+
+```bash
+--file|-f)
+    if [ -z "$1" ]; then
+        log "$0: '$i' requires an argument"
+        exit 1
+    fi
+```
+
+However, other flags consuming arguments (`--root`, `--channel`, `--system`, `--flake`, `--max-jobs`) unconditionally ran `shift 1`. When invoked with a trailing flag without an argument (e.g. `nixos-install --root`), `shift 1` fails on an empty parameter list, causing bash to silently abort with exit code `1` under `set -e`.
+
+**Changes:**
+
+- Add `[ -z "$1" ]` checks before shifting for `--max-jobs`, `--root`, `--system`, `--flake`, and `--channel`.
+- Report `$0: '$i' requires an argument` via `log` and exit with `1`.
+
+**Testing:**
+
+```bash
+$ nix-build -A nixos-install
+/nix/store/znqsv634klrargdgha5nz6j390cxmjv2-nixos-install
+
+$ ./result/bin/nixos-install --root
+./result/bin/nixos-install: '--root' requires an argument
+$ echo $?
+1
+
+$ ./result/bin/nixos-install --channel
+./result/bin/nixos-install: '--channel' requires an argument
+$ echo $?
+1
+
+$ ./result/bin/nixos-install --max-jobs
+./result/bin/nixos-install: '--max-jobs' requires an argument
+$ echo $?
+1
+```
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575232
+base-commit: 7b95b92ff6a0f40f50a0fb2921dde8d895791a27
