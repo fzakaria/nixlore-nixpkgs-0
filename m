@@ -1,19 +1,40 @@
-From: "baptiste0928" <baptiste0928@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agent-browser: 0.38.2 -> 0.39.1
-Date: Sat, 17 Oct 2026 11:33:31 +0000
-Message-ID: <575085.r5557580076@nixpkgs.nixlore.dev>
-In-Reply-To: <575085@nixpkgs.nixlore.dev>
-References: <575085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt: sha256 -> hash for fetchFromGitHub
+Date: Sat, 17 Oct 2026 11:36:26 +0000
+Message-ID: <575090.c6233421684@nixpkgs.nixlore.dev>
+In-Reply-To: <575090@nixpkgs.nixlore.dev>
+References: <575090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575085#pullrequestreview-5557580076
-X-GitHub-Login: baptiste0928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575090#issuecomment-6233421684
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested on `aarch64-darwin` and ` x86_64-linux`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: baptiste0928 <baptiste0928@users.noreply.github.com>
+Command: `nixpkgs-review pr 575090`
+Commit: `c620ad06dd6db93318b50ab1f93a68e53cf74e0c`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.testers.runCommand.bork
+
+  :white_check_mark: 10 packages built:
+
+- tests.fetchFromHuggingFace.rootDir
+- tests.fetchFromHuggingFace.simple
+- tests.fetchRepoProject.manifest-demo-by-rev
+- tests.fetchRepoProject.sel4test-by-tag
+- tests.fetchRepoProject.sel4test-manifestName
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.pnpm.pnpm-workspaces.legacy
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_11_v4
+- tests.pnpm.pnpm_12_v4
