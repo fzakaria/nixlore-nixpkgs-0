@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: homebox: security issues < 0.26.0 (needs port to stable)
-Date: Fri, 16 Oct 2026 20:02:59 +0000
-Message-ID: <565733.closed.1792180979@nixpkgs.nixlore.dev>
-In-Reply-To: <565733@nixpkgs.nixlore.dev>
-References: <565733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emgucv: init at 4.13.0, uvtools: init at 7.0.3
+Date: Sat, 17 Oct 2026 00:18:21 +0000
+Message-ID: <565611.c6227232317@nixpkgs.nixlore.dev>
+In-Reply-To: <565611@nixpkgs.nixlore.dev>
+References: <565611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565733
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565611#issuecomment-6227232317
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+review changes are amended into the original commits in nixpkgs.
