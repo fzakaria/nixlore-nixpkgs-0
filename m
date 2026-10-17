@@ -1,15 +1,42 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lixPackageSets.git.lix: 2.96.0-pre-20260408_bc9fb560ac2d -> 2.97.0-pre-20261014_3c5f629014e9, set updateScript
-Date: Sat, 17 Oct 2026 19:10:00 +0000
-Message-ID: <575023.c6239263924@nixpkgs.nixlore.dev>
-In-Reply-To: <575023@nixpkgs.nixlore.dev>
-References: <575023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rea: init at 6.5.0
+Date: Sat, 17 Oct 2026 19:25:43 +0000
+Message-ID: <574658.c6239518069@nixpkgs.nixlore.dev>
+In-Reply-To: <574658@nixpkgs.nixlore.dev>
+References: <574658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575023#issuecomment-6239263924
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574658#issuecomment-6239518069
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That PR's author has now closed it.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 574658`
+Commit: [`1705388b713ca987bbbb9a5d34e99194fc4f90a1`](https://github.com/NixOS/nixpkgs/commit/1705388b713ca987bbbb9a5d34e99194fc4f90a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1705388b713ca987bbbb9a5d34e99194fc4f90a1..pull/574658/head))
+Merge: [`8c4ac4c8f045e6020e68778fdcbd8e626d7a20a4`](https://github.com/NixOS/nixpkgs/commit/8c4ac4c8f045e6020e68778fdcbd8e626d7a20a4)
+
+Triggered by @maxbrunet (32458727)
+Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/39061935857/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rea
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rea
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- rea
