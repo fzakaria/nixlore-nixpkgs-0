@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.syrupy_5: 5.5.3 -> 7.0.3
-Date: Sat, 17 Oct 2026 12:45:59 +0000
-Message-ID: <575243.patch.8647df543a3b@nixpkgs.nixlore.dev>
-In-Reply-To: <575243@nixpkgs.nixlore.dev>
-References: <575243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.peewee-migrate_1: 1.15.0 -> 2.3.0
+Date: Sat, 17 Oct 2026 12:46:50 +0000
+Message-ID: <575235.c6234054230@nixpkgs.nixlore.dev>
+In-Reply-To: <575235@nixpkgs.nixlore.dev>
+References: <575235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575243/commits/8647df543a3b2101cf54da8cae6ac2ae3566fe2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575235#issuecomment-6234054230
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/syrupy/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/syrupy/5.nix b/pkgs/development/python-modules/syrupy/5.nix
-index 08a2e69b4708..d1d9cf8cf83e 100644
---- a/pkgs/development/python-modules/syrupy/5.nix
-+++ b/pkgs/development/python-modules/syrupy/5.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "syrupy";
--  version = "5.5.3";
-+  version = "7.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "syrupy-project";
-     repo = "syrupy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aFwYJsDviI7j7xeEdtDGy0t4JCLMr/z57Gjl9mQo0SE=";
-+    hash = "sha256-R7gxGiaZ+Bii/ut9B02qrDWU81f5i4SvDcyMvcFUDmE=";
-   };
- 
-   build-system = [ hatchling ];
+Just no.
