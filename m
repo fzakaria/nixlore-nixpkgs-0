@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uwsm: 0.27.0 -> 0.27.1
-Date: Sat, 17 Oct 2026 11:42:57 +0000
-Message-ID: <575219.patch.b10eec853f8b@nixpkgs.nixlore.dev>
-In-Reply-To: <575219@nixpkgs.nixlore.dev>
-References: <575219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nam-shub-of-enki: init at 0-unstable-2026-08-16
+Date: Sat, 17 Oct 2026 11:45:58 +0000
+Message-ID: <575149.rc4302544286@nixpkgs.nixlore.dev>
+In-Reply-To: <575149.rc4302405360@nixpkgs.nixlore.dev>
+References: <575149@nixpkgs.nixlore.dev> <575149.rc4302405360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575219/commits/b10eec853f8b273d71eea192f16408b433b863a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575149#discussion_r4302544286
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uw/uwsm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/na/nam-shub-of-enki/package.nix b/pkgs/by-name/na/nam-shub-of-enki/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    description = "Bot detection and classification module for Iocaine";
+> +    longDescription = ''
+> +      This package provides a `nam-shub-of-enki` request handler for use with `pkgs.iocaine`.
+> +
+> +      On NixOS, this module be used with the following configuration:
+> +      ```nix
+> +      {
+> +        services.iocaine.settings.handler.nam-shub-of-enki.config.path = pkgs.nam-shub-of-enki;
 
-diff --git a/pkgs/by-name/uw/uwsm/package.nix b/pkgs/by-name/uw/uwsm/package.nix
-index bc0717b3b2af..8ca69b4fe7f8 100644
---- a/pkgs/by-name/uw/uwsm/package.nix
-+++ b/pkgs/by-name/uw/uwsm/package.nix
-@@ -29,13 +29,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uwsm";
--  version = "0.27.0";
-+  version = "0.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "Vladimir-csp";
-     repo = "uwsm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-al+SPMaYn9qpc7zTASKjrP/WJL2UEzgvGkMTAnLx99o=";
-+    hash = "sha256-4LY4gBZ6qXGY4xLoL6Bp2TiPp2Suy/8Xs1m0aRtzjrg=";
-   };
- 
-   nativeBuildInputs = [
+Thank you, fixed.
