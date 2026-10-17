@@ -1,51 +1,114 @@
-From: "edoars" <edoars@users.noreply.github.com>
+From: "Edoardo Signorini" <mail@edoars.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pplpy: fix build
-Date: Sat, 17 Oct 2026 14:49:28 +0000
-Message-ID: <575291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pplpy: fix build
+Date: Sat, 17 Oct 2026 14:49:29 +0000
+Message-ID: <575291.patch.df836d42b3b7@nixpkgs.nixlore.dev>
+In-Reply-To: <575291@nixpkgs.nixlore.dev>
+References: <575291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575291/commits/df836d42b3b7b14a23d8a4a58c5730753c69633b
 X-GitHub-Login: edoars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pplpy 0.9.0 switched from setuptools to meson-python, which broke the build after the automated bump.
-
-The test run includes one relaxed doctest as it expects gmpy2 >= 2.3's float rounding, and nixpkgs still ships gmpy2 2.2.2.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575291
-base-commit: 88cd8e46fd4b442b18c325e0c6cb1600a7ee3df7
+ .../python-modules/pplpy/default.nix          | 43 ++++++++++++++-----
+ 1 file changed, 32 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pplpy/default.nix b/pkgs/development/python-modules/pplpy/default.nix
+index 7384d25273a0..0aad95a8fa67 100644
+--- a/pkgs/development/python-modules/pplpy/default.nix
++++ b/pkgs/development/python-modules/pplpy/default.nix
+@@ -2,11 +2,14 @@
+   lib,
+   fetchPypi,
+   buildPythonPackage,
++  python,
++  pkg-config,
+   gmp,
+   mpfr,
+   libmpc,
+   ppl,
+   cython,
++  meson-python,
+   cysignals,
+   gmpy2,
+   sphinx,
+@@ -18,13 +21,20 @@
+ buildPythonPackage rec {
+   pname = "pplpy";
+   version = "0.9.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-gonFDWgM4/nqysZmy0zbvYpxGVnnzHzwb3/bQDXQzF0=";
+   };
+ 
++  postPatch = ''
++    # gmpy2 < 2.3 truncates instead of rounding when converting mpq to float.
++    # Remove once gmpy2 >= 2.3.
++    substituteInPlace ppl/mip_problem.pyx \
++      --replace-fail "3.3333333333333335" "3.33333333333333..."
++  '';
++
+   buildInputs = [
+     gmp
+     mpfr
+@@ -32,12 +42,18 @@ buildPythonPackage rec {
+     ppl
+   ];
+ 
++  build-system = [
++    cython
++    meson-python
++  ];
++
+   nativeBuildInputs = [
++    pkg-config
++    ppl # ppl-config, used by meson to locate ppl
+     sphinx # docbuild, called by make
+   ];
+ 
+-  propagatedBuildInputs = [
+-    cython
++  dependencies = [
+     cysignals
+     gmpy2
+   ];
+@@ -47,20 +63,25 @@ buildPythonPackage rec {
+     "doc"
+   ];
+ 
+-  postBuild = ''
+-    # Find the build result in order to put it into PYTHONPATH. The doc
+-    # build needs to import pplpy.
+-    build_result="$PWD/$( find build/ -type d -name 'lib.*' | head -n1 )"
+-
++  postInstall = ''
++    # The doc build needs to import pplpy.
+     echo "Building documentation"
+-    PYTHONPATH="$build_result:$PYTHONPATH" make -C docs html
+-  '';
++    PYTHONPATH="$out/${python.sitePackages}:$PYTHONPATH" make -C docs html
+ 
+-  postInstall = ''
+     mkdir -p "$doc/share/doc"
+     mv docs/build/html "$doc/share/doc/pplpy"
+   '';
+ 
++  pythonImportsCheck = [ "ppl" ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    PYTHONPATH="$out/${python.sitePackages}:$PYTHONPATH" ${python.interpreter} tests/runtests.py
++
++    runHook postCheck
++  '';
++
+   passthru.tests = {
+     inherit sage;
+   };
