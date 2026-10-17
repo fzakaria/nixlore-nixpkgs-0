@@ -1,23 +1,18 @@
-From: "FatBoyXPC" <FatBoyXPC@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: fix permission issues
-Date: Fri, 16 Oct 2026 18:26:05 +0000
-Message-ID: <548313.rc4297973954@nixpkgs.nixlore.dev>
-In-Reply-To: <548313.rc4297669234@nixpkgs.nixlore.dev>
-References: <548313@nixpkgs.nixlore.dev> <548313.rc4297669234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghp-import: migrate to pyproject
+Date: Sat, 17 Oct 2026 22:13:33 +0000
+Message-ID: <548271.r5560341571@nixpkgs.nixlore.dev>
+In-Reply-To: <548271@nixpkgs.nixlore.dev>
+References: <548271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548313#discussion_r4297973954
-X-GitHub-Login: FatBoyXPC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548271#pullrequestreview-5560341571
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-> @@ -130,7 +130,9 @@ buildNpmPackage (finalAttrs: {
->                 dir:
->                 "test -f ${dir}/.nix_skip_setup || { rm -${lib.optionalString (dir == ".next") "r"}f ${dir} && ${
->                   if (dir == ".next") then "cp -rd" else "ln -s"
-> -               } ${placeholder "out"}/share/pangolin/${dir} .; }"
-> +               } ${placeholder "out"}/share/pangolin/${dir} .${
-
-It's been some time since I've looked at this, but yes I want to believe i'm sure about the dot. This is confusing due to the string interpolation and potentially adding a chmod directly after the `cp`. This entire loop could probably get cleaned up at some point.
+The PR's base branch is set to `master`, and this PR causes 778 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
