@@ -1,60 +1,75 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liblhdcv5: init at 0.1.1
-Date: Sat, 17 Oct 2026 03:33:43 +0000
-Message-ID: <575109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liblhdcv5: init at 0.1.1
+Date: Sat, 17 Oct 2026 03:33:44 +0000
+Message-ID: <575109.patch.c8c01f5403e1@nixpkgs.nixlore.dev>
+In-Reply-To: <575109@nixpkgs.nixlore.dev>
+References: <575109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575109/commits/c8c01f5403e18d09944732e08452f845da50a970
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supercedes #571134.
-AOSP LHDC v5 Bluetooth encoder library for Linux
-https://github.com/DBeidachazi/liblhdcv5
-
-LHDC V5 is a Bluetooth audio codec developed by Savitech and is relatively common in Bluetooth headphones sold in Asia.
-
-PipeWire has merged the following merge request, and its current development branch now includes support for LHDC V5:
-https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/2886
-
-If you would like to try out LHDC V5 now, you can use https://github.com/ccicnce113424/nix-packages/blob/main/modules/pipewire-bluez5-lhdc.nix with https://github.com/ccicnce113424/nix-packages/blob/main/pkgs/pipewire-bluez5-lhdc-git/default.nix. Both inspired by https://aur.archlinux.org/packages/pipewire-lhdc-meta.
-
-I tested the built PipeWire with MOONDROP Pudding (TWS earbuds).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575109
-base-commit: 3f84b4c5005d5193230b4a8bcaa1d80768e29f9c
+ pkgs/by-name/li/liblhdcv5/package.nix | 50 +++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/li/liblhdcv5/package.nix
+
+diff --git a/pkgs/by-name/li/liblhdcv5/package.nix b/pkgs/by-name/li/liblhdcv5/package.nix
+new file mode 100644
+index 000000000000..92aa12d2e9b5
+--- /dev/null
++++ b/pkgs/by-name/li/liblhdcv5/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  cargo,
++  rustc,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "liblhdcv5";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "DBeidachazi";
++    repo = "liblhdcv5";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/QxxscRrm6aFB8PZPtwkrXzoQn51lJXcp7fA4UCtjso=";
++  };
++
++  cargoRoot = "aosp";
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) src cargoRoot;
++    hash = "sha256-vnNZ6gTW5zWEPpegBEu/8Jt1edZKJ/PhPT0XI664Ub8=";
++  };
++
++  nativeBuildInputs = [
++    cargo
++    rustc
++    rustPlatform.cargoSetupHook
++  ];
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  enableParallelBuilding = true;
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
++
++  meta = {
++    description = "AOSP LHDC v5 Bluetooth encoder library for Linux";
++    homepage = "https://github.com/DBeidachazi/liblhdcv5";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ccicnce113424 ];
++    platforms = lib.platforms.linux;
++  };
++})
