@@ -1,53 +1,30 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: replace timezone hack with even worse timezone hack
-Date: Sat, 17 Oct 2026 08:54:55 +0000
-Message-ID: <575187.patch.90a5ab5b86e3@nixpkgs.nixlore.dev>
-In-Reply-To: <575187@nixpkgs.nixlore.dev>
-References: <575187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mautrix-whatsapp: 26.09 -> 26.10
+Date: Sat, 17 Oct 2026 08:55:08 +0000
+Message-ID: <575162.c6231994992@nixpkgs.nixlore.dev>
+In-Reply-To: <575162@nixpkgs.nixlore.dev>
+References: <575162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575187/commits/90a5ab5b86e37647672fe215a7d82e66df636754
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575162#issuecomment-6231994992
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-volvo pls T____T
----
- pkgs/by-name/st/steam/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+@chvp wants to merge this PR.
 
-diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
-index 530a0db2fe39..37c21ea98dab 100644
---- a/pkgs/by-name/st/steam/package.nix
-+++ b/pkgs/by-name/st/steam/package.nix
-@@ -109,14 +109,10 @@ let
-           export LIBVA_DRIVERS_PATH=/run/opengl-driver/lib/dri:/run/opengl-driver-32/lib/dri
-           export VDPAU_DRIVER_PATH=/run/opengl-driver/lib/vdpau:/run/opengl-driver-32/lib/vdpau
- 
--          # Steam gets confused by the symlinks to bind mounts to symlinks /etc/localtime ends up being, so help it out.
--          # See also: https://github.com/flathub/com.valvesoftware.Steam/blob/28481f09f33c12b6ac7421d13af9ed1523c54ec4/steam_wrapper/steam_wrapper.py#L160
--          if [ -z ''${TZ+x} ]; then
--            new_TZ="$(readlink -f /etc/localtime | grep -P -o '(?<=/zoneinfo/).*$')"
--            if [ $? -eq 0 ]; then
--              export TZ="$new_TZ"
--            fi
--          fi
-+          # Redirect /etc/localtime to our faked location in /usr/share to make pressure-vessel happy
-+          # See: https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/be8ef5fae5ce14e13c18b255a793a2be8ab03ee5/pressure-vessel/runtime.c#L4183-4245
-+          tz="$(readlink -f /etc/localtime | grep -P -o '(?<=/zoneinfo/).*$')"
-+          ln -sf /usr/share/zoneinfo/$tz /etc/localtime
- 
-           set -a
-           ${lib.toShellVars extraEnv}
-@@ -135,6 +131,10 @@ let
-         '';
- 
-         extraBwrapArgs = [
-+          # pressure-vessel expects to find the timezone info under /usr,
-+          # and falls back to weird behaviors otherwise
-+          "--bind /etc/zoneinfo /usr/share/zoneinfo"
-+
-           # Steam will dump crash reports here, make those more accessible
-           "--bind-try /tmp/dumps /tmp/dumps"
-         ]
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chvp is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: chvp is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
