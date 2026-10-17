@@ -1,40 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] py3dtiles: migrate to by-name
-Date: Sat, 17 Oct 2026 11:38:07 +0000
-Message-ID: <575218.patch.47112d7027da@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] pdfminer: migrate to by-name
+Date: Sat, 17 Oct 2026 11:38:08 +0000
+Message-ID: <575218.patch.a7ad88c22332@nixpkgs.nixlore.dev>
 In-Reply-To: <575218@nixpkgs.nixlore.dev>
 References: <575218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575218/commits/47112d7027daa6fa2fb2f04a8efb8f70e4725532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575218/commits/a7ad88c22332d297d7a2b3422039746eb9f04631
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/py3dtiles/package.nix | 1 +
- pkgs/top-level/all-packages.nix       | 2 --
+ pkgs/by-name/pd/pdfminer/package.nix | 1 +
+ pkgs/top-level/all-packages.nix      | 2 --
  2 files changed, 1 insertion(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/py/py3dtiles/package.nix
+ create mode 100644 pkgs/by-name/pd/pdfminer/package.nix
 
-diff --git a/pkgs/by-name/py/py3dtiles/package.nix b/pkgs/by-name/py/py3dtiles/package.nix
+diff --git a/pkgs/by-name/pd/pdfminer/package.nix b/pkgs/by-name/pd/pdfminer/package.nix
 new file mode 100644
-index 000000000000..a6bc46b74e41
+index 000000000000..2e410a3235ed
 --- /dev/null
-+++ b/pkgs/by-name/py/py3dtiles/package.nix
++++ b/pkgs/by-name/pd/pdfminer/package.nix
 @@ -0,0 +1 @@
-+{ python3Packages }: python3Packages.toPythonApplication python3Packages.py3dtiles
++{ python3Packages }: python3Packages.toPythonApplication python3Packages.pdfminer-six
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 04db530da697..01250a23d14a 100644
+index 01250a23d14a..ac07cd8b8947 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2385,8 +2385,6 @@ with pkgs;
+@@ -2392,8 +2392,6 @@ with pkgs;
+     polkitSupport = true;
+   };
  
-   pulumiPackages = recurseIntoAttrs pulumi.pkgs;
- 
--  py3dtiles = with python3Packages; toPythonApplication py3dtiles;
+-  pdfminer = with python3Packages; toPythonApplication pdfminer-six;
 -
-   patch = gnupatch;
- 
-   pcscliteWithPolkit = pcsclite.override {
+   pdsh = callPackage ../tools/networking/pdsh {
+     rsh = true; # enable internal rsh implementation
+     ssh = openssh;
