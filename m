@@ -1,15 +1,19 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {python3Packages.,}aocd: rename to advent-of-code-data, clean up
-Date: Sat, 17 Oct 2026 16:32:09 +0000
-Message-ID: <572496.c6236699955@nixpkgs.nixlore.dev>
-In-Reply-To: <572496@nixpkgs.nixlore.dev>
-References: <572496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esphome: 2026.8.0 -> 2026.9.1 ; esphome-device-builder: 1.14.9 -> 1.24.0; esphome-device-builder.frontend: 0.1.329 -> 0.1.371
+Date: Sat, 17 Oct 2026 18:07:23 +0000
+Message-ID: <572446.r5559258051@nixpkgs.nixlore.dev>
+In-Reply-To: <572446@nixpkgs.nixlore.dev>
+References: <572446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572496#issuecomment-6236699955
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572446#pullrequestreview-5559258051
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on `master` and removed the commit that enabled `__structuredAttrs` as that's now the default for `buildPython*`.
+Approved.
+
+Thanks for the PR, lgtm.
+
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
