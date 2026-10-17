@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.resend: 2.49.1 -> 2.50.0
-Date: Sat, 17 Oct 2026 13:18:35 +0000
-Message-ID: <575256.patch.dc3e098e95e4@nixpkgs.nixlore.dev>
-In-Reply-To: <575256@nixpkgs.nixlore.dev>
-References: <575256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssl-proxy: drop
+Date: Sat, 17 Oct 2026 13:19:50 +0000
+Message-ID: <575257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575256/commits/dc3e098e95e4347f8327603f384ed3d1117979c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575257
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/resend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Nixpkgs version was unmaintained since February 2024. Upstream is unmaintained since March 2025.
 
-diff --git a/pkgs/development/python-modules/resend/default.nix b/pkgs/development/python-modules/resend/default.nix
-index 78cb9ca95554..f41cab2e3fd8 100644
---- a/pkgs/development/python-modules/resend/default.nix
-+++ b/pkgs/development/python-modules/resend/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "resend";
--  version = "2.49.1";
-+  version = "2.50.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "resend";
-     repo = "resend-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XLgW3r4SAEApo1wfOFAyIFBsjvx/ytFKlt5o1wcu7EA=";
-+    hash = "sha256-WtQeKZFoLijS5BErmYamR/uA1Egbm5qy6R3dNnQAXnk=";
-   };
- 
-   build-system = [ setuptools ];
+In nixpkgs we pin a commit with a go lock pulling go crypto from 2022 [1]. Current upstream master branch is only slightly less horrible, pinning 0.36.0 [2] from 2025-03-05 [3].
+
+Noone should be running questionably outdated reverse proxy software. Considering upstream is dead [4],[5], removal from nixpkgs is sensible.
+
+[1] https://github.com/suyashkumar/ssl-proxy/blob/6b0f364be9bbf0de46520a6b85d30792fcc3cb80/go.mod#L7
+[2] https://github.com/suyashkumar/ssl-proxy/blob/7cf7ab6b7bb433c013e0eefc00e95536a9248047/go.mod#L7
+[3] https://go.googlesource.com/crypto/+/refs/tags/v0.36.0
+[4] https://github.com/suyashkumar/ssl-proxy/pulls
+[5] https://github.com/suyashkumar/ssl-proxy/commits/master/
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575257
+base-commit: 27550a4ca428d877a07bb754e14f91951b7c23e3
