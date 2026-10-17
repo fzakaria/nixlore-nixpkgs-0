@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moor: 2.19.2 -> 2.19.5
-Date: Sat, 17 Oct 2026 01:31:38 +0000
-Message-ID: <575071.patch.7441b160f9d4@nixpkgs.nixlore.dev>
-In-Reply-To: <575071@nixpkgs.nixlore.dev>
-References: <575071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgsql-tools: 2.1.0 -> 3.7.4
+Date: Sat, 17 Oct 2026 01:33:44 +0000
+Message-ID: <575069.c6228004494@nixpkgs.nixlore.dev>
+In-Reply-To: <575069@nixpkgs.nixlore.dev>
+References: <575069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575071/commits/7441b160f9d4f18c3be718cb7782d5e4fe4cdc82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575069#issuecomment-6228004494
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/moor/package.nix b/pkgs/by-name/mo/moor/package.nix
-index 5bd8d1e10e87..583f29ecf341 100644
---- a/pkgs/by-name/mo/moor/package.nix
-+++ b/pkgs/by-name/mo/moor/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "moor";
--  version = "2.19.2";
-+  version = "2.19.5";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = "moor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fwXWMreyB3Hr+6BMDZ4M6IPOl6FNcvVgU/c3Guf3+YU=";
-+    hash = "sha256-r1BBeu64xVz3Ky5A8g5ZsBcwZBY5dJJyYu4N7qUXFtY=";
-   };
- 
--  vendorHash = "sha256-ygMUnuIqr+rIw5+nJSUFomr5VokhqVQfWs9nQHeoQ0U=";
-+  vendorHash = "sha256-QOReO/s3DXtieeMhNWyJTPGZNVh+mEki7H91qezRtQ8=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fb991d5`](https://github.com/Defelo/nixpkgs-review-gha/commit/fb991d53fab7985e19fe8bc93cda590c347151ce))
+
+Command: `nixpkgs-review pr 575069`
+Commit: [`d5ecc7c54505d33b70c410bde791820099d871cf`](https://github.com/NixOS/nixpkgs/commit/d5ecc7c54505d33b70c410bde791820099d871cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5ecc7c54505d33b70c410bde791820099d871cf..pull/575069/head))
+Merge: [`9afb03965ef66c98985805d9cc3629e9c969dfd3`](https://github.com/NixOS/nixpkgs/commit/9afb03965ef66c98985805d9cc3629e9c969dfd3)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/38990923208/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgsql-tools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgsql-tools
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pgsql-tools
