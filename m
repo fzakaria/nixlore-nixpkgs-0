@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcodes: 1.6.2 -> 2.1.0, add maintainer
-Date: Sat, 17 Oct 2026 00:50:50 +0000
-Message-ID: <574604.c6227589159@nixpkgs.nixlore.dev>
-In-Reply-To: <574604@nixpkgs.nixlore.dev>
-References: <574604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.162.1 -> 0.163.0
+Date: Sat, 17 Oct 2026 00:50:52 +0000
+Message-ID: <574657.c6227589384@nixpkgs.nixlore.dev>
+In-Reply-To: <574657@nixpkgs.nixlore.dev>
+References: <574657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574604#issuecomment-6227589159
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574657#issuecomment-6227589384
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The other maintainers seem to be not very active, so lets get this in
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574657`
+Commit: `8da69976163d7efe3937e4bdad4a7a0e0922e446`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- codex
+- codex-acp
+- t3code
