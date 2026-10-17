@@ -1,34 +1,183 @@
 From: "Dark_Siders" <29074260+dark-siders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add dark-siders
-Date: Sat, 17 Oct 2026 12:58:13 +0000
-Message-ID: <575244.patch.bbe33100856f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] portprotonqt: init at 1.5.0
+Date: Sat, 17 Oct 2026 12:58:14 +0000
+Message-ID: <575244.patch.308751c391ac@nixpkgs.nixlore.dev>
 In-Reply-To: <575244@nixpkgs.nixlore.dev>
 References: <575244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575244/commits/bbe33100856f0de42a4767d3aad1ffde10382463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575244/commits/308751c391acbb6a4b32b8ada2624b0bbaa11e6a
 X-GitHub-Login: dark-siders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/po/portprotonqt/package.nix | 158 +++++++++++++++++++++++
+ 1 file changed, 158 insertions(+)
+ create mode 100644 pkgs/by-name/po/portprotonqt/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d1dfccca6e08..50604412d016 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6531,6 +6531,11 @@
-     github = "dariof4";
-     githubId = 9992814;
-   };
-+  dark-siders = {
-+    name = "Dark_Siders";
-+    github = "dark-siders";
-+    githubId = 29074260;
+diff --git a/pkgs/by-name/po/portprotonqt/package.nix b/pkgs/by-name/po/portprotonqt/package.nix
+new file mode 100644
+index 000000000000..1916df59231e
+--- /dev/null
++++ b/pkgs/by-name/po/portprotonqt/package.nix
+@@ -0,0 +1,158 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  gettext,
++  installShellFiles,
++  sdl3,
++  vulkan-headers,
++  vulkan-loader,
++  python3,
++  qt6,
++  steam-run-free,
++  cabextract,
++  curl,
++  desktop-file-utils,
++  exiftool,
++  fontconfig,
++  mesa-demos,
++  p7zip,
++  psmisc,
++  squashfs-tools,
++  unzip,
++  util-linux,
++  zstd,
++  nix-update-script,
++  runCommand,
++}:
++
++let
++  python = python3.withPackages (
++    ps: with ps; [
++      babel
++      dbus-fast
++      evdev
++      libarchive-c
++      orjson
++      pefile
++      pillow
++      psutil
++      pyside6
++      qrcode
++      rapidfuzz
++      requests
++      tqdm
++      vdf
++      websocket-client
++    ]
++  );
++
++  runtimeDeps = [
++    cabextract
++    curl
++    desktop-file-utils
++    exiftool
++    fontconfig
++    mesa-demos
++    p7zip
++    psmisc
++    squashfs-tools
++    unzip
++    util-linux
++    zstd
++  ];
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "portprotonqt";
++  version = "1.5.0";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "linux-gaming-ru";
++    repo = "PortProtonQt";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uBmTAV7T57PhENZZs1MFP/b5ynuJf1szyWPi6uKI12c=";
 +  };
-   darkalex = {
-     email = "alex.j.tusa@gmail.com";
-     github = "Dark-Alex-17";
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gettext
++    installShellFiles
++    python
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    sdl3
++    vulkan-headers
++    vulkan-loader
++    python
++    qt6.qtbase
++    qt6.qtsvg
++  ];
++
++  mesonFlags = [
++    (lib.mesonBool "nightly" false)
++    (lib.mesonOption "python_purelibdir" "${placeholder "out"}/${python.sitePackages}")
++    (lib.mesonOption "udev_rulesdir" "${placeholder "out"}/lib/udev/rules.d")
++  ];
++
++  postInstall = ''
++    pushd "$NIX_BUILD_TOP/$sourceRoot"
++    bash dev-scripts/generate-completions.sh
++    installShellCompletion --bash completions/portprotonqt
++    installShellCompletion --zsh completions/_portprotonqt
++    installShellCompletion --fish completions/portprotonqt.fish
++    popd
++  '';
++
++  postFixup = ''
++    mv $out/bin/portprotonqt $out/bin/.portprotonqt-unwrapped
++    makeQtWrapper ${lib.getExe steam-run-free} $out/bin/portprotonqt \
++      --add-flags $out/bin/.portprotonqt-unwrapped \
++      --prefix PATH : "${
++        lib.makeBinPath (
++          [
++            "$out"
++            python
++          ]
++          ++ runtimeDeps
++        )
++      }" \
++      --prefix PYTHONPATH : "$out/${python.sitePackages}" \
++      --set STEAM_RUNTIME 1 \
++      --set STEAM_RUNTIME_PREFER_FRESH 1
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++
++    tests.smoke =
++      runCommand "portprotonqt-smoke-test"
++        {
++          nativeBuildInputs = [ python ];
++        }
++        ''
++          QT_PLUGIN_PATH="${qt6.qtsvg}/lib/qt-6/plugins" \
++            ${python}/bin/python3 -c "import sys; from PySide6.QtCore import QCoreApplication; from PySide6.QtGui import QImageReader; QCoreApplication(sys.argv); assert b'svg' in [bytes(f) for f in QImageReader.supportedImageFormats()], 'SVG image format plugin missing'"
++          touch $out
++        '';
++  };
++
++  meta = {
++    description = "Graphical frontend for the PortProton compatibility layer";
++    homepage = "https://github.com/linux-gaming-ru/PortProtonQt";
++    changelog = "https://github.com/linux-gaming-ru/PortProtonQt/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "portprotonqt";
++    maintainers = with lib.maintainers; [ dark-siders ];
++    platforms = [ "x86_64-linux" ];
++  };
++})
