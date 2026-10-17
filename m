@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphify: 0.9.74 -> 0.9.91
-Date: Sat, 17 Oct 2026 16:05:41 +0000
-Message-ID: <574188.merged.1792253141@nixpkgs.nixlore.dev>
-In-Reply-To: <574188@nixpkgs.nixlore.dev>
-References: <574188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pantheon updates 2026-10-15
+Date: Sat, 17 Oct 2026 16:06:37 +0000
+Message-ID: <574518.merged.1792253197@nixpkgs.nixlore.dev>
+In-Reply-To: <574518@nixpkgs.nixlore.dev>
+References: <574518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574188
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574518
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ec3fc9a571874a18a0db6c69927db93286690b6.
+Merged into master as ba6edd07befcf989f66a469540d73fc89f02ddb4.
