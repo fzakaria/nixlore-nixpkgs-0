@@ -1,19 +1,27 @@
-From: "Dmitry Bogatov" <kaction.cc@gmail.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treefmt: sha256 -> hash for fetchFromGitHub
-Date: Sat, 17 Oct 2026 02:26:04 +0000
-Message-ID: <575090.patch.8b7f1933c654@nixpkgs.nixlore.dev>
-In-Reply-To: <575090@nixpkgs.nixlore.dev>
-References: <575090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgsql-tools: 2.1.0 -> 3.7.4
+Date: Sat, 17 Oct 2026 02:28:38 +0000
+Message-ID: <575069.c6228507918@nixpkgs.nixlore.dev>
+In-Reply-To: <575069@nixpkgs.nixlore.dev>
+References: <575069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575090/commits/8b7f1933c6542b1c9971978c257572eb2d56a69f
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575069#issuecomment-6228507918
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref: https://github.com/NixOS/nixpkgs/issues/325892
----
-[nixlore: this commit changes 2695 files, too many to show as a patch.]
+## `nixpkgs-review` result
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/8b7f1933c6542b1c9971978c257572eb2d56a69f.patch
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575069 --package pgsql-tools`
+Commit: `5dd090a27dece7e52c672e7e38239450c5fe02c6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgsql-tools
