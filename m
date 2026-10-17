@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.denon-rs232: 4.2.3 -> 4.3.1
-Date: Sat, 17 Oct 2026 09:06:39 +0000
-Message-ID: <575161.merged.1792227999@nixpkgs.nixlore.dev>
-In-Reply-To: <575161@nixpkgs.nixlore.dev>
-References: <575161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.giturlparse: 0.15.0 -> 0.16.0
+Date: Sat, 17 Oct 2026 09:06:56 +0000
+Message-ID: <575147.merged.1792228016@nixpkgs.nixlore.dev>
+In-Reply-To: <575147@nixpkgs.nixlore.dev>
+References: <575147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575147
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 645c26154a86961c58e3309aa35eab9b7efd79d1.
+Merged into master as 950dcc826002d6be1f43b81f7bdad2e1691e3f6b.
