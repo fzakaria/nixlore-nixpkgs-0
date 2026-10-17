@@ -1,17 +1,27 @@
-From: "fengmk2" <fengmk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vite-plus: init at 1.1.0
-Date: Fri, 16 Oct 2026 02:01:47 +0000
-Message-ID: <533925.c6206349924@nixpkgs.nixlore.dev>
-In-Reply-To: <533925@nixpkgs.nixlore.dev>
-References: <533925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxibooru: init at 0.9.0; nixos/oxibooru: init at 0.9.0
+Date: Sat, 17 Oct 2026 00:25:54 +0000
+Message-ID: <533760.rc4300476444@nixpkgs.nixlore.dev>
+In-Reply-To: <533760.rc3888198064@nixpkgs.nixlore.dev>
+References: <533760@nixpkgs.nixlore.dev> <533760.rc3888198064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533925#issuecomment-6206349924
-X-GitHub-Login: fengmk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533760#discussion_r4300476444
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@louwers Skipped the tests that depend on the network.
+> diff --git a/pkgs/servers/web-apps/oxibooru/server.nix b/pkgs/servers/web-apps/oxibooru/server.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  cargoHash = "sha256-BGUPR4imND0/glU7Zm2dFoyCY3JNoH69ytk63SNn1MM=";
+> +
+> +  nativeBuildInputs = [
+> +    perl
+> +    tomlq
+> +  ];
+> +
+> +  # Test relies on .env
 
-I did not change the compilation parameters, because they affect the final runtime performance. If compilation still feels too slow later on, we can look into whether to adjust them.
+We have postgresqlTestHook
