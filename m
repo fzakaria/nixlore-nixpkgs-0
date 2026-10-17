@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: matrix-synapse-unwrapped
-Date: Sat, 17 Oct 2026 12:42:21 +0000
-Message-ID: <575220.c6234007823@nixpkgs.nixlore.dev>
-In-Reply-To: <575220@nixpkgs.nixlore.dev>
-References: <575220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google: 8.5.0 -> 8.7.0
+Date: Sat, 17 Oct 2026 12:42:30 +0000
+Message-ID: <575210.merged.1792240950@nixpkgs.nixlore.dev>
+In-Reply-To: <575210@nixpkgs.nixlore.dev>
+References: <575210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575220#issuecomment-6234007823
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575210
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need the patch in https://github.com/element-hq/synapse/pull/20330
+Merged into master as 557f48e5754a84062df4437ad7988cfe6c0dc4f3.
