@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libsndfile: enable strictDeps
-Date: Sat, 17 Oct 2026 19:44:38 +0000
-Message-ID: <575374.patch.9c0c09b8fac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libsndfile: enable structuredAttrs
+Date: Sat, 17 Oct 2026 19:44:39 +0000
+Message-ID: <575374.patch.bca9acaeaca2@nixpkgs.nixlore.dev>
 In-Reply-To: <575374@nixpkgs.nixlore.dev>
 References: <575374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575374/commits/9c0c09b8fac09734d327f9305f9b1ba9f4bfdef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575374/commits/bca9acaeaca22e38390ef1d3dfbf5244ad3a682b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/li/libsndfile/package.nix b/pkgs/by-name/li/libsndfile/package.nix
-index 9fadf930ba0e..a3c4947367a7 100644
+index a3c4947367a7..5f989afd8cbc 100644
 --- a/pkgs/by-name/li/libsndfile/package.nix
 +++ b/pkgs/by-name/li/libsndfile/package.nix
-@@ -61,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
+@@ -111,6 +111,8 @@ stdenv.mkDerivation (finalAttrs: {
+     lame = (lame.override { sndfileFileIOSupport = true; });
+   };
  
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   enableParallelBuilding = true;
- 
-   outputs = [
+   meta = {
+     description = "C library for reading and writing files containing sampled sound";
+     homepage = "https://libsndfile.github.io/libsndfile/";
