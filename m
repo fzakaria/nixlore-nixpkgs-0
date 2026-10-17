@@ -1,13 +1,13 @@
-From: "inomish" <inomish@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macfanctld: init at f958bb1860f598ba92f9dc2880cad8892124099e
-Date: Sat, 17 Oct 2026 17:08:55 +0000
-Message-ID: <575329.c6237282788@nixpkgs.nixlore.dev>
-In-Reply-To: <575329@nixpkgs.nixlore.dev>
-References: <575329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: enable strictDeps / structuredAttrs in various runCommand
+Date: Sat, 17 Oct 2026 17:09:39 +0000
+Message-ID: <575325.c6237294158@nixpkgs.nixlore.dev>
+In-Reply-To: <575325@nixpkgs.nixlore.dev>
+References: <575325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575329#issuecomment-6237282788
-X-GitHub-Login: inomish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575325#issuecomment-6237294158
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 575329`
-Commit: `df6f857b24b5e5251c99de0d877ee43b69a4d000`
+Command: `nixpkgs-review pr 575325 --package tests.importCargoLock`
+Commit: `3acec4a989da3291fe891bcf686f0818fbc4e3a4`
 
 ---
 ### `x86_64-linux`
 
-  ⏩ 2 packages blacklisted:
+  ✅ 10 packages built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 1 package built:
-
-- macfanctld
+- tests.importCargoLock.basic
+- tests.importCargoLock.gitDependencyWorkspaceInheritance
+- tests.importCargoLock.gitDependency
+- tests.importCargoLock.gitDependencyTag
+- tests.importCargoLock.v1
+- tests.importCargoLock.gitDependencyRev
+- tests.importCargoLock.maturin
+- tests.importCargoLock.gitDependencyBranch
+- tests.importCargoLock.gitDependencyRevNonWorkspaceNestedCrate
+- tests.importCargoLock.basicDynamic
