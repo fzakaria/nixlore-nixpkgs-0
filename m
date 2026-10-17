@@ -1,30 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/49] exo: remove redundant __structuredAttrs
-Date: Sat, 17 Oct 2026 12:31:55 +0000
-Message-ID: <575230.patch.1deb4396ca8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/49] git-of-theseus: remove redundant __structuredAttrs
+Date: Sat, 17 Oct 2026 12:31:56 +0000
+Message-ID: <575230.patch.993b33c233ea@nixpkgs.nixlore.dev>
 In-Reply-To: <575230@nixpkgs.nixlore.dev>
 References: <575230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575230/commits/1deb4396ca8af89171f71bf920842898ffee7770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575230/commits/993b33c233ea348f37f0ce9ee9a30ce284d862ce
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ex/exo/package.nix | 1 -
+ pkgs/by-name/gi/git-of-theseus/package.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/ex/exo/package.nix b/pkgs/by-name/ex/exo/package.nix
-index 21ac190c99f0..4740b5dd20dd 100644
---- a/pkgs/by-name/ex/exo/package.nix
-+++ b/pkgs/by-name/ex/exo/package.nix
-@@ -77,7 +77,6 @@ in
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "exo";
+diff --git a/pkgs/by-name/gi/git-of-theseus/package.nix b/pkgs/by-name/gi/git-of-theseus/package.nix
+index d0948e5ed354..3b63931140b6 100644
+--- a/pkgs/by-name/gi/git-of-theseus/package.nix
++++ b/pkgs/by-name/gi/git-of-theseus/package.nix
+@@ -7,7 +7,6 @@ python3Packages.buildPythonApplication {
+   pname = "git-of-theseus";
+   version = "0.2.0";
    pyproject = true;
 -  __structuredAttrs = true;
  
-   inherit version src;
- 
+   src = fetchFromGitHub {
+     owner = "erikbern";
