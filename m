@@ -1,44 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qsv: 23.0.1 -> 25.0.0
-Date: Sat, 17 Oct 2026 02:58:17 +0000
-Message-ID: <575100.patch.2211edf00d82@nixpkgs.nixlore.dev>
-In-Reply-To: <575100@nixpkgs.nixlore.dev>
-References: <575100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: remove nasirhm
+Date: Sat, 17 Oct 2026 03:05:43 +0000
+Message-ID: <575101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575100/commits/2211edf00d825b32f2fb83885f0e8d5a6abbbed8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575101
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qs/qsv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Remove `nasirhm` from maintainers due to inactivity, in accordance to [maintainers/README.md].
+@nasirhm , if you'd like to stick around, please feel free to reply below.
 
-diff --git a/pkgs/by-name/qs/qsv/package.nix b/pkgs/by-name/qs/qsv/package.nix
-index 431594dd7af4..bc7aabf11299 100644
---- a/pkgs/by-name/qs/qsv/package.nix
-+++ b/pkgs/by-name/qs/qsv/package.nix
-@@ -33,7 +33,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "qsv";
--  version = "23.0.1";
-+  version = "25.0.0";
- 
-   inherit buildFeatures;
- 
-@@ -41,10 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dathere";
-     repo = "qsv";
-     rev = finalAttrs.version;
--    hash = "sha256-lWyJOKVKg94TWBoRWu7nnhUM3so2Vg0iICkCnNxqiaI=";
-+    hash = "sha256-+2Swn7Mjttsuiub7ckGXnCmB+3DWT8WPddSFt9m7J70=";
-   };
- 
--  cargoHash = "sha256-x/APHiuSWEvzChVGLogjDvxrhYDL7q6Ujb5TrETV+qc=";
-+  cargoHash = "sha256-/fdcO46TlAbiuQawPuX9W7PD+TFYwWSZIl4/ofIU3z0=";
- 
-   buildInputs = [
-     file
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575101
+base-commit: 353adf2b445918e611dfe26e27876696d640f48f
