@@ -1,13 +1,13 @@
-From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] tytanic: improve package file structure and add maintainers
-Date: Sat, 17 Oct 2026 08:13:30 +0000
-Message-ID: <485667.rc4302013567@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2026 08:17:08 +0000
+Message-ID: <485667.rc4302022552@nixpkgs.nixlore.dev>
 In-Reply-To: <485667.rc4299284284@nixpkgs.nixlore.dev>
 References: <485667@nixpkgs.nixlore.dev> <485667.rc4299284284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485667#discussion_r4302013567
-X-GitHub-Login: Andrew15-5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485667#discussion_r4302022552
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    githubId = 137803093;
 > +  };
 
-This was the approval part.
-https://github.com/NixOS/nixpkgs/pull/485667#issuecomment-5939501812
-https://github.com/NixOS/nixpkgs/pull/485667#issuecomment-5967915186
+https://github.com/NixOS/nixpkgs/pull/485667#issuecomment-5967915186 is more important to me (after the push). So all good, I simply missed this comment earlier.
