@@ -1,13 +1,13 @@
-From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cf: init at 1.0.0-beta.18
-Date: Sat, 17 Oct 2026 20:20:19 +0000
-Message-ID: <569193.c6240392027@nixpkgs.nixlore.dev>
-In-Reply-To: <569193@nixpkgs.nixlore.dev>
-References: <569193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: fix running with syntax-highlighting
+Date: Sat, 17 Oct 2026 20:49:21 +0000
+Message-ID: <569134.c6240817818@nixpkgs.nixlore.dev>
+In-Reply-To: <569134@nixpkgs.nixlore.dev>
+References: <569134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569193#issuecomment-6240392027
-X-GitHub-Login: ConnorNelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569134#issuecomment-6240817818
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 569193 --tests`
-Commit: `1a58f788e1fa2df92eb60cbfba89d8e5da326cde`
+Command: `nixpkgs-review pr 569134`
+Commit: `96c4fa13311a127b29ea404f53593151049efea6`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 test built:
+  :white_check_mark: 10 packages built:
 
-- cloudflare-cf.tests.functional
-
-  ✅ 1 package built:
-
-- cloudflare-cf
+- python313Packages.otter-grader
+- python313Packages.otter-grader.dist
+- python314Packages.otter-grader
+- python314Packages.otter-grader.dist
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
