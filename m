@@ -1,15 +1,18 @@
-From: "irgolic" <irgolic@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-desktop: 2.0.0 -> 2.0.0-unstable-2026-08-31
-Date: Sat, 17 Oct 2026 16:48:12 +0000
-Message-ID: <575247.c6236968554@nixpkgs.nixlore.dev>
-In-Reply-To: <575247@nixpkgs.nixlore.dev>
-References: <575247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: reject unprivileged container runs early (plus docs)
+Date: Sat, 17 Oct 2026 16:51:44 +0000
+Message-ID: <575323.c6237022292@nixpkgs.nixlore.dev>
+In-Reply-To: <575323@nixpkgs.nixlore.dev>
+References: <575323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575247#issuecomment-6236968554
-X-GitHub-Login: irgolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575323#issuecomment-6237022292
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should mention, qtwebengine fails to build for me on current master (both on NixOS and macOS), so this build fails too – but it builds and runs fine against the qtwebengine on current nixos-unstable.
+I appreciate the improved documentation.
+
+REgarding the assertion, i feel the one we already have is good enough (it is very clear on containers requiring root rights). So an additional is redundant but does not really provide more information.
+Also, if we have a fix at some point in the nspawn profile then we would not need to update the driver assertion.
