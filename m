@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-10-08
-Date: Fri, 16 Oct 2026 19:04:23 +0000
-Message-ID: <571813.merged.1792177463@nixpkgs.nixlore.dev>
-In-Reply-To: <571813@nixpkgs.nixlore.dev>
-References: <571813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nprt: init at 1.0.0
+Date: Sat, 17 Oct 2026 00:29:31 +0000
+Message-ID: <571981.c6227347597@nixpkgs.nixlore.dev>
+In-Reply-To: <571981@nixpkgs.nixlore.dev>
+References: <571981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571981#issuecomment-6227347597
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb8c0979366e52bd4391d8781e2e666b017a6e47.
+That is a personal project with just 5 stars, so even if it fits nixpkgs from the topic perfectly, we cannot add everyone's favorite personal project. sorry.
