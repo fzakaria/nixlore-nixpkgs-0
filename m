@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "paotsaq" <paotsaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rsshub: 0-unstable-2026-07-05 -> 2026.10.15-8431.b4a7c36
-Date: Sat, 17 Oct 2026 07:37:17 +0000
-Message-ID: <572172.c6231288025@nixpkgs.nixlore.dev>
-In-Reply-To: <572172@nixpkgs.nixlore.dev>
-References: <572172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Refactor/readme and stylesheet
+Date: Sat, 17 Oct 2026 08:38:11 +0000
+Message-ID: <572065.rc4302072823@nixpkgs.nixlore.dev>
+In-Reply-To: <572065.rc4232368243@nixpkgs.nixlore.dev>
+References: <572065@nixpkgs.nixlore.dev> <572065.rc4232368243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572172#issuecomment-6231288025
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065#discussion_r4302072823
+X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/doc/styleguide.md b/doc/styleguide.md
+> @@ -330,6 +340,8 @@ One instruction per sentence. Don't pack multiple actions into one sentence.
+>  2. Run the command.
+>  3. Check the output.
+>  
+> +
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3411
+Fixed this! https://github.com/NixOS/nixpkgs/pull/572065/commits/dda5cbc26c2e048a7c5b5a827b9af027881f536e
