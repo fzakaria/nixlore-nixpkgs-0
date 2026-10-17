@@ -1,33 +1,32 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: unpin stdenv on darwin
-Date: Sat, 17 Oct 2026 17:56:35 +0000
-Message-ID: <575342.patch.f50ca046bd07@nixpkgs.nixlore.dev>
-In-Reply-To: <575342@nixpkgs.nixlore.dev>
-References: <575342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-sq: 1.4.1 -> 1.5.0
+Date: Sat, 17 Oct 2026 17:59:00 +0000
+Message-ID: <575337.c6238163547@nixpkgs.nixlore.dev>
+In-Reply-To: <575337@nixpkgs.nixlore.dev>
+References: <575337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575342/commits/f50ca046bd07c077a1db49a1420cadfad1bd3f82
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575337#issuecomment-6238163547
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · e1d0238fe85988cc791ffef38c6ba44f7ab0b373 → 23fff9095d6b0876a7e2a1a56c476b24121aa298
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5696b74c4b32..8d7df56dafba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9094,9 +9094,7 @@ with pkgs;
- 
-   telegram-desktop =
-     kdePackages.callPackage ../applications/networking/instant-messengers/telegram/telegram-desktop
--      {
--        stdenv = if stdenv.hostPlatform.isDarwin then llvmPackages_19.stdenv else stdenv;
--      };
-+      { };
- 
-   terminaltexteffects = with python3Packages; toPythonApplication terminaltexteffects;
- 
+Expand this for a reproducible command.
+```sh
+npb --base e1d0238fe85988cc791ffef38c6ba44f7ab0b373 --head b69cec550feb5b12dbe1a130bd8bfafbf19c9196 --patch b69cec550feb5b12dbe1a130bd8bfafbf19c9196...23fff9095d6b0876a7e2a1a56c476b24121aa298 -p sequoia-sq -s x86_64-linux
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `sequoia-sq`
