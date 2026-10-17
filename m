@@ -1,31 +1,31 @@
-From: "rntpts" <git@rntpts.de>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mitm-cache: enable structuredAttrs
-Date: Sat, 17 Oct 2026 01:47:51 +0000
-Message-ID: <575077.patch.df1376d64e43@nixpkgs.nixlore.dev>
-In-Reply-To: <575077@nixpkgs.nixlore.dev>
-References: <575077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgsql-tools: 2.1.0 -> 3.7.4
+Date: Sat, 17 Oct 2026 01:48:06 +0000
+Message-ID: <575069.c6228135505@nixpkgs.nixlore.dev>
+In-Reply-To: <575069@nixpkgs.nixlore.dev>
+References: <575069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575077/commits/df1376d64e43280c3420d6de5940bf986abdc59e
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575069#issuecomment-6228135505
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mitm-cache/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+3 vendored binary `libssl`
+```console
+$ find pgsqltoolsservice -name "libssl*"
+pgsqltoolsservice/_internal/libssl.so.3
+pgsqltoolsservice/_internal/psycopg_binary.libs/libssl-11ac059b.so.3
+pgsqltoolsservice/_internal/libssl-11ac059b.so.3
+```
 
-diff --git a/pkgs/by-name/mi/mitm-cache/package.nix b/pkgs/by-name/mi/mitm-cache/package.nix
-index 5b26727097da..a8e44a5636b6 100644
---- a/pkgs/by-name/mi/mitm-cache/package.nix
-+++ b/pkgs/by-name/mi/mitm-cache/package.nix
-@@ -12,6 +12,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mitm-cache";
-   version = "0.1.2";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "chayleaf";
-     repo = "mitm-cache";
+Different versions:
+```console
+$ find pgsqltoolsservice -name "libssl*" | xargs nm -D | grep -o '@OPENSSL_.*' | sort -u
+@OPENSSL_3.0.0
+@OPENSSL_3.0.3
+@OPENSSL_3.2.0
+@OPENSSL_3.3.0
+@OPENSSL_3.4.0
+```
