@@ -1,17 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multi-scrobbler: 0.16.5 -> 0.19.2
-Date: Sat, 17 Oct 2026 17:48:58 +0000
-Message-ID: <560756.c6237993195@nixpkgs.nixlore.dev>
-In-Reply-To: <560756@nixpkgs.nixlore.dev>
-References: <560756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwmblocks: fix build with a custom conf
+Date: Sat, 17 Oct 2026 19:31:30 +0000
+Message-ID: <560665.merged.1792265490@nixpkgs.nixlore.dev>
+In-Reply-To: <560665@nixpkgs.nixlore.dev>
+References: <560665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560756#issuecomment-6237993195
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560665
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
-
-@RustyNova016 I didn't have org perms for a long time :(
+Merged into master as 204002f96fdb213b6bdda0e9b05d714b6d23fa93.
