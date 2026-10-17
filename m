@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dippi: 5.0.2 -> 5.0.3
-Date: Sat, 17 Oct 2026 01:58:56 +0000
-Message-ID: <572368.merged.1792202336@nixpkgs.nixlore.dev>
-In-Reply-To: <572368@nixpkgs.nixlore.dev>
-References: <572368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylzss: fix license
+Date: Sat, 17 Oct 2026 04:44:22 +0000
+Message-ID: <572183.merged.1792212262@nixpkgs.nixlore.dev>
+In-Reply-To: <572183@nixpkgs.nixlore.dev>
+References: <572183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572368
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572183
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00d83b8a5bbd79075fdd352067a23a81cb3456d9.
+Merged into master as 02b41f438c54ba4125b4e24e79a9f7abb61bc8a1.
