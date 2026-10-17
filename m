@@ -1,49 +1,70 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pre-commit: 4.6.2 -> 4.7.0
-Date: Sat, 17 Oct 2026 01:18:52 +0000
-Message-ID: <575067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pre-commit: 4.6.2 -> 4.7.0
+Date: Sat, 17 Oct 2026 01:18:53 +0000
+Message-ID: <575067.patch.cbf01a7605db@nixpkgs.nixlore.dev>
+In-Reply-To: <575067@nixpkgs.nixlore.dev>
+References: <575067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575067/commits/cbf01a7605dbd3e9ef06361bbfdbdc602f3ee49d
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #574505 with additional fixes for darwin sandbox and minor code cleanup.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex, GPT-6.1-Sol medium
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575067
-base-commit: 0f5e0aee515fb9bf968c5b7471dcf215fb031552
+ pkgs/by-name/pr/pre-commit/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
+index 93de0eb0dfea..d6647ca48472 100644
+--- a/pkgs/by-name/pr/pre-commit/package.nix
++++ b/pkgs/by-name/pr/pre-commit/package.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+ 
+   # tests
++  runtimeShell,
+   cabal-install,
+   cargo,
+   gitMinimal,
+@@ -27,14 +28,14 @@ let
+ in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "pre-commit";
+-  version = "4.6.2";
++  version = "4.7.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pre-commit";
+     repo = "pre-commit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-aCEN9dVz/3lB2gy7U+6dVj3jSM7cmVsstOp+LHvYRsU=";
++    hash = "sha256-iCs3ja53pC0iFmBYIvs2nH6IDgplXd1S5+gXg+Kcbrg=";
+   };
+ 
+   patches = [
+@@ -89,6 +90,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     substituteInPlace pre_commit/languages/node.py \
+       --subst-var-by nodeenv ${python3Packages.nodeenv}
+ 
++    # These shebangs are embedded in hooks generated during the tests.
++    substituteInPlace tests/commands/install_uninstall_test.py \
++      --replace-fail '/usr/bin/env bash' '${runtimeShell}'
++
+     patchShebangs pre_commit/resources/hook-tmpl
+   '';
+ 
+@@ -182,10 +187,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "test_docker_hook"
+     "test_docker_image_"
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    "test_install_existing_hooks_no_overwrite"
+-    "test_uninstall_restores_legacy_hooks"
+-  ]
+   ++ lib.optionals i686Linux [
+     # i686-linux: dotnet-sdk not available
+     "test_dotnet_"
