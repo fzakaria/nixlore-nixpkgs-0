@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add option to define worker processes
-Date: Sat, 17 Oct 2026 08:13:39 +0000
-Message-ID: <574444.merged.1792224819@nixpkgs.nixlore.dev>
-In-Reply-To: <574444@nixpkgs.nixlore.dev>
-References: <574444@nixpkgs.nixlore.dev>
+Subject: Re: KeePassXC: Heap use-after-free in KeePass1 (KDB) importer via unpruned m_entryUuids map
+Date: Sat, 17 Oct 2026 08:14:09 +0000
+Message-ID: <574295.c6231610900@nixpkgs.nixlore.dev>
+In-Reply-To: <574295@nixpkgs.nixlore.dev>
+References: <574295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574444
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574295#issuecomment-6231610900
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d69b74e5144f71551d4cbf9366567c3e52253c0.
+Applying the patch now until a new stable release
