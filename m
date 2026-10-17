@@ -1,15 +1,19 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panache: 3.14.0 -> 3.16.0
-Date: Sat, 17 Oct 2026 21:00:13 +0000
-Message-ID: <575338.c6240966730@nixpkgs.nixlore.dev>
-In-Reply-To: <575338@nixpkgs.nixlore.dev>
-References: <575338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vale-ls: add missing `zstd` depend
+Date: Sat, 17 Oct 2026 21:00:55 +0000
+Message-ID: <575384.r5560068015@nixpkgs.nixlore.dev>
+In-Reply-To: <575384@nixpkgs.nixlore.dev>
+References: <575384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575338#issuecomment-6240966730
-X-GitHub-Login: jolars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575384#pullrequestreview-5560068015
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+confirmed both build failure and fix, ty
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
