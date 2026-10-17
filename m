@@ -1,37 +1,33 @@
 From: "Eric Wolf" <robo-eric@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add Deric-W
-Date: Sat, 17 Oct 2026 21:59:50 +0000
-Message-ID: <575416.patch.f29d29b8c611@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fail2ban: add Deric-W to maintainers
+Date: Sat, 17 Oct 2026 21:59:51 +0000
+Message-ID: <575416.patch.cdb3f7bd9061@nixpkgs.nixlore.dev>
 In-Reply-To: <575416@nixpkgs.nixlore.dev>
 References: <575416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575416/commits/f29d29b8c611ed8f40b733785b90abf62980b5f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575416/commits/cdb3f7bd906193a0a9decdb635e0116589e05784
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9a9ef8510964a85ad58dd0c0361166c22019f038)
+(cherry picked from commit 168a9c3adfc8cb0e77c29f991fce6e665ff5ee16)
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/fa/fail2ban/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5dc70d01da7b..42f204dc1cc8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6709,6 +6709,13 @@
-     githubId = 77843198;
-     name = "Vasilis Manetas";
+diff --git a/pkgs/by-name/fa/fail2ban/package.nix b/pkgs/by-name/fa/fail2ban/package.nix
+index 989edc8c7a3b..4c615a737eaf 100644
+--- a/pkgs/by-name/fa/fail2ban/package.nix
++++ b/pkgs/by-name/fa/fail2ban/package.nix
+@@ -110,6 +110,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     homepage = "https://www.fail2ban.org/";
+     description = "Program that scans log files for repeated failing login attempts and bans IP addresses";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [
++      Deric-W
++    ];
    };
-+  Deric-W = {
-+    email = "robo-eric@gmx.de";
-+    github = "Deric-W";
-+    githubId = 42873573;
-+    name = "Eric Wolf";
-+    keys = [ { fingerprint = "ADAA B6F3 A955 5589 D66C  CE61 80D2 DA42 8A4A 537F"; } ];
-+  };
-   DerickEddington = {
-     email = "derick.eddington@pm.me";
-     github = "DerickEddington";
+ })
