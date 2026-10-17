@@ -1,40 +1,51 @@
-From: "Dvd-Znf" <email@dvdznf.xyz>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] visual-paradigm-ce: 18.1.20260914 -> 18.1.20261011
-Date: Sat, 17 Oct 2026 13:41:41 +0000
-Message-ID: <575265.patch.9bcdb2d50a70@nixpkgs.nixlore.dev>
-In-Reply-To: <575265@nixpkgs.nixlore.dev>
-References: <575265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fonttools: init top-level package using `toPythonApplication`
+Date: Sat, 17 Oct 2026 13:42:51 +0000
+Message-ID: <575266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575265/commits/9bcdb2d50a70dd1ea7c5244be0640441b7124bc4
-X-GitHub-Login: Dvd-Znf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575266
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/visual-paradigm-ce/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fonttools is also used as an application, not only as a library.
 
-diff --git a/pkgs/by-name/vi/visual-paradigm-ce/package.nix b/pkgs/by-name/vi/visual-paradigm-ce/package.nix
-index bdb0920d1b5e..8aa506e5302b 100644
---- a/pkgs/by-name/vi/visual-paradigm-ce/package.nix
-+++ b/pkgs/by-name/vi/visual-paradigm-ce/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "visual-paradigm-ce";
--  version = "18.1.20260914";
-+  version = "18.1.20261011";
- 
-   src =
-     let
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://eu10-dl.visual-paradigm.com/visual-paradigm/vpce${majorMinor}/${suffix}/Visual_Paradigm_CE_${
-         builtins.replaceStrings [ "." ] [ "_" ] majorMinor
-       }_${suffix}_Linux64_InstallFree.tar.gz";
--      hash = "sha256-Kgfx+bl4i2OTdqIuNfNdELGo8Wt2BZe+YYQS3aJg7V8=";
-+      hash = "sha256-iwFnV1Mc6X/pZdKfc4c/b9bIHKsQiNZ0uWGZsUQVFWQ=";
-     };
- 
-   passthru.updateScript = writeScript "update-visual-paradigm-ce" ''
+Add a top-level attribute in the spirit of https://nixos.org/manual/nixpkgs/unstable/#topythonapplication-function.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux — `fonttools`, `liberation-sans-narrow`, `openmoji-{black,color}`
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575266
+base-commit: f1bb53b613617bd4346d29bf3ce0f92158906248
