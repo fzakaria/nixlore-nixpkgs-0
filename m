@@ -1,19 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] blackbox-terminal: 0.14.0-unstable-2025-08-29 -> 0.15.2
-Date: Sat, 17 Oct 2026 21:28:25 +0000
-Message-ID: <567193.r5560178346@nixpkgs.nixlore.dev>
-In-Reply-To: <567193@nixpkgs.nixlore.dev>
-References: <567193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: use toLower on CPE product field
+Date: Sat, 17 Oct 2026 21:31:20 +0000
+Message-ID: <567232.c6241413630@nixpkgs.nixlore.dev>
+In-Reply-To: <567232@nixpkgs.nixlore.dev>
+References: <567232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567193#pullrequestreview-5560178346
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567232#issuecomment-6241413630
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and tested successfully on `x86_64-linux`
-
-Reviewed-by: hesiod <hesiod@users.noreply.github.com>
+Having had no further responses here, nor on matrix, i'll just go ahead and merge this. It's been long enough i think.
