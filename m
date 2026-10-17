@@ -1,142 +1,118 @@
-From: "c33howard" <c33howard@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vivaldi-ffmpeg-codecs: hevc playback fails
-Date: Sat, 17 Oct 2026 18:33:44 +0000
-Message-ID: <575353@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: flutter.passthru.unwrapped
+Date: Sat, 17 Oct 2026 18:35:59 +0000
+Message-ID: <575354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575353
-X-GitHub-Login: c33howard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575354
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+### Nixpkgs Revision
 
-- Unstable (26.11)
+8edc0c72e3a38faf5434e40d1f19431125fe4b30
 
-### Describe the bug
+### Introduction
 
-The combination of vivaldi and vivaldi-ffmpeg-codecs in unstable fails on hevc playback.  You can observe this at the hevc playback test site here: https://lf-tk-sg.ibytedtos.com/obj/tcs-client-sg/resources/video_demo_hevc.html
+Building `flutter.passthru.unwrapped` multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
 
-Updating vivaldi-ffmpeg-codecs to the latest snap (version 123 for x86_64) solves this.
-
-Here's my vivaldi-ffmpeg-codecs override that works on my x86_64 machine; I don't have an aarch64 to test:
-
-```
-    vivaldi-ffmpeg-codecs = unstable.vivaldi-ffmpeg-codecs.overrideAttrs (old: {
-      version = "0-unstable-2026-08-25";
-      src = {
-        x86_64-linux = pkgs.fetchurl {
-          url = "https://api.snapcraft.io/api/v1/snaps/download/XXzVIXswXKHqlUATPqGCj2w2l7BxosS8_123.snap";
-          hash = "sha256-53lnmfTmyZiCpUUkiCkRhtSal00ZfBeRqqFx82roQHU=";
-        };
-        aarch64-linux = pkgs.fetchurl {
-          url = "https://api.snapcraft.io/api/v1/snaps/download/XXzVIXswXKHqlUATPqGCj2w2l7BxosS8_122.snap";
-          hash = "sha256-ryBJy+qqE/+dsnAINjwgmgI7bO6EueDiH4Q7O7AON6s=";
-        };
-      }.${pkgs.stdenv.hostPlatform.system};
-```
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
 
 ### Steps to reproduce
 
-Go to https://lf-tk-sg.ibytedtos.com/obj/tcs-client-sg/resources/video_demo_hevc.html and observe that the videos do not render.  Apply the override and observe that the videos play.
+### 1. Build the package
 
-### Minimal reproducer
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
 
-```nix
-I used claude to help generate this minimal flake.
-
-
-{
-  description = "Minimal repro: HEVC/H.265 playback fails in Vivaldi on both nixos-26.05 and nixpkgs-unstable";
-
-  inputs = {
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-  };
-
-  outputs = { self, nixpkgs-stable, nixpkgs-unstable }:
-    let
-      systems = [ "x86_64-linux" "aarch64-linux" ];
-
-      mkVivaldi = nixpkgsInput: system:
-        let
-          pkgs = import nixpkgsInput {
-            inherit system;
-            config.allowUnfree = true;
-          };
-        in
-        pkgs.vivaldi.override {
-          proprietaryCodecs = true;
-          enableWidevine = true;
-        };
-
-      forAllSystems = f: nixpkgs-unstable.lib.genAttrs systems f;
-    in
-    {
-      packages = forAllSystems (system: {
-        vivaldi-stable = mkVivaldi nixpkgs-stable system;
-        vivaldi-unstable = mkVivaldi nixpkgs-unstable system;
-      });
-
-      apps = forAllSystems (system: {
-        vivaldi-stable = {
-          type = "app";
-          program = "${mkVivaldi nixpkgs-stable system}/bin/vivaldi";
-        };
-        vivaldi-unstable = {
-          type = "app";
-          program = "${mkVivaldi nixpkgs-unstable system}/bin/vivaldi";
-        };
-      });
-    };
-}
+Execute the following command:
 ```
+nix-build '<nixpkgs>' -A flutter.passthru.unwrapped && nix-build '<nixpkgs>' -A `flutter.passthru.unwrapped` --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#flutter.passthru.unwrapped && nix build nixpkgs#flutter.passthru.unwrapped --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
 
-### Expected behaviour
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
 
-https://lf-tk-sg.ibytedtos.com/obj/tcs-client-sg/resources/video_demo_hevc.html videos play
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A flutter.passthru.unwrapped)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#flutter.passthru.unwrapped)
+```
+### Diffoscope log
 ```console
-
+--- /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped
++++ /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped.check
+│   --- /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped/share
+├── +++ /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped.check/share
+│ │   --- /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped/share/bash-completion
+│ ├── +++ /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped.check/share/bash-completion
+│ │ │   --- /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped/share/bash-completion/completions
+│ │ ├── +++ /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped.check/share/bash-completion/completions
+│ │ │ │   --- /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped/share/bash-completion/completions/flutter.bash
+│ │ │ ├── +++ /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped.check/share/bash-completion/completions/flutter.bash
+│ │ │ │ @@ -52,9 +52,9 @@
+│ │ │ │      IFS="$si"
+│ │ │ │    }
+│ │ │ │    compctl -K __flutter_completion flutter
+│ │ │ │  fi
+│ │ │ │  
+│ │ │ │  ###-end-flutter-completion-###
+│ │ │ │  
+│ │ │ │ +## Generated 2026-10-17 18:29:41.463435Z
+│ │ │ │ -## Generated 2026-09-23 14:51:04.546716Z
+│ │ │ │  ## By /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped/bin/cache/flutter_tools.snapshot
+│ │   --- /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped/share/zsh
+│ ├── +++ /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped.check/share/zsh
+│ │ │   --- /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped/share/zsh/site-functions
+│ │ ├── +++ /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped.check/share/zsh/site-functions
+│ │ │ │   --- /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped/share/zsh/site-functions/_flutter.bash
+│ │ │ ├── +++ /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped.check/share/zsh/site-functions/_flutter.bash
+│ │ │ │ @@ -52,9 +52,9 @@
+│ │ │ │      IFS="$si"
+│ │ │ │    }
+│ │ │ │    compctl -K __flutter_completion flutter
+│ │ │ │  fi
+│ │ │ │  
+│ │ │ │  ###-end-flutter-completion-###
+│ │ │ │  
+│ │ │ │ +## Generated 2026-10-17 18:29:41.463435Z
+│ │ │ │ -## Generated 2026-09-23 14:51:04.546716Z
+│ │ │ │  ## By /nix/store/vaqda7sg0xc5a66yafvnvm762w3aj904-flutter-3.47.4-unwrapped/bin/cache/flutter_tools.snapshot
 ```
-
-### Additional context
-
-26.05 has a similar problem.  (It doesn't launch with stable vivaldi and stable vivaldi-ffmpeg-codecs, but stable vivaldi + unstable vivaldi-ffmpeg-codecs has the same issue.)
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.56, NixOS, 26.05 (Yarara), 26.05.20261015.26f4107`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.9`
- - nixpkgs: `/nix/store/c7w4dnzdyg31wrnx56y17wihi5zaibsl-source`
-
-
 ### Notify maintainers
 
-@betaboon 
-@cawilliamson 
-@FPtje 
-@sarahec 
+@ericdallo, @RossComputerGuy, @FlafyDev, @hacker1024, @mkg20001
 
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 - [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
@@ -148,4 +124,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/575353
+GitHub: https://github.com/NixOS/nixpkgs/issues/575354
