@@ -1,54 +1,52 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python3Packages.choreographer: 1.2.0 -> 1.4.0
-Date: Sat, 17 Oct 2026 20:33:58 +0000
-Message-ID: <575385.patch.f00e8e88a7d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python3Packages.choreographer: patch launcher with browser path
+Date: Sat, 17 Oct 2026 20:33:59 +0000
+Message-ID: <575385.patch.450b3121e66e@nixpkgs.nixlore.dev>
 In-Reply-To: <575385@nixpkgs.nixlore.dev>
 References: <575385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575385/commits/f00e8e88a7d004099467f93086274fbc2165f51c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575385/commits/450b3121e66e318c33e7fb8f00ccb73ada9853b8
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/plotly/choreographer/releases/tag/v1.4.0
 ---
- pkgs/development/python-modules/choreographer/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/choreographer/default.nix           |  5 +++++
+ .../python-modules/choreographer/inject-browser.patch  | 10 ++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/python-modules/choreographer/inject-browser.patch
 
 diff --git a/pkgs/development/python-modules/choreographer/default.nix b/pkgs/development/python-modules/choreographer/default.nix
-index 27aa59c8bfaf..ab80bc91370b 100644
+index ab80bc91370b..32cdcfecaedb 100644
 --- a/pkgs/development/python-modules/choreographer/default.nix
 +++ b/pkgs/development/python-modules/choreographer/default.nix
-@@ -8,19 +8,20 @@
- 
-   # dependencies
-   logistro,
-+  platformdirs,
-   simplejson,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "choreographer";
--  version = "1.2.1";
-+  version = "1.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "plotly";
-     repo = "choreographer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WjAE3UlUCiXK5DxwmZvehQQaoJRkgEE8rNJQdAyOM4Q=";
-+    hash = "sha256-CGIH3tkRX9wheZeUXA+eW4yS8Lmee6W/R0pfJySpKHQ=";
+@@ -24,6 +24,11 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-CGIH3tkRX9wheZeUXA+eW4yS8Lmee6W/R0pfJySpKHQ=";
    };
  
++  patches = [
++    # Inject browser path from nix
++    ./inject-browser.patch
++  ];
++
    postPatch = ''
-@@ -35,6 +36,7 @@ buildPythonPackage (finalAttrs: {
- 
-   dependencies = [
-     logistro
-+    platformdirs
-     simplejson
-   ];
- 
+     substituteInPlace pyproject.toml \
+       --replace-fail ', "setuptools-git-versioning"' "" \
+diff --git a/pkgs/development/python-modules/choreographer/inject-browser.patch b/pkgs/development/python-modules/choreographer/inject-browser.patch
+new file mode 100644
+index 000000000000..a645db9d7c98
+--- /dev/null
++++ b/pkgs/development/python-modules/choreographer/inject-browser.patch
+@@ -0,0 +1,10 @@
++diff --git a/src/choreographer/utils/_which.py b/src/choreographer/utils/_which.py
++index 269baa8..8e3e4ae 100644
++--- a/src/choreographer/utils/_which.py
+++++ b/src/choreographer/utils/_which.py
++@@ -96,4 +96,4 @@ def get_browser_path(*args: Any, **kwargs: Any) -> str | None:  # noqa: D417, do
++         which accepts a ``skip_local`` argument.
++ 
++     """
++-    return os.environ.get("BROWSER_PATH", browser_which(*args, **kwargs))
+++    return os.environ.get("BROWSER_PATH", "@NIX_BROWSER_PATH@")
