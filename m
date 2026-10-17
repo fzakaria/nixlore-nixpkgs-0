@@ -1,37 +1,48 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iotop: use makeBinaryWrapper to fix usage in security.wrappers
-Date: Sat, 17 Oct 2026 14:15:22 +0000
-Message-ID: <575013.c6234955516@nixpkgs.nixlore.dev>
-In-Reply-To: <575013@nixpkgs.nixlore.dev>
-References: <575013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] managarr: 0.7.3 -> 0.8.2
+Date: Sat, 17 Oct 2026 14:34:14 +0000
+Message-ID: <574965.c6235142525@nixpkgs.nixlore.dev>
+In-Reply-To: <574965@nixpkgs.nixlore.dev>
+References: <574965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575013#issuecomment-6234955516
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574965#issuecomment-6235142525
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`487d9c8`](https://github.com/Defelo/nixpkgs-review-gha/commit/487d9c839f4bd622d44582e724aa44d155fb8686))
 
-Command: `nixpkgs-review pr 575013`
-Commit: [`65cd637259ea24a00d08f3d13cc5d4c394ef8b24`](https://github.com/NixOS/nixpkgs/commit/65cd637259ea24a00d08f3d13cc5d4c394ef8b24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65cd637259ea24a00d08f3d13cc5d4c394ef8b24..pull/575013/head))
-Merge: [`1c0edca2b3084225c692e6aa06057442c85b8618`](https://github.com/NixOS/nixpkgs/commit/1c0edca2b3084225c692e6aa06057442c85b8618)
+Command: `nixpkgs-review pr 574965`
+Commit: [`ac35754f2dab26b154612714db7201616e0afdd9`](https://github.com/NixOS/nixpkgs/commit/ac35754f2dab26b154612714db7201616e0afdd9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac35754f2dab26b154612714db7201616e0afdd9..pull/574965/head))
+Merge: [`850cd7cc5387bcb91a51db089bede456e57728fe`](https://github.com/NixOS/nixpkgs/commit/850cd7cc5387bcb91a51db089bede456e57728fe)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/39039810374/attempts/1
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/39039419715/attempts/1
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- iotop
+- managarr
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- iotop
+- managarr
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- managarr
