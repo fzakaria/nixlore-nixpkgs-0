@@ -1,62 +1,56 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/test-driver: reject unprivileged container runs early
-Date: Sat, 17 Oct 2026 16:32:05 +0000
-Message-ID: <575323.patch.089d9d55f774@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/doc: document root requirement for direct container runs
+Date: Sat, 17 Oct 2026 16:32:06 +0000
+Message-ID: <575323.patch.7781ba462178@nixpkgs.nixlore.dev>
 In-Reply-To: <575323@nixpkgs.nixlore.dev>
 References: <575323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575323/commits/089d9d55f77414b6e33c8630547af1e0e95f1160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575323/commits/7781ba462178a6077def0b611b871fee4290042c
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/test-driver/src/test_driver/__init__.py        | 9 ++++++++-
- .../run-nspawn/src/run_nspawn/__init__.py                | 5 ++---
- 2 files changed, 10 insertions(+), 4 deletions(-)
+ .../running-nixos-tests-interactively.section.md      |  4 ++--
+ .../manual/development/running-nixos-tests.section.md | 11 +++++++++++
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
-index 568ac5758d05..2ff2950d31ef 100644
---- a/nixos/lib/test-driver/src/test_driver/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/__init__.py
-@@ -141,6 +141,14 @@ def main() -> None:
+diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+index 78df8d3d77c7..2e39f6f62c90 100644
+--- a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
++++ b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+@@ -11,8 +11,8 @@ $ ./result/bin/nixos-test-driver
+ ```
  
-     args = arg_parser.parse_args()
+ ::: {.note}
+-Tests using `systemd-nspawn` container machines require root privileges to run interactively,
+-since the driver calls `systemd-nspawn` directly to start the containers:
++For tests using `systemd-nspawn` containers, run the driver as root
++(see [System Requirements](#sec-running-nixos-tests-requirements)):
  
-+    config = load_driver_configuration(args.config)
-+    if config.containers and os.geteuid() != 0:
-+        arg_parser.exit(
-+            1,
-+            "nixos-test-driver: systemd-nspawn containers require root; "
-+            "rerun the test driver as root (for example, with sudo).\n",
-+        )
+ ```
+ $ sudo ./result/bin/nixos-test-driver
+diff --git a/nixos/doc/manual/development/running-nixos-tests.section.md b/nixos/doc/manual/development/running-nixos-tests.section.md
+index 3b1093f20a2a..d289d50a4bdf 100644
+--- a/nixos/doc/manual/development/running-nixos-tests.section.md
++++ b/nixos/doc/manual/development/running-nixos-tests.section.md
+@@ -51,6 +51,17 @@ See the documentation of the settings
+ [`cgroups`](https://nix.dev/manual/nix/stable/development/experimental-features#xp-feature-cgroups)
+ for more information.
+ 
++Tests using `systemd-nspawn` containers require the test driver to run as root.
++For sandboxed builds, Nix's `uid-range` feature runs the driver as UID 0 inside
++a user namespace, so invoking `nix-build` does not require root privileges.
 +
-     if "--keep-vm-state" in sys.argv:
-         warnings.warn(
-             "The flag '--keep-vm-state' is deprecated. Use '--keep-machine-state' instead.",
-@@ -168,7 +176,6 @@ def main() -> None:
-     if args.debug_hook_attach is not None:
-         debugger = Debug(logger, args.debug_hook_attach)
- 
--    config = load_driver_configuration(args.config)
-     if args.test_script is not None:
-         config.test_script = args.test_script
- 
-diff --git a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-index bbf4edcc7cb2..74709bd171f6 100644
---- a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-+++ b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-@@ -169,9 +169,8 @@ def run(
-         level=logging.WARNING,
-     )
- 
--    assert os.geteuid() == 0, (
--        f"systemd-nspawn requires root to work. You are {os.geteuid()}"
--    )
-+    if os.geteuid() != 0:
-+        sys.exit("systemd-nspawn requires root; rerun run-nspawn as root.")
- 
-     root_dir = Path(root_dir_str)
- 
++When running `nixos-test-driver` directly, use root privileges in both batch
++and [interactive mode](#sec-running-nixos-tests-interactively). For example:
++
++```ShellSession
++$ sudo ./result/bin/nixos-test-driver
++```
++
+ If the test uses both `systemd-nspawn` [`containers`](#test-opt-containers) and QEMU virtual machine [`nodes`](#test-opt-nodes)
+ and requires them share a common VLAN,
+ `/dev/net` must be present in the sandbox.
