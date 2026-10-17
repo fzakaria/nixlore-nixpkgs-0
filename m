@@ -1,17 +1,15 @@
-From: "Freax13" <Freax13@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dhcpcd: 10.3.2 -> 10.5.2
-Date: Sat, 17 Oct 2026 11:27:19 +0000
-Message-ID: <562813.c6233342084@nixpkgs.nixlore.dev>
-In-Reply-To: <562813@nixpkgs.nixlore.dev>
-References: <562813@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Sat, 17 Oct 2026 18:09:56 +0000
+Message-ID: <562905.c6238326585@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562813#issuecomment-6233342084
-X-GitHub-Login: Freax13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6238326585
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nixos/dhcpcd: allow chown syscall
-
-Done
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/39056820804).
