@@ -1,45 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kkanden" <kkanden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frigate: drop the write^execute restriction
-Date: Sat, 17 Oct 2026 12:05:19 +0000
-Message-ID: <575222.c6233678421@nixpkgs.nixlore.dev>
-In-Reply-To: <575222@nixpkgs.nixlore.dev>
-References: <575222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stasis: update license
+Date: Sat, 17 Oct 2026 12:05:25 +0000
+Message-ID: <575224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575222#issuecomment-6233678421
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575224
+X-GitHub-Login: kkanden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you explain how you arrived at the W+X conclusion? 
+stasis has had its license changed in [this commit](https://github.com/saltnpepper97/stasis/commit/dd8b029b3f30d22deba3770fbac2ad4cccce38db) (8 months ago). it also specifies to include AGPL 3.0-only as it links with a library licensed as such.
 
-My preference would be to open up the hardening gradually like this:
+## Things done
 
-```patch
-diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index 7ca838b46d92..de4426459a47 100644
---- a/nixos/modules/services/video/frigate.nix
-+++ b/nixos/modules/services/video/frigate.nix
-@@ -148,6 +148,7 @@ let
-   withCoralUSB = any (d: d.type == "edgetpu" && hasPrefix "usb" d.device or "") detectors;
-   withCoralPCI = any (d: d.type == "edgetpu" && hasPrefix "pci" d.device or "") detectors;
-   withCoral = withCoralPCI || withCoralUSB;
-+  withOpenVINO = any (d: d.type == "openvino") detectors;
- in
- 
- {
-@@ -818,8 +819,8 @@ in
-         ProtectKernelTunables = true;
-         ProtectSystem = "strict";
- 
--        # No JIT compilation
--        MemoryDenyWriteExecute = true;
-+        # Restrict JIT compilation
-+        MemoryDenyWriteExecute = !withOpenVINO;
- 
-         # No ABI personality changes
-         LockPersonality = true;
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-In any case, when allowing `MemoryDenyWriteExecvute=` I recommend doing it explicitly with a comment to explain why it is required rather than remove it completely.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575224
+base-commit: 44b4b9f64ffcfaf2c088112d0d7248365b7b1b3f
