@@ -1,17 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-cli: 1.3.5 -> 1.4.1
-Date: Sat, 17 Oct 2026 08:03:14 +0000
-Message-ID: <575137.c6231513290@nixpkgs.nixlore.dev>
-In-Reply-To: <575137@nixpkgs.nixlore.dev>
-References: <575137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bearssl: drop
+Date: Sat, 17 Oct 2026 08:03:33 +0000
+Message-ID: <575167.rc4301984452@nixpkgs.nixlore.dev>
+In-Reply-To: <575167.patch.16e010b89f49@nixpkgs.nixlore.dev>
+References: <575167@nixpkgs.nixlore.dev> <575167.patch.16e010b89f49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575137#issuecomment-6231513290
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575167#discussion_r4301984452
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this PR is eligible for merge by merge bot as it's "Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers)."
+> diff --git a/pkgs/development/skaware-packages/s6-networking/default.nix b/pkgs/development/skaware-packages/s6-networking/default.nix
+> @@ -8,16 +8,14 @@
+>  
+>    # Whether to build the TLS/SSL tools and what library to use
+>    # acceptable values: "bearssl", "libressl", false
 
-feel free to tag me in future PR's, I am also happy to become maintainer for antigravity so that I get notified of others open PR's against this
+this comment is now wrong. Also, do you have a link or something documenting the supported SSL libs that could be put here?
