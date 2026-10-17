@@ -1,51 +1,40 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ruby_3_3: drop
-Date: Sat, 17 Oct 2026 22:28:02 +0000
-Message-ID: <575425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gitlab: switch to ruby_3_4
+Date: Sat, 17 Oct 2026 22:28:03 +0000
+Message-ID: <575425.patch.9d0d5ce92f3f@nixpkgs.nixlore.dev>
+In-Reply-To: <575425@nixpkgs.nixlore.dev>
+References: <575425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575425/commits/9d0d5ce92f3f05cd200e7ee17830561495469319
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/575271
-
-cc @onny @erictapen @Izorkin @Phlogistique @sohalt
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575425
-base-commit: 17c3aaf1fa436a989d9e062be85c0cb37b1ca8d7
+ pkgs/by-name/gi/gitlab/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitlab/package.nix b/pkgs/by-name/gi/gitlab/package.nix
+index ac3602243dad..f6435c437c20 100644
+--- a/pkgs/by-name/gi/gitlab/package.nix
++++ b/pkgs/by-name/gi/gitlab/package.nix
+@@ -12,7 +12,7 @@
+   net-tools,
+   nixosTests,
+   nodejs_22,
+-  ruby_3_3,
++  ruby_3_4,
+   stdenv,
+   tzdata,
+ 
+@@ -54,7 +54,7 @@ let
+ 
+   rubyEnv = bundlerEnv rec {
+     name = "gitlab-env-${version}";
+-    ruby = ruby_3_3;
++    ruby = ruby_3_4;
+     gemdir = ./rubyEnv;
+     gemset = import (gemdir + "/gemset.nix") src;
+     gemConfig = defaultGemConfig // {
