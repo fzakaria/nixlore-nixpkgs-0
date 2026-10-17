@@ -1,15 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/iotop: build failure at ensure-wrapper-integrity
-Date: Sat, 17 Oct 2026 14:59:05 +0000
-Message-ID: <574638.closed.1792249145@nixpkgs.nixlore.dev>
-In-Reply-To: <574638@nixpkgs.nixlore.dev>
-References: <574638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iotop: use makeBinaryWrapper to fix usage in security.wrappers
+Date: Sat, 17 Oct 2026 14:59:29 +0000
+Message-ID: <575013.c6235411611@nixpkgs.nixlore.dev>
+In-Reply-To: <575013@nixpkgs.nixlore.dev>
+References: <575013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574638
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575013#issuecomment-6235411611
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #575294
