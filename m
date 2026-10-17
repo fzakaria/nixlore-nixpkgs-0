@@ -1,51 +1,211 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "Malik" <abdelmalik.najhi@stud.hs-kempten.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] make lean4 the canonical lean
-Date: Sat, 17 Oct 2026 16:16:49 +0000
-Message-ID: <575317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lean: rename to lean3
+Date: Sat, 17 Oct 2026 16:16:50 +0000
+Message-ID: <575317.patch.8d64163084d5@nixpkgs.nixlore.dev>
+In-Reply-To: <575317@nixpkgs.nixlore.dev>
+References: <575317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575317/commits/8d64163084d545b6213bfdada1cda6392f5d7441
 X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-made lean4 the canonical lean as lean3 is no longer maintained to resolve #574093
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-@Coda-Coda @jthulhu @nadja-y @xhalo32 @thoughtpolice
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575317
-base-commit: fb56be58e49c531e2ae94773e382ec6079dd6a44
+ pkgs/by-name/le/lean/package.nix  | 82 -------------------------------
+ pkgs/by-name/le/lean3/package.nix | 82 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 -
+ 3 files changed, 82 insertions(+), 84 deletions(-)
+ delete mode 100644 pkgs/by-name/le/lean/package.nix
+ create mode 100644 pkgs/by-name/le/lean3/package.nix
+
+diff --git a/pkgs/by-name/le/lean/package.nix b/pkgs/by-name/le/lean/package.nix
+deleted file mode 100644
+index 7311994456a5..000000000000
+--- a/pkgs/by-name/le/lean/package.nix
++++ /dev/null
+@@ -1,82 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  cmake,
+-  gmp,
+-  coreutils,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "lean";
+-  version = "3.51.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "leanprover-community";
+-    repo = "lean";
+-    # lean's version string contains the commit sha1 it was built
+-    # from. this is then used to check whether an olean file should be
+-    # rebuilt. don't use a tag as rev because this will get replaced into
+-    # src/githash.h.in in preConfigure.
+-    rev = "9fc1dee97a72a3e34d658aefb4b8a95ecd3d477c";
+-    hash = "sha256-Vcsph4dTNLafeaTtVwJS8tWoWCgcP6pxF0ssZDE/YfM=";
+-  };
+-
+-  patches = [
+-    # Fix gcc-13 build failure
+-    (fetchpatch {
+-      name = "gcc-13.patch";
+-      url = "https://github.com/leanprover-community/lean/commit/21d264a66d53b0a910178ae7d9529cb5886a39b6.patch";
+-      hash = "sha256-hBm2QNFS1jdoR6LUQHLReKxMKv7kbkrkrTGJ43YnvfA=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ gmp ];
+-
+-  cmakeDir = "../src";
+-
+-  cmakeFlags = [
+-    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
+-  ];
+-
+-  # Running the tests is required to build the *.olean files for the core
+-  # library.
+-  doCheck = true;
+-
+-  preConfigure =
+-    assert builtins.stringLength src.rev == 40;
+-    ''
+-      substituteInPlace src/githash.h.in \
+-        --subst-var-by GIT_SHA1 "${src.rev}"
+-      substituteInPlace library/init/version.lean.in \
+-        --subst-var-by GIT_SHA1 "${src.rev}"
+-    '';
+-
+-  postPatch = ''
+-    patchShebangs .
+-
+-    sed -e '1i #include <cstdint>' -i src/util/hash.{cpp,h}
+-  '';
+-
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=template-body";
+-
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace $out/bin/leanpkg \
+-      --replace "greadlink" "${coreutils}/bin/readlink"
+-  '';
+-
+-  meta = {
+-    # last successful hydra build on darwin was in 2024
+-    broken = stdenv.hostPlatform.isDarwin;
+-    description = "Automatic and interactive theorem prover";
+-    homepage = "https://leanprover.github.io/";
+-    changelog = "https://github.com/leanprover-community/lean/blob/v${version}/doc/changes.md";
+-    license = lib.licenses.asl20;
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [
+-      thoughtpolice
+-    ];
+-  };
+-}
+diff --git a/pkgs/by-name/le/lean3/package.nix b/pkgs/by-name/le/lean3/package.nix
+new file mode 100644
+index 000000000000..7311994456a5
+--- /dev/null
++++ b/pkgs/by-name/le/lean3/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  cmake,
++  gmp,
++  coreutils,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lean";
++  version = "3.51.0";
++
++  src = fetchFromGitHub {
++    owner = "leanprover-community";
++    repo = "lean";
++    # lean's version string contains the commit sha1 it was built
++    # from. this is then used to check whether an olean file should be
++    # rebuilt. don't use a tag as rev because this will get replaced into
++    # src/githash.h.in in preConfigure.
++    rev = "9fc1dee97a72a3e34d658aefb4b8a95ecd3d477c";
++    hash = "sha256-Vcsph4dTNLafeaTtVwJS8tWoWCgcP6pxF0ssZDE/YfM=";
++  };
++
++  patches = [
++    # Fix gcc-13 build failure
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/leanprover-community/lean/commit/21d264a66d53b0a910178ae7d9529cb5886a39b6.patch";
++      hash = "sha256-hBm2QNFS1jdoR6LUQHLReKxMKv7kbkrkrTGJ43YnvfA=";
++    })
++  ];
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ gmp ];
++
++  cmakeDir = "../src";
++
++  cmakeFlags = [
++    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
++  ];
++
++  # Running the tests is required to build the *.olean files for the core
++  # library.
++  doCheck = true;
++
++  preConfigure =
++    assert builtins.stringLength src.rev == 40;
++    ''
++      substituteInPlace src/githash.h.in \
++        --subst-var-by GIT_SHA1 "${src.rev}"
++      substituteInPlace library/init/version.lean.in \
++        --subst-var-by GIT_SHA1 "${src.rev}"
++    '';
++
++  postPatch = ''
++    patchShebangs .
++
++    sed -e '1i #include <cstdint>' -i src/util/hash.{cpp,h}
++  '';
++
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=template-body";
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace $out/bin/leanpkg \
++      --replace "greadlink" "${coreutils}/bin/readlink"
++  '';
++
++  meta = {
++    # last successful hydra build on darwin was in 2024
++    broken = stdenv.hostPlatform.isDarwin;
++    description = "Automatic and interactive theorem prover";
++    homepage = "https://leanprover.github.io/";
++    changelog = "https://github.com/leanprover-community/lean/blob/v${version}/doc/changes.md";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
++      thoughtpolice
++    ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e85402023569..c2986ed5f4c9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9872,8 +9872,6 @@ with pkgs;
+ 
+   isabelle-components = recurseIntoAttrs (callPackage ../by-name/is/isabelle/components { });
+ 
+-  lean3 = lean;
+-
+   leo2 = callPackage ../applications/science/logic/leo2 {
+     inherit (ocaml-ng.ocamlPackages_4_14_unsafe_string) ocaml camlp4;
+   };
