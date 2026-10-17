@@ -1,17 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/forgejo: simplify actions test flow
-Date: Sat, 17 Oct 2026 19:55:58 +0000
-Message-ID: <574853.r5559780301@nixpkgs.nixlore.dev>
-In-Reply-To: <574853@nixpkgs.nixlore.dev>
-References: <574853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rea: init at 6.5.0
+Date: Sat, 17 Oct 2026 19:57:15 +0000
+Message-ID: <574658.r5559784616@nixpkgs.nixlore.dev>
+In-Reply-To: <574658@nixpkgs.nixlore.dev>
+References: <574658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574853#pullrequestreview-5559780301
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574658#pullrequestreview-5559784616
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+LGTM, thank you!
+
+Reviewed-by: maxbrunet <maxbrunet@users.noreply.github.com>
