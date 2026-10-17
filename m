@@ -1,39 +1,25 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.gitlabhq_gitlab: 19.4.1 -> 19.5.0
-Date: Sat, 17 Oct 2026 15:40:11 +0000
-Message-ID: <575304.patch.d3a7eefd421b@nixpkgs.nixlore.dev>
-In-Reply-To: <575304@nixpkgs.nixlore.dev>
-References: <575304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: add syclSupport; llama-cpp-sycl: init at 0.6.0
+Date: Sat, 17 Oct 2026 15:41:29 +0000
+Message-ID: <575183.rc4303292548@nixpkgs.nixlore.dev>
+In-Reply-To: <575183.patch.c051189c09c7@nixpkgs.nixlore.dev>
+References: <575183@nixpkgs.nixlore.dev> <575183.patch.c051189c09c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575304/commits/d3a7eefd421bf9b1a6bb57a96f35d018f1905b5f
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575183#discussion_r4303292548
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -240,7 +265,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>      "test-state-restore-fragmented"
+>    ];
+>  
+> -  passthru = lib.optionalAttrs (!cudaSupport && !rocmSupport && !vulkanSupport) {
+> +  passthru = lib.optionalAttrs (!cudaSupport && !rocmSupport && !syclSupport && !vulkanSupport) {
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 6bde77aca3d8..8bdf2e939dd6 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -463,13 +463,13 @@
-     "vendorHash": "sha256-FcxAh8EOvnT8r1GHu0Oj2C5Jgbr2WPwD7/vY4/qIvTA="
-   },
-   "gitlabhq_gitlab": {
--    "hash": "sha256-ceM9uXqefS7kvGWmWWR3KjnuGoWEihliwkkfOTCZQWI=",
-+    "hash": "sha256-gXf3lmFIn1l1LymhcQyn37Oxjywsja3z0CgfyuoJoCQ=",
-     "homepage": "https://registry.terraform.io/providers/gitlabhq/gitlab",
-     "owner": "gitlabhq",
-     "repo": "terraform-provider-gitlab",
--    "rev": "v19.4.1",
-+    "rev": "v19.5.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-14LfF5ryqFVLici3iOrbJfqRYMBnDM2D+jky+NUAL1w="
-+    "vendorHash": "sha256-kz6uVMpwrTDHGmXGTP2DNV9l6fuXgfYOVbPGhUcC0Q4="
-   },
-   "go-gandi_gandi": {
-     "hash": "sha256-fsCtmwyxkXfOtiZG27VEb010jglK35yr4EynnUWlFog=",
+(Observation, No action required here) I am not sure why we are doing it. It doesn't stop the auto bump bot to try updating the package flavors. What stops it [is](https://github.com/NixOS/nixpkgs/pull/570677) `nixpkgs-update: no auto update` in flavors' .nix files.
+
+@prusnak wdyt? can we revert the conditional here?
