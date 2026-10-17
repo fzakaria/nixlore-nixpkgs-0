@@ -1,51 +1,52 @@
 From: "Guillaume Fournier" <me@guif.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] qlcplus: 5.2.2 -> 5.3.0
-Date: Sat, 17 Oct 2026 08:31:08 +0000
-Message-ID: <575180.patch.85a18a2e24e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] qlcplus: enable uart and gpio plugins on linux
+Date: Sat, 17 Oct 2026 08:31:09 +0000
+Message-ID: <575180.patch.b3145fa131bb@nixpkgs.nixlore.dev>
 In-Reply-To: <575180@nixpkgs.nixlore.dev>
 References: <575180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575180/commits/85a18a2e24e7db2e2f32aa7e189891e166997da7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575180/commits/b3145fa131bb13b63802539305ab45d6c1a38c03
 X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ql/qlcplus/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/ql/qlcplus/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/ql/qlcplus/package.nix b/pkgs/by-name/ql/qlcplus/package.nix
-index 64dd6a6cf2c2..2d30aa897a94 100644
+index 2d30aa897a94..eb9eb03cb672 100644
 --- a/pkgs/by-name/ql/qlcplus/package.nix
 +++ b/pkgs/by-name/ql/qlcplus/package.nix
-@@ -18,13 +18,13 @@
+@@ -14,6 +14,7 @@
+   libusb1,
+   libsndfile,
+   fftw,
++  libgpiod,
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "qlcplus";
--  version = "5.2.2";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "mcallegari";
-     repo = "qlcplus";
-     rev = "QLC+_${version}";
--    hash = "sha256-e8KyuCnzTUz/f6cfT7LyUQ9snaFBnE5WTc4FP7jhdRY=";
-+    hash = "sha256-55Jy4t60Lc6YOGko6fW/pUjS5uAiNhVDn4bm8LBWkzI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -62,6 +62,12 @@ stdenv.mkDerivation rec {
- 
-     # Drop hardcoded "/usr" prefix so files install to $out instead of $out/usr
-     substituteInPlace variables.cmake --replace-fail 'set(INSTALLROOT "/usr")' 'set(INSTALLROOT "")'
-+
-+    # Keep our CMAKE_INSTALL_LIBDIR instead of recomputing it, which picks lib64
-+    # and leaves the binary unable to find libqlcplusengine5.so
-+    substituteInPlace variables.cmake \
-+      --replace-fail 'unset(CMAKE_INSTALL_LIBDIR CACHE)' "" \
-+      --replace-fail 'unset(CMAKE_INSTALL_LIBDIR)' ""
+@@ -43,6 +44,7 @@ stdenv.mkDerivation rec {
+     libsndfile
+     fftw
+   ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ libgpiod ]
+   ++ (with qt6; [
+     qtbase
+     qtdeclarative
+@@ -68,6 +70,13 @@ stdenv.mkDerivation rec {
+     substituteInPlace variables.cmake \
+       --replace-fail 'unset(CMAKE_INSTALL_LIBDIR CACHE)' "" \
+       --replace-fail 'unset(CMAKE_INSTALL_LIBDIR)' ""
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
++    # Upstream ships these commented out. They drive DMX over a serial port
++    # (e.g. Raspberry Pi DMX HATs) and take triggers from GPIO pins.
++    substituteInPlace plugins/CMakeLists.txt \
++      --replace-fail '#    add_subdirectory(uart)' 'add_subdirectory(uart)' \
++      --replace-fail '#    add_subdirectory(gpio)' 'add_subdirectory(gpio)'
    '';
  
    cmakeFlags = [
