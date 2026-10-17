@@ -1,45 +1,19 @@
-From: "zirancumin" <zirancumin@hotmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clock-rs: 0.2.0 -> 0.2.1
-Date: Sat, 17 Oct 2026 16:22:52 +0000
-Message-ID: <575321.patch.86cc3b0f125b@nixpkgs.nixlore.dev>
-In-Reply-To: <575321@nixpkgs.nixlore.dev>
-References: <575321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thin-provisioning-tools: enable structuredAttrs
+Date: Sat, 17 Oct 2026 16:23:59 +0000
+Message-ID: <575075.r5558749704@nixpkgs.nixlore.dev>
+In-Reply-To: <575075@nixpkgs.nixlore.dev>
+References: <575075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575321/commits/86cc3b0f125ba393929bf2efe7c4206ce39e09c4
-X-GitHub-Login: zirancumin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575075#pullrequestreview-5558749704
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clock-rs/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/cl/clock-rs/package.nix b/pkgs/by-name/cl/clock-rs/package.nix
-index 1007f978bd74..41ffdb1554e0 100644
---- a/pkgs/by-name/cl/clock-rs/package.nix
-+++ b/pkgs/by-name/cl/clock-rs/package.nix
-@@ -6,18 +6,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clock-rs";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "Oughie";
-     repo = "clock-rs";
--    tag = finalAttrs.version;
--    hash = "sha256-mC7jZ0ZCSfjpF+p2TtNjt7oRowYkOujSkbuFzChYJ3U=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+seec4U4huHOavrzPrweir2pHJ+K/i/xoxpgKHqr008=";
-   };
- 
--  cargoHash = "sha256-K5AdTjRz1GEWmbqW/D/7faYABUo71tpiyyOrCjHd1GM=";
-+  cargoHash = "sha256-N8WDaVqgm3naLmC6VcJJ3X05u0sGUsvCfzIssSHNC3w=";
- 
-   meta = {
-     description = "Modern, digital clock that effortlessly runs in your terminal";
+Verified that the CA hash of the output doesn't change.
+
+Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
