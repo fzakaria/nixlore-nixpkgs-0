@@ -1,55 +1,29 @@
-From: "yuannan" <brandon@emergence.ltd>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] dislocker: 0.7.3-unstable-2025-09-07 -> 0.7.3-unstable-2026-08-31
-Date: Sat, 17 Oct 2026 07:50:51 +0000
-Message-ID: <575164.patch.9cdd740cde4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] dislocker: mark broken on darwin
+Date: Sat, 17 Oct 2026 07:50:52 +0000
+Message-ID: <575164.patch.268eedc2cfe9@nixpkgs.nixlore.dev>
 In-Reply-To: <575164@nixpkgs.nixlore.dev>
 References: <575164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575164/commits/9cdd740cde4d323314878cc0d6676f52bff4d779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575164/commits/268eedc2cfe9ea4f1de41c1b9834c74c12ee995e
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/dislocker/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/di/dislocker/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/di/dislocker/package.nix b/pkgs/by-name/di/dislocker/package.nix
-index cb6450ee6a2d..9b44fbdc4ada 100644
+index 9b44fbdc4ada..0b87d8d60c72 100644
 --- a/pkgs/by-name/di/dislocker/package.nix
 +++ b/pkgs/by-name/di/dislocker/package.nix
-@@ -6,17 +6,18 @@
-   pkg-config,
-   fuse3,
-   mbedtls,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dislocker";
--  version = "0.7.3-unstable-2025-09-07";
-+  version = "0.7.3-unstable-2026-08-31";
- 
-   src = fetchFromGitHub {
-     owner = "Aorimn";
-     repo = "dislocker";
--    rev = "4ff070f0ea9e56948ab316fb76b91f54dd6727aa";
--    hash = "sha256-hrIt5D9YjBWs0Q9chWGQM2bo1SZ7qLCd898zFHWWcqA=";
-+    rev = "0706462db88efe8df88150e4c3e4332b808f4581";
-+    hash = "sha256-lH2BdMcseZDw5gtzY5V0Gyy4MS0I8Vlyb0uZkkZdcbM=";
+@@ -45,5 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
+       yuannan
+     ];
+     platforms = lib.platforms.unix;
++    broken = stdenv.hostPlatform.isDarwin;
    };
- 
-   nativeBuildInputs = [
-@@ -31,6 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env.CFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-DFUSE_DARWIN_ENABLE_EXTENSIONS=0";
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
-+  };
-+
-   meta = {
-     description = "Read BitLocker encrypted partitions in Linux";
-     homepage = "https://github.com/Aorimn/dislocker";
+ })
