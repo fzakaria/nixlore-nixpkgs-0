@@ -1,47 +1,55 @@
-From: "prateekrajgautam" <prateekrajgautam@users.noreply.github.com>
+From: "prateekrajgautam" <prateekrajgautam@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add wordcraft by getcraftapps
-Date: Sat, 17 Oct 2026 18:11:13 +0000
-Message-ID: <575346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add wordcraft by getcraftapps
+Date: Sat, 17 Oct 2026 18:11:14 +0000
+Message-ID: <575346.patch.2baa32550301@nixpkgs.nixlore.dev>
+In-Reply-To: <575346@nixpkgs.nixlore.dev>
+References: <575346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575346/commits/2baa32550301c81a1eac9b93dc49a3fd722e9053
 X-GitHub-Login: prateekrajgautam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [[CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)], [[pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md)], [[maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)] and other READMEs.
-- [ ] Follows the [[automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [[nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)].
-  - [ ] [[Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)] at `passthru.tests`.
-  - [ ] [[NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)] in [[nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)].
-  - [ ] Tests in [[lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests)] or [[pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575346
-base-commit: 2398bd0b2acbf8dccad019c837a4128b6526656f
+ pkgs/by-name/wo/wordcraft/package.nix | 30 +++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/wo/wordcraft/package.nix
+
+diff --git a/pkgs/by-name/wo/wordcraft/package.nix b/pkgs/by-name/wo/wordcraft/package.nix
+new file mode 100644
+index 000000000000..d574ca79c2cf
+--- /dev/null
++++ b/pkgs/by-name/wo/wordcraft/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  appimageTools,
++  fetchurl,
++}:
++
++let
++  pname = "wordcraft";
++  version = "2026.10.09-a300702";
++
++  # Download the prebuilt Linux AppImage.
++  src = fetchurl {
++    url = "https://github.com/storytold/wordcraft/releases/download/v0.5.0/wordcraft-0.5.0-linux-x86_64.AppImage";
++    hash = "sha256-lHfqkt2e3yq5dL3jJZWEWyc3snskx6QGWctdzieydVE=";
++  };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  # Add additional runtime libraries only if the AppImage requires them.
++  extraPkgs = pkgs: [ ];
++
++  meta = {
++    description = "WordCraft desktop application";
++    homepage = "https://github.com/WordCraftTool/wordcraft";
++    license = lib.licenses.agpl3Only;
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "wordcraft";
++  };
++}
