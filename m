@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qsv: 23.0.1 -> 25.0.0
-Date: Sat, 17 Oct 2026 10:41:12 +0000
-Message-ID: <575100.merged.1792233672@nixpkgs.nixlore.dev>
-In-Reply-To: <575100@nixpkgs.nixlore.dev>
-References: <575100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linphonePackages.bc-mbedtls: mark as vulnerable
+Date: Sat, 17 Oct 2026 10:42:05 +0000
+Message-ID: <575193.r5557432569@nixpkgs.nixlore.dev>
+In-Reply-To: <575193@nixpkgs.nixlore.dev>
+References: <575193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575100
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575193#pullrequestreview-5557432569
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7da835db754254cf9e656e637821e255c2524be1.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
