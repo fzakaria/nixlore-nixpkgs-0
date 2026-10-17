@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] millet: 0.15.2 -> 0.15.3
-Date: Sat, 17 Oct 2026 08:03:08 +0000
-Message-ID: <575168.patch.84c89d670e92@nixpkgs.nixlore.dev>
-In-Reply-To: <575168@nixpkgs.nixlore.dev>
-References: <575168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-cli: 1.3.5 -> 1.4.1
+Date: Sat, 17 Oct 2026 08:03:14 +0000
+Message-ID: <575137.c6231513290@nixpkgs.nixlore.dev>
+In-Reply-To: <575137@nixpkgs.nixlore.dev>
+References: <575137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575168/commits/84c89d670e9296fbe9c4932a3f503e1fd2b8e68a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575137#issuecomment-6231513290
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/millet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+this PR is eligible for merge by merge bot as it's "Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers)."
 
-diff --git a/pkgs/by-name/mi/millet/package.nix b/pkgs/by-name/mi/millet/package.nix
-index b14c3ccd3dd6..448a184ecb7c 100644
---- a/pkgs/by-name/mi/millet/package.nix
-+++ b/pkgs/by-name/mi/millet/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "millet";
--  version = "0.15.2";
-+  version = "0.15.3";
- 
-   src = fetchFromGitHub {
-     owner = "azdavis";
-     repo = "millet";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-MHAvurglG26nRvvAknqZPROSICI/ttQm0MLPsoQyw2Y=";
-+    hash = "sha256-Als+2+E5EyM7g+XYNXMnetC9uR1NXJnUEL4EBTl0qlQ=";
-   };
- 
--  cargoHash = "sha256-sJi+R67SfDshs37/uibtRHs8D3NRTUSQKfePgTWo5b4=";
-+  cargoHash = "sha256-M3b43xuUmecuWoQqOHt6TTI7Kj4FOvnOWOu9q41TGRQ=";
- 
-   postPatch = ''
-     rm .cargo/config.toml
+feel free to tag me in future PR's, I am also happy to become maintainer for antigravity so that I get notified of others open PR's against this
