@@ -1,54 +1,46 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fumis: 0.4.1 -> 0.4.2
-Date: Sat, 17 Oct 2026 21:24:31 +0000
-Message-ID: <575402.patch.206a48aea3c3@nixpkgs.nixlore.dev>
-In-Reply-To: <575402@nixpkgs.nixlore.dev>
-References: <575402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apps2samsung: 2.8.2 -> 2.8.3, add darwin
+Date: Sat, 17 Oct 2026 21:24:59 +0000
+Message-ID: <575399.c6241331889@nixpkgs.nixlore.dev>
+In-Reply-To: <575399@nixpkgs.nixlore.dev>
+References: <575399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575402/commits/206a48aea3c38772a927a19c917d69a26e66558c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575399#issuecomment-6241331889
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/python-fumis/compare/v0.4.1...v0.4.2
+## :x: `nixpkgs-review` result
 
-Changelog: https://github.com/frenck/python-fumis/releases/tag/v0.4.2
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575399`
+Commit: [`ab85fe89666a4e19c89a0dedea5ed2c5bd58266a`](https://github.com/NixOS/nixpkgs/commit/ab85fe89666a4e19c89a0dedea5ed2c5bd58266a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab85fe89666a4e19c89a0dedea5ed2c5bd58266a..pull/575399/head))
+Merge: [`1e70a61cd822ab14ddd03d100e4f6a67c20520f1`](https://github.com/NixOS/nixpkgs/commit/1e70a61cd822ab14ddd03d100e4f6a67c20520f1)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/39070399367/attempts/1
+
 ---
- pkgs/development/python-modules/fumis/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/python-modules/fumis/default.nix b/pkgs/development/python-modules/fumis/default.nix
-index e28fb57c8f3a..794cf4c747d4 100644
---- a/pkgs/development/python-modules/fumis/default.nix
-+++ b/pkgs/development/python-modules/fumis/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fumis";
--  version = "0.4.1";
-+  version = "0.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-fumis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xW7X6SLVFH8nCRUmABp0Rk+UWM15ODknGsCkCtMYOGs=";
-+    hash = "sha256-coD95rnX6zs4gDqfa/FcO/bM6NjrrZ/nluidhedDGfg=";
-   };
- 
-   postPatch = ''
-@@ -66,11 +66,6 @@ buildPythonPackage (finalAttrs: {
-   ]
-   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
--  disabledTests = [
--    # https://github.com/frenck/python-fumis/issues/807
--    "test_cli_structure"
--  ];
--
-   pythonImportsCheck = [ "fumis" ];
- 
-   meta = {
+- apps2samsung
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- apps2samsung
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- apps2samsung
