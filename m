@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] non-mixer-xt, non-timeline-xt: init at 2.0.15, 2.0.9
-Date: Sat, 17 Oct 2026 05:21:31 +0000
-Message-ID: <573844.c6230117820@nixpkgs.nixlore.dev>
-In-Reply-To: <573844@nixpkgs.nixlore.dev>
-References: <573844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vinegar: 1.9.3 -> 1.9.4
+Date: Sat, 17 Oct 2026 08:15:45 +0000
+Message-ID: <573788.r5556975613@nixpkgs.nixlore.dev>
+In-Reply-To: <573788@nixpkgs.nixlore.dev>
+References: <573788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573844#issuecomment-6230117820
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573788#pullrequestreview-5556975613
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7778
+Thanks!
+Also welcome to nixpkgs! :)
+
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
