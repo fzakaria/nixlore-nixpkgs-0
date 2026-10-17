@@ -1,59 +1,39 @@
-From: "Sirenfal" <avosirenfal@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libpsl: load the public suffix list from /etc at runtime
+Subject: [PATCH 1/1] python3Packages.pyjnius: 1.7.0 -> 1.9.0
 Date: Sat, 17 Oct 2026 04:45:49 +0000
-Message-ID: <575126.patch.ee73865e105d@nixpkgs.nixlore.dev>
-In-Reply-To: <575126@nixpkgs.nixlore.dev>
-References: <575126@nixpkgs.nixlore.dev>
+Message-ID: <575127.patch.1b60540f6a73@nixpkgs.nixlore.dev>
+In-Reply-To: <575127@nixpkgs.nixlore.dev>
+References: <575127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575126/commits/ee73865e105dd5e500f57994e6b3219021f1cb14
-X-GitHub-Login: avosirenfal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575127/commits/1b60540f6a73e895b99f305c3795b3767c9b4d00
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libpsl/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyjnius/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libpsl/package.nix b/pkgs/by-name/li/libpsl/package.nix
-index bd488b29599c..508e728b054b 100644
---- a/pkgs/by-name/li/libpsl/package.nix
-+++ b/pkgs/by-name/li/libpsl/package.nix
-@@ -14,6 +14,8 @@
-   pkg-config,
-   buildPackages,
-   publicsuffix-list,
-+  useLatestPSL ? false,
-+  pslDistFile ? "/etc/publicsuffix/public_suffix_list.dafsa",
- }:
+diff --git a/pkgs/development/python-modules/pyjnius/default.nix b/pkgs/development/python-modules/pyjnius/default.nix
+index fdfea0572834..51ff1fd74c3a 100644
+--- a/pkgs/development/python-modules/pyjnius/default.nix
++++ b/pkgs/development/python-modules/pyjnius/default.nix
+@@ -9,14 +9,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -58,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
+   pname = "pyjnius";
+-  version = "1.7.0";
++  version = "1.9.0";
  
-   strictDeps = true;
+   __structuredAttrs = true;
+   pyproject = true;
  
--  propagatedBuildInputs = [
-+  propagatedBuildInputs = lib.optionals useLatestPSL [
-     publicsuffix-list
-   ];
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-n4FwhISwqE6tPrC6hOU6xXnkxDyhDHRvmJip891Q9U0=";
++    hash = "sha256-A4URhIyKTGqFuHiCdLfuxLLHjs1WUc0FuOqGSkLCLWQ=";
+   };
  
-@@ -75,10 +77,16 @@ stdenv.mkDerivation (finalAttrs: {
-   configureFlags = [
-     # "--enable-gtk-doc"
-     "--enable-man"
--    "--with-psl-distfile=${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
-+    "PYTHON=${lib.getExe buildPackages.python3}"
-+  ]
-+  # load the latest PSL at runtime so bumping publicsuffix-list doesn't cause mass rebuilds
-+  # path may be changed on non-nixos distros, e.g. "/usr/share/publicsuffix/..."
-+  ++ lib.optionals (pslDistFile != null) [
-+    "--with-psl-distfile=${pslDistFile}"
-+  ]
-+  ++ lib.optionals useLatestPSL [
-     "--with-psl-file=${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
-     "--with-psl-testfile=${publicsuffix-list}/share/publicsuffix/test_psl.txt"
--    "PYTHON=${lib.getExe buildPackages.python3}"
-   ];
- 
-   enableParallelBuilding = true;
+   postPatch = ''
