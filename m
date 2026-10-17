@@ -1,15 +1,27 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gpclient: 2.6.5 -> 3.0.5
-Date: Sat, 17 Oct 2026 20:14:00 +0000
-Message-ID: <573002.c6240270778@nixpkgs.nixlore.dev>
-In-Reply-To: <573002@nixpkgs.nixlore.dev>
-References: <573002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] craft-fonts: init at 0.1.0
+Date: Sat, 17 Oct 2026 20:47:55 +0000
+Message-ID: <572622.rc4304439627@nixpkgs.nixlore.dev>
+In-Reply-To: <572622.patch.67570627dc6a@nixpkgs.nixlore.dev>
+References: <572622@nixpkgs.nixlore.dev> <572622.patch.67570627dc6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573002#issuecomment-6240270778
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572622#discussion_r4304439627
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nappairam There's a major 3.x version of gpclient. Since I believe you use it, would you be able to test how it works for you? Thanks!
+> diff --git a/pkgs/by-name/cr/craft-fonts/package.nix b/pkgs/by-name/cr/craft-fonts/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ installFonts ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    # ArtCraft build uses CRAFT_FONTS_DIR with upstream's fonts/ tree (not fontconfig paths).
+> +    cp -r fonts $out/fonts
+
+What's this ? Why use `installFonts` if you're manually copying the fonts?
