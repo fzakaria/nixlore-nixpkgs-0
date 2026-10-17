@@ -1,52 +1,54 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox: fix crash when opening GTK file chooser
-Date: Sat, 17 Oct 2026 23:20:11 +0000
-Message-ID: <575432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: fix crash when opening GTK file chooser
+Date: Sat, 17 Oct 2026 23:20:12 +0000
+Message-ID: <575432.patch.dd897fe27de3@nixpkgs.nixlore.dev>
+In-Reply-To: <575432@nixpkgs.nixlore.dev>
+References: <575432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575432/commits/dd897fe27de3e14fd565e047040907d0592d7fff
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/523466.
-
-On GNOME, when triggering the file chooser (e.g. by clicking on "Open" to select a VM), previously it segfaulted as it tried to open the GTK file chooser instead of the QT equivalent.
-Wrapping the app with GTK stuff fixes this, I tested it in a VM.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575432
-base-commit: 50e858825dda8c0293d9dcae4af90456da5c26f2
+ pkgs/applications/virtualization/virtualbox/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 90c46104925e..7ee636bc89ce 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -43,6 +43,7 @@
+   xz,
+   yasm,
+   glslang,
++  wrapGAppsHook3,
+   nixosTests,
+   # If open-watcom-bin is not passed, VirtualBox will fall back to use
+   # the shipped alternative sources (assembly).
+@@ -133,10 +134,14 @@ stdenv.mkDerivation (finalAttrs: {
+     yasm
+     glslang
+   ]
+-  ++ optional (!headless) wrapQtAppsHook;
++  ++ optionals (!headless) [
++    wrapQtAppsHook
++    wrapGAppsHook3
++  ];
+ 
+   # Wrap manually because we wrap just a small number of executables.
+   dontWrapQtApps = true;
++  dontWrapGApps = true;
+ 
+   buildInputs = [
+     acpica-tools
+@@ -385,6 +390,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   preFixup =
+     optionalString (!headless) ''
++      qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+       wrapQtApp $out/bin/VirtualBox
+     ''
+     # If hardening is disabled, wrap the VirtualBoxVM binary instead of patching
