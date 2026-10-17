@@ -1,27 +1,29 @@
 From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/dnscache: run under systemd natively without mutable state
-Date: Sat, 17 Oct 2026 14:38:14 +0000
-Message-ID: <574229.rc4303057886@nixpkgs.nixlore.dev>
-In-Reply-To: <574229.rc4289889938@nixpkgs.nixlore.dev>
-References: <574229@nixpkgs.nixlore.dev> <574229.rc4289889938@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2026 14:40:38 +0000
+Message-ID: <574229.rc4303070201@nixpkgs.nixlore.dev>
+In-Reply-To: <574229.rc4290007324@nixpkgs.nixlore.dev>
+References: <574229@nixpkgs.nixlore.dev> <574229.rc4290007324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#discussion_r4303057886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574229#discussion_r4303070201
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/dnscache.nix b/nixos/modules/services/networking/dnscache.nix
-> @@ -89,6 +90,22 @@ in
+> @@ -105,21 +122,27 @@ in
 > [...]
-> +          Shell commands run after the dnscache root directory has been
-> +          assembled. They execute during the build of the root with the
-> +          directory available as `$out`, allowing extra files to be
-> +          created.
-> +        '';
-> +        example = lib.literalExpression ''
-> +          '''
-> +            echo 1.2.3.4 > "$out/servers/example.org"
+> +      };
+> +      serviceConfig = {
+> +        StandardInput = "file:/dev/urandom";
+> +        # djbdns softlimit: -d DATALIMIT and -o250 open files.
+> +        LimitDATA = 3000000;
+> +        LimitNOFILE = 250;
+> +        ExecStart = "${lib.getExe' pkgs.daemontools "envuidgid"} dnscache ${lib.getExe' cfg.package "dnscache"}";
+> +      };
 
-Hm ... I'm not sure what the general philosophy of NixOS modules is WRT supporting out-of-tree patches to the underlying packages ... are there any docs about this, or even other examples in the nixpkgs repo?
+Yeah, `dnscache` was probably architected before there was such a thing as systemd.  I'm never sure how much to defer to the original service's architecture vs. how much to align everything to systemd's view of the world.  :)
+
+I want test this out on my server, but it might take me a few days to find the time for that.
