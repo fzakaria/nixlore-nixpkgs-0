@@ -1,15 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-macport: backport tramp-get-connection-local-criteria
-Date: Sat, 17 Oct 2026 22:34:38 +0000
-Message-ID: <575424.merged.1792276478@nixpkgs.nixlore.dev>
-In-Reply-To: <575424@nixpkgs.nixlore.dev>
-References: <575424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] emacs-macport: backport tramp-get-connection-local-criteria
+Date: Sat, 17 Oct 2026 22:34:56 +0000
+Message-ID: <575428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575424
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575428
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82829c6dd2707c214ab23d27ec0be0ca90bf969c.
+Bot-based backport to `release-26.05`, triggered by a label in #575424.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575428
+base-commit: 52e775dece695c11a00585ac0a39fbf6bd93626f
