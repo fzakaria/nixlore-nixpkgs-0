@@ -1,27 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimax-mcp: 0-unstable-2026-03-19 -> 0-unstable-2026-08-20
-Date: Fri, 16 Oct 2026 23:34:26 +0000
-Message-ID: <568836.rc4300247105@nixpkgs.nixlore.dev>
-In-Reply-To: <568836.rc4299239216@nixpkgs.nixlore.dev>
-References: <568836@nixpkgs.nixlore.dev> <568836.rc4299239216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] romm: 5.2.0 -> 5.3.1
+Date: Sat, 17 Oct 2026 00:40:30 +0000
+Message-ID: <568721.rc4300529541@nixpkgs.nixlore.dev>
+In-Reply-To: <568721.patch.8a4611683753@nixpkgs.nixlore.dev>
+References: <568721@nixpkgs.nixlore.dev> <568721.patch.8a4611683753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568836#discussion_r4300247105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568721#discussion_r4300529541
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/minimax-mcp/package.nix b/pkgs/by-name/mi/minimax-mcp/package.nix
-> @@ -6,20 +6,20 @@
+> diff --git a/nixos/modules/services/web-apps/romm.nix b/nixos/modules/services/web-apps/romm.nix
+> @@ -361,8 +359,19 @@ in
 > [...]
->    };
->  
->    pyproject = true;
->    build-system = [ python3Packages.setuptools ];
->  
->    dependencies = with python3Packages; [
-> -    mcp
-> +    mcp_2
+> +    systemd.services.romm-scan-worker = {
+> +      description = "RomM RQ scan worker";
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "romm.service" ];
+> +      requires = [ "romm.service" ];
+> +      environment = commonEnv;
+> +      serviceConfig = commonServiceConfig // {
+> +        ExecStart = "${cfg.package}/bin/romm-scan-worker";
 
-Yes, the problem is if both end up in the transitive dependencies.
+```suggestion
+        ExecStart = lib.getExe' cfg.package "romm-scan-worker";
+```
