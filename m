@@ -1,33 +1,20 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dbus: add check for invalid configuration
-Date: Sat, 17 Oct 2026 10:08:13 +0000
-Message-ID: <546421.rc4302303291@nixpkgs.nixlore.dev>
-In-Reply-To: <546421.rc4300464280@nixpkgs.nixlore.dev>
-References: <546421@nixpkgs.nixlore.dev> <546421.rc4300464280@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2026 10:26:15 +0000
+Message-ID: <546421.c6232798474@nixpkgs.nixlore.dev>
+In-Reply-To: <546421@nixpkgs.nixlore.dev>
+References: <546421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546421#discussion_r4302303291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546421#issuecomment-6232798474
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
-> @@ -153,6 +157,43 @@ in
-> [...]
-> +
-> +      # ensure that all the imported dbus configurations are at least valid XML
-> +      system.checks = lib.mkIf cfg.enableConfigCheck [
-> +        (pkgs.runCommand "check-dbus-config"
-> +          {
-> +            inherit (cfg) packages;
-> +            inherit configDir;
-> +            nativeBuildInputs = [ pkgs.libxml2 ];
+> Looks good, just two things shellcheck found (sorry for not noticing them earlier).
+> 
+> Also, `-noout` is used instead of `--noout`, which seems to work but is documented nowhere (?).
+> Maybe switch to using `--noout`.
 
-It looks like `callPackage` makes a package available for cross-compilation, but that is only required if the package gets consumed by another derivation. On the consuming side it gets handled by the `stdenv` so this should work as-is.
-
-Automatic conversion of `nativeBuildInputs`:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/make-derivation.nix#L559-L565
-
-`__spliced` through `callPackage`
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/splice.nix
+I presumably got it from the xmllint examples. It's been quite some time since I authored this change.
