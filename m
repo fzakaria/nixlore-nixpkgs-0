@@ -1,38 +1,88 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sox_ng: 14.7.1.2 -> 14.8.1
-Date: Sat, 17 Oct 2026 22:54:02 +0000
-Message-ID: <575406.c6242626150@nixpkgs.nixlore.dev>
-In-Reply-To: <575406@nixpkgs.nixlore.dev>
-References: <575406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: improve build determinism
+Date: Sat, 17 Oct 2026 23:02:05 +0000
+Message-ID: <575372.c6242765174@nixpkgs.nixlore.dev>
+In-Reply-To: <575372@nixpkgs.nixlore.dev>
+References: <575372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575406#issuecomment-6242626150
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575372#issuecomment-6242765174
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · f20cd90e28fe0403873f473b29e42662cd86e8c4 → 1cd3ab4557e2d49fdcd69b28d87f355da27c0fdb
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+Expand this for a reproducible command.
+```sh
+npb --base f20cd90e28fe0403873f473b29e42662cd86e8c4 --head 1cd3ab4557e2d49fdcd69b28d87f355da27c0fdb -s x86_64-linux
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Command: `nixpkgs-review pr 575406`
-Commit: [`94ab92a523ce5c6053250a89375f36c723c03ca5`](https://github.com/NixOS/nixpkgs/commit/94ab92a523ce5c6053250a89375f36c723c03ca5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94ab92a523ce5c6053250a89375f36c723c03ca5..pull/575406/head))
-Merge: [`2592771b07e393768e76fb442d2f77757ad521dc`](https://github.com/NixOS/nixpkgs/commit/2592771b07e393768e76fb442d2f77757ad521dc)
-
-Triggered by @J0schu (56407950)
-Logs: https://github.com/J0schu/nixpkgs-review-gha/actions/runs/39076357357/attempts/1
-
----
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
 
-- sox_ng
-- caesura
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- sox_ng
-- caesura
+✅ → ✅ · 74 packages (57 unique)
+- `alisthelper`
+- `badgemagic-app`
+- `bluebubbles`
+- `butterfly`
+- `chameleonultragui`
+- `commet-chat`
+- `convertall`
+- `cwtch-ui`
+- `ente-auth`
+- `finamp`
+- `firmware-updater`
+- `fladder`
+- `flet-client-flutter`
+- `fluffychat-web`
+- `fluffychat`
+- `flutter329` = `flutterPackages.v3_29` = `flutterPackages-bin.v3_29`
+- `flutter332` = `flutterPackages.v3_32` = `flutterPackages-bin.v3_32`
+- `flutter335` = `flutterPackages.v3_35` = `flutterPackages-bin.v3_35`
+- `flutter338` = `flutterPackages.v3_38` = `flutterPackages-bin.v3_38`
+- `flutter341` = `flutterPackages.v3_41` = `flutterPackages-bin.v3_41`
+- `flutter344` = `flutterPackages.v3_44` = `flutterPackages-bin.v3_44`
+- `flutter` = `flutter347` = `flutterPackages.v3_47` = `flutterPackages.stable` = `flutterPackages-bin.v3_47` = `flutterPackages-bin.stable`
+- `gopeed`
+- `hover`
+- `interstellar`
+- `intiface-central`
+- `jellyflix`
+- `kazumi`
+- `kelivo`
+- `libretrack`
+- `localsend.tests.localsend`
+- `localsend`
+- `mangayomi`
+- `mhabit`
+- `musicpod`
+- `nordvpn`
+- `oneanime`
+- `onyx`
+- `pana.tests.json-output`
+- `pana.tests.usage`
+- `pana`
+- `pied`
+- `piliplus`
+- `plezy`
+- `proxypin`
+- `quickgui`
+- `recon`
+- `rustdesk-flutter`
+- `saber`
+- `server-box`
+- `sideswap`
+- `simple-live-app`
+- `sly`
+- `tts-mod-vault`
+- `windsend`
+- `wox`
+- `yubioath-flutter`
