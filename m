@@ -1,32 +1,47 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Robert Scott" <robert.scott@digital.cabinet-office.gov.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zfp: disable python on cross-builds
-Date: Sat, 17 Oct 2026 10:58:02 +0000
-Message-ID: <575212.patch.68340dcea696@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.tables: add patch for c-blosc2 3.x compatibility
+Date: Sat, 17 Oct 2026 10:58:03 +0000
+Message-ID: <575212.patch.9caf94f2ca1e@nixpkgs.nixlore.dev>
 In-Reply-To: <575212@nixpkgs.nixlore.dev>
 References: <575212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575212/commits/68340dcea69690789d25b2ea882e6aaa336d47fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575212/commits/9caf94f2ca1e670b19ae34b9048d727da47718fd
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build system doesn't appear to understand the concept
 ---
- pkgs/by-name/zf/zfp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/tables/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/zf/zfp/package.nix b/pkgs/by-name/zf/zfp/package.nix
-index ed5f50601099..d10853d6e260 100644
---- a/pkgs/by-name/zf/zfp/package.nix
-+++ b/pkgs/by-name/zf/zfp/package.nix
-@@ -14,7 +14,7 @@
-   enableCuda ? config.cudaSupport,
-   enableFortran ? builtins.elem stdenv.hostPlatform.system gfortran.meta.platforms,
-   enableOpenMP ? true,
--  enablePython ? true,
-+  enablePython ? stdenv.buildPlatform == stdenv.hostPlatform,
-   enableUtilities ? true,
-   versionCheckHook,
- }@inputs:
+diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
+index 41e0a2067c98..51f0492159dc 100644
+--- a/pkgs/development/python-modules/tables/default.nix
++++ b/pkgs/development/python-modules/tables/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   buildPythonPackage,
+   stdenv,
+ 
+@@ -43,6 +44,16 @@ buildPythonPackage (finalAttrs: {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    # included in next release
++    (fetchpatch {
++      name = "c-blosc2-3.x-compat.patch";
++      url = "https://github.com/PyTables/PyTables/commit/5270dc217aae8bfe30d27da1fd1ed635df00f1a9.patch";
++      includes = [ "hdf5-blosc2/src/blosc2_filter.c" ];
++      hash = "sha256-TgUWNuTHZucI2skqPZY/JMumT4m3fePWyGP7oLn2ukI=";
++    })
++  ];
++
+   build-system = [
+     cython
+     setuptools
