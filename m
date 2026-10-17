@@ -1,79 +1,58 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openjdk: constrain platforms to bootstrap support
-Date: Sat, 17 Oct 2026 02:15:58 +0000
-Message-ID: <575087.patch.92ee267b9b38@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pre-commit: check coursier availability
+Date: Sat, 17 Oct 2026 02:15:59 +0000
+Message-ID: <575087.patch.6f8228e0773d@nixpkgs.nixlore.dev>
 In-Reply-To: <575087@nixpkgs.nixlore.dev>
 References: <575087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575087/commits/92ee267b9b3856731bb3d9a3ed73c2a9e6ebc476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575087/commits/6f8228e0773dab702694ba9fdaca888bf6845c67
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exclude native platforms without a bootstrap JDK. Keep cross-build
-targets independent of the bootstrap architecture.
+Use platform metadata instead of hardcoding to !i686-linux.
 
 Assisted-by: Codex, GPT-6.1-Sol medium
 ---
- .../development/compilers/openjdk/generic.nix | 39 ++++++++++++-------
- 1 file changed, 26 insertions(+), 13 deletions(-)
+ pkgs/by-name/pr/pre-commit/package.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
-index 8de868bb664b..b142f4868159 100644
---- a/pkgs/development/compilers/openjdk/generic.nix
-+++ b/pkgs/development/compilers/openjdk/generic.nix
-@@ -103,6 +103,22 @@ let
-   atLeast23 = lib.versionAtLeast featureVersion "23";
-   atLeast25 = lib.versionAtLeast featureVersion "25";
+diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
+index 055b490b0fd2..67f3d17bf3c5 100644
+--- a/pkgs/by-name/pr/pre-commit/package.nix
++++ b/pkgs/by-name/pr/pre-commit/package.nix
+@@ -24,7 +24,7 @@
+ }:
  
-+  isNativeBuild = stdenv.buildPlatform == stdenv.hostPlatform;
-+
-+  supportedPlatforms = [
-+    "i686-linux"
-+    "x86_64-linux"
-+    "aarch64-linux"
-+  ]
-+  ++ lib.optionals atLeast11 [
-+    "armv7l-linux"
-+    "armv6l-linux"
-+    "powerpc64le-linux"
-+  ]
-+  ++ lib.optionals atLeast17 [
-+    "riscv64-linux"
-+  ];
-+
-   tagPrefix = if atLeast11 then "jdk-" else "jdk";
-   version = lib.removePrefix "refs/tags/${tagPrefix}" source.src.rev;
-   versionSplit = builtins.match (if atLeast11 then "(.+)+(.+)" else "(.+)-b(.+)") version;
-@@ -613,19 +629,16 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     teams = [ lib.teams.java ];
-     mainProgram = "java";
--    platforms = [
--      "i686-linux"
--      "x86_64-linux"
--      "aarch64-linux"
--    ]
--    ++ lib.optionals atLeast11 [
--      "armv7l-linux"
--      "armv6l-linux"
--      "powerpc64le-linux"
--    ]
--    ++ lib.optionals atLeast17 [
--      "riscv64-linux"
--    ];
-+
-+    # Cross builds only need a bootstrap JDK for the build platform.
-+    platforms =
-+      if isNativeBuild then
-+        lib.intersectLists jdk-bootstrap.meta.platforms supportedPlatforms
-+      else if lib.meta.availableOn stdenv.buildPlatform jdk-bootstrap then
-+        supportedPlatforms
-+      else
-+        [ ];
-+
-     # OpenJDK 8 was broken for musl at 2024-01-17. Tracking issue:
-     # https://github.com/NixOS/nixpkgs/issues/281618
-     # error: ‘isnanf’ was not declared in this scope
+ let
+-  i686Linux = stdenv.buildPlatform.system == "i686-linux";
++  coursierAvailable = lib.meta.availableOn stdenv.buildPlatform coursier;
+ 
+   # The source-built SDK patches codesign paths for the Darwin sandbox.
+   dotnet-sdk = dotnetCorePackages.sdk_8_0-source;
+@@ -74,13 +74,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     pytest-xdist
+     re-assert
+   ])
+-  ++ lib.optionals (!i686Linux) [
+-    # coursier can be moved back to the main nativeCheckInputs list once we’re able to bootstrap a
+-    # JRE on i686-linux: <https://github.com/NixOS/nixpkgs/issues/314873>. When coursier gets
+-    # moved back to the main nativeCheckInputs list, don’t forget to re-enable the
+-    # coursier-related test that is currently disabled on i686-linux.
+-    coursier
+-  ]
++  ++ lib.optional coursierAvailable coursier
+   ++ lib.optional dotnetAvailable dotnet-sdk;
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+@@ -194,7 +188,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "test_docker_image_"
+   ]
+   ++ lib.optional (!dotnetAvailable) "test_dotnet_"
+-  ++ lib.optionals i686Linux [
++  ++ lib.optionals (!coursierAvailable) [
+     # From coursier_test.py:
+     "test_error_if_no_deps_or_channel"
+   ];
