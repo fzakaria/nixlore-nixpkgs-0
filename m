@@ -1,49 +1,52 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gomuks-web: 26.09 -> 26.10
-Date: Sat, 17 Oct 2026 05:25:37 +0000
-Message-ID: <575134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gomuks-web: 26.09 -> 26.10
+Date: Sat, 17 Oct 2026 05:25:38 +0000
+Message-ID: <575134.patch.4fb7b4729964@nixpkgs.nixlore.dev>
+In-Reply-To: <575134@nixpkgs.nixlore.dev>
+References: <575134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575134/commits/4fb7b47299646c4129d7b259b94430eac8e33241
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/gomuks/gomuks/releases/tag/v0.2610.0) ([diff](https://github.com/gomuks/gomuks/compare/v0.2609.0...v0.2610.0)) | [Release post](https://mau.fi/blog/2026-10-mautrix-release/)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575134
-base-commit: c519d4fbedaae03cb13c27e4e3ac158fe5181941
+ pkgs/by-name/go/gomuks-web/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
+index 5e70fe8a626f..830389f0b2a8 100644
+--- a/pkgs/by-name/go/gomuks-web/package.nix
++++ b/pkgs/by-name/go/gomuks-web/package.nix
+@@ -11,17 +11,17 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gomuks-web";
+-  version = "26.09";
++  version = "26.10";
+ 
+   src = fetchFromGitHub {
+     owner = "gomuks";
+     repo = "gomuks";
+     tag = "v0.${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.0";
+-    hash = "sha256-s/xB4L5m0OuaZUG7ESOxPRGq9dSzlhfzppexvZD2fKc=";
++    hash = "sha256-XxZ2RiwJXM4CxainFwOn5wnEFbCHNAggmUNDdZ4TyiI=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-8Ctgfpaz+feXhlZszrwZ/SUQLhOdMQkJVzxgywFrga8=";
++  vendorHash = "sha256-39av+m9+KSrvksXzTa8iwq77BwwZ8NH/kA1t2DDcE0U=";
+ 
+   nativeBuildInputs = [
+     nodejs
+@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
+     npmRoot = "web";
+     npmDeps = fetchNpmDeps {
+       src = "${finalAttrs.src}/web";
+-      hash = "sha256-t45wpiuBy9S2UaI/bQJqHOCWn11QWlcEuP7lNrgH90E=";
++      hash = "sha256-esb/B3tXmPWb3o53/wI63EC587+2Z3KEjJeAlES7Oxo=";
+     };
+   };
+ 
