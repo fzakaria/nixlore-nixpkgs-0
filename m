@@ -1,49 +1,31 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lldap: fix shellcheck issue
-Date: Sat, 17 Oct 2026 18:15:58 +0000
-Message-ID: <575348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lldap: fix shellcheck issue
+Date: Sat, 17 Oct 2026 18:15:59 +0000
+Message-ID: <575348.patch.6784ec395f73@nixpkgs.nixlore.dev>
+In-Reply-To: <575348@nixpkgs.nixlore.dev>
+References: <575348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575348/commits/6784ec395f7321d8be114e9d8168dc43d8fd9480
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes lldap failing at runtime when `enableStrictShellChecks = true` and `LLDAP_JWT_SECRET` or `LLDAP_JWT_SECRET_FILE` is unset.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575348
-base-commit: 2398bd0b2acbf8dccad019c837a4128b6526656f
+ nixos/modules/services/databases/lldap.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/databases/lldap.nix b/nixos/modules/services/databases/lldap.nix
+index 1c02f996005d..73768daa0459 100644
+--- a/nixos/modules/services/databases/lldap.nix
++++ b/nixos/modules/services/databases/lldap.nix
+@@ -269,7 +269,7 @@ in
+       # and if not, bootstrap a secret in `/var/lib/lldap/jwt_secret_file` and give that to lldap.
+       script =
+         lib.optionalString (!cfg.settings ? jwt_secret) ''
+-          if [[ -z "$LLDAP_JWT_SECRET_FILE" ]] && [[ -z "$LLDAP_JWT_SECRET" ]]; then
++          if [[ -z "''${LLDAP_JWT_SECRET_FILE:-}" ]] && [[ -z "''${LLDAP_JWT_SECRET:-}" ]]; then
+             if [[ ! -e "./jwt_secret_file" ]]; then
+               ${lib.getExe pkgs.openssl} rand -base64 -out ./jwt_secret_file 32
+             fi
