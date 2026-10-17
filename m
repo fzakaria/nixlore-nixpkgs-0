@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: 0.12.12 -> 0.12.16
-Date: Sat, 17 Oct 2026 16:51:40 +0000
-Message-ID: <573948.merged.1792255900@nixpkgs.nixlore.dev>
-In-Reply-To: <573948@nixpkgs.nixlore.dev>
-References: <573948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luajit_2_1: 2.1.1785763465 -> 2.1.1791890110, and more
+Date: Sat, 17 Oct 2026 17:02:46 +0000
+Message-ID: <573867.merged.1792256566@nixpkgs.nixlore.dev>
+In-Reply-To: <573867@nixpkgs.nixlore.dev>
+References: <573867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573948
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573867
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f02ea8e996e49336de66c1674070dff0bfea304.
+Merged into staging as d4d3ff869f3190133f108ff4b8dd5bfd37d5d602.
