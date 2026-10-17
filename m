@@ -1,55 +1,117 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgsql-tools: 2.1.0 -> 3.7.4
-Date: Sat, 17 Oct 2026 01:27:07 +0000
-Message-ID: <575069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgsql-tools: 2.1.0 -> 3.7.4
+Date: Sat, 17 Oct 2026 01:27:08 +0000
+Message-ID: <575069.patch.5dd090a27dec@nixpkgs.nixlore.dev>
+In-Reply-To: <575069@nixpkgs.nixlore.dev>
+References: <575069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575069/commits/5dd090a27dece7e52c672e7e38239450c5fe02c6
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff : https://github.com/microsoft/pgsql-tools/compare/v2.1.0...v3.7.4
-Changelog : https://github.com/microsoft/pgsql-tools/releases/tag/v3.7.4
-
-Related : https://github.com/NixOS/nixpkgs/issues/570550
-
-CVE :
-- https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:openssl:openssl:3.0.2:*:*:*:*:*:*:*&resultType=records
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575069
-base-commit: 3bbfaec728549e0f8c8215439b51a02f73351d8a
+ pkgs/by-name/pg/pgsql-tools/package.nix | 45 ++++++++++++++++++++++---
+ 1 file changed, 41 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pg/pgsql-tools/package.nix b/pkgs/by-name/pg/pgsql-tools/package.nix
+index 629482dc9051..b6fc51cbe2a7 100644
+--- a/pkgs/by-name/pg/pgsql-tools/package.nix
++++ b/pkgs/by-name/pg/pgsql-tools/package.nix
+@@ -5,27 +5,31 @@
+   autoPatchelfHook,
+   libxcrypt-legacy,
+   makeBinaryWrapper,
++  openssl,
+   pgsql-tools,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pgsql-tools";
+-  version = "2.1.0";
++  version = "3.7.4";
++
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+   src = fetchurl (
+     let
+       sources = {
+         x86_64-linux = {
+           url = "https://github.com/microsoft/pgsql-tools/releases/download/v${finalAttrs.version}/pgsqltoolsservice-linux-x64.tar.gz";
+-          hash = "sha256-dN7+LJCUwb39ypuJV4p3jUHNGAPaObN4aZvsOHIpmkQ=";
++          hash = "sha256-VGJ6loN2PsbH2Nxvyy73Ewa7oejrOIUbdSGYBCEpUmA=";
+         };
+         aarch64-linux = {
+           url = "https://github.com/microsoft/pgsql-tools/releases/download/v${finalAttrs.version}/pgsqltoolsservice-linux-arm64.tar.gz";
+-          hash = "sha256-rD8jymGdM1RDGDbrKu6E7xoWtSMRNuc2ngCmR+sHgQI=";
++          hash = "sha256-kpmjXYNVJ6QZahpACtLZOLi/DxJF6f66Sqo2Lu4CSlY=";
+         };
+         aarch64-darwin = {
+           url = "https://github.com/microsoft/pgsql-tools/releases/download/v${finalAttrs.version}/pgsqltoolsservice-osx-arm64.tar.gz";
+-          hash = "sha256-tpabEKB1kqse7D58FsP/9jywk+vgAAvptL9MadwxWg8=";
++          hash = "sha256-7qo/cS043I9nXkfWmzMYpD9UY9ovFuqMeddb43RnG6o=";
+         };
+       };
+     in
+@@ -42,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     libxcrypt-legacy
+     (lib.getLib stdenv.cc.cc)
++    openssl
+   ];
+ 
+   dontBuild = true;
+@@ -54,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     install -Dm755 ossdbtoolsservice_main $out/lib/pgsql-tools/ossdbtoolsservice_main
+     cp -r _internal $out/lib/pgsql-tools/
+ 
++    # nixpkgs CPython exports _PYTHON_SYSCONFIGDATA_NAME and _PYTHON_HOST_PLATFORM in any shell with python3
+     makeBinaryWrapper $out/lib/pgsql-tools/ossdbtoolsservice_main $out/bin/ossdbtoolsservice_main \
+       ${lib.optionalString stdenv.hostPlatform.isLinux ''--prefix LD_LIBRARY_PATH : "${
+         lib.makeLibraryPath [
+@@ -61,11 +67,42 @@ stdenv.mkDerivation (finalAttrs: {
+           (lib.getLib stdenv.cc.cc)
+         ]
+       }"''} \
++      --unset _PYTHON_SYSCONFIGDATA_NAME \
++      --unset _PYTHON_HOST_PLATFORM \
+       --chdir $out/lib/pgsql-tools
+ 
+     runHook postInstall
+   '';
+ 
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    pushd $out/lib/pgsql-tools/_internal
++
++    rm libssl.so.3 libcrypto.so.3
++
++    for vendored in psycopg_binary.libs/libssl-*.so.3 psycopg_binary.libs/libcrypto-*.so.3; do
++      name=$(basename "$vendored")
++      for so in psycopg_binary.libs/*.so*; do
++        if patchelf --print-needed "$so" | grep -qxF "$name"; then
++          patchelf --replace-needed "$name" "''${name%%-*}.so.3" "$so"
++        fi
++      done
++      rm "$vendored" "$name"
++    done
++
++    popd
++  '';
++
++  dontAutoPatchelf = true;
++
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    autoPatchelf $out/lib/pgsql-tools/_internal
++
++    patchelf --page-size 2097152 \
++      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++      --set-rpath $out/lib/pgsql-tools/_internal \
++      $out/lib/pgsql-tools/ossdbtoolsservice_main
++  '';
++
+   doInstallCheck = true;
+ 
+   passthru = {
