@@ -1,84 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.css-inline: add update script
-Date: Sat, 17 Oct 2026 15:14:07 +0000
-Message-ID: <575298.patch.a469e0d79957@nixpkgs.nixlore.dev>
-In-Reply-To: <575298@nixpkgs.nixlore.dev>
-References: <575298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.94.1 -> 3.95.0
+Date: Sat, 17 Oct 2026 15:14:28 +0000
+Message-ID: <575095.c6235570687@nixpkgs.nixlore.dev>
+In-Reply-To: <575095@nixpkgs.nixlore.dev>
+References: <575095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575298/commits/a469e0d79957779cb7fdabb38cb541e25991ed65
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575095#issuecomment-6235570687
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/css-inline/default.nix     | 41 ++++++++++++++++++-
- 1 file changed, 39 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/css-inline/default.nix b/pkgs/development/python-modules/css-inline/default.nix
-index 5df301e54299..bcfc0564b0df 100644
---- a/pkgs/development/python-modules/css-inline/default.nix
-+++ b/pkgs/development/python-modules/css-inline/default.nix
-@@ -13,6 +13,13 @@
-   # tests
-   pytestCheckHook,
-   hypothesis,
-+
-+  # updater
-+  cargo,
-+  common-updater-scripts,
-+  gitMinimal,
-+  nix-update,
-+  writeShellApplication,
- }:
- 
- buildPythonPackage rec {
-@@ -35,8 +42,6 @@ buildPythonPackage rec {
-     rm .cargo/config.toml
-   '';
- 
--  # call `cargo build --release` in bindings/python and copy the
--  # resulting lock file
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
-     postPatch = ''
-@@ -72,6 +77,38 @@ buildPythonPackage rec {
-     "test_invalid_href"
-   ];
- 
-+  passthru.updateScript = lib.getExe (writeShellApplication {
-+    name = "css-inline-updater";
-+    runtimeInputs = [
-+      cargo
-+      common-updater-scripts
-+      gitMinimal
-+      nix-update
-+    ];
-+    text = ''
-+      TAG="$(list-git-tags --url=https://github.com/Stranger6667/css-inline | \
-+        grep "^python" | \
-+        sort --version-sort | \
-+        tail --lines 1)"
-+      VERSION="''${TAG//python-v/}"
-+      REPO_ROOT="$(git rev-parse --show-toplevel)"
-+      PKG_DIR="$REPO_ROOT/pkgs/development/python-modules/css-inline"
-+
-+      (
-+        cd "$(mktemp -d)"
-+        git clone "${src.gitRepoUrl}" .
-+        git checkout "$TAG"
-+        pushd crates/css-inline-python
-+        rm -rf .cargo # unstable build std
-+        cargo generate-lockfile --manifest-path ./Cargo.toml
-+        popd
-+        cp Cargo.lock "$PKG_DIR/"
-+      )
-+
-+      nix-update --version="$VERSION" python3Packages.css-inline
-+    '';
-+  });
-+
-   meta = {
-     description = "Inline CSS into style attributes";
-     homepage = "https://github.com/Stranger6667/css-inline";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575095`
+Commit: [`3395003abc77a199f31a7d2b21188e9bf3c06a57`](https://github.com/NixOS/nixpkgs/commit/3395003abc77a199f31a7d2b21188e9bf3c06a57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3395003abc77a199f31a7d2b21188e9bf3c06a57..pull/575095/head))
+Merge: [`fdf173e56df187f566d0c7c8809b1a3c36bb9e26`](https://github.com/NixOS/nixpkgs/commit/fdf173e56df187f566d0c7c8809b1a3c36bb9e26)
+
+Triggered by @FKouhai (24593008)
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/39043653077/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- oci-cli
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- oci-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- oci-cli
