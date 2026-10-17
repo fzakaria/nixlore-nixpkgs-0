@@ -1,35 +1,63 @@
 From: "Jory Severijnse" <jory@severijnse.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] maintainers: add JorySeverijnse
-Date: Sat, 17 Oct 2026 11:58:58 +0000
-Message-ID: <575223.patch.bc3c03259b5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] cfait: init at 1.2.0
+Date: Sat, 17 Oct 2026 11:58:59 +0000
+Message-ID: <575223.patch.ae85145a02c5@nixpkgs.nixlore.dev>
 In-Reply-To: <575223@nixpkgs.nixlore.dev>
 References: <575223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575223/commits/bc3c03259b5a09615c37741e4bd10e0234d85ac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575223/commits/ae85145a02c5e1e9d7c2ed3a1deba4fd26d8902a
 X-GitHub-Login: JorySeverijnse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/cf/cfait/package.nix | 38 +++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/cf/cfait/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 514b833f5708..2d0c600d4794 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14247,6 +14247,12 @@
-     github = "jorsn";
-     githubId = 4646725;
-   };
-+  JorySeverijnse = {
-+    name = "Jory Severijnse";
-+    email = "jory@severijnse.eu";
-+    github = "JorySeverijnse";
-+    githubId = 117462355;
+diff --git a/pkgs/by-name/cf/cfait/package.nix b/pkgs/by-name/cf/cfait/package.nix
+new file mode 100644
+index 000000000000..c69ead69f1ed
+--- /dev/null
++++ b/pkgs/by-name/cf/cfait/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitea,
++  pkg-config,
++  openssl,
++  cacert,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++
++  pname = "cfait";
++  version = "1.2.0";
++
++  src = fetchFromGitea {
++    domain = "git.disroot.org";
++    owner = "trougnouf";
++    repo = "cfait";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-AB9bGo+C7ySM0EodoHLxpcxKPEK6ytFaiWgnXLi5FSg=";
 +  };
-   joscha = {
-     name = "Joscha Loos";
-     email = "j.loos@posteo.net";
++
++  cargoHash = "sha256-pSXujSOdK51LjT3MaVXR1V7FmrJs2o3O5y/mZmAXxag=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++
++  meta = {
++    description = "Fast, offline-first CalDAV and local task manager";
++    homepage = "https://git.disroot.org/trougnouf/cfait";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ JorySeverijnse ];
++    mainProgram = "cfait";
++  };
++})
