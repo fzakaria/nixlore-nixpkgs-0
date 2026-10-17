@@ -1,36 +1,47 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: remove nasirhm
-Date: Sat, 17 Oct 2026 03:05:45 +0000
-Message-ID: <575101.patch.d9f47564309b@nixpkgs.nixlore.dev>
-In-Reply-To: <575101@nixpkgs.nixlore.dev>
-References: <575101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 155.0.4283.45 -> 155.0.4283.62
+Date: Sat, 17 Oct 2026 03:08:25 +0000
+Message-ID: <575072.c6228867392@nixpkgs.nixlore.dev>
+In-Reply-To: <575072@nixpkgs.nixlore.dev>
+References: <575072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575101/commits/d9f47564309b6be8207967e30887c1827179fcb6
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575072#issuecomment-6228867392
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 7 -------
- 1 file changed, 7 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d1dfccca6e08..3e22725a8bcb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20596,13 +20596,6 @@
-     githubId = 474937;
-     name = "Chris Roberts";
-   };
--  nasirhm = {
--    email = "nasirhussainm14@gmail.com";
--    github = "nasirhm";
--    githubId = 35005234;
--    name = "Nasir Hussain";
--    keys = [ { fingerprint = "7A10 AB8E 0BEC 566B 090C  9BE3 D812 6E55 9CE7 C35D"; } ];
--  };
-   nat-418 = {
-     github = "nat-418";
-     githubId = 93013864;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575072`
+Commit: [`c2ea737f8604bf64620a5a7ee9d1e63a769d7d74`](https://github.com/NixOS/nixpkgs/commit/c2ea737f8604bf64620a5a7ee9d1e63a769d7d74) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2ea737f8604bf64620a5a7ee9d1e63a769d7d74..pull/575072/head))
+Merge: [`b426cb3d66057ecf95548f3835fc6605f885bde4`](https://github.com/NixOS/nixpkgs/commit/b426cb3d66057ecf95548f3835fc6605f885bde4)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/38997268116/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- msedgedriver
+- microsoft-edge
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- microsoft-edge
+- msedgedriver
