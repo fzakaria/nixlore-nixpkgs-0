@@ -1,15 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pretix: fixup django-oauth-toolkit dependency
-Date: Sat, 17 Oct 2026 12:13:39 +0000
-Message-ID: <575217.merged.1792239219@nixpkgs.nixlore.dev>
-In-Reply-To: <575217@nixpkgs.nixlore.dev>
-References: <575217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.phalcon: 5.22.1 -> 5.23.0
+Date: Sat, 17 Oct 2026 12:15:18 +0000
+Message-ID: <575128.c6233764146@nixpkgs.nixlore.dev>
+In-Reply-To: <575128@nixpkgs.nixlore.dev>
+References: <575128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575217
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575128#issuecomment-6233764146
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64c0a0375e86d1c93680ee388621354a9cc5e4c6.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 575128 --build-args='--max-jobs 1'`
+Commit: [`0c78c4a6cd3ba0228078848543c31bf689a4dc22`](https://github.com/NixOS/nixpkgs/commit/0c78c4a6cd3ba0228078848543c31bf689a4dc22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c78c4a6cd3ba0228078848543c31bf689a4dc22..pull/575128/head))
+Merge: [`a0e61d0be922963addda48ee462dd1a6fa700146`](https://github.com/NixOS/nixpkgs/commit/a0e61d0be922963addda48ee462dd1a6fa700146)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/39030594401/attempts/1
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- phpExtensions.phalcon (php84Extensions.phalcon)
+- php83Extensions.phalcon
+- php82Extensions.phalcon
