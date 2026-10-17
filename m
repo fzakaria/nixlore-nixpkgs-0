@@ -1,42 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apps2samsung: 2.8.2 -> 2.8.3, add darwin
-Date: Sat, 17 Oct 2026 21:49:07 +0000
-Message-ID: <575399.c6241747309@nixpkgs.nixlore.dev>
-In-Reply-To: <575399@nixpkgs.nixlore.dev>
-References: <575399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.posthog: 7.62.0 -> 7.71.0
+Date: Sat, 17 Oct 2026 21:50:37 +0000
+Message-ID: <575415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575399#issuecomment-6241747309
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575415
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/PostHog/posthog-python/compare/posthog-v7.62.0...posthog-v7.71.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+Changelog: https://github.com/PostHog/posthog-python/blob/posthog-v7.71.0/posthog/CHANGELOG.md
 
-Command: `nixpkgs-review pr 575399`
-Commit: [`46d56a693204c4f22531b39f767702bfa912c5bb`](https://github.com/NixOS/nixpkgs/commit/46d56a693204c4f22531b39f767702bfa912c5bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46d56a693204c4f22531b39f767702bfa912c5bb..pull/575399/head))
-Merge: [`9bd552ae16048758d60cd03a72993ef5502e8edd`](https://github.com/NixOS/nixpkgs/commit/9bd552ae16048758d60cd03a72993ef5502e8edd)
+## Things done
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/39072070524/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- apps2samsung
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- apps2samsung
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- apps2samsung
+GitHub: https://github.com/NixOS/nixpkgs/pull/575415
+base-commit: d16a7c869f3fb05a8b9766cd6be239392dbf83ba
