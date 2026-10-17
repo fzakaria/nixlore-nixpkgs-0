@@ -1,31 +1,15 @@
-From: "Nader Hajlaoui" <hajlaoui.nader@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crcpp: add naderhaj to maintainers
-Date: Sat, 17 Oct 2026 09:05:24 +0000
-Message-ID: <575191.patch.b84f3298bb02@nixpkgs.nixlore.dev>
-In-Reply-To: <575191@nixpkgs.nixlore.dev>
-References: <575191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.denon-rs232: 4.2.3 -> 4.3.1
+Date: Sat, 17 Oct 2026 09:06:39 +0000
+Message-ID: <575161.merged.1792227999@nixpkgs.nixlore.dev>
+In-Reply-To: <575161@nixpkgs.nixlore.dev>
+References: <575161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575191/commits/b84f3298bb02906d6b57573b6af25150ab0a36da
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575161
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crcpp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/cr/crcpp/package.nix b/pkgs/by-name/cr/crcpp/package.nix
-index 3c7aca994162..69c71d7eee27 100644
---- a/pkgs/by-name/cr/crcpp/package.nix
-+++ b/pkgs/by-name/cr/crcpp/package.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/d-bahr/CRCpp/releases/tag/release-${finalAttrs.version}";
-     description = "Easy to use and fast C++ CRC library";
-     platforms = lib.platforms.all;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ naderhaj ];
-     license = lib.licenses.bsd3;
-   };
- })
+Merged into master as 645c26154a86961c58e3309aa35eab9b7efd79d1.
