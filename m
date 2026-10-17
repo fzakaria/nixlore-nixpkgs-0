@@ -1,15 +1,25 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: add normaliseNixPaths override
-Date: Sat, 17 Oct 2026 14:16:06 +0000
-Message-ID: <575237.r5558184152@nixpkgs.nixlore.dev>
-In-Reply-To: <575237@nixpkgs.nixlore.dev>
-References: <575237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: replace timezone hack with even worse timezone hack
+Date: Sat, 17 Oct 2026 14:16:12 +0000
+Message-ID: <575187.rc4302989424@nixpkgs.nixlore.dev>
+In-Reply-To: <575187.patch.90a5ab5b86e3@nixpkgs.nixlore.dev>
+References: <575187@nixpkgs.nixlore.dev> <575187.patch.90a5ab5b86e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575237#pullrequestreview-5558184152
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575187#discussion_r4302989424
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure we should include this. This introduces dead code, which is hard to maintain and can very easily break in the future. Enabling it by default would also be an opinionated choice, and I don't see any real benefit in doing so other than personal preference. Users who wish to use this patch can very easily use an overlay and `btop.overrideAttrs (oldAttrs: { patches = oldAttrs.patches ++ [ ... ]; })`.
+> diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
+> @@ -135,6 +130,10 @@ let
+>          '';
+>  
+>          extraBwrapArgs = [
+> +          # pressure-vessel expects to find the timezone info under /usr,
+> +          # and falls back to weird behaviors otherwise
+
+Maybe add a reference to what you found and shared in chat?
+
+ - https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/be8ef5fae5ce14e13c18b255a793a2be8ab03ee5/pressure-vessel/runtime.c#L4183-4245
