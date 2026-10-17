@@ -1,31 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylint: 4.0.7 -> 4.1.3
-Date: Sat, 17 Oct 2026 01:18:45 +0000
-Message-ID: <575066.patch.835760b14d4c@nixpkgs.nixlore.dev>
-In-Reply-To: <575066@nixpkgs.nixlore.dev>
-References: <575066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pre-commit: 4.6.2 -> 4.7.0
+Date: Sat, 17 Oct 2026 01:18:52 +0000
+Message-ID: <575067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575066/commits/835760b14d4cd3a3427b06d0751e87ccdac85cb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575067
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylint/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Supersedes #574505 with additional fixes for darwin sandbox and minor code cleanup.
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index c37b95a46cda..a1e0049a05de 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pylint";
--  version = "4.0.7";
-+  version = "4.1.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575067
+base-commit: 0f5e0aee515fb9bf968c5b7471dcf215fb031552
