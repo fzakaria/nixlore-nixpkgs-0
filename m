@@ -1,31 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/49] python3Packages.nixl: remove redundant structuredAttrs
-Date: Sat, 17 Oct 2026 12:31:35 +0000
-Message-ID: <575230.patch.2d0716560bed@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/49] python3Packages.nvidia-resiliency-ext: remove redundant structuredAttrs
+Date: Sat, 17 Oct 2026 12:31:36 +0000
+Message-ID: <575230.patch.1bcacf99fc82@nixpkgs.nixlore.dev>
 In-Reply-To: <575230@nixpkgs.nixlore.dev>
 References: <575230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575230/commits/2d0716560bedf94baa3491066447fd93e67e18bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575230/commits/1bcacf99fc824a696f9ce8a410c3dd378f32333d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nixl/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ .../development/python-modules/nvidia-resiliency-ext/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/nixl/default.nix b/pkgs/development/python-modules/nixl/default.nix
-index 0fcf38c6ec4c..cd8c42a15f89 100644
---- a/pkgs/development/python-modules/nixl/default.nix
-+++ b/pkgs/development/python-modules/nixl/default.nix
-@@ -27,8 +27,6 @@ buildPythonPackage.override { inherit (nixl) stdenv; } (finalAttrs: {
-     pname
-     version
-     src
--    __structuredAttrs
--    strictDeps
-     nativeBuildInputs
-     dontUseCmakeConfigure
-     buildInputs
+diff --git a/pkgs/development/python-modules/nvidia-resiliency-ext/default.nix b/pkgs/development/python-modules/nvidia-resiliency-ext/default.nix
+index 7b2306b939a8..07c6be40c727 100644
+--- a/pkgs/development/python-modules/nvidia-resiliency-ext/default.nix
++++ b/pkgs/development/python-modules/nvidia-resiliency-ext/default.nix
+@@ -48,7 +48,6 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+   pname = "nvidia-resiliency-ext";
+   version = "0.7.0";
+   pyproject = true;
+-  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
