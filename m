@@ -1,27 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libloot: 0.25.5 -> 0.29.6; limo: unbreak with newer libloot
-Date: Sat, 17 Oct 2026 22:12:20 +0000
-Message-ID: <575387.rc4304723763@nixpkgs.nixlore.dev>
-In-Reply-To: <575387.rc4304644214@nixpkgs.nixlore.dev>
-References: <575387@nixpkgs.nixlore.dev> <575387.rc4304644214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] _3proxy: run test suite
+Date: Sat, 17 Oct 2026 22:12:25 +0000
+Message-ID: <575420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575387#discussion_r4304723763
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575420
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libloot/package.nix b/pkgs/by-name/li/libloot/package.nix
-> @@ -63,142 +52,46 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    ];
->  
-> +  preConfigure = ''
-> +    cd cpp
-> +  '';
-> +
->    postConfigure = lib.optionalString finalAttrs.finalPackage.doCheck ''
->      cp -r --no-preserve=all ${finalAttrs.passthru.testing-plugins} ../testing-plugins
+Bot-based backport to `release-26.05`, triggered by a label in #574891.
 
-Actually, I just spotted that `testing-plugins` is only used when `doCheck=true`. So having it in passthru does make sense, as `doCheck=false` users shouldn't need it in their build closure. My mistake!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575420
+base-commit: 6d6ec8c93f0b81724788a3798bf873b66ce6b311
