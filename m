@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luarocks-packages-updater: reject invalid output and report failed updates
-Date: Sat, 17 Oct 2026 17:09:17 +0000
-Message-ID: <574856.c6237288447@nixpkgs.nixlore.dev>
-In-Reply-To: <574856@nixpkgs.nixlore.dev>
-References: <574856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lixPackageSets.git.lix: 2.96.0-pre-20260408_bc9fb560ac2d -> 2.97.0-pre-20261014_3c5f629014e9
+Date: Sat, 17 Oct 2026 17:17:21 +0000
+Message-ID: <574633.closed.1792257441@nixpkgs.nixlore.dev>
+In-Reply-To: <574633@nixpkgs.nixlore.dev>
+References: <574633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574856#issuecomment-6237288447
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574633
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so this will fail batch updates when one update fails while previously updater would just go on ? might make things harder for occasional contributors.
+Closed without merging.
