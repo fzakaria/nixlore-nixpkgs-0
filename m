@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genymotion: 3.8.0 -> 3.11.0; add update script; add ulysseszhan to maintainers
-Date: Fri, 16 Oct 2026 15:52:08 +0000
-Message-ID: <566080.c6219277265@nixpkgs.nixlore.dev>
-In-Reply-To: <566080@nixpkgs.nixlore.dev>
-References: <566080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: enable websocket support
+Date: Sat, 17 Oct 2026 08:16:18 +0000
+Message-ID: <566474.c6231629673@nixpkgs.nixlore.dev>
+In-Reply-To: <566474@nixpkgs.nixlore.dev>
+References: <566474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566080#issuecomment-6219277265
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566474#issuecomment-6231629673
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #574888
+Overrides removed.
+
+We could consider enabling it by default for `curlMinimal` too, since it doesn't drag in any additional deps.
