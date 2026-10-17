@@ -1,27 +1,27 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/82] swift: 6.3.3 -> 6.4.0
-Date: Sat, 17 Oct 2026 19:01:04 +0000
-Message-ID: <574002.rc4304050582@nixpkgs.nixlore.dev>
-In-Reply-To: <574002.patch.4b711fbb9f57@nixpkgs.nixlore.dev>
-References: <574002@nixpkgs.nixlore.dev> <574002.patch.4b711fbb9f57@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2026 19:02:19 +0000
+Message-ID: <574002.rc4304055883@nixpkgs.nixlore.dev>
+In-Reply-To: <574002.patch.b38407baee18@nixpkgs.nixlore.dev>
+References: <574002@nixpkgs.nixlore.dev> <574002.patch.b38407baee18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002#discussion_r4304050582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002#discussion_r4304055883
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/by-name/in/indexstore-db/package.nix b/pkgs/development/compilers/swift/by-name/in/indexstore-db/package.nix
-> @@ -0,0 +1,101 @@
+> diff --git a/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/package.nix b/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/package.nix
+> @@ -30,55 +48,54 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +      patchelf "''${!outputLib}/lib/libIndexStoreDB.so" \
-> +        --add-rpath ${lib.escapeShellArg (lib.makeLibraryPath [ swift-lmdb ])}
-> +    '';
-> +
-> +  __structuredAttrs = true;
-> +
-> +  meta = {
-> +    homepage = "https://github.com/swiftlang/swift-tools-protocols";
+> +    # Make the build complain loudly when a dependency is not available.
+> +    ''
+> +      substituteInPlace CMakeLists.txt \
+> +        --replace-fail QUIET REQUIRED \
+> 
+> -    # Upstream doesn’t provide `Package.resolved`.
+> -    postPatch = ''
+> -      ln -s ${./Package.resolved} Package.resolved
 
-Wrong url and description
+Remove the file too?
