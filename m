@@ -1,47 +1,64 @@
-From: "Robert Scott" <robert.scott@digital.cabinet-office.gov.uk>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.tables: add patch for c-blosc2 3.x compatibility
-Date: Sat, 17 Oct 2026 10:58:03 +0000
-Message-ID: <575212.patch.9caf94f2ca1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] c-blosc2: 2.23.1 -> 3.3.5
+Date: Sat, 17 Oct 2026 10:58:04 +0000
+Message-ID: <575212.patch.66638a768717@nixpkgs.nixlore.dev>
 In-Reply-To: <575212@nixpkgs.nixlore.dev>
 References: <575212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575212/commits/9caf94f2ca1e670b19ae34b9048d727da47718fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575212/commits/66638a768717aba938501fffdc749a0ce2481d54
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tables/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/c-/c-blosc2/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
-index 41e0a2067c98..51f0492159dc 100644
---- a/pkgs/development/python-modules/tables/default.nix
-+++ b/pkgs/development/python-modules/tables/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   buildPythonPackage,
-   stdenv,
+diff --git a/pkgs/by-name/c-/c-blosc2/package.nix b/pkgs/by-name/c-/c-blosc2/package.nix
+index 70671f1509ac..7bb2bc19017e 100644
+--- a/pkgs/by-name/c-/c-blosc2/package.nix
++++ b/pkgs/by-name/c-/c-blosc2/package.nix
+@@ -8,19 +8,20 @@
+   static ? stdenv.hostPlatform.isStatic,
  
-@@ -43,6 +44,16 @@ buildPythonPackage (finalAttrs: {
-     fetchSubmodules = true;
+   lz4,
++  zfp,
+   zlib-ng,
+   zstd,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "c-blosc2";
+-  version = "2.23.1";
++  version = "3.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Blosc";
+     repo = "c-blosc2";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-iyEB1Hnvo42tMHyB4pDfXru5doFwNiFuxq21Tr3zLIg=";
++    sha256 = "sha256-X/LR88pHbCk0TPu0oGPsg9phXmwnHlXCxdxd+Wa69UY=";
    };
  
-+  patches = [
-+    # included in next release
-+    (fetchpatch {
-+      name = "c-blosc2-3.x-compat.patch";
-+      url = "https://github.com/PyTables/PyTables/commit/5270dc217aae8bfe30d27da1fd1ed635df00f1a9.patch";
-+      includes = [ "hdf5-blosc2/src/blosc2_filter.c" ];
-+      hash = "sha256-TgUWNuTHZucI2skqPZY/JMumT4m3fePWyGP7oLn2ukI=";
-+    })
-+  ];
-+
-   build-system = [
-     cython
-     setuptools
+   # https://github.com/NixOS/nixpkgs/issues/144170
+@@ -35,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   propagatedBuildInputs = [
+     lz4
++    zfp
+     zlib-ng
+     zstd
+   ];
+@@ -43,9 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DBUILD_STATIC=${if static then "ON" else "OFF"}"
+     "-DBUILD_SHARED=${if static then "OFF" else "ON"}"
+ 
+-    "-DPREFER_EXTERNAL_LZ4=ON"
+-    "-DPREFER_EXTERNAL_ZLIB=ON"
+-    "-DPREFER_EXTERNAL_ZSTD=ON"
++    "-DBLOSC_DEPENDENCY_MODE=EXTERNAL"
+ 
+     "-DBUILD_EXAMPLES=OFF"
+     "-DBUILD_BENCHMARKS=OFF"
