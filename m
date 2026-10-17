@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] python3Packages.python-roborock: use syrupy_5
-Date: Sat, 17 Oct 2026 03:58:42 +0000
-Message-ID: <575117.patch.eb79fd24b42a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] python3Packages.nettigo-air-monitor: use syrupy_5
+Date: Sat, 17 Oct 2026 03:58:43 +0000
+Message-ID: <575117.patch.498e07400403@nixpkgs.nixlore.dev>
 In-Reply-To: <575117@nixpkgs.nixlore.dev>
 References: <575117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575117/commits/eb79fd24b42a16e723d8b8ab91ebe767ff4c8ec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575117/commits/498e07400403f6c91cc558a35fbca4a6c969447d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
+ .../python-modules/nettigo-air-monitor/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index 6a5494cb1eee..09366a80acaf 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -21,7 +21,7 @@
-   pyyaml,
-   vacuum-map-parser-roborock,
-   click-shell,
+diff --git a/pkgs/development/python-modules/nettigo-air-monitor/default.nix b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
+index 9bced1712e71..c7bcd74e6030 100644
+--- a/pkgs/development/python-modules/nettigo-air-monitor/default.nix
++++ b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
+@@ -12,7 +12,7 @@
+   pytest-error-for-skips,
+   pytestCheckHook,
+   setuptools,
 -  syrupy,
 +  syrupy_5,
-   writableTmpDirAsHomeHook,
-   zmqtt,
+   tenacity,
  }:
-@@ -69,7 +69,7 @@ buildPythonPackage (finalAttrs: {
-     freezegun
+ 
+@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
      pytest-asyncio
+     pytest-error-for-skips
      pytestCheckHook
 -    syrupy
 +    syrupy_5
-     writableTmpDirAsHomeHook
-     zmqtt
-   ]
+   ];
+ 
+   disabledTests = [
