@@ -1,52 +1,44 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.virtualbox: enable module signing during install
-Date: Sat, 17 Oct 2026 20:25:00 +0000
-Message-ID: <575381.patch.7bd4fa646a08@nixpkgs.nixlore.dev>
-In-Reply-To: <575381@nixpkgs.nixlore.dev>
-References: <575381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.clevercloud_clevercloud: 2.3.0 -> 3.0.0
+Date: Sat, 17 Oct 2026 20:26:46 +0000
+Message-ID: <575308.c6240505043@nixpkgs.nixlore.dev>
+In-Reply-To: <575308@nixpkgs.nixlore.dev>
+References: <575308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575381/commits/7bd4fa646a083b3ef3091f9ca361ef826e9081cc
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575308#issuecomment-6240505043
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bundled Makefile-footer.gmk passes
-"CONFIG_MODULE_SIG= CONFIG_MODULE_SIG_ALL=" to the kernel's modules_install, so
-the modules were installed unsigned and without the per-module certificate that
-the kmod aggregator expects next to every external module since PR #571181.
+## :white_check_mark: `nixpkgs-review` result
 
-Set VBOX_ALLOW_MODULE_SIGNING=1 and propagate kernelModuleMakeFlags (which
-routes the signing rule to the deterministic kmodigest), so modinst
-signs the modules and emits vboxdrv.ko.cer and friends alongside them.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
 
-Assisted-by: Kilo Code (GLM-5.3-Flash)
+Command: `nixpkgs-review pr 575308`
+Commit: [`d4055af4962c86288cdb08e10e7bc681f64bf4f9`](https://github.com/NixOS/nixpkgs/commit/d4055af4962c86288cdb08e10e7bc681f64bf4f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4055af4962c86288cdb08e10e7bc681f64bf4f9..pull/575308/head))
+Merge: [`3a10c24d0bf6c65bd3de12332fbab67caae4b607`](https://github.com/NixOS/nixpkgs/commit/3a10c24d0bf6c65bd3de12332fbab67caae4b607)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/39066379492/attempts/1
+
 ---
- pkgs/os-specific/linux/virtualbox/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/os-specific/linux/virtualbox/default.nix b/pkgs/os-specific/linux/virtualbox/default.nix
-index 2c30499c23f9..97497d7ba1c0 100644
---- a/pkgs/os-specific/linux/virtualbox/default.nix
-+++ b/pkgs/os-specific/linux/virtualbox/default.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   virtualbox,
-   kernel,
-+  kernelModuleMakeFlags,
- }:
- 
- stdenv.mkDerivation {
-@@ -18,7 +19,10 @@ stdenv.mkDerivation {
- 
-   env.KERN_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
- 
--  makeFlags = [ "INSTALL_MOD_PATH=$(out)" ];
-+  makeFlags = kernelModuleMakeFlags ++ [
-+    "INSTALL_MOD_PATH=$(out)"
-+    "VBOX_ALLOW_MODULE_SIGNING=1"
-+  ];
-   installTargets = [ "install" ];
- 
-   enableParallelBuilding = true;
+  :white_check_mark: 1 package built:
+
+- terraform-providers.clevercloud_clevercloud
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.clevercloud_clevercloud
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.clevercloud_clevercloud
