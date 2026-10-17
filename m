@@ -1,54 +1,95 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "tristanlirette" <tristanlirette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualbox: fix crash when opening GTK file chooser
-Date: Sat, 17 Oct 2026 23:20:12 +0000
-Message-ID: <575432.patch.dd897fe27de3@nixpkgs.nixlore.dev>
-In-Reply-To: <575432@nixpkgs.nixlore.dev>
-References: <575432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Lucaschess init at 6.2.0
+Date: Sat, 17 Oct 2026 23:21:01 +0000
+Message-ID: <575433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575432/commits/dd897fe27de3e14fd565e047040907d0592d7fff
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575433
+X-GitHub-Login: tristanlirette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/virtualbox/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Adds [Lucas Chess](https://lucaschess.pythonanywhere.com), a chess GUI for training, playing against UCI engines and running engine tournaments.
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index 90c46104925e..7ee636bc89ce 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -43,6 +43,7 @@
-   xz,
-   yasm,
-   glslang,
-+  wrapGAppsHook3,
-   nixosTests,
-   # If open-watcom-bin is not passed, VirtualBox will fall back to use
-   # the shipped alternative sources (assembly).
-@@ -133,10 +134,14 @@ stdenv.mkDerivation (finalAttrs: {
-     yasm
-     glslang
-   ]
--  ++ optional (!headless) wrapQtAppsHook;
-+  ++ optionals (!headless) [
-+    wrapQtAppsHook
-+    wrapGAppsHook3
-+  ];
- 
-   # Wrap manually because we wrap just a small number of executables.
-   dontWrapQtApps = true;
-+  dontWrapGApps = true;
- 
-   buildInputs = [
-     acpica-tools
-@@ -385,6 +390,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   preFixup =
-     optionalString (!headless) ''
-+      qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-       wrapQtApp $out/bin/VirtualBox
-     ''
-     # If hardening is disabled, wrap the VirtualBoxVM binary instead of patching
+## Engines
+
+An engine is included if it is:
+- in nixpkgs already: used as a dependency;
+- written by the Lucas Chess author: built from upstream's sources in this package.
+
+| Engine | Source |
+|---|---|
+| Stockfish | nixpkgs `stockfish` |
+| Maia 1100–1900, 2200 | nixpkgs `lc0`, with the Maia weights from the source tree |
+| Irina, Eguzki, Eguzkilore | Built from upstream's sources |
+
+The Maia weights are GPL-3. `maia-1100`…`1900` are the files from [CSSLab/maia-chess](https://github.com/CSSLab/maia-chess), and `maia-2200` is from [CallOn84/LeelaNets](https://github.com/CallOn84/LeelaNets).
+
+Not included:
+- 58 engines with source available but not in nixpkgs. Each can be added once it's packaged.
+- 8 binary-only engines: Andscacs, Clarabit, Critter, Gaviota, Gödel, Jabba, Komodo, Zappa.
+- lc0 as an engine of its own: no LCZero network has a stated license.
+
+## Source
+
+- `postFetch` removes upstream's prebuilt binaries: the engines, e-board drivers, the FasterCode extension and the Windows build. Several are unfree. This takes the source from 1.1 GB to 257 MB.
+- `x86_64-linux` only: the bundled C core uses x86 `cpuid`.
+
+## Patches
+
+Upstreamable, in [lukasmonk/lucaschessR6#91](https://github.com/lukasmonk/lucaschessR6/pull/91):
+- `configurable-data-dir.patch`: user data, logs and caches go to `$LUCASCHESS_HOME` instead of the program folder. The wrapper defaults it to `$XDG_DATA_HOME/lucaschess`.
+- `absolute-file-arguments.patch`: relative file arguments work. Lucas Chess changes into its own folder at startup.
+
+Nix-specific:
+- `remove-unpackaged-engines.patch`: registers only the included engines.
+  - Hides the features that need Rodent II: the Rodent personalities menu, the "Indexes - RodentII" kibitzer and the Rodent book.
+  - Keeps saved Grid ELO progress against engines that aren't installed.
+  - Albums that use Fruit, Critter or Komodo fall back to the tutor engine, Stockfish by default. This is upstream behaviour.
+- `postPatch`: makes files copied out of the store writable, and disables the self-updater.
+
+The launcher runs a `python3.withPackages` interpreter. Helper processes (kibitzers, tournaments, …) re-run `sys.executable`, and a `PYTHONPATH` would leak into the engines.
+
+## Testing
+
+- `nix-build -A lucaschess.tests`: launcher, UCI handshake of each engine, FasterCode, engine registry.
+- In the GUI: start-up, a game against Irina, analysis with Stockfish, Maia at two levels, a kibitzer, a short engine tournament.
+
+Written with Claude Opus 5.5.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575433
+base-commit: 50e858825dda8c0293d9dcae4af90456da5c26f2
