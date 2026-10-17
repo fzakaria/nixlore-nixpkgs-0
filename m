@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "biskasarchaniotakis" <biskasarchaniotakis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rns-proxy: 0.1.0 -> 0.2.0
-Date: Sat, 17 Oct 2026 19:32:43 +0000
-Message-ID: <575203.r5559683470@nixpkgs.nixlore.dev>
-In-Reply-To: <575203@nixpkgs.nixlore.dev>
-References: <575203@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_zed-editor_1.23.2_=E2=86=92_1.24.2?=
+Date: Sat, 17 Oct 2026 19:38:48 +0000
+Message-ID: <575343.c6239749695@nixpkgs.nixlore.dev>
+In-Reply-To: <575343@nixpkgs.nixlore.dev>
+References: <575343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575203#pullrequestreview-5559683470
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575343#issuecomment-6239749695
+X-GitHub-Login: biskasarchaniotakis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+yay
