@@ -1,49 +1,34 @@
-From: "brw" <brw@users.noreply.github.com>
+From: "Bas van den Wollenberg" <hi@bas.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vivaldi: replace absolute path in desktop file Exec line
-Date: Sat, 17 Oct 2026 15:17:18 +0000
-Message-ID: <575301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vivaldi: replace absolute path in desktop file Exec line
+Date: Sat, 17 Oct 2026 15:17:19 +0000
+Message-ID: <575301.patch.1b2f36e01c76@nixpkgs.nixlore.dev>
+In-Reply-To: <575301@nixpkgs.nixlore.dev>
+References: <575301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575301/commits/1b2f36e01c76f324c7d708a2894d9af0a8ef1687
 X-GitHub-Login: brw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modified as per #308324
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Modified as per https://github.com/NixOS/nixpkgs/issues/308324
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575301
-base-commit: 17093b87ad96377eb9ce426bb22acf1dacddc127
+ pkgs/by-name/vi/vivaldi/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
+index efd018a5fe79..fb59a5ebfc3f 100644
+--- a/pkgs/by-name/vi/vivaldi/package.nix
++++ b/pkgs/by-name/vi/vivaldi/package.nix
+@@ -193,9 +193,7 @@ stdenv.mkDerivation rec {
+     mkdir -p "$out/share"
+     cp -r usr/share/{applications,xfce4} "$out"/share
+     substituteInPlace "$out"/share/applications/*.desktop \
+-      --replace-fail /usr/bin/vivaldi "$out"/bin/vivaldi
+-    substituteInPlace "$out"/share/applications/*.desktop \
+-      --replace-fail vivaldi-stable vivaldi
++      --replace-fail /usr/bin/vivaldi-stable vivaldi
+     local d
+     for d in 16 24 32 48 64 128 256; do
+       mkdir -p "$out"/share/icons/hicolor/''${d}x''${d}/apps
