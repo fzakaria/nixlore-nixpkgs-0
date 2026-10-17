@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.tankerkoenig-card: 1.9.2 -> 1.9.3
-Date: Sat, 17 Oct 2026 01:34:50 +0000
-Message-ID: <574659.merged.1792200890@nixpkgs.nixlore.dev>
-In-Reply-To: <574659@nixpkgs.nixlore.dev>
-References: <574659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.162.1 -> 0.163.0
+Date: Sat, 17 Oct 2026 01:43:55 +0000
+Message-ID: <574657.r5555411911@nixpkgs.nixlore.dev>
+In-Reply-To: <574657@nixpkgs.nixlore.dev>
+References: <574657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574659
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574657#pullrequestreview-5555411911
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1e713aa4fe3288f39243b5f08731f74a2d64c2e.
+Approved.
+
+Reviewed-by: delafthi <delafthi@users.noreply.github.com>
