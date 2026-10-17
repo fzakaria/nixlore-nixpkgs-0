@@ -1,53 +1,42 @@
-From: "emz" <307707176+emzbtw@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] glance: 0.8.5 -> 0.8.6
-Date: Sat, 17 Oct 2026 14:33:11 +0000
-Message-ID: <575285.patch.51f9604db3b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] glance: 0.8.6 -> 0.8.7
+Date: Sat, 17 Oct 2026 14:33:12 +0000
+Message-ID: <575285.patch.90dd8eab3c27@nixpkgs.nixlore.dev>
 In-Reply-To: <575285@nixpkgs.nixlore.dev>
 References: <575285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575285/commits/51f9604db3b9baba5313048ece85d2e18b997ccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575285/commits/90dd8eab3c2736e4599286ba4de230c108b4259a
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ad7715ec8e735d91678dacfdcce7aa4110d62fe4)
+Changelog: https://github.com/glanceapp/glance/releases/tag/v0.8.7
+Diff: https://github.com/glanceapp/glance/compare/v0.8.6...v0.8.7
+
+(cherry picked from commit 0b99a5b1a5c625e00f6a71d5d9078b2dc436201e)
 ---
- pkgs/by-name/gl/glance/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/gl/glance/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/gl/glance/package.nix b/pkgs/by-name/gl/glance/package.nix
-index b23a40960bf5..1ec486b75fcf 100644
+index 1ec486b75fcf..0fc564598d72 100644
 --- a/pkgs/by-name/gl/glance/package.nix
 +++ b/pkgs/by-name/gl/glance/package.nix
-@@ -1,24 +1,24 @@
- {
-   lib,
--  buildGoModule,
-+  buildGo127Module,
-   fetchFromGitHub,
-   versionCheckHook,
-   nix-update-script,
-   nixosTests,
- }:
+@@ -9,13 +9,13 @@
  
--buildGoModule (finalAttrs: {
-+buildGo127Module (finalAttrs: {
+ buildGo127Module (finalAttrs: {
    pname = "glance";
--  version = "0.8.5";
-+  version = "0.8.6";
+-  version = "0.8.6";
++  version = "0.8.7";
  
    src = fetchFromGitHub {
      owner = "glanceapp";
      repo = "glance";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-2WFX1Gca7ign9i1zOQ9lRdtOSGq9QG33vIA5QTnq9E8=";
-+    hash = "sha256-qwDinEolS5YdWOmMjrDyEPM1yjXKg1ixeTgeFB6Bgsc=";
+-    hash = "sha256-qwDinEolS5YdWOmMjrDyEPM1yjXKg1ixeTgeFB6Bgsc=";
++    hash = "sha256-M6HTqZOx0wH34r6NHC/j1u3XaVnAVAui4Zz/If8AuOI=";
    };
  
--  vendorHash = "sha256-a92V/duqvrWEb8QSJLA5rHYYZCcJ4fBC962SEr4FJDA=";
-+  vendorHash = "sha256-LDrwxkWKNPWUiJOG3NAOquWstdYX88KiOe2LO42WliA=";
- 
-   ldflags = [
-     "-s"
+   vendorHash = "sha256-LDrwxkWKNPWUiJOG3NAOquWstdYX88KiOe2LO42WliA=";
