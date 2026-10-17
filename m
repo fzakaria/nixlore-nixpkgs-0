@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshadinglanguage: 1.15.5.0 -> 1.15.6.0
-Date: Fri, 16 Oct 2026 12:51:31 +0000
-Message-ID: <548682.merged.1792155091@nixpkgs.nixlore.dev>
-In-Reply-To: <548682@nixpkgs.nixlore.dev>
-References: <548682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pygments-style-github: migrate to pyproject
+Date: Sat, 17 Oct 2026 23:59:02 +0000
+Message-ID: <548576.merged.1792281542@nixpkgs.nixlore.dev>
+In-Reply-To: <548576@nixpkgs.nixlore.dev>
+References: <548576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548682
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548576
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d4381a278b736d8e8ee8a77ea507dbab016f310.
+Merged into master as 133bb437becd37cb7ace282fa8458948e9faa688.
