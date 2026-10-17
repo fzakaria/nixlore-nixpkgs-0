@@ -1,31 +1,49 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/49] raysession: remove redundant strictDeps
-Date: Sat, 17 Oct 2026 12:32:05 +0000
-Message-ID: <575230.patch.24adee8c3069@nixpkgs.nixlore.dev>
-In-Reply-To: <575230@nixpkgs.nixlore.dev>
-References: <575230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dawarich: 1.15.3 -> 1.16.0
+Date: Sat, 17 Oct 2026 12:32:43 +0000
+Message-ID: <575231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575230/commits/24adee8c3069634e21b3eaab1957b9d7235a53bc
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575231
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raysession/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+https://github.com/Freika/dawarich/releases/tag/1.16.0
 
-diff --git a/pkgs/by-name/ra/raysession/package.nix b/pkgs/by-name/ra/raysession/package.nix
-index 69a3400aaa84..8eaa251cef54 100644
---- a/pkgs/by-name/ra/raysession/package.nix
-+++ b/pkgs/by-name/ra/raysession/package.nix
-@@ -63,8 +63,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "RCC=${qt6.qtbase}/libexec/rcc"
-   ];
- 
--  strictDeps = true;
--
-   postFixup = ''
-     wrapPythonProgramsIn "$out/share/raysession/src" "$out ''${pythonPath[*]}"
-     for file in $out/bin/*; do
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575231
+base-commit: 0eedef77d27ba0a8f3b44508c7353673302656e3
