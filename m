@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gocardless-pro: 3.3.0 -> 3.28.0
-Date: Tue, 06 Oct 2026 23:03:39 +0000
-Message-ID: <522096.c6027042275@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2026 22:48:27 +0000
+Message-ID: <522096.c6242562648@nixpkgs.nixlore.dev>
 In-Reply-To: <522096@nixpkgs.nixlore.dev>
 References: <522096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522096#issuecomment-6027042275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522096#issuecomment-6242562648
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python3Packages.gocardless-pro is: Client library for the G
 
 meta.homepage for python3Packages.gocardless-pro is: https://github.com/gocardless/gocardless-pro-python
 
-meta.changelog for python3Packages.gocardless-pro is: https://github.com/gocardless/gocardless-pro-python/blob/v3.20.1/CHANGELOG.md
+meta.changelog for python3Packages.gocardless-pro is: https://github.com/gocardless/gocardless-pro-python/blob/v3.21.0/CHANGELOG.md
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for python3Packages.gocardless-pro is: https://github.com/gocardl
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.20.1 with grep in /nix/store/6g7k142l8p71vc8zf34dabj9j9r7i3s3-python3.14-gocardless-pro-3.20.1
-- found 3.20.1 in filename of file in /nix/store/6g7k142l8p71vc8zf34dabj9j9r7i3s3-python3.14-gocardless-pro-3.20.1
+- found 3.21.0 with grep in /nix/store/isb4bl78ysx56f4v0lh99iqzkfmgdg7k-python3.14-gocardless-pro-3.21.0
+- found 3.21.0 in filename of file in /nix/store/isb4bl78ysx56f4v0lh99iqzkfmgdg7k-python3.14-gocardless-pro-3.21.0
 
 ---
 
@@ -54,7 +54,7 @@ python314Packages.gocardless-pro
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/6g7k142l8p71vc8zf34dabj9j9r7i3s3-python3.14-gocardless-pro-3.20.1 \
+nix-store -r /nix/store/isb4bl78ysx56f4v0lh99iqzkfmgdg7k-python3.14-gocardless-pro-3.21.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -66,16 +66,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.gocardless-pro https://github.com/r-ryantm/nixpkgs/archive/bbda450db3fb869fe867fec3c6922f4e31f38d75.tar.gz
+nix-build -A python3Packages.gocardless-pro https://github.com/r-ryantm/nixpkgs/archive/4b54b5ed8736e4ac8b4daae7fe0c55383444b686.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/bbda450db3fb869fe867fec3c6922f4e31f38d75#python3Packages.gocardless-pro
+nix build github:r-ryantm/nixpkgs/4b54b5ed8736e4ac8b4daae7fe0c55383444b686#python3Packages.gocardless-pro
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/6g7k142l8p71vc8zf34dabj9j9r7i3s3-python3.14-gocardless-pro-3.20.1
-ls -la /nix/store/6g7k142l8p71vc8zf34dabj9j9r7i3s3-python3.14-gocardless-pro-3.20.1/bin
+ls -la /nix/store/isb4bl78ysx56f4v0lh99iqzkfmgdg7k-python3.14-gocardless-pro-3.21.0
+ls -la /nix/store/isb4bl78ysx56f4v0lh99iqzkfmgdg7k-python3.14-gocardless-pro-3.21.0/bin
 ```
 ---
 
@@ -93,7 +93,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `bbda450db3fb869fe867fec3c6922f4e31f38d75`
+Commit: `4b54b5ed8736e4ac8b4daae7fe0c55383444b686`
 
 ---
 ### `x86_64-linux`
