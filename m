@@ -1,72 +1,56 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixel: 4.1.0 -> 5.1.1
-Date: Sat, 17 Oct 2026 20:37:58 +0000
-Message-ID: <575389.patch.1cc1f966e988@nixpkgs.nixlore.dev>
-In-Reply-To: <575389@nixpkgs.nixlore.dev>
-References: <575389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.coolbear.systemd-unit-file: 1.0.6 -> 1.0.8
+Date: Sat, 17 Oct 2026 20:38:15 +0000
+Message-ID: <575390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575389/commits/1cc1f966e988dcd320ef26c2a04b2c82d8be451f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575390
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5, Claude Sonnet 5.5)
----
- pkgs/by-name/ni/nixel/package.nix | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+Changelog: https://github.com/bearmini/vscode-systemd-unit-file/blob/master/CHANGELOG.md
 
-diff --git a/pkgs/by-name/ni/nixel/package.nix b/pkgs/by-name/ni/nixel/package.nix
-index c544f0aab132..3463ee2d8e3e 100644
---- a/pkgs/by-name/ni/nixel/package.nix
-+++ b/pkgs/by-name/ni/nixel/package.nix
-@@ -8,31 +8,39 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nixel";
--  version = "4.1.0";
-+  version = "5.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "kamadorueda";
-     repo = "nixel";
-     rev = finalAttrs.version;
--    sha256 = "sha256-dQ3wzBTjteqk9rju+FMAO+ydimnGu24Y2DEDLX/P+1A=";
-+    hash = "sha256-wIXZd8iujLqbgbV+abWmIfjDgQ8i6nyE5jTAs3OczXM=";
-   };
- 
--  cargoHash = "sha256-X/O1Lg1llyRz+d5MC1xO4qKU1+mDIlZhgj6qQ9kLH4k=";
-+  cargoHash = "sha256-y0xqMLvtYmmEArpCF1JN5RSaIV/udNKf1xSBM4XyV8M=";
-+
-+  nativeBuildInputs = [ rustPlatform.bindgenHook ];
-+
-+  # bindgen 0.63 (locked in Cargo.lock) does not emit functions declared
-+  # inside `extern "C" {}` blocks in C++ mode, so `ffi::parse` is missing.
-+  # The definition in src/utils.cc keeps `extern "C"`, so linking is unchanged.
-+  postPatch = ''
-+    substituteInPlace src/types.hh \
-+      --replace-fail 'extern "C" {' "" \
-+      --replace-fail 'size_t len);
-+    }' 'size_t len);'
-+  '';
- 
--  # Package requires a non reproducible submodule
--  # https://github.com/kamadorueda/nixel/blob/2873bd84bf4fc540d0ae8af062e109cc9ad40454/.gitmodules#L7
--  doCheck = false;
--  #
-   # Let's test it runs
-   passthru.tests = {
-     version = testers.testVersion { package = nixel; };
-   };
- 
-   meta = {
--    description = "Lexer, Parser, Abstract Syntax Tree and Concrete Syntax Tree for the Nix Expressions Language";
-+    description = "Parser for the Nix Expressions Language";
-     mainProgram = "nixel";
-     homepage = "https://github.com/kamadorueda/nixel";
--    license = lib.licenses.agpl3Only;
-+    license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ kamadorueda ];
-   };
- })
+- 1.0.7: update options, fix some options not being highlighted
+- 1.0.8: support systemd unit files for Podman
+
+Also moves `sha256` to an SRI `hash`.
+
+AI disclosure: this change and this description were prepared with Claude Code (Claude Opus 5.5). I reviewed the diff and the build results before I opened this PR.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575390
+base-commit: 5470e5399c8f5ece09ccc3804a655646e2b9d578
