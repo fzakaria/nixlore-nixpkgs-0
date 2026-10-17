@@ -1,166 +1,58 @@
-From: "youvegotmoxie" <youvegotmoxie@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Atuin: Cargo tests failing
-Date: Sat, 17 Oct 2026 20:37:33 +0000
-Message-ID: <575388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixel: 4.1.0 -> 5.1.1
+Date: Sat, 17 Oct 2026 20:37:57 +0000
+Message-ID: <575389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575388
-X-GitHub-Login: youvegotmoxie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575389
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Update nixel to 5.1.1. Compare: https://github.com/kamadorueda/nixel/compare/4.1.0...5.1.1
 
-- Unstable (26.11)
+Upstream changes that affect the package:
+- 5.0.0 rewrote the parser as a C++ core with Rust FFI (bindgen + cc). Added `rustPlatform.bindgenHook`.
+- The locked bindgen 0.63 does not emit functions declared inside `extern "C" {}` in C++ mode, so `ffi::parse` is missing. A `postPatch` removes that block from `src/types.hh`; the definition in `src/utils.cc` keeps `extern "C"`.
+- License changed from AGPL-3.0-only to GPL-3.0-only (`Cargo.toml`, `LICENSES/GPL-3.0-only.txt`).
+- The nixpkgs test submodule is gone (test inputs are vendored), so `doCheck = false` is removed. The 39 unit tests, `tests/parse.rs` and `tests/run.rs` pass.
+- Description updated to match upstream.
 
-### Describe the bug
+AI disclosure: this change and this description were prepared with Claude Code (Claude Opus 5.5, Claude Sonnet 5.5). I reviewed the diff and the build results before I opened this PR.
 
-Unable to install Atuin due to failing cargo tests
+## Things done
 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Related: #575386
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-Try installing `pkgs.atuin` using nixpkgs unstable
-
-### Minimal reproducer
-
-```nix
-atuin> error: test failed, to rerun pass `-p atuin --test e2e_capture`
-error: Cannot build '/nix/store/g144wicsf2xrv1hxc3wkf95y6dzdf6fq-atuin-18.23.0.drv'.
-       Reason: builder failed with exit code 101.
-       Output paths:
-         /nix/store/9j11xr6p8a051ipbp8hn6ba1957w0arn-atuin-18.23.0
-       Last 25 log lines:
-       > running 8 tests
-       > test pty::cursor_reports_follow_output_order::split_5_9 ... ok
-       > test pty::cursor_reports_follow_output_order::split_4_7 ... ok
-       > test pty::cursor_reports_follow_output_order::split_6_12 ... ok
-       > test pty::cursor_reports_follow_output_order::split_7_16 ... ok
-       > test pty::cursor_reports_follow_output_order::split_1_0 ... ok
-       > test pty::cursor_reports_follow_output_order::split_2_1 ... ok
-       > test pty::cursor_reports_follow_output_order::split_3_5 ... ok
-       > test filtered_commands_leave_no_captured_output ... FAILED
-       >
-       > failures:
-       >
-       > ---- filtered_commands_leave_no_captured_output stdout ----
-       >
-       > thread 'filtered_commands_leave_no_captured_output' (11544125) panicked at crates/atuin/tests/e2e_capture.rs:142:9:
-       > timed out waiting for the last command's captured output; captured: []
-       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-       >
-       >
-       > failures:
-       >     filtered_commands_leave_no_captured_output
-       >
-       > test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.08s
-       >
-       > error: test failed, to rerun pass `-p atuin --test e2e_capture`
-       For full logs, run:
-         nix log /nix/store/g144wicsf2xrv1hxc3wkf95y6dzdf6fq-atuin-18.23.0.drv
-error: Cannot build '/nix/store/rpxrwda1d8325wdqamajwvibbpja77c8-hm_..zshrc.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/nmyn23fmh8ak9a2j4fnfq5q0l3giv3vn-hm_..zshrc
-error: Cannot build '/nix/store/m3irhrs7nrm64ihf1bixfv80794q9158-home-manager-fonts.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/j44b5ly6p26hj2kzmmnvmaxg7h149rsy-home-manager-fonts
-error: Cannot build '/nix/store/zgg4rwn0f5jbyirlkrmy6k4zb39r38xl-home-manager-path.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/h5civ0azvaabgcxlslvgp7gqjqyxgrvy-home-manager-path
-error: Cannot build '/nix/store/njrg7vwhd356iqacyfhx2dxnnzv3dyxl-home-manager-generation.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/yb4p5av0ksvg22m5pmccdgpwrrzhwi8j-home-manager-generation
-error: Cannot build '/nix/store/sbzf6z5nnsdd0nbqpfbl9ayscg8bbfnp-user-environment.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/9fdh2598h8b7931fg15bkdc03z5azm75-user-environment
-error: Cannot build '/nix/store/s4g479n0zbj3z67jp87wk03232l92x07-activation-mike.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/2mmbmxb6pgq00s26x1q2dxjzv91z2b99-activation-mike
-error: Cannot build '/nix/store/kwd8rclsxq6y91a8qil2xv640fi21x88-darwin-system-26.11.4cff07d.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/2b1dnqi5miwr7w7024720z9n8zpblybc-darwin-system-26.11.4cff07d
-┏━ 8 Errors:
- ⋮
-┃        > failures:
-┃        >
-┃        > ---- filtered_commands_leave_no_captured_output stdout ----
-┃        >
-┃        > thread 'filtered_commands_leave_no_captured_output' (11544125) panicked at crates/atuin/tests/e2e_capture.rs:142:9:
-┃        > timed out waiting for the last command's captured output; captured: []
-┃        > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-┃        >
-┃        >
-┃        > failures:
-┃        >     filtered_commands_leave_no_captured_output
-┃        >
-┃        > test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.08s
-┃        >
-┃        > error: test failed, to rerun pass `-p atuin --test e2e_capture`
-┃        For full logs, run:
-┃          nix log /nix/store/g144wicsf2xrv1hxc3wkf95y6dzdf6fq-atuin-18.23.0.drv
-```
-
-### Expected behaviour
-
-I can install this software
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 27.0.0, macOS 27.0.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.34.8`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/243b3cqpjfmfffxfpyq6yjpp8ypc2x38-source`
-
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/575388
+GitHub: https://github.com/NixOS/nixpkgs/pull/575389
+base-commit: 3dc09a9999eeb919d4943810c3ed0a8b5b88b5e5
