@@ -1,21 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-sbx: 0.47.0 -> 0.48.0
-Date: Sat, 17 Oct 2026 18:07:31 +0000
-Message-ID: <575165.r5559258508@nixpkgs.nixlore.dev>
-In-Reply-To: <575165@nixpkgs.nixlore.dev>
-References: <575165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaction: 2.5.1 -> 2.6.0
+Date: Sat, 17 Oct 2026 18:07:58 +0000
+Message-ID: <575185.c6238302700@nixpkgs.nixlore.dev>
+In-Reply-To: <575185@nixpkgs.nixlore.dev>
+References: <575185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575165#pullrequestreview-5559258508
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575185#issuecomment-6238302700
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works on my machine
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
+I'll open a new pr with some more changes to the nixos tests and adding the new httpban plugin.
