@@ -1,51 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pysuezv2: migrate to finalAttrs
-Date: Sat, 17 Oct 2026 05:23:54 +0000
-Message-ID: <575133.patch.f3d2d6ecb710@nixpkgs.nixlore.dev>
-In-Reply-To: <575133@nixpkgs.nixlore.dev>
-References: <575133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gomuks-web: 26.09 -> 26.10
+Date: Sat, 17 Oct 2026 05:25:37 +0000
+Message-ID: <575134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575133/commits/f3d2d6ecb7104d841a404d56bb646e8ddd7edee1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575134
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysuezv2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+[Changelog](https://github.com/gomuks/gomuks/releases/tag/v0.2610.0) ([diff](https://github.com/gomuks/gomuks/compare/v0.2609.0...v0.2610.0)) | [Release post](https://mau.fi/blog/2026-10-mautrix-release/)
 
-diff --git a/pkgs/development/python-modules/pysuezv2/default.nix b/pkgs/development/python-modules/pysuezv2/default.nix
-index 5894eb5ecd99..6fc113c64da8 100644
---- a/pkgs/development/python-modules/pysuezv2/default.nix
-+++ b/pkgs/development/python-modules/pysuezv2/default.nix
-@@ -6,7 +6,7 @@
-   aiohttp,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pysuezv2";
-   version = "2.0.8";
-   pyproject = true;
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "jb101010-2";
-     repo = "pySuez";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-5+6vv6mZ7wEb2BX5fso8h8a7/wb376BJzJEGBlEBKaU=";
-   };
- 
-@@ -30,8 +30,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module for dealing with water consumption data from Suez";
-     homepage = "https://github.com/jb101010-2/pySuez";
--    changelog = "https://github.com/jb101010-2/pySuez/releases/tag/${version}";
-+    changelog = "https://github.com/jb101010-2/pySuez/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
--}
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575134
+base-commit: c519d4fbedaae03cb13c27e4e3ac158fe5181941
