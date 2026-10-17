@@ -1,33 +1,19 @@
-From: "Eric Wolf" <robo-eric@gmx.de>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fail2ban: add Deric-W to maintainers
-Date: Sat, 17 Oct 2026 21:59:51 +0000
-Message-ID: <575416.patch.cdb3f7bd9061@nixpkgs.nixlore.dev>
-In-Reply-To: <575416@nixpkgs.nixlore.dev>
-References: <575416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat: replace patch
+Date: Sat, 17 Oct 2026 21:59:58 +0000
+Message-ID: <575417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575416/commits/cdb3f7bd906193a0a9decdb635e0116589e05784
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575417
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 168a9c3adfc8cb0e77c29f991fce6e665ff5ee16)
----
- pkgs/by-name/fa/fail2ban/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Replace our bespoke patch for upstream issue https://github.com/weechat/weechat/issues/2031 with the new upstream patch. This ensures that the patch gets removed the next time weechat is updated, and it might also fix other issues.
 
-diff --git a/pkgs/by-name/fa/fail2ban/package.nix b/pkgs/by-name/fa/fail2ban/package.nix
-index 989edc8c7a3b..4c615a737eaf 100644
---- a/pkgs/by-name/fa/fail2ban/package.nix
-+++ b/pkgs/by-name/fa/fail2ban/package.nix
-@@ -110,6 +110,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     homepage = "https://www.fail2ban.org/";
-     description = "Program that scans log files for repeated failing login attempts and bans IP addresses";
-     license = lib.licenses.gpl2Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      Deric-W
-+    ];
-   };
- })
+Tested on Linux and Darwin.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575417
+base-commit: e3bebcac25baa3cd48edf37703a563336a435d32
