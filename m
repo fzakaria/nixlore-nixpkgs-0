@@ -1,80 +1,153 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "Katsumi Takeuchi" <contact@recutita.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llama-cpp: add syclSupport; llama-cpp-sycl: init at 0.6.0
-Date: Sat, 17 Oct 2026 08:39:05 +0000
-Message-ID: <575183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llama-cpp: add syclSupport
+Date: Sat, 17 Oct 2026 08:39:06 +0000
+Message-ID: <575183.patch.c051189c09c7@nixpkgs.nixlore.dev>
+In-Reply-To: <575183@nixpkgs.nixlore.dev>
+References: <575183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575183/commits/c051189c09c798d209e82e5ad866a3cac1911c69
 X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `syclSupport` to `llama-cpp` and a `llama-cpp-sycl` package, following `llama-cpp-vulkan` and `llama-cpp-rocm`. The SYCL build uses `intel-oneapi-toolkit.stdenv` and links oneMKL, oneDNN and the Level Zero loader, which CMake finds without extra flags.
-
-Two things differ from the other backends.
-
-- Fortify is disabled for the SYCL build. Otherwise the device code references `__memcpy_chk`, and the GPU driver fails to compile the kernels at runtime (`Unresolved Symbol <__memcpy_chk>` in `GET_ROWS`). #575156 drops fortify from device code only in `intel-oneapi-toolkit.stdenv`, and I will remove this once it is merged.
-- The tests run with `GGML_SYCL_USE_ASYNC_MEM_OP=0`. Without it, the SYCL backend calls `std::exit(1)` in a check that queries the devices outside its error handling, so 21 of the 48 tests fail in the sandbox. With it, all 48 pass.
-
-With `syclSupport`, `meta.license` adds Apache-2.0 WITH LLVM-exception for the parts of the SYCL backend that come from LLVM, `meta.platforms` is limited to those of `intel-oneapi-toolkit`, and `cudaSupport` defaults to false, since a CUDA build would replace the oneAPI stdenv. Enabling both explicitly is marked broken.
-
-For the other variants this only adds `-DGGML_SYCL:BOOL=FALSE` and an empty `hardeningDisable`, so they rebuild. I built `llama-cpp-rocm` from this `package.nix` on an RX 6700 XT (gfx1031), on top of the Nixpkgs revision that machine runs. All 48 tests pass, and `llama-bench` and `llama-completion` run on the GPU without `HSA_OVERRIDE_GFX_VERSION` (pp128 5652 t/s, tg32 202 t/s with the same model as below). I do not plan to test CUDA or Metal.
-
-Running on NixOS without `LD_LIBRARY_PATH` also needs #575154 (`level-zero`) and #575155 (`intel-compute-runtime`).
-
-I have also opened #575182 to add myself as a maintainer of `llama-cpp`.
-
-### Verification
-
-On x86_64-linux with an AMD Ryzen 9 9950X3D CPU and a pair of Arc Pro B70 (Battlemage) GPUs, without any environment variables. To use the `intel-compute-runtime` fix without rebuilding the system, `/run/opengl-driver` was replaced by a copy pointing to the fixed driver with bubblewrap.
-
-| Test | + #575154 | + #575154, #575155 |
-|---|---|---|
-| `llama-cli --list-devices` | aborts in `intel-compute-runtime` | 2 GPUs |
-| `llama-bench -m Qwen3.5-0.8B-Q8_0.gguf -ngl 99 -sm layer` on `level_zero:gpu:0` and `:1` | aborts in `intel-compute-runtime` | pp128 6840 t/s, tg32 314 t/s |
-| `llama-completion` with the same model, `--temp 0` | aborts in `intel-compute-runtime` | lists the planets in order |
-
-The model is `Qwen3.5-0.8B-Q8_0.gguf` from `unsloth/Qwen3.5-0.8B-MTP-GGUF` on HF, commit `cf8a611f6ed2c2060046219a19f12cd3d5ecd67c`.
-
-On top of #575156, the same build without `hardeningDisable` runs `llama-bench` and `llama-completion` (pp128 6335 t/s, tg32 316 t/s).
-
-## AI disclosure
-
-The SYCL build comes from my overlay. Claude Code with Opus 5.5 medium (Anthropic) turned it into `syclSupport` following `llama-cpp-vulkan`, found which settings from the overlay are no longer needed, found why the tests fail in the sandbox and how to avoid it, and drafted parts of this description. I decided to pass `GGML_SYCL` and set `hardeningDisable` in the same way as for the other backends, although the other variants rebuild. I reviewed the diff and the description in full.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code with Opus 5.5 medium
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575183
-base-commit: 418fbe00d2e7e710b8636c028e5590fa83122ae3
+ pkgs/by-name/ll/llama-cpp/package.nix | 62 +++++++++++++++++++++++----
+ 1 file changed, 54 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+index 7cee6b81d456..8e8b3e6c0429 100644
+--- a/pkgs/by-name/ll/llama-cpp/package.nix
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -10,13 +10,18 @@
+   stdenv,
+ 
+   config,
+-  cudaSupport ? config.cudaSupport,
++  # The SYCL build uses the oneAPI stdenv, which a CUDA build would replace.
++  cudaSupport ? config.cudaSupport && !syclSupport,
+   cudaPackages ? { },
+ 
+   rocmSupport ? config.rocmSupport,
+   rocmPackages ? { },
+   rocmGpuTargets ? rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets,
+ 
++  syclSupport ? false,
++  intel-oneapi-toolkit,
++  level-zero,
++
+   cpuArchDynamicDispatch ? true,
+ 
+   openclSupport ? false,
+@@ -27,6 +32,7 @@
+     metalSupport
+     openclSupport
+     rocmSupport
++    syclSupport
+     vulkanSupport
+   ],
+   blas,
+@@ -57,7 +63,14 @@ let
+   # It's necessary to consistently use backendStdenv when building with CUDA support,
+   # otherwise we get libstdc++ errors downstream.
+   # cuda imposes an upper bound on the gcc version
+-  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
++  effectiveStdenv =
++    if cudaSupport then
++      cudaPackages.backendStdenv
++    # The SYCL backend needs the oneAPI DPC++ compiler.
++    else if syclSupport then
++      intel-oneapi-toolkit.stdenv
++    else
++      stdenv;
+   inherit (lib)
+     cmakeBool
+     cmakeFeature
+@@ -142,10 +155,21 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     optionals cudaSupport cudaBuildInputs
+     ++ optionals openclSupport [ clblast ]
+     ++ optionals rocmSupport rocmBuildInputs
++    ++ optionals syclSupport [
++      intel-oneapi-toolkit
++      level-zero
++    ]
+     ++ optionals blasSupport [ blas ]
+     ++ optionals vulkanSupport vulkanBuildInputs
+     ++ [ openssl ];
+ 
++  # Fortify adds __memcpy_chk references to the SYCL device code, which the GPU
++  # driver cannot resolve when it compiles the kernels at runtime.
++  hardeningDisable = optionals syclSupport [
++    "fortify"
++    "fortify3"
++  ];
++
+   npmRoot = "tools/ui";
+   npmDepsHash = "sha256-a17M+L3nLdRnN6WMB6imPFmwqG2g8uv+gwN0XTAUrf8=";
+   npmDeps = fetchNpmDeps {
+@@ -178,6 +202,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     (cmakeBool "GGML_HIP" rocmSupport)
+     (cmakeBool "GGML_METAL" metalSupport)
+     (cmakeBool "GGML_RPC" rpcSupport)
++    (cmakeBool "GGML_SYCL" syclSupport)
+     (cmakeBool "GGML_VULKAN" vulkanSupport)
+     (cmakeFeature "LLAMA_BUILD_NUMBER" buildNumber)
+     (cmakeFeature "LLAMA_BUILD_COMMIT" buildCommit)
+@@ -227,9 +252,14 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     (python3.withPackages (ps: [ ps.jinja2 ]))
+   ];
+ 
+-  preCheck = optionalString metalSupport ''
+-    export GGML_METAL_DEVICES=0
+-  '';
++  preCheck =
++    optionalString metalSupport ''
++      export GGML_METAL_DEVICES=0
++    ''
++    # The SYCL backend exits on this check when there is no device.
++    + optionalString syclSupport ''
++      export GGML_SYCL_USE_ASYNC_MEM_OP=0
++    '';
+ 
+   disabledTests = [
+     # Network needed.
+@@ -247,9 +277,18 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+       "Inference of Meta's LLaMA model (and others) in pure C/C++"
+       + optionalString cudaSupport ", with CUDA support"
+       + optionalString rocmSupport ", with ROCm support"
++      + optionalString syclSupport ", with SYCL support"
+       + optionalString vulkanSupport ", with Vulkan support";
+     homepage = "https://github.com/ggml-org/llama.cpp";
+-    license = lib.licenses.mit;
++    license =
++      if syclSupport then
++        # Parts of the SYCL backend come from LLVM.
++        lib.licenses.AND [
++          lib.licenses.mit
++          (lib.licenses.WITH lib.licenses.asl20 lib.licenses.llvm-exception)
++        ]
++      else
++        lib.licenses.mit;
+     mainProgram = "llama";
+     maintainers = with lib.maintainers; [
+       booxter
+@@ -259,8 +298,15 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+       yuannan
+     ];
+     teams = [ lib.teams.cuda ];
+-    platforms = lib.platforms.unix;
++    platforms =
++      if syclSupport then
++        lib.intersectLists lib.platforms.unix intel-oneapi-toolkit.meta.platforms
++      else
++        lib.platforms.unix;
+     badPlatforms = optionals (cudaSupport || openclSupport) lib.platforms.darwin;
+-    broken = metalSupport && !effectiveStdenv.hostPlatform.isDarwin;
++    broken =
++      metalSupport && !effectiveStdenv.hostPlatform.isDarwin
++      # ggml-sycl needs icpx as the C++ compiler, which the CUDA stdenv replaces.
++      || cudaSupport && syclSupport;
+   };
+ })
