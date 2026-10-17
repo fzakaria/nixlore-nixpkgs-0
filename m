@@ -1,15 +1,16 @@
-From: "iniw" <iniw@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
-Date: Fri, 16 Oct 2026 17:40:27 +0000
-Message-ID: <537215.c6221241241@nixpkgs.nixlore.dev>
-In-Reply-To: <537215@nixpkgs.nixlore.dev>
-References: <537215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] rustplatform.cargoSetupHook: force common system libs
+Date: Sat, 17 Oct 2026 20:28:49 +0000
+Message-ID: <537108.c6240528982@nixpkgs.nixlore.dev>
+In-Reply-To: <537108@nixpkgs.nixlore.dev>
+References: <537108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-6221241241
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#issuecomment-6240528982
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that `llm-agents.nix` also has a derivation for this. Might be worth comparing the two and use it for inspiration https://github.com/numtide/llm-agents.nix/blob/main/packages/claude-desktop/package.nix
+Broke `harper` in `staging`. Proposed a possible fix:
+- https://github.com/NixOS/nixpkgs/pull/575382
