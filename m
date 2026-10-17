@@ -1,86 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-sdk: 0.4.4 -> 0.4.10
-Date: Sat, 17 Oct 2026 18:23:03 +0000
-Message-ID: <566545.c6238499046@nixpkgs.nixlore.dev>
-In-Reply-To: <566545@nixpkgs.nixlore.dev>
-References: <566545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ld-wrapper.sh: Fix the fix for #454199 & add a fast path to symlink resolution
+Date: Sat, 17 Oct 2026 21:12:01 +0000
+Message-ID: <566486.c6241177124@nixpkgs.nixlore.dev>
+In-Reply-To: <566486@nixpkgs.nixlore.dev>
+References: <566486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566545#issuecomment-6238499046
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566486#issuecomment-6241177124
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi @spwhitton,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I've tested this against nixos-unstable, by patching only the ld-wrapper so everything else came from the cache (with LLM assistance):
 
-Command: `nixpkgs-review pr 566545 --checkout commit`
-Commit: `36f227c0c78559661b9b6bde2a7093526eb749fe`
+- I've generated this regression test for `pkgs/test/cc-wrapper`: https://github.com/NixOS/nixpkgs/commit/568e7e318ac59b6fcb925b8dafdd69def3e9d0a3. Feel free to cherry-pick it. It fails on the currently broken wrapper, and passes with your first commit.
+- `stdenv`, `hello` and the cc-wrapper test bootstrap fine from this branch on x86_64-linux.
+- I've rebuilt 25 leaf packages (emacs, python3, git, ffmpeg, postgresql, perlPackages.NetSSLeay, eid-mw, libgourou, and others) and compared RUNPATHs against the cached builds. Only Net-SSLeay changes: the same two entries, in a different order.
+- The fast path makes a link with 22 store `-L` directories 2.2× faster even on a local disk, with an identical RUNPATH.
 
----
-### `aarch64-darwin`
-
-  ❌ 2 packages failed to build:
-
-- python313Packages.daft
-- python314Packages.daft
-
-  ✅ 55 packages built:
-
-- langgraph-cli
-- python313Packages.databricks-sdk
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-aws
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-classic
-- python313Packages.langchain-community
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-openai
-- python313Packages.langchain-sail
-- python313Packages.langchain-xai
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-cli
-- python313Packages.langgraph-prebuilt
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-sdk
-- python313Packages.langgraph-store-mongodb
-- mlflow-server
-- python313Packages.mlflow
-- python313Packages.mlflow-tracing
-- python313Packages.mlflow-skinny
-- python313Packages.mmengine
-- python313Packages.mmcv
-- python313Packages.sagemaker-mlflow
-- python313Packages.nemo-relay
-- python314Packages.langchain
-- python314Packages.langchain-anthropic
-- python314Packages.langchain-aws
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.langchain-classic
-- python314Packages.langchain-community
-- python314Packages.langchain-deepseek
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-openai
-- python314Packages.langchain-sail
-- python314Packages.langchain-xai
-- python314Packages.langgraph
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-cli
-- python314Packages.langgraph-prebuilt
-- python314Packages.langgraph-runtime-inmem
-- python314Packages.langgraph-sdk
-- python314Packages.langgraph-store-mongodb
-- python314Packages.databricks-sdk
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-tracing
-- python314Packages.mlflow
-- python314Packages.mmengine
-- python314Packages.nemo-relay
-- python314Packages.sagemaker-mlflow
-- python314Packages.mmcv
-- open-webui
+One request: could the description say that `-L` symlinks outside the store that lead into the store now reach the rpath again? Since #472652 they were all dropped, so this is a behaviour change across the mass rebuild, even if the sample suggests it is rare in practice.
