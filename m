@@ -1,48 +1,51 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fop: use minimal jdk
-Date: Sat, 17 Oct 2026 01:45:21 +0000
-Message-ID: <575073.patch.c4d1359b9462@nixpkgs.nixlore.dev>
-In-Reply-To: <575073@nixpkgs.nixlore.dev>
-References: <575073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdovi: enable structuredAttrs
+Date: Sat, 17 Oct 2026 01:45:45 +0000
+Message-ID: <575074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575073/commits/c4d1359b9462cd2cc0984d16ccf8ca7738937a0d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575074
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fop/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+No change in CA hashes according to `nix store make-content-addressed`
 
-diff --git a/pkgs/by-name/fo/fop/package.nix b/pkgs/by-name/fo/fop/package.nix
-index 6f0767a25302..40ef92e2a45e 100644
---- a/pkgs/by-name/fo/fop/package.nix
-+++ b/pkgs/by-name/fo/fop/package.nix
-@@ -2,11 +2,23 @@
-   lib,
-   fetchurl,
-   maven,
--  jre,
-+  jdk_headless,
-+  jre_minimal,
-   makeWrapper,
-   stripJavaArchivesHook,
- }:
--
-+let
-+  jre = jre_minimal.override {
-+    modules = [
-+      "java.base"
-+      "java.desktop"
-+      "java.xml"
-+      "jdk.crypto.ec"
-+      "jdk.xml.dom"
-+    ];
-+    jdk = jdk_headless;
-+  };
-+in
- maven.buildMavenPackage (finalAttrs: {
-   pname = "fop";
-   version = "2.11";
+Part of https://github.com/NixOS/nixpkgs/issues/205690
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575074
+base-commit: cc6ed4817286788102f94523e17ff1eeaca2861c
