@@ -1,52 +1,40 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "Kamil Monicz" <kamil@monicz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: stop exporting glibc through LD_LIBRARY_PATH
-Date: Sat, 17 Oct 2026 23:32:47 +0000
-Message-ID: <575437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: stop exporting glibc through LD_LIBRARY_PATH
+Date: Sat, 17 Oct 2026 23:32:48 +0000
+Message-ID: <575437.patch.3c294f0e9ba4@nixpkgs.nixlore.dev>
+In-Reply-To: <575437@nixpkgs.nixlore.dev>
+References: <575437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575437/commits/3c294f0e9ba40632b8d0c5b94e025a7067372354
 X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapper puts `stdenv.cc.libc` on `LD_LIBRARY_PATH`, which every program Vivaldi starts inherits. When the host's glibc differs from the package's, those programs load the package's `libc.so.6` under their own interpreter and fail. Vivaldi's own executables use the matching store interpreter and don't need the entry.
+The library path includes stdenv.cc.libc and is inherited by programs
+Vivaldi starts. On a host using another glibc, those programs can load
+an incompatible libc under their own interpreter. With system glibc
+2.42 and package glibc 2.44, sed and /bin/sh fail with
+__pointer_chk_guard, version GLIBC_PRIVATE, during Vivaldi's codec setup.
 
-Remove it. On a host with glibc 2.42 and this package's glibc 2.44, `vivaldi --version` prints `sed: symbol lookup error: ... undefined symbol: __pointer_chk_guard` while installing its proprietary media codecs. With the change the codecs install.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-AI-assisted investigation, patch and description.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The entry dates from the package's introduction, but Vivaldi's patched
+interpreter already finds its matching libc in its own directory.
+Removing the entry also removes the redundant RUNPATH entry and lets
+the system commands start with their matching libc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575437
-base-commit: 50e858825dda8c0293d9dcae4af90456da5c26f2
+ pkgs/by-name/vi/vivaldi/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
+index efd018a5fe79..6fe68d6e1bda 100644
+--- a/pkgs/by-name/vi/vivaldi/package.nix
++++ b/pkgs/by-name/vi/vivaldi/package.nix
+@@ -102,7 +102,6 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     stdenv.cc.cc
+-    stdenv.cc.libc
+     zlib
+     libx11
+     libxt
