@@ -1,64 +1,183 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] c-blosc2: 2.23.1 -> 3.3.5
-Date: Sat, 17 Oct 2026 10:58:04 +0000
-Message-ID: <575212.patch.66638a768717@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.blosc2: 4.1.2 -> 4.14.1
+Date: Sat, 17 Oct 2026 10:58:05 +0000
+Message-ID: <575212.patch.deb555a0acff@nixpkgs.nixlore.dev>
 In-Reply-To: <575212@nixpkgs.nixlore.dev>
 References: <575212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575212/commits/66638a768717aba938501fffdc749a0ce2481d54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575212/commits/deb555a0acffb07ba79fe01f298d6c8f6da7f3e5
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/c-/c-blosc2/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/blosc2/default.nix         | 81 +++++++++++++++----
+ 1 file changed, 64 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/c-/c-blosc2/package.nix b/pkgs/by-name/c-/c-blosc2/package.nix
-index 70671f1509ac..7bb2bc19017e 100644
---- a/pkgs/by-name/c-/c-blosc2/package.nix
-+++ b/pkgs/by-name/c-/c-blosc2/package.nix
-@@ -8,19 +8,20 @@
-   static ? stdenv.hostPlatform.isStatic,
+diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
+index 1cd4e3187cd6..b81a9365d1bc 100644
+--- a/pkgs/development/python-modules/blosc2/default.nix
++++ b/pkgs/development/python-modules/blosc2/default.nix
+@@ -20,25 +20,39 @@
+   ndindex,
+   numexpr,
+   numpy,
+-  platformdirs,
+-  py-cpuinfo,
+-  requests,
++  httpx,
++  threadpoolctl,
++  pydantic,
++  rich,
++
++  # optional dependencies
++  fsspec,
++  h5py,
++  hdf5plugin,
++  matplotlib,
++  pyarrow,
++  textual,
++  textual-image,
++  textual-plotext,
++  zarr,
  
-   lz4,
-+  zfp,
-   zlib-ng,
-   zstd,
+   # tests
+   psutil,
+   pytestCheckHook,
++  pytest-asyncio,
++  pytest-xdist,
+   torch,
+   runTorchTests ? lib.meta.availableOn stdenv.hostPlatform torch,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "c-blosc2";
--  version = "2.23.1";
-+  version = "3.3.5";
+ let
+   sleefRev = "7623d6cfa2712462880fa63a4d0f0b5f775d1a83";
+-  miniexprRev = "37bf6982bf9619036b47f095b7005bc3c87a7447";
+-  tinyccRev = "41208bdc85612042f363f425cda4601b3ed90d64";
++  miniexprRev = "f0b8c94771cd21d3c9029d6ccec204ab3a67584f";
++  tinyccRev = "695ad1e6b5c9a00875192ca1f3a9c4949dee4858";
+ in
+ buildPythonPackage rec {
+   pname = "blosc2";
+-  version = "4.1.2";
++  version = "4.14.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Blosc";
-     repo = "c-blosc2";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-iyEB1Hnvo42tMHyB4pDfXru5doFwNiFuxq21Tr3zLIg=";
-+    sha256 = "sha256-X/LR88pHbCk0TPu0oGPsg9phXmwnHlXCxdxd+Wa69UY=";
-   };
- 
-   # https://github.com/NixOS/nixpkgs/issues/144170
-@@ -35,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   propagatedBuildInputs = [
-     lz4
-+    zfp
-     zlib-ng
-     zstd
+   srcs = [
+@@ -46,14 +60,14 @@ buildPythonPackage rec {
+       owner = "Blosc";
+       repo = "python-blosc2";
+       tag = "v${version}";
+-      hash = "sha256-z5g3OXSKKR/2yQ5n1hb+br009xaX8C7HxbDDLVfSYNw=";
++      hash = "sha256-SZMsRGkg2Xqo6eKCxwsNWGteeUnM4KtT5Z/0CS0QDPI=";
+     })
+     (fetchFromGitHub {
+       name = "miniexpr";
+       owner = "Blosc";
+       repo = "miniexpr";
+       rev = miniexprRev;
+-      hash = "sha256-3YLdAZFYEtmENuQgDiitU3kw8JmW+V03zFSGXV3FwqE=";
++      hash = "sha256-s84xa/94CHq7bu6mw9XU7Q8TfmSFpdhpLxHOG1XrMu4=";
+     })
+     (fetchFromGitHub {
+       name = "sleef";
+@@ -67,7 +81,7 @@ buildPythonPackage rec {
+       owner = "Blosc";
+       repo = "minicc";
+       rev = tinyccRev;
+-      hash = "sha256-lj0BC/A+Kv/VloLhFe3hmrdZ6QWv6mSrMn8HdHS9PfI=";
++      hash = "sha256-qLomeOAw0ipIJOo8/GtBEa1ZsjVtEDlb3/ph7uMcsZk=";
+     })
    ];
-@@ -43,9 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DBUILD_STATIC=${if static then "ON" else "OFF"}"
-     "-DBUILD_SHARED=${if static then "OFF" else "ON"}"
+   sourceRoot = "source";
+@@ -98,13 +112,13 @@ buildPythonPackage rec {
+         'has miniexpr source been updated to match pinned version?'
+       exit 1
+     fi
+-    if ! grep -F '${sleefRev}' miniexpr/CMakeLists.txt ; then
+-      echo 'Expected to find ${sleefRev} in miniexpr/CMakeLists.txt:' \
++    if ! grep -F '${sleefRev}' miniexpr/cmake/MiniexprFetchDeps.cmake ; then
++      echo 'Expected to find ${sleefRev} in miniexpr/cmake/MiniexprFetchDeps.cmake:' \
+         'has sleef source been updated to match pinned version?'
+       exit 1
+     fi
+-    if ! grep -F '${tinyccRev}' miniexpr/CMakeLists.txt ; then
+-      echo 'Expected to find ${tinyccRev} in miniexpr/CMakeLists.txt:' \
++    if ! grep -F '${tinyccRev}' miniexpr/cmake/MiniexprFetchDeps.cmake ; then
++      echo 'Expected to find ${tinyccRev} in miniexpr/cmake/MiniexprFetchDeps.cmake:' \
+         'has tinycc source been updated to match pinned version?'
+       exit 1
+     fi
+@@ -125,19 +139,28 @@ buildPythonPackage rec {
+     ndindex
+     numexpr
+     numpy
+-    platformdirs
+-    py-cpuinfo
+-    requests
+-  ];
++    threadpoolctl
++    pydantic
++    rich
++    httpx
++  ]
++  ++ httpx.optional-dependencies.http2;
  
--    "-DPREFER_EXTERNAL_LZ4=ON"
--    "-DPREFER_EXTERNAL_ZLIB=ON"
--    "-DPREFER_EXTERNAL_ZSTD=ON"
-+    "-DBLOSC_DEPENDENCY_MODE=EXTERNAL"
+   nativeCheckInputs = [
+     psutil
+     pytestCheckHook
++    pytest-asyncio
++    pytest-xdist
++    h5py
++    pyarrow
++    textual
++    textual-plotext
+   ]
+   ++ lib.optionals runTorchTests [ torch ];
  
-     "-DBUILD_EXAMPLES=OFF"
-     "-DBUILD_BENCHMARKS=OFF"
+   disabledTestMarks = [
+     "network"
++    "heavy"
+   ];
+ 
+   disabledTests = [
+@@ -151,6 +174,9 @@ buildPythonPackage rec {
+     "test_expand_dims"
+   ];
+ 
++  # otherwise attempts to find package files for doctests
++  enabledTestPaths = [ "tests" ];
++
+   disabledTestPaths = [
+     # Threads grow without limit
+     # https://github.com/Blosc/python-blosc2/issues/556
+@@ -159,6 +185,27 @@ buildPythonPackage rec {
+     "tests/ndarray/test_reductions.py"
+   ];
+ 
++  optional-dependencies = rec {
++    fsspec = [
++      fsspec
++      fsspec.optional-dependencies.http
++    ];
++    hdf5 = [
++      h5py
++      hdf5plugin
++    ];
++    hires = tui ++ [
++      matplotlib
++      textual-image
++    ];
++    parquet = [ pyarrow ];
++    tui = [
++      textual
++      textual-plotext
++    ];
++    zarr = [ zarr ];
++  };
++
+   passthru.c-blosc2 = c-blosc2;
+ 
+   meta = {
