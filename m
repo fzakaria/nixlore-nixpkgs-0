@@ -1,38 +1,42 @@
 From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] flutter: remove timestamp from completion file
-Date: Sat, 17 Oct 2026 19:24:38 +0000
-Message-ID: <575372.patch.80619c81fb2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] flutter: skip making Git repo deterministic
+Date: Sat, 17 Oct 2026 19:24:39 +0000
+Message-ID: <575372.patch.feb24aa60343@nixpkgs.nixlore.dev>
 In-Reply-To: <575372@nixpkgs.nixlore.dev>
 References: <575372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575372/commits/80619c81fb2bfe420c87bdc6f5af11122e96d051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575372/commits/feb24aa603432159e40669838da41cbe2f656f35
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When it generates the Bash/Zsh completion files, Flutter includes the
-current date and time in a comment, which means the build output differs
-every time it's run.  Make the build deterministic by deleting that line
-from the generated script.
+The build process for Flutter includes creating a Git repository, then
+running the `make_deterministic_repo` function from Nixpkgs' `fetchgit`
+on that repository.  However, the repository doesn't directly impact
+anything in the final output, so there's no benefit to calling the
+function.  Further, `make_deterministic_repo` doesn't work when using
+versions of Git compiled with breaking changes (that is, the changes
+that are currently opt-in, but will be required by Git v3).
 
-Fixes #575354
+Avoid the unnecessary work and work around `make_deterministic_repo`
+being broken with some builds of Git by removing this step.
+
+Fixes #575366
 ---
- pkgs/development/compilers/flutter/flutter.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/compilers/flutter/flutter.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
-index fdd4fca4e7a1..0caafec14a1e 100644
+index 0caafec14a1e..6f475c418c13 100644
 --- a/pkgs/development/compilers/flutter/flutter.nix
 +++ b/pkgs/development/compilers/flutter/flutter.nix
-@@ -139,6 +139,9 @@ let
- 
-     postInstall = ''
-       $out/bin/flutter bash-completion "$TMPDIR/flutter.bash"
-+      # Remove timestamps in generated completion file to ensure a
-+      # deterministic build.
-+      sed -ri '/^## Generated .*Z$/d' "$TMPDIR/flutter.bash"
-       installShellCompletion --bash "$TMPDIR/flutter.bash"
-       installShellCompletion --zsh "$TMPDIR/flutter.bash"
-     '';
+@@ -77,7 +77,6 @@ let
+       GIT_AUTHOR_EMAIL= GIT_COMMITTER_EMAIL= \
+       GIT_AUTHOR_DATE='1/1/1970 00:00:00 +0000' GIT_COMMITTER_DATE='1/1/1970 00:00:00 +0000' \
+         git commit --allow-empty --message="Initial commit"
+-      (. '${../../../build-support/fetchgit/deterministic-git}'; make_deterministic_repo .)
+     ''
+     + ''
+       mkdir --parents bin/cache
