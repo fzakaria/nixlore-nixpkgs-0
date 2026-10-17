@@ -1,19 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libloot: 0.25.5 -> 0.29.6; limo: unbreak with newer libloot
-Date: Sat, 17 Oct 2026 22:26:05 +0000
-Message-ID: <575387.r5560392528@nixpkgs.nixlore.dev>
-In-Reply-To: <575387@nixpkgs.nixlore.dev>
-References: <575387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enzyme: 0.0.302 -> 0.0.303
+Date: Sat, 17 Oct 2026 22:26:09 +0000
+Message-ID: <575262.merged.1792275969@nixpkgs.nixlore.dev>
+In-Reply-To: <575262@nixpkgs.nixlore.dev>
+References: <575262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575387#pullrequestreview-5560392528
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575262
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice cleanup! Limo working very well.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Merged into master as f16d09f1d5b4751115bb6aa30d00962a4422431d.
