@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fvm: 4.3.1 -> 4.3.2
-Date: Sat, 17 Oct 2026 23:23:17 +0000
-Message-ID: <575436.patch.9aa23577f9b9@nixpkgs.nixlore.dev>
-In-Reply-To: <575436@nixpkgs.nixlore.dev>
-References: <575436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupatch: add patches for CVE-2026-56288, CVE-2026-56289
+Date: Sat, 17 Oct 2026 23:23:19 +0000
+Message-ID: <575363.c6243025153@nixpkgs.nixlore.dev>
+In-Reply-To: <575363@nixpkgs.nixlore.dev>
+References: <575363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575436/commits/9aa23577f9b9078cc72ce0e32e9cd5716f2f4d64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575363#issuecomment-6243025153
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fv/fvm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fv/fvm/package.nix b/pkgs/by-name/fv/fvm/package.nix
-index 28cf5b6ab2e0..99d34d2e8e87 100644
---- a/pkgs/by-name/fv/fvm/package.nix
-+++ b/pkgs/by-name/fv/fvm/package.nix
-@@ -10,13 +10,13 @@
- 
- buildDartApplication (finalAttrs: {
-   pname = "fvm";
--  version = "4.3.1";
-+  version = "4.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "conceptadev";
-     repo = "fvm";
-     tag = finalAttrs.version;
--    hash = "sha256-6NQbcPb8J/xUG289c/51Ck4Ms/ceXq50V0bbWq4iAeU=";
-+    hash = "sha256-oFtqkCKRkhwDk6LJZNnYenwXE8tUlTASeinMVYg4G5A=";
-   };
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575363 --checkout commit --tests --package stdenv --package gnupatch`
+Commit: `6f7e21e38de1e47bb21a595a6ef2b36664c4587f`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- stdenv.tests.inputDerivationRequiredSystemFeatures
+- stdenv.tests.succeedOnFailure
+
+  ✅ 2 packages built:
+
+- gnupatch
+- stdenv
+
+---
+### `aarch64-linux`
+
+  ✅ 2 tests built:
+
+- stdenv.tests.succeedOnFailure
+- stdenv.tests.inputDerivationRequiredSystemFeatures
+
+  ✅ 2 packages built:
+
+- gnupatch
+- stdenv
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 tests built:
+
+- stdenv.tests.succeedOnFailure
+- stdenv.tests.inputDerivationRequiredSystemFeatures
+
+  ✅ 2 packages built:
+
+- stdenv
+- gnupatch
