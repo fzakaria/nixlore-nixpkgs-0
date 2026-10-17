@@ -1,47 +1,15 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepassxc: fix CVE-2026-69150
-Date: Sat, 17 Oct 2026 08:07:07 +0000
-Message-ID: <575169.patch.1b2cf585dabd@nixpkgs.nixlore.dev>
-In-Reply-To: <575169@nixpkgs.nixlore.dev>
-References: <575169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rush-lyrics: 7.1.0 -> 7.1.1
+Date: Sat, 17 Oct 2026 08:09:23 +0000
+Message-ID: <575061.c6231567948@nixpkgs.nixlore.dev>
+In-Reply-To: <575061@nixpkgs.nixlore.dev>
+References: <575061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575169/commits/1b2cf585dabdd27a02bfde2b1bba2194b6bb3f53
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575061#issuecomment-6231567948
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keepassxc/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ke/keepassxc/package.nix b/pkgs/by-name/ke/keepassxc/package.nix
-index eb4c35ff9cbe..8f4ff115fb15 100644
---- a/pkgs/by-name/ke/keepassxc/package.nix
-+++ b/pkgs/by-name/ke/keepassxc/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   cmake,
-   libsForQt5,
- 
-@@ -61,7 +62,15 @@ stdenv.mkDerivation (finalAttrs: {
-       ];
-     };
- 
--  patches = [ ./darwin-remove-macdeployqt.patch ];
-+  patches = [
-+    ./darwin-remove-macdeployqt.patch
-+
-+    (fetchpatch2 {
-+      name = "CVE-2026-69150.patch";
-+      url = "https://github.com/keepassxreboot/keepassxc/commit/6a534f38c61295d60b0e937739a12511e76dbfeb.patch?full_index=1";
-+      hash = "sha256-izHjFIqtBcMXK3XMPvSKv1d/1I5It59ClGrrcCz6lL4=";
-+    })
-+  ];
- 
-   # Upstream develops against a build of PCSC from Xcode.
-   # The types are incompatible with nixpkgs pcsclite.
+@NixOS/nixpkgs-merge-bot merge
