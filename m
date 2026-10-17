@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vinegar: 1.9.3 -> 1.9.4
-Date: Sat, 17 Oct 2026 08:21:44 +0000
-Message-ID: <573788.merged.1792225304@nixpkgs.nixlore.dev>
-In-Reply-To: <573788@nixpkgs.nixlore.dev>
-References: <573788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speedscope: darwin support
+Date: Sat, 17 Oct 2026 10:38:16 +0000
+Message-ID: <573813.merged.1792233496@nixpkgs.nixlore.dev>
+In-Reply-To: <573813@nixpkgs.nixlore.dev>
+References: <573813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573788
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573813
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as caa0c669a1e99ea33724e55e7aa634546553dd48.
+Merged into master as e9bcf1a45890fe040da5ca184bcf0408200eb6f0.
