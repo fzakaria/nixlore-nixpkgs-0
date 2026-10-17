@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: revert sphinxBuilders hack
-Date: Sat, 17 Oct 2026 03:40:25 +0000
-Message-ID: <574827.merged.1792208425@nixpkgs.nixlore.dev>
-In-Reply-To: <574827@nixpkgs.nixlore.dev>
-References: <574827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: 1.2.0 -> 1.3.0
+Date: Sat, 17 Oct 2026 03:40:51 +0000
+Message-ID: <574584.merged.1792208451@nixpkgs.nixlore.dev>
+In-Reply-To: <574584@nixpkgs.nixlore.dev>
+References: <574584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574827
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574584
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cd6d2d9e615e36ccebcb263c53e5775f09228711.
+Merged into master as e5339f5c14c7364c0bb2c854fa17955c160af297.
