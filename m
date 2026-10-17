@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fumis: 0.4.1 -> 0.4.2
-Date: Sat, 17 Oct 2026 21:24:30 +0000
-Message-ID: <575402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fumis: 0.4.1 -> 0.4.2
+Date: Sat, 17 Oct 2026 21:24:31 +0000
+Message-ID: <575402.patch.206a48aea3c3@nixpkgs.nixlore.dev>
+In-Reply-To: <575402@nixpkgs.nixlore.dev>
+References: <575402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575402/commits/206a48aea3c38772a927a19c917d69a26e66558c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,40 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/frenck/python-fumis/compare/v0.4.1...v0.4.2
 
 Changelog: https://github.com/frenck/python-fumis/releases/tag/v0.4.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575402
-base-commit: 6f52a08bf90fcc82ec6a389432aed96d5a1ccbc8
+ pkgs/development/python-modules/fumis/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fumis/default.nix b/pkgs/development/python-modules/fumis/default.nix
+index e28fb57c8f3a..794cf4c747d4 100644
+--- a/pkgs/development/python-modules/fumis/default.nix
++++ b/pkgs/development/python-modules/fumis/default.nix
+@@ -22,14 +22,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "fumis";
+-  version = "0.4.1";
++  version = "0.4.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "frenck";
+     repo = "python-fumis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xW7X6SLVFH8nCRUmABp0Rk+UWM15ODknGsCkCtMYOGs=";
++    hash = "sha256-coD95rnX6zs4gDqfa/FcO/bM6NjrrZ/nluidhedDGfg=";
+   };
+ 
+   postPatch = ''
+@@ -66,11 +66,6 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+-  disabledTests = [
+-    # https://github.com/frenck/python-fumis/issues/807
+-    "test_cli_structure"
+-  ];
+-
+   pythonImportsCheck = [ "fumis" ];
+ 
+   meta = {
