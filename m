@@ -1,15 +1,50 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JorySeverijnse" <JorySeverijnse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_visual-paradigm-ce_18.1.20260914_=E2=86=92_?= =?utf-8?q?18.1.20261011?=
-Date: Sat, 17 Oct 2026 11:54:38 +0000
-Message-ID: <575188.c6233578799@nixpkgs.nixlore.dev>
-In-Reply-To: <575188@nixpkgs.nixlore.dev>
-References: <575188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] cfait: init at 1.2.0
+Date: Sat, 17 Oct 2026 11:58:57 +0000
+Message-ID: <575223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575188#issuecomment-6233578799
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575223
+X-GitHub-Login: JorySeverijnse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry I don't use it any longer, feel free to help us by providing a pull request.
+Adds [cfait](https://git.disroot.org/trougnouf/cfait) 1.2.0, a fast, offline-first CalDAV client and local task manager written in Rust (TUI and GUI).
+
+The tests create TLS clients and fail in the sandbox without a CA bundle, so `SSL_CERT_FILE` is pointed at `cacert` for the build. All tests run and pass.
+## Things done
+
+- [x ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575223
+base-commit: 7d97a6308018df5f59f1b3b5435d87fc7897e5f3
