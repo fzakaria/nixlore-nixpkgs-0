@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-vector-stores-qdrant: 0.10.3 -> 0.10.4
-Date: Sat, 17 Oct 2026 08:35:45 +0000
-Message-ID: <575121.merged.1792226145@nixpkgs.nixlore.dev>
-In-Reply-To: <575121@nixpkgs.nixlore.dev>
-References: <575121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python314FreeThreading.pkgs.boost: fix build
+Date: Sat, 17 Oct 2026 08:36:34 +0000
+Message-ID: <575076.r5557035567@nixpkgs.nixlore.dev>
+In-Reply-To: <575076@nixpkgs.nixlore.dev>
+References: <575076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575121
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575076#pullrequestreview-5557035567
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63b556fc3855d9bbdce704c12716336858ab8907.
+Approved.
+
+boost build fine with this for, and was not building before.
+for casadi, it still does not build, but that is because of something unrelated, and this is still an improvement
+
+Thanks !
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
