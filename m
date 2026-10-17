@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] python3Packages.gios: use syrupy_5
-Date: Sat, 17 Oct 2026 03:58:49 +0000
-Message-ID: <575117.patch.09bdbf42471f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] python3Packages.vehicle: use syrupy_5
+Date: Sat, 17 Oct 2026 03:58:50 +0000
+Message-ID: <575117.patch.c744b03c7699@nixpkgs.nixlore.dev>
 In-Reply-To: <575117@nixpkgs.nixlore.dev>
 References: <575117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575117/commits/09bdbf42471fab45d1116300e017dd818ea5f481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575117/commits/c744b03c7699b9605427dca787af46810a8102a4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gios/default.nix | 4 ++--
+ pkgs/development/python-modules/vehicle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gios/default.nix b/pkgs/development/python-modules/gios/default.nix
-index 2b8c70314ba3..36beb01a2d00 100644
---- a/pkgs/development/python-modules/gios/default.nix
-+++ b/pkgs/development/python-modules/gios/default.nix
+diff --git a/pkgs/development/python-modules/vehicle/default.nix b/pkgs/development/python-modules/vehicle/default.nix
+index f93df8a084d2..f4fb5eb7936c 100644
+--- a/pkgs/development/python-modules/vehicle/default.nix
++++ b/pkgs/development/python-modules/vehicle/default.nix
 @@ -11,7 +11,7 @@
+   pytest-cov-stub,
    pytestCheckHook,
-   pythonOlder,
-   setuptools,
+   rich,
 -  syrupy,
 +  syrupy_5,
+   typer,
+   yarl,
  }:
- 
- buildPythonPackage rec {
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
      pytest-asyncio
-     pytest-error-for-skips
+     pytest-cov-stub
      pytestCheckHook
 -    syrupy
 +    syrupy_5
-   ];
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
  
-   disabledTests = [
