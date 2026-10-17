@@ -1,15 +1,15 @@
-From: "niviadev" <niviadev@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xcape: nixpackages homepage link broken
-Date: Sat, 17 Oct 2026 14:48:20 +0000
-Message-ID: <575289.c6235292287@nixpkgs.nixlore.dev>
-In-Reply-To: <575289@nixpkgs.nixlore.dev>
-References: <575289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [26.05] glance: 0.8.5 -> 0.8.7
+Date: Sat, 17 Oct 2026 14:48:30 +0000
+Message-ID: <575285.merged.1792248510@nixpkgs.nixlore.dev>
+In-Reply-To: <575285@nixpkgs.nixlore.dev>
+References: <575285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575289#issuecomment-6235292287
-X-GitHub-Login: niviadev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575285
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_(this is my first bug report, if you see anything i could have done better, please let me know)_
+Merged into release-26.05 as 88d058d3aa8b797282d9342dd2d9a0c539c8a2ae.
