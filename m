@@ -1,15 +1,17 @@
-From: "geekiot-hub" <geekiot-hub@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ergohaven-entropy: 0.3.20 -> 0.4.0
-Date: Fri, 16 Oct 2026 08:03:32 +0000
-Message-ID: <564026.c6210958802@nixpkgs.nixlore.dev>
-In-Reply-To: <564026@nixpkgs.nixlore.dev>
-References: <564026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] try: 0.2.0-unstable-2025-02-25 -> 0.2.1
+Date: Sat, 17 Oct 2026 00:31:06 +0000
+Message-ID: <563740.rc4300495648@nixpkgs.nixlore.dev>
+In-Reply-To: <563740.patch.3c08b96c3d43@nixpkgs.nixlore.dev>
+References: <563740@nixpkgs.nixlore.dev> <563740.patch.3c08b96c3d43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564026#issuecomment-6210958802
-X-GitHub-Login: geekiot-hub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563740#discussion_r4300495648
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #574748: same bump plus the udev rule fix required by entropy >= 0.3.5 runtime validation. Please close.
+> diff --git a/pkgs/by-name/tr/try/package.nix b/pkgs/by-name/tr/try/package.nix
+
+This shouldn't be required anymore.
