@@ -1,30 +1,15 @@
-From: "whoomee" <git@miglix.eu>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] librist: enable separateDebugInfo
-Date: Sat, 17 Oct 2026 14:16:02 +0000
-Message-ID: <575279.patch.294fb0d7a82e@nixpkgs.nixlore.dev>
-In-Reply-To: <575279@nixpkgs.nixlore.dev>
-References: <575279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: add normaliseNixPaths override
+Date: Sat, 17 Oct 2026 14:16:06 +0000
+Message-ID: <575237.r5558184152@nixpkgs.nixlore.dev>
+In-Reply-To: <575237@nixpkgs.nixlore.dev>
+References: <575237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575279/commits/294fb0d7a82e44dee4cc729f236a3543cb6992dc
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575237#pullrequestreview-5558184152
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librist/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/li/librist/package.nix b/pkgs/by-name/li/librist/package.nix
-index f8702ac193b1..c658be04d1b1 100644
---- a/pkgs/by-name/li/librist/package.nix
-+++ b/pkgs/by-name/li/librist/package.nix
-@@ -22,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-+  separateDebugInfo = true;
- 
-   src = fetchFromGitLab {
-     domain = "code.videolan.org";
+I'm not sure we should include this. This introduces dead code, which is hard to maintain and can very easily break in the future. Enabling it by default would also be an opinionated choice, and I don't see any real benefit in doing so other than personal preference. Users who wish to use this patch can very easily use an overlay and `btop.overrideAttrs (oldAttrs: { patches = oldAttrs.patches ++ [ ... ]; })`.
