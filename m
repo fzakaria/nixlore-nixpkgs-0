@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gdown: 6.4.1 -> 6.5.2
-Date: Sat, 17 Oct 2026 08:31:52 +0000
-Message-ID: <575181.patch.69034793983f@nixpkgs.nixlore.dev>
-In-Reply-To: <575181@nixpkgs.nixlore.dev>
-References: <575181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rush-lyrics: 7.1.0 -> 7.1.1
+Date: Sat, 17 Oct 2026 08:32:17 +0000
+Message-ID: <575061.c6231779511@nixpkgs.nixlore.dev>
+In-Reply-To: <575061@nixpkgs.nixlore.dev>
+References: <575061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575181/commits/69034793983f7f80c3cdd71a37a0813b2b6efe5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575061#issuecomment-6231779511
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gdown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Irgendeinwer wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/gdown/default.nix b/pkgs/development/python-modules/gdown/default.nix
-index d91f4d70756a..55cfc8749159 100644
---- a/pkgs/development/python-modules/gdown/default.nix
-+++ b/pkgs/development/python-modules/gdown/default.nix
-@@ -16,12 +16,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "gdown";
--  version = "6.4.1";
-+  version = "6.5.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-dGTS/bMbrpfK7ID+K1vI6IQA2Ip1n8Vqw3IbytLlKb4=";
-+    hash = "sha256-03Lufhn7Uh7M3D+px3s4zgWR2GuD7bexUYNUF6/rFi8=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Irgendeinwer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Irgendeinwer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
