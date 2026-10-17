@@ -1,52 +1,17 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsndfile: add patches for CVE-2024-50612, CVE-2026-37555
-Date: Sat, 17 Oct 2026 19:10:31 +0000
-Message-ID: <575364.patch.91d5f8b1e134@nixpkgs.nixlore.dev>
-In-Reply-To: <575364@nixpkgs.nixlore.dev>
-References: <575364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl2-compat: explicitly configure value of x11 support
+Date: Sat, 17 Oct 2026 19:10:33 +0000
+Message-ID: <575358.r5559576698@nixpkgs.nixlore.dev>
+In-Reply-To: <575358@nixpkgs.nixlore.dev>
+References: <575358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575364/commits/91d5f8b1e1343fc25cda7dcbbe4079b0a102c9c9
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575358#pullrequestreview-5559576698
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:claude-opus-5-5
----
- pkgs/by-name/li/libsndfile/package.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
-
-diff --git a/pkgs/by-name/li/libsndfile/package.nix b/pkgs/by-name/li/libsndfile/package.nix
-index 9fadf930ba0e..8bb867883e3e 100644
---- a/pkgs/by-name/li/libsndfile/package.nix
-+++ b/pkgs/by-name/li/libsndfile/package.nix
-@@ -43,6 +43,28 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/libsndfile/libsndfile/commit/2251737b3b175925684ec0d37029ff4cb521d302.patch";
-       hash = "sha256-LaeptEicnjpVBExlK4dNMlN8+AAJhW8dIvemF6S4W2M=";
-     })
-+    # Fix an out-of-bounds read in `vorbis_analysis_wrote` (CVE-2024-50612)
-+    # https://github.com/libsndfile/libsndfile/pull/1045
-+    (fetchpatch {
-+      name = "CVE-2024-50612.patch";
-+      url = "https://github.com/libsndfile/libsndfile/commit/4755f5bd7854611d92ad0f1295587b439f9950ba.patch";
-+      hash = "sha256-PtDNAOxzy0f6YmK84uznh+3qQF3bbbKeZTNCs0I7lXA=";
-+    })
-+    # Fix integer overflows in the IMA ADPCM codec.
-+    # The first patch fixes the AIFF path and is a part of the CVE-2022-33065 fixes.
-+    # The second patch fixes the WAV and close paths (CVE-2026-37555).
-+    # https://github.com/libsndfile/libsndfile/pull/979
-+    (fetchpatch {
-+      name = "ima-adpcm-int-overflow-aiff.patch";
-+      url = "https://github.com/libsndfile/libsndfile/commit/9a829113c88a51e57c1e46473e90609e4b7df151.patch";
-+      hash = "sha256-gUCNPSj/F5M9QhkSPwhFV7r0tm9eIWSzEltWtIp/3cE=";
-+    })
-+    # https://github.com/libsndfile/libsndfile/pull/1123
-+    (fetchpatch {
-+      name = "CVE-2026-37555.patch";
-+      url = "https://github.com/libsndfile/libsndfile/commit/cdadf9a65fdc1f28da9d235eb443d5f5e57010d2.patch";
-+      hash = "sha256-GxyE9rYHFVT0RXjHYzHyrooqboa9SZKIR8kw1oEHffI=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+The PR's base branch is set to `master`, but this PR causes 3490 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
