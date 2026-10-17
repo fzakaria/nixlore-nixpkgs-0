@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nordvpn: make more secure and robust
-Date: Sat, 17 Oct 2026 16:34:34 +0000
-Message-ID: <547437.r5558804664@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2026 17:05:23 +0000
+Message-ID: <547437.c6237237320@nixpkgs.nixlore.dev>
 In-Reply-To: <547437@nixpkgs.nixlore.dev>
 References: <547437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547437#pullrequestreview-5558804664
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547437#issuecomment-6237237320
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+@romildo I had a temporary disputed account suspension. I've rebased on top of latest master and added myself back as maintainer. Verified that cli and gui work for both protocols. Thank you for your patience and perhaps we can move forward with this?
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+@novalkun fyi
