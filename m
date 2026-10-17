@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustcast: mark as vulnerable
-Date: Sat, 17 Oct 2026 10:56:49 +0000
-Message-ID: <568225.r5557486082@nixpkgs.nixlore.dev>
-In-Reply-To: <568225@nixpkgs.nixlore.dev>
-References: <568225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nordvpn: harden sandboxing and fix cross-user permissions
+Date: Sat, 17 Oct 2026 21:02:50 +0000
+Message-ID: <568291.c6241002024@nixpkgs.nixlore.dev>
+In-Reply-To: <568291@nixpkgs.nixlore.dev>
+References: <568291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568225#pullrequestreview-5557486082
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568291#issuecomment-6241002024
+X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closing in favor of NixOS/nixpkgs#547437 — different-error's account is back and they've rebased/revived the original PR this was adapted from. Same change, original author, already has live QA from andersonjoseph.
