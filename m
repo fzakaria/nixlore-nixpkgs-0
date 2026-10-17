@@ -1,30 +1,49 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "brw" <brw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefly-iii: fix missing translations on v3 ui
-Date: Sat, 17 Oct 2026 15:16:17 +0000
-Message-ID: <575300.patch.6bbcc0247280@nixpkgs.nixlore.dev>
-In-Reply-To: <575300@nixpkgs.nixlore.dev>
-References: <575300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vivaldi: replace absolute path in desktop file Exec line
+Date: Sat, 17 Oct 2026 15:17:18 +0000
+Message-ID: <575301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575300/commits/6bbcc0247280cd6080e2eaad9705a9942ab3a294
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575301
+X-GitHub-Login: brw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefly-iii/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Modified as per #308324
 
-diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-index 54a4e01de59a..4fd5e6a683b0 100644
---- a/pkgs/by-name/fi/firefly-iii/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii/package.nix
-@@ -82,6 +82,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     # Copy language files from release tarball (contains all translations)
-     cp -r ${finalAttrs.passthru.releaseTarball}/resources/lang/* $out/resources/lang/
-+    cp -r ${finalAttrs.passthru.releaseTarball}/public/v3/i18n/* $out/public/v3/i18n/
- 
-     rm -R $out/share $out/storage $out/bootstrap/cache $out/node_modules
-     ln -s ${dataDir}/storage $out/storage
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575301
+base-commit: 17093b87ad96377eb9ce426bb22acf1dacddc127
