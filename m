@@ -1,15 +1,15 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "Piturnah" <Piturnah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pulumi-bin: 3.268.0 -> 3.279.0, add updateScript
-Date: Sat, 17 Oct 2026 08:53:03 +0000
-Message-ID: <560914.c6231974559@nixpkgs.nixlore.dev>
-In-Reply-To: <560914@nixpkgs.nixlore.dev>
-References: <560914@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: scid
+Date: Sat, 17 Oct 2026 15:13:28 +0000
+Message-ID: <560651.closed.1792250008@nixpkgs.nixlore.dev>
+In-Reply-To: <560651@nixpkgs.nixlore.dev>
+References: <560651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560914#issuecomment-6231974559
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560651
+X-GitHub-Login: Piturnah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao , hey! Can you take a look on this one, please?
+Closed.
