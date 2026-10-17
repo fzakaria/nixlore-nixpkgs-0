@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KeePassXC: Heap use-after-free in KeePass1 (KDB) importer via unpruned m_entryUuids map
-Date: Sat, 17 Oct 2026 06:42:30 +0000
-Message-ID: <574295.c6230808575@nixpkgs.nixlore.dev>
-In-Reply-To: <574295@nixpkgs.nixlore.dev>
-References: <574295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add option to define worker processes
+Date: Sat, 17 Oct 2026 08:07:05 +0000
+Message-ID: <574444.r5556951748@nixpkgs.nixlore.dev>
+In-Reply-To: <574444@nixpkgs.nixlore.dev>
+References: <574444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574295#issuecomment-6230808575
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574444#pullrequestreview-5556951748
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we update to the beta now or wait until they cut a stable release?
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
