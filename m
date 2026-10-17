@@ -1,52 +1,51 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "Guillaume Fournier" <me@guif.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] qlcplus: 5.2.2 -> 5.3.0, Add updateScript, Add versionCheckHook
-Date: Sat, 17 Oct 2026 08:31:07 +0000
-Message-ID: <575180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] qlcplus: 5.2.2 -> 5.3.0
+Date: Sat, 17 Oct 2026 08:31:08 +0000
+Message-ID: <575180.patch.85a18a2e24e7@nixpkgs.nixlore.dev>
+In-Reply-To: <575180@nixpkgs.nixlore.dev>
+References: <575180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575180/commits/85a18a2e24e7db2e2f32aa7e189891e166997da7
 X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update qlc+ to [v5.3.0](https://github.com/mcallegari/qlcplus/releases/tag/QLC%2B_5.3.0)
-- Enable uart and gpio plugins for linux builds
-- Add updateScript
-- Add versionCheckHook
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575180
-base-commit: caa0c669a1e99ea33724e55e7aa634546553dd48
+ pkgs/by-name/ql/qlcplus/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ql/qlcplus/package.nix b/pkgs/by-name/ql/qlcplus/package.nix
+index 64dd6a6cf2c2..2d30aa897a94 100644
+--- a/pkgs/by-name/ql/qlcplus/package.nix
++++ b/pkgs/by-name/ql/qlcplus/package.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qlcplus";
+-  version = "5.2.2";
++  version = "5.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mcallegari";
+     repo = "qlcplus";
+     rev = "QLC+_${version}";
+-    hash = "sha256-e8KyuCnzTUz/f6cfT7LyUQ9snaFBnE5WTc4FP7jhdRY=";
++    hash = "sha256-55Jy4t60Lc6YOGko6fW/pUjS5uAiNhVDn4bm8LBWkzI=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -62,6 +62,12 @@ stdenv.mkDerivation rec {
+ 
+     # Drop hardcoded "/usr" prefix so files install to $out instead of $out/usr
+     substituteInPlace variables.cmake --replace-fail 'set(INSTALLROOT "/usr")' 'set(INSTALLROOT "")'
++
++    # Keep our CMAKE_INSTALL_LIBDIR instead of recomputing it, which picks lib64
++    # and leaves the binary unable to find libqlcplusengine5.so
++    substituteInPlace variables.cmake \
++      --replace-fail 'unset(CMAKE_INSTALL_LIBDIR CACHE)' "" \
++      --replace-fail 'unset(CMAKE_INSTALL_LIBDIR)' ""
+   '';
+ 
+   cmakeFlags = [
