@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tideways-cli: 1.3.2 -> 1.3.4
-Date: Sat, 17 Oct 2026 06:21:29 +0000
-Message-ID: <574928.merged.1792218089@nixpkgs.nixlore.dev>
-In-Reply-To: <574928@nixpkgs.nixlore.dev>
-References: <574928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] orca-slicer: drop gcc-unwrapped
+Date: Sat, 17 Oct 2026 06:53:04 +0000
+Message-ID: <574908.merged.1792219984@nixpkgs.nixlore.dev>
+In-Reply-To: <574908@nixpkgs.nixlore.dev>
+References: <574908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574928
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574908
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4e86b5d4ba12f6050e4d09b0b964de1a704a51c.
+Merged into release-26.05 as b2a9a48d3e0b751af6e1fb05ed75b7291b990340.
