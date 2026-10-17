@@ -1,15 +1,16 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "RivoLink" <RivoLink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astroid: move to by-name
-Date: Fri, 16 Oct 2026 23:55:55 +0000
-Message-ID: <564916.merged.1792194955@nixpkgs.nixlore.dev>
-In-Reply-To: <564916@nixpkgs.nixlore.dev>
-References: <564916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leaf-markdown-viewer: init at 1.28.3
+Date: Sat, 17 Oct 2026 09:32:59 +0000
+Message-ID: <564648.c6232332949@nixpkgs.nixlore.dev>
+In-Reply-To: <564648@nixpkgs.nixlore.dev>
+References: <564648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564916
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564648#issuecomment-6232332949
+X-GitHub-Login: RivoLink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73a617327c70eed560f425f58ebe4fcda76df755.
+Hi @SuperSandro2000 
+Thank you for the explanation! I'll wait for it to update.
