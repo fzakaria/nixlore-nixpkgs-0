@@ -1,40 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] kaggle: migrate to by-name
-Date: Sat, 17 Oct 2026 11:37:18 +0000
-Message-ID: <575218.patch.2ea74d004a65@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] nodepy-runtime: migrate to by-name
+Date: Sat, 17 Oct 2026 11:37:19 +0000
+Message-ID: <575218.patch.fc047a02a310@nixpkgs.nixlore.dev>
 In-Reply-To: <575218@nixpkgs.nixlore.dev>
 References: <575218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575218/commits/2ea74d004a6511f569a44e6da1c75e3d04108a5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575218/commits/fc047a02a310084dc12b0e12def0b864a1b368ee
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ka/kaggle/package.nix | 1 +
- pkgs/top-level/all-packages.nix    | 2 --
+ pkgs/by-name/no/nodepy-runtime/package.nix | 1 +
+ pkgs/top-level/all-packages.nix            | 2 --
  2 files changed, 1 insertion(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/ka/kaggle/package.nix
+ create mode 100644 pkgs/by-name/no/nodepy-runtime/package.nix
 
-diff --git a/pkgs/by-name/ka/kaggle/package.nix b/pkgs/by-name/ka/kaggle/package.nix
+diff --git a/pkgs/by-name/no/nodepy-runtime/package.nix b/pkgs/by-name/no/nodepy-runtime/package.nix
 new file mode 100644
-index 000000000000..4bd50a30ae5b
+index 000000000000..d92d3b7b0f8a
 --- /dev/null
-+++ b/pkgs/by-name/ka/kaggle/package.nix
++++ b/pkgs/by-name/no/nodepy-runtime/package.nix
 @@ -0,0 +1 @@
-+{ python3Packages }: python3Packages.toPythonApplication python3Packages.kaggle
++{ python3Packages }: python3Packages.toPythonApplication python3Packages.nodepy-runtime
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ceb8b7f33dc2..e0e29a2ddc01 100644
+index e0e29a2ddc01..070a79086e05 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1462,8 +1462,6 @@ with pkgs;
-     enableDarwinSandbox = false;
-   };
+@@ -1498,8 +1498,6 @@ with pkgs;
  
--  kaggle = with python3Packages; toPythonApplication kaggle;
+   seaborn-data = callPackage ../tools/misc/seaborn-data { };
+ 
+-  nodepy-runtime = with python3.pkgs; toPythonApplication nodepy-runtime;
 -
-   # while building documentation meson may want to run binaries for host
-   # which needs an emulator
-   # example of an error which this fixes
+   nixpkgs-pytools = with python3.pkgs; toPythonApplication nixpkgs-pytools;
+ 
+   nsz = with python3.pkgs; toPythonApplication nsz;
