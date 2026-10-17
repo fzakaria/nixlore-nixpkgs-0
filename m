@@ -1,48 +1,31 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsa-firmware: build native cc for 32-bit ARM hosts
-Date: Sat, 17 Oct 2026 02:25:43 +0000
-Message-ID: <575089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsa-firmware: build native cc for 32-bit ARM hosts
+Date: Sat, 17 Oct 2026 02:25:44 +0000
+Message-ID: <575089.patch.766dd3da799a@nixpkgs.nixlore.dev>
+In-Reply-To: <575089@nixpkgs.nixlore.dev>
+References: <575089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575089/commits/766dd3da799a31a4afbeae37576fb54cd07462a0
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] i686-linux (emulated)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575089
-base-commit: 3bbfaec728549e0f8c8215439b51a02f73351d8a
+ pkgs/by-name/al/alsa-firmware/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/al/alsa-firmware/package.nix b/pkgs/by-name/al/alsa-firmware/package.nix
+index 140cb3bcd765..7b2ceb54fde1 100644
+--- a/pkgs/by-name/al/alsa-firmware/package.nix
++++ b/pkgs/by-name/al/alsa-firmware/package.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   depsBuildBuild = lib.optional (
+     stdenv.buildPlatform != stdenv.hostPlatform
+-    || stdenv.hostPlatform.isAarch64
++    || stdenv.hostPlatform.isAarch
+     || stdenv.hostPlatform.isLoongArch64
+     || stdenv.hostPlatform.isRiscV64
+   ) buildPackages.stdenv.cc;
