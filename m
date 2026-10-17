@@ -1,43 +1,26 @@
-From: "Anish Pallati" <i@anish.land>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] openfga: add nixos test to passthru.tests
-Date: Sat, 17 Oct 2026 06:12:13 +0000
-Message-ID: <575139.patch.b12d9dfac3b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/openfga: init
+Date: Sat, 17 Oct 2026 06:12:49 +0000
+Message-ID: <575139.r5556592348@nixpkgs.nixlore.dev>
 In-Reply-To: <575139@nixpkgs.nixlore.dev>
 References: <575139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575139/commits/b12d9dfac3b5a4945679c490fc22056bdac89e72
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575139#pullrequestreview-5556592348
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/op/openfga/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/op/openfga/package.nix b/pkgs/by-name/op/openfga/package.nix
-index 54b58b6f6aec..36efdfb1f383 100644
---- a/pkgs/by-name/op/openfga/package.nix
-+++ b/pkgs/by-name/op/openfga/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   installShellFiles,
-   nix-update-script,
-+  nixosTests,
-   versionCheckHook,
- }:
- 
-@@ -81,7 +82,10 @@ buildGoModule (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "version";
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    tests = { inherit (nixosTests) openfga; };
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = {
-     description = "High performance and flexible authorization/permission engine built for developers and inspired by Google Zanzibar";
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
