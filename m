@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wivrn: allow specifying a config file for wivrn
-Date: Sat, 10 Oct 2026 11:53:35 +0000
-Message-ID: <480752.r5478843638@nixpkgs.nixlore.dev>
-In-Reply-To: <480752@nixpkgs.nixlore.dev>
-References: <480752@nixpkgs.nixlore.dev>
+Subject: Re: mangowc install not possible
+Date: Sat, 17 Oct 2026 21:01:25 +0000
+Message-ID: <480631.c6240980637@nixpkgs.nixlore.dev>
+In-Reply-To: <480631@nixpkgs.nixlore.dev>
+References: <480631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480752#pullrequestreview-5478843638
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480631#issuecomment-6240980637
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Not enough useful info, closing. If you're still getting this issue, please make a Help topic on the [Discourse](https://discourse.nixos.org/) forums with your exact error and any relevant Nix code.
