@@ -1,33 +1,76 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] zizmor: 1.31.0 -> 1.31.1
-Date: Sun, 18 Oct 2026 16:26:15 +0000
-Message-ID: <575638.r5563861163@nixpkgs.nixlore.dev>
-In-Reply-To: <575638@nixpkgs.nixlore.dev>
-References: <575638@nixpkgs.nixlore.dev>
+Subject: Build failure: nodejs_26 on aarch64-linux
+Date: Sun, 18 Oct 2026 16:27:51 +0000
+Message-ID: <575657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575638#pullrequestreview-5563861163
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575657
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Looks good.
+- Unstable (26.11)
 
-## `nixpkgs-review` result
+### Steps to reproduce
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Only nodejs 26 on aarch64 seems to be affected: https://hydra.nixos.org/eval/1830315?filter=nodejs&compare=1830303&full=#tabs-still-fail
 
-Command: `nixpkgs-review pr 575638 --tests`
-Commit: `f2b7f6f02e9628ee71f417981d5156c55c202b5f`
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/349258878
+
+### Relevant log output
+
+```console
+https://hydra.nixos.org/log/aga5l14f7vp2gij7iy2a3lmd7ymc409i-nodejs-slim-26.12.0.drv
+
+The output looks garbled, I'm not exactly sure where it's failing.
+I've tried to build it locally but got impatient after the test suite slowed my laptop down for hours without finishing.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 7.1.10, NixOS, 26.11 (Zokor), 26.11.20260831.34ab990`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/fmasn49f010z71q951x7l7cbyld8p4fl-source`
+
+### Notify maintainers
+
+@aduh95
 
 ---
-### `x86_64-linux`
 
-  ✅ 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- zizmor
 
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/575657
