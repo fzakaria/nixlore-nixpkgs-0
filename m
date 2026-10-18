@@ -1,27 +1,17 @@
-From: "scottmckendry" <scottmckendry@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twingate: 2026.160.6555 -> 2026.239.6882
-Date: Sun, 18 Oct 2026 02:13:28 +0000
-Message-ID: <575463.c6244609808@nixpkgs.nixlore.dev>
-In-Reply-To: <575463@nixpkgs.nixlore.dev>
-References: <575463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: stop exporting glibc through LD_LIBRARY_PATH
+Date: Sun, 18 Oct 2026 02:14:21 +0000
+Message-ID: <575439.r5561074288@nixpkgs.nixlore.dev>
+In-Reply-To: <575439@nixpkgs.nixlore.dev>
+References: <575439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575463#issuecomment-6244609808
-X-GitHub-Login: scottmckendry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575439#pullrequestreview-5561074288
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 575463`
-Commit: `cb8039cc6f546e288237f5e416260c5db6782939`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- twingate
+This commit is a violation of the AI/Automation policy as the use of LLMs has not been appropriately disclosed per our standards.
