@@ -1,54 +1,39 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] sqlite: revert rebuild avoidance to fix lix rec-set-dynamic-attrs
-Date: Sun, 18 Oct 2026 05:21:11 +0000
-Message-ID: <575490.patch.226d17524adf@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] unixodbcDrivers.psql: 18.00.0001 -> 18.00.0002
+Date: Sun, 18 Oct 2026 05:21:12 +0000
+Message-ID: <575490.patch.6a87af150ded@nixpkgs.nixlore.dev>
 In-Reply-To: <575490@nixpkgs.nixlore.dev>
 References: <575490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490/commits/226d17524adf8729df13c7bc81f842d11d56560c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490/commits/6a87af150dedbd7fc6f93f42ec61aafac8bcce15
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-55495fcd009908af05262ecdb32e6f1bf03ee29e cherry-picked a change which
-used dynamic attributes in a `rec` attrset, which is warned on/banned by
-lix. this issue does not occur on `master` because `sqlite` was already
-migrated from `rec` to `finalAttrs` there. however, we have an even
-simpler fix: that commit was only written that way as rebuild avoidance
-for a66e91bfe80ca283699cc40cffb9943395cdeb81. since we're sending this
-to staging-26.05, let's just go back to the original version which
-does cause a ton of rebuilds; the cycle hasn't started yet so it doesn't
-cost anything.
-
-note: the actual cause for this commit to be made originally was
-0dc32d7e3b67ba09ad5f12996cccc2f664f23235, but that was never backported
-to stable, so this doesn't actually fix any failures on 26.05. but
-there's no harm in making tests pass properly on musl, i suppose.
+(cherry picked from commit dac44d4a952eb3c4da690aad741c1e3254788429)
 ---
- pkgs/development/libraries/sqlite/default.nix | 4 ++--
+ pkgs/by-name/ps/psqlodbc/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 925042fd892b..93afef7c99d7 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -113,7 +113,7 @@ stdenv.mkDerivation rec {
-   # capi3c.test is a copy of capi3.test, but upstream only disabled the
-   # intentional use-after-free cases in the original. They segfault with
-   # allocators that return freed memory to the OS eagerly, such as musl's.
--  ${if stdenv.hostPlatform.isMusl then "postPatch" else null} = ''
-+  postPatch = ''
-     substituteInPlace test/capi3c.test \
-       --replace-fail \
-         'if {[clang_sanitize_address]==0} {' \
-@@ -209,7 +209,7 @@ stdenv.mkDerivation rec {
-   checkTarget = lib.optionalString stdenv.hostPlatform.isStatic "fuzztest sourcetest";
-   # Neither GCC's libsanitizer nor compiler-rt's sanitizers are built for
-   # musl, so the fuzzcheck-asan and fuzzcheck-ubsan programs cannot be linked.
--  ${if stdenv.hostPlatform.isMusl then "checkFlags" else null} = [ "TSTRNNR_OPTS=~fuzzcheck-%san" ];
-+  checkFlags = lib.optionals stdenv.hostPlatform.isMusl [ "TSTRNNR_OPTS=~fuzzcheck-%san" ];
+diff --git a/pkgs/by-name/ps/psqlodbc/package.nix b/pkgs/by-name/ps/psqlodbc/package.nix
+index e62928863aac..b38c756eee66 100644
+--- a/pkgs/by-name/ps/psqlodbc/package.nix
++++ b/pkgs/by-name/ps/psqlodbc/package.nix
+@@ -18,13 +18,13 @@ assert lib.xor withLibiodbc withUnixODBC;
  
-   passthru = {
-     tests = {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "psqlodbc";
+-  version = "18.00.0001";
++  version = "18.00.0002";
+ 
+   src = fetchFromGitHub {
+     owner = "postgresql-interfaces";
+     repo = "psqlodbc";
+     tag = "REL-${lib.replaceString "." "_" finalAttrs.version}";
+-    hash = "sha256-gCacZjP0FkCEuZRBfawZ2B3BcjR/sV1fypuT8XD2l+A=";
++    hash = "sha256-qzbyo9P/o784Ux3KDA8NDMbcm0EbnfG8LiBLRk6n698=";
+   };
+ 
+   buildInputs = [
