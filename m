@@ -1,19 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luarocks-packages-updater: reject invalid output and report failed updates
-Date: Sun, 18 Oct 2026 09:36:31 +0000
-Message-ID: <574856.r5562391778@nixpkgs.nixlore.dev>
-In-Reply-To: <574856@nixpkgs.nixlore.dev>
-References: <574856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scx.rustcheds: 1.1.2 -> 1.1.4
+Date: Sun, 18 Oct 2026 09:40:52 +0000
+Message-ID: <574970.r5562415182@nixpkgs.nixlore.dev>
+In-Reply-To: <574970@nixpkgs.nixlore.dev>
+References: <574970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574856#pullrequestreview-5562391778
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574970#pullrequestreview-5562415182
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I'll let you merge (in case you want to upgrade luarocks-nix with your merged fix as well).
+ok, so as far as i can tell the regression is indeed fixed. diff looks good too
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+Reviewed-by: zimward <zimward@users.noreply.github.com>
