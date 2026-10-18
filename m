@@ -1,48 +1,31 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guetzli: add riscv64-linux support
-Date: Sun, 18 Oct 2026 13:31:44 +0000
-Message-ID: <575606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guetzli: add riscv64-linux support
+Date: Sun, 18 Oct 2026 13:31:45 +0000
+Message-ID: <575606.patch.0c386ae0bf24@nixpkgs.nixlore.dev>
+In-Reply-To: <575606@nixpkgs.nixlore.dev>
+References: <575606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575606/commits/0c386ae0bf24ac994ee7c75438e20cacdeb3ec00
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] riscv64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575606
-base-commit: 638da74e52b2ca3c8c5c3450006bf1e7aa89ffd0
+ pkgs/by-name/gu/guetzli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gu/guetzli/package.nix b/pkgs/by-name/gu/guetzli/package.nix
+index 2ecb32068b3e..3666fe24c0b4 100644
+--- a/pkgs/by-name/gu/guetzli/package.nix
++++ b/pkgs/by-name/gu/guetzli/package.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation {
+     longDescription = "Guetzli is a JPEG encoder that aims for excellent compression density at high visual quality.";
+     homepage = "https://github.com/google/guetzli";
+     license = lib.licenses.asl20;
+-    platforms = lib.platforms.x86_64;
++    platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.seppeljordan ];
+     mainProgram = "guetzli";
+   };
