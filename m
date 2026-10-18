@@ -1,15 +1,15 @@
-From: "jgopel" <jgopel@users.noreply.github.com>
+From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins: fix update script writing wrong zipHash
-Date: Sun, 18 Oct 2026 15:42:39 +0000
-Message-ID: <572162.c6251828831@nixpkgs.nixlore.dev>
-In-Reply-To: <572162@nixpkgs.nixlore.dev>
-References: <572162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cf: init at 1.0.0-beta.13
+Date: Sun, 18 Oct 2026 15:59:29 +0000
+Message-ID: <572127.c6251998652@nixpkgs.nixlore.dev>
+In-Reply-To: <572127@nixpkgs.nixlore.dev>
+References: <572127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572162#issuecomment-6251828831
-X-GitHub-Login: jgopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572127#issuecomment-6251998652
+X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You mean update this PR to use this method? If so, definitely - I'll get churning on that right now.
+See also #569193.
