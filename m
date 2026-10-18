@@ -1,15 +1,21 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "prez" <prez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultrastar-play: init at 1.7.1-beta1
-Date: Fri, 16 Oct 2026 17:23:22 +0000
-Message-ID: <524056.closed.1792171402@nixpkgs.nixlore.dev>
-In-Reply-To: <524056@nixpkgs.nixlore.dev>
-References: <524056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Passage: Add plugin passthru
+Date: Sun, 18 Oct 2026 17:54:48 +0000
+Message-ID: <524417.c6253186810@nixpkgs.nixlore.dev>
+In-Reply-To: <524417@nixpkgs.nixlore.dev>
+References: <524417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524056
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524417#issuecomment-6253186810
+X-GitHub-Login: prez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think this broke the macos package.
+
+```diff
+-      --replace-fail '"$(DESTDIR)$(LIBDIR)/passage' '"$(DESTDIR)$(LIBDIR)/password-store'
++      --replace-fail '"$(DESTDIR)$(LIBDIR)/passage' '"$(DESTDIR)$(LIBDIR)/password-store' \
++      --replace-fail 'source "$(LIBDIR)/passage/platform.sh"' 'source "$(LIBDIR)/password-store/platform.sh"'
+```
