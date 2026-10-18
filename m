@@ -1,15 +1,32 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.11.0 -> 2.12.1
-Date: Sun, 18 Oct 2026 14:35:11 +0000
-Message-ID: <569151.merged.1792334111@nixpkgs.nixlore.dev>
-In-Reply-To: <569151@nixpkgs.nixlore.dev>
-References: <569151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuna: init at 1.980
+Date: Sun, 18 Oct 2026 19:07:51 +0000
+Message-ID: <569190.c6253936126@nixpkgs.nixlore.dev>
+In-Reply-To: <569190@nixpkgs.nixlore.dev>
+References: <569190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569151
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569190#issuecomment-6253936126
+X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 382a839c7e9e883bba56c8052b08e222e36073be.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569190 --tests`
+Commit: `d86eb5459def4645581b3ae815245e64e56f78bc`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- kuna.tests.version
+- kuna.tests.smoke
+
+  ✅ 1 package built:
+
+- kuna
