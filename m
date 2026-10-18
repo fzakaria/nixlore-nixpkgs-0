@@ -1,50 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [26.05] victoriatraces: 0.9.3 -> 0.12.0
-Date: Sun, 18 Oct 2026 22:05:07 +0000
-Message-ID: <575764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] victoriatraces: 0.9.3 -> 0.9.4
+Date: Sun, 18 Oct 2026 22:05:08 +0000
+Message-ID: <575764.patch.c02d1bff7c2c@nixpkgs.nixlore.dev>
+In-Reply-To: <575764@nixpkgs.nixlore.dev>
+References: <575764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575764/commits/c02d1bff7c2c4f58e24fa97548bc51dd87b44a39
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm mainly interested in the security fixes from 0.12, although the blast-radius is likely very small.
-The project is explicitly marked as WIP, so the few small changes are probably not a concern to any users.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+ChangeLog: https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.9.4
+(cherry picked from commit 53d73ac204a38b85a9478cd84dec740331011f2c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575764
-base-commit: e16b7a8dc0d467861b053a85f437d7dede44963c
+ pkgs/by-name/vi/victoriatraces/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/victoriatraces/package.nix b/pkgs/by-name/vi/victoriatraces/package.nix
+index 2c0f2bdc6a35..d3fa88fea072 100644
+--- a/pkgs/by-name/vi/victoriatraces/package.nix
++++ b/pkgs/by-name/vi/victoriatraces/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildGo126Module (finalAttrs: {
+   pname = "VictoriaTraces";
+-  version = "0.9.3";
++  version = "0.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = "VictoriaMetrics";
+     repo = "VictoriaTraces";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jyVHqdnnvLEYFFVUwXNf/B9vSwKwPrE5iJzlRccOhTg=";
++    hash = "sha256-tIYiyaYHJzlOHeGSu+DlLTvxc5SrVWA76pMTCrJtwbE=";
+   };
+ 
+   vendorHash = null;
