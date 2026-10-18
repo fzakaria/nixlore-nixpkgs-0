@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] osv-scanner: add passthru.updateScript
-Date: Sun, 18 Oct 2026 17:07:14 +0000
-Message-ID: <575666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osv-scanner: add passthru.updateScript
+Date: Sun, 18 Oct 2026 17:07:15 +0000
+Message-ID: <575666.patch.dbc03a3c58a0@nixpkgs.nixlore.dev>
+In-Reply-To: <575666@nixpkgs.nixlore.dev>
+References: <575666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575666/commits/dbc03a3c58a00755a26c09ff232667c01096a414
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #566630.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Sonnet 5 (claude-sonnet-5)
+(cherry picked from commit 60e45348701f6a505bfa5d082875493a5d7913a7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575666
-base-commit: c43847aefb4e955432daa6cbbbcf6f9034bd9cc4
+ pkgs/by-name/os/osv-scanner/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/os/osv-scanner/package.nix b/pkgs/by-name/os/osv-scanner/package.nix
+index 3959d6de4534..d51baaea9beb 100644
+--- a/pkgs/by-name/os/osv-scanner/package.nix
++++ b/pkgs/by-name/os/osv-scanner/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildGo127Module,
+   fetchFromGitHub,
++  nix-update-script,
+   testers,
+   osv-scanner,
+ }:
+@@ -34,8 +35,11 @@ buildGo127Module (finalAttrs: {
+   # Tests require network connectivity to query https://api.osv.dev.
+   doCheck = false;
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = osv-scanner;
++  passthru = {
++    tests.version = testers.testVersion {
++      package = osv-scanner;
++    };
++    updateScript = nix-update-script { };
+   };
+ 
+   meta = {
