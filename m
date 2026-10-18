@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kddockwidgets: 2.4.1 -> 2.5.0
-Date: Sun, 18 Oct 2026 20:22:51 +0000
-Message-ID: <575739.patch.1d15a7a4cb83@nixpkgs.nixlore.dev>
-In-Reply-To: <575739@nixpkgs.nixlore.dev>
-References: <575739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastp: add riscv64-linux support
+Date: Sun, 18 Oct 2026 20:25:00 +0000
+Message-ID: <575723.c6254729752@nixpkgs.nixlore.dev>
+In-Reply-To: <575723@nixpkgs.nixlore.dev>
+References: <575723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575739/commits/1d15a7a4cb83bce10886578469426af65928f98c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575723#issuecomment-6254729752
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kd/kddockwidgets/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kd/kddockwidgets/package.nix b/pkgs/by-name/kd/kddockwidgets/package.nix
-index 493f00ed10a2..3734121536d8 100644
---- a/pkgs/by-name/kd/kddockwidgets/package.nix
-+++ b/pkgs/by-name/kd/kddockwidgets/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "KDDockWidgets";
--  version = "2.4.1";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "KDAB";
-     repo = "KDDockWidgets";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Bb9ZQTJ77Brn0XQY2DaBB68xk3Hw1ORuIU0xWIBVmhg=";
-+    sha256 = "sha256-vYbEpP+QZ+vjdBWW2mfSwzzDOa1UfYersyoypbBUZvc=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575723 --package fastp`
+Commit: `9dcd46e6b5ca89264f04d5460ef12c89ab04f0fb`
+
+---
+### `loongarch64-linux`
+
+  ✅ 1 package built:
+
+- fastp
