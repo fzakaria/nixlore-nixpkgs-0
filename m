@@ -1,89 +1,58 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python3Packages.pygame: cleanup, fix build
-Date: Sun, 18 Oct 2026 12:53:54 +0000
-Message-ID: <575599.patch.c216569daea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.npe2: 0.8.1 -> 0.10.0
+Date: Sun, 18 Oct 2026 12:53:55 +0000
+Message-ID: <575599.patch.15b82bcb829a@nixpkgs.nixlore.dev>
 In-Reply-To: <575599@nixpkgs.nixlore.dev>
 References: <575599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575599/commits/c216569daea561abe0f2e30db34b3a680c0a2c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575599/commits/15b82bcb829a6f1ccdadc59114fac8fe188a57ab
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pygame-original/default.nix               | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+Diff: https://github.com/napari/npe2/compare/v0.8.1...v0.10.0
 
-diff --git a/pkgs/development/python-modules/pygame-original/default.nix b/pkgs/development/python-modules/pygame-original/default.nix
-index 34e95a42fbf4..1ec5883c2bab 100644
---- a/pkgs/development/python-modules/pygame-original/default.nix
-+++ b/pkgs/development/python-modules/pygame-original/default.nix
-@@ -27,10 +27,11 @@
-   SDL2_ttf,
- }:
+Changelog: https://github.com/napari/npe2/releases/tag/v0.10.0
+---
+ pkgs/development/python-modules/npe2/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/npe2/default.nix b/pkgs/development/python-modules/npe2/default.nix
+index 6a7eb8a31bce..e84e6ba998dd 100644
+--- a/pkgs/development/python-modules/npe2/default.nix
++++ b/pkgs/development/python-modules/npe2/default.nix
+@@ -15,7 +15,6 @@
+   pydantic-extra-types,
+   pyyaml,
+   rich,
+-  tomli,
+   tomli-w,
+   typer,
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pygame";
-   version = "2.6.1";
+@@ -34,14 +33,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "npe2";
+-  version = "0.8.1";
++  version = "0.10.0";
    pyproject = true;
-+  __structuredAttrs = true;
  
-   # https://github.com/NixOS/nixpkgs/pull/475917
-   disabled = pythonAtLeast "3.14";
-@@ -38,7 +39,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "pygame";
-     repo = "pygame";
--    tag = version;
-+    tag = finalAttrs.version;
-     # Unicode file names lead to different checksums on HFS+ vs. other
-     # filesystems because of unicode normalisation. The documentation
-     # has such files and will be removed.
-@@ -54,13 +55,13 @@ buildPythonPackage rec {
-           "${lib.getDev dep}/"
-           "${lib.getDev dep}/include"
-           "${lib.getDev dep}/include/SDL2"
--        ]) buildInputs
-+        ]) finalAttrs.buildInputs
-       );
-       buildinputs_lib = builtins.toJSON (
-         builtins.concatMap (dep: [
-           "${lib.getLib dep}/"
-           "${lib.getLib dep}/lib"
--        ]) buildInputs
-+        ]) finalAttrs.buildInputs
-       );
-     })
- 
-@@ -81,6 +82,14 @@ buildPythonPackage rec {
-     substituteInPlace src_py/sysfont.py \
-       --replace-fail 'path="fc-list"' 'path="${fontconfig}/bin/fc-list"' \
-       --replace-fail /usr/X11/bin/fc-list ${fontconfig}/bin/fc-list
-+  ''
-+  # Cython >= 3.3 errors out with "Illegal use of special attribute __dict__".
-+  # The assignment is redundant: Cython already allocates __dict__ in tp_new.
-+  + ''
-+    substituteInPlace src_c/cython/pygame/_sprite.pyx \
-+      --replace-fail \
-+        "        self.__dict__ = {}" \
-+        ""
-   '';
+     owner = "napari";
+     repo = "npe2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cR7hf5v+RgcENY3rSHnOB4E/TONVYvHKS5i3Kv1Sbuc=";
++    hash = "sha256-/yNndjCwPhYeH+oLG7hKTjJkGl5ySic4Uy9+18VEfVs=";
+   };
  
    build-system = [
-@@ -133,11 +142,11 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python library for games (original distribution)";
-     homepage = "https://github.com/pygame/pygame";
--    changelog = "https://github.com/pygame/pygame/releases/tag/${src.tag}";
-+    changelog = "https://github.com/pygame/pygame/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [ emilytrau ];
-     platforms = lib.platforms.unix;
-     # https://github.com/pygame/pygame/issues/4706
-     broken = pythonAtLeast "3.14";
-   };
--}
-+})
+@@ -57,7 +56,6 @@ buildPythonPackage (finalAttrs: {
+     pydantic-extra-types
+     pyyaml
+     rich
+-    tomli
+     tomli-w
+     typer
+   ];
