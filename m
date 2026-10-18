@@ -1,19 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ruby_3_3: drop
-Date: Sun, 18 Oct 2026 08:27:31 +0000
-Message-ID: <575425.r5562113814@nixpkgs.nixlore.dev>
-In-Reply-To: <575425@nixpkgs.nixlore.dev>
-References: <575425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-sq: 1.4.1 -> 1.5.0
+Date: Sun, 18 Oct 2026 08:27:52 +0000
+Message-ID: <575337.c6247632849@nixpkgs.nixlore.dev>
+In-Reply-To: <575337@nixpkgs.nixlore.dev>
+References: <575337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575425#pullrequestreview-5562113814
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575337#issuecomment-6247632849
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-For GitLab
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Thanks a lot for taking care of all the details!
