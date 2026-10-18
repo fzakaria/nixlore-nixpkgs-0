@@ -1,30 +1,27 @@
 From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tabularis: 0.22.0 -> 0.28.0
-Date: Sun, 18 Oct 2026 22:55:46 +0000
-Message-ID: <574195.c6256200128@nixpkgs.nixlore.dev>
-In-Reply-To: <574195@nixpkgs.nixlore.dev>
-References: <574195@nixpkgs.nixlore.dev>
+Date: Sun, 18 Oct 2026 23:06:51 +0000
+Message-ID: <574195.rc4309158869@nixpkgs.nixlore.dev>
+In-Reply-To: <574195.rc4307106204@nixpkgs.nixlore.dev>
+References: <574195@nixpkgs.nixlore.dev> <574195.rc4307106204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574195#issuecomment-6256200128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574195#discussion_r4309158869
 X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ta/tabularis/package.nix b/pkgs/by-name/ta/tabularis/package.nix
+> @@ -64,9 +64,42 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +      "ssm_tunnel::tests::extend_path_tests::appends_well_known_directories_after_the_inherited_ones"
+> +      "theme_packages::tests::author_journeys::author_generated_archives_use_read_only_discovery_and_exact_tracked_registry_updates"
+> +      "theme_packages::tests::transport::cancellation_during_redirected_download_has_no_commit_or_profile_write"
+> +      "theme_packages::tests::transport::integrity_and_download_limits_leave_the_previous_installation_unchanged"
+> +      "theme_packages::tests::transport::latest_and_explicit_updates_follow_one_tracked_redirect_and_preserve_preferences"
+> +      "theme_packages::tests::transport_edges::latest_archive_version_drift_preserves_the_previous_package"
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
-
-Command: `nixpkgs-review pr 574195`
-Commit: [`277f8dcc01e2d0cf26b3ade470829ea5ff75dc8d`](https://github.com/NixOS/nixpkgs/commit/277f8dcc01e2d0cf26b3ade470829ea5ff75dc8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/277f8dcc01e2d0cf26b3ade470829ea5ff75dc8d..pull/574195/head))
-Merge: [`ca506e5d4931500af536e9453525ba51d6c502be`](https://github.com/NixOS/nixpkgs/commit/ca506e5d4931500af536e9453525ba51d6c502be)
-
-Logs: https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/39169851879/attempts/1
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tabularis
+I forgot about it, thank you
