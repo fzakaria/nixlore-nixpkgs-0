@@ -1,15 +1,15 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charles: 5.2.1 -> 5.2.2
-Date: Sun, 18 Oct 2026 06:26:54 +0000
-Message-ID: <573473.closed.1792304814@nixpkgs.nixlore.dev>
-In-Reply-To: <573473@nixpkgs.nixlore.dev>
-References: <573473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: use FFmpeg v8
+Date: Sun, 18 Oct 2026 08:37:37 +0000
+Message-ID: <573316.merged.1792312657@nixpkgs.nixlore.dev>
+In-Reply-To: <573316@nixpkgs.nixlore.dev>
+References: <573316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573473
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573316
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as da5c0a8370d8e342a191c610e91d4fc281025046.
