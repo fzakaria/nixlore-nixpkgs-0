@@ -1,50 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] karakeep: 0.33.2 -> 0.34.0
-Date: Sun, 18 Oct 2026 23:36:19 +0000
-Message-ID: <575794.patch.7362c2c652aa@nixpkgs.nixlore.dev>
-In-Reply-To: <575794@nixpkgs.nixlore.dev>
-References: <575794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stasis: 1.6.3 -> 1.7.0
+Date: Sun, 18 Oct 2026 23:36:57 +0000
+Message-ID: <575789.c6256578764@nixpkgs.nixlore.dev>
+In-Reply-To: <575789@nixpkgs.nixlore.dev>
+References: <575789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575794/commits/7362c2c652aa6623856a8fe7f26d8d36a36c2218
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575789#issuecomment-6256578764
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/karakeep-app/karakeep/compare/cli/v0.33.2...cli/v0.34.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/karakeep-app/karakeep/releases/tag/v0.34.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+
+Command: `nixpkgs-review pr 575789`
+Commit: [`14cc16277dabfe55efc3136833c1adac6f027f02`](https://github.com/NixOS/nixpkgs/commit/14cc16277dabfe55efc3136833c1adac6f027f02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14cc16277dabfe55efc3136833c1adac6f027f02..pull/575789/head))
+Merge: [`95ff3add6988216bef400ba70b021836ad2b58f0`](https://github.com/NixOS/nixpkgs/commit/95ff3add6988216bef400ba70b021836ad2b58f0)
+
+Logs: https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/39176690555/attempts/1
+
 ---
- pkgs/by-name/ka/karakeep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
-index a395da546820..9e3c9455e45b 100644
---- a/pkgs/by-name/ka/karakeep/package.nix
-+++ b/pkgs/by-name/ka/karakeep/package.nix
-@@ -18,13 +18,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "karakeep";
--  version = "0.33.2";
-+  version = "0.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "karakeep-app";
-     repo = "karakeep";
-     tag = "cli/v${finalAttrs.version}";
--    hash = "sha256-NsVe8jyGjXZ4fvQqxwHqHlTpaAD89+76rx0TsyFPTjs=";
-+    hash = "sha256-UgsT5tVB8AmXzpO6KynH3kT38RCX8LEHMTDhQZBii+8=";
-   };
- 
-   patches = [
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-BcEhsyRENarAhF9MyHdDjSycchJ0vm/78FbE78Gl19E=";
-+    hash = "sha256-0l84j5g33ngDHYyzefXRkic3mpqZ4cXP1MEZfyWEGt8=";
-   };
-   buildPhase = ''
-     runHook preBuild
+  :white_check_mark: 1 package built:
+
+- stasis
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stasis
