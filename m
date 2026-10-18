@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.monai: 1.5.2 -> 1.6.1
-Date: Sun, 18 Oct 2026 19:29:22 +0000
-Message-ID: <575044.merged.1792351762@nixpkgs.nixlore.dev>
-In-Reply-To: <575044@nixpkgs.nixlore.dev>
-References: <575044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: remove benaryorg
+Date: Sun, 18 Oct 2026 19:39:21 +0000
+Message-ID: <574904.c6254270189@nixpkgs.nixlore.dev>
+In-Reply-To: <574904@nixpkgs.nixlore.dev>
+References: <574904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575044
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574904#issuecomment-6254270189
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e11dd37a016007effd459e09df76b0350751ec8e.
+@benaryorg So for example, if you have a forge (e.g. your self-hosted one?) where I can subscribe to, so that in case you make a PR for a newer Ceph version or dependencies fix or similar, before I do, we can iterate there, and I can PR it to nixpkgs once we like the result.
