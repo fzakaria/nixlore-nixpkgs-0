@@ -1,56 +1,149 @@
-From: "notaclementine" <notaclementine@users.noreply.github.com>
+From: "Connor Alecks" <git@econnah.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btop: add normaliseNixPaths override
-Date: Sun, 18 Oct 2026 01:23:34 +0000
-Message-ID: <575458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btop: add normaliseNixPaths override
+Date: Sun, 18 Oct 2026 01:23:35 +0000
+Message-ID: <575458.patch.e9c1bdef2306@nixpkgs.nixlore.dev>
+In-Reply-To: <575458@nixpkgs.nixlore.dev>
+References: <575458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575458/commits/e9c1bdef2306939d454d308980527ae5ef68937a
 X-GitHub-Login: notaclementine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-A redo of [this pr](https://github.com/NixOS/nixpkgs/pull/575237) which was accidentally merged. I made this pr since it seems to be quite nix specific and would be nice for people to have, the diff itself seems quite stable since it hasnt needed to be updated once since it was [made](https://github.com/NotAShelf/nyxexprs/blob/main/pkgs/btop/patches/normalize_processes.patch) but I understand the points you made in the previous pr.
-
-Add an optional nix override for a popular btop patch that allows you to hide the /nix/store/hash- for your processes to improve readability.
-without:
-https://github.com/user-attachments/assets/e2fbad38-5d69-45fb-a66c-faec31808daf
-
-with:
-https://github.com/user-attachments/assets/fda82ed1-6df8-48f5-b70c-e433efcd8cfd
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575458
-base-commit: c908d4eaa1bbd207b08a4caaae986734cd03a5f3
+ .../by-name/bt/btop/normalise-processes.patch | 100 ++++++++++++++++++
+ pkgs/by-name/bt/btop/package.nix              |   5 +
+ 2 files changed, 105 insertions(+)
+ create mode 100644 pkgs/by-name/bt/btop/normalise-processes.patch
+
+diff --git a/pkgs/by-name/bt/btop/normalise-processes.patch b/pkgs/by-name/bt/btop/normalise-processes.patch
+new file mode 100644
+index 000000000000..a83c1a0869ce
+--- /dev/null
++++ b/pkgs/by-name/bt/btop/normalise-processes.patch
+@@ -0,0 +1,100 @@
++From f35abef6dd17c2704f3d84e1bee0acaac9d035e1 Mon Sep 17 00:00:00 2001
++From: NotAShelf <raf@notashelf.dev>
++Date: Tue, 25 Nov 2025 17:29:51 +0300
++Subject: [PATCH] Add Nix store path normalization for process monitor
++
++---
++ src/linux/btop_collect.cpp | 62 +++++++++++++++++++++++++++++++++++++-
++ 1 file changed, 61 insertions(+), 1 deletion(-)
++
++diff --git a/src/linux/btop_collect.cpp b/src/linux/btop_collect.cpp
++index eebaa50..b895320 100644
++--- a/src/linux/btop_collect.cpp
+++++ b/src/linux/btop_collect.cpp
++@@ -94,6 +94,54 @@ long long get_monotonicTimeUSec()
++ 	return time.tv_sec * 1000000 + time.tv_nsec / 1000;
++ }
++ 
+++//? Nix store path normalization
+++string normalize_nix_path(const string& path) {
+++	// Check if path starts with /nix/store/
+++	if (path.rfind("/nix/store/", 0) != 0) {
+++		return path;
+++	}
+++	
+++	// Find the end of the hash (31 characters after /nix/store/)
+++	const size_t hash_start = 12; // length of "/nix/store/"
+++	if (path.length() <= hash_start + 31) {
+++		return path;
+++	}
+++	
+++	// Look for the end of the hash (first dash after 31 chars)
+++	size_t hash_end = path.find('-', hash_start);
+++	if (hash_end == string::npos || hash_end != hash_start + 31) {
+++		return path;
+++	}
+++	
+++	// Extract the name part after the hash
+++	string name_part = path.substr(hash_end + 1);
+++	
+++	// Check if the binary is in /libexec or /bin
+++	size_t bin_pos = name_part.find("/bin/");
+++	size_t libexec_pos = name_part.find("/libexec/");
+++	if (bin_pos != string::npos || libexec_pos != string::npos) {
+++		// Strip the directory and return just the binary name
+++		size_t slash_pos = (bin_pos != string::npos) ? bin_pos + 1 : libexec_pos + 1;
+++		size_t next_slash = name_part.find('/', slash_pos);
+++		if (next_slash != string::npos) {
+++			return name_part.substr(next_slash + 1);
+++		}
+++	}
+++	
+++	// Handle wrapped programs: .program-wrapped -> program-wrapped
+++	if (name_part.rfind(".", 0) == 0 && name_part.find("-wrapped") != string::npos) {
+++		return name_part.substr(1); // Remove the leading dot
+++	}
+++	
+++	// Handle wrapped programs in directories: name/.program-wrapped -> program-wrapped
+++	size_t wrapped_pos = name_part.find("/.");
+++	if (wrapped_pos != string::npos && name_part.find("-wrapped", wrapped_pos) != string::npos) {
+++		return name_part.substr(wrapped_pos + 2); // Remove "/."
+++	}
+++	
+++	return name_part;
+++}
+++
++ }
++ 
++ namespace Cpu {
++@@ -3012,6 +3060,8 @@ namespace Proc {
++ 					if (not pread.good()) continue;
++ 					getline(pread, new_proc.name);
++ 					pread.close();
+++					//? Apply Nix store path normalization
+++					new_proc.name = normalize_nix_path(new_proc.name);
++ 					//? Check for whitespace characters in name and set offset to get correct fields from stat file
++ 					new_proc.name_offset = rng::count(new_proc.name, ' ');
++ 
++@@ -3026,7 +3076,17 @@ namespace Proc {
++ 						}
++ 					}
++ 					pread.close();
++-					if (not new_proc.cmd.empty()) new_proc.cmd.pop_back();
+++					if (not new_proc.cmd.empty()) {
+++						new_proc.cmd.pop_back();
+++						//? Apply Nix store path normalization to first argument (program path)
+++						size_t space_pos = new_proc.cmd.find(' ');
+++						if (space_pos != string::npos) {
+++							string first_arg = new_proc.cmd.substr(0, space_pos);
+++							new_proc.cmd = normalize_nix_path(first_arg) + new_proc.cmd.substr(space_pos);
+++						} else {
+++							new_proc.cmd = normalize_nix_path(new_proc.cmd);
+++						}
+++					}
++ 
++ 					pread.open(d.path() / "status");
++ 					if (not pread.good()) continue;
++-- 
++2.51.0
++
++
+diff --git a/pkgs/by-name/bt/btop/package.nix b/pkgs/by-name/bt/btop/package.nix
+index 1d52d0885475..f72705d6c728 100644
+--- a/pkgs/by-name/bt/btop/package.nix
++++ b/pkgs/by-name/bt/btop/package.nix
+@@ -12,6 +12,7 @@
+   rocmPackages,
+   cudaSupport ? config.cudaSupport,
+   rocmSupport ? config.rocmSupport,
++  normaliseNixPaths ? false,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -25,6 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-3gECGBSWcGTYQkUlD4X2zrxZVvH2x2xfh5zdZ2jJbDQ=";
+   };
+ 
++  patches = lib.optionals normaliseNixPaths [
++    ./normalise-processes.patch
++  ];
++
+   nativeBuildInputs = [
+     cmake
+   ]
