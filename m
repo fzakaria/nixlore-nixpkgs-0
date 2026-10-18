@@ -1,15 +1,15 @@
-From: "soundtracksfortheblind" <soundtracksfortheblind@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: No EGL / GL configurations available across GPU terminals (Kitty, Ghostty, Alacritty) on Intel Broadwell
-Date: Fri, 16 Oct 2026 19:08:23 +0000
-Message-ID: <557626.c6222778981@nixpkgs.nixlore.dev>
-In-Reply-To: <557626@nixpkgs.nixlore.dev>
-References: <557626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basicswap: 0.17.9 -> 0.19.0
+Date: Sun, 18 Oct 2026 12:13:28 +0000
+Message-ID: <557713.closed.1792325608@nixpkgs.nixlore.dev>
+In-Reply-To: <557713@nixpkgs.nixlore.dev>
+References: <557713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557626#issuecomment-6222778981
-X-GitHub-Login: soundtracksfortheblind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557713
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i've been having this issue with a Intel Haswell integrated gpu. seems like a Hyprland specific issue since kitty works just fine on Niri.
+Closed without merging.
