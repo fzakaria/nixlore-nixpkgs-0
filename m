@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dysk: 3.7.1 -> 3.8.1
-Date: Sun, 18 Oct 2026 16:06:00 +0000
-Message-ID: <575650.patch.2eca81b99789@nixpkgs.nixlore.dev>
-In-Reply-To: <575650@nixpkgs.nixlore.dev>
-References: <575650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-machine-learning: fix OpenVINO GPU session loading
+Date: Sun, 18 Oct 2026 16:06:23 +0000
+Message-ID: <575639.rc4307716791@nixpkgs.nixlore.dev>
+In-Reply-To: <575639.patch.2b1c6a6209e0@nixpkgs.nixlore.dev>
+References: <575639@nixpkgs.nixlore.dev> <575639.patch.2b1c6a6209e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575650/commits/2eca81b99789798f032b654f5f9d4b679241376f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575639#discussion_r4307716791
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dy/dysk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
+> @@ -18,6 +20,12 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+>  
+>    __structuredAttrs = true;
+>  
+> +  postPatch = ''
+> +    substituteInPlace immich_ml/sessions/ort.py \
+> +      --replace-fail 'Path(ort.__file__).parent / "capi" / "libopenvino_c.so"' '"${lib.getLib openvino}/lib/libopenvino_c.so"' \
 
-diff --git a/pkgs/by-name/dy/dysk/package.nix b/pkgs/by-name/dy/dysk/package.nix
-index 0379ba0eab89..37959532f1f9 100644
---- a/pkgs/by-name/dy/dysk/package.nix
-+++ b/pkgs/by-name/dy/dysk/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dysk";
--  version = "3.7.1";
-+  version = "3.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = "dysk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-23sMS/ioKSmvKb0DznGLO3YMyMTIlbjEwyT6uG/WxZA=";
-+    hash = "sha256-U39Z4C+o4YlIys3RyS0GiKztkE0bhgFpyHvfG2WmuxQ=";
-   };
- 
--  cargoHash = "sha256-sJdTR+xIAisTrsZ/It08WWRwZmtVK/btYoqT3MgNrOA=";
-+  cargoHash = "sha256-5fCKEQVA/W72ssLDf1JgF07wpTv9xqkw4VlUoIj6lYs=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Can this be patched in the onnxruntime package?
