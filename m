@@ -1,19 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfmt: rename attribute to jfmt-rs
-Date: Sun, 18 Oct 2026 14:02:37 +0000
-Message-ID: <575288.r5563296586@nixpkgs.nixlore.dev>
-In-Reply-To: <575288@nixpkgs.nixlore.dev>
-References: <575288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] SDL{,2}_{image,mixer,net,ttf}: add CPE and pkg-config testers
+Date: Sun, 18 Oct 2026 14:02:54 +0000
+Message-ID: <575541.merged.1792332174@nixpkgs.nixlore.dev>
+In-Reply-To: <575541@nixpkgs.nixlore.dev>
+References: <575541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575288#pullrequestreview-5563296586
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575541
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks good to me pending ci
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Merged into master as 425dbf82ca0caa4e42f6b17f1d102af13d4ee1f7.
