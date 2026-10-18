@@ -1,45 +1,46 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages.system76: install module through modules_install
-Date: Sun, 18 Oct 2026 19:27:26 +0000
-Message-ID: <575724.patch.e5d3094c67ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.system76-io: install modules through modules_install
+Date: Sun, 18 Oct 2026 19:27:27 +0000
+Message-ID: <575724.patch.804340756be7@nixpkgs.nixlore.dev>
 In-Reply-To: <575724@nixpkgs.nixlore.dev>
 References: <575724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575724/commits/e5d3094c67ba81a57311c8b0f03e9feb72de6c0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575724/commits/804340756be71942f5f87d38897b05f35356a203
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The install phase copied system76.ko into the output by hand, bypassing
-the Kbuild module installation.  Since #571181, kernelModuleMakeFlags
-makes Kbuild sign each module with kmodigest during modules_install,
-which also writes a certificate next to the module, and aggregateModules
-merges the certificates of all external modules into modules.cer.  The
-hand-copied module has neither, so building a NixOS system with
-hardware.system76.enableAll fails:
+The install phase copied system76-io.ko and system76-thelio-io.ko into
+the output by hand, bypassing the Kbuild module installation.
+Since #571181, kernelModuleMakeFlags makes Kbuild sign each module with
+kmodigest during modules_install, which also writes a certificate next
+to the module, and aggregateModules merges the certificates of all
+external modules into modules.cer.  The hand-copied modules have
+neither, so building a NixOS system with hardware.system76.enableAll
+fails:
 
-    cat: misc/system76.ko.cer: No such file or directory
+    cat: misc/system76-thelio-io.ko.cer: No such file or directory
+    cat: misc/system76-io.ko.cer: No such file or directory
 
 The upstream Makefile has no install target, so call the Kbuild
 modules_install target directly, as suggested for zenpower in #575192.
-It strips, signs, and compresses the module and writes its certificate.
-Keep the module under misc and leave depmod to aggregateModules.  Set
-INSTALL_MOD_STRIP=1, as compression now happens before the strip phase,
-which used to remove the debug information.  The hwdb file moves to
-postInstall.
+It strips, signs, and compresses the modules and writes their
+certificates.  Keep the modules under misc and leave depmod to
+aggregateModules.  Set INSTALL_MOD_STRIP=1, as compression now happens
+before the strip phase, which used to remove the debug information.
 
 Assisted-by: Claude (claude-opus-5-5)
 ---
- pkgs/os-specific/linux/system76/default.nix | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/system76-io/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/system76/default.nix b/pkgs/os-specific/linux/system76/default.nix
-index 5e18d1ff39cb..17fa5fb41450 100644
---- a/pkgs/os-specific/linux/system76/default.nix
-+++ b/pkgs/os-specific/linux/system76/default.nix
-@@ -26,14 +26,26 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/os-specific/linux/system76-io/default.nix b/pkgs/os-specific/linux/system76-io/default.nix
+index c3c6bd0c7dce..27ec568b7914 100644
+--- a/pkgs/os-specific/linux/system76-io/default.nix
++++ b/pkgs/os-specific/linux/system76-io/default.nix
+@@ -26,16 +26,24 @@ stdenv.mkDerivation (finalAttrs: {
  
    nativeBuildInputs = kernel.moduleBuildDependencies;
  
@@ -56,7 +57,9 @@ index 5e18d1ff39cb..17fa5fb41450 100644
    ];
  
 -  installPhase = ''
--    install -D system76.ko $out/lib/modules/${kernel.modDirVersion}/misc/system76.ko
+-    install -D system76-io.ko $out/lib/modules/${kernel.modDirVersion}/misc/system76-io.ko
+-    install -D system76-thelio-io.ko $out/lib/modules/${kernel.modDirVersion}/misc/system76-thelio-io.ko
+-  '';
 +  installTargets = [ "modules_install" ];
 +
 +  installFlags = [
@@ -64,8 +67,6 @@ index 5e18d1ff39cb..17fa5fb41450 100644
 +    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
 +    "M=$(PWD)"
 +  ];
-+
-+  postInstall = ''
-     mkdir -p $out/lib/udev/hwdb.d
-     mv lib/udev/hwdb.d/* $out/lib/udev/hwdb.d
-   '';
+ 
+   meta = {
+     maintainers = with lib.maintainers; [ ahoneybun ];
