@@ -1,27 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] okular: add mobile version
-Date: Sun, 18 Oct 2026 10:26:46 +0000
-Message-ID: <575303.rc4306666748@nixpkgs.nixlore.dev>
-In-Reply-To: <575303.rc4306653450@nixpkgs.nixlore.dev>
-References: <575303@nixpkgs.nixlore.dev> <575303.rc4306653450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.microsoft-kiota-serialization-json: 1.14.3 -> 1.14.4
+Date: Sun, 18 Oct 2026 10:27:08 +0000
+Message-ID: <575538.merged.1792319228@nixpkgs.nixlore.dev>
+In-Reply-To: <575538@nixpkgs.nixlore.dev>
+References: <575538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575303#discussion_r4306666748
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575538
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/okular/default.nix b/pkgs/kde/gear/okular/default.nix
-> @@ -12,10 +12,20 @@
-> [...]
->    fetchpatch,
->    discount,
-> +  kirigami-addons,
->  }:
->  mkKdeDerivation {
->    pname = "okular";
->  
-> +  outputs = [
-
-Yeah, one package is a hack, two is a statistic. Do you want to do the honors?
+Merged into master as 162bee436a12bd99f672e501cd44ae9a69530bb6.
