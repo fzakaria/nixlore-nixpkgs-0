@@ -1,34 +1,27 @@
-From: "Hleb Shauchenka" <me@marleb.org>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvino: enable oneDNN for GPU
-Date: Sun, 18 Oct 2026 15:35:58 +0000
-Message-ID: <575642.patch.5278aebf8a80@nixpkgs.nixlore.dev>
-In-Reply-To: <575642@nixpkgs.nixlore.dev>
-References: <575642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asn1scc: init at 4.9.28.0
+Date: Sun, 18 Oct 2026 15:38:29 +0000
+Message-ID: <575640.c6251786379@nixpkgs.nixlore.dev>
+In-Reply-To: <575640@nixpkgs.nixlore.dev>
+References: <575640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575642/commits/5278aebf8a80c42f8beb997dcbc7883ca366db72
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575640#issuecomment-6251786379
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable the oneDNN kernels required by fully-connected layers on Intel GPUs.
+## `nixpkgs-review` result
 
-Assisted-by: oh-my-pi (openai-codex/gpt-6.1-sol, anthropic/claude-opus-5-5)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575640`
+Commit: `4b41e95869de2ade0cc215d20da687abd2aae47d`
+
 ---
- pkgs/by-name/op/openvino/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-index 7a9bfef032fa..61d85723be15 100644
---- a/pkgs/by-name/op/openvino/package.nix
-+++ b/pkgs/by-name/op/openvino/package.nix
-@@ -127,7 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (cmakeBool "ENABLE_INTEL_NPU" stdenv.hostPlatform.isx86_64)
-     (cmakeBool "ENABLE_JS" false)
-     (cmakeBool "ENABLE_LTO" (!stdenv.hostPlatform.isAarch64)) # LTO leaks SVE into generic code on ARM (SIGILL); upstream defaults it off there.
--    (cmakeBool "ENABLE_ONEDNN_FOR_GPU" false)
-+    (cmakeBool "ENABLE_ONEDNN_FOR_GPU" true)
-     (cmakeBool "ENABLE_OPENCV" true)
-     (cmakeBool "ENABLE_OV_JAX_FRONTEND" false) # auto-patchelf could not satisfy dependency libopenvino_jax_frontend.so.2450
-     (cmakeBool "ENABLE_PYTHON" true)
+  ✅ 1 package built:
+
+- asn1scc
