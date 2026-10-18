@@ -1,19 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace: 1.7.3 -> 1.8.1
-Date: Sun, 18 Oct 2026 13:04:15 +0000
-Message-ID: <575584.r5563103586@nixpkgs.nixlore.dev>
-In-Reply-To: <575584@nixpkgs.nixlore.dev>
-References: <575584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/immich: grant postgres superuser to immich role
+Date: Sun, 18 Oct 2026 13:05:07 +0000
+Message-ID: <575596.c6250261898@nixpkgs.nixlore.dev>
+In-Reply-To: <575596@nixpkgs.nixlore.dev>
+References: <575596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575584#pullrequestreview-5563103586
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575596#issuecomment-6250261898
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+No disagreements there. Happy to hear alternatives as restoring Immich backups is currently borked for me without this setting.
