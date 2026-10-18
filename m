@@ -1,15 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcd*: update
-Date: Sat, 17 Oct 2026 17:15:46 +0000
-Message-ID: <566030.closed.1792257346@nixpkgs.nixlore.dev>
-In-Reply-To: <566030@nixpkgs.nixlore.dev>
-References: <566030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sox_ng: enable ladspa-sdk only on linux to fix darwin build
+Date: Sun, 18 Oct 2026 11:24:24 +0000
+Message-ID: <565621.r5562721675@nixpkgs.nixlore.dev>
+In-Reply-To: <565621@nixpkgs.nixlore.dev>
+References: <565621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566030
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565621#pullrequestreview-5562721675
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
