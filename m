@@ -1,19 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] better-adb-sync: fix build
-Date: Sun, 18 Oct 2026 19:49:38 +0000
-Message-ID: <575273.c6254371209@nixpkgs.nixlore.dev>
-In-Reply-To: <575273@nixpkgs.nixlore.dev>
-References: <575273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hostapd: add `interfaceName` option
+Date: Sun, 18 Oct 2026 20:02:25 +0000
+Message-ID: <575450.c6254497010@nixpkgs.nixlore.dev>
+In-Reply-To: <575450@nixpkgs.nixlore.dev>
+References: <575450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575273#issuecomment-6254371209
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575450#issuecomment-6254497010
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, sorry. 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`--no-edit` is wrong though, there was a (punctuation) typo in the commit message.
-
-I even booted my normally-off obsolete Android phone to check the package still works; it does. No freshest Android around, though.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7793
