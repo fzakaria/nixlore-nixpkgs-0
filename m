@@ -1,15 +1,27 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Wilaz" <Wilaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_libpkgconf_2.5.1=E2=86=92_3.0.7?=
-Date: Sat, 17 Oct 2026 00:17:32 +0000
-Message-ID: <564392.c6227223976@nixpkgs.nixlore.dev>
-In-Reply-To: <564392@nixpkgs.nixlore.dev>
-References: <564392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intiface-central: 3.0.4+40 -> 3.2.2+46
+Date: Sun, 18 Oct 2026 04:14:24 +0000
+Message-ID: <564359.c6245547154@nixpkgs.nixlore.dev>
+In-Reply-To: <564359@nixpkgs.nixlore.dev>
+References: <564359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564392#issuecomment-6227223976
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564359#issuecomment-6245547154
+X-GitHub-Login: Wilaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-merged #567296, so it should now be fixed once the next staging-next cycle happens and is merged.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564359`
+Commit: `48577912d5ac5c2dc073f6932902c2dc3905f443`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- intiface-central
