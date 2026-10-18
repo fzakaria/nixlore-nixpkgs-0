@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0.0.5-unstable-2026-10-02 -> 0.0.5-unstable-2026-10-17
-Date: Sun, 18 Oct 2026 19:50:36 +0000
-Message-ID: <575051.merged.1792353036@nixpkgs.nixlore.dev>
-In-Reply-To: <575051@nixpkgs.nixlore.dev>
-References: <575051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.bookmarks: patch to work with newer yazi
+Date: Sun, 18 Oct 2026 20:14:45 +0000
+Message-ID: <574998.c6254622922@nixpkgs.nixlore.dev>
+In-Reply-To: <574998@nixpkgs.nixlore.dev>
+References: <574998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575051
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574998#issuecomment-6254622922
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 952848a94916d97aaf53aef93bcb1463ddd5b546.
+replaced with `fetchpatch` now.
