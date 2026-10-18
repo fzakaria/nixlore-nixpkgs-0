@@ -1,45 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aptakube: 1.21.2 -> 1.21.4
-Date: Sun, 18 Oct 2026 17:17:15 +0000
-Message-ID: <575670.patch.13ce5cc40f3e@nixpkgs.nixlore.dev>
-In-Reply-To: <575670@nixpkgs.nixlore.dev>
-References: <575670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] privatebin: 2.0.6 -> 2.1.0
+Date: Sun, 18 Oct 2026 17:17:45 +0000
+Message-ID: <575668.c6252803199@nixpkgs.nixlore.dev>
+In-Reply-To: <575668@nixpkgs.nixlore.dev>
+References: <575668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575670/commits/13ce5cc40f3e3b96d966da298e51a4cecf20740c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575668#issuecomment-6252803199
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/aptakube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/aptakube/package.nix b/pkgs/by-name/ap/aptakube/package.nix
-index 5a5cf6c332dd..c94b9f5b63bb 100644
---- a/pkgs/by-name/ap/aptakube/package.nix
-+++ b/pkgs/by-name/ap/aptakube/package.nix
-@@ -23,11 +23,11 @@ stdenvNoCC.mkDerivation (
-     sources = {
-       aarch64-darwin = {
-         name = "Aptakube_${finalAttrs.version}_universal.dmg";
--        hash = "sha256-wCaf3VgaYS7DuYCA3f23Uy2xT2Sj2FwftDNdAN7DZsg=";
-+        hash = "sha256-ev58zJCqORu8jSPebBaa7HDcwXs+gpoJi3+194/1ZII=";
-       };
-       x86_64-linux = {
-         name = "aptakube_${finalAttrs.version}_amd64.deb";
--        hash = "sha256-Yvg4qND6Xsj8dJsFx2PjhaAvS3TvtdeA6ypILCmU8Ho=";
-+        hash = "sha256-oBQ5yZvmsbvD0EXMgfPUDANnkY3ixx9FYY4Qg+oi8r8=";
-       };
-     };
- 
-@@ -42,7 +42,7 @@ stdenvNoCC.mkDerivation (
-   in
-   {
-     pname = "aptakube";
--    version = "1.21.2";
-+    version = "1.21.4";
- 
-     __structuredAttrs = true;
-     strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575668`
+Commit: [`7a30f5fa61ceeab52ef2b4583461d257cb354abc`](https://github.com/NixOS/nixpkgs/commit/7a30f5fa61ceeab52ef2b4583461d257cb354abc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a30f5fa61ceeab52ef2b4583461d257cb354abc..pull/575668/head))
+Merge: [`1a61f7b002af04f49e7af14ff905e4fd9b23173c`](https://github.com/NixOS/nixpkgs/commit/1a61f7b002af04f49e7af14ff905e4fd9b23173c)
+
+Triggered by @savyajha (3996019)
+Logs: https://github.com/savyajha/nixpkgs-review-gha/actions/runs/39148488855/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- privatebin
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- privatebin
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- privatebin
