@@ -1,17 +1,19 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbsigntool: add loongarch64-linux support
-Date: Sun, 18 Oct 2026 15:05:52 +0000
-Message-ID: <575625.r5563589728@nixpkgs.nixlore.dev>
-In-Reply-To: <575625@nixpkgs.nixlore.dev>
-References: <575625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodtool: 2.0.0-alpha.9 -> 2.0.0-alpha.12, fix update script
+Date: Sun, 18 Oct 2026 15:08:00 +0000
+Message-ID: <575629.c6251475893@nixpkgs.nixlore.dev>
+In-Reply-To: <575629@nixpkgs.nixlore.dev>
+References: <575629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575625#pullrequestreview-5563589728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575629#issuecomment-6251475893
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi,
 
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+Before to update we need to check compatibility with `dusklight` 2.0.2
+
+Best Regards
