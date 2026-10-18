@@ -1,17 +1,15 @@
-From: "CHN-beta" <CHN-beta@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ld-wrapper.sh: Fix the fix for #454199 & add a fast path to symlink resolution
-Date: Sun, 18 Oct 2026 01:39:05 +0000
-Message-ID: <566486.r5560973883@nixpkgs.nixlore.dev>
-In-Reply-To: <566486@nixpkgs.nixlore.dev>
-References: <566486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlkit: 4.7.22 -> 4.7.23
+Date: Sun, 18 Oct 2026 07:46:58 +0000
+Message-ID: <566544.c6247291843@nixpkgs.nixlore.dev>
+In-Reply-To: <566544@nixpkgs.nixlore.dev>
+References: <566544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566486#pullrequestreview-5560973883
-X-GitHub-Login: CHN-beta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566544#issuecomment-6247291843
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: CHN-beta <CHN-beta@users.noreply.github.com>
+Is something stuck? Usually these trivial maintainer-approved version bumps are merged automatically, are they not?
