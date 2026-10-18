@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kmock: 0.6 -> 0.7
-Date: Sun, 18 Oct 2026 00:06:34 +0000
-Message-ID: <573128.merged.1792281994@nixpkgs.nixlore.dev>
-In-Reply-To: <573128@nixpkgs.nixlore.dev>
-References: <573128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spinshare: 3.32.1 -> 3.33.0
+Date: Sun, 18 Oct 2026 00:55:25 +0000
+Message-ID: <573221.r5560856838@nixpkgs.nixlore.dev>
+In-Reply-To: <573221@nixpkgs.nixlore.dev>
+References: <573221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573128
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573221#pullrequestreview-5560856838
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc9e7c53a232e6b6440e8f5099c5356db99c1ddf.
+Approved.
+
+Reviewed-by: different-name <different-name@users.noreply.github.com>
