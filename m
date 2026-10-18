@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.pirate-weather: 1.9.2 -> 1.9.3
-Date: Sun, 18 Oct 2026 13:05:15 +0000
-Message-ID: <575475.merged.1792328715@nixpkgs.nixlore.dev>
-In-Reply-To: <575475@nixpkgs.nixlore.dev>
-References: <575475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder-ui: 1.13.10 -> 1.14.0
+Date: Sun, 18 Oct 2026 13:06:04 +0000
+Message-ID: <575459.merged.1792328764@nixpkgs.nixlore.dev>
+In-Reply-To: <575459@nixpkgs.nixlore.dev>
+References: <575459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575475
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575459
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60d82fbe3aa8f9ca7f63cfb53394d8a1d538959a.
+Merged into master as d3f4d81c2d1d4d41f9e1b2d0264813fd0c735d50.
