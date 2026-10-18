@@ -1,44 +1,24 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thonny: 4.1.7 -> 5.0.0, adopt
-Date: Sun, 18 Oct 2026 07:56:07 +0000
-Message-ID: <575517.c6247364509@nixpkgs.nixlore.dev>
-In-Reply-To: <575517@nixpkgs.nixlore.dev>
-References: <575517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-next-26.05] tinysparql: include upstream patch for sqlite float-related test fixes
+Date: Sun, 18 Oct 2026 07:57:18 +0000
+Message-ID: <575520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575517#issuecomment-6247364509
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575520
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#575517](https://github.com/NixOS/nixpkgs/pull/575517)
+Bot-based backport to `staging-next-26.05`, triggered by a label in #524845.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a3d777c`](https://github.com/Defelo/nixpkgs-review-gha/commit/a3d777c5933de3b528449286c0a7d403b8d1ce15))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 575517`
-Commit: [`379d4b94b234080dfcf10930c2bf4df338351682`](https://github.com/NixOS/nixpkgs/commit/379d4b94b234080dfcf10930c2bf4df338351682) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/379d4b94b234080dfcf10930c2bf4df338351682..pull/575517/head))
-Merge: [`f02f35238d431ec747949b21bfb4f5ebd0c99390`](https://github.com/NixOS/nixpkgs/commit/f02f35238d431ec747949b21bfb4f5ebd0c99390)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/39109117205/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- thonny
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- thonny
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- thonny
+GitHub: https://github.com/NixOS/nixpkgs/pull/575520
+base-commit: 4546307e4d7d18025d10d8c20e6ffcfb1158065d
