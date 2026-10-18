@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yacreader: 10.3.2 -> 10.4.0
-Date: Sun, 18 Oct 2026 06:59:21 +0000
-Message-ID: <575509.patch.dfe191e99b22@nixpkgs.nixlore.dev>
-In-Reply-To: <575509@nixpkgs.nixlore.dev>
-References: <575509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dart: drop ripgrep build input
+Date: Sun, 18 Oct 2026 07:03:12 +0000
+Message-ID: <575510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575509/commits/dfe191e99b227b654d7ccd276242cf832871a5a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575510
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yacreader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This drops `ripgrep` as a build input in favor of `grep`, so that any overrides of `ripgrep` don't force a full `dart` source rebuild.
 
-diff --git a/pkgs/by-name/ya/yacreader/package.nix b/pkgs/by-name/ya/yacreader/package.nix
-index 777b8c61d196..cc8616c09780 100644
---- a/pkgs/by-name/ya/yacreader/package.nix
-+++ b/pkgs/by-name/ya/yacreader/package.nix
-@@ -21,13 +21,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yacreader";
--  version = "10.3.2";
-+  version = "10.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "YACReader";
-     repo = "yacreader";
-     tag = finalAttrs.version;
--    hash = "sha256-SQhdD/SrEuPo2uIj9BSp5h6mdmQ/kDGNzEKV+AQKSE0=";
-+    hash = "sha256-Eb76yig3vYhNInpdcusBQFg1CrM1ZeCtsq6oQVTJBYM=";
-   };
- 
-   patches = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575510
+base-commit: 0c6f6531acd47321905d25e3b7eabc28f34fac80
