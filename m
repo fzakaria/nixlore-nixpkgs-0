@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.atom: 0.12.1 -> 0.13.0
-Date: Sun, 18 Oct 2026 14:46:42 +0000
-Message-ID: <575507.merged.1792334802@nixpkgs.nixlore.dev>
-In-Reply-To: <575507@nixpkgs.nixlore.dev>
-References: <575507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 9 - 2026-10-16
+Date: Sun, 18 Oct 2026 15:02:17 +0000
+Message-ID: <575490.c6251417625@nixpkgs.nixlore.dev>
+In-Reply-To: <575490@nixpkgs.nixlore.dev>
+References: <575490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575507
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490#issuecomment-6251417625
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6c7edc13f94b298a55a5067c1bbe21aad6ba4b8.
+Root cause in https://github.com/libarchive/libarchive/pull/3456 ; revert it (as seen by the reference at the end of this PR) and this will fix it, the blast radius is way bigger than Lix.
