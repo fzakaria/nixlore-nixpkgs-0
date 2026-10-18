@@ -1,15 +1,27 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tree-sitter: 0.26.11 -> 0.27.1
-Date: Sun, 18 Oct 2026 08:42:52 +0000
-Message-ID: <572638.c6247760241@nixpkgs.nixlore.dev>
-In-Reply-To: <572638@nixpkgs.nixlore.dev>
-References: <572638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] craft-fonts: init at 0.1.0
+Date: Sun, 18 Oct 2026 09:16:45 +0000
+Message-ID: <572622.rc4306478921@nixpkgs.nixlore.dev>
+In-Reply-To: <572622.rc4304439627@nixpkgs.nixlore.dev>
+References: <572622@nixpkgs.nixlore.dev> <572622.rc4304439627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572638#issuecomment-6247760241
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572622#discussion_r4306478921
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kind of, yes. passthru.tests aren't built by default, the idea is simply that these are recommended tests to run when updating the package. We don't really have any automation that tells you if you broke one of those tests unfortunately. I personally like to add important direct dependencies to passthru.tests, makes testing mass rebuild PRs a tad easier.
+> diff --git a/pkgs/by-name/cr/craft-fonts/package.nix b/pkgs/by-name/cr/craft-fonts/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ installFonts ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    # ArtCraft build uses CRAFT_FONTS_DIR with upstream's fonts/ tree (not fontconfig paths).
+> +    cp -r fonts $out/fonts
+
+I think the double structure can be nice. The font can be use as an standart font on the systeme and my `cp -r` keep the artcraft compat
