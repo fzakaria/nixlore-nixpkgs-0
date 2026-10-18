@@ -1,15 +1,15 @@
-From: "i-love-lean" <i-love-lean@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rocqPackages.vsrocq-language-server: 2.4.3 -> 2.5.0
-Date: Sun, 18 Oct 2026 06:39:43 +0000
-Message-ID: <573940.c6246653191@nixpkgs.nixlore.dev>
-In-Reply-To: <573940@nixpkgs.nixlore.dev>
-References: <573940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sockseek: 3.0.5 -> 3.0.6
+Date: Sun, 18 Oct 2026 06:43:03 +0000
+Message-ID: <573742.merged.1792305783@nixpkgs.nixlore.dev>
+In-Reply-To: <573742@nixpkgs.nixlore.dev>
+References: <573742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573940#issuecomment-6246653191
-X-GitHub-Login: i-love-lean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573742
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a duplicate of my #562999 PR, although I can close mine in favor of yours. Could you please also bump the 9.1 to 9.2 and then include the update for memprof-limits as well? Also, it looks like the yojson workaround is no longer needed due to #535238.
+Merged into master as 12631b6f824f92244023c75a96492eb10e6aa10e.
