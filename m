@@ -1,16 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "youvegotmoxie" <youvegotmoxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ns-usbloader: add darwin support
-Date: Sun, 18 Oct 2026 21:24:10 +0000
-Message-ID: <575440.c6255322630@nixpkgs.nixlore.dev>
-In-Reply-To: <575440@nixpkgs.nixlore.dev>
-References: <575440@nixpkgs.nixlore.dev>
+Subject: Re: Atuin: Cargo tests failing
+Date: Sun, 18 Oct 2026 22:01:26 +0000
+Message-ID: <575388.c6255681715@nixpkgs.nixlore.dev>
+In-Reply-To: <575388@nixpkgs.nixlore.dev>
+References: <575388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575440#issuecomment-6255322630
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575388#issuecomment-6255681715
+X-GitHub-Login: youvegotmoxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force-pushed a change only to clean up the platforms:
-`platforms = lib.platforms.linux ++ lib.platforms.darwin;`
+If it was fixed I wouldn't have to open this issue.
