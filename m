@@ -1,52 +1,34 @@
-From: "the-homeless-god" <the-homeless-god@users.noreply.github.com>
+From: "the-homeless-god" <zimtir@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flang-package: init at 0.7.30
-Date: Sun, 18 Oct 2026 22:21:35 +0000
-Message-ID: <575767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add the-homeless-god
+Date: Sun, 18 Oct 2026 22:21:36 +0000
+Message-ID: <575767.patch.8ad96d2c4adc@nixpkgs.nixlore.dev>
+In-Reply-To: <575767@nixpkgs.nixlore.dev>
+References: <575767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575767/commits/8ad96d2c4adc696af62537533e0dc3bdd4700149
 X-GitHub-Login: the-homeless-god
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [flang](https://github.com/digitable-lol/flang), a programming language whose compiler checks types, termination and examples of every function and emits C, C++, Go, Rust, Java, JavaScript, TypeScript, Elixir, Python and C#. I am the upstream author and add myself as maintainer.
-
-- Attribute is `flang-package` because `flang` is LLVM Flang; the binary is still `flang`.
-- Built from the upstream C bootstrap release asset (the compiler is written in flang).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575767
-base-commit: a311c1ad9374873053967de2a6b0c0f6bfddfcf4
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 35ace9fd6701..14aec184b0e4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29290,6 +29290,11 @@
+     githubId = 70479099;
+     matrix = "@eyes1238:matrix.org";
+   };
++  the-homeless-god = {
++    name = "Marat Zimnurov";
++    github = "the-homeless-god";
++    githubId = 32175240;
++  };
+   theaninova = {
+     name = "Thea Schöbl";
+     email = "dev@theaninova.de";
