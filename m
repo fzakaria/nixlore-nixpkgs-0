@@ -1,46 +1,60 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridcraft: 0.7.0 -> 0.8.0
-Date: Sun, 18 Oct 2026 08:24:42 +0000
-Message-ID: <575501.c6247606352@nixpkgs.nixlore.dev>
-In-Reply-To: <575501@nixpkgs.nixlore.dev>
-References: <575501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-icons, nix-info, xterm: add kamadorueda to maintainers
+Date: Sun, 18 Oct 2026 08:25:14 +0000
+Message-ID: <575525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575501#issuecomment-6247606352
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575525
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+These packages have no maintainer. I use all of them on my NixOS machine, so I add myself as maintainer.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+xterm 412 is already on staging; this PR only adds the maintainer.
 
-Command: `nixpkgs-review pr 575501`
-Commit: [`9aad702d46a91e4a4d86d591e07231cd5914ab95`](https://github.com/NixOS/nixpkgs/commit/9aad702d46a91e4a4d86d591e07231cd5914ab95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9aad702d46a91e4a4d86d591e07231cd5914ab95..pull/575501/head))
-Merge: [`920ce76744faad564cd1340d957222c2a89511af`](https://github.com/NixOS/nixpkgs/commit/920ce76744faad564cd1340d957222c2a89511af)
+## `nixpkgs-review` result
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/39103030170/attempts/1
+Command: `nixpkgs-review rev` (on `nixos-icons` and `nix-info`)
 
----
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+No rebuilds (meta change only). The `xterm` output path is the same as on master (no rebuild). I built all 3 packages.
 
-- gridcraft
+AI disclosure: this change and this description were prepared with Claude Code (Claude Opus 5.5). I reviewed the diff and the build results before I opened this PR.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- gridcraft
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- gridcraft
+GitHub: https://github.com/NixOS/nixpkgs/pull/575525
+base-commit: 2c2a3163666052c31fd5dc505d61f5631bd2f809
