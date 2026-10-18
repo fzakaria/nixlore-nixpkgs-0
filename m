@@ -1,17 +1,23 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] simplelogin: init module and package
-Date: Fri, 16 Oct 2026 17:31:54 +0000
-Message-ID: <515907.c6221097323@nixpkgs.nixlore.dev>
-In-Reply-To: <515907@nixpkgs.nixlore.dev>
-References: <515907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-cuda: add cudaCapabilities argument
+Date: Sun, 18 Oct 2026 20:26:35 +0000
+Message-ID: <515928.c6254745871@nixpkgs.nixlore.dev>
+In-Reply-To: <515928@nixpkgs.nixlore.dev>
+References: <515928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515907#issuecomment-6221097323
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515928#issuecomment-6254745871
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda BACK AGAIN
+@GaetanLepage I have raised these PRs relating to Jetson capabilities
+- https://github.com/NixOS/nixpkgs/pull/574662 (prereq to this one)
+- https://github.com/NixOS/nixpkgs/pull/575518
+- https://github.com/NixOS/nixpkgs/pull/575529
 
-llm use for conflict resolution
+I will rebase and publish this PR once the prereqs have been merged into mainline. 
+
+I also raised this PR but I suspect it may be better as an upstream fix
+- https://github.com/NixOS/nixpkgs/pull/575472
