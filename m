@@ -1,49 +1,32 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "Robert Sliwinski" <r@sliwi.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ansible-compat: Add robsliwi to maintainers
-Date: Sun, 18 Oct 2026 17:24:04 +0000
-Message-ID: <575672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ansible-compat: Add robsliwi to maintainers
+Date: Sun, 18 Oct 2026 17:24:05 +0000
+Message-ID: <575672.patch.99207252c1c1@nixpkgs.nixlore.dev>
+In-Reply-To: <575672@nixpkgs.nixlore.dev>
+References: <575672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575672/commits/99207252c1c14910ecab20e62cd0628b0ab9594f
 X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stumbled across https://github.com/NixOS/nixpkgs/pull/575006 and the poor package has no maintainer. Let's change it!
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Stumbled across https://github.com/NixOS/nixpkgs/pull/575006 and the
+poor package has no maintainer. Let's change it!
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575672
-base-commit: 548097397d8ad3e62a4080e9ef9a0ee143e742ef
+ pkgs/development/python-modules/ansible-compat/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
+index dccaaee22f8a..6e06d9347f26 100644
+--- a/pkgs/development/python-modules/ansible-compat/default.nix
++++ b/pkgs/development/python-modules/ansible-compat/default.nix
+@@ -90,6 +90,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/ansible/ansible-compat";
+     changelog = "https://github.com/ansible/ansible-compat/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.robsliwi ];
+   };
+ }
