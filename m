@@ -1,44 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sandbox-runtime: 0.0.79 -> 0.0.80
-Date: Sun, 18 Oct 2026 03:18:04 +0000
-Message-ID: <575477.patch.75ec922ec4e8@nixpkgs.nixlore.dev>
-In-Reply-To: <575477@nixpkgs.nixlore.dev>
-References: <575477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.pirate-weather: 1.9.2 -> 1.9.3
+Date: Sun, 18 Oct 2026 03:22:11 +0000
+Message-ID: <575475.c6245143635@nixpkgs.nixlore.dev>
+In-Reply-To: <575475@nixpkgs.nixlore.dev>
+References: <575475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575477/commits/75ec922ec4e8bf2ec53541e32ec97231cc2ac7d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575475#issuecomment-6245143635
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sandbox-runtime/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sa/sandbox-runtime/package.nix b/pkgs/by-name/sa/sandbox-runtime/package.nix
-index a4e7d4fe8344..0d7e9eadf075 100644
---- a/pkgs/by-name/sa/sandbox-runtime/package.nix
-+++ b/pkgs/by-name/sa/sandbox-runtime/package.nix
-@@ -17,7 +17,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "sandbox-runtime";
--  version = "0.0.79";
-+  version = "0.0.80";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -26,10 +26,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "anthropic-experimental";
-     repo = "sandbox-runtime";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GnqdoiT5zIoTeDzDh7Ca3wwJYQsQs910JNEyg1zUdRo=";
-+    hash = "sha256-/oTzDaOGa77xXnk4M5NIp/EFe0bP9mqHkqzbtO6XTXk=";
-   };
- 
--  npmDepsHash = "sha256-BW/L6JYuS0oYfZJ7LzPu7R3n4cmqzyMvVrM3UdzSdX4=";
-+  npmDepsHash = "sha256-0msuDUKUrDXiUvm888wNmzQcEzPpIw46wnB3eSsVG50=";
- 
-   postFixup =
-     let
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575475`
+Commit: [`9ec96456b8c6e062ecd95b8735352321093102e7`](https://github.com/NixOS/nixpkgs/commit/9ec96456b8c6e062ecd95b8735352321093102e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ec96456b8c6e062ecd95b8735352321093102e7..pull/575475/head))
+Merge: [`004105f30db57b48dd392963a8783d3cc69ebb09`](https://github.com/NixOS/nixpkgs/commit/004105f30db57b48dd392963a8783d3cc69ebb09)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/39092745764/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- home-assistant-custom-components.pirate-weather
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- home-assistant-custom-components.pirate-weather
