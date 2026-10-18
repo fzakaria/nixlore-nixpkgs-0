@@ -1,13 +1,13 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: go: go build with 1.25 no longer static
-Date: Sat, 10 Oct 2026 18:57:56 +0000
-Message-ID: <456953.closed.1791658676@nixpkgs.nixlore.dev>
-In-Reply-To: <456953@nixpkgs.nixlore.dev>
-References: <456953@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.mingwW64.libsysprof-capture
+Date: Sun, 18 Oct 2026 20:20:01 +0000
+Message-ID: <456657.closed.1792354801@nixpkgs.nixlore.dev>
+In-Reply-To: <456657@nixpkgs.nixlore.dev>
+References: <456657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456953
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456657
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
