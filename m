@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pop-gtk-theme: reinit at 5.5.1
-Date: Sun, 18 Oct 2026 13:52:34 +0000
-Message-ID: <568404.merged.1792331554@nixpkgs.nixlore.dev>
-In-Reply-To: <568404@nixpkgs.nixlore.dev>
-References: <568404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/adguardhome: RFC 42 settings, deprecate old schema version
+Date: Sun, 18 Oct 2026 15:52:48 +0000
+Message-ID: <568438.c6251931843@nixpkgs.nixlore.dev>
+In-Reply-To: <568438@nixpkgs.nixlore.dev>
+References: <568438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568404
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568438#issuecomment-6251931843
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97253a650551a472db3db774c4eac17412ec106c.
+This deprecation is done poorly. It should use [`lib.mkRenamedOptionModule`](https://noogle.dev/f/lib/mkRenamedOptionModule/) instead of just changing it to `null` and silently breaking configurations.
