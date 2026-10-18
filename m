@@ -1,38 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: 15.6.0 -> 15.6.2
-Date: Sun, 18 Oct 2026 09:47:02 +0000
-Message-ID: <575535.c6248404082@nixpkgs.nixlore.dev>
-In-Reply-To: <575535@nixpkgs.nixlore.dev>
-References: <575535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wordcraft: 0.6.1 -> 0.9.0
+Date: Sun, 18 Oct 2026 09:47:17 +0000
+Message-ID: <575546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575535#issuecomment-6248404082
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575546
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changes:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+- 0.9.0 https://github.com/storytold/wordcraft/releases/tag/v0.9.0
+- 0.8.0 https://github.com/storytold/wordcraft/releases/tag/v0.8.0
+- 0.7.0 https://github.com/storytold/wordcraft/releases/tag/v0.7.0
 
-Command: `nixpkgs-review pr 575535`
-Commit: [`2d4d6ba854c64d7b465576a48fd1c9d836a50e56`](https://github.com/NixOS/nixpkgs/commit/2d4d6ba854c64d7b465576a48fd1c9d836a50e56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d4d6ba854c64d7b465576a48fd1c9d836a50e56..pull/575535/head))
-Merge: [`6d5173d90419e90d57648daf749d59b178308418`](https://github.com/NixOS/nixpkgs/commit/6d5173d90419e90d57648daf749d59b178308418)
+## Things done
 
-Triggered by @AWildLeon (114652332)
-Logs: https://github.com/AWildLeon/nixpkgs-review-gha/actions/runs/39116491917/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- technitium-dns-server-library
-- technitium-dns-server
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- technitium-dns-server-library
-- technitium-dns-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/575546
+base-commit: e5760179995aca4060ef511e5cb51084c8a316bd
