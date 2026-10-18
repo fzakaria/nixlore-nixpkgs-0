@@ -1,17 +1,22 @@
-From: "twstagg" <twstagg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rimsort: 1.14.1 -> 1.17.1, add twstagg as maintainer, drop patches for upstream env hooks
-Date: Sun, 18 Oct 2026 15:13:54 +0000
-Message-ID: <574912.c6251537078@nixpkgs.nixlore.dev>
-In-Reply-To: <574912@nixpkgs.nixlore.dev>
-References: <574912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.mcp: 1.29.0 -> 2.2.0
+Date: Sun, 18 Oct 2026 15:59:04 +0000
+Message-ID: <575004.rc4307695017@nixpkgs.nixlore.dev>
+In-Reply-To: <575004.rc4307421683@nixpkgs.nixlore.dev>
+References: <575004@nixpkgs.nixlore.dev> <575004.rc4307421683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574912#issuecomment-6251537078
-X-GitHub-Login: twstagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575004#discussion_r4307695017
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hah, good catch. Qt and PySide6 6.11.1 were bumped to 6.12.0 in nixpkgs in the meantime, and PySide6 now requires a stricter test structure that upstream RimSort does not follow.
+> diff --git a/pkgs/development/python-modules/fastmcp-slim/default.nix b/pkgs/development/python-modules/fastmcp-slim/default.nix
+> @@ -172,6 +172,7 @@ buildPythonPackage (finalAttrs: {
+>    doCheck = pythonAtLeast "3.14";
+>  
+>    meta = {
+> +    broken = lib.versionAtLeast mcp.version "2";
 
-Working on this upstream.
+Yes.
