@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] zizmor: 1.31.0 -> 1.31.1
-Date: Sun, 18 Oct 2026 16:31:54 +0000
-Message-ID: <575638.merged.1792341114@nixpkgs.nixlore.dev>
-In-Reply-To: <575638@nixpkgs.nixlore.dev>
-References: <575638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: 2.4.0 -> 2.6.0
+Date: Sun, 18 Oct 2026 16:33:06 +0000
+Message-ID: <575609.c6252343338@nixpkgs.nixlore.dev>
+In-Reply-To: <575609@nixpkgs.nixlore.dev>
+References: <575609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575638
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575609#issuecomment-6252343338
+X-GitHub-Login: parthiv-krishna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c43847aefb4e955432daa6cbbbcf6f9034bd9cc4.
+@NixOS/nixpkgs-merge-bot merge
