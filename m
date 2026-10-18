@@ -1,27 +1,23 @@
-From: "zirancumin" <zirancumin@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cdecl: 18.5 -> 18.7.2
-Date: Sun, 18 Oct 2026 06:01:38 +0000
-Message-ID: <575496.c6246351739@nixpkgs.nixlore.dev>
-In-Reply-To: <575496@nixpkgs.nixlore.dev>
-References: <575496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 18.11.2 -> 18.12.2
+Date: Sun, 18 Oct 2026 06:05:09 +0000
+Message-ID: <575401.rc4305953956@nixpkgs.nixlore.dev>
+In-Reply-To: <575401.patch.7d60faee6ce4@nixpkgs.nixlore.dev>
+References: <575401@nixpkgs.nixlore.dev> <575401.patch.7d60faee6ce4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575496#issuecomment-6246351739
-X-GitHub-Login: zirancumin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575401#discussion_r4305953956
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
+> @@ -32,7 +32,7 @@ let
+>  in
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "omp";
+> -  version = "18.11.2";
+> +  version = "18.12.0";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 575496`
-Commit: `ff8c5fbb3c89f021ba6874197b69eab9b70d5881`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cdecl
+outdated already ;)
