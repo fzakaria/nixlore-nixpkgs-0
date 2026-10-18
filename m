@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace: 1.7.3 -> 1.8.1
-Date: Sun, 18 Oct 2026 13:42:38 +0000
-Message-ID: <575584.merged.1792330958@nixpkgs.nixlore.dev>
-In-Reply-To: <575584@nixpkgs.nixlore.dev>
-References: <575584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sox_ng: add nix-update-script for auto update
+Date: Sun, 18 Oct 2026 13:46:30 +0000
+Message-ID: <575577.merged.1792331190@nixpkgs.nixlore.dev>
+In-Reply-To: <575577@nixpkgs.nixlore.dev>
+References: <575577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575584
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575577
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c06991b36c62f838627a3edfb4f475afdc3a0e41.
+Merged into master as 72e36cf899930ca36af8b9255dad0980425294a0.
