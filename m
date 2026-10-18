@@ -1,17 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-ldap3-login: 1.0.2 -> 1.1.0
-Date: Sun, 18 Oct 2026 08:36:20 +0000
-Message-ID: <575494.r5562139037@nixpkgs.nixlore.dev>
-In-Reply-To: <575494@nixpkgs.nixlore.dev>
-References: <575494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: remove unused libjack2 left over from MuseScore 3
+Date: Sun, 18 Oct 2026 08:36:55 +0000
+Message-ID: <575349.c6247710168@nixpkgs.nixlore.dev>
+In-Reply-To: <575349@nixpkgs.nixlore.dev>
+References: <575349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575494#pullrequestreview-5562139037
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575349#issuecomment-6247710168
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: felbinger <felbinger@users.noreply.github.com>
+Thanks!
