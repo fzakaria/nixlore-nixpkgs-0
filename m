@@ -1,28 +1,28 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] SDL_image: add CPE
-Date: Sun, 18 Oct 2026 09:29:53 +0000
-Message-ID: <575541.patch.1e431bf947bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] SDL_mixer: add CPE
+Date: Sun, 18 Oct 2026 09:29:54 +0000
+Message-ID: <575541.patch.c9d08c6ce45a@nixpkgs.nixlore.dev>
 In-Reply-To: <575541@nixpkgs.nixlore.dev>
 References: <575541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575541/commits/1e431bf947bbe8464f14cd9f1170d24253629a9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575541/commits/c9d08c6ce45a6a9d1b53a378b038c42dc2ef0632
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/SDL_image/package.nix | 6 ++++++
+ pkgs/by-name/sd/SDL_mixer/package.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/sd/SDL_image/package.nix b/pkgs/by-name/sd/SDL_image/package.nix
-index d743461200c9..36726a8c59d8 100644
---- a/pkgs/by-name/sd/SDL_image/package.nix
-+++ b/pkgs/by-name/sd/SDL_image/package.nix
-@@ -68,5 +68,11 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.zlib;
+diff --git a/pkgs/by-name/sd/SDL_mixer/package.nix b/pkgs/by-name/sd/SDL_mixer/package.nix
+index 1c88d2922022..ed34bc2ad5ce 100644
+--- a/pkgs/by-name/sd/SDL_mixer/package.nix
++++ b/pkgs/by-name/sd/SDL_mixer/package.nix
+@@ -95,5 +95,11 @@ stdenv.mkDerivation (finalAttrs: {
      teams = [ lib.teams.sdl ];
+     license = lib.licenses.zlib;
      inherit (SDL.meta) platforms;
 +    identifiers.cpeParts =
 +      let
