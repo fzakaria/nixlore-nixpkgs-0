@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] writefreely: 0.16.0 -> 0.17.0
-Date: Thu, 08 Oct 2026 17:40:00 +0000
-Message-ID: <543323.merged.1791481200@nixpkgs.nixlore.dev>
-In-Reply-To: <543323@nixpkgs.nixlore.dev>
-References: <543323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.argparse-addons: enable tests
+Date: Sun, 18 Oct 2026 00:05:22 +0000
+Message-ID: <543368.merged.1792281922@nixpkgs.nixlore.dev>
+In-Reply-To: <543368@nixpkgs.nixlore.dev>
+References: <543368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543323
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543368
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 96d6665dffcf5d9c559af5d1dd3e5e8536b0b3fe.
+Merged into master as 418fbe00d2e7e710b8636c028e5590fa83122ae3.
