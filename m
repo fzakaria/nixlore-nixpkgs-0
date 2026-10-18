@@ -1,15 +1,21 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laravel: 5.25.3 -> 5.32.0
-Date: Sun, 18 Oct 2026 13:19:18 +0000
-Message-ID: <569061.merged.1792329558@nixpkgs.nixlore.dev>
-In-Reply-To: <569061@nixpkgs.nixlore.dev>
-References: <569061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 2.11.0 -> 2.12.1
+Date: Sun, 18 Oct 2026 13:39:42 +0000
+Message-ID: <569151.r5563214906@nixpkgs.nixlore.dev>
+In-Reply-To: <569151@nixpkgs.nixlore.dev>
+References: <569151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569061
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569151#pullrequestreview-5563214906
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b00e2ee552ebaa99509b5852f880ba75179dee8f.
+Approved.
+
+Tested locally :heavy_check_mark:
+
+https://github.com/user-attachments/assets/d5fd4827-990b-45b7-9894-631c8fe47abb
+
+Reviewed-by: pedorich-n <pedorich-n@users.noreply.github.com>
