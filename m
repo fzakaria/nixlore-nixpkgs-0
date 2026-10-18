@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.1.0.20261010 -> 1.1.0.20261017
-Date: Sun, 18 Oct 2026 10:11:44 +0000
-Message-ID: <575178.merged.1792318304@nixpkgs.nixlore.dev>
-In-Reply-To: <575178@nixpkgs.nixlore.dev>
-References: <575178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windmill: 1.601.1 -> 1.839.0
+Date: Sun, 18 Oct 2026 10:13:05 +0000
+Message-ID: <575365.c6248627769@nixpkgs.nixlore.dev>
+In-Reply-To: <575365@nixpkgs.nixlore.dev>
+References: <575365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575178
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575365#issuecomment-6248627769
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0b46fefdea0b666445e3d9a481c307d7be32e0f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575365`
+Commit: `02b0a9c7c1b57064e4beab0f629eab7d79bbc84b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- windmill
