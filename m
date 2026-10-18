@@ -1,44 +1,36 @@
-From: "ajs124" <git@ajs124.de>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] tzdata: 2026c -> 2026d
-Date: Sun, 18 Oct 2026 05:19:52 +0000
-Message-ID: <575490.patch.4a734cba3caf@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] nixos/installer/tools: use channel tarball by default instead of GitHub
+Date: Sun, 18 Oct 2026 05:19:53 +0000
+Message-ID: <575490.patch.eea794fc58e9@nixpkgs.nixlore.dev>
 In-Reply-To: <575490@nixpkgs.nixlore.dev>
 References: <575490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490/commits/4a734cba3cafa198cf93b834dd643757d636235d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490/commits/eea794fc58e9334da3c6fa374257db58a290c1ff
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.iana.org/hyperkitty/list/tz-announce@iana.org/thread/L4IGHJRBUQR53F7RTEHM5IS7ZMBR3YXP/
-(cherry picked from commit 387081f737e96db3794ca8459ba5e73930a7efbb)
----
- pkgs/by-name/tz/tzdata/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The project-hosted channel tarballs have several benefits, including
+better compression, non-reliance on GitHub, and an included command-not-found
+database helpful for new users. Switch to the better default.
 
-diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
-index 75cb3cc49134..1809b5642540 100644
---- a/pkgs/by-name/tz/tzdata/package.nix
-+++ b/pkgs/by-name/tz/tzdata/package.nix
-@@ -8,16 +8,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tzdata";
--  version = "2026c";
-+  version = "2026d";
- 
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
--      hash = "sha256-5KF4pEd/PQ6nfMMYKP9yqjj+/41hqhPn6Z4ULp2QK+Q=";
-+      hash = "sha256-DLKqjjM8PcBJutxCoMYfIZh7jNROEH+pALrXZKrMd2c=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
--      hash = "sha256-sc/8Os5MTHzQ77ovet2G7D0LedpIvPA1gmcf08j+rOg=";
-+      hash = "sha256-L1yff+Kea4y4Y1g2Z4hLjOF7CkhTVaBUtZHGvfzYF5E=";
-     })
-   ];
- 
+(cherry picked from commit 12287d7ab504fd3a0bd9411888276e37bb3914a2)
+---
+ nixos/modules/installer/tools/tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index fb1f5612ad25..d0885bc9046c 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -79,7 +79,7 @@ let
+         # If you prefer a stable release instead, you can change the word unstable to the latest number shown here: https://nixos.org/download
+         # i.e. nixos-24.11
+         # Use `nix flake update` to update the flake to the latest revision of the chosen release channel.
+-        nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
++        nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+       };
+       outputs = inputs\@{ self, nixpkgs, ... }: {
+         # NOTE: '${options.networking.hostName.default}' is the default hostname
