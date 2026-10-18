@@ -1,36 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder-ui: 1.13.10 -> 1.14.0
-Date: Sun, 18 Oct 2026 12:50:31 +0000
-Message-ID: <575459.c6250122558@nixpkgs.nixlore.dev>
-In-Reply-To: <575459@nixpkgs.nixlore.dev>
-References: <575459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cdecl: 18.5 -> 18.7.2
+Date: Sun, 18 Oct 2026 12:50:45 +0000
+Message-ID: <575496.rc4307081011@nixpkgs.nixlore.dev>
+In-Reply-To: <575496.patch.29c8a95657bf@nixpkgs.nixlore.dev>
+References: <575496@nixpkgs.nixlore.dev> <575496.patch.29c8a95657bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575459#issuecomment-6250122558
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575496#discussion_r4307081011
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cd/cdecl/package.nix b/pkgs/by-name/cd/cdecl/package.nix
+> @@ -70,9 +75,11 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    maintainers = with lib.maintainers; [ sigmanificient ];
+> +    maintainers = with lib.maintainers; [
+> +      sigmanificient
+> +      zirancumin
+> +    ];
+>      platforms = lib.platforms.unix;
+>      mainProgram = "cdecl";
+> -    broken = true;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
-
-Command: `nixpkgs-review pr 575459`
-Commit: [`03d68753b82d5d49039bba23fcac649d56e3e562`](https://github.com/NixOS/nixpkgs/commit/03d68753b82d5d49039bba23fcac649d56e3e562) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03d68753b82d5d49039bba23fcac649d56e3e562..pull/575459/head))
-Merge: [`5c004fe6f41cf98c82595ab01fdd2b2ba5e08939`](https://github.com/NixOS/nixpkgs/commit/5c004fe6f41cf98c82595ab01fdd2b2ba5e08939)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/39128771963/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- gpu-screen-recorder-ui
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- gpu-screen-recorder-ui
+Ugh i'm learning this what marked as broken in https://github.com/NixOS/nixpkgs/commit/815ed5f9a7768cb1f34ab23d8c4b5c18f440b658...
