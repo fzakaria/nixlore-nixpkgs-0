@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper-sws-extension: enable Groove data, move darwin src
-Date: Mon, 12 Oct 2026 13:37:30 +0000
-Message-ID: <465495.merged.1791812250@nixpkgs.nixlore.dev>
-In-Reply-To: <465495@nixpkgs.nixlore.dev>
-References: <465495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdatagen: init at v0.135.0
+Date: Sun, 18 Oct 2026 16:10:07 +0000
+Message-ID: <465469.closed.1792339807@nixpkgs.nixlore.dev>
+In-Reply-To: <465469@nixpkgs.nixlore.dev>
+References: <465469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465495
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465469
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6806edb997f74ce0c76071e5d4088fa91fad3d87.
+Closed without merging.
