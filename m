@@ -1,15 +1,24 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zls_0_16: 0.16.0 -> 0.16.1
-Date: Sun, 18 Oct 2026 20:50:10 +0000
-Message-ID: <575740.merged.1792356610@nixpkgs.nixlore.dev>
-In-Reply-To: <575740@nixpkgs.nixlore.dev>
-References: <575740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zls_0_16: 0.16.0 -> 0.16.1
+Date: Sun, 18 Oct 2026 20:50:33 +0000
+Message-ID: <575748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575740
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575748
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 911d1a7be032c8e65f52b27d5d1be89bfabcd539.
+Bot-based backport to `release-26.05`, triggered by a label in #575740.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575748
+base-commit: a404339d35b643544572f7a216b8628477c2dd14
