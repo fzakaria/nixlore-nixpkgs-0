@@ -1,33 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podofo{,0}: fix darwin build with std::from_chars polyform
-Date: Sun, 18 Oct 2026 22:14:34 +0000
-Message-ID: <575763.c6255810329@nixpkgs.nixlore.dev>
-In-Reply-To: <575763@nixpkgs.nixlore.dev>
-References: <575763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] openscreen: Fix clearly bad homepage #security
+Date: Sun, 18 Oct 2026 22:20:50 +0000
+Message-ID: <575766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575763#issuecomment-6255810329
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575766
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #572221.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 575763`
-Commit: [`933bc4e4c0552a71e795a578c587f97e15f9918e`](https://github.com/NixOS/nixpkgs/commit/933bc4e4c0552a71e795a578c587f97e15f9918e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/933bc4e4c0552a71e795a578c587f97e15f9918e..pull/575763/head))
-Merge: [`1b4b4a996ba26aacb63af287870b5308c3737861`](https://github.com/NixOS/nixpkgs/commit/1b4b4a996ba26aacb63af287870b5308c3737861)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @kuflierl (41301536)
-Logs: https://github.com/kuflierl/nixpkgs-review-gha/actions/runs/39170839520/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 4 packages failed to build:
-
-- cie-middleware-linux
-- pdfmixtool
-- podofo
-- podofo0
+GitHub: https://github.com/NixOS/nixpkgs/pull/575766
+base-commit: e16b7a8dc0d467861b053a85f437d7dede44963c
