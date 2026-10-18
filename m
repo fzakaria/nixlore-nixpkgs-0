@@ -1,29 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nappairam" <nappairam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] craft-fonts: init at 0.1.0
-Date: Sun, 18 Oct 2026 14:25:11 +0000
-Message-ID: <572622.rc4307389460@nixpkgs.nixlore.dev>
-In-Reply-To: <572622.patch.67570627dc6a@nixpkgs.nixlore.dev>
-References: <572622@nixpkgs.nixlore.dev> <572622.patch.67570627dc6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpclient: 2.6.5 -> 3.0.5
+Date: Sun, 18 Oct 2026 14:59:41 +0000
+Message-ID: <573002.c6251391767@nixpkgs.nixlore.dev>
+In-Reply-To: <573002@nixpkgs.nixlore.dev>
+References: <573002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572622#discussion_r4307389460
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573002#issuecomment-6251391767
+X-GitHub-Login: nappairam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/craft-fonts/package.nix b/pkgs/by-name/cr/craft-fonts/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ installFonts ];
-> +
-> +  # The apps read fonts/manifest.txt and the paths it lists from CRAFT_FONTS_DIR,
-> +  # so mirror upstream's tree here, pointing at the fonts installFonts installed.
-> +  postInstall = ''
-> +    cp -r fonts $out/fonts
+@booxter I had given it a try today and auth fails similar to my previous [issue](https://github.com/NixOS/nixpkgs/pull/533262).
 
-I don't understand your changes. You are still using both `installFonts` AND `cp ... `. This is how you end up with twice the fonts copied over in $out.
+I let claude debug it and it found there is an upstream change which causes it.
 
-Can you please avoid that ?
+I needed to add the following to make auth work again
+```
+# ~/.config/niri-mimeapps.list  (XDG_CURRENT_DESKTOP=niri, so this outranks ~/.config/mimeapps.list)
+[Default Applications]
+x-scheme-handler/globalprotectcallback=gpgui.desktop
+```
+
+But it is an upstream change and not the packaging issue.
+And after adding this line, gpclient worked as usual.
