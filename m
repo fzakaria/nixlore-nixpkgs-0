@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove useless __structuredAttrs toggles
-Date: Sun, 18 Oct 2026 18:31:13 +0000
-Message-ID: <575610.closed.1792348273@nixpkgs.nixlore.dev>
-In-Reply-To: <575610@nixpkgs.nixlore.dev>
-References: <575610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: enable strictDeps, __structuredAttrs
+Date: Sun, 18 Oct 2026 18:32:10 +0000
+Message-ID: <575697.closed.1792348330@nixpkgs.nixlore.dev>
+In-Reply-To: <575697@nixpkgs.nixlore.dev>
+References: <575697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575610
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575697
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
