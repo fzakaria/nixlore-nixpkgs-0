@@ -1,17 +1,29 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pdfium: 8066 -> 8110; devendorize more libraries
-Date: Sun, 18 Oct 2026 12:04:23 +0000
-Message-ID: <575442.c6249694084@nixpkgs.nixlore.dev>
-In-Reply-To: <575442@nixpkgs.nixlore.dev>
-References: <575442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtk: 0.50.0 -> 1.0.1
+Date: Sun, 18 Oct 2026 12:09:40 +0000
+Message-ID: <575549.rc4306956523@nixpkgs.nixlore.dev>
+In-Reply-To: <575549.patch.e529d68ad3bc@nixpkgs.nixlore.dev>
+References: <575549@nixpkgs.nixlore.dev> <575549.patch.e529d68ad3bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575442#issuecomment-6249694084
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575549#discussion_r4306956523
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Builder called die: makeWrapper doesn't understand the arg --set FRONTEND_BUILD_DIR /nix/store/gq42dyc3w2mgyyx5k2whg4bc9scbilmi-open-webui-frontend-0.12.3/share/open-webui
+> diff --git a/pkgs/by-name/rt/rtk/package.nix b/pkgs/by-name/rt/rtk/package.nix
+> @@ -45,14 +57,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>      # Waits on a shim subprocess that never gets scheduled inside the build sandbox, so it only ever
+>      # fails on its own 60s timeout.
+>      "--skip=signalled_run_still_prints_captured_output"
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +    # Binding a loopback TCP socket is blocked in the Darwin build sandbox.
+> +    "--skip=curl_forwards_piped_stdin_body"
+> +    "--skip=hooks::session_start::probe_identity::probe_rejects_a_stranger_on_the_port"
 
-Did we manage to break the wrapper on master?
+```suggestion
+```
+Please set `__darwinAllowLocalNetworking = true;` instead.
