@@ -1,78 +1,85 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python3Packages.google-cloud-error-reporting: 3.14.0 -> 3.17.0
-Date: Sun, 18 Oct 2026 23:12:31 +0000
-Message-ID: <575783.patch.c1e88860f77d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python3Packages.google-cloud-artifact-registry: build from GitHub, modernize
+Date: Sun, 18 Oct 2026 23:12:32 +0000
+Message-ID: <575783.patch.6367a23c8b6f@nixpkgs.nixlore.dev>
 In-Reply-To: <575783@nixpkgs.nixlore.dev>
 References: <575783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575783/commits/c1e88860f77d2430cb3a245ecd4d17ae57321bdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575783/commits/6367a23c8b6f7b69d732b70cd88ab1040ea54ba3
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-error-reporting/default.nix  | 31 ++++++++++++++-----
- 1 file changed, 23 insertions(+), 8 deletions(-)
+ .../default.nix                               | 30 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-index c6c544980b30..2d1fe39ba018 100644
---- a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-@@ -17,20 +17,25 @@
-   mock,
-   pytest-asyncio,
-   pytestCheckHook,
-+
-+  # passthru
+diff --git a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
+index e10f2d5e3850..e345b9baff85 100644
+--- a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
++++ b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
+@@ -1,10 +1,11 @@
+ {
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   google-api-core,
+   google-auth,
+   grpc-google-iam-v1,
+   lib,
 +  nix-update-script,
+   proto-plus,
+   protobuf,
+   pytest-asyncio,
+@@ -12,17 +13,20 @@
+   setuptools,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-error-reporting";
--  version = "1.14.0";
-+  version = "1.17.0";
+   pname = "google-cloud-artifact-registry";
+   version = "1.22.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "googleapis";
--    repo = "python-error-reporting";
--    tag = "v${version}";
--    hash = "sha256-do/pxm+Bo2c57ehg1cRlpax+UggSUMv8WSK30sXhHpo=";
+-  src = fetchPypi {
+-    pname = "google_cloud_artifact_registry";
+-    inherit version;
+-    hash = "sha256-DoFzqXrmld/PAsgyd6D9V04aOb5AnaY0W5Rb6+V3rZQ=";
++  src = fetchFromGitHub {
++    owner = "googleapis";
 +    repo = "google-cloud-python";
-+    tag = "google-cloud-error-reporting-v${finalAttrs.version}";
-+    hash = "sha256-b0FYupZU0ZNeIL9xJIqEXgg7ToRCQLjiswJ67YzX7OI=";
++    tag = "google-cloud-artifact-registry-v${finalAttrs.version}";
++    hash = "sha256-M/7uDWWz4YCfxa4gyM9BaAo10iyTMvtR2MhNpdFYnis=";
    };
  
-+  sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-error-reporting";
++  sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-artifact-registry";
 +
    build-system = [ setuptools ];
  
-   pythonRelaxDeps = [ "protobuf" ];
-@@ -68,11 +73,21 @@ buildPythonPackage rec {
-     "google.cloud.errorreporting_v1beta1"
+   pythonRelaxDeps = [
+@@ -49,11 +53,21 @@ buildPythonPackage rec {
+     "google.cloud.artifactregistry_v1beta2"
    ];
  
-+  # The ATOM feed loses this update most of the time due to a high update volume,
-+  # so query github directly.
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "google-cloud-error-reporting-v([0-9.]+)"
-+      "--use-github-releases"
-+    ];
++  passthru = {
++    skipBulkUpdate = true;
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "^google-cloud-artifact-registry: v([0-9.]+)"
++      ];
++    };
 +  };
 +
    meta = {
-     description = "Stackdriver Error Reporting API client library";
--    homepage = "https://github.com/googleapis/python-error-reporting";
--    changelog = "https://github.com/googleapis/python-error-reporting/blob/${src.tag}/CHANGELOG.md";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-error-reporting";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/${finalAttrs.src.tag}/packages/google-cloud-error-reporting/CHANGELOG.md";
+     description = "Google Cloud Artifact Registry API client library";
+     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-artifact-registry";
+-    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-artifact-registry-v${version}/packages/google-cloud-artifact-registry/CHANGELOG.md";
++    changelog = "https://github.com/googleapis/google-cloud-python/blob/${finalAttrs.src.tag}/packages/google-cloud-artifact-registry/CHANGELOG.md";
      license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.sarahec ];
+     maintainers = with lib.maintainers; [ samuela ];
    };
 -}
 +})
