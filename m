@@ -1,33 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] praat: quick fix for CVE-2026-110698
-Date: Sun, 18 Oct 2026 18:00:39 +0000
-Message-ID: <574675.r5564180882@nixpkgs.nixlore.dev>
-In-Reply-To: <574675@nixpkgs.nixlore.dev>
-References: <574675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openxcom-extended: init at 8.7.1; openxcom: update, modernize
+Date: Sun, 18 Oct 2026 18:06:38 +0000
+Message-ID: <575042.r5564203210@nixpkgs.nixlore.dev>
+In-Reply-To: <575042@nixpkgs.nixlore.dev>
+References: <575042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574675#pullrequestreview-5564180882
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575042#pullrequestreview-5564203210
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks fine, let's try to backport it like that. The patch is small, it might apply cleanly on 26.05.
+LGTM; untested. Thanks!
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574675`
-Commit: `703eb616f135dbeaeb23afd466adff8aba3d97fa`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- praat
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
