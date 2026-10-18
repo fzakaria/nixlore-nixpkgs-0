@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] grimoire-deadlock: init at 1.35.1
-Date: Sun, 18 Oct 2026 19:53:23 +0000
-Message-ID: <519608.c6254408167@nixpkgs.nixlore.dev>
+Date: Sun, 18 Oct 2026 20:32:41 +0000
+Message-ID: <519608.c6254808067@nixpkgs.nixlore.dev>
 In-Reply-To: <519608@nixpkgs.nixlore.dev>
 References: <519608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519608#issuecomment-6254408167
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519608#issuecomment-6254808067
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7792
+the build failure is surprising; i can't reproduce it and the message is confusing
