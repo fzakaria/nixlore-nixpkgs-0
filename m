@@ -1,52 +1,51 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] php82: remove
-Date: Sun, 18 Oct 2026 21:40:43 +0000
-Message-ID: <575757@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] agorakit: php82 -> php83
+Date: Sun, 18 Oct 2026 21:40:44 +0000
+Message-ID: <575757.patch.4989e20da16a@nixpkgs.nixlore.dev>
+In-Reply-To: <575757@nixpkgs.nixlore.dev>
+References: <575757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575757/commits/4989e20da16af54e3beab738f2b19c120c096cf4
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes php 8.2 and either drops old cruft or fixes eval.
-
-cc @NixOS/php
-cc @NixOS/nixos-release-managers I believe removal of stuff that'll be eval in 26.11 is still OK to do despite breaking-change restriction?
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575757
-base-commit: 48571feca7fb156248ed747dab5860467c141768
+ nixos/modules/services/web-apps/agorakit.nix | 2 +-
+ pkgs/by-name/ag/agorakit/package.nix         | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/agorakit.nix b/nixos/modules/services/web-apps/agorakit.nix
+index 24bce060da33..97a460e4de4c 100644
+--- a/nixos/modules/services/web-apps/agorakit.nix
++++ b/nixos/modules/services/web-apps/agorakit.nix
+@@ -35,7 +35,7 @@ in
+   options.services.agorakit = {
+     enable = mkEnableOption "agorakit";
+ 
+-    phpPackage = mkPackageOption pkgs "php82" { };
++    phpPackage = mkPackageOption pkgs "php83" { };
+ 
+     user = mkOption {
+       default = "agorakit";
+diff --git a/pkgs/by-name/ag/agorakit/package.nix b/pkgs/by-name/ag/agorakit/package.nix
+index 6cb3ee05791b..b97d5a7b1660 100644
+--- a/pkgs/by-name/ag/agorakit/package.nix
++++ b/pkgs/by-name/ag/agorakit/package.nix
+@@ -1,12 +1,12 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  php82,
++  php83,
+   nix-update-script,
+   dataDir ? "/var/lib/agorakit",
+ }:
+ 
+-php82.buildComposerProject2 (finalAttrs: {
++php83.buildComposerProject2 (finalAttrs: {
+   pname = "agorakit";
+   version = "1.11";
+ 
