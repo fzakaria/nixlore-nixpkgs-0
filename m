@@ -1,17 +1,19 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: add nushell integration
-Date: Sun, 18 Oct 2026 19:45:30 +0000
-Message-ID: <568949.c6254330149@nixpkgs.nixlore.dev>
-In-Reply-To: <568949@nixpkgs.nixlore.dev>
-References: <568949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pay-respects: add nushell integration
+Date: Sun, 18 Oct 2026 22:50:54 +0000
+Message-ID: <568947.r5565419189@nixpkgs.nixlore.dev>
+In-Reply-To: <568947@nixpkgs.nixlore.dev>
+References: <568947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568949#issuecomment-6254330149
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568947#pullrequestreview-5565419189
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good to me, but i don't know nushell.
+Approved.
 
-I forgot to mention, but this is copied from the home-manager direnv module: https://github.com/nix-community/home-manager/blob/master/modules/programs/direnv.nix#L154-L194
+Thank you for improving the `nushell` ecosystem.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
