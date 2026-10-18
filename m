@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-desktop: fix OAuth sign-in on Linux
-Date: Sun, 18 Oct 2026 18:25:25 +0000
-Message-ID: <575624.c6253503857@nixpkgs.nixlore.dev>
-In-Reply-To: <575624@nixpkgs.nixlore.dev>
-References: <575624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snobol4: 2.3.4 -> 2.3.5
+Date: Sun, 18 Oct 2026 18:29:35 +0000
+Message-ID: <575628.merged.1792348175@nixpkgs.nixlore.dev>
+In-Reply-To: <575628@nixpkgs.nixlore.dev>
+References: <575628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575624#issuecomment-6253503857
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575628
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the root-cause analysis. I don't think this is something to be fixed downstream in nixpkgs. Could you try making a PR to https://github.com/desktop/desktop instead?
+Merged into master as cbdb9bb6b3aa27399ffa16eb6942b2f062d88fc7.
