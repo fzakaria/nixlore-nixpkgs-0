@@ -1,17 +1,17 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osv-scanner: 2.5.1 -> 2.7.0
-Date: Sun, 18 Oct 2026 17:09:47 +0000
-Message-ID: <574470.c6252719990@nixpkgs.nixlore.dev>
-In-Reply-To: <574470@nixpkgs.nixlore.dev>
-References: <574470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.8.9 -> 3.8.10
+Date: Sun, 18 Oct 2026 17:31:58 +0000
+Message-ID: <574213.c6252953779@nixpkgs.nixlore.dev>
+In-Reply-To: <574213@nixpkgs.nixlore.dev>
+References: <574213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574470#issuecomment-6252719990
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574213#issuecomment-6252953779
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I _think_ backport failed because [this one](https://github.com/NixOS/nixpkgs/pull/575666) hasn't been backported yet.
+Uh, that will be expensive, but I guess we need to and the sooner the less costly.
 
-@LeSuisse I assigned you to https://github.com/NixOS/nixpkgs/pull/575666 for merging, and then we can try and backport this PR again.
+> Rebuild: linux 55731, darwin 39917
