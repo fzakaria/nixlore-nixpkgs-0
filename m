@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.signify: 0.9.2 -> 0.9.3
-Date: Sun, 18 Oct 2026 09:46:08 +0000
-Message-ID: <575545.patch.b833b23ae87e@nixpkgs.nixlore.dev>
-In-Reply-To: <575545@nixpkgs.nixlore.dev>
-References: <575545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: 15.6.0 -> 15.6.2
+Date: Sun, 18 Oct 2026 09:47:02 +0000
+Message-ID: <575535.c6248404082@nixpkgs.nixlore.dev>
+In-Reply-To: <575535@nixpkgs.nixlore.dev>
+References: <575535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575545/commits/b833b23ae87e7b38c6da6ab874195979b5585b9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575535#issuecomment-6248404082
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/signify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/signify/default.nix b/pkgs/development/python-modules/signify/default.nix
-index 92a0b6f321fb..c64d4f26cf84 100644
---- a/pkgs/development/python-modules/signify/default.nix
-+++ b/pkgs/development/python-modules/signify/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "signify";
--  version = "0.9.2";
-+  version = "0.9.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ralphje";
-     repo = "signify";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ICmBzIbkynxRNojNQrQZoydMyFd6j3F1BLWN8VeB5dE=";
-+    hash = "sha256-gE0j0P4BXVwntfvn7G3rHB0pnO/0RWkUDp+XWfRixLY=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575535`
+Commit: [`2d4d6ba854c64d7b465576a48fd1c9d836a50e56`](https://github.com/NixOS/nixpkgs/commit/2d4d6ba854c64d7b465576a48fd1c9d836a50e56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d4d6ba854c64d7b465576a48fd1c9d836a50e56..pull/575535/head))
+Merge: [`6d5173d90419e90d57648daf749d59b178308418`](https://github.com/NixOS/nixpkgs/commit/6d5173d90419e90d57648daf749d59b178308418)
+
+Triggered by @AWildLeon (114652332)
+Logs: https://github.com/AWildLeon/nixpkgs-review-gha/actions/runs/39116491917/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- technitium-dns-server-library
+- technitium-dns-server
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- technitium-dns-server-library
+- technitium-dns-server
