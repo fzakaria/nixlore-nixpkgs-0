@@ -1,60 +1,141 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redshift, setxkbmap, iceauth, xlsclients, font-cursor-misc, font-misc-misc, sound-theme-freedesktop, mtools: add kamadorueda to maintainers
-Date: Sun, 18 Oct 2026 08:24:28 +0000
-Message-ID: <575524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redshift, setxkbmap, iceauth, xlsclients, font-cursor-misc, font-misc-misc, sound-theme-freedesktop, mtools: add kamadorueda to maintainers
+Date: Sun, 18 Oct 2026 08:24:29 +0000
+Message-ID: <575524.patch.a57f277ad1c7@nixpkgs.nixlore.dev>
+In-Reply-To: <575524@nixpkgs.nixlore.dev>
+References: <575524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575524/commits/a57f277ad1c705abf411de5484429e336a0dfa23
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages have no maintainer. I use all of them on my NixOS machine, so I add myself as maintainer.
+gammastep keeps its own maintainers and no longer inherits the ones of redshift.
 
-gammastep got its maintainers from redshift. It keeps `acidbong` only, so this change does not make me a maintainer of gammastep.
-
-## `nixpkgs-review` result
-
-Command: `nixpkgs-review rev` (commit `5d14d630862ab98b15413f2ce0497e9df761e4f5`)
-
-### `x86_64-linux`
-No rebuilds (meta change only). I also built all 9 packages (with gammastep).
-
-AI disclosure: this change and this description were prepared with Claude Code (Claude Opus 5.5). I reviewed the diff and the build results before I opened this PR.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575524
-base-commit: 4cf545877914ad77f60f5b681cbe43c41dead54c
+ pkgs/applications/misc/redshift/default.nix         | 4 ++--
+ pkgs/by-name/fo/font-cursor-misc/package.nix        | 2 +-
+ pkgs/by-name/fo/font-misc-misc/package.nix          | 2 +-
+ pkgs/by-name/ic/iceauth/package.nix                 | 2 +-
+ pkgs/by-name/mt/mtools/package.nix                  | 5 ++++-
+ pkgs/by-name/se/setxkbmap/package.nix               | 2 +-
+ pkgs/by-name/so/sound-theme-freedesktop/package.nix | 1 +
+ pkgs/by-name/xl/xlsclients/package.nix              | 2 +-
+ 8 files changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
+index 2be33bf0e09f..470d375a1698 100644
+--- a/pkgs/applications/misc/redshift/default.nix
++++ b/pkgs/applications/misc/redshift/default.nix
+@@ -158,7 +158,7 @@ rec {
+       homepage = "http://jonls.dk/redshift";
+       platforms = lib.platforms.unix;
+       mainProgram = "redshift";
+-      maintainers = [ ];
++      maintainers = [ lib.maintainers.kamadorueda ];
+     };
+   };
+ 
+@@ -177,7 +177,7 @@ rec {
+       longDescription = "Gammastep" + lib.removePrefix "Redshift" redshift.meta.longDescription;
+       homepage = "https://gitlab.com/chinstrap/gammastep";
+       mainProgram = "gammastep";
+-      maintainers = with lib.maintainers; [ acidbong ] ++ redshift.meta.maintainers;
++      maintainers = with lib.maintainers; [ acidbong ];
+     };
+   };
+ }
+diff --git a/pkgs/by-name/fo/font-cursor-misc/package.nix b/pkgs/by-name/fo/font-cursor-misc/package.nix
+index a25a3e2277ac..1f019f73a92d 100644
+--- a/pkgs/by-name/fo/font-cursor-misc/package.nix
++++ b/pkgs/by-name/fo/font-cursor-misc/package.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://gitlab.freedesktop.org/xorg/font/cursor-misc";
+     # "These ""glyphs"" are unencumbered"
+     license = lib.licenses.publicDomain;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.kamadorueda ];
+     platforms = lib.platforms.unix;
+   };
+ })
+diff --git a/pkgs/by-name/fo/font-misc-misc/package.nix b/pkgs/by-name/fo/font-misc-misc/package.nix
+index 84cd9d1a1abc..21be9e0b8995 100644
+--- a/pkgs/by-name/fo/font-misc-misc/package.nix
++++ b/pkgs/by-name/fo/font-misc-misc/package.nix
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Misc pcf fonts in different sizes";
+     homepage = "https://gitlab.freedesktop.org/xorg/font/misc-misc";
+     license = lib.licenses.publicDomain;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.kamadorueda ];
+     platforms = lib.platforms.unix;
+   };
+ })
+diff --git a/pkgs/by-name/ic/iceauth/package.nix b/pkgs/by-name/ic/iceauth/package.nix
+index fa0f0834a69b..f3d6c7729b6e 100644
+--- a/pkgs/by-name/ic/iceauth/package.nix
++++ b/pkgs/by-name/ic/iceauth/package.nix
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://gitlab.freedesktop.org/xorg/app/iceauth";
+     license = lib.licenses.mitOpenGroup;
+     mainProgram = "iceauth";
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.kamadorueda ];
+     platforms = lib.platforms.unix;
+   };
+ })
+diff --git a/pkgs/by-name/mt/mtools/package.nix b/pkgs/by-name/mt/mtools/package.nix
+index e17bd27222b3..b12746e90c4d 100644
+--- a/pkgs/by-name/mt/mtools/package.nix
++++ b/pkgs/by-name/mt/mtools/package.nix
+@@ -38,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
+       lib.licenses.gpl3Plus
+       lib.licenses.fdl13Plus
+     ];
+-    maintainers = [ lib.maintainers.quantenzitrone ];
++    maintainers = with lib.maintainers; [
++      quantenzitrone
++      kamadorueda
++    ];
+   };
+ })
+diff --git a/pkgs/by-name/se/setxkbmap/package.nix b/pkgs/by-name/se/setxkbmap/package.nix
+index 4e06324a4c74..eaff32110fd3 100644
+--- a/pkgs/by-name/se/setxkbmap/package.nix
++++ b/pkgs/by-name/se/setxkbmap/package.nix
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://gitlab.freedesktop.org/xorg/app/setxkbmap";
+     license = lib.licenses.hpnd;
+     mainProgram = "setxkbmap";
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.kamadorueda ];
+     platforms = lib.platforms.unix;
+   };
+ })
+diff --git a/pkgs/by-name/so/sound-theme-freedesktop/package.nix b/pkgs/by-name/so/sound-theme-freedesktop/package.nix
+index 759532f4b53c..965a485d7bdd 100644
+--- a/pkgs/by-name/so/sound-theme-freedesktop/package.nix
++++ b/pkgs/by-name/so/sound-theme-freedesktop/package.nix
+@@ -27,5 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
+       gpl2Plus
+     ];
+     platforms = with lib.platforms; unix;
++    maintainers = [ lib.maintainers.kamadorueda ];
+   };
+ })
+diff --git a/pkgs/by-name/xl/xlsclients/package.nix b/pkgs/by-name/xl/xlsclients/package.nix
+index 84c151c49d0b..7fa239abacab 100644
+--- a/pkgs/by-name/xl/xlsclients/package.nix
++++ b/pkgs/by-name/xl/xlsclients/package.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+       mit
+     ];
+     mainProgram = "xlsclients";
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.kamadorueda ];
+     platforms = lib.platforms.unix;
+   };
+ })
