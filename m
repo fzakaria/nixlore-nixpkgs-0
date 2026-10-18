@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armagetronad: 0.2.9.3.0 -> 0.2.9.3.1
-Date: Sun, 18 Oct 2026 06:49:02 +0000
-Message-ID: <574710.c6246745168@nixpkgs.nixlore.dev>
-In-Reply-To: <574710@nixpkgs.nixlore.dev>
-References: <574710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazyspotify: 0.5.1 -> 0.5.2
+Date: Sun, 18 Oct 2026 06:49:48 +0000
+Message-ID: <574778.merged.1792306188@nixpkgs.nixlore.dev>
+In-Reply-To: <574778@nixpkgs.nixlore.dev>
+References: <574778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574710#issuecomment-6246745168
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574778
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #575508
+Merged into master as d4d8cf3aeace88be2ed63614289991702bd6001e.
