@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zls_0_16: 0.16.0 -> 0.16.1
-Date: Sun, 18 Oct 2026 20:50:35 +0000
-Message-ID: <575740.c6254989794@nixpkgs.nixlore.dev>
-In-Reply-To: <575740@nixpkgs.nixlore.dev>
-References: <575740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin: 12.20.1 -> 12.20.2
+Date: Sun, 18 Oct 2026 20:51:27 +0000
+Message-ID: <575713.merged.1792356687@nixpkgs.nixlore.dev>
+In-Reply-To: <575713@nixpkgs.nixlore.dev>
+References: <575713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575740#issuecomment-6254989794
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575713
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #575748
+Merged into master as e03d6842f4f369ef3e2056b29fb9ee73b5f9269d.
