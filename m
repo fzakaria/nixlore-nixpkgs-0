@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] privatebin: 2.0.6 -> 2.1.0
-Date: Sun, 18 Oct 2026 19:55:50 +0000
-Message-ID: <575732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] privatebin: 2.0.6 -> 2.1.0
+Date: Sun, 18 Oct 2026 19:55:51 +0000
+Message-ID: <575732.patch.5e49d012027f@nixpkgs.nixlore.dev>
+In-Reply-To: <575732@nixpkgs.nixlore.dev>
+References: <575732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575732/commits/5e49d012027f381938c2660e2271241cf38061f8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #575668.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7a30f5fa61ceeab52ef2b4583461d257cb354abc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575732
-base-commit: a6c8d8187af42664af06e1da59720d45b210f5e5
+ pkgs/by-name/pr/privatebin/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/privatebin/package.nix b/pkgs/by-name/pr/privatebin/package.nix
+index e7d8bebe5cb4..e62a63adf52b 100644
+--- a/pkgs/by-name/pr/privatebin/package.nix
++++ b/pkgs/by-name/pr/privatebin/package.nix
+@@ -7,13 +7,15 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "privatebin";
+-  version = "2.0.6";
++  version = "2.1.0";
++
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "PrivateBin";
+     repo = "PrivateBin";
+     tag = finalAttrs.version;
+-    hash = "sha256-RSgTbFUbpGUSL7rg/aWkkzDRHt/Iq9w5xDpjEsZLYa8=";
++    hash = "sha256-vh22kLRqgAXnTT2XqTnVcMQfEFBolcKd3ocSdrXnXPU=";
+   };
+ 
+   installPhase = ''
