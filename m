@@ -1,44 +1,42 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beangrep: init at 0.7.0
-Date: Sun, 18 Oct 2026 10:31:59 +0000
-Message-ID: <575531.c6248787701@nixpkgs.nixlore.dev>
-In-Reply-To: <575531@nixpkgs.nixlore.dev>
-References: <575531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] okular: add mobile version
+Date: Sun, 18 Oct 2026 10:32:22 +0000
+Message-ID: <575303.rc4306681794@nixpkgs.nixlore.dev>
+In-Reply-To: <575303.rc4306655446@nixpkgs.nixlore.dev>
+References: <575303@nixpkgs.nixlore.dev> <575303.rc4306655446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575531#issuecomment-6248787701
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575303#discussion_r4306681794
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/kde/gear/okular/default.nix b/pkgs/kde/gear/okular/default.nix
+> @@ -30,7 +40,20 @@ mkKdeDerivation {
+>      djvulibre
+>      ebook_tools
+>      discount
+> +
+> +    # Needed at runtime by the mobile UI
+> +    kirigami-addons
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+Yes, it's ~12mb:
+```
+nix path-info -s /nix/store/c3jiq7kjj23x9z0v7wphmzpq036gfl2j-kirigami-addons-1.15.0
+/nix/store/c3jiq7kjj23x9z0v7wphmzpq036gfl2j-kirigami-addons-1.15.0         11416072
+```
 
-Command: `nixpkgs-review pr 575531`
-Commit: [`220dbfefd2880f5ad70a6ffe35b677fb2cb33312`](https://github.com/NixOS/nixpkgs/commit/220dbfefd2880f5ad70a6ffe35b677fb2cb33312) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/220dbfefd2880f5ad70a6ffe35b677fb2cb33312..pull/575531/head))
-Merge: [`4aaba7c42c24b08266ba3edcfd3a8d7c9920b568`](https://github.com/NixOS/nixpkgs/commit/4aaba7c42c24b08266ba3edcfd3a8d7c9920b568)
+Can be fixed with:
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/39119220616/attempts/1
+```
+  dontWrapQtApps = true;
+  postFixup = ''
+    wrapQtApp $out/bin/okular
+    wrapQtApp $mobile/bin/okularkirigami \
+      --prefix NIXPKGS_QT6_QML_IMPORT_PATH : ${kirigami-addons}/$qtQmlPrefix \
+      --prefix XDG_DATA_DIRS : ${kirigami-addons}/share
+  '';
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- beangrep
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- beangrep
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- beangrep
+Should I? :)
