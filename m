@@ -1,31 +1,21 @@
 From: "paotsaq" <paotsaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] Refactor/readme and stylesheet
-Date: Sun, 18 Oct 2026 09:46:32 +0000
-Message-ID: <572065.rc4306559201@nixpkgs.nixlore.dev>
-In-Reply-To: <572065.rc4232310304@nixpkgs.nixlore.dev>
-References: <572065@nixpkgs.nixlore.dev> <572065.rc4232310304@nixpkgs.nixlore.dev>
+Date: Sun, 18 Oct 2026 09:50:24 +0000
+Message-ID: <572065.c6248432413@nixpkgs.nixlore.dev>
+In-Reply-To: <572065@nixpkgs.nixlore.dev>
+References: <572065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065#discussion_r4306559201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065#issuecomment-6248432413
 X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -197,110 +76,11 @@ Watermelon
-> [...]
-> -## Reference {#foo-reference}
-> -
-> -### `buildFooPackage` {#foo-buildFooPackage}
-> -
-> -Builds a Foo application from source.
-> -
-> -#### Inputs {#foo-buildFooPackage-inputs}
-> +The Nixpkgs manual follows a set of conventions.
+I am keeping track of which changes are addressed; I think this can now be once again reviewed. 
 
-A single commit tries fixing both instances of this: https://github.com/NixOS/nixpkgs/pull/572065/commits/4f55158c9a97bede8b011989321d6ec32a93fd51
+I left one unresolved conversation, which has a line of thought that might deserve attention from the rest of the team. 
 
-Another one will mention the NixOS documentation explicitly: https://github.com/NixOS/nixpkgs/pull/572065/commits/f7a655fa47ecbde9b3ecefbec86a6ef6d7f11c54
+I also propose one further deletion (https://github.com/NixOS/nixpkgs/pull/572065/commits/861620e7c7bf3f70390620f10baf986997e33fe8) which aligns with the intention of keeping the document independent of current work.
 
-Of course, I can revert the later if this is not the direction we intend to follow!
+Thanks for all the feedback so far, @hsjobeki!
