@@ -1,15 +1,15 @@
-From: "definfo" <definfo@users.noreply.github.com>
+From: "KanagawaMarcos" <KanagawaMarcos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjdk27: init at 27.0.1.1+4
-Date: Sun, 18 Oct 2026 13:09:05 +0000
-Message-ID: <565775.c6250299078@nixpkgs.nixlore.dev>
-In-Reply-To: <565775@nixpkgs.nixlore.dev>
-References: <565775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emgucv: init at 4.13.0, uvtools: init at 7.0.3
+Date: Sun, 18 Oct 2026 23:03:03 +0000
+Message-ID: <565611.c6256267633@nixpkgs.nixlore.dev>
+In-Reply-To: <565611@nixpkgs.nixlore.dev>
+References: <565611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565775#issuecomment-6250299078
-X-GitHub-Login: definfo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565611#issuecomment-6256267633
+X-GitHub-Login: KanagawaMarcos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NyCodeGHG Could you take a look at this?
+@SuperSandro2000 I’ve amended the review changes into the original commits and folded the UVtools 7.0.3 update into its init commit. All checks are green again. Thanks!
