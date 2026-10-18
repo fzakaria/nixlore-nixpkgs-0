@@ -1,15 +1,24 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gmqtt: 0.7.0 -> 0.8.0
-Date: Sun, 18 Oct 2026 08:34:35 +0000
-Message-ID: <575172.merged.1792312475@nixpkgs.nixlore.dev>
-In-Reply-To: <575172@nixpkgs.nixlore.dev>
-References: <575172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: enable PipeWire audio driver on Linux
+Date: Sun, 18 Oct 2026 08:35:16 +0000
+Message-ID: <575336.rc4306360844@nixpkgs.nixlore.dev>
+In-Reply-To: <575336.patch.36887800e8c4@nixpkgs.nixlore.dev>
+References: <575336@nixpkgs.nixlore.dev> <575336.patch.36887800e8c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575336#discussion_r4306360844
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5093c5accfab6b394323e2489d678f3b41c1557a.
+> diff --git a/pkgs/by-name/mu/musescore/package.nix b/pkgs/by-name/mu/musescore/package.nix
+> @@ -78,6 +79,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      "LAME"
+>      "UTF8CPP"
+>    ]
+> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +    # Upstream defaults this to OFF outside their CI builds
+> +    (lib.cmakeBool "MUSE_MODULE_AUDIO_PIPEWIRE" true)
+
+How about `(lib.cmakeBool "MUSE_MODULE_AUDIO_PIPEWIRE" stdenv.hostPlatform.isLinux)`? Move it upwards as well please.
