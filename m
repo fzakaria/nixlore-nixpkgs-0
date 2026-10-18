@@ -1,30 +1,17 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] river: remove wayland-scanner from buildInputs
-Date: Sun, 18 Oct 2026 05:01:58 +0000
-Message-ID: <575489.patch.4888a570a557@nixpkgs.nixlore.dev>
-In-Reply-To: <575489@nixpkgs.nixlore.dev>
-References: <575489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/pinned.json: update
+Date: Sun, 18 Oct 2026 05:08:24 +0000
+Message-ID: <575482.r5561529104@nixpkgs.nixlore.dev>
+In-Reply-To: <575482@nixpkgs.nixlore.dev>
+References: <575482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575489/commits/4888a570a5573cc4c9c4bf19a30fc4bf550edf53
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575482#pullrequestreview-5561529104
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/river/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ri/river/package.nix b/pkgs/by-name/ri/river/package.nix
-index d65fdf84735a..bc910db78e4f 100644
---- a/pkgs/by-name/ri/river/package.nix
-+++ b/pkgs/by-name/ri/river/package.nix
-@@ -68,7 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
-     udev
-     wayland
-     wayland-protocols
--    wayland-scanner
-     wlroots_0_20
-   ]
-   ++ lib.optionals xwaylandSupport [
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
