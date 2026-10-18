@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oven-media-engine: 0.20.5 -> 0.21.0
-Date: Sun, 18 Oct 2026 08:34:33 +0000
-Message-ID: <568755.c6247690007@nixpkgs.nixlore.dev>
-In-Reply-To: <568755@nixpkgs.nixlore.dev>
-References: <568755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] subtitleedit: re-add at 5.2.0
+Date: Sun, 18 Oct 2026 11:52:18 +0000
+Message-ID: <568903.rc4306908064@nixpkgs.nixlore.dev>
+In-Reply-To: <568903.patch.a86af52213fa@nixpkgs.nixlore.dev>
+References: <568903@nixpkgs.nixlore.dev> <568903.patch.a86af52213fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568755#issuecomment-6247690007
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568903#discussion_r4306908064
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/su/subtitleedit/package.nix b/pkgs/by-name/su/subtitleedit/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    libGL
+> +    libxcursor
+> +  ];
+> +
+> +  patchPhase = ''
+> +    # fix video player because the lib directory paths they use to find mpv are hard-coded
+> +    substituteInPlace src/ui/Logic/VideoPlayers/LibMpvDynamic/LibMpvDynamicPlayer.cs \
+> +      --replace-fail '"/usr/local/lib",' '"${mpv}/lib",'
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-568755-to-release-26.05 origin/release-26.05
-cd .worktree/backport-568755-to-release-26.05
-git switch --create backport-568755-to-release-26.05
-git cherry-pick -x 538991b52a2f9e36c2c49ec6edb0aae9f93030e5
+```suggestion
+      --replace-fail '"/usr/local/lib",' '"${lib.getLib mpv}/lib",'
 ```
