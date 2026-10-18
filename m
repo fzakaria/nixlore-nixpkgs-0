@@ -1,19 +1,17 @@
 From: "AWildLeon" <AWildLeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] technitium-dns-server: 15.6.0 -> 15.6.2
-Date: Sun, 18 Oct 2026 09:54:28 +0000
-Message-ID: <575535.c6248467711@nixpkgs.nixlore.dev>
+Date: Sun, 18 Oct 2026 09:54:41 +0000
+Message-ID: <575535.r5562454151@nixpkgs.nixlore.dev>
 In-Reply-To: <575535@nixpkgs.nixlore.dev>
 References: <575535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575535#issuecomment-6248467711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575535#pullrequestreview-5562454151
 X-GitHub-Login: AWildLeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, and thank you for updating Technitium! I really appreciate the effort.
+Approved.
 
-Just a heads-up for future updates: @r-ryantm would have opened an automatic update PR (usualy) today or tomorrow, which we could have merged right away. When a PR comes from a person instead, we have to wait for someone with merge rights to pick it up, which usually takes longer.
-
-Thanks again for your contribution!
+Reviewed-by: AWildLeon <AWildLeon@users.noreply.github.com>
