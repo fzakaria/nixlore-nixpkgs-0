@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazyspotify: 0.5.1 -> 0.5.2
-Date: Sun, 18 Oct 2026 06:43:43 +0000
-Message-ID: <574778.c6246686812@nixpkgs.nixlore.dev>
-In-Reply-To: <574778@nixpkgs.nixlore.dev>
-References: <574778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-linguist: 9.5.0 -> 9.7.0
+Date: Sun, 18 Oct 2026 06:44:38 +0000
+Message-ID: <574786.c6246697653@nixpkgs.nixlore.dev>
+In-Reply-To: <574786@nixpkgs.nixlore.dev>
+References: <574786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574778#issuecomment-6246686812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574786#issuecomment-6246697653
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 574778`
-Commit: `823693bf8f5c9e17fe617a9e2ad3c7dda412ad84`
+Command: `nixpkgs-review pr 574786`
+Commit: `5f71e6c54d3cf2227d15d9b1f22e9953b579b14c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 package built:
 
-- lazyspotify
+- github-linguist
