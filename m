@@ -1,39 +1,50 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.langgraph-checkpoint-mongodb: 0.5.0 -> 0.5.1
-Date: Sun, 18 Oct 2026 23:27:39 +0000
-Message-ID: <575788.patch.6c41ed574028@nixpkgs.nixlore.dev>
-In-Reply-To: <575788@nixpkgs.nixlore.dev>
-References: <575788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stasis: 1.6.3 -> 1.7.0
+Date: Sun, 18 Oct 2026 23:27:42 +0000
+Message-ID: <575789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575788/commits/6c41ed574028e5900b70596c4a5e9e2db4fd9f33
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575789
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langgraph-checkpoint-mongodb/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[1.7.0 changelog](https://github.com/saltnpepper97/stasis/releases/tag/v1.7.0) ([diff](https://github.com/saltnpepper97/stasis/compare/v1.6.3...v1.7.0))
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint-mongodb/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-mongodb/default.nix
-index 46e36454f9ab..01bac51ad756 100644
---- a/pkgs/development/python-modules/langgraph-checkpoint-mongodb/default.nix
-+++ b/pkgs/development/python-modules/langgraph-checkpoint-mongodb/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langgraph-checkpoint-mongodb";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain-mongodb";
-     tag = "libs/langgraph-checkpoint-mongodb/v${finalAttrs.version}";
--    hash = "sha256-0cL28QpwcvjOQmaH1lpZZpqcThGN2fZVryWEzrN9Mrc=";
-+    hash = "sha256-7yJR7ncaEQsy2shokdDHflFwKLISRG18EiQFQpVZqvI=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/langgraph-checkpoint-mongodb";
+Closes #575224
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575789
+base-commit: 7830d4f867eaf13972fd15e671eb8b5950445e40
