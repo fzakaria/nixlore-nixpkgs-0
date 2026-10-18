@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki-mcp-server: init at 0.22.0
-Date: Sun, 18 Oct 2026 16:09:47 +0000
-Message-ID: <575651.c6252104141@nixpkgs.nixlore.dev>
-In-Reply-To: <575651@nixpkgs.nixlore.dev>
-References: <575651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upki: 1.0.0-beta.3 -> 1.0.1
+Date: Sun, 18 Oct 2026 16:12:00 +0000
+Message-ID: <575646.r5563815889@nixpkgs.nixlore.dev>
+In-Reply-To: <575646@nixpkgs.nixlore.dev>
+References: <575646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575651#issuecomment-6252104141
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575646#pullrequestreview-5563815889
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7787
+Thanks! I’m happy to give maintainership.
+
+Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
