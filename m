@@ -1,66 +1,52 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] xen: patch with XSA-519
-Date: Sun, 18 Oct 2026 22:32:50 +0000
-Message-ID: <575769.patch.a9cec77ff640@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] xen: patch with XSA-520
+Date: Sun, 18 Oct 2026 22:32:51 +0000
+Message-ID: <575769.patch.9f35183e5f81@nixpkgs.nixlore.dev>
 In-Reply-To: <575769@nixpkgs.nixlore.dev>
 References: <575769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575769/commits/a9cec77ff640abec618604695ccb28fa208c6904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575769/commits/9f35183e5f81744aec063e30da8d46972709d2e2
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-   Xen Security Advisory CVE-2026-102699,CVE-2026-102702 / XSA-519
+           Xen Security Advisory CVE-2026-102700 / XSA-520
 
-            Arm: multiple issues with GNTTABOP_cache_flush
+      gnttab: cache-flush handling may cause page reference leak
 
-1) XSA-437 (CVE-2023-34321) addressed issues with overflows in
-   calculations involved in guests flushing caches through
-   GNTTABOP_cache_flush.  Unfortunately the fix there introduced a
-   calculation which may underflow, resulting in a loop which would - at
-   least on 64-bit Arm - take excessively long, and which would likely
-   eventually crash the hypervisor.
+With its original introduction, GNTTAB_cache_flush was made available
+uniformly.  XSA-232 (CVE-2017-14318) then covered an omitted NULL
+pointer check, yet the addition of that check failed to adjust the
+subsequent error path.  That error path fails to drop a page reference in
+case the specified page is owned by a special system domain (DOM_IO and
+DOM_COW are system domains which can have memory pages assigned to them.)
 
-   This is CVE-2026-102699.
+The most likely outcome is Denial of Service (DoS) of either Domain 0
+(then likely affecting the entire host) or of another domain.
 
-2) GNTTABOP_cache_flush may be issued on memory mapped from another
-   domain using the grant table interface.  However there was no
-   restriction to disallow the use of invalidate-without-clean against
-   read-only grant mappings, which may corrupt the granted memory.
+https://xenbits.xenproject.org/xsa/advisory-520.html
 
-   This is CVE-2026-102702.
-
-A malicious unprivileged guest may crash the hypervisor, causing a
-Denial of Service (DoS) affecting the entire host, or corrupt memory
-belonging to another domain.  Privilege escalation and information leaks
-cannot be ruled out.
-
-https://xenbits.xenproject.org/xsa/advisory-519.html
-
-Not-cherry-picked-because: NixOS 26.05 ships with Xen 4.20, which requires the special xsa519-4.20-1.patch and xsa519-4.20-2.patch files. This is in contrast with unstable, which ships with Xen 4.22 and thus can use the regular patches.
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+
+(cherry picked from commit 32247b0a3ecc8cb2ee16b32cb1a5f47db2de56a1)
 ---
- pkgs/by-name/xe/xen/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/xe/xen/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index c1a25b83e703..62b55e3ad8e0 100644
+index 62b55e3ad8e0..157363041117 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -229,6 +229,15 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xenproject.org/xsa/xsa518-4.20.patch";
-       hash = "sha256-8rWeuMwn7Nk7Q8yXCRNIp5CJCS/e5kZBpKQkkz6ETwM=";
+@@ -238,6 +238,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://xenbits.xenproject.org/xsa/xsa519-4.20-2.patch";
+       hash = "sha256-iLZodjt353ZaPjrGvkOhjHtAJXuCAX79SEa3ibwNTpg=";
      })
 +
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa519-4.20-1.patch";
-+      hash = "sha256-jA/K+J7tSFDjsYDF3TZQ0AZTYHcRHZkGufpoeuX07Qc=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa519-4.20-2.patch";
-+      hash = "sha256-iLZodjt353ZaPjrGvkOhjHtAJXuCAX79SEa3ibwNTpg=";
++      url = "https://xenbits.xenproject.org/xsa/xsa520.patch";
++      hash = "sha256-E2m+OOm7slNFV8t6Yhvbfn7FtBRE63GkCXMImQkDpnc=";
 +    })
    ]
    ++ optionals (versionOlder finalAttrs.version "4.21") [
