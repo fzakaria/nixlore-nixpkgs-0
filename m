@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] thunderbird-latest-unwrapped: 157.0.1 -> 158.0
-Date: Sun, 18 Oct 2026 17:35:44 +0000
-Message-ID: <575679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbird-latest-unwrapped: 157.0.1 -> 158.0
+Date: Sun, 18 Oct 2026 17:35:45 +0000
+Message-ID: <575679.patch.76d8282161c1@nixpkgs.nixlore.dev>
+In-Reply-To: <575679@nixpkgs.nixlore.dev>
+References: <575679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575679/commits/76d8282161c167e2aaf12704688e07aa2d587113
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #575655.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3a0701721f7817aa21196f2a34b824a48d722912)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575679
-base-commit: 5a633e215b91b7988b12a75833bd0ae3ea138662
+ .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index 313ce63c6ba0..e0acbfd1f76b 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -84,8 +84,8 @@ rec {
+   thunderbird = thunderbird-latest;
+ 
+   thunderbird-latest = common {
+-    version = "157.0.1";
+-    sha512 = "12c6151150cadce68b113720788ff6d4cdcd39ae57131152f92a272a76c2590fd929edd45faed4e81e1f32eb58d0b22ca003a37294b9daf6648d39194f09fd95";
++    version = "158.0";
++    sha512 = "fe19e0e7540ef27af0bdb730963a9b4ad91472a9ab8b0c5eddd291c2d234ab7ac68ddf71c8595090b87cfd0deeaebc66dbce15c65c90fd09183b05db4bdce263";
+ 
+     updateScript = callPackage ./update.nix {
+       attrPath = "thunderbirdPackages.thunderbird-latest";
