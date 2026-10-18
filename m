@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.turbohtml: 1.15.1 -> 1.15.2
-Date: Sun, 18 Oct 2026 10:20:14 +0000
-Message-ID: <575554.patch.3bbda807972c@nixpkgs.nixlore.dev>
-In-Reply-To: <575554@nixpkgs.nixlore.dev>
-References: <575554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.signify: 0.9.2 -> 0.9.3
+Date: Sun, 18 Oct 2026 10:20:17 +0000
+Message-ID: <575545.r5562525311@nixpkgs.nixlore.dev>
+In-Reply-To: <575545@nixpkgs.nixlore.dev>
+References: <575545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575554/commits/3bbda807972c1d5b7e4d5a7095d765f21ceabdff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575545#pullrequestreview-5562525311
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/turbohtml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/turbohtml/default.nix b/pkgs/development/python-modules/turbohtml/default.nix
-index aab3d7ddbb9d..4e33faa20626 100644
---- a/pkgs/development/python-modules/turbohtml/default.nix
-+++ b/pkgs/development/python-modules/turbohtml/default.nix
-@@ -29,14 +29,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "turbohtml";
--  version = "1.15.1";
-+  version = "1.15.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "turbohtml";
-     tag = finalAttrs.version;
--    hash = "sha256-9UttEgGVRTdgd4tPQ5cNBnTkqyFAgYn6v5YlSa52iDU=";
-+    hash = "sha256-SpmoeBmvIPt4FUCXSelv+0tmJt+RfmQuh3PQfU9ux9E=";
-   };
- 
-   postPatch = ''
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
