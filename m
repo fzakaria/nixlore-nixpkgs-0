@@ -1,27 +1,22 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libremdb: init at 4.5.0
-Date: Fri, 16 Oct 2026 17:25:54 +0000
-Message-ID: <519187.rc4297386052@nixpkgs.nixlore.dev>
-In-Reply-To: <519187.patch.d797d0fb3971@nixpkgs.nixlore.dev>
-References: <519187@nixpkgs.nixlore.dev> <519187.patch.d797d0fb3971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
+Date: Sun, 18 Oct 2026 04:16:38 +0000
+Message-ID: <519313.rc4305691977@nixpkgs.nixlore.dev>
+In-Reply-To: <519313.rc3325834752@nixpkgs.nixlore.dev>
+References: <519313@nixpkgs.nixlore.dev> <519313.rc3325834752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519187#discussion_r4297386052
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r4305691977
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libremdb/package.nix b/pkgs/by-name/li/libremdb/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    mainProgram = "libremdb";
-> +    platforms = [
-> +      "aarch64-darwin"
-> +      "aarch64-linux"
-> +      "armv7l-linux"
-> +      "s390x-linux"
-> +      "x86_64-linux"
-> +    ];
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
+> @@ -8,23 +6,26 @@ nvidia_x11: sha256:
+>    zlib,
+>    glibc,
+>    versionCheckHook,
+> +  nvidia_x11,
 
-Was it failing on a specific platform ?
+The parameter stayed: it is what restricts each tool's `meta.platforms` to the platforms its driver supports.
