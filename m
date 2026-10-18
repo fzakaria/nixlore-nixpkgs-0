@@ -1,24 +1,15 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "katjakwast" <katjakwast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] okular: add mobile version
-Date: Sun, 18 Oct 2026 11:37:11 +0000
-Message-ID: <575303.rc4306865549@nixpkgs.nixlore.dev>
-In-Reply-To: <575303.rc4306655446@nixpkgs.nixlore.dev>
-References: <575303@nixpkgs.nixlore.dev> <575303.rc4306655446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks-web: 26.09 -> 26.10
+Date: Sun, 18 Oct 2026 11:39:25 +0000
+Message-ID: <575134.c6249468590@nixpkgs.nixlore.dev>
+In-Reply-To: <575134@nixpkgs.nixlore.dev>
+References: <575134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575303#discussion_r4306865549
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575134#issuecomment-6249468590
+X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/okular/default.nix b/pkgs/kde/gear/okular/default.nix
-> @@ -30,7 +40,20 @@ mkKdeDerivation {
->      djvulibre
->      ebook_tools
->      discount
-> +
-> +    # Needed at runtime by the mobile UI
-> +    kirigami-addons
-
-Up to you, can revert it :)
+aww, right, i forgor, also touches `gomuks-desktop`...
