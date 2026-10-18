@@ -1,20 +1,23 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-valgrind: enable structuredAttrs, use nativeCheckInputs
-Date: Sun, 18 Oct 2026 21:27:54 +0000
-Message-ID: <575653.r5565048209@nixpkgs.nixlore.dev>
-In-Reply-To: <575653@nixpkgs.nixlore.dev>
-References: <575653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: migrate to `pkgs/by-name`
+Date: Sun, 18 Oct 2026 21:29:04 +0000
+Message-ID: <575712.rc4308833419@nixpkgs.nixlore.dev>
+In-Reply-To: <575712.patch.b0d011a5c31f@nixpkgs.nixlore.dev>
+References: <575712@nixpkgs.nixlore.dev> <575712.patch.b0d011a5c31f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575653#pullrequestreview-5565048209
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575712#discussion_r4308833419
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/systemd/README.md b/pkgs/os-specific/linux/systemd/README.md
+> @@ -58,7 +58,7 @@ index 0e2defb6566c..c60c1f201828 100644
+>  +++ w/pkgs/top-level/all-packages.nix
+>  @@ -8538,6 +8538,10 @@ with pkgs;
+>  
+> -   libsysprof-capture = callPackage ../by-name/sy/sysprof/capture.nix { };
+> +   libsysprof-capture = callPackage ../by-name/li/libsysprof-capture/package.nix { };
 
-rewrote '/nix/store/4vqyd9a27kbx4iv2yav14f0z8xpfn8ds-cargo-valgrind-2.4.1' to '/nix/store/hnjxx1iwwy46r48shc5wc7ckhz5zz1hq-cargo-valgrind-2.4.1'
-rewrote '/nix/store/y0y0bn13qncb5kq345hb0fv3gc1vrkv5-cargo-valgrind-2.4.1' to '/nix/store/hnjxx1iwwy46r48shc5wc7ckhz5zz1hq-cargo-valgrind-2.4.1'
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Actually, shouldn't this be removed from this file? We removed these lines from `all-packages.nix`
