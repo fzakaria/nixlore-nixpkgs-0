@@ -1,2142 +1,707 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] various: migrate to pkgs/by-name (part 1)
-Date: Sun, 18 Oct 2026 19:06:14 +0000
-Message-ID: <575712.patch.96d0c67ecb56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] various: migrate to pkgs/by-name (part 2)
+Date: Sun, 18 Oct 2026 19:06:15 +0000
+Message-ID: <575712.patch.b0d011a5c31f@nixpkgs.nixlore.dev>
 In-Reply-To: <575712@nixpkgs.nixlore.dev>
 References: <575712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575712/commits/96d0c67ecb56c42d59a409785442088fc31f4c6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575712/commits/b0d011a5c31fd717807109ce8b1acb9138158135
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fb/fbc/package.nix               | 144 +++++++++++++++++
- pkgs/by-name/fw/fwts/package.nix              |  68 ++++++++
- .../qgnomeplatform/hardcode-gsettings.patch   |  25 +++
- pkgs/by-name/qg/qgnomeplatform/package.nix    |  94 +++++++++++
- .../qg/qgnomeplatform/qt6-cursor-fix.patch    |  53 ++++++
- pkgs/by-name/qg/qgnomeplatform/qt6_10.patch   | 140 ++++++++++++++++
- pkgs/by-name/sm/smlnj/llvm.nix                |  50 ++++++
- pkgs/by-name/sm/smlnj/package.nix             | 120 ++++++++++++++
- pkgs/by-name/ul/ultrastar-creator/package.nix | 109 +++++++++++++
- pkgs/by-name/ul/ultrastar-manager/package.nix | 153 ++++++++++++++++++
- pkgs/development/compilers/fbc/default.nix    | 144 -----------------
- pkgs/development/compilers/smlnj/default.nix  | 120 --------------
- pkgs/development/compilers/smlnj/llvm.nix     |  50 ------
- .../libraries/qgnomeplatform/default.nix      |  94 -----------
- .../qgnomeplatform/hardcode-gsettings.patch   |  25 ---
- .../qgnomeplatform/qt6-cursor-fix.patch       |  53 ------
- .../libraries/qgnomeplatform/qt6_10.patch     | 140 ----------------
- pkgs/os-specific/linux/fwts/default.nix       |  68 --------
- pkgs/tools/misc/ultrastar-creator/default.nix | 109 -------------
- pkgs/tools/misc/ultrastar-manager/default.nix | 153 ------------------
- pkgs/top-level/all-packages.nix               |  13 --
- 21 files changed, 956 insertions(+), 969 deletions(-)
- create mode 100644 pkgs/by-name/fb/fbc/package.nix
- create mode 100644 pkgs/by-name/fw/fwts/package.nix
- create mode 100644 pkgs/by-name/qg/qgnomeplatform/hardcode-gsettings.patch
- create mode 100644 pkgs/by-name/qg/qgnomeplatform/package.nix
- create mode 100644 pkgs/by-name/qg/qgnomeplatform/qt6-cursor-fix.patch
- create mode 100644 pkgs/by-name/qg/qgnomeplatform/qt6_10.patch
- create mode 100644 pkgs/by-name/sm/smlnj/llvm.nix
- create mode 100644 pkgs/by-name/sm/smlnj/package.nix
- create mode 100644 pkgs/by-name/ul/ultrastar-creator/package.nix
- create mode 100644 pkgs/by-name/ul/ultrastar-manager/package.nix
- delete mode 100644 pkgs/development/compilers/fbc/default.nix
- delete mode 100644 pkgs/development/compilers/smlnj/default.nix
- delete mode 100644 pkgs/development/compilers/smlnj/llvm.nix
- delete mode 100644 pkgs/development/libraries/qgnomeplatform/default.nix
- delete mode 100644 pkgs/development/libraries/qgnomeplatform/hardcode-gsettings.patch
- delete mode 100644 pkgs/development/libraries/qgnomeplatform/qt6-cursor-fix.patch
- delete mode 100644 pkgs/development/libraries/qgnomeplatform/qt6_10.patch
- delete mode 100644 pkgs/os-specific/linux/fwts/default.nix
- delete mode 100644 pkgs/tools/misc/ultrastar-creator/default.nix
- delete mode 100644 pkgs/tools/misc/ultrastar-manager/default.nix
+ pkgs/README.md                                |   2 +-
+ .../editors/neovim/gnvim/wrapper.nix          |  37 ----
+ .../editors/vscode/with-extensions.nix        | 120 -----------
+ pkgs/applications/editors/yi/wrapper.nix      |  28 ---
+ .../graphics/inkscape/with-extensions.nix     |  38 ----
+ pkgs/applications/graphics/sane/frontends.nix |  89 --------
+ pkgs/applications/misc/electrum/grs.nix       | 145 -------------
+ .../browsers/firefox/mobile-config.nix        |  43 ----
+ .../networking/cluster/cni/plugins.nix        |  58 -----
+ .../mailreaders/notmuch/muchsync.nix          |  39 ----
+ .../networking/mailreaders/notmuch/mutt.nix   |  56 -----
+ .../p2p/frostwire/frostwire-bin.nix           |  53 -----
+ .../office/activitywatch/wrapper.nix          |  35 ---
+ .../office/beancount/bean-add.nix             |  35 ---
+ .../science/logic/easycrypt/runtest.nix       |  26 ---
+ pkgs/applications/video/vdr/wrapper.nix       |  37 ----
+ .../virtualization/virtualbox/extpack.nix     |  30 ---
+ .../window-managers/wayfire/default.nix       | 119 -----------
+ .../window-managers/wayfire/wf-config.nix     |  69 ------
+ .../write-darwin-bundle.nix                   |  52 -----
+ pkgs/by-name/ab/abseil-cpp_202401/package.nix |  56 +++++
+ pkgs/by-name/ab/abseil-cpp_202407/package.nix |  63 ++++++
+ pkgs/by-name/ac/activitywatch/package.nix     |  35 +++
+ pkgs/by-name/al/allegro5/package.nix          | 135 ++++++++++++
+ .../an/angie-console-light/package.nix        |  51 +++++
+ pkgs/by-name/an/antlr3_4/package.nix          |  45 ++++
+ pkgs/by-name/an/antlr3_5/package.nix          |  60 ++++++
+ pkgs/by-name/ap/apacheHttpd_2_4/package.nix   | 178 ++++++++++++++++
+ pkgs/by-name/ap/appdaemon/package.nix         |  58 +++++
+ pkgs/by-name/au/autoconf269/package.nix       |  66 ++++++
+ .../b4/b43Firmware_5_1_138/package.nix        |  29 +++
+ pkgs/by-name/ba/babelfish/package.nix         |  31 +++
+ pkgs/by-name/be/bean-add/package.nix          |  35 +++
+ pkgs/by-name/be/ber_metaocaml/package.nix     | 107 ++++++++++
+ pkgs/by-name/bm/bmrsa/package.nix             |  35 +++
+ .../bu/busybox-sandbox-shell/package.nix      |  37 ++++
+ pkgs/by-name/cn/cni-plugins/package.nix       |  58 +++++
+ pkgs/by-name/co/couchdb3/package.nix          |  75 +++++++
+ pkgs/by-name/ct/ctagsWrapped/package.nix      |  90 ++++++++
+ .../da/datadog-process-agent/package.nix      |  13 ++
+ .../do/docbook_sgml_dtd_41/package.nix        |  42 ++++
+ pkgs/by-name/ea/easycrypt-runtest/package.nix |  26 +++
+ pkgs/by-name/el/electrum-grs/package.nix      | 145 +++++++++++++
+ pkgs/by-name/ev/evolution/with-plugins.nix    |  52 -----
+ .../ev/evolutionWithPlugins/package.nix       |  52 +++++
+ pkgs/by-name/fa/fasm-bin/package.nix          |  58 +++++
+ pkgs/by-name/fi/firefox-mobile/package.nix    |  43 ++++
+ pkgs/by-name/fl/flex_2_5_35/package.nix       |  61 ++++++
+ pkgs/by-name/fr/frostwire-bin/package.nix     |  53 +++++
+ pkgs/by-name/ga/gaucheBootstrap/package.nix   |  67 ++++++
+ pkgs/by-name/ge/geekbench/4.nix               |  59 ------
+ pkgs/by-name/ge/geekbench/5.nix               |  73 -------
+ pkgs/by-name/ge/geekbench/6.nix               |  81 -------
+ pkgs/by-name/ge/geekbench_4/package.nix       |  59 ++++++
+ pkgs/by-name/ge/geekbench_5/package.nix       |  73 +++++++
+ pkgs/by-name/ge/geekbench_6/package.nix       |  81 +++++++
+ pkgs/by-name/gm/gmp6/package.nix              | 126 +++++++++++
+ .../gn/gnome-panel-with-modules/package.nix   |  74 +++++++
+ pkgs/by-name/gn/gnome-panel/wrapper.nix       |  74 -------
+ pkgs/by-name/gn/gnome-session-ctl/package.nix |  43 ++++
+ pkgs/by-name/gn/gnome-session/ctl.nix         |  43 ----
+ pkgs/by-name/gn/gnome-session/package.nix     |   2 +-
+ pkgs/by-name/gn/gnupg1compat/package.nix      |  42 ++++
+ pkgs/by-name/gn/gnvim/package.nix             |  37 ++++
+ pkgs/by-name/gw/gwt240/package.nix            |  31 +++
+ pkgs/by-name/hd/hdf5_1_10/package.nix         |  65 ++++++
+ .../by-name/ho/home-assistant-cli/package.nix |  63 ++++++
+ pkgs/by-name/ia/iaca_2_1/package.nix          |  48 +++++
+ pkgs/by-name/ia/iaca_3_0/package.nix          |  30 +++
+ pkgs/by-name/ic/icingaweb2-ipl/package.nix    |  33 +++
+ .../ic/icingaweb2-thirdparty/package.nix      |  33 +++
+ .../in/inkscape-with-extensions/package.nix   |  38 ++++
+ pkgs/by-name/jp/jpm/package.nix               |  69 ++++++
+ pkgs/by-name/jt/jtds_jdbc/package.nix         |  32 +++
+ pkgs/by-name/kl/klipper-genconf/package.nix   |  21 ++
+ pkgs/by-name/ko/kotlin-native/package.nix     |  72 +++++++
+ pkgs/by-name/ku/kustomize-sops/package.nix    |  42 ++++
+ pkgs/by-name/ku/kustomize_3/package.nix       |  55 +++++
+ pkgs/by-name/ku/kustomize_4/package.nix       |  64 ++++++
+ pkgs/by-name/li/libbfd/package.nix            |  38 ++++
+ pkgs/by-name/li/libopcodes/package.nix        |  32 +++
+ pkgs/by-name/li/librdf_raptor2/package.nix    |  78 +++++++
+ pkgs/by-name/li/librdf_rasqal/package.nix     |  54 +++++
+ pkgs/by-name/li/librdf_redland/package.nix    |  73 +++++++
+ pkgs/by-name/li/libsigcxx_2_0/package.nix     |  51 +++++
+ pkgs/by-name/li/libsigcxx_3_0/2.0.nix         |  51 -----
+ .../by-name/li/libsysprof-capture/package.nix |  40 ++++
+ pkgs/by-name/li/libtool_2/package.nix         |  90 ++++++++
+ pkgs/by-name/li/libva-utils/package.nix       |  54 +++++
+ pkgs/by-name/li/libwpe-fdo/package.nix        |  55 +++++
+ pkgs/by-name/li/libxmlxx3/package.nix         | 104 +++++++++
+ pkgs/by-name/li/linux-doc/package.nix         |  59 ++++++
+ pkgs/by-name/lo/logstash-contrib/package.nix  |  37 ++++
+ pkgs/by-name/lo/love_0_10/package.nix         |  75 +++++++
+ pkgs/by-name/lo/love_11/package.nix           | 115 ++++++++++
+ pkgs/by-name/mo/moarvm/package.nix            |  61 ++++++
+ pkgs/by-name/mr/mrustc-minicargo/package.nix  |  45 ++++
+ pkgs/by-name/ms/msp430GccSupport/package.nix  |  36 ++++
+ pkgs/by-name/ms/msp430Newlib/package.nix      |  31 +++
+ pkgs/by-name/ms/mspdebug/package.nix          |  71 +++++++
+ pkgs/by-name/ms/mspds-bin/package.nix         |  45 ++++
+ pkgs/by-name/mt/mtrace/package.nix            |  41 ++++
+ pkgs/by-name/mu/muchsync/package.nix          |  39 ++++
+ pkgs/by-name/nc/ncdu/1.nix                    |  43 ----
+ pkgs/by-name/nc/ncdu_1/package.nix            |  43 ++++
+ .../ne/nextcloud-notify_push/package.nix      |  68 ++++++
+ pkgs/by-name/ng/ngtcp2-gnutls/package.nix     |  72 +++++++
+ pkgs/by-name/no/notmuch-mutt/package.nix      |  56 +++++
+ pkgs/by-name/np/npush/run.nix                 |  33 ---
+ pkgs/by-name/nq/nqp/package.nix               |  52 +++++
+ pkgs/by-name/op/opam-installer/package.nix    |  21 ++
+ .../op/open-watcom-bin-unwrapped/package.nix  | 109 ++++++++++
+ .../op/open-watcom-v2-unwrapped/package.nix   | 157 ++++++++++++++
+ .../op/openvpn_learnaddress/package.nix       |  48 +++++
+ pkgs/by-name/or/or1k-newlib/package.nix       |  50 +++++
+ pkgs/by-name/pa/pangomm_1_4/package.nix       |  75 +++++++
+ pkgs/by-name/pa/pangomm_2_48/1.4.nix          |  75 -------
+ pkgs/by-name/ru/run-npush/package.nix         |  33 +++
+ .../ru/rust-bindgen-unwrapped/package.nix     |  58 +++++
+ .../package.nix                               | 108 ++++++++++
+ .../package.nix                               | 103 +++++++++
+ pkgs/by-name/sa/sane-frontends/package.nix    |  89 ++++++++
+ pkgs/by-name/ss/ssh-copy-id/package.nix       |  23 ++
+ pkgs/by-name/sy/sysprof/capture.nix           |  40 ----
+ pkgs/by-name/tc/tclap_1_2/package.nix         |  22 ++
+ pkgs/by-name/tc/tclap_1_4/package.nix         |  48 +++++
+ pkgs/by-name/to/tomcat-native/package.nix     |  40 ++++
+ .../by-name/to/torcs-without-data/package.nix |  77 +++++++
+ pkgs/by-name/to/torcs/without-data.nix        |  77 -------
+ .../by-name/up/update-resolv-conf/package.nix |  48 +++++
+ pkgs/by-name/us/usbrelayd/package.nix         |  60 ++++++
+ pkgs/by-name/vc/vc4-newlib/package.nix        |  46 ++++
+ pkgs/by-name/vi/virtualboxExtpack/package.nix |  30 +++
+ .../vs/vscode-with-extensions/package.nix     | 120 +++++++++++
+ pkgs/by-name/wa/wayfire/package.nix           | 119 +++++++++++
+ pkgs/by-name/wa/wayland-protocols/package.nix |  77 +++++++
+ pkgs/by-name/wa/wayland-scanner/package.nix   |  59 ++++++
+ pkgs/by-name/wf/wf-config/package.nix         |  69 ++++++
+ pkgs/by-name/wl/wlr-protocols/package.nix     |  51 +++++
+ pkgs/by-name/wo/wofi-pass/package.nix         |  66 ++++++
+ pkgs/by-name/wr/wrapVdr/package.nix           |  37 ++++
+ pkgs/by-name/wr/writeDarwinBundle/package.nix |  52 +++++
+ pkgs/by-name/yi/yi/package.nix                |  30 +++
+ pkgs/by-name/yo/yosys-bluespec/package.nix    |  52 +++++
+ pkgs/by-name/yo/yosys-ghdl/package.nix        |  47 +++++
+ pkgs/by-name/ze/zef/package.nix               |  51 +++++
+ .../sgml+xml/schemas/sgml-dtd/docbook/4.1.nix |  42 ----
+ pkgs/development/compilers/fasm/bin.nix       |  58 -----
+ pkgs/development/compilers/gwt/2.4.0.nix      |  31 ---
+ pkgs/development/compilers/kotlin/native.nix  |  72 -------
+ .../compilers/mrustc/minicargo.nix            |  45 ----
+ .../compilers/ocaml/ber-metaocaml.nix         | 107 ----------
+ .../development/compilers/open-watcom/bin.nix | 109 ----------
+ pkgs/development/compilers/open-watcom/v2.nix | 157 --------------
+ .../compilers/yosys/plugins/bluespec.nix      |  52 -----
+ .../compilers/yosys/plugins/ghdl.nix          |  47 -----
+ pkgs/development/interpreters/gauche/boot.nix |  67 ------
+ pkgs/development/interpreters/janet/jpm.nix   |  69 ------
+ pkgs/development/interpreters/love/0.10.nix   |  75 -------
+ pkgs/development/interpreters/love/11.nix     | 115 ----------
+ .../interpreters/rakudo/moarvm.nix            |  61 ------
+ pkgs/development/interpreters/rakudo/nqp.nix  |  52 -----
+ pkgs/development/interpreters/rakudo/zef.nix  |  51 -----
+ .../libraries/abseil-cpp/202401.nix           |  56 -----
+ .../libraries/abseil-cpp/202407.nix           |  63 ------
+ pkgs/development/libraries/allegro/5.nix      | 135 ------------
+ pkgs/development/libraries/glibc/mtrace.nix   |  41 ----
+ pkgs/development/libraries/gmp/6.x.nix        | 126 -----------
+ pkgs/development/libraries/librdf/raptor2.nix |  78 -------
+ pkgs/development/libraries/librdf/rasqal.nix  |  54 -----
+ pkgs/development/libraries/librdf/redland.nix |  73 -------
+ pkgs/development/libraries/libva/utils.nix    |  54 -----
+ pkgs/development/libraries/libwpe/fdo.nix     |  55 -----
+ pkgs/development/libraries/libxmlxx/v3.nix    | 104 ---------
+ pkgs/development/libraries/ngtcp2/gnutls.nix  |  72 -------
+ pkgs/development/libraries/tclap/1.2.nix      |  22 --
+ pkgs/development/libraries/tclap/1.4.nix      |  48 -----
+ .../libraries/wayland/protocols.nix           |  77 -------
+ .../development/libraries/wayland/scanner.nix |  59 ------
+ .../libraries/wlroots/protocols.nix           |  51 -----
+ pkgs/development/misc/msp430/gcc-support.nix  |  36 ----
+ pkgs/development/misc/msp430/mspdebug.nix     |  71 -------
+ pkgs/development/misc/msp430/mspds/binary.nix |  45 ----
+ pkgs/development/misc/msp430/newlib.nix       |  31 ---
+ pkgs/development/misc/or1k/newlib.nix         |  50 -----
+ pkgs/development/misc/vc4/newlib.nix          |  46 ----
+ pkgs/development/tools/iaca/2.1.nix           |  48 -----
+ pkgs/development/tools/iaca/3.0.nix           |  30 ---
+ pkgs/development/tools/kustomize/3.nix        |  55 -----
+ pkgs/development/tools/kustomize/4.nix        |  64 ------
+ .../tools/kustomize/kustomize-sops.nix        |  42 ----
+ pkgs/development/tools/misc/autoconf/2.69.nix |  66 ------
+ .../tools/misc/binutils/libbfd.nix            |  38 ----
+ .../tools/misc/binutils/libopcodes.nix        |  32 ---
+ pkgs/development/tools/misc/ctags/wrapped.nix |  90 --------
+ .../tools/misc/libtool/libtool2.nix           |  90 --------
+ .../tools/ocaml/opam/installer.nix            |  21 --
+ pkgs/development/tools/parsing/antlr/3.4.nix  |  45 ----
+ pkgs/development/tools/parsing/antlr/3.5.nix  |  60 ------
+ .../development/tools/parsing/flex/2.5.35.nix |  61 ------
+ .../tools/rust/bindgen/unwrapped.nix          |  58 -----
+ pkgs/misc/cups/drivers/samsung/1.00.37.nix    | 108 ----------
+ pkgs/misc/cups/drivers/samsung/4.01.17.nix    | 103 ---------
+ .../linux/busybox/sandbox-shell.nix           |  37 ----
+ .../linux/firmware/b43-firmware/5.1.138.nix   |  29 ---
+ pkgs/os-specific/linux/kernel/htmldocs.nix    |  59 ------
+ pkgs/os-specific/linux/systemd/README.md      |   4 +-
+ pkgs/os-specific/linux/usbrelay/daemon.nix    |  60 ------
+ pkgs/servers/home-assistant/appdaemon.nix     |  58 -----
+ pkgs/servers/home-assistant/cli.nix           |  63 ------
+ pkgs/servers/http/angie/console-light.nix     |  51 -----
+ pkgs/servers/http/apache-httpd/2.4.nix        | 178 ----------------
+ pkgs/servers/http/couchdb/3.nix               |  75 -------
+ pkgs/servers/http/tomcat/tomcat-native.nix    |  40 ----
+ pkgs/servers/icingaweb2/ipl.nix               |  33 ---
+ pkgs/servers/icingaweb2/thirdparty.nix        |  33 ---
+ pkgs/servers/klipper/klipper-genconf.nix      |  21 --
+ pkgs/servers/nextcloud/notify_push.nix        |  68 ------
+ pkgs/servers/sql/mssql/jdbc/jtds.nix          |  32 ---
+ pkgs/shells/fish/babelfish.nix                |  31 ---
+ pkgs/tools/misc/hdf5/1.10.nix                 |  65 ------
+ pkgs/tools/misc/logstash/contrib.nix          |  37 ----
+ .../dd-agent/datadog-process-agent.nix        |  13 --
+ pkgs/tools/networking/openssh/copyid.nix      |  23 --
+ .../openvpn/openvpn_learnaddress.nix          |  48 -----
+ .../networking/openvpn/update-resolv-conf.nix |  48 -----
+ pkgs/tools/security/bmrsa/11.nix              |  35 ---
+ pkgs/tools/security/gnupg/1compat.nix         |  42 ----
+ pkgs/tools/security/pass/wofi-pass.nix        |  66 ------
+ pkgs/top-level/all-packages.nix               | 199 ------------------
+ 230 files changed, 6728 insertions(+), 6927 deletions(-)
+ delete mode 100644 pkgs/applications/editors/neovim/gnvim/wrapper.nix
+ delete mode 100644 pkgs/applications/editors/vscode/with-extensions.nix
+ delete mode 100644 pkgs/applications/editors/yi/wrapper.nix
+ delete mode 100644 pkgs/applications/graphics/inkscape/with-extensions.nix
+ delete mode 100644 pkgs/applications/graphics/sane/frontends.nix
+ delete mode 100644 pkgs/applications/misc/electrum/grs.nix
+ delete mode 100644 pkgs/applications/networking/browsers/firefox/mobile-config.nix
+ delete mode 100644 pkgs/applications/networking/cluster/cni/plugins.nix
+ delete mode 100644 pkgs/applications/networking/mailreaders/notmuch/muchsync.nix
+ delete mode 100644 pkgs/applications/networking/mailreaders/notmuch/mutt.nix
+ delete mode 100644 pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
+ delete mode 100644 pkgs/applications/office/activitywatch/wrapper.nix
+ delete mode 100644 pkgs/applications/office/beancount/bean-add.nix
+ delete mode 100644 pkgs/applications/science/logic/easycrypt/runtest.nix
+ delete mode 100644 pkgs/applications/video/vdr/wrapper.nix
+ delete mode 100644 pkgs/applications/virtualization/virtualbox/extpack.nix
+ delete mode 100644 pkgs/applications/window-managers/wayfire/default.nix
+ delete mode 100644 pkgs/applications/window-managers/wayfire/wf-config.nix
+ delete mode 100644 pkgs/build-support/make-darwin-bundle/write-darwin-bundle.nix
+ create mode 100644 pkgs/by-name/ab/abseil-cpp_202401/package.nix
+ create mode 100644 pkgs/by-name/ab/abseil-cpp_202407/package.nix
+ create mode 100644 pkgs/by-name/ac/activitywatch/package.nix
+ create mode 100644 pkgs/by-name/al/allegro5/package.nix
+ create mode 100644 pkgs/by-name/an/angie-console-light/package.nix
+ create mode 100644 pkgs/by-name/an/antlr3_4/package.nix
+ create mode 100644 pkgs/by-name/an/antlr3_5/package.nix
+ create mode 100644 pkgs/by-name/ap/apacheHttpd_2_4/package.nix
+ create mode 100644 pkgs/by-name/ap/appdaemon/package.nix
+ create mode 100644 pkgs/by-name/au/autoconf269/package.nix
+ create mode 100644 pkgs/by-name/b4/b43Firmware_5_1_138/package.nix
+ create mode 100644 pkgs/by-name/ba/babelfish/package.nix
+ create mode 100644 pkgs/by-name/be/bean-add/package.nix
+ create mode 100644 pkgs/by-name/be/ber_metaocaml/package.nix
+ create mode 100644 pkgs/by-name/bm/bmrsa/package.nix
+ create mode 100644 pkgs/by-name/bu/busybox-sandbox-shell/package.nix
+ create mode 100644 pkgs/by-name/cn/cni-plugins/package.nix
+ create mode 100644 pkgs/by-name/co/couchdb3/package.nix
+ create mode 100644 pkgs/by-name/ct/ctagsWrapped/package.nix
+ create mode 100644 pkgs/by-name/da/datadog-process-agent/package.nix
+ create mode 100644 pkgs/by-name/do/docbook_sgml_dtd_41/package.nix
+ create mode 100644 pkgs/by-name/ea/easycrypt-runtest/package.nix
+ create mode 100644 pkgs/by-name/el/electrum-grs/package.nix
+ delete mode 100644 pkgs/by-name/ev/evolution/with-plugins.nix
+ create mode 100644 pkgs/by-name/ev/evolutionWithPlugins/package.nix
+ create mode 100644 pkgs/by-name/fa/fasm-bin/package.nix
+ create mode 100644 pkgs/by-name/fi/firefox-mobile/package.nix
+ create mode 100644 pkgs/by-name/fl/flex_2_5_35/package.nix
+ create mode 100644 pkgs/by-name/fr/frostwire-bin/package.nix
+ create mode 100644 pkgs/by-name/ga/gaucheBootstrap/package.nix
+ delete mode 100644 pkgs/by-name/ge/geekbench/4.nix
+ delete mode 100644 pkgs/by-name/ge/geekbench/5.nix
+ delete mode 100644 pkgs/by-name/ge/geekbench/6.nix
+ create mode 100644 pkgs/by-name/ge/geekbench_4/package.nix
+ create mode 100644 pkgs/by-name/ge/geekbench_5/package.nix
+ create mode 100644 pkgs/by-name/ge/geekbench_6/package.nix
+ create mode 100644 pkgs/by-name/gm/gmp6/package.nix
+ create mode 100644 pkgs/by-name/gn/gnome-panel-with-modules/package.nix
+ delete mode 100644 pkgs/by-name/gn/gnome-panel/wrapper.nix
+ create mode 100644 pkgs/by-name/gn/gnome-session-ctl/package.nix
+ delete mode 100644 pkgs/by-name/gn/gnome-session/ctl.nix
+ create mode 100644 pkgs/by-name/gn/gnupg1compat/package.nix
+ create mode 100644 pkgs/by-name/gn/gnvim/package.nix
+ create mode 100644 pkgs/by-name/gw/gwt240/package.nix
+ create mode 100644 pkgs/by-name/hd/hdf5_1_10/package.nix
+ create mode 100644 pkgs/by-name/ho/home-assistant-cli/package.nix
+ create mode 100644 pkgs/by-name/ia/iaca_2_1/package.nix
+ create mode 100644 pkgs/by-name/ia/iaca_3_0/package.nix
+ create mode 100644 pkgs/by-name/ic/icingaweb2-ipl/package.nix
+ create mode 100644 pkgs/by-name/ic/icingaweb2-thirdparty/package.nix
+ create mode 100644 pkgs/by-name/in/inkscape-with-extensions/package.nix
+ create mode 100644 pkgs/by-name/jp/jpm/package.nix
+ create mode 100644 pkgs/by-name/jt/jtds_jdbc/package.nix
+ create mode 100644 pkgs/by-name/kl/klipper-genconf/package.nix
+ create mode 100644 pkgs/by-name/ko/kotlin-native/package.nix
+ create mode 100644 pkgs/by-name/ku/kustomize-sops/package.nix
+ create mode 100644 pkgs/by-name/ku/kustomize_3/package.nix
+ create mode 100644 pkgs/by-name/ku/kustomize_4/package.nix
+ create mode 100644 pkgs/by-name/li/libbfd/package.nix
+ create mode 100644 pkgs/by-name/li/libopcodes/package.nix
+ create mode 100644 pkgs/by-name/li/librdf_raptor2/package.nix
+ create mode 100644 pkgs/by-name/li/librdf_rasqal/package.nix
+ create mode 100644 pkgs/by-name/li/librdf_redland/package.nix
+ create mode 100644 pkgs/by-name/li/libsigcxx_2_0/package.nix
+ delete mode 100644 pkgs/by-name/li/libsigcxx_3_0/2.0.nix
+ create mode 100644 pkgs/by-name/li/libsysprof-capture/package.nix
+ create mode 100644 pkgs/by-name/li/libtool_2/package.nix
+ create mode 100644 pkgs/by-name/li/libva-utils/package.nix
+ create mode 100644 pkgs/by-name/li/libwpe-fdo/package.nix
+ create mode 100644 pkgs/by-name/li/libxmlxx3/package.nix
+ create mode 100644 pkgs/by-name/li/linux-doc/package.nix
+ create mode 100644 pkgs/by-name/lo/logstash-contrib/package.nix
+ create mode 100644 pkgs/by-name/lo/love_0_10/package.nix
+ create mode 100644 pkgs/by-name/lo/love_11/package.nix
+ create mode 100644 pkgs/by-name/mo/moarvm/package.nix
+ create mode 100644 pkgs/by-name/mr/mrustc-minicargo/package.nix
+ create mode 100644 pkgs/by-name/ms/msp430GccSupport/package.nix
+ create mode 100644 pkgs/by-name/ms/msp430Newlib/package.nix
+ create mode 100644 pkgs/by-name/ms/mspdebug/package.nix
+ create mode 100644 pkgs/by-name/ms/mspds-bin/package.nix
+ create mode 100644 pkgs/by-name/mt/mtrace/package.nix
+ create mode 100644 pkgs/by-name/mu/muchsync/package.nix
+ delete mode 100644 pkgs/by-name/nc/ncdu/1.nix
+ create mode 100644 pkgs/by-name/nc/ncdu_1/package.nix
+ create mode 100644 pkgs/by-name/ne/nextcloud-notify_push/package.nix
+ create mode 100644 pkgs/by-name/ng/ngtcp2-gnutls/package.nix
+ create mode 100644 pkgs/by-name/no/notmuch-mutt/package.nix
+ delete mode 100644 pkgs/by-name/np/npush/run.nix
+ create mode 100644 pkgs/by-name/nq/nqp/package.nix
+ create mode 100644 pkgs/by-name/op/opam-installer/package.nix
+ create mode 100644 pkgs/by-name/op/open-watcom-bin-unwrapped/package.nix
+ create mode 100644 pkgs/by-name/op/open-watcom-v2-unwrapped/package.nix
+ create mode 100644 pkgs/by-name/op/openvpn_learnaddress/package.nix
+ create mode 100644 pkgs/by-name/or/or1k-newlib/package.nix
+ create mode 100644 pkgs/by-name/pa/pangomm_1_4/package.nix
+ delete mode 100644 pkgs/by-name/pa/pangomm_2_48/1.4.nix
+ create mode 100644 pkgs/by-name/ru/run-npush/package.nix
+ create mode 100644 pkgs/by-name/ru/rust-bindgen-unwrapped/package.nix
+ create mode 100644 pkgs/by-name/sa/samsung-unified-linux-driver_1_00_37/package.nix
+ create mode 100644 pkgs/by-name/sa/samsung-unified-linux-driver_4_01_17/package.nix
+ create mode 100644 pkgs/by-name/sa/sane-frontends/package.nix
+ create mode 100644 pkgs/by-name/ss/ssh-copy-id/package.nix
+ delete mode 100644 pkgs/by-name/sy/sysprof/capture.nix
+ create mode 100644 pkgs/by-name/tc/tclap_1_2/package.nix
+ create mode 100644 pkgs/by-name/tc/tclap_1_4/package.nix
+ create mode 100644 pkgs/by-name/to/tomcat-native/package.nix
+ create mode 100644 pkgs/by-name/to/torcs-without-data/package.nix
+ delete mode 100644 pkgs/by-name/to/torcs/without-data.nix
+ create mode 100644 pkgs/by-name/up/update-resolv-conf/package.nix
+ create mode 100644 pkgs/by-name/us/usbrelayd/package.nix
+ create mode 100644 pkgs/by-name/vc/vc4-newlib/package.nix
+ create mode 100644 pkgs/by-name/vi/virtualboxExtpack/package.nix
+ create mode 100644 pkgs/by-name/vs/vscode-with-extensions/package.nix
+ create mode 100644 pkgs/by-name/wa/wayfire/package.nix
+ create mode 100644 pkgs/by-name/wa/wayland-protocols/package.nix
+ create mode 100644 pkgs/by-name/wa/wayland-scanner/package.nix
+ create mode 100644 pkgs/by-name/wf/wf-config/package.nix
+ create mode 100644 pkgs/by-name/wl/wlr-protocols/package.nix
+ create mode 100644 pkgs/by-name/wo/wofi-pass/package.nix
+ create mode 100644 pkgs/by-name/wr/wrapVdr/package.nix
+ create mode 100644 pkgs/by-name/wr/writeDarwinBundle/package.nix
+ create mode 100644 pkgs/by-name/yi/yi/package.nix
+ create mode 100644 pkgs/by-name/yo/yosys-bluespec/package.nix
+ create mode 100644 pkgs/by-name/yo/yosys-ghdl/package.nix
+ create mode 100644 pkgs/by-name/ze/zef/package.nix
+ delete mode 100644 pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/4.1.nix
+ delete mode 100644 pkgs/development/compilers/fasm/bin.nix
+ delete mode 100644 pkgs/development/compilers/gwt/2.4.0.nix
+ delete mode 100644 pkgs/development/compilers/kotlin/native.nix
+ delete mode 100644 pkgs/development/compilers/mrustc/minicargo.nix
+ delete mode 100644 pkgs/development/compilers/ocaml/ber-metaocaml.nix
+ delete mode 100644 pkgs/development/compilers/open-watcom/bin.nix
+ delete mode 100644 pkgs/development/compilers/open-watcom/v2.nix
+ delete mode 100644 pkgs/development/compilers/yosys/plugins/bluespec.nix
+ delete mode 100644 pkgs/development/compilers/yosys/plugins/ghdl.nix
+ delete mode 100644 pkgs/development/interpreters/gauche/boot.nix
+ delete mode 100644 pkgs/development/interpreters/janet/jpm.nix
+ delete mode 100644 pkgs/development/interpreters/love/0.10.nix
+ delete mode 100644 pkgs/development/interpreters/love/11.nix
+ delete mode 100644 pkgs/development/interpreters/rakudo/moarvm.nix
+ delete mode 100644 pkgs/development/interpreters/rakudo/nqp.nix
+ delete mode 100644 pkgs/development/interpreters/rakudo/zef.nix
+ delete mode 100644 pkgs/development/libraries/abseil-cpp/202401.nix
+ delete mode 100644 pkgs/development/libraries/abseil-cpp/202407.nix
+ delete mode 100644 pkgs/development/libraries/allegro/5.nix
+ delete mode 100644 pkgs/development/libraries/glibc/mtrace.nix
+ delete mode 100644 pkgs/development/libraries/gmp/6.x.nix
+ delete mode 100644 pkgs/development/libraries/librdf/raptor2.nix
+ delete mode 100644 pkgs/development/libraries/librdf/rasqal.nix
+ delete mode 100644 pkgs/development/libraries/librdf/redland.nix
+ delete mode 100644 pkgs/development/libraries/libva/utils.nix
+ delete mode 100644 pkgs/development/libraries/libwpe/fdo.nix
+ delete mode 100644 pkgs/development/libraries/libxmlxx/v3.nix
+ delete mode 100644 pkgs/development/libraries/ngtcp2/gnutls.nix
+ delete mode 100644 pkgs/development/libraries/tclap/1.2.nix
+ delete mode 100644 pkgs/development/libraries/tclap/1.4.nix
+ delete mode 100644 pkgs/development/libraries/wayland/protocols.nix
+ delete mode 100644 pkgs/development/libraries/wayland/scanner.nix
+ delete mode 100644 pkgs/development/libraries/wlroots/protocols.nix
+ delete mode 100644 pkgs/development/misc/msp430/gcc-support.nix
+ delete mode 100644 pkgs/development/misc/msp430/mspdebug.nix
+ delete mode 100644 pkgs/development/misc/msp430/mspds/binary.nix
+ delete mode 100644 pkgs/development/misc/msp430/newlib.nix
+ delete mode 100644 pkgs/development/misc/or1k/newlib.nix
+ delete mode 100644 pkgs/development/misc/vc4/newlib.nix
+ delete mode 100644 pkgs/development/tools/iaca/2.1.nix
+ delete mode 100644 pkgs/development/tools/iaca/3.0.nix
+ delete mode 100644 pkgs/development/tools/kustomize/3.nix
+ delete mode 100644 pkgs/development/tools/kustomize/4.nix
+ delete mode 100644 pkgs/development/tools/kustomize/kustomize-sops.nix
+ delete mode 100644 pkgs/development/tools/misc/autoconf/2.69.nix
+ delete mode 100644 pkgs/development/tools/misc/binutils/libbfd.nix
+ delete mode 100644 pkgs/development/tools/misc/binutils/libopcodes.nix
+ delete mode 100644 pkgs/development/tools/misc/ctags/wrapped.nix
+ delete mode 100644 pkgs/development/tools/misc/libtool/libtool2.nix
+ delete mode 100644 pkgs/development/tools/ocaml/opam/installer.nix
+ delete mode 100644 pkgs/development/tools/parsing/antlr/3.4.nix
+ delete mode 100644 pkgs/development/tools/parsing/antlr/3.5.nix
+ delete mode 100644 pkgs/development/tools/parsing/flex/2.5.35.nix
+ delete mode 100644 pkgs/development/tools/rust/bindgen/unwrapped.nix
+ delete mode 100644 pkgs/misc/cups/drivers/samsung/1.00.37.nix
+ delete mode 100644 pkgs/misc/cups/drivers/samsung/4.01.17.nix
+ delete mode 100644 pkgs/os-specific/linux/busybox/sandbox-shell.nix
+ delete mode 100644 pkgs/os-specific/linux/firmware/b43-firmware/5.1.138.nix
+ delete mode 100644 pkgs/os-specific/linux/kernel/htmldocs.nix
+ delete mode 100644 pkgs/os-specific/linux/usbrelay/daemon.nix
+ delete mode 100644 pkgs/servers/home-assistant/appdaemon.nix
+ delete mode 100644 pkgs/servers/home-assistant/cli.nix
+ delete mode 100644 pkgs/servers/http/angie/console-light.nix
+ delete mode 100644 pkgs/servers/http/apache-httpd/2.4.nix
+ delete mode 100644 pkgs/servers/http/couchdb/3.nix
+ delete mode 100644 pkgs/servers/http/tomcat/tomcat-native.nix
+ delete mode 100644 pkgs/servers/icingaweb2/ipl.nix
+ delete mode 100644 pkgs/servers/icingaweb2/thirdparty.nix
+ delete mode 100644 pkgs/servers/klipper/klipper-genconf.nix
+ delete mode 100644 pkgs/servers/nextcloud/notify_push.nix
+ delete mode 100644 pkgs/servers/sql/mssql/jdbc/jtds.nix
+ delete mode 100644 pkgs/shells/fish/babelfish.nix
+ delete mode 100644 pkgs/tools/misc/hdf5/1.10.nix
+ delete mode 100644 pkgs/tools/misc/logstash/contrib.nix
+ delete mode 100644 pkgs/tools/networking/dd-agent/datadog-process-agent.nix
+ delete mode 100644 pkgs/tools/networking/openssh/copyid.nix
+ delete mode 100644 pkgs/tools/networking/openvpn/openvpn_learnaddress.nix
+ delete mode 100644 pkgs/tools/networking/openvpn/update-resolv-conf.nix
+ delete mode 100644 pkgs/tools/security/bmrsa/11.nix
+ delete mode 100644 pkgs/tools/security/gnupg/1compat.nix
+ delete mode 100644 pkgs/tools/security/pass/wofi-pass.nix
 
-diff --git a/pkgs/by-name/fb/fbc/package.nix b/pkgs/by-name/fb/fbc/package.nix
-new file mode 100644
-index 000000000000..0b99d8209d29
---- /dev/null
-+++ b/pkgs/by-name/fb/fbc/package.nix
-@@ -0,0 +1,144 @@
-+{
-+  stdenv,
-+  buildPackages,
-+  lib,
-+  fetchzip,
-+  gpm,
-+  libffi,
-+  libGL,
-+  libx11,
-+  libxext,
-+  libxpm,
-+  libxrandr,
-+  ncurses,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "fbc";
-+  version = "1.10.1";
-+
-+  src = fetchzip {
-+    # Bootstrap tarball has sources pretranslated from FreeBASIC to C
-+    url = "https://github.com/freebasic/fbc/releases/download/${version}/FreeBASIC-${version}-source-bootstrap.tar.xz";
-+    hash = "sha256-LBROv3m1DrEfSStMbNuLC+fldYNfSS+D09bJyNMNPP0=";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs tests/warnings/test.sh
-+  '';
-+
-+  dontConfigure = true;
-+
-+  depsBuildBuild = [
-+    buildPackages.stdenv.cc
-+    buildPackages.ncurses
-+    buildPackages.libffi
-+  ];
-+
-+  buildInputs = [
-+    ncurses
-+    libffi
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    gpm
-+    libGL
-+    libx11
-+    libxext
-+    libxpm
-+    libxrandr
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  hardeningDisable = [
-+    "format"
-+  ];
-+
-+  makeFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "TARGET=${stdenv.hostPlatform.config}"
-+  ];
-+
-+  preBuild = ''
-+    export buildJobs=$NIX_BUILD_CORES
-+    if [ -z "$enableParallelBuilding" ]; then
-+      buildJobs=1
-+    fi
-+
-+    echo Bootstrap an unpatched build compiler
-+    make bootstrap-minimal -j$buildJobs \
-+      BUILD_PREFIX=${buildPackages.stdenv.cc.targetPrefix} LD=${buildPackages.stdenv.cc.targetPrefix}ld
-+
-+    echo Compile patched build compiler and host rtlib
-+    make compiler -j$buildJobs \
-+      "FBC=$PWD/bin/fbc${stdenv.buildPlatform.extensions.executable} -i $PWD/inc" \
-+      BUILD_PREFIX=${buildPackages.stdenv.cc.targetPrefix} LD=${buildPackages.stdenv.cc.targetPrefix}ld
-+    make rtlib -j$buildJobs \
-+      "FBC=$PWD/bin/fbc${stdenv.buildPlatform.extensions.executable} -i $PWD/inc" \
-+      ${
-+        if (stdenv.buildPlatform == stdenv.hostPlatform) then
-+          "BUILD_PREFIX=${buildPackages.stdenv.cc.targetPrefix} LD=${buildPackages.stdenv.cc.targetPrefix}ld"
-+        else
-+          "TARGET=${stdenv.hostPlatform.config}"
-+      }
-+
-+    echo Install patched build compiler and host rtlib to local directory
-+    make install-compiler prefix=$PWD/patched-fbc
-+    make install-rtlib prefix=$PWD/patched-fbc ${
-+      lib.optionalString (
-+        stdenv.buildPlatform != stdenv.hostPlatform
-+      ) "TARGET=${stdenv.hostPlatform.config}"
-+    }
-+    make clean
-+
-+    echo Compile patched host everything with previous patched stage
-+    buildFlagsArray+=("FBC=$PWD/patched-fbc/bin/fbc${stdenv.buildPlatform.extensions.executable} -i $PWD/inc")
-+  '';
-+
-+  installFlags = [
-+    "prefix=${placeholder "out"}"
-+  ];
-+
-+  # Tests do not work when cross-compiling even if build platform can execute
-+  # host binaries, compiler struggles to find the cross compiler's libgcc_s
-+  doCheck = stdenv.buildPlatform == stdenv.hostPlatform;
-+
-+  checkTarget = "unit-tests warning-tests log-tests";
-+
-+  checkFlags = [
-+    "UNITTEST_RUN_ARGS=--verbose" # see what unit-tests are doing
-+    "ABORT_CMD=false" # abort log-tests on failure
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    # Some tests fail with too much parallelism
-+    export maxCheckJobs=50
-+    export checkJobs=$(($NIX_BUILD_CORES<=$maxCheckJobs ? $NIX_BUILD_CORES : $maxCheckJobs))
-+    if [ -z "$enableParallelChecking" ]; then
-+      checkJobs=1
-+    fi
-+
-+    # Run check targets in series, else the logs are a mess
-+    for target in $checkTarget; do
-+      make $target -j$checkJobs $makeFlags $checkFlags
-+    done
-+
-+    runHook postCheck
-+  '';
-+
-+  meta = {
-+    homepage = "https://www.freebasic.net/";
-+    description = "Multi-platform BASIC Compiler";
-+    mainProgram = "fbc";
-+    longDescription = ''
-+      FreeBASIC is a completely free, open-source, multi-platform BASIC compiler (fbc),
-+      with syntax similar to (and support for) MS-QuickBASIC, that adds new features
-+      such as pointers, object orientation, unsigned data types, inline assembly,
-+      and many others.
-+    '';
-+    license = lib.licenses.gpl2Plus; # runtime & graphics libraries are LGPLv2+ w/ static linking exception
-+    maintainers = with lib.maintainers; [ OPNA2608 ];
-+    platforms = with lib.platforms; windows ++ linux;
-+  };
-+}
-diff --git a/pkgs/by-name/fw/fwts/package.nix b/pkgs/by-name/fw/fwts/package.nix
-new file mode 100644
-index 000000000000..c1a893b72b24
---- /dev/null
-+++ b/pkgs/by-name/fw/fwts/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+  pkg-config,
-+  glib,
-+  json_c,
-+  flex,
-+  bison,
-+  dtc,
-+  pciutils,
-+  dmidecode,
-+  acpica-tools,
-+  libbsd,
-+  zlib,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "fwts";
-+  version = "26.07.00";
-+
-+  src = fetchFromGitHub {
-+    owner = "fwts";
-+    repo = "fwts";
-+    rev = "V${finalAttrs.version}";
-+    hash = "sha256-82rk3yOvQCBfq833xiD82QParDJi8voszMGp47UR0qk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    json_c
-+    flex
-+    bison
-+    dtc
-+    pciutils
-+    dmidecode
-+    acpica-tools
-+    libbsd
-+    zlib
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace src/lib/include/fwts_binpaths.h \
-+      --replace-fail "/usr/bin/lspci"      "${pciutils}/bin/lspci" \
-+      --replace-fail "/usr/sbin/dmidecode" "${dmidecode}/bin/dmidecode" \
-+      --replace-fail "/usr/bin/iasl"       "${acpica-tools}/bin/iasl"
-+
-+    substituteInPlace src/lib/src/fwts_devicetree.c \
-+                      src/devicetree/dt_base/dt_base.c \
-+      --replace-fail "dtc -I" "${dtc}/bin/dtc -I"
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    homepage = "https://wiki.ubuntu.com/FirmwareTestSuite";
-+    description = "Firmware Test Suite";
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ tadfisher ];
-+  };
-+})
-diff --git a/pkgs/by-name/qg/qgnomeplatform/hardcode-gsettings.patch b/pkgs/by-name/qg/qgnomeplatform/hardcode-gsettings.patch
-new file mode 100644
-index 000000000000..40f7f98f25c7
---- /dev/null
-+++ b/pkgs/by-name/qg/qgnomeplatform/hardcode-gsettings.patch
-@@ -0,0 +1,25 @@
-+diff --git a/src/common/gnomesettings.cpp b/src/common/gnomesettings.cpp
-+index 717cc9b..ee255ea 100644
-+--- a/src/common/gnomesettings.cpp
-++++ b/src/common/gnomesettings.cpp
-+@@ -150,10 +150,18 @@ GnomeSettingsPrivate::GnomeSettingsPrivate(QObject *parent)
-+     : GnomeSettings(parent)
-+     , m_usePortal(checkUsePortalSupport())
-+     , m_canUseFileChooserPortal(!m_usePortal)
-+-    , m_gnomeDesktopSettings(g_settings_new("org.gnome.desktop.wm.preferences"))
-+-    , m_settings(g_settings_new("org.gnome.desktop.interface"))
-+     , m_fallbackFont(new QFont(QLatin1String("Sans"), 10))
-+ {
-++    g_autoptr(GSettingsSchemaSource) schemaSource = nullptr;
-++    g_autoptr(GSettingsSchema) gnomeDesktopSchema = nullptr;
-++    g_autoptr(GSettingsSchema) settingsSchema = nullptr;
-++
-++    schemaSource = g_settings_schema_source_new_from_directory("@gds_gsettings_path@", g_settings_schema_source_get_default(), true, nullptr);
-++    gnomeDesktopSchema = g_settings_schema_source_lookup(schemaSource, "org.gnome.desktop.wm.preferences", false);
-++    m_gnomeDesktopSettings = g_settings_new_full(gnomeDesktopSchema, nullptr, nullptr);
-++    settingsSchema = g_settings_schema_source_lookup(schemaSource, "org.gnome.desktop.interface", false);
-++    m_settings = g_settings_new_full(settingsSchema, nullptr, nullptr);
-++
-+     gtk_init(nullptr, nullptr);
-+ 
-+     // Set log handler to suppress false GtkDialog warnings
-diff --git a/pkgs/by-name/qg/qgnomeplatform/package.nix b/pkgs/by-name/qg/qgnomeplatform/package.nix
-new file mode 100644
-index 000000000000..bac8395333b4
---- /dev/null
-+++ b/pkgs/by-name/qg/qgnomeplatform/package.nix
-@@ -0,0 +1,94 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  cmake,
-+  pkg-config,
-+  adwaita-qt,
-+  adwaita-qt6,
-+  glib,
-+  gtk3,
-+  qt5,
-+  qt6,
-+  replaceVars,
-+  gsettings-desktop-schemas,
-+  useQt6 ? false,
-+}:
-+
-+let
-+  qt = if useQt6 then qt6 else qt5;
-+  inherit (qt)
-+    qtbase
-+    qtwayland
-+    ;
-+in
-+stdenv.mkDerivation rec {
-+  pname = "qgnomeplatform";
-+  version = "0.8.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "FedoraQt";
-+    repo = "QGnomePlatform";
-+    rev = version;
-+    hash = "sha256-DaIBtWmce+58OOhqFG5802c3EprBAtDXhjiSPIImoOM=";
-+  };
-+
-+  patches = [
-+    # Hardcode GSettings schema path to avoid crashes from missing schemas
-+    (replaceVars ./hardcode-gsettings.patch {
-+      gds_gsettings_path = glib.getSchemaPath gsettings-desktop-schemas;
-+    })
-+
-+    # Backport cursor fix for Qt6 apps
-+    # Adjusted from https://github.com/FedoraQt/QGnomePlatform/pull/138
-+    ./qt6-cursor-fix.patch
-+
-+    # fixing build with Qt>=6.10
-+    ./qt6_10.patch
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk3
-+    qtbase
-+    qtwayland
-+  ]
-+  ++ lib.optionals (!useQt6) [
-+    adwaita-qt
-+  ]
-+  ++ lib.optionals useQt6 [
-+    adwaita-qt6
-+  ];
-+
-+  # Qt setup hook complains about missing `wrapQtAppsHook` otherwise.
-+  dontWrapQtApps = true;
-+
-+  cmakeFlags = [
-+    "-DGLIB_SCHEMAS_DIR=${glib.getSchemaPath gsettings-desktop-schemas}"
-+    "-DQT_PLUGINS_DIR=${placeholder "out"}/${qtbase.qtPluginPrefix}"
-+
-+    # Workaround CMake 4 compat
-+    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.31")
-+  ]
-+  ++ lib.optionals useQt6 [
-+    "-DUSE_QT6=true"
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "QPlatformTheme for a better Qt application inclusion in GNOME";
-+    homepage = "https://github.com/FedoraQt/QGnomePlatform";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = [ ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/by-name/qg/qgnomeplatform/qt6-cursor-fix.patch b/pkgs/by-name/qg/qgnomeplatform/qt6-cursor-fix.patch
-new file mode 100644
-index 000000000000..40438aae33ed
---- /dev/null
-+++ b/pkgs/by-name/qg/qgnomeplatform/qt6-cursor-fix.patch
-@@ -0,0 +1,53 @@
-+diff --git a/src/common/gnomesettings.cpp b/src/common/gnomesettings.cpp
-+index 961f75d..d947eb2 100644
-+--- a/src/common/gnomesettings.cpp
-++++ b/src/common/gnomesettings.cpp
-+@@ -210,7 +210,7 @@ GnomeSettingsPrivate::GnomeSettingsPrivate(QObject *parent)
-+                                               QStringLiteral("SettingChanged"), this, SLOT(portalSettingChanged(QString,QString,QDBusVariant)));
-+     }
-+ 
-+-    if (QGuiApplication::platformName() != QStringLiteral("xcb")) {
-++    if (true) {
-+         cursorSizeChanged();
-+         cursorThemeChanged();
-+     }
-+@@ -347,11 +347,11 @@ void GnomeSettingsPrivate::gsettingPropertyChanged(GSettings *settings, gchar *k
-+     } else if (changedProperty == QStringLiteral("monospace-font-name")) {
-+         gnomeSettings->fontChanged();
-+     } else if (changedProperty == QStringLiteral("cursor-size")) {
-+-        if (QGuiApplication::platformName() != QStringLiteral("xcb")) {
-++        if (true) {
-+             gnomeSettings->cursorSizeChanged();
-+         }
-+     } else if (changedProperty == QStringLiteral("cursor-theme")) {
-+-        if (QGuiApplication::platformName() != QStringLiteral("xcb")) {
-++        if (true) {
-+             gnomeSettings->cursorThemeChanged();
-+         }
-+     // Org.gnome.wm.preferences
-+@@ -393,13 +393,23 @@ void GnomeSettingsPrivate::cursorBlinkTimeChanged()
-+ void GnomeSettingsPrivate::cursorSizeChanged()
-+ {
-+     int cursorSize = getSettingsProperty<int>(QStringLiteral("cursor-size"));
-+-    qputenv("XCURSOR_SIZE", QString::number(cursorSize).toUtf8());
-++    if (QGuiApplication::platformName() != QStringLiteral("xcb")) {
-++        qputenv("XCURSOR_SIZE", QString::number(cursorSize).toUtf8());
-++    }
-++#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
-++    m_hints[QPlatformTheme::MouseCursorSize] = QSize(cursorSize, cursorSize);
-++#endif
-+ }
-+ 
-+ void GnomeSettingsPrivate::cursorThemeChanged()
-+ {
-+     const QString cursorTheme = getSettingsProperty<QString>(QStringLiteral("cursor-theme"));
-+-    qputenv("XCURSOR_THEME", cursorTheme.toUtf8());
-++    if (QGuiApplication::platformName() != QStringLiteral("xcb")) {
-++        qputenv("XCURSOR_THEME", cursorTheme.toUtf8());
-++    }
-++#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
-++    m_hints[QPlatformTheme::MouseCursorTheme] = cursorTheme;
-++#endif
-+ }
-+ 
-+ void GnomeSettingsPrivate::fontChanged()
-diff --git a/pkgs/by-name/qg/qgnomeplatform/qt6_10.patch b/pkgs/by-name/qg/qgnomeplatform/qt6_10.patch
-new file mode 100644
-index 000000000000..93466e80ef28
---- /dev/null
-+++ b/pkgs/by-name/qg/qgnomeplatform/qt6_10.patch
-@@ -0,0 +1,140 @@
-+diff --git a/src/common/CMakeLists.txt b/src/common/CMakeLists.txt
-+index e6dcf06..287824c 100644
-+--- a/src/common/CMakeLists.txt
-++++ b/src/common/CMakeLists.txt
-+@@ -3,6 +3,10 @@ set(common_SRCS
-+     gnomesettings.cpp
-+ )
-+ 
-++if(QT_VERSION_MAJOR EQUAL 6)
-++    find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
-++endif()
-++
-+ add_library(qgnomeplatform${LIBQGNOMEPLATFORM_SUFFIX} SHARED ${common_SRCS})
-+ target_link_libraries(qgnomeplatform${LIBQGNOMEPLATFORM_SUFFIX}
-+     Qt${QT_VERSION_MAJOR}::Core
-+diff --git a/src/decoration/CMakeLists.txt b/src/decoration/CMakeLists.txt
-+index a6fb227..7b6647c 100644
-+--- a/src/decoration/CMakeLists.txt
-++++ b/src/decoration/CMakeLists.txt
-+@@ -8,6 +8,11 @@ set(decoration_SRCS
-+     qgnomeplatformdecoration.cpp
-+ )
-+ 
-++if(QT_VERSION_MAJOR EQUAL 6)
-++    find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
-++    find_package(Qt6 REQUIRED COMPONENTS WaylandClientPrivate)
-++endif()
-++
-+ add_library(qgnomeplatformdecoration MODULE ${decoration_SRCS})
-+ target_link_libraries(qgnomeplatformdecoration
-+     qgnomeplatform${LIBQGNOMEPLATFORM_SUFFIX}
-+diff --git a/src/decoration/qgnomeplatformdecoration.cpp b/src/decoration/qgnomeplatformdecoration.cpp
-+index a719cb3..79c0be0 100644
-+--- a/src/decoration/qgnomeplatformdecoration.cpp
-++++ b/src/decoration/qgnomeplatformdecoration.cpp
-+@@ -616,8 +616,12 @@ void QGnomePlatformDecoration::processMouseTop(QWaylandInputDevice *inputDevice,
-+         if (local.x() <= margins().left()) {
-+             //top left bit
-+ #if QT_CONFIG(cursor)
-++#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
-++            waylandWindow()->applyCursor(inputDevice, Qt::SizeFDiagCursor);
-++#else
-+             waylandWindow()->setMouseCursor(inputDevice, Qt::SizeFDiagCursor);
-+ #endif
-++#endif
-+ #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
-+             startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_TOP_LEFT, b);
-+ #else
-+@@ -626,8 +630,12 @@ void QGnomePlatformDecoration::processMouseTop(QWaylandInputDevice *inputDevice,
-+         } else if (local.x() > window()->width() + margins().left()) {
-+             //top right bit
-+ #if QT_CONFIG(cursor)
-++#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
-++            waylandWindow()->applyCursor(inputDevice, Qt::SizeBDiagCursor);
-++#else
-+             waylandWindow()->setMouseCursor(inputDevice, Qt::SizeBDiagCursor);
-+ #endif
-++#endif
-+ #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
-+             startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_TOP_RIGHT, b);
-+ #else
-+@@ -636,8 +644,12 @@ void QGnomePlatformDecoration::processMouseTop(QWaylandInputDevice *inputDevice,
-+         } else {
-+             //top resize bit
-+ #if QT_CONFIG(cursor)
-++#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
-++            waylandWindow()->applyCursor(inputDevice, Qt::SplitVCursor);
-++#else
-+             waylandWindow()->setMouseCursor(inputDevice, Qt::SplitVCursor);
-+ #endif
-++#endif
-+ #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
-+             startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_TOP, b);
-+ #else
-+@@ -682,8 +694,12 @@ void QGnomePlatformDecoration::processMouseBottom(QWaylandInputDevice *inputDevi
-+     if (local.x() <= margins().left()) {
-+         //bottom left bit
-+ #if QT_CONFIG(cursor)
-++#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
-++        waylandWindow()->applyCursor(inputDevice, Qt::SizeBDiagCursor);
-++#else
-+         waylandWindow()->setMouseCursor(inputDevice, Qt::SizeBDiagCursor);
-+ #endif
-++#endif
-+ #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
-+         startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_BOTTOM_LEFT, b);
-+ #else
-+@@ -692,8 +708,12 @@ void QGnomePlatformDecoration::processMouseBottom(QWaylandInputDevice *inputDevi
-+     } else if (local.x() > window()->width() + margins().right()) {
-+         //bottom right bit
-+ #if QT_CONFIG(cursor)
-++#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
-++        waylandWindow()->applyCursor(inputDevice, Qt::SizeFDiagCursor);
-++#else
-+         waylandWindow()->setMouseCursor(inputDevice, Qt::SizeFDiagCursor);
-+ #endif
-++#endif
-+ #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
-+         startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_BOTTOM_RIGHT, b);
-+ #else
-+@@ -702,8 +722,12 @@ void QGnomePlatformDecoration::processMouseBottom(QWaylandInputDevice *inputDevi
-+     } else {
-+         //bottom bit
-+ #if QT_CONFIG(cursor)
-++#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
-++        waylandWindow()->applyCursor(inputDevice, Qt::SplitVCursor);
-++#else
-+         waylandWindow()->setMouseCursor(inputDevice, Qt::SplitVCursor);
-+ #endif
-++#endif
-+ #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
-+         startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_BOTTOM, b);
-+ #else
-+@@ -717,8 +741,12 @@ void QGnomePlatformDecoration::processMouseLeft(QWaylandInputDevice *inputDevice
-+     Q_UNUSED(local)
-+     Q_UNUSED(mods)
-+ #if QT_CONFIG(cursor)
-++#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
-++    waylandWindow()->applyCursor(inputDevice, Qt::SplitHCursor);
-++#else
-+     waylandWindow()->setMouseCursor(inputDevice, Qt::SplitHCursor);
-+ #endif
-++#endif
-+ #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
-+         startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_LEFT, b);
-+ #else
-+@@ -731,8 +759,12 @@ void QGnomePlatformDecoration::processMouseRight(QWaylandInputDevice *inputDevic
-+     Q_UNUSED(local)
-+     Q_UNUSED(mods)
-+ #if QT_CONFIG(cursor)
-++#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
-++    waylandWindow()->applyCursor(inputDevice, Qt::SplitHCursor);
-++#else
-+     waylandWindow()->setMouseCursor(inputDevice, Qt::SplitHCursor);
-+ #endif
-++#endif
-+ #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
-+         startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_RIGHT, b);
-+ #else
-+
-diff --git a/pkgs/by-name/sm/smlnj/llvm.nix b/pkgs/by-name/sm/smlnj/llvm.nix
-new file mode 100644
-index 000000000000..46e4b2c67a0b
---- /dev/null
-+++ b/pkgs/by-name/sm/smlnj/llvm.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  git,
-+  python3,
-+  ninja,
-+  src,
-+  version,
-+}:
-+let
-+  targets =
-+    lib.optional stdenv.targetPlatform.isx86_64 "X86"
-+    ++ lib.optional stdenv.targetPlatform.isAarch64 "AArch64";
-+in
-+stdenv.mkDerivation {
-+  pname = "smlnj-llvm";
-+  inherit version;
-+  src = "${src}/runtime/llvm21";
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    git
-+    python3
-+    ninja
-+  ];
-+
-+  cmakeFlags = [
-+    "--preset=smlnj-llvm-release"
-+    (lib.cmakeFeature "LLVM_TARGETS_TO_BUILD" (lib.concatStringsSep ";" targets))
-+    (lib.cmakeBool "LLVM_ENABLE_DUMP" true)
-+  ];
-+
-+  meta = {
-+    description = "Custom LLVM for Standard ML of New Jersey";
-+    homepage = "https://smlnj.org";
-+    license = lib.licenses.bsd3;
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "aarch64-darwin"
-+    ];
-+    maintainers = with lib.maintainers; [
-+      skyesoss
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/sm/smlnj/package.nix b/pkgs/by-name/sm/smlnj/package.nix
-new file mode 100644
-index 000000000000..a481c668c459
---- /dev/null
-+++ b/pkgs/by-name/sm/smlnj/package.nix
-@@ -0,0 +1,120 @@
-+{
-+  lib,
-+  stdenv,
-+  callPackage,
-+  fetchFromGitHub,
-+  fetchurl,
-+  automake,
-+  autoconf,
-+  cmake,
-+  coreutils,
-+  gnugrep,
-+  gnused,
-+  gawk,
-+  versionCheckHook,
-+  bashInteractive,
-+}:
-+let
-+  version = "2026.3";
-+  src = fetchFromGitHub {
-+    owner = "smlnj";
-+    repo = "smlnj";
-+    tag = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-DnKvuo+35P8npuc9hwN+eBWsOBVfTxL4mk4mzcYwBtk=";
-+  };
-+
-+  llvm = callPackage ./llvm.nix { inherit src version; };
-+
-+  bootFile =
-+    if stdenv.hostPlatform.isUnix && stdenv.hostPlatform.isx86_64 then
-+      fetchurl {
-+        url = "https://smlnj.cs.uchicago.edu/dist/working/${version}/boot.amd64-unix.tgz";
-+        hash = "sha256-TaW+EBUPZJx5fI/rZD/RD251bS2mWd++r24SwAARopQ=";
-+      }
-+    else if stdenv.hostPlatform.isUnix && stdenv.hostPlatform.isAarch64 then
-+      fetchurl {
-+        url = "https://smlnj.cs.uchicago.edu/dist/working/${version}/boot.arm64-unix.tgz";
-+        hash = "sha256-54JTOkRyD3qojwH5L1hxiC/ECmzVA9OHAvb6ABZjW7o=";
-+      }
-+    else
-+      throw "Unsupported host platform: ${stdenv.hostPlatform.config}";
-+
-+in
-+stdenv.mkDerivation {
-+  pname = "smlnj";
-+  inherit src version;
-+
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    cmake
-+  ];
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  dontUseCmakeConfigure = true;
-+
-+  postPatch = ''
-+    substituteInPlace config/_ml-build \
-+      --replace-fail '#!@SHELL@' '#!${lib.getExe bashInteractive}'
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    unpackFile ${bootFile}
-+    mkdir -pv $out/bin $out/lib bin lib
-+    ln -s ${llvm}/bin/llvm-config     bin/llvm-config
-+    ln -s ${llvm}/bin/llvm-config     $out/bin/llvm-config
-+    ln -s ${llvm}/lib/libCFGCodeGen.a lib/libCFGCodeGen.a
-+    ln -s ${llvm}/lib/libCFGCodeGen.a $out/lib/libCFGCodeGen.a
-+
-+    ./build.sh -install $out
-+
-+    rm $out/bin/llvm-config $out/lib/libCFGCodeGen.a $out/bin/heap2exec
-+
-+    runHook postBuild
-+  '';
-+
-+  postInstall = ''
-+    substituteInPlace $out/bin/.run-sml \
-+      --replace-fail basename ${lib.getExe' coreutils "basename"} \
-+      --replace-fail grep ${lib.getExe gnugrep} \
-+      --replace-fail sed ${lib.getExe gnused}
-+    substituteInPlace $out/bin/ml-build \
-+      --replace-fail basename ${lib.getExe' coreutils "basename"} \
-+      --replace-fail cat ${lib.getExe' coreutils "cat"}
-+    substituteInPlace $out/bin/ml-makedepend \
-+      --replace-fail rm ${lib.getExe' coreutils "rm"} \
-+      --replace-fail cat ${lib.getExe' coreutils "cat"} \
-+      --replace-fail awk ${lib.getExe gawk}
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "@SMLversion";
-+  doInstallCheck = true;
-+
-+  passthru.llvm = llvm;
-+
-+  meta = {
-+    description = "Standard ML of New Jersey, a Standard ML compiler";
-+    homepage = "https://smlnj.org";
-+    downloadPage = "https://smlnj.org/dist/working/${version}/install.html";
-+    changelog = "https://smlnj.org/dist/working/${version}/README.html";
-+    license = lib.licenses.bsd3;
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryNativeCode
-+    ];
-+    maintainers = [ lib.maintainers.skyesoss ];
-+    mainProgram = "sml";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "aarch64-darwin"
-+    ];
-+    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
-+  };
-+}
-diff --git a/pkgs/by-name/ul/ultrastar-creator/package.nix b/pkgs/by-name/ul/ultrastar-creator/package.nix
-new file mode 100644
-index 000000000000..cee19b476b27
---- /dev/null
-+++ b/pkgs/by-name/ul/ultrastar-creator/package.nix
-@@ -0,0 +1,109 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  qt6,
-+  pkg-config,
-+  taglib,
-+  alsa-lib,
-+  pulseaudio,
-+  cld2,
-+  libbass,
-+  libbass_fx,
-+  makeDesktopItem,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ultrastar-creator";
-+  version = "1.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "UltraStar-Deluxe";
-+    repo = "UltraStar-Creator";
-+    tag = finalAttrs.version;
-+    hash = "sha256-QWlgMpyNadRh6Tkg1mAtb11mKbk4thE6sCQKiDyR/SA=";
-+  };
-+
-+  postPatch = ''
-+    rm -rf lib include/bass include/bass_fx include/cld2
-+
-+    echo 'const char *revision = "${finalAttrs.version}"; const char *date_time = "unknown";' \
-+      > src/version.h
-+
-+    substituteInPlace src/UltraStar-Creator.pro \
-+      --replace-fail 'DESTDIR = ../bin/release' "DESTDIR = $out/bin" \
-+      --replace-fail 'DESTDIR = ../bin/debug'   "DESTDIR = $out/bin" \
-+      --replace-fail '../include/bass_fx'        '${lib.getLib libbass_fx}/include' \
-+      --replace-fail '../include/bass'           '${lib.getLib libbass}/include' \
-+      --replace-fail '../include/cld2/public'    '${cld2}/include/cld2/public' \
-+      --replace-fail '../include/taglib'         '${lib.getDev taglib}/include'
-+
-+    sed -i \
-+      -e 's|-L"../lib/unix"||' \
-+      -e 's|-L"/usr/lib/x86_64-linux-gnu"||' \
-+      -e '/QMAKE_POST_LINK/d' \
-+      src/UltraStar-Creator.pro
-+
-+    sed -i \
-+      -e '/QMAKE_EXTRA_TARGETS.*revtarget/d' \
-+      -e '/PRE_TARGETDEPS.*version\.h/d' \
-+      -e '/^revtarget\.target/d' \
-+      -e '/^\trevtarget\./d' \
-+      -e '/^revtarget\.depends/,/[^\\]$/d' \
-+      src/UltraStar-Creator.pro
-+  '';
-+
-+  preConfigure = ''
-+    cd src
-+  '';
-+
-+  qtWrapperArgs = [
-+    "--prefix LD_LIBRARY_PATH : ${
-+      lib.makeLibraryPath [
-+        alsa-lib
-+        pulseaudio
-+      ]
-+    }"
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    qt6.qmake
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    cld2
-+    libbass
-+    libbass_fx
-+    qt6.qtbase
-+    taglib
-+    alsa-lib
-+    pulseaudio
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 ../setup/unix/UltraStar-Creator.png $out/share/icons/hicolor/128x128/apps/ultrastar-creator.png
-+    ln -s "$desktopItem/share/applications" "$out/share/"
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItem = makeDesktopItem {
-+    name = finalAttrs.pname;
-+    desktopName = "UltraStar-Creator";
-+    exec = "UltraStar-Creator";
-+    icon = "ultrastar-creator";
-+  };
-+
-+  meta = {
-+    mainProgram = "UltraStar-Creator";
-+    description = "Ultrastar karaoke song creation tool";
-+    homepage = "https://github.com/UltraStar-Deluxe/UltraStar-Creator";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ mooses ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/by-name/ul/ultrastar-manager/package.nix b/pkgs/by-name/ul/ultrastar-manager/package.nix
-new file mode 100644
-index 000000000000..43406536ec63
---- /dev/null
-+++ b/pkgs/by-name/ul/ultrastar-manager/package.nix
-@@ -0,0 +1,153 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  qt5,
-+  symlinkJoin,
-+  diffPlugins,
-+  taglib,
-+  libmediainfo,
-+  libzen,
-+  libbass,
-+}:
-+
-+let
-+  version = "2019-04-23";
-+  rev = "ef4524e2239ddbb60f26e05bfba1f4f28cb7b54f";
-+  sha256 = "0dl2qp686vbs160b3i9qypb7sv37phy2wn21kgzljbk3wnci3yv4";
-+  buildInputs = [
-+    qt5.qtbase
-+    qt5.qtmultimedia
-+    taglib
-+    libmediainfo
-+    libzen
-+    libbass
-+  ];
-+
-+  plugins = [
-+    "albumartex"
-+    "amazon"
-+    "audiotag"
-+    "cleanup"
-+    "freecovers"
-+    "lyric"
-+    "preparatory"
-+    "rename"
-+  ];
-+
-+  patchedSrc =
-+    let
-+      src = fetchFromGitHub {
-+        owner = "UltraStar-Deluxe";
-+        repo = "UltraStar-Manager";
-+        inherit rev sha256;
-+      };
-+    in
-+    stdenv.mkDerivation {
-+      name = "${src.name}-patched";
-+      inherit src;
-+
-+      nativeBuildInputs = [ qt5.wrapQtAppsHook ];
-+
-+      dontInstall = true;
-+
-+      patchPhase = ''
-+        # we don’t want prebuild binaries checked into version control!
-+        rm -rf lib include
-+
-+        # fix up main project file
-+        sed -e 's|-L.*unix.*lbass.*$|-lbass|' \
-+            -e "/QMAKE_POST_LINK/d" \
-+            -e "s|../include/bass|${lib.getLib libbass}/include|g" \
-+            -e "s|../include/taglib|${lib.getLib taglib}/include|g" \
-+            -e "s|../include/mediainfo|${lib.getLib libmediainfo}/include|g" \
-+            -i src/UltraStar-Manager.pro
-+
-+        # if more plugins start depending on ../../../include,
-+        # it should be abstracted out for all .pro files
-+        sed -e "s|../../../include/taglib|${lib.getLib taglib}/include/taglib|g" \
-+            -i src/plugins/audiotag/audiotag.pro
-+
-+        mkdir $out
-+        mv * $out
-+      '';
-+    };
-+
-+  patchApplicationPath = file: path: ''
-+    sed -e "s|QCore.*applicationDirPath()|QString(\"${path}\")|" -i "${file}"
-+  '';
-+
-+  buildPlugin =
-+    name:
-+    stdenv.mkDerivation {
-+      name = "ultrastar-manager-${name}-plugin-${version}";
-+      src = patchedSrc;
-+
-+      nativeBuildInputs = [ qt5.wrapQtAppsHook ];
-+
-+      buildInputs = [ qt5.qmake ] ++ buildInputs;
-+
-+      postPatch = ''
-+        sed -e "s|DESTDIR = .*$|DESTDIR = $out|" \
-+            -i src/plugins/${name}/${name}.pro
-+
-+        # plugins use the application’s binary folder (wtf)
-+        for f in $(grep -lr "QCoreApplication::applicationDirPath" src/plugins); do
-+          ${patchApplicationPath "$f" "\$out"}
-+        done
-+
-+      '';
-+      preConfigure = ''
-+        cd src/plugins/${name}
-+      '';
-+    };
-+
-+  builtPlugins = symlinkJoin {
-+    name = "ultrastar-manager-plugins-${version}";
-+    paths = map buildPlugin plugins;
-+  };
-+
-+in
-+stdenv.mkDerivation {
-+  pname = "ultrastar-manager";
-+  inherit version;
-+  src = patchedSrc;
-+
-+  postPatch = ''
-+    sed -e "s|DESTDIR =.*$|DESTDIR = $out/bin|" \
-+        -i src/UltraStar-Manager.pro
-+    # patch plugin manager to point to the collected plugin folder
-+    ${patchApplicationPath "src/plugins/QUPluginManager.cpp" builtPlugins}
-+  '';
-+
-+  buildPhase = ''
-+    find -path './src/plugins/*' -prune -type d -print0 \
-+      | xargs -0 -i'{}' basename '{}' \
-+      | sed -e '/shared/d' \
-+      > found_plugins
-+    ${diffPlugins plugins "found_plugins"}
-+
-+    cd src && qmake && make
-+  '';
-+
-+  # is not installPhase so that qt post hooks can run
-+  preInstall = ''
-+    make install
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    qt5.wrapQtAppsHook
-+  ];
-+
-+  inherit buildInputs;
-+
-+  meta = {
-+    description = "Ultrastar karaoke song manager";
-+    mainProgram = "UltraStar-Manager";
-+    homepage = "https://github.com/UltraStar-Deluxe/UltraStar-Manager";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/development/compilers/fbc/default.nix b/pkgs/development/compilers/fbc/default.nix
-deleted file mode 100644
-index 0b99d8209d29..000000000000
---- a/pkgs/development/compilers/fbc/default.nix
-+++ /dev/null
-@@ -1,144 +0,0 @@
--{
--  stdenv,
--  buildPackages,
--  lib,
--  fetchzip,
--  gpm,
--  libffi,
--  libGL,
--  libx11,
--  libxext,
--  libxpm,
--  libxrandr,
--  ncurses,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "fbc";
--  version = "1.10.1";
--
--  src = fetchzip {
--    # Bootstrap tarball has sources pretranslated from FreeBASIC to C
--    url = "https://github.com/freebasic/fbc/releases/download/${version}/FreeBASIC-${version}-source-bootstrap.tar.xz";
--    hash = "sha256-LBROv3m1DrEfSStMbNuLC+fldYNfSS+D09bJyNMNPP0=";
--  };
--
--  postPatch = ''
--    patchShebangs tests/warnings/test.sh
--  '';
--
--  dontConfigure = true;
--
--  depsBuildBuild = [
--    buildPackages.stdenv.cc
--    buildPackages.ncurses
--    buildPackages.libffi
--  ];
--
--  buildInputs = [
--    ncurses
--    libffi
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    gpm
--    libGL
--    libx11
--    libxext
--    libxpm
--    libxrandr
--  ];
--
--  enableParallelBuilding = true;
--
--  hardeningDisable = [
--    "format"
--  ];
--
--  makeFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
--    "TARGET=${stdenv.hostPlatform.config}"
--  ];
--
--  preBuild = ''
--    export buildJobs=$NIX_BUILD_CORES
--    if [ -z "$enableParallelBuilding" ]; then
--      buildJobs=1
--    fi
--
--    echo Bootstrap an unpatched build compiler
--    make bootstrap-minimal -j$buildJobs \
--      BUILD_PREFIX=${buildPackages.stdenv.cc.targetPrefix} LD=${buildPackages.stdenv.cc.targetPrefix}ld
--
--    echo Compile patched build compiler and host rtlib
--    make compiler -j$buildJobs \
--      "FBC=$PWD/bin/fbc${stdenv.buildPlatform.extensions.executable} -i $PWD/inc" \
--      BUILD_PREFIX=${buildPackages.stdenv.cc.targetPrefix} LD=${buildPackages.stdenv.cc.targetPrefix}ld
--    make rtlib -j$buildJobs \
--      "FBC=$PWD/bin/fbc${stdenv.buildPlatform.extensions.executable} -i $PWD/inc" \
--      ${
--        if (stdenv.buildPlatform == stdenv.hostPlatform) then
--          "BUILD_PREFIX=${buildPackages.stdenv.cc.targetPrefix} LD=${buildPackages.stdenv.cc.targetPrefix}ld"
--        else
--          "TARGET=${stdenv.hostPlatform.config}"
--      }
--
--    echo Install patched build compiler and host rtlib to local directory
--    make install-compiler prefix=$PWD/patched-fbc
--    make install-rtlib prefix=$PWD/patched-fbc ${
--      lib.optionalString (
--        stdenv.buildPlatform != stdenv.hostPlatform
--      ) "TARGET=${stdenv.hostPlatform.config}"
--    }
--    make clean
--
--    echo Compile patched host everything with previous patched stage
--    buildFlagsArray+=("FBC=$PWD/patched-fbc/bin/fbc${stdenv.buildPlatform.extensions.executable} -i $PWD/inc")
--  '';
--
--  installFlags = [
--    "prefix=${placeholder "out"}"
--  ];
--
--  # Tests do not work when cross-compiling even if build platform can execute
--  # host binaries, compiler struggles to find the cross compiler's libgcc_s
--  doCheck = stdenv.buildPlatform == stdenv.hostPlatform;
--
--  checkTarget = "unit-tests warning-tests log-tests";
--
--  checkFlags = [
--    "UNITTEST_RUN_ARGS=--verbose" # see what unit-tests are doing
--    "ABORT_CMD=false" # abort log-tests on failure
--  ];
--
--  checkPhase = ''
--    runHook preCheck
--
--    # Some tests fail with too much parallelism
--    export maxCheckJobs=50
--    export checkJobs=$(($NIX_BUILD_CORES<=$maxCheckJobs ? $NIX_BUILD_CORES : $maxCheckJobs))
--    if [ -z "$enableParallelChecking" ]; then
--      checkJobs=1
--    fi
--
--    # Run check targets in series, else the logs are a mess
--    for target in $checkTarget; do
--      make $target -j$checkJobs $makeFlags $checkFlags
--    done
--
--    runHook postCheck
--  '';
--
--  meta = {
--    homepage = "https://www.freebasic.net/";
--    description = "Multi-platform BASIC Compiler";
--    mainProgram = "fbc";
--    longDescription = ''
--      FreeBASIC is a completely free, open-source, multi-platform BASIC compiler (fbc),
--      with syntax similar to (and support for) MS-QuickBASIC, that adds new features
--      such as pointers, object orientation, unsigned data types, inline assembly,
--      and many others.
--    '';
--    license = lib.licenses.gpl2Plus; # runtime & graphics libraries are LGPLv2+ w/ static linking exception
--    maintainers = with lib.maintainers; [ OPNA2608 ];
--    platforms = with lib.platforms; windows ++ linux;
--  };
--}
-diff --git a/pkgs/development/compilers/smlnj/default.nix b/pkgs/development/compilers/smlnj/default.nix
-deleted file mode 100644
-index a481c668c459..000000000000
---- a/pkgs/development/compilers/smlnj/default.nix
-+++ /dev/null
-@@ -1,120 +0,0 @@
--{
--  lib,
--  stdenv,
--  callPackage,
--  fetchFromGitHub,
--  fetchurl,
--  automake,
--  autoconf,
--  cmake,
--  coreutils,
--  gnugrep,
--  gnused,
--  gawk,
--  versionCheckHook,
--  bashInteractive,
--}:
--let
--  version = "2026.3";
--  src = fetchFromGitHub {
--    owner = "smlnj";
--    repo = "smlnj";
--    tag = "v${version}";
--    fetchSubmodules = true;
--    hash = "sha256-DnKvuo+35P8npuc9hwN+eBWsOBVfTxL4mk4mzcYwBtk=";
--  };
--
--  llvm = callPackage ./llvm.nix { inherit src version; };
--
--  bootFile =
--    if stdenv.hostPlatform.isUnix && stdenv.hostPlatform.isx86_64 then
--      fetchurl {
--        url = "https://smlnj.cs.uchicago.edu/dist/working/${version}/boot.amd64-unix.tgz";
--        hash = "sha256-TaW+EBUPZJx5fI/rZD/RD251bS2mWd++r24SwAARopQ=";
--      }
--    else if stdenv.hostPlatform.isUnix && stdenv.hostPlatform.isAarch64 then
--      fetchurl {
--        url = "https://smlnj.cs.uchicago.edu/dist/working/${version}/boot.arm64-unix.tgz";
--        hash = "sha256-54JTOkRyD3qojwH5L1hxiC/ECmzVA9OHAvb6ABZjW7o=";
--      }
--    else
--      throw "Unsupported host platform: ${stdenv.hostPlatform.config}";
--
--in
--stdenv.mkDerivation {
--  pname = "smlnj";
--  inherit src version;
--
--  nativeBuildInputs = [
--    autoconf
--    automake
--    cmake
--  ];
--
--  __structuredAttrs = true;
--  strictDeps = true;
--
--  dontUseCmakeConfigure = true;
--
--  postPatch = ''
--    substituteInPlace config/_ml-build \
--      --replace-fail '#!@SHELL@' '#!${lib.getExe bashInteractive}'
--  '';
--
--  buildPhase = ''
--    runHook preBuild
--
--    unpackFile ${bootFile}
--    mkdir -pv $out/bin $out/lib bin lib
--    ln -s ${llvm}/bin/llvm-config     bin/llvm-config
--    ln -s ${llvm}/bin/llvm-config     $out/bin/llvm-config
--    ln -s ${llvm}/lib/libCFGCodeGen.a lib/libCFGCodeGen.a
--    ln -s ${llvm}/lib/libCFGCodeGen.a $out/lib/libCFGCodeGen.a
--
--    ./build.sh -install $out
--
--    rm $out/bin/llvm-config $out/lib/libCFGCodeGen.a $out/bin/heap2exec
--
--    runHook postBuild
--  '';
--
--  postInstall = ''
--    substituteInPlace $out/bin/.run-sml \
--      --replace-fail basename ${lib.getExe' coreutils "basename"} \
--      --replace-fail grep ${lib.getExe gnugrep} \
--      --replace-fail sed ${lib.getExe gnused}
--    substituteInPlace $out/bin/ml-build \
--      --replace-fail basename ${lib.getExe' coreutils "basename"} \
--      --replace-fail cat ${lib.getExe' coreutils "cat"}
--    substituteInPlace $out/bin/ml-makedepend \
--      --replace-fail rm ${lib.getExe' coreutils "rm"} \
--      --replace-fail cat ${lib.getExe' coreutils "cat"} \
--      --replace-fail awk ${lib.getExe gawk}
--  '';
--
--  nativeInstallCheckInputs = [ versionCheckHook ];
--  versionCheckProgramArg = "@SMLversion";
--  doInstallCheck = true;
--
--  passthru.llvm = llvm;
--
--  meta = {
--    description = "Standard ML of New Jersey, a Standard ML compiler";
--    homepage = "https://smlnj.org";
--    downloadPage = "https://smlnj.org/dist/working/${version}/install.html";
--    changelog = "https://smlnj.org/dist/working/${version}/README.html";
--    license = lib.licenses.bsd3;
--    sourceProvenance = with lib.sourceTypes; [
--      fromSource
--      binaryNativeCode
--    ];
--    maintainers = [ lib.maintainers.skyesoss ];
--    mainProgram = "sml";
--    platforms = [
--      "x86_64-linux"
--      "aarch64-linux"
--      "aarch64-darwin"
--    ];
--    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
--  };
--}
-diff --git a/pkgs/development/compilers/smlnj/llvm.nix b/pkgs/development/compilers/smlnj/llvm.nix
-deleted file mode 100644
-index 46e4b2c67a0b..000000000000
---- a/pkgs/development/compilers/smlnj/llvm.nix
-+++ /dev/null
-@@ -1,50 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  git,
--  python3,
--  ninja,
--  src,
--  version,
--}:
--let
--  targets =
--    lib.optional stdenv.targetPlatform.isx86_64 "X86"
--    ++ lib.optional stdenv.targetPlatform.isAarch64 "AArch64";
--in
--stdenv.mkDerivation {
--  pname = "smlnj-llvm";
--  inherit version;
--  src = "${src}/runtime/llvm21";
--  strictDeps = true;
--  __structuredAttrs = true;
--
--  nativeBuildInputs = [
--    cmake
--    git
--    python3
--    ninja
--  ];
--
--  cmakeFlags = [
--    "--preset=smlnj-llvm-release"
--    (lib.cmakeFeature "LLVM_TARGETS_TO_BUILD" (lib.concatStringsSep ";" targets))
--    (lib.cmakeBool "LLVM_ENABLE_DUMP" true)
--  ];
--
--  meta = {
--    description = "Custom LLVM for Standard ML of New Jersey";
--    homepage = "https://smlnj.org";
--    license = lib.licenses.bsd3;
--    platforms = [
--      "x86_64-linux"
--      "aarch64-linux"
--      "aarch64-darwin"
--    ];
--    maintainers = with lib.maintainers; [
--      skyesoss
--    ];
--  };
--}
-diff --git a/pkgs/development/libraries/qgnomeplatform/default.nix b/pkgs/development/libraries/qgnomeplatform/default.nix
-deleted file mode 100644
-index bac8395333b4..000000000000
---- a/pkgs/development/libraries/qgnomeplatform/default.nix
-+++ /dev/null
-@@ -1,94 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchFromGitHub,
--  nix-update-script,
--  cmake,
--  pkg-config,
--  adwaita-qt,
--  adwaita-qt6,
--  glib,
--  gtk3,
--  qt5,
--  qt6,
--  replaceVars,
--  gsettings-desktop-schemas,
--  useQt6 ? false,
--}:
--
--let
--  qt = if useQt6 then qt6 else qt5;
--  inherit (qt)
--    qtbase
--    qtwayland
--    ;
--in
--stdenv.mkDerivation rec {
--  pname = "qgnomeplatform";
--  version = "0.8.4";
--
--  src = fetchFromGitHub {
--    owner = "FedoraQt";
--    repo = "QGnomePlatform";
--    rev = version;
--    hash = "sha256-DaIBtWmce+58OOhqFG5802c3EprBAtDXhjiSPIImoOM=";
--  };
--
--  patches = [
--    # Hardcode GSettings schema path to avoid crashes from missing schemas
--    (replaceVars ./hardcode-gsettings.patch {
--      gds_gsettings_path = glib.getSchemaPath gsettings-desktop-schemas;
--    })
--
--    # Backport cursor fix for Qt6 apps
--    # Adjusted from https://github.com/FedoraQt/QGnomePlatform/pull/138
--    ./qt6-cursor-fix.patch
--
--    # fixing build with Qt>=6.10
--    ./qt6_10.patch
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--  ];
--
--  buildInputs = [
--    glib
--    gtk3
--    qtbase
--    qtwayland
--  ]
--  ++ lib.optionals (!useQt6) [
--    adwaita-qt
--  ]
--  ++ lib.optionals useQt6 [
--    adwaita-qt6
--  ];
--
--  # Qt setup hook complains about missing `wrapQtAppsHook` otherwise.
--  dontWrapQtApps = true;
--
--  cmakeFlags = [
--    "-DGLIB_SCHEMAS_DIR=${glib.getSchemaPath gsettings-desktop-schemas}"
--    "-DQT_PLUGINS_DIR=${placeholder "out"}/${qtbase.qtPluginPrefix}"
--
--    # Workaround CMake 4 compat
--    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.31")
--  ]
--  ++ lib.optionals useQt6 [
--    "-DUSE_QT6=true"
--  ];
--
--  passthru = {
--    updateScript = nix-update-script { };
--  };
--
--  meta = {
--    description = "QPlatformTheme for a better Qt application inclusion in GNOME";
--    homepage = "https://github.com/FedoraQt/QGnomePlatform";
--    license = lib.licenses.lgpl21Plus;
--    maintainers = [ ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/development/libraries/qgnomeplatform/hardcode-gsettings.patch b/pkgs/development/libraries/qgnomeplatform/hardcode-gsettings.patch
-deleted file mode 100644
-index 40f7f98f25c7..000000000000
---- a/pkgs/development/libraries/qgnomeplatform/hardcode-gsettings.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--diff --git a/src/common/gnomesettings.cpp b/src/common/gnomesettings.cpp
--index 717cc9b..ee255ea 100644
----- a/src/common/gnomesettings.cpp
--+++ b/src/common/gnomesettings.cpp
--@@ -150,10 +150,18 @@ GnomeSettingsPrivate::GnomeSettingsPrivate(QObject *parent)
--     : GnomeSettings(parent)
--     , m_usePortal(checkUsePortalSupport())
--     , m_canUseFileChooserPortal(!m_usePortal)
---    , m_gnomeDesktopSettings(g_settings_new("org.gnome.desktop.wm.preferences"))
---    , m_settings(g_settings_new("org.gnome.desktop.interface"))
--     , m_fallbackFont(new QFont(QLatin1String("Sans"), 10))
-- {
--+    g_autoptr(GSettingsSchemaSource) schemaSource = nullptr;
--+    g_autoptr(GSettingsSchema) gnomeDesktopSchema = nullptr;
--+    g_autoptr(GSettingsSchema) settingsSchema = nullptr;
--+
--+    schemaSource = g_settings_schema_source_new_from_directory("@gds_gsettings_path@", g_settings_schema_source_get_default(), true, nullptr);
--+    gnomeDesktopSchema = g_settings_schema_source_lookup(schemaSource, "org.gnome.desktop.wm.preferences", false);
--+    m_gnomeDesktopSettings = g_settings_new_full(gnomeDesktopSchema, nullptr, nullptr);
--+    settingsSchema = g_settings_schema_source_lookup(schemaSource, "org.gnome.desktop.interface", false);
--+    m_settings = g_settings_new_full(settingsSchema, nullptr, nullptr);
--+
--     gtk_init(nullptr, nullptr);
-- 
--     // Set log handler to suppress false GtkDialog warnings
-diff --git a/pkgs/development/libraries/qgnomeplatform/qt6-cursor-fix.patch b/pkgs/development/libraries/qgnomeplatform/qt6-cursor-fix.patch
-deleted file mode 100644
-index 40438aae33ed..000000000000
---- a/pkgs/development/libraries/qgnomeplatform/qt6-cursor-fix.patch
-+++ /dev/null
-@@ -1,53 +0,0 @@
--diff --git a/src/common/gnomesettings.cpp b/src/common/gnomesettings.cpp
--index 961f75d..d947eb2 100644
----- a/src/common/gnomesettings.cpp
--+++ b/src/common/gnomesettings.cpp
--@@ -210,7 +210,7 @@ GnomeSettingsPrivate::GnomeSettingsPrivate(QObject *parent)
--                                               QStringLiteral("SettingChanged"), this, SLOT(portalSettingChanged(QString,QString,QDBusVariant)));
--     }
-- 
---    if (QGuiApplication::platformName() != QStringLiteral("xcb")) {
--+    if (true) {
--         cursorSizeChanged();
--         cursorThemeChanged();
--     }
--@@ -347,11 +347,11 @@ void GnomeSettingsPrivate::gsettingPropertyChanged(GSettings *settings, gchar *k
--     } else if (changedProperty == QStringLiteral("monospace-font-name")) {
--         gnomeSettings->fontChanged();
--     } else if (changedProperty == QStringLiteral("cursor-size")) {
---        if (QGuiApplication::platformName() != QStringLiteral("xcb")) {
--+        if (true) {
--             gnomeSettings->cursorSizeChanged();
--         }
--     } else if (changedProperty == QStringLiteral("cursor-theme")) {
---        if (QGuiApplication::platformName() != QStringLiteral("xcb")) {
--+        if (true) {
--             gnomeSettings->cursorThemeChanged();
--         }
--     // Org.gnome.wm.preferences
--@@ -393,13 +393,23 @@ void GnomeSettingsPrivate::cursorBlinkTimeChanged()
-- void GnomeSettingsPrivate::cursorSizeChanged()
-- {
--     int cursorSize = getSettingsProperty<int>(QStringLiteral("cursor-size"));
---    qputenv("XCURSOR_SIZE", QString::number(cursorSize).toUtf8());
--+    if (QGuiApplication::platformName() != QStringLiteral("xcb")) {
--+        qputenv("XCURSOR_SIZE", QString::number(cursorSize).toUtf8());
--+    }
--+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
--+    m_hints[QPlatformTheme::MouseCursorSize] = QSize(cursorSize, cursorSize);
--+#endif
-- }
-- 
-- void GnomeSettingsPrivate::cursorThemeChanged()
-- {
--     const QString cursorTheme = getSettingsProperty<QString>(QStringLiteral("cursor-theme"));
---    qputenv("XCURSOR_THEME", cursorTheme.toUtf8());
--+    if (QGuiApplication::platformName() != QStringLiteral("xcb")) {
--+        qputenv("XCURSOR_THEME", cursorTheme.toUtf8());
--+    }
--+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
--+    m_hints[QPlatformTheme::MouseCursorTheme] = cursorTheme;
--+#endif
-- }
-- 
-- void GnomeSettingsPrivate::fontChanged()
-diff --git a/pkgs/development/libraries/qgnomeplatform/qt6_10.patch b/pkgs/development/libraries/qgnomeplatform/qt6_10.patch
-deleted file mode 100644
-index 93466e80ef28..000000000000
---- a/pkgs/development/libraries/qgnomeplatform/qt6_10.patch
-+++ /dev/null
-@@ -1,140 +0,0 @@
--diff --git a/src/common/CMakeLists.txt b/src/common/CMakeLists.txt
--index e6dcf06..287824c 100644
----- a/src/common/CMakeLists.txt
--+++ b/src/common/CMakeLists.txt
--@@ -3,6 +3,10 @@ set(common_SRCS
--     gnomesettings.cpp
-- )
-- 
--+if(QT_VERSION_MAJOR EQUAL 6)
--+    find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
--+endif()
--+
-- add_library(qgnomeplatform${LIBQGNOMEPLATFORM_SUFFIX} SHARED ${common_SRCS})
-- target_link_libraries(qgnomeplatform${LIBQGNOMEPLATFORM_SUFFIX}
--     Qt${QT_VERSION_MAJOR}::Core
--diff --git a/src/decoration/CMakeLists.txt b/src/decoration/CMakeLists.txt
--index a6fb227..7b6647c 100644
----- a/src/decoration/CMakeLists.txt
--+++ b/src/decoration/CMakeLists.txt
--@@ -8,6 +8,11 @@ set(decoration_SRCS
--     qgnomeplatformdecoration.cpp
-- )
-- 
--+if(QT_VERSION_MAJOR EQUAL 6)
--+    find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
--+    find_package(Qt6 REQUIRED COMPONENTS WaylandClientPrivate)
--+endif()
--+
-- add_library(qgnomeplatformdecoration MODULE ${decoration_SRCS})
-- target_link_libraries(qgnomeplatformdecoration
--     qgnomeplatform${LIBQGNOMEPLATFORM_SUFFIX}
--diff --git a/src/decoration/qgnomeplatformdecoration.cpp b/src/decoration/qgnomeplatformdecoration.cpp
--index a719cb3..79c0be0 100644
----- a/src/decoration/qgnomeplatformdecoration.cpp
--+++ b/src/decoration/qgnomeplatformdecoration.cpp
--@@ -616,8 +616,12 @@ void QGnomePlatformDecoration::processMouseTop(QWaylandInputDevice *inputDevice,
--         if (local.x() <= margins().left()) {
--             //top left bit
-- #if QT_CONFIG(cursor)
--+#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
--+            waylandWindow()->applyCursor(inputDevice, Qt::SizeFDiagCursor);
--+#else
--             waylandWindow()->setMouseCursor(inputDevice, Qt::SizeFDiagCursor);
-- #endif
--+#endif
-- #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
--             startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_TOP_LEFT, b);
-- #else
--@@ -626,8 +630,12 @@ void QGnomePlatformDecoration::processMouseTop(QWaylandInputDevice *inputDevice,
--         } else if (local.x() > window()->width() + margins().left()) {
--             //top right bit
-- #if QT_CONFIG(cursor)
--+#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
--+            waylandWindow()->applyCursor(inputDevice, Qt::SizeBDiagCursor);
--+#else
--             waylandWindow()->setMouseCursor(inputDevice, Qt::SizeBDiagCursor);
-- #endif
--+#endif
-- #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
--             startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_TOP_RIGHT, b);
-- #else
--@@ -636,8 +644,12 @@ void QGnomePlatformDecoration::processMouseTop(QWaylandInputDevice *inputDevice,
--         } else {
--             //top resize bit
-- #if QT_CONFIG(cursor)
--+#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
--+            waylandWindow()->applyCursor(inputDevice, Qt::SplitVCursor);
--+#else
--             waylandWindow()->setMouseCursor(inputDevice, Qt::SplitVCursor);
-- #endif
--+#endif
-- #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
--             startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_TOP, b);
-- #else
--@@ -682,8 +694,12 @@ void QGnomePlatformDecoration::processMouseBottom(QWaylandInputDevice *inputDevi
--     if (local.x() <= margins().left()) {
--         //bottom left bit
-- #if QT_CONFIG(cursor)
--+#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
--+        waylandWindow()->applyCursor(inputDevice, Qt::SizeBDiagCursor);
--+#else
--         waylandWindow()->setMouseCursor(inputDevice, Qt::SizeBDiagCursor);
-- #endif
--+#endif
-- #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
--         startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_BOTTOM_LEFT, b);
-- #else
--@@ -692,8 +708,12 @@ void QGnomePlatformDecoration::processMouseBottom(QWaylandInputDevice *inputDevi
--     } else if (local.x() > window()->width() + margins().right()) {
--         //bottom right bit
-- #if QT_CONFIG(cursor)
--+#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
--+        waylandWindow()->applyCursor(inputDevice, Qt::SizeFDiagCursor);
--+#else
--         waylandWindow()->setMouseCursor(inputDevice, Qt::SizeFDiagCursor);
-- #endif
--+#endif
-- #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
--         startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_BOTTOM_RIGHT, b);
-- #else
--@@ -702,8 +722,12 @@ void QGnomePlatformDecoration::processMouseBottom(QWaylandInputDevice *inputDevi
--     } else {
--         //bottom bit
-- #if QT_CONFIG(cursor)
--+#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
--+        waylandWindow()->applyCursor(inputDevice, Qt::SplitVCursor);
--+#else
--         waylandWindow()->setMouseCursor(inputDevice, Qt::SplitVCursor);
-- #endif
--+#endif
-- #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
--         startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_BOTTOM, b);
-- #else
--@@ -717,8 +741,12 @@ void QGnomePlatformDecoration::processMouseLeft(QWaylandInputDevice *inputDevice
--     Q_UNUSED(local)
--     Q_UNUSED(mods)
-- #if QT_CONFIG(cursor)
--+#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
--+    waylandWindow()->applyCursor(inputDevice, Qt::SplitHCursor);
--+#else
--     waylandWindow()->setMouseCursor(inputDevice, Qt::SplitHCursor);
-- #endif
--+#endif
-- #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
--         startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_LEFT, b);
-- #else
--@@ -731,8 +759,12 @@ void QGnomePlatformDecoration::processMouseRight(QWaylandInputDevice *inputDevic
--     Q_UNUSED(local)
--     Q_UNUSED(mods)
-- #if QT_CONFIG(cursor)
--+#if (QT_VERSION >= QT_VERSION_CHECK(6, 10, 0))
--+    waylandWindow()->applyCursor(inputDevice, Qt::SplitHCursor);
--+#else
--     waylandWindow()->setMouseCursor(inputDevice, Qt::SplitHCursor);
-- #endif
--+#endif
-- #if (QT_VERSION < QT_VERSION_CHECK(5, 13, 0))
--         startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_RIGHT, b);
-- #else
--
-diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
-deleted file mode 100644
-index c1a893b72b24..000000000000
---- a/pkgs/os-specific/linux/fwts/default.nix
-+++ /dev/null
-@@ -1,68 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  autoreconfHook,
--  pkg-config,
--  glib,
--  json_c,
--  flex,
--  bison,
--  dtc,
--  pciutils,
--  dmidecode,
--  acpica-tools,
--  libbsd,
--  zlib,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "fwts";
--  version = "26.07.00";
--
--  src = fetchFromGitHub {
--    owner = "fwts";
--    repo = "fwts";
--    rev = "V${finalAttrs.version}";
--    hash = "sha256-82rk3yOvQCBfq833xiD82QParDJi8voszMGp47UR0qk=";
--  };
--
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
--  ];
--
--  buildInputs = [
--    glib
--    json_c
--    flex
--    bison
--    dtc
--    pciutils
--    dmidecode
--    acpica-tools
--    libbsd
--    zlib
--  ];
--
--  postPatch = ''
--    substituteInPlace src/lib/include/fwts_binpaths.h \
--      --replace-fail "/usr/bin/lspci"      "${pciutils}/bin/lspci" \
--      --replace-fail "/usr/sbin/dmidecode" "${dmidecode}/bin/dmidecode" \
--      --replace-fail "/usr/bin/iasl"       "${acpica-tools}/bin/iasl"
--
--    substituteInPlace src/lib/src/fwts_devicetree.c \
--                      src/devicetree/dt_base/dt_base.c \
--      --replace-fail "dtc -I" "${dtc}/bin/dtc -I"
--  '';
--
--  enableParallelBuilding = true;
--
--  meta = {
--    homepage = "https://wiki.ubuntu.com/FirmwareTestSuite";
--    description = "Firmware Test Suite";
--    platforms = lib.platforms.linux;
--    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ tadfisher ];
--  };
--})
-diff --git a/pkgs/tools/misc/ultrastar-creator/default.nix b/pkgs/tools/misc/ultrastar-creator/default.nix
-deleted file mode 100644
-index cee19b476b27..000000000000
---- a/pkgs/tools/misc/ultrastar-creator/default.nix
-+++ /dev/null
-@@ -1,109 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  qt6,
--  pkg-config,
--  taglib,
--  alsa-lib,
--  pulseaudio,
--  cld2,
--  libbass,
--  libbass_fx,
--  makeDesktopItem,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "ultrastar-creator";
--  version = "1.3.1";
--
--  src = fetchFromGitHub {
--    owner = "UltraStar-Deluxe";
--    repo = "UltraStar-Creator";
--    tag = finalAttrs.version;
--    hash = "sha256-QWlgMpyNadRh6Tkg1mAtb11mKbk4thE6sCQKiDyR/SA=";
--  };
--
--  postPatch = ''
--    rm -rf lib include/bass include/bass_fx include/cld2
--
--    echo 'const char *revision = "${finalAttrs.version}"; const char *date_time = "unknown";' \
--      > src/version.h
--
--    substituteInPlace src/UltraStar-Creator.pro \
--      --replace-fail 'DESTDIR = ../bin/release' "DESTDIR = $out/bin" \
--      --replace-fail 'DESTDIR = ../bin/debug'   "DESTDIR = $out/bin" \
--      --replace-fail '../include/bass_fx'        '${lib.getLib libbass_fx}/include' \
--      --replace-fail '../include/bass'           '${lib.getLib libbass}/include' \
--      --replace-fail '../include/cld2/public'    '${cld2}/include/cld2/public' \
--      --replace-fail '../include/taglib'         '${lib.getDev taglib}/include'
--
--    sed -i \
--      -e 's|-L"../lib/unix"||' \
--      -e 's|-L"/usr/lib/x86_64-linux-gnu"||' \
--      -e '/QMAKE_POST_LINK/d' \
--      src/UltraStar-Creator.pro
--
--    sed -i \
--      -e '/QMAKE_EXTRA_TARGETS.*revtarget/d' \
--      -e '/PRE_TARGETDEPS.*version\.h/d' \
--      -e '/^revtarget\.target/d' \
--      -e '/^\trevtarget\./d' \
--      -e '/^revtarget\.depends/,/[^\\]$/d' \
--      src/UltraStar-Creator.pro
--  '';
--
--  preConfigure = ''
--    cd src
--  '';
--
--  qtWrapperArgs = [
--    "--prefix LD_LIBRARY_PATH : ${
--      lib.makeLibraryPath [
--        alsa-lib
--        pulseaudio
--      ]
--    }"
--  ];
--
--  nativeBuildInputs = [
--    pkg-config
--    qt6.qmake
--    qt6.wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    cld2
--    libbass
--    libbass_fx
--    qt6.qtbase
--    taglib
--    alsa-lib
--    pulseaudio
--  ];
--
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm644 ../setup/unix/UltraStar-Creator.png $out/share/icons/hicolor/128x128/apps/ultrastar-creator.png
--    ln -s "$desktopItem/share/applications" "$out/share/"
--
--    runHook postInstall
--  '';
--
--  desktopItem = makeDesktopItem {
--    name = finalAttrs.pname;
--    desktopName = "UltraStar-Creator";
--    exec = "UltraStar-Creator";
--    icon = "ultrastar-creator";
--  };
--
--  meta = {
--    mainProgram = "UltraStar-Creator";
--    description = "Ultrastar karaoke song creation tool";
--    homepage = "https://github.com/UltraStar-Deluxe/UltraStar-Creator";
--    license = lib.licenses.gpl2Only;
--    maintainers = with lib.maintainers; [ mooses ];
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/tools/misc/ultrastar-manager/default.nix b/pkgs/tools/misc/ultrastar-manager/default.nix
-deleted file mode 100644
-index 43406536ec63..000000000000
---- a/pkgs/tools/misc/ultrastar-manager/default.nix
-+++ /dev/null
-@@ -1,153 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  pkg-config,
--  qt5,
--  symlinkJoin,
--  diffPlugins,
--  taglib,
--  libmediainfo,
--  libzen,
--  libbass,
--}:
--
--let
--  version = "2019-04-23";
--  rev = "ef4524e2239ddbb60f26e05bfba1f4f28cb7b54f";
--  sha256 = "0dl2qp686vbs160b3i9qypb7sv37phy2wn21kgzljbk3wnci3yv4";
--  buildInputs = [
--    qt5.qtbase
--    qt5.qtmultimedia
--    taglib
--    libmediainfo
--    libzen
--    libbass
--  ];
--
--  plugins = [
--    "albumartex"
--    "amazon"
--    "audiotag"
--    "cleanup"
--    "freecovers"
--    "lyric"
--    "preparatory"
--    "rename"
--  ];
--
--  patchedSrc =
--    let
--      src = fetchFromGitHub {
--        owner = "UltraStar-Deluxe";
--        repo = "UltraStar-Manager";
--        inherit rev sha256;
--      };
--    in
--    stdenv.mkDerivation {
--      name = "${src.name}-patched";
--      inherit src;
--
--      nativeBuildInputs = [ qt5.wrapQtAppsHook ];
--
--      dontInstall = true;
--
--      patchPhase = ''
--        # we don’t want prebuild binaries checked into version control!
--        rm -rf lib include
--
--        # fix up main project file
--        sed -e 's|-L.*unix.*lbass.*$|-lbass|' \
--            -e "/QMAKE_POST_LINK/d" \
--            -e "s|../include/bass|${lib.getLib libbass}/include|g" \
--            -e "s|../include/taglib|${lib.getLib taglib}/include|g" \
--            -e "s|../include/mediainfo|${lib.getLib libmediainfo}/include|g" \
--            -i src/UltraStar-Manager.pro
--
--        # if more plugins start depending on ../../../include,
--        # it should be abstracted out for all .pro files
--        sed -e "s|../../../include/taglib|${lib.getLib taglib}/include/taglib|g" \
--            -i src/plugins/audiotag/audiotag.pro
--
--        mkdir $out
--        mv * $out
--      '';
--    };
--
--  patchApplicationPath = file: path: ''
--    sed -e "s|QCore.*applicationDirPath()|QString(\"${path}\")|" -i "${file}"
--  '';
--
--  buildPlugin =
--    name:
--    stdenv.mkDerivation {
--      name = "ultrastar-manager-${name}-plugin-${version}";
--      src = patchedSrc;
--
--      nativeBuildInputs = [ qt5.wrapQtAppsHook ];
--
--      buildInputs = [ qt5.qmake ] ++ buildInputs;
--
--      postPatch = ''
--        sed -e "s|DESTDIR = .*$|DESTDIR = $out|" \
--            -i src/plugins/${name}/${name}.pro
--
--        # plugins use the application’s binary folder (wtf)
--        for f in $(grep -lr "QCoreApplication::applicationDirPath" src/plugins); do
--          ${patchApplicationPath "$f" "\$out"}
--        done
--
--      '';
--      preConfigure = ''
--        cd src/plugins/${name}
--      '';
--    };
--
--  builtPlugins = symlinkJoin {
--    name = "ultrastar-manager-plugins-${version}";
--    paths = map buildPlugin plugins;
--  };
--
--in
--stdenv.mkDerivation {
--  pname = "ultrastar-manager";
--  inherit version;
--  src = patchedSrc;
--
--  postPatch = ''
--    sed -e "s|DESTDIR =.*$|DESTDIR = $out/bin|" \
--        -i src/UltraStar-Manager.pro
--    # patch plugin manager to point to the collected plugin folder
--    ${patchApplicationPath "src/plugins/QUPluginManager.cpp" builtPlugins}
--  '';
--
--  buildPhase = ''
--    find -path './src/plugins/*' -prune -type d -print0 \
--      | xargs -0 -i'{}' basename '{}' \
--      | sed -e '/shared/d' \
--      > found_plugins
--    ${diffPlugins plugins "found_plugins"}
--
--    cd src && qmake && make
--  '';
--
--  # is not installPhase so that qt post hooks can run
--  preInstall = ''
--    make install
--  '';
--
--  nativeBuildInputs = [
--    pkg-config
--    qt5.wrapQtAppsHook
--  ];
--
--  inherit buildInputs;
--
--  meta = {
--    description = "Ultrastar karaoke song manager";
--    mainProgram = "UltraStar-Manager";
--    homepage = "https://github.com/UltraStar-Deluxe/UltraStar-Manager";
--    license = lib.licenses.gpl2Only;
--    maintainers = [ ];
--  };
--}
+[nixlore: this patch is 450835 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/README.md b/pkgs/README.md
+diff --git a/pkgs/applications/editors/neovim/gnvim/wrapper.nix b/pkgs/applications/editors/neovim/gnvim/wrapper.nix
+diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
+diff --git a/pkgs/applications/editors/yi/wrapper.nix b/pkgs/applications/editors/yi/wrapper.nix
+diff --git a/pkgs/applications/graphics/inkscape/with-extensions.nix b/pkgs/applications/graphics/inkscape/with-extensions.nix
+diff --git a/pkgs/applications/graphics/sane/frontends.nix b/pkgs/applications/graphics/sane/frontends.nix
+diff --git a/pkgs/applications/misc/electrum/grs.nix b/pkgs/applications/misc/electrum/grs.nix
+diff --git a/pkgs/applications/networking/browsers/firefox/mobile-config.nix b/pkgs/applications/networking/browsers/firefox/mobile-config.nix
+diff --git a/pkgs/applications/networking/cluster/cni/plugins.nix b/pkgs/applications/networking/cluster/cni/plugins.nix
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix b/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/mutt.nix b/pkgs/applications/networking/mailreaders/notmuch/mutt.nix
+diff --git a/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix b/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
+diff --git a/pkgs/applications/office/activitywatch/wrapper.nix b/pkgs/applications/office/activitywatch/wrapper.nix
+diff --git a/pkgs/applications/office/beancount/bean-add.nix b/pkgs/applications/office/beancount/bean-add.nix
+diff --git a/pkgs/applications/science/logic/easycrypt/runtest.nix b/pkgs/applications/science/logic/easycrypt/runtest.nix
+diff --git a/pkgs/applications/video/vdr/wrapper.nix b/pkgs/applications/video/vdr/wrapper.nix
+diff --git a/pkgs/applications/virtualization/virtualbox/extpack.nix b/pkgs/applications/virtualization/virtualbox/extpack.nix
+diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
+diff --git a/pkgs/applications/window-managers/wayfire/wf-config.nix b/pkgs/applications/window-managers/wayfire/wf-config.nix
+diff --git a/pkgs/build-support/make-darwin-bundle/write-darwin-bundle.nix b/pkgs/build-support/make-darwin-bundle/write-darwin-bundle.nix
+diff --git a/pkgs/by-name/ab/abseil-cpp_202401/package.nix b/pkgs/by-name/ab/abseil-cpp_202401/package.nix
+diff --git a/pkgs/by-name/ab/abseil-cpp_202407/package.nix b/pkgs/by-name/ab/abseil-cpp_202407/package.nix
+diff --git a/pkgs/by-name/ac/activitywatch/package.nix b/pkgs/by-name/ac/activitywatch/package.nix
+diff --git a/pkgs/by-name/al/allegro5/package.nix b/pkgs/by-name/al/allegro5/package.nix
+diff --git a/pkgs/by-name/an/angie-console-light/package.nix b/pkgs/by-name/an/angie-console-light/package.nix
+diff --git a/pkgs/by-name/an/antlr3_4/package.nix b/pkgs/by-name/an/antlr3_4/package.nix
+diff --git a/pkgs/by-name/an/antlr3_5/package.nix b/pkgs/by-name/an/antlr3_5/package.nix
+diff --git a/pkgs/by-name/ap/apacheHttpd_2_4/package.nix b/pkgs/by-name/ap/apacheHttpd_2_4/package.nix
+diff --git a/pkgs/by-name/ap/appdaemon/package.nix b/pkgs/by-name/ap/appdaemon/package.nix
+diff --git a/pkgs/by-name/au/autoconf269/package.nix b/pkgs/by-name/au/autoconf269/package.nix
+diff --git a/pkgs/by-name/b4/b43Firmware_5_1_138/package.nix b/pkgs/by-name/b4/b43Firmware_5_1_138/package.nix
+diff --git a/pkgs/by-name/ba/babelfish/package.nix b/pkgs/by-name/ba/babelfish/package.nix
+diff --git a/pkgs/by-name/be/bean-add/package.nix b/pkgs/by-name/be/bean-add/package.nix
+diff --git a/pkgs/by-name/be/ber_metaocaml/package.nix b/pkgs/by-name/be/ber_metaocaml/package.nix
+diff --git a/pkgs/by-name/bm/bmrsa/package.nix b/pkgs/by-name/bm/bmrsa/package.nix
+diff --git a/pkgs/by-name/bu/busybox-sandbox-shell/package.nix b/pkgs/by-name/bu/busybox-sandbox-shell/package.nix
+diff --git a/pkgs/by-name/cn/cni-plugins/package.nix b/pkgs/by-name/cn/cni-plugins/package.nix
+diff --git a/pkgs/by-name/co/couchdb3/package.nix b/pkgs/by-name/co/couchdb3/package.nix
+diff --git a/pkgs/by-name/ct/ctagsWrapped/package.nix b/pkgs/by-name/ct/ctagsWrapped/package.nix
+diff --git a/pkgs/by-name/da/datadog-process-agent/package.nix b/pkgs/by-name/da/datadog-process-agent/package.nix
+diff --git a/pkgs/by-name/do/docbook_sgml_dtd_41/package.nix b/pkgs/by-name/do/docbook_sgml_dtd_41/package.nix
+diff --git a/pkgs/by-name/ea/easycrypt-runtest/package.nix b/pkgs/by-name/ea/easycrypt-runtest/package.nix
+diff --git a/pkgs/by-name/el/electrum-grs/package.nix b/pkgs/by-name/el/electrum-grs/package.nix
+diff --git a/pkgs/by-name/ev/evolution/with-plugins.nix b/pkgs/by-name/ev/evolution/with-plugins.nix
+diff --git a/pkgs/by-name/ev/evolutionWithPlugins/package.nix b/pkgs/by-name/ev/evolutionWithPlugins/package.nix
+diff --git a/pkgs/by-name/fa/fasm-bin/package.nix b/pkgs/by-name/fa/fasm-bin/package.nix
+diff --git a/pkgs/by-name/fi/firefox-mobile/package.nix b/pkgs/by-name/fi/firefox-mobile/package.nix
+diff --git a/pkgs/by-name/fl/flex_2_5_35/package.nix b/pkgs/by-name/fl/flex_2_5_35/package.nix
+diff --git a/pkgs/by-name/fr/frostwire-bin/package.nix b/pkgs/by-name/fr/frostwire-bin/package.nix
+diff --git a/pkgs/by-name/ga/gaucheBootstrap/package.nix b/pkgs/by-name/ga/gaucheBootstrap/package.nix
+diff --git a/pkgs/by-name/ge/geekbench/4.nix b/pkgs/by-name/ge/geekbench/4.nix
+diff --git a/pkgs/by-name/ge/geekbench/5.nix b/pkgs/by-name/ge/geekbench/5.nix
+diff --git a/pkgs/by-name/ge/geekbench/6.nix b/pkgs/by-name/ge/geekbench/6.nix
+diff --git a/pkgs/by-name/ge/geekbench_4/package.nix b/pkgs/by-name/ge/geekbench_4/package.nix
+diff --git a/pkgs/by-name/ge/geekbench_5/package.nix b/pkgs/by-name/ge/geekbench_5/package.nix
+diff --git a/pkgs/by-name/ge/geekbench_6/package.nix b/pkgs/by-name/ge/geekbench_6/package.nix
+diff --git a/pkgs/by-name/gm/gmp6/package.nix b/pkgs/by-name/gm/gmp6/package.nix
+diff --git a/pkgs/by-name/gn/gnome-panel-with-modules/package.nix b/pkgs/by-name/gn/gnome-panel-with-modules/package.nix
+diff --git a/pkgs/by-name/gn/gnome-panel/wrapper.nix b/pkgs/by-name/gn/gnome-panel/wrapper.nix
+diff --git a/pkgs/by-name/gn/gnome-session-ctl/package.nix b/pkgs/by-name/gn/gnome-session-ctl/package.nix
+diff --git a/pkgs/by-name/gn/gnome-session/ctl.nix b/pkgs/by-name/gn/gnome-session/ctl.nix
+diff --git a/pkgs/by-name/gn/gnome-session/package.nix b/pkgs/by-name/gn/gnome-session/package.nix
+diff --git a/pkgs/by-name/gn/gnupg1compat/package.nix b/pkgs/by-name/gn/gnupg1compat/package.nix
+diff --git a/pkgs/by-name/gn/gnvim/package.nix b/pkgs/by-name/gn/gnvim/package.nix
+diff --git a/pkgs/by-name/gw/gwt240/package.nix b/pkgs/by-name/gw/gwt240/package.nix
+diff --git a/pkgs/by-name/hd/hdf5_1_10/package.nix b/pkgs/by-name/hd/hdf5_1_10/package.nix
+diff --git a/pkgs/by-name/ho/home-assistant-cli/package.nix b/pkgs/by-name/ho/home-assistant-cli/package.nix
+diff --git a/pkgs/by-name/ia/iaca_2_1/package.nix b/pkgs/by-name/ia/iaca_2_1/package.nix
+diff --git a/pkgs/by-name/ia/iaca_3_0/package.nix b/pkgs/by-name/ia/iaca_3_0/package.nix
+diff --git a/pkgs/by-name/ic/icingaweb2-ipl/package.nix b/pkgs/by-name/ic/icingaweb2-ipl/package.nix
+diff --git a/pkgs/by-name/ic/icingaweb2-thirdparty/package.nix b/pkgs/by-name/ic/icingaweb2-thirdparty/package.nix
+diff --git a/pkgs/by-name/in/inkscape-with-extensions/package.nix b/pkgs/by-name/in/inkscape-with-extensions/package.nix
+diff --git a/pkgs/by-name/jp/jpm/package.nix b/pkgs/by-name/jp/jpm/package.nix
+diff --git a/pkgs/by-name/jt/jtds_jdbc/package.nix b/pkgs/by-name/jt/jtds_jdbc/package.nix
+diff --git a/pkgs/by-name/kl/klipper-genconf/package.nix b/pkgs/by-name/kl/klipper-genconf/package.nix
+diff --git a/pkgs/by-name/ko/kotlin-native/package.nix b/pkgs/by-name/ko/kotlin-native/package.nix
+diff --git a/pkgs/by-name/ku/kustomize-sops/package.nix b/pkgs/by-name/ku/kustomize-sops/package.nix
+diff --git a/pkgs/by-name/ku/kustomize_3/package.nix b/pkgs/by-name/ku/kustomize_3/package.nix
+diff --git a/pkgs/by-name/ku/kustomize_4/package.nix b/pkgs/by-name/ku/kustomize_4/package.nix
+diff --git a/pkgs/by-name/li/libbfd/package.nix b/pkgs/by-name/li/libbfd/package.nix
+diff --git a/pkgs/by-name/li/libopcodes/package.nix b/pkgs/by-name/li/libopcodes/package.nix
+diff --git a/pkgs/by-name/li/librdf_raptor2/package.nix b/pkgs/by-name/li/librdf_raptor2/package.nix
+diff --git a/pkgs/by-name/li/librdf_rasqal/package.nix b/pkgs/by-name/li/librdf_rasqal/package.nix
+diff --git a/pkgs/by-name/li/librdf_redland/package.nix b/pkgs/by-name/li/librdf_redland/package.nix
+diff --git a/pkgs/by-name/li/libsigcxx_2_0/package.nix b/pkgs/by-name/li/libsigcxx_2_0/package.nix
+diff --git a/pkgs/by-name/li/libsigcxx_3_0/2.0.nix b/pkgs/by-name/li/libsigcxx_3_0/2.0.nix
+diff --git a/pkgs/by-name/li/libsysprof-capture/package.nix b/pkgs/by-name/li/libsysprof-capture/package.nix
+diff --git a/pkgs/by-name/li/libtool_2/package.nix b/pkgs/by-name/li/libtool_2/package.nix
+diff --git a/pkgs/by-name/li/libva-utils/package.nix b/pkgs/by-name/li/libva-utils/package.nix
+diff --git a/pkgs/by-name/li/libwpe-fdo/package.nix b/pkgs/by-name/li/libwpe-fdo/package.nix
+diff --git a/pkgs/by-name/li/libxmlxx3/package.nix b/pkgs/by-name/li/libxmlxx3/package.nix
+diff --git a/pkgs/by-name/li/linux-doc/package.nix b/pkgs/by-name/li/linux-doc/package.nix
+diff --git a/pkgs/by-name/lo/logstash-contrib/package.nix b/pkgs/by-name/lo/logstash-contrib/package.nix
+diff --git a/pkgs/by-name/lo/love_0_10/package.nix b/pkgs/by-name/lo/love_0_10/package.nix
+diff --git a/pkgs/by-name/lo/love_11/package.nix b/pkgs/by-name/lo/love_11/package.nix
+diff --git a/pkgs/by-name/mo/moarvm/package.nix b/pkgs/by-name/mo/moarvm/package.nix
+diff --git a/pkgs/by-name/mr/mrustc-minicargo/package.nix b/pkgs/by-name/mr/mrustc-minicargo/package.nix
+diff --git a/pkgs/by-name/ms/msp430GccSupport/package.nix b/pkgs/by-name/ms/msp430GccSupport/package.nix
+diff --git a/pkgs/by-name/ms/msp430Newlib/package.nix b/pkgs/by-name/ms/msp430Newlib/package.nix
+diff --git a/pkgs/by-name/ms/mspdebug/package.nix b/pkgs/by-name/ms/mspdebug/package.nix
+diff --git a/pkgs/by-name/ms/mspds-bin/package.nix b/pkgs/by-name/ms/mspds-bin/package.nix
+diff --git a/pkgs/by-name/mt/mtrace/package.nix b/pkgs/by-name/mt/mtrace/package.nix
+diff --git a/pkgs/by-name/mu/muchsync/package.nix b/pkgs/by-name/mu/muchsync/package.nix
+diff --git a/pkgs/by-name/nc/ncdu/1.nix b/pkgs/by-name/nc/ncdu/1.nix
+diff --git a/pkgs/by-name/nc/ncdu_1/package.nix b/pkgs/by-name/nc/ncdu_1/package.nix
+diff --git a/pkgs/by-name/ne/nextcloud-notify_push/package.nix b/pkgs/by-name/ne/nextcloud-notify_push/package.nix
+diff --git a/pkgs/by-name/ng/ngtcp2-gnutls/package.nix b/pkgs/by-name/ng/ngtcp2-gnutls/package.nix
+diff --git a/pkgs/by-name/no/notmuch-mutt/package.nix b/pkgs/by-name/no/notmuch-mutt/package.nix
+diff --git a/pkgs/by-name/np/npush/run.nix b/pkgs/by-name/np/npush/run.nix
+diff --git a/pkgs/by-name/nq/nqp/package.nix b/pkgs/by-name/nq/nqp/package.nix
+diff --git a/pkgs/by-name/op/opam-installer/package.nix b/pkgs/by-name/op/opam-installer/package.nix
+diff --git a/pkgs/by-name/op/open-watcom-bin-unwrapped/package.nix b/pkgs/by-name/op/open-watcom-bin-unwrapped/package.nix
+diff --git a/pkgs/by-name/op/open-watcom-v2-unwrapped/package.nix b/pkgs/by-name/op/open-watcom-v2-unwrapped/package.nix
+diff --git a/pkgs/by-name/op/openvpn_learnaddress/package.nix b/pkgs/by-name/op/openvpn_learnaddress/package.nix
+diff --git a/pkgs/by-name/or/or1k-newlib/package.nix b/pkgs/by-name/or/or1k-newlib/package.nix
+diff --git a/pkgs/by-name/pa/pangomm_1_4/package.nix b/pkgs/by-name/pa/pangomm_1_4/package.nix
+diff --git a/pkgs/by-name/pa/pangomm_2_48/1.4.nix b/pkgs/by-name/pa/pangomm_2_48/1.4.nix
+diff --git a/pkgs/by-name/ru/run-npush/package.nix b/pkgs/by-name/ru/run-npush/package.nix
+diff --git a/pkgs/by-name/ru/rust-bindgen-unwrapped/package.nix b/pkgs/by-name/ru/rust-bindgen-unwrapped/package.nix
+diff --git a/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_37/package.nix b/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_37/package.nix
+diff --git a/pkgs/by-name/sa/samsung-unified-linux-driver_4_01_17/package.nix b/pkgs/by-name/sa/samsung-unified-linux-driver_4_01_17/package.nix
+diff --git a/pkgs/by-name/sa/sane-frontends/package.nix b/pkgs/by-name/sa/sane-frontends/package.nix
+diff --git a/pkgs/by-name/ss/ssh-copy-id/package.nix b/pkgs/by-name/ss/ssh-copy-id/package.nix
+diff --git a/pkgs/by-name/sy/sysprof/capture.nix b/pkgs/by-name/sy/sysprof/capture.nix
+diff --git a/pkgs/by-name/tc/tclap_1_2/package.nix b/pkgs/by-name/tc/tclap_1_2/package.nix
+diff --git a/pkgs/by-name/tc/tclap_1_4/package.nix b/pkgs/by-name/tc/tclap_1_4/package.nix
+diff --git a/pkgs/by-name/to/tomcat-native/package.nix b/pkgs/by-name/to/tomcat-native/package.nix
+diff --git a/pkgs/by-name/to/torcs-without-data/package.nix b/pkgs/by-name/to/torcs-without-data/package.nix
+diff --git a/pkgs/by-name/to/torcs/without-data.nix b/pkgs/by-name/to/torcs/without-data.nix
+diff --git a/pkgs/by-name/up/update-resolv-conf/package.nix b/pkgs/by-name/up/update-resolv-conf/package.nix
+diff --git a/pkgs/by-name/us/usbrelayd/package.nix b/pkgs/by-name/us/usbrelayd/package.nix
+diff --git a/pkgs/by-name/vc/vc4-newlib/package.nix b/pkgs/by-name/vc/vc4-newlib/package.nix
+diff --git a/pkgs/by-name/vi/virtualboxExtpack/package.nix b/pkgs/by-name/vi/virtualboxExtpack/package.nix
+diff --git a/pkgs/by-name/vs/vscode-with-extensions/package.nix b/pkgs/by-name/vs/vscode-with-extensions/package.nix
+diff --git a/pkgs/by-name/wa/wayfire/package.nix b/pkgs/by-name/wa/wayfire/package.nix
+diff --git a/pkgs/by-name/wa/wayland-protocols/package.nix b/pkgs/by-name/wa/wayland-protocols/package.nix
+diff --git a/pkgs/by-name/wa/wayland-scanner/package.nix b/pkgs/by-name/wa/wayland-scanner/package.nix
+diff --git a/pkgs/by-name/wf/wf-config/package.nix b/pkgs/by-name/wf/wf-config/package.nix
+diff --git a/pkgs/by-name/wl/wlr-protocols/package.nix b/pkgs/by-name/wl/wlr-protocols/package.nix
+diff --git a/pkgs/by-name/wo/wofi-pass/package.nix b/pkgs/by-name/wo/wofi-pass/package.nix
+diff --git a/pkgs/by-name/wr/wrapVdr/package.nix b/pkgs/by-name/wr/wrapVdr/package.nix
+diff --git a/pkgs/by-name/wr/writeDarwinBundle/package.nix b/pkgs/by-name/wr/writeDarwinBundle/package.nix
+diff --git a/pkgs/by-name/yi/yi/package.nix b/pkgs/by-name/yi/yi/package.nix
+diff --git a/pkgs/by-name/yo/yosys-bluespec/package.nix b/pkgs/by-name/yo/yosys-bluespec/package.nix
+diff --git a/pkgs/by-name/yo/yosys-ghdl/package.nix b/pkgs/by-name/yo/yosys-ghdl/package.nix
+diff --git a/pkgs/by-name/ze/zef/package.nix b/pkgs/by-name/ze/zef/package.nix
+diff --git a/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/4.1.nix b/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/4.1.nix
+diff --git a/pkgs/development/compilers/fasm/bin.nix b/pkgs/development/compilers/fasm/bin.nix
+diff --git a/pkgs/development/compilers/gwt/2.4.0.nix b/pkgs/development/compilers/gwt/2.4.0.nix
+diff --git a/pkgs/development/compilers/kotlin/native.nix b/pkgs/development/compilers/kotlin/native.nix
+diff --git a/pkgs/development/compilers/mrustc/minicargo.nix b/pkgs/development/compilers/mrustc/minicargo.nix
+diff --git a/pkgs/development/compilers/ocaml/ber-metaocaml.nix b/pkgs/development/compilers/ocaml/ber-metaocaml.nix
+diff --git a/pkgs/development/compilers/open-watcom/bin.nix b/pkgs/development/compilers/open-watcom/bin.nix
+diff --git a/pkgs/development/compilers/open-watcom/v2.nix b/pkgs/development/compilers/open-watcom/v2.nix
+diff --git a/pkgs/development/compilers/yosys/plugins/bluespec.nix b/pkgs/development/compilers/yosys/plugins/bluespec.nix
+diff --git a/pkgs/development/compilers/yosys/plugins/ghdl.nix b/pkgs/development/compilers/yosys/plugins/ghdl.nix
+diff --git a/pkgs/development/interpreters/gauche/boot.nix b/pkgs/development/interpreters/gauche/boot.nix
+diff --git a/pkgs/development/interpreters/janet/jpm.nix b/pkgs/development/interpreters/janet/jpm.nix
+diff --git a/pkgs/development/interpreters/love/0.10.nix b/pkgs/development/interpreters/love/0.10.nix
+diff --git a/pkgs/development/interpreters/love/11.nix b/pkgs/development/interpreters/love/11.nix
+diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
+diff --git a/pkgs/development/interpreters/rakudo/nqp.nix b/pkgs/development/interpreters/rakudo/nqp.nix
+diff --git a/pkgs/development/interpreters/rakudo/zef.nix b/pkgs/development/interpreters/rakudo/zef.nix
+diff --git a/pkgs/development/libraries/abseil-cpp/202401.nix b/pkgs/development/libraries/abseil-cpp/202401.nix
+diff --git a/pkgs/development/libraries/abseil-cpp/202407.nix b/pkgs/development/libraries/abseil-cpp/202407.nix
+diff --git a/pkgs/development/libraries/allegro/5.nix b/pkgs/development/libraries/allegro/5.nix
+diff --git a/pkgs/development/libraries/glibc/mtrace.nix b/pkgs/development/libraries/glibc/mtrace.nix
+diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
+diff --git a/pkgs/development/libraries/librdf/raptor2.nix b/pkgs/development/libraries/librdf/raptor2.nix
+diff --git a/pkgs/development/libraries/librdf/rasqal.nix b/pkgs/development/libraries/librdf/rasqal.nix
+diff --git a/pkgs/development/libraries/librdf/redland.nix b/pkgs/development/libraries/librdf/redland.nix
+diff --git a/pkgs/development/libraries/libva/utils.nix b/pkgs/development/libraries/libva/utils.nix
+diff --git a/pkgs/development/libraries/libwpe/fdo.nix b/pkgs/development/libraries/libwpe/fdo.nix
+diff --git a/pkgs/development/libraries/libxmlxx/v3.nix b/pkgs/development/libraries/libxmlxx/v3.nix
+diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
+diff --git a/pkgs/development/libraries/tclap/1.2.nix b/pkgs/development/libraries/tclap/1.2.nix
+diff --git a/pkgs/development/libraries/tclap/1.4.nix b/pkgs/development/libraries/tclap/1.4.nix
+diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
+diff --git a/pkgs/development/libraries/wayland/scanner.nix b/pkgs/development/libraries/wayland/scanner.nix
+diff --git a/pkgs/development/libraries/wlroots/protocols.nix b/pkgs/development/libraries/wlroots/protocols.nix
+diff --git a/pkgs/development/misc/msp430/gcc-support.nix b/pkgs/development/misc/msp430/gcc-support.nix
+diff --git a/pkgs/development/misc/msp430/mspdebug.nix b/pkgs/development/misc/msp430/mspdebug.nix
+diff --git a/pkgs/development/misc/msp430/mspds/binary.nix b/pkgs/development/misc/msp430/mspds/binary.nix
+diff --git a/pkgs/development/misc/msp430/newlib.nix b/pkgs/development/misc/msp430/newlib.nix
+diff --git a/pkgs/development/misc/or1k/newlib.nix b/pkgs/development/misc/or1k/newlib.nix
+diff --git a/pkgs/development/misc/vc4/newlib.nix b/pkgs/development/misc/vc4/newlib.nix
+diff --git a/pkgs/development/tools/iaca/2.1.nix b/pkgs/development/tools/iaca/2.1.nix
+diff --git a/pkgs/development/tools/iaca/3.0.nix b/pkgs/development/tools/iaca/3.0.nix
+diff --git a/pkgs/development/tools/kustomize/3.nix b/pkgs/development/tools/kustomize/3.nix
+diff --git a/pkgs/development/tools/kustomize/4.nix b/pkgs/development/tools/kustomize/4.nix
+diff --git a/pkgs/development/tools/kustomize/kustomize-sops.nix b/pkgs/development/tools/kustomize/kustomize-sops.nix
+diff --git a/pkgs/development/tools/misc/autoconf/2.69.nix b/pkgs/development/tools/misc/autoconf/2.69.nix
+diff --git a/pkgs/development/tools/misc/binutils/libbfd.nix b/pkgs/development/tools/misc/binutils/libbfd.nix
+diff --git a/pkgs/development/tools/misc/binutils/libopcodes.nix b/pkgs/development/tools/misc/binutils/libopcodes.nix
+diff --git a/pkgs/development/tools/misc/ctags/wrapped.nix b/pkgs/development/tools/misc/ctags/wrapped.nix
+diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
+diff --git a/pkgs/development/tools/ocaml/opam/installer.nix b/pkgs/development/tools/ocaml/opam/installer.nix
+diff --git a/pkgs/development/tools/parsing/antlr/3.4.nix b/pkgs/development/tools/parsing/antlr/3.4.nix
+diff --git a/pkgs/development/tools/parsing/antlr/3.5.nix b/pkgs/development/tools/parsing/antlr/3.5.nix
+diff --git a/pkgs/development/tools/parsing/flex/2.5.35.nix b/pkgs/development/tools/parsing/flex/2.5.35.nix
+diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
+diff --git a/pkgs/misc/cups/drivers/samsung/1.00.37.nix b/pkgs/misc/cups/drivers/samsung/1.00.37.nix
+diff --git a/pkgs/misc/cups/drivers/samsung/4.01.17.nix b/pkgs/misc/cups/drivers/samsung/4.01.17.nix
+diff --git a/pkgs/os-specific/linux/busybox/sandbox-shell.nix b/pkgs/os-specific/linux/busybox/sandbox-shell.nix
+diff --git a/pkgs/os-specific/linux/firmware/b43-firmware/5.1.138.nix b/pkgs/os-specific/linux/firmware/b43-firmware/5.1.138.nix
+diff --git a/pkgs/os-specific/linux/kernel/htmldocs.nix b/pkgs/os-specific/linux/kernel/htmldocs.nix
+diff --git a/pkgs/os-specific/linux/systemd/README.md b/pkgs/os-specific/linux/systemd/README.md
+diff --git a/pkgs/os-specific/linux/usbrelay/daemon.nix b/pkgs/os-specific/linux/usbrelay/daemon.nix
+diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
+diff --git a/pkgs/servers/home-assistant/cli.nix b/pkgs/servers/home-assistant/cli.nix
+diff --git a/pkgs/servers/http/angie/console-light.nix b/pkgs/servers/http/angie/console-light.nix
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+diff --git a/pkgs/servers/http/couchdb/3.nix b/pkgs/servers/http/couchdb/3.nix
+diff --git a/pkgs/servers/http/tomcat/tomcat-native.nix b/pkgs/servers/http/tomcat/tomcat-native.nix
+diff --git a/pkgs/servers/icingaweb2/ipl.nix b/pkgs/servers/icingaweb2/ipl.nix
+diff --git a/pkgs/servers/icingaweb2/thirdparty.nix b/pkgs/servers/icingaweb2/thirdparty.nix
+diff --git a/pkgs/servers/klipper/klipper-genconf.nix b/pkgs/servers/klipper/klipper-genconf.nix
+diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
+diff --git a/pkgs/servers/sql/mssql/jdbc/jtds.nix b/pkgs/servers/sql/mssql/jdbc/jtds.nix
+diff --git a/pkgs/shells/fish/babelfish.nix b/pkgs/shells/fish/babelfish.nix
+diff --git a/pkgs/tools/misc/hdf5/1.10.nix b/pkgs/tools/misc/hdf5/1.10.nix
+diff --git a/pkgs/tools/misc/logstash/contrib.nix b/pkgs/tools/misc/logstash/contrib.nix
+diff --git a/pkgs/tools/networking/dd-agent/datadog-process-agent.nix b/pkgs/tools/networking/dd-agent/datadog-process-agent.nix
+diff --git a/pkgs/tools/networking/openssh/copyid.nix b/pkgs/tools/networking/openssh/copyid.nix
+diff --git a/pkgs/tools/networking/openvpn/openvpn_learnaddress.nix b/pkgs/tools/networking/openvpn/openvpn_learnaddress.nix
+diff --git a/pkgs/tools/networking/openvpn/update-resolv-conf.nix b/pkgs/tools/networking/openvpn/update-resolv-conf.nix
+diff --git a/pkgs/tools/security/bmrsa/11.nix b/pkgs/tools/security/bmrsa/11.nix
+diff --git a/pkgs/tools/security/gnupg/1compat.nix b/pkgs/tools/security/gnupg/1compat.nix
+diff --git a/pkgs/tools/security/pass/wofi-pass.nix b/pkgs/tools/security/pass/wofi-pass.nix
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df0f698f19aa..e3b74b16a068 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3109,8 +3109,6 @@ with pkgs;
-   };
-   fasm-bin = callPackage ../development/compilers/fasm/bin.nix { };
- 
--  fbc = callPackage ../development/compilers/fbc { };
--
-   filecheck = with python3Packages; toPythonApplication filecheck;
- 
-   flutterPackages-bin = recurseIntoAttrs (callPackage ../development/compilers/flutter { });
-@@ -4024,8 +4022,6 @@ with pkgs;
-     coursier = coursier.override { jre = jdk8; };
-   };
- 
--  smlnj = callPackage ../development/compilers/smlnj { };
--
-   squeak = callPackage ../development/compilers/squeak {
-     stdenv = clangStdenv;
-   };
-@@ -6432,8 +6428,6 @@ with pkgs;
-     useQt6 = true;
-   };
- 
--  qgnomeplatform = callPackage ../development/libraries/qgnomeplatform { };
--
-   qgnomeplatform-qt6 = qgnomeplatform.override {
-     useQt6 = true;
-   };
-@@ -7575,9 +7569,6 @@ with pkgs;
- 
-   dmraid = callPackage ../os-specific/linux/dmraid { lvm2 = lvm2_dmeventd; };
- 
--  # unstable until the first 1.x release
--  fwts = callPackage ../os-specific/linux/fwts { };
--
-   libuuid = if stdenv.hostPlatform.isLinux then util-linuxMinimal else null;
- 
-   error-inject = recurseIntoAttrs (callPackages ../os-specific/linux/error-inject { });
-@@ -9763,10 +9754,6 @@ with pkgs;
- 
-   teeworlds-server = teeworlds.override { buildClient = false; };
- 
--  ultrastar-creator = callPackage ../tools/misc/ultrastar-creator { };
--
--  ultrastar-manager = callPackage ../tools/misc/ultrastar-manager { };
--
-   ut2004Packages = recurseIntoAttrs (callPackage ../by-name/ut/ut2004/packages.nix { });
- 
-   # To ensure vdrift's code is built on hydra
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b0d011a5c31fd717807109ce8b1acb9138158135.patch
