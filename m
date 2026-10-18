@@ -1,15 +1,27 @@
-From: "prateekrajgautam" <prateekrajgautam@users.noreply.github.com>
+From: "vimlinuz" <vimlinuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into addwordcraft
-Date: Sun, 18 Oct 2026 15:42:09 +0000
-Message-ID: <575643.patch.efd9b2eee8c0@nixpkgs.nixlore.dev>
-In-Reply-To: <575643@nixpkgs.nixlore.dev>
-References: <575643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdwatch: 0.2.8 -> 0.2.9
+Date: Sun, 18 Oct 2026 15:44:20 +0000
+Message-ID: <575641.c6251846017@nixpkgs.nixlore.dev>
+In-Reply-To: <575641@nixpkgs.nixlore.dev>
+References: <575641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575643/commits/efd9b2eee8c0c634ab0dd9e11ecf8c36b4fc7985
-X-GitHub-Login: prateekrajgautam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575641#issuecomment-6251846017
+X-GitHub-Login: vimlinuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit efd9b2eee8c0c634ab0dd9e11ecf8c36b4fc7985 is a merge and has no patch of its own.]
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575641`
+Commit: `ff3596c75413e4814274beaa76e1d71b0f390664`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mdwatch
