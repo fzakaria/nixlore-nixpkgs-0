@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] sub-store-frontend: 2.34.0 -> 2.34.1
-Date: Sun, 18 Oct 2026 03:43:32 +0000
-Message-ID: <575469.c6245307332@nixpkgs.nixlore.dev>
-In-Reply-To: <575469@nixpkgs.nixlore.dev>
-References: <575469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] sub-store: 2.42.3 -> 2.42.5
+Date: Sun, 18 Oct 2026 03:43:34 +0000
+Message-ID: <575470.c6245307476@nixpkgs.nixlore.dev>
+In-Reply-To: <575470@nixpkgs.nixlore.dev>
+References: <575470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575469#issuecomment-6245307332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575470#issuecomment-6245307476
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
