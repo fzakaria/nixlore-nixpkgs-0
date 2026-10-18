@@ -1,58 +1,30 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] SDL_image: add pkg-config tester
-Date: Sun, 18 Oct 2026 09:30:06 +0000
-Message-ID: <575541.patch.f5daa8577fcc@nixpkgs.nixlore.dev>
-In-Reply-To: <575541@nixpkgs.nixlore.dev>
-References: <575541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paratest: 7.26.0 -> 7.27.2
+Date: Sun, 18 Oct 2026 09:33:20 +0000
+Message-ID: <575536.c6248286726@nixpkgs.nixlore.dev>
+In-Reply-To: <575536@nixpkgs.nixlore.dev>
+References: <575536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575541/commits/f5daa8577fcccc854ac97b366cec4bb08c2a8b4c
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575536#issuecomment-6248286726
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/SDL_image/package.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+@patka-123 wants to merge this PR.
 
-diff --git a/pkgs/by-name/sd/SDL_image/package.nix b/pkgs/by-name/sd/SDL_image/package.nix
-index 36726a8c59d8..54bf9a35e6d0 100644
---- a/pkgs/by-name/sd/SDL_image/package.nix
-+++ b/pkgs/by-name/sd/SDL_image/package.nix
-@@ -11,6 +11,7 @@
-   pkg-config,
-   stdenv,
-   unstableGitUpdater,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -56,10 +57,15 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
--  passthru.updateScript = unstableGitUpdater {
--    tagFormat = "release-1.*";
--    tagPrefix = "release-";
--    branch = "SDL-1.2";
-+  passthru = {
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+    updateScript = unstableGitUpdater {
-+      tagFormat = "release-1.*";
-+      tagPrefix = "release-";
-+      branch = "SDL-1.2";
-+    };
-   };
- 
-   meta = {
-@@ -68,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.zlib;
-     teams = [ lib.teams.sdl ];
-     inherit (SDL.meta) platforms;
-+    pkgConfigModules = [ "SDL_image" ];
-     identifiers.cpeParts =
-       let
-         # version shenanigans to strip -unstable suffix which is not supported by CPE
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
