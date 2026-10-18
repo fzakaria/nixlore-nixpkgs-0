@@ -1,27 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kime: 3.1.1 -> 3.2.0
-Date: Sun, 18 Oct 2026 13:21:55 +0000
-Message-ID: <566861.rc4307181875@nixpkgs.nixlore.dev>
-In-Reply-To: <566861.patch.a83d8ea2dfc0@nixpkgs.nixlore.dev>
-References: <566861@nixpkgs.nixlore.dev> <566861.patch.a83d8ea2dfc0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hddtemp: allow to use shell wildcards & eval when building a list of drives to monitor
+Date: Sun, 18 Oct 2026 19:43:43 +0000
+Message-ID: <566889.c6254312765@nixpkgs.nixlore.dev>
+In-Reply-To: <566889@nixpkgs.nixlore.dev>
+References: <566889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566861#discussion_r4307181875
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566889#issuecomment-6254312765
+X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kime/package.nix b/pkgs/by-name/ki/kime/package.nix
-> @@ -49,15 +50,19 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-FP7uHsLVozB6kpwCuNFrYY2j6RQUL6n41hfvlFN5/qI=";
->    };
->  
-> +  patches = [
-> +    # Qt5 input context discovery fix from upstream #785, merged after the 3.2.0 release.
-> +    (fetchpatch {
-> +      url = "https://github.com/Riey/kime/commit/bf443176f2eb49899daf819618c0be322cba3d55.patch";
+> Please can you update the option example for `services.hddfancontrol.settings.<name>.disks` to use `$()` instead of backticks `` `` `` around the find example. (othewise a different hddtemp shellcheck is hit)
+>
+> otherwise lgtm - have tested a local nixosConfiguration
 
-https://github.com/user-attachments/assets/cacfe627-fba9-49ba-a3da-cba59ec9c961
-
-it may go 404, please use a merged commit or vendor a patch
+I'm not going to touch unrelated package in this PR (and unless I'm missing something - I have updated all tests/examples to use `$(...)` syntax here).
+I'll create separate PR for hddfancontrol later this week.
