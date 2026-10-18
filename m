@@ -1,31 +1,27 @@
-From: "Falco Peijnenburg" <fpeijnenburg@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi-ffmpeg-codecs: remove FPtje as maintainer
-Date: Sun, 18 Oct 2026 10:34:35 +0000
-Message-ID: <575559.patch.089f6ee89bc7@nixpkgs.nixlore.dev>
-In-Reply-To: <575559@nixpkgs.nixlore.dev>
-References: <575559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syswatch: 0.14.3 -> 0.14.4
+Date: Sun, 18 Oct 2026 10:36:16 +0000
+Message-ID: <575557.c6248824763@nixpkgs.nixlore.dev>
+In-Reply-To: <575557@nixpkgs.nixlore.dev>
+References: <575557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575559/commits/089f6ee89bc7741b55622745e98303164fff05cf
-X-GitHub-Login: FPtje
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575557#issuecomment-6248824763
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I no longer use NixOS, so I am no longer able to maintain this package.
----
- pkgs/by-name/vi/vivaldi-ffmpeg-codecs/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/vivaldi-ffmpeg-codecs/package.nix b/pkgs/by-name/vi/vivaldi-ffmpeg-codecs/package.nix
-index 40d3028ac533..273ca478976f 100644
---- a/pkgs/by-name/vi/vivaldi-ffmpeg-codecs/package.nix
-+++ b/pkgs/by-name/vi/vivaldi-ffmpeg-codecs/package.nix
-@@ -52,7 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       betaboon
-       cawilliamson
--      fptje
-       brw
-     ];
-     platforms = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575557`
+Commit: `8ebe57122c2b983e51d19d9955b2b638b0ebcd5e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- syswatch
