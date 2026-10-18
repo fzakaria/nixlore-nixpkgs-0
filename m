@@ -1,17 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana: Reduce output size
-Date: Sun, 18 Oct 2026 18:10:39 +0000
-Message-ID: <573934.r5564217312@nixpkgs.nixlore.dev>
-In-Reply-To: <573934@nixpkgs.nixlore.dev>
-References: <573934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xhosts: restrict to linux platform
+Date: Sun, 18 Oct 2026 18:12:55 +0000
+Message-ID: <573875.r5564224936@nixpkgs.nixlore.dev>
+In-Reply-To: <573875@nixpkgs.nixlore.dev>
+References: <573875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573934#pullrequestreview-5564217312
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573875#pullrequestreview-5564224936
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+LGTM
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
