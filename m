@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pokemmo-installer: drop, pokemmo: init at 32920
-Date: Sat, 17 Oct 2026 21:24:34 +0000
-Message-ID: <554418.merged.1792272274@nixpkgs.nixlore.dev>
-In-Reply-To: <554418@nixpkgs.nixlore.dev>
-References: <554418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podofo: 1.1.1 -> 1.1.2
+Date: Sun, 18 Oct 2026 16:32:33 +0000
+Message-ID: <554309.c6252337649@nixpkgs.nixlore.dev>
+In-Reply-To: <554309@nixpkgs.nixlore.dev>
+References: <554309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554418
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554309#issuecomment-6252337649
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f868fa6f372dc0be9299fd9d14b674abbe1c5f48.
+https://github.com/podofo/podofo/security/advisories/GHSA-7vfg-cp83-9rxr
