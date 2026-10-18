@@ -1,15 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.castor: 1.5.0 -> 1.8.1
-Date: Thu, 15 Oct 2026 15:28:39 +0000
-Message-ID: <538467.closed.1792078119@nixpkgs.nixlore.dev>
-In-Reply-To: <538467@nixpkgs.nixlore.dev>
-References: <538467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] millennium: init at 3.6.2
+Date: Sun, 18 Oct 2026 17:24:09 +0000
+Message-ID: <538226.c6252870831@nixpkgs.nixlore.dev>
+In-Reply-To: <538226@nixpkgs.nixlore.dev>
+References: <538226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538467
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538226#issuecomment-6252870831
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey @NixOS/gaming this has been open for a while, can we try and get it merged?
