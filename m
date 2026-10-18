@@ -1,61 +1,47 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg-server: 21.1.24 -> 21.1.25
-Date: Sun, 18 Oct 2026 08:25:56 +0000
-Message-ID: <575526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg-server: 21.1.24 -> 21.1.25
+Date: Sun, 18 Oct 2026 08:25:57 +0000
+Message-ID: <575526.patch.02e6d0b19c1c@nixpkgs.nixlore.dev>
+In-Reply-To: <575526@nixpkgs.nixlore.dev>
+References: <575526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575526/commits/02e6d0b19c1ccc3bca30fe9f940701bbce04bd61
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security update. xorg-server 21.1.25 fixes 11 CVEs: CVE-2026-88812, CVE-2026-93515 to CVE-2026-93524.
+Fixes CVE-2026-88812, CVE-2026-93515, CVE-2026-93516, CVE-2026-93517,
+CVE-2026-93518, CVE-2026-93519, CVE-2026-93520, CVE-2026-93521,
+CVE-2026-93522, CVE-2026-93523 and CVE-2026-93524.
 
-Announcement: https://lists.x.org/archives/xorg-announce/2026-October/003748.html
+https://lists.x.org/archives/xorg-announce/2026-October/003748.html
 
-`xvfb` inherits `version` and `src`, so this is 12933 rebuilds on x86_64-linux (nixpkgs-review count). Target: staging.
-
-## Tests (x86_64-linux, on master base)
-
-- Built `xorg-server`, `xorg-server.dev`, `xvfb`, `xorg-server.tests` (pkg-config check), `xvfb-run`, `xf86-input-libinput`, `xf86-input-evdev`.
-- `Xorg -version` prints 1.21.1.25.
-- Started the new `Xvfb` and ran `xdpyinfo` (vendor release 12101025), `xrandr`, `xinput list`, `setxkbmap us` + `-query`, `xprop -root`, `xterm`, `xdotool search`: all OK.
-- Not done: full nixpkgs-review (too many rebuilds for my machine), NixOS VM tests (no KVM), aarch64 and darwin.
-
-AI disclosure: this change and this description were prepared with Claude Code (Claude Opus 5.5). I reviewed the diff and the build results before I opened this PR.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://github.com/NixOS/nixpkgs/tree/master/nixos/tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/tree/master/nixos/tests
-[lib/tests]: https://github.com/NixOS/nixpkgs/tree/master/lib/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/test
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575526
-base-commit: 4dbba7dcf81e3974a6a1ed427d89ca0a8f97bd07
+ pkgs/by-name/xo/xorg-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
+index 3cfd2b124c1a..a61c14379693 100644
+--- a/pkgs/by-name/xo/xorg-server/package.nix
++++ b/pkgs/by-name/xo/xorg-server/package.nix
+@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # `xvfb` inherits `version` and `src` from here, leading to many rebuilds. If
+   # necessary, these can be moved out of lockstep in order to merge updates
+   # quickly.
+-  version = "21.1.24";
++  version = "21.1.25";
+ 
+   outputs = [
+     "out"
+@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Gk6zbKZcw7G5NlZtZ3qXhuE8Ec1YBulRrFXz9c45hK8=";
++    hash = "sha256-atTjx7WaMJsyyS5cFc4SZxEPnhPxrHjaYjYaYo2hoOs=";
+   };
+ 
+   patches = lib.optionals stdenv.hostPlatform.isDarwin [
