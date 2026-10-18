@@ -1,45 +1,34 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] psqlodbc: 18.00.0004 -> 18.00.0005
-Date: Sun, 18 Oct 2026 05:21:15 +0000
-Message-ID: <575490.patch.e8ce72a5cd33@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] nodejs_24: 24.21.0 -> 24.22.0
+Date: Sun, 18 Oct 2026 05:21:16 +0000
+Message-ID: <575490.patch.f1860799bfe8@nixpkgs.nixlore.dev>
 In-Reply-To: <575490@nixpkgs.nixlore.dev>
 References: <575490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490/commits/e8ce72a5cd33b9e797aa732e7e35f417e70d5d0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490/commits/f1860799bfe8a93843ed83ef0585774a055cba64
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://github.com/postgresql-interfaces/psqlodbc/releases/tag/REL-18_00_0005
-
-Security: CVE-2026-109448
-Fixes #573674
-
-(cherry picked from commit 6c1ae520d9dcf7eff5cc762f044d863ded0e0d61)
+(cherry picked from commit 89782e63c4ec2a1d510097ed9af86d72abbf110e)
 ---
- pkgs/by-name/ps/psqlodbc/package.nix | 4 ++--
+ pkgs/development/web/nodejs/v24.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ps/psqlodbc/package.nix b/pkgs/by-name/ps/psqlodbc/package.nix
-index c19f767b8bc8..0321375dfd98 100644
---- a/pkgs/by-name/ps/psqlodbc/package.nix
-+++ b/pkgs/by-name/ps/psqlodbc/package.nix
-@@ -18,13 +18,13 @@ assert lib.xor withLibiodbc withUnixODBC;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "psqlodbc";
--  version = "18.00.0004";
-+  version = "18.00.0005";
- 
-   src = fetchFromGitHub {
-     owner = "postgresql-interfaces";
-     repo = "psqlodbc";
-     tag = "REL-${lib.replaceString "." "_" finalAttrs.version}";
--    hash = "sha256-niK1LHMmywo3Wu97v+D72eP2eAQaIPldIar1hZUlyRs=";
-+    hash = "sha256-eTTSMmV4HdhfvcswWhzXP5ZqsUD/TPpdYwjhAxtQsrs=";
-   };
- 
-   buildInputs = [
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index fe1b8e5c0c79..739abced27fa 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -29,8 +29,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "24.21.0";
+-  sha256 = "a6f54defb6fd7c84f41dba13d61e78e9b4e0961712cf61f29715c05f5ced94fc";
++  version = "24.22.0";
++  sha256 = "41f97cff2c666f1f8293dc5f85c65e8dd605c16b43fd9febd49ede32ee1e0329";
+   patches =
+     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
+       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
