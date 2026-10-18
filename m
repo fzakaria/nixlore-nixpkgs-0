@@ -1,13 +1,13 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] okular: add mobile version
-Date: Sun, 18 Oct 2026 11:33:01 +0000
-Message-ID: <575303.rc4306853037@nixpkgs.nixlore.dev>
+Date: Sun, 18 Oct 2026 11:34:13 +0000
+Message-ID: <575303.rc4306857042@nixpkgs.nixlore.dev>
 In-Reply-To: <575303.rc4306655446@nixpkgs.nixlore.dev>
 References: <575303@nixpkgs.nixlore.dev> <575303.rc4306655446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575303#discussion_r4306853037
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575303#discussion_r4306857042
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Needed at runtime by the mobile UI
 > +    kirigami-addons
 
-Likely yes, it contains `locale` there which is probably needed for kirigami translations. Anyway, it's what current wrap hook does.
+Maybe it's just not worth it tbh.
