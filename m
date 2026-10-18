@@ -1,15 +1,17 @@
-From: "youvegotmoxie" <youvegotmoxie@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Atuin: Cargo tests failing
-Date: Sun, 18 Oct 2026 22:01:26 +0000
-Message-ID: <575388.c6255681715@nixpkgs.nixlore.dev>
-In-Reply-To: <575388@nixpkgs.nixlore.dev>
-References: <575388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlBuildExtension: remove references in bitcode files
+Date: Sun, 18 Oct 2026 22:07:46 +0000
+Message-ID: <575268.r5565275531@nixpkgs.nixlore.dev>
+In-Reply-To: <575268@nixpkgs.nixlore.dev>
+References: <575268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575388#issuecomment-6255681715
-X-GitHub-Login: youvegotmoxie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575268#pullrequestreview-5565275531
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it was fixed I wouldn't have to open this issue.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
