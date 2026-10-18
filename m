@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ozturkkl" <ozturkkl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.streetsidesoftware.code-spell-checker: 4.9.3 -> 4.10.0
-Date: Sun, 18 Oct 2026 19:21:23 +0000
-Message-ID: <575718.patch.19a009e94c7e@nixpkgs.nixlore.dev>
-In-Reply-To: <575718@nixpkgs.nixlore.dev>
-References: <575718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] framework-control: ignore GitHub pre-releases in updateScript
+Date: Sun, 18 Oct 2026 19:21:41 +0000
+Message-ID: <575719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575718/commits/19a009e94c7e60001c1342956c520753c3591e0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575719
+X-GitHub-Login: ozturkkl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream marks pre-releases only via the GitHub "pre-release" flag, with plain version tags (e.g. `0.5.6`). nix-update reads the releases ATOM feed by default, which does not carry that flag, so r-ryantm keeps proposing pre-releases (#575687). `--use-github-releases` makes nix-update use the releases API, which honors the flag.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 82efe9b84ff6..41c156aac0f0 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4538,8 +4538,8 @@ let
-         mktplcRef = {
-           publisher = "streetsidesoftware";
-           name = "code-spell-checker";
--          version = "4.9.3";
--          hash = "sha256-8MfXeGFCeKhxa3Z/YISz60N6ZmGHRJde3X/y4I6Totw=";
-+          version = "4.10.0";
-+          hash = "sha256-C1h6OMTHiIenghWPcnu9rd+rLerjzg2A77q0DVZHVjg=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/streetsidesoftware.code-spell-checker/changelog";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+- [x] Formatted with nixfmt
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575719
+base-commit: fa60a5b07193de65811d4f041b5c7c8ea9593afc
