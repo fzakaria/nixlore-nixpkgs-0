@@ -1,31 +1,20 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mongodb-7_0: 7.0.43 -> 7.0.45
-Date: Sun, 18 Oct 2026 00:00:34 +0000
-Message-ID: <575422.c6243456575@nixpkgs.nixlore.dev>
-In-Reply-To: <575422@nixpkgs.nixlore.dev>
-References: <575422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: add syclSupport; llama-cpp-sycl: init at 0.6.0
+Date: Sun, 18 Oct 2026 00:01:26 +0000
+Message-ID: <575183.c6243464651@nixpkgs.nixlore.dev>
+In-Reply-To: <575183@nixpkgs.nixlore.dev>
+References: <575183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575422#issuecomment-6243456575
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575183#issuecomment-6243464651
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The latest version is nice. I think there are two items that we need to cover:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- you probably want to mark one or all of commits with Assisted-by: tag, as per project guidelines
+- we should make sure that this change doesn't break builds (I will start nixpkgs-review now)
 
-Command: `nixpkgs-review pr 575422 --additional-package nixosTests.mongodb`
-Commit: `60e06bfc9252e6154ceaa8af2f41b19d7c861a71`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- nixosTests.mongodb
-
-  ✅ 1 package built:
-
-- mongodb (mongodb-7_0)
+Otherwise, I don't have objections. Unless someone else has anything to add.
