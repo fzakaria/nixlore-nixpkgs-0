@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "i-love-lean" <i-love-lean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Periodic merge failure reporting
-Date: Sun, 18 Oct 2026 00:25:47 +0000
-Message-ID: <562905.c6243702904@nixpkgs.nixlore.dev>
-In-Reply-To: <562905@nixpkgs.nixlore.dev>
-References: <562905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocqPackages.vsrocq-language-server: 2.4.3 -> 2.5.0
+Date: Sun, 18 Oct 2026 06:40:00 +0000
+Message-ID: <562999.closed.1792305600@nixpkgs.nixlore.dev>
+In-Reply-To: <562999@nixpkgs.nixlore.dev>
+References: <562999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6243702904
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562999
+X-GitHub-Login: i-love-lean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/39082651855).
+Closed without merging.
