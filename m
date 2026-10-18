@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboxPlugins.netbox-bgp: 0.20.1 -> 0.20.2
-Date: Sun, 18 Oct 2026 17:07:02 +0000
-Message-ID: <575601.c6252692304@nixpkgs.nixlore.dev>
-In-Reply-To: <575601@nixpkgs.nixlore.dev>
-References: <575601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-peering-manager: 0.3.1 -> 0.4.0
+Date: Sun, 18 Oct 2026 17:07:03 +0000
+Message-ID: <575622.c6252692496@nixpkgs.nixlore.dev>
+In-Reply-To: <575622@nixpkgs.nixlore.dev>
+References: <575622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575601#issuecomment-6252692304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575622#issuecomment-6252692496
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
