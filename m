@@ -1,49 +1,39 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mmh3: 5.2.1 -> 5.3.1
-Date: Sun, 18 Oct 2026 23:28:43 +0000
-Message-ID: <575790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mmh3: 5.2.1 -> 5.3.1
+Date: Sun, 18 Oct 2026 23:28:44 +0000
+Message-ID: <575790.patch.b472a6bf7674@nixpkgs.nixlore.dev>
+In-Reply-To: <575790@nixpkgs.nixlore.dev>
+References: <575790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575790/commits/b472a6bf767472b57182d602e1a56e976db2d6b3
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hajimes/mmh3/compare/v5.2.1...v5.3.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575790
-base-commit: 44996b093797fa764400fb618fb076c841d6842a
+ pkgs/development/python-modules/mmh3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mmh3/default.nix b/pkgs/development/python-modules/mmh3/default.nix
+index 2356305a9fb5..5c5a222d1a26 100644
+--- a/pkgs/development/python-modules/mmh3/default.nix
++++ b/pkgs/development/python-modules/mmh3/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mmh3";
+-  version = "5.2.1";
++  version = "5.3.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "hajimes";
+     repo = "mmh3";
+     tag = "v${version}";
+-    hash = "sha256-5a9r2nEuMeVPAEPy7NkG/RNeSsKtKSy2IjEbhBWTaDc=";
++    hash = "sha256-LAxaG0DiWAeymKX8Evl6or6zwO6jJk4D9SSO7wa47Ko=";
+   };
+ 
+   build-system = [ setuptools ];
