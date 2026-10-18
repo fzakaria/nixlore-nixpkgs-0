@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vecstore: init at 0.1.0-unstable-2026-09-01
-Date: Sun, 16 Aug 2026 08:08:33 +0000
-Message-ID: <454087.r4945749432@nixpkgs.nixlore.dev>
-In-Reply-To: <454087@nixpkgs.nixlore.dev>
-References: <454087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrate-limiter: tests cleanup
+Date: Sun, 18 Oct 2026 22:20:15 +0000
+Message-ID: <454074.merged.1792362015@nixpkgs.nixlore.dev>
+In-Reply-To: <454074@nixpkgs.nixlore.dev>
+References: <454074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454087#pullrequestreview-4945749432
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454074
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 16a8c0d8605c0def5794dcec2021d5f364485860.
