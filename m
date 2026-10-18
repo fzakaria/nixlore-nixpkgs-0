@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsodium: 1.0.22-unstable-2026-09-28 -> 1.0.22-unstable-2026-10-15
-Date: Sun, 18 Oct 2026 01:41:33 +0000
-Message-ID: <575410.c6244349044@nixpkgs.nixlore.dev>
-In-Reply-To: <575410@nixpkgs.nixlore.dev>
-References: <575410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.25.3 -> 1.26.0
+Date: Sun, 18 Oct 2026 01:47:19 +0000
+Message-ID: <575400.c6244400815@nixpkgs.nixlore.dev>
+In-Reply-To: <575400@nixpkgs.nixlore.dev>
+References: <575400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575410#issuecomment-6244349044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575400#issuecomment-6244400815
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,41 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 575410 --checkout commit --package python3Packages.pynacl --package libsodium --package libsodium.passthru.tests`
-Commit: `e588ba05454913786f9ea8cc9eb5fc463a900715`
+Command: `nixpkgs-review pr 575400 --tests`
+Commit: `825d1da0a06e5d6e8aba55281313ad8d710d5384`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 test built:
+  ✅ 1 package built:
 
-- libsodium.passthru.tests.pkg-config
-
-  ✅ 2 packages built:
-
-- libsodium
-- python3Packages.pynacl
+- cargo-binstall
 
 ---
 ### `aarch64-linux`
 
-  ✅ 1 test built:
+  ✅ 1 package built:
 
-- libsodium.passthru.tests.pkg-config
-
-  ✅ 2 packages built:
-
-- libsodium
-- python3Packages.pynacl
+- cargo-binstall
 
 ---
 ### `aarch64-darwin`
 
-  ✅ 1 test built:
+  ✅ 1 package built:
 
-- libsodium.passthru.tests.pkg-config
-
-  ✅ 2 packages built:
-
-- libsodium
-- python3Packages.pynacl
+- cargo-binstall
