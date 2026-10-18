@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jactionlint: init at 2.3.0
-Date: Sun, 18 Oct 2026 15:21:59 +0000
-Message-ID: <572363.c6251619480@nixpkgs.nixlore.dev>
-In-Reply-To: <572363@nixpkgs.nixlore.dev>
-References: <572363@nixpkgs.nixlore.dev>
+Subject: Re: texlive: cannot combine override and withPackages
+Date: Sun, 18 Oct 2026 15:36:46 +0000
+Message-ID: <572268.c6251769052@nixpkgs.nixlore.dev>
+In-Reply-To: <572268@nixpkgs.nixlore.dev>
+References: <572268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572363#issuecomment-6251619480
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572268#issuecomment-6251769052
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> This is super unintuitive. If this pattern is supposed to be supported, can we make the first one work, and if not, can we make it fail more loudly?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7785
+I'll look into this next week. Ideally, we want to support as many override mechanisms as possible, which includes overlaying packages in `texlive.pkgs`. It may be not possible to support all mechanisms simultaneously.
+
+After we remove the code for `texlive.combine`, we should be able to refactor texlive into something without nested attribute sets, say e.g. with `overrideScope` for replacing packages, so there will be better ways in the future.
