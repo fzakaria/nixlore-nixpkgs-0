@@ -1,15 +1,17 @@
-From: "ozturkkl" <ozturkkl@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-control: 0.5.4 -> 0.5.5
-Date: Sun, 18 Oct 2026 00:01:10 +0000
-Message-ID: <571494.closed.1792281670@nixpkgs.nixlore.dev>
-In-Reply-To: <571494@nixpkgs.nixlore.dev>
-References: <571494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vdirsyncer: 0.20.0 -> 0.21.0
+Date: Sun, 18 Oct 2026 11:10:17 +0000
+Message-ID: <571238.r5562675114@nixpkgs.nixlore.dev>
+In-Reply-To: <571238@nixpkgs.nixlore.dev>
+References: <571238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571494
-X-GitHub-Login: ozturkkl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571238#pullrequestreview-5562675114
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
