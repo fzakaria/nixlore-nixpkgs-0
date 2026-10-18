@@ -1,28 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] corefonts: refactor
-Date: Sun, 18 Oct 2026 13:13:33 +0000
-Message-ID: <534354.c6250341081@nixpkgs.nixlore.dev>
+Date: Sun, 18 Oct 2026 13:22:04 +0000
+Message-ID: <534354.merged.1792329724@nixpkgs.nixlore.dev>
 In-Reply-To: <534354@nixpkgs.nixlore.dev>
 References: <534354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534354#issuecomment-6250341081
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534354
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534354`
-Commit: `a797b22169c0d41d65c4eb8baa45789c2cef7b69`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- corefonts
-- unityhub
+Merged into master as 5acf5db9938939b985f619c710dbc8068d77616d.
