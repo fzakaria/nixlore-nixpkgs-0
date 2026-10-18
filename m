@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-explorer: 0-unstable-2026-10-05 -> 0-unstable-2026-10-16
+Subject: [PATCH 01/11] python313Packages.google-auth-oauthlib: 1.4.0 -> 1.5.0
 Date: Sun, 18 Oct 2026 23:12:23 +0000
-Message-ID: <575782.patch.ade7c8e2d32b@nixpkgs.nixlore.dev>
-In-Reply-To: <575782@nixpkgs.nixlore.dev>
-References: <575782@nixpkgs.nixlore.dev>
+Message-ID: <575783.patch.7db45b1a15f9@nixpkgs.nixlore.dev>
+In-Reply-To: <575783@nixpkgs.nixlore.dev>
+References: <575783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575782/commits/ade7c8e2d32b4a9adf91d2bdc7b20b96bee3d446
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575783/commits/7db45b1a15f96aa42d5b563d6cf18e7ad2a9d8f3
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/radicle-explorer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/google-auth-oauthlib/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
-index 68ab2a68eb8f..be89b83023a9 100644
---- a/pkgs/by-name/ra/radicle-explorer/package.nix
-+++ b/pkgs/by-name/ra/radicle-explorer/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/google-auth-oauthlib/default.nix b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
+index 8521f0e8edae..920bf6ce9786 100644
+--- a/pkgs/development/python-modules/google-auth-oauthlib/default.nix
++++ b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
+@@ -13,14 +13,14 @@
  
- buildNpmPackage (finalAttrs: {
-   pname = "radicle-explorer";
--  version = "0-unstable-2026-10-05";
-+  version = "0-unstable-2026-10-16";
+ buildPythonPackage (finalAttrs: {
+   pname = "google-auth-oauthlib";
+-  version = "1.4.0";
++  version = "1.5.0";
+   pyproject = true;
  
-   src = fetchFromRadicle {
-     seed = "seed.radicle.dev";
-     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
--    rev = "244c5711df12d21d70eadde4b5a4d425306d7971";
--    hash = "sha256-rE8XJrJogtKJkiP+9WMFJLMkXC8MJCVPUYQzs01BjiQ=";
-+    rev = "002f109b0adb5a1dca4528336e348c5f3d571771";
-+    hash = "sha256-dW3GKRKRp6U2tyGz72XDIUTEqaSZF1FUeUgPRzQj7dA=";
+   src = fetchFromGitHub {
+     owner = "googleapis";
+     repo = "google-cloud-python";
+     tag = "google-auth-oauthlib-v${finalAttrs.version}";
+-    hash = "sha256-KJviH4dofYSvZu9S7VMBSnGjH66xMUEvhcmZN7GJ4Iw=";
++    hash = "sha256-7o12zeYleF5rcowejoeKvMJDBiXl/t2vZIqYpQb6Z8k=";
    };
  
-   npmDepsHash = "sha256-juF44uY1zLwajEprmMWCSyGlOTet76AcXhA+O9Em4Lg=";
+   sourceRoot = "${finalAttrs.src.name}/packages/google-auth-oauthlib";
