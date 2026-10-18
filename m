@@ -1,57 +1,91 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pillow: 12.3.0 -> 13.0.0
-Date: Sun, 18 Oct 2026 18:05:59 +0000
-Message-ID: <575689.patch.084270a6626c@nixpkgs.nixlore.dev>
-In-Reply-To: <575689@nixpkgs.nixlore.dev>
-References: <575689@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild-ng: --store-path ./result loses ./ prefix and fails with "selector 'result' matches no derivations"
+Date: Sun, 18 Oct 2026 18:06:04 +0000
+Message-ID: <575690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575689/commits/084270a6626c073552c98b0ac31660ada9bf3302
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575690
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pillow.readthedocs.io/en/stable/releasenotes/13.0.0.html
+### Nixpkgs version
 
-Fixes:
-CVE-2026-96639, CVE-2026-96644, CVE-2026-96637, CVE-2026-96643,
-CVE-2026-96778, CVE-2026-96640, CVE-2026-96636, CVE-2026-96642,
-CVE-2026-96638
+- Unstable (26.11)
 
-GHSA-5x8w-8jj5-q52h, GHSA-8g5g-8vmr-9782, GHSA-462x-pgg6-55fp,
-GHSA-c6hw-5grf-ff96, GHSA-p4wg-p73j-c528, GHSA-pchr-8j38-3x4p,
-GHSA-332p-7hrc-92wf, GHSA-xcvg-w56q-r89m, GHSA-xvh5-g6gv-559v,
-GHSA-q45j-58j2-45rg, GHSA-78g4-xqwv-q3g8, GHSA-4rr5-89j8-mwwm,
-GHSA-f2g6-542v-9j58, GHSA-5xm2-6676-qcp9, GHSA-gg2r-wvfm-q9rx,
-GHSA-wqgw-9xfh-qf2g, GHSA-jg86-v3jv-hrpm, GHSA-254f-3936-288h,
-GHSA-rfgq-q3w2-pmv2, GHSA-xgh8-jp6q-p5x8, GHSA-22hg-r758-rrw9,
-GHSA-74r2-7ff9-mjj2, GHSA-fc9g-5qg7-mf45, GHSA-27h8-gf7j-v5hc,
-GHSA-cp9v-662q-vvx9, GHSA-j4m9-6w36-pw47, GHSA-7mwm-ghpf-9vrm,
-GHSA-4558-3h8r-v8xp, GHSA-w889-685w-c8fh, GHSA-65qm-jvmh-6pqg,
-GHSA-vx6w-vv9f-6gvg, GHSA-58r4-6rv3-gfh8
+### Describe the bug
+
+The `--store-path` option of `nixos-rebuild-ng` is lovely but the python pathlib turns `./result` into `result` which it then tries to interpret as a 
+
+### Steps to reproduce
+
+```bash
+$ nixos-rebuild build
+$ nixos-rebuild --store-path ./result --sudo switch --no-reexec
+building the system configuration...
+[sudo] password for n8henrie:
+error: selector 'result' matches no derivations
+Command 'sudo nix-env -p /nix/var/nix/profiles/system --set result' returned non-zero exit status 1.
+```
+
+### Minimal reproducer
+
+```nix
+As per above
+```
+
+### Expected behaviour
+
+It would be nice to have `./result` be accepted (as opposed to minimal workaround `$(realpath ./result)`; it seems incorrect for it to be interpreted as a derivation.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+This was actually picked up by ChatGPT Astra prior to me running into it in the wild.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.55, NixOS, 26.11 (Zokor), 26.11.20261011.7fd4004`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `""`
+ - channels(n8henrie): `""`
+ - nixpkgs: `/nix/store/r5l65vg4gi4dnx54zkwagfb8jmlqniy5-source`
+
+### Notify maintainers
+
+
+
 ---
- pkgs/development/python-modules/pillow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index e19a87b695eb..10e829a49b6f 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -42,14 +42,14 @@
- 
- buildPythonPackage rec {
-   pname = "pillow";
--  version = "12.3.0";
-+  version = "13.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-pillow";
-     repo = "pillow";
-     tag = version;
--    hash = "sha256-kmUlgR+f75Y8DAKKPdEbchLLgg0m95oyVP53WTQni88=";
-+    hash = "sha256-7FHwvgfT40qiHmvcJFZN/FlOECE0YiqOLBEYCMugk+4=";
-   };
- 
-   build-system = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/575690
