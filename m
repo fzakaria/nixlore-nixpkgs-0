@@ -1,48 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-cli-mcp: 1.2.0 -> 1.3.0
-Date: Thu, 10 Dec 2026 06:33:13 +0000
-Message-ID: <600184.patch.f5feedef0a5a@nixpkgs.nixlore.dev>
-In-Reply-To: <600184@nixpkgs.nixlore.dev>
-References: <600184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/umbriel: fix path of buhdled effects was not linked in the enverionment
+Date: Sun, 18 Oct 2026 10:23:15 +0000
+Message-ID: <575556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600184/commits/f5feedef0a5a07597d924c6a3d70ae7b34663832
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575556
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thunderbird-cli-mcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Links `output/share/umbriel/effects` to the environment.
 
-diff --git a/pkgs/by-name/th/thunderbird-cli-mcp/package.nix b/pkgs/by-name/th/thunderbird-cli-mcp/package.nix
-index db0b16cbb34c..cd6386a90fe9 100644
---- a/pkgs/by-name/th/thunderbird-cli-mcp/package.nix
-+++ b/pkgs/by-name/th/thunderbird-cli-mcp/package.nix
-@@ -7,7 +7,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "thunderbird-cli-mcp";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,14 +15,14 @@ buildNpmPackage (finalAttrs: {
-     owner = "vitalio-sh";
-     repo = "thunderbird-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jglSjseZXA5c2yRdIWkvNZHbQukPtey/jdvhltLCJX0=";
-+    hash = "sha256-n3aanZmpP7gZwTzqnHHE2Xr8v2lhyS2BMZE7x3xp8nc=";
-   };
- 
-   forceEmptyCache = true;
-   dontNpmBuild = true;
- 
-   npmWorkspace = "mcp";
--  npmDepsHash = "sha256-XUm+rKsB757d9ptjwukncyrFvNT9PK1BNAQBVE6rIWE=";
-+  npmDepsHash = "sha256-UsDAcmRue0DBYGs3RmALe0UB0j9gs1poe9rbQkYbcSE=";
- 
-   # TODO: revisit this when https://github.com/NixOS/nixpkgs/pull/333759 has landed
-   postInstall = ''
+Claude Sonnet 5.5 was used for research.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575556
+base-commit: 3208a5441634cb78345a394211df5ae748059ef2
