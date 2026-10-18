@@ -1,15 +1,15 @@
-From: "katjakwast" <katjakwast@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomuks-web: 26.09 -> 26.10
-Date: Sun, 18 Oct 2026 11:39:25 +0000
-Message-ID: <575134.c6249468590@nixpkgs.nixlore.dev>
-In-Reply-To: <575134@nixpkgs.nixlore.dev>
-References: <575134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.testers.runCommand.bork: fix build
+Date: Sun, 18 Oct 2026 11:42:38 +0000
+Message-ID: <575357.merged.1792323758@nixpkgs.nixlore.dev>
+In-Reply-To: <575357@nixpkgs.nixlore.dev>
+References: <575357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575134#issuecomment-6249468590
-X-GitHub-Login: katjakwast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575357
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aww, right, i forgor, also touches `gomuks-desktop`...
+Merged into master as caeeb102d31c37a53f52b37dc77cf7e68aed925d.
