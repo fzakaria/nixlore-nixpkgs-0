@@ -1,91 +1,78 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] mint: fix compat with Crystal 1.21
-Date: Sun, 18 Oct 2026 02:19:09 +0000
-Message-ID: <575465.patch.f0672c53e047@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] crystalline: 0.18.0 -> 0.20.0
+Date: Sun, 18 Oct 2026 02:19:10 +0000
+Message-ID: <575465.patch.7ca84883e61e@nixpkgs.nixlore.dev>
 In-Reply-To: <575465@nixpkgs.nixlore.dev>
 References: <575465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575465/commits/f0672c53e0471adc69df3c6b7e784b90f005f111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575465/commits/7ca84883e61e5ccb679a639da8d068f5e65dc0aa
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/elbywan/crystalline/compare/v0.18.0...v0.20.0
 ---
- pkgs/by-name/mi/mint/package.nix |  9 +++++++++
- pkgs/by-name/mi/mint/shards.nix  | 20 ++++++++++----------
- 2 files changed, 19 insertions(+), 10 deletions(-)
+ .../language-servers/crystalline/default.nix     |  6 +++---
+ .../language-servers/crystalline/shards.nix      | 16 +++-------------
+ 2 files changed, 6 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mint/package.nix b/pkgs/by-name/mi/mint/package.nix
-index 7a67d556741d..fcf658e3b090 100644
---- a/pkgs/by-name/mi/mint/package.nix
-+++ b/pkgs/by-name/mi/mint/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   crystal,
-   libxml2,
-   openssl,
-@@ -19,6 +20,14 @@ crystal.buildCrystalPackage rec {
+diff --git a/pkgs/development/tools/language-servers/crystalline/default.nix b/pkgs/development/tools/language-servers/crystalline/default.nix
+index c9405e54e660..92d348d4479f 100644
+--- a/pkgs/development/tools/language-servers/crystalline/default.nix
++++ b/pkgs/development/tools/language-servers/crystalline/default.nix
+@@ -8,12 +8,12 @@
+ }:
  
-   format = "shards";
+ let
+-  version = "0.18.0";
++  version = "0.20.0";
+   src = fetchFromGitHub {
+     owner = "elbywan";
+     repo = "crystalline";
+     tag = "v${version}";
+-    hash = "sha256-Z5qVm1ovhMUccS9KSp8i7UowxxgEr9OvnJRYREaNmnM=";
++    hash = "sha256-YT7CPTPUf5OyidRwX5o9ywb/X0lR+ORR6emLAvjhkAY=";
+   };
+ in
+ crystal.buildCrystalPackage {
+@@ -31,7 +31,7 @@ crystal.buildCrystalPackage {
+   env.LLVM_CONFIG = lib.getExe' (lib.getDev llvmPackages.llvm) "llvm-config";
  
-+  patches = [
-+    # Update ameba for compat with Crystal 1.21; remove with next release.
-+    (fetchpatch {
-+      url = "https://github.com/mint-lang/mint/commit/f5c71b25db08811a0129dbf9b342f8ab42b6342a.patch?full_index=1";
-+      hash = "sha256-Llht8LL2QVHSJv4imbNXy/FWABAixczSVa6UNd4DLDI=";
-+    })
-+  ];
-+
-   # Update with
-   #   nix-shell -p crystal2nix --run crystal2nix
-   # with mint's shard.lock file in the current directory
-diff --git a/pkgs/by-name/mi/mint/shards.nix b/pkgs/by-name/mi/mint/shards.nix
-index 4fb68ebe0329..f93d75892088 100644
---- a/pkgs/by-name/mi/mint/shards.nix
-+++ b/pkgs/by-name/mi/mint/shards.nix
-@@ -1,30 +1,30 @@
+   preConfigure = ''
+-    substituteInPlace "./src/crystalline/main.cr" \
++    substituteInPlace "./src/crystalline/version.cr" \
+       --replace-fail '`shards version #{__DIR__}`' '"${version}"' \
+       --replace-fail 'system("git rev-parse --short HEAD || echo unknown").stringify' '"${src.rev}"'
+   '';
+diff --git a/pkgs/development/tools/language-servers/crystalline/shards.nix b/pkgs/development/tools/language-servers/crystalline/shards.nix
+index b0aec75192d6..b628ae9ea016 100644
+--- a/pkgs/development/tools/language-servers/crystalline/shards.nix
++++ b/pkgs/development/tools/language-servers/crystalline/shards.nix
+@@ -1,22 +1,12 @@
  {
--  admiral = {
-+  "admiral" = {
-     url = "https://github.com/jwaldrip/admiral.cr.git";
-     rev = "v1.12.1";
-     sha256 = "0x8v9i8ixs7xcwz35kdlqvz0pfm1cqzm6gvwdjfrps0drisk7f6i";
+-  "bisect" = {
+-    url = "https://github.com/spider-gazelle/bisect.git";
+-    rev = "v1.2.1";
+-    sha256 = "1ddz7fag1l65m6g0vw6xa96yv00rdwjj2z69k26rvyz37qk9ccqg";
+-  };
+   "lsp" = {
+     url = "https://github.com/elbywan/crystal-lsp.git";
+-    rev = "v0.1.2";
+-    sha256 = "0knw8xaq3ssyb34w77a390j79m4w6bks5hlwr8m8fci2gq9a0r6z";
+-  };
+-  "priority-queue" = {
+-    url = "https://github.com/spider-gazelle/priority-queue.git";
+-    rev = "v1.0.1";
+-    sha256 = "1rkppd8win4yalxcvsxikqcq6sw0npdqjajqbj57m78bzlxpyjv6";
++    rev = "v0.1.3";
++    sha256 = "03w45646n6glk8hw3mfy549b3bnpjzlmd6ycivqv7kqm7q3kafgf";
    };
--  ameba = {
-+  "ameba" = {
-     url = "https://github.com/crystal-ameba/ameba.git";
--    rev = "37fe65d0d86477ecd6cf0bab2d519f2235fea6b5";
--    sha256 = "135jlnxqgg5haxfp5wprw3s0hqhhay2k22vgy2fy6vilk8rlcy7w";
-+    rev = "v1.7.0";
-+    sha256 = "0blfyizcajyrgbfxhiwnvf1xmz3wfx6kpf9jf8x7daxihany4r9z";
+   "sentry" = {
+     url = "https://github.com/samueleaton/sentry.git";
+-    rev = "e448ce83486f99ef016c311e10ec0cac805cded3";
++    rev = "v0.5.0";
+     sha256 = "13yp7805xpd605jpfpb3srqb0psy25w7n6x9mpkcyvzhqmpnpfyq";
    };
--  ansi-escapes = {
-+  "ansi-escapes" = {
-     url = "https://github.com/gtramontina/ansi-escapes.cr.git";
-     rev = "v1.0.0";
-     sha256 = "106cy7bq0j438cfs0zqcxhj84msjj9dybxlcjr8qhs1fpm02s00b";
-   };
--  baked_file_system = {
-+  "baked_file_system" = {
-     url = "https://github.com/schovi/baked_file_system.git";
--    rev = "ea0b659f43d7ce00bde66e8a87eeb4d5a112621b";
--    sha256 = "0zxwmznmh8aazjhlf9j5nxqnij74hb2j4kad48p706bzv3m5bymg";
-+    rev = "v0.11.0";
-+    sha256 = "0l9jrbymjqj87050zrdwk1yncv008zyyidh3djj3ifxfj0554rx6";
-   };
--  dotenv = {
-+  "dotenv" = {
-     url = "https://github.com/gdotdesign/cr-dotenv.git";
-     rev = "v1.0.0";
-     sha256 = "00pdawysns1w1iqwh6j3shilpwh41ljz1chsqkacn6dj2yn21n0r";
-   };
--  markd = {
-+  "markd" = {
-     url = "https://github.com/icyleaf/markd.git";
-     rev = "v0.5.0";
-     sha256 = "1a677z57kwjq6lp4ws7br1ga8jgpgi8990glhd1r8756bdyd8mg0";
+ }
