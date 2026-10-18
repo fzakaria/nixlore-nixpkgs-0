@@ -1,47 +1,39 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] python3Packages.google-cloud-*: updates
-Date: Sun, 18 Oct 2026 23:12:22 +0000
-Message-ID: <575783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicle-explorer: 0-unstable-2026-10-05 -> 0-unstable-2026-10-16
+Date: Sun, 18 Oct 2026 23:12:23 +0000
+Message-ID: <575782.patch.ade7c8e2d32b@nixpkgs.nixlore.dev>
+In-Reply-To: <575782@nixpkgs.nixlore.dev>
+References: <575782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575783
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575782/commits/ade7c8e2d32b4a9adf91d2bdc7b20b96bee3d446
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575783
-base-commit: bd5aa500b75e4ee074f5ff826cb412d23216b40d
+ pkgs/by-name/ra/radicle-explorer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
+index 68ab2a68eb8f..be89b83023a9 100644
+--- a/pkgs/by-name/ra/radicle-explorer/package.nix
++++ b/pkgs/by-name/ra/radicle-explorer/package.nix
+@@ -10,13 +10,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "radicle-explorer";
+-  version = "0-unstable-2026-10-05";
++  version = "0-unstable-2026-10-16";
+ 
+   src = fetchFromRadicle {
+     seed = "seed.radicle.dev";
+     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
+-    rev = "244c5711df12d21d70eadde4b5a4d425306d7971";
+-    hash = "sha256-rE8XJrJogtKJkiP+9WMFJLMkXC8MJCVPUYQzs01BjiQ=";
++    rev = "002f109b0adb5a1dca4528336e348c5f3d571771";
++    hash = "sha256-dW3GKRKRp6U2tyGz72XDIUTEqaSZF1FUeUgPRzQj7dA=";
+   };
+ 
+   npmDepsHash = "sha256-juF44uY1zLwajEprmMWCSyGlOTet76AcXhA+O9Em4Lg=";
