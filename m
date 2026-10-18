@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zls_0_16: 0.16.0 -> 0.16.1
-Date: Sun, 18 Oct 2026 20:27:00 +0000
-Message-ID: <575740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zls_0_16: 0.16.0 -> 0.16.1
+Date: Sun, 18 Oct 2026 20:27:01 +0000
+Message-ID: <575740.patch.ea832b0e2ca6@nixpkgs.nixlore.dev>
+In-Reply-To: <575740@nixpkgs.nixlore.dev>
+References: <575740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575740/commits/ea832b0e2ca6ea17cd5f5e0340862ce214dace8b
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/zigtools/zls/releases/tag/0.16.1
 Diff: https://github.com/zigtools/zls/compare/0.16.0...0.16.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575740
-base-commit: a7508ecd0dcc8e6dc83a8e5b196e7efd99d432fb
+ pkgs/development/tools/zls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/zls/default.nix b/pkgs/development/tools/zls/default.nix
+index c11969c66225..17ef99ff0ea5 100644
+--- a/pkgs/development/tools/zls/default.nix
++++ b/pkgs/development/tools/zls/default.nix
+@@ -70,14 +70,14 @@ lib.mapAttrs (_: extension: stdenv.mkDerivation (lib.extends common extension))
+   };
+ 
+   zls_0_16 = finalAttrs: {
+-    version = "0.16.0";
++    version = "0.16.1";
+ 
+     src = fetchFromGitHub {
+       owner = "zigtools";
+       repo = "zls";
+       tag = finalAttrs.version;
+       fetchSubmodules = true;
+-      hash = "sha256-k0xWObsw9K12BKfK+UB5TieWDFEFfBQhN1X1NO35fWk=";
++      hash = "sha256-ey+np/OPOXy2C9aJbNQXdAcpcLHBUfqGMcjzfL0Ni1c=";
+     };
+ 
+     deps = callPackage ./deps_0_16.nix { };
