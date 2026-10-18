@@ -1,27 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvino: enable oneDNN for GPU
-Date: Sun, 18 Oct 2026 21:26:30 +0000
-Message-ID: <575642.rc4308825179@nixpkgs.nixlore.dev>
-In-Reply-To: <575642.patch.5278aebf8a80@nixpkgs.nixlore.dev>
-References: <575642@nixpkgs.nixlore.dev> <575642.patch.5278aebf8a80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-valgrind: enable structuredAttrs, use nativeCheckInputs
+Date: Sun, 18 Oct 2026 21:27:54 +0000
+Message-ID: <575653.r5565048209@nixpkgs.nixlore.dev>
+In-Reply-To: <575653@nixpkgs.nixlore.dev>
+References: <575653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575642#discussion_r4308825179
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575653#pullrequestreview-5565048209
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-> @@ -127,7 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
->      (cmakeBool "ENABLE_INTEL_NPU" stdenv.hostPlatform.isx86_64)
->      (cmakeBool "ENABLE_JS" false)
->      (cmakeBool "ENABLE_LTO" (!stdenv.hostPlatform.isAarch64)) # LTO leaks SVE into generic code on ARM (SIGILL); upstream defaults it off there.
-> -    (cmakeBool "ENABLE_ONEDNN_FOR_GPU" false)
-> +    (cmakeBool "ENABLE_ONEDNN_FOR_GPU" stdenv.hostPlatform.isx86_64)
+Approved.
 
-```suggestion
-    (cmakeBool "ENABLE_ONEDNN_FOR_GPU" true)
-```
+rewrote '/nix/store/4vqyd9a27kbx4iv2yav14f0z8xpfn8ds-cargo-valgrind-2.4.1' to '/nix/store/hnjxx1iwwy46r48shc5wc7ckhz5zz1hq-cargo-valgrind-2.4.1'
+rewrote '/nix/store/y0y0bn13qncb5kq345hb0fv3gc1vrkv5-cargo-valgrind-2.4.1' to '/nix/store/hnjxx1iwwy46r48shc5wc7ckhz5zz1hq-cargo-valgrind-2.4.1'
 
-This also works for aarch64-linux.
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
