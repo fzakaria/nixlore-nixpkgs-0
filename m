@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freefilesync: 14.12 -> 14.13
-Date: Sun, 18 Oct 2026 16:41:10 +0000
-Message-ID: <575379.merged.1792341670@nixpkgs.nixlore.dev>
-In-Reply-To: <575379@nixpkgs.nixlore.dev>
-References: <575379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypdf: 6.21.0 -> 6.21.1
+Date: Sun, 18 Oct 2026 16:51:22 +0000
+Message-ID: <575430.merged.1792342282@nixpkgs.nixlore.dev>
+In-Reply-To: <575430@nixpkgs.nixlore.dev>
+References: <575430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575379
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575430
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 668f74db33d2c83a75cf74c55e7a7c8dba43b4f2.
+Merged into master as 4f3c3a435f137426b54cdae04579c1133d677675.
