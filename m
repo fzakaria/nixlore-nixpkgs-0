@@ -1,50 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbsigntool: add loongarch64-linux support
-Date: Sun, 18 Oct 2026 14:22:13 +0000
-Message-ID: <575625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbsigntool: add loongarch64-linux support
+Date: Sun, 18 Oct 2026 14:22:14 +0000
+Message-ID: <575625.patch.7aded64c1a2e@nixpkgs.nixlore.dev>
+In-Reply-To: <575625@nixpkgs.nixlore.dev>
+References: <575625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575625/commits/7aded64c1a2eef784ad1e84971ddfdd7836168c2
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My LoongArch machine does have Secure Boot support (disabled for NixOS though).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] loongarch64-linux
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575625
-base-commit: 62aebf14def9863cb4dcaba75b730c9ceb245720
+ pkgs/by-name/sb/sbsigntool/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/sb/sbsigntool/package.nix b/pkgs/by-name/sb/sbsigntool/package.nix
+index 8b546b35fd53..03107b8a27bd 100644
+--- a/pkgs/by-name/sb/sbsigntool/package.nix
++++ b/pkgs/by-name/sb/sbsigntool/package.nix
+@@ -79,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = [
+       "x86_64-linux"
+       "aarch64-linux"
++      "loongarch64-linux"
+       "riscv64-linux"
+     ]; # Broken on i686
+     license = lib.licenses.gpl3;
