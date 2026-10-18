@@ -1,27 +1,25 @@
 From: "paotsaq" <paotsaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] Refactor/readme and stylesheet
-Date: Sun, 18 Oct 2026 03:38:21 +0000
-Message-ID: <572065.rc4305590695@nixpkgs.nixlore.dev>
-In-Reply-To: <572065.rc4302473834@nixpkgs.nixlore.dev>
-References: <572065@nixpkgs.nixlore.dev> <572065.rc4302473834@nixpkgs.nixlore.dev>
+Date: Sun, 18 Oct 2026 03:38:57 +0000
+Message-ID: <572065.rc4305592005@nixpkgs.nixlore.dev>
+In-Reply-To: <572065.rc4302460106@nixpkgs.nixlore.dev>
+References: <572065@nixpkgs.nixlore.dev> <572065.rc4302460106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065#discussion_r4305590695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065#discussion_r4305592005
 X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/styleguide.md b/doc/styleguide.md
-> @@ -316,6 +316,19 @@ Delete on sight:
-> [...]
-> +This is [semantic line break](https://sembr.org/).
-> +It makes reviews and suggestions much easier, since GitHub's review system is based on lines.
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -466,6 +245,118 @@ Checklist:
+>  - Nix types aren't in code spans, because they are not code
+>  - Nix types are capitalized, to distinguish them from the camelCase Module System types, which _are_ code and behave like functions.
+>  
 > +
-> +A single line break on source markdown renders output in the same line.
-> +Two consecutive line breaks will render a line break in the output.
+> +## Syntax
 > +
-> +Not everything has been migrated to this format yet.
-> +Please always use it for new content.
+> +As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), all new documentation content should be written in [CommonMark](https://commonmark.org/) Markdown dialect.
 
-It's great to remove lines! removed in https://github.com/NixOS/nixpkgs/pull/572065/commits/80af923f1f17df3513d989ffe42d06b043dd1297
+Perfect! Changed this line in https://github.com/NixOS/nixpkgs/pull/572065/commits/1f1cf74cdcc40e83d5272185f214eada6872863a.
