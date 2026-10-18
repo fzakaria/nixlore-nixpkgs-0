@@ -1,26 +1,48 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/lk-jwt-service:_update_configuration_opti?= =?utf-8?q?ons_to_align_with_upst=E2=80=A6?=
-Date: Sun, 18 Oct 2026 10:38:15 +0000
-Message-ID: <548367.r5562457623@nixpkgs.nixlore.dev>
-In-Reply-To: <548367@nixpkgs.nixlore.dev>
-References: <548367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gopher64: 1.1.20 -> 1.1.42, fix build on darwin
+Date: Sun, 18 Oct 2026 13:19:34 +0000
+Message-ID: <548230.c6250398666@nixpkgs.nixlore.dev>
+In-Reply-To: <548230@nixpkgs.nixlore.dev>
+References: <548230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548367#pullrequestreview-5562457623
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548230#issuecomment-6250398666
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :x: `nixpkgs-review` result
 
-> Apart from the secret keys being hardcoded, which yes I was planning to fix in a followup PR, isn't it a freeform set? Just like RFC42 wants?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
 
-It is a freeform option, but there are also at least `LIVEKIT_URL`, `LIVEKIT_JWT_BIND` and `LIVEKIT_FULL_ACCESS_HOMESERVERS` which don't need to be as well as docs/types for all of them. This means we mirror upstream documentation and default with no apparent reason and risk it going out of sync.
-IMO the entire `options` block in the environment submodule should be dropped, the only option that may have value is the list merging for `LIVEKIT_FULL_ACCESS_HOMESERVERS`, but I personally don't think that has enough value. Most users have a single homeserver and the other ones can just write a comma.
+Command: `nixpkgs-review pr 548230`
+Commit: [`6c0c426c5f9f6567ec7dc941f4d7f61c257f9099`](https://github.com/NixOS/nixpkgs/commit/6c0c426c5f9f6567ec7dc941f4d7f61c257f9099) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c0c426c5f9f6567ec7dc941f4d7f61c257f9099..pull/548230/head))
+Merge: [`ee958cd2b9b6c265a1a0149732015444398e04fa`](https://github.com/NixOS/nixpkgs/commit/ee958cd2b9b6c265a1a0149732015444398e04fa)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/39129429202/attempts/1
 
 ---
+### `x86_64-linux`
 
-In general the nixos test should be updated to the new module, however this PR even breaks the test's eval, because it sets `port` and therefore `LK_JWT_PORT` to a number and systemd expects a string.
+  :white_check_mark: 1 package built:
 
-I would do something like https://github.com/rntpts/nixpkgs/commit/31348b1aea12a8b24afed6841d0f512fbe65ee50
+- gopher64
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gopher64
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- gopher64
