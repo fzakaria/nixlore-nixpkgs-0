@@ -1,53 +1,54 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] xen: patch with XSA-517
-Date: Sun, 18 Oct 2026 22:32:48 +0000
-Message-ID: <575769.patch.736ca4934752@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] xen: patch with XSA-518
+Date: Sun, 18 Oct 2026 22:32:49 +0000
+Message-ID: <575769.patch.f8733e9d1b31@nixpkgs.nixlore.dev>
 In-Reply-To: <575769@nixpkgs.nixlore.dev>
 References: <575769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575769/commits/736ca49347520d7cce50ab8718cab0ffebcfb572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575769/commits/f8733e9d1b31e588655138f11b19bdcbcc766ee9
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-            Xen Security Advisory CVE-2026-79610 / XSA-517
+            Xen Security Advisory CVE-2026-79611 / XSA-518
 
-                grant-table: double version change race
+      VMX: VMentry failure with branch tracing and blocked states
 
-XSA-501 was about issues with v1 -> v2 and v2 -> v1 changes racing certain
-other grant table operations.  Sadly a v2 -> v1 -> v2 change has yet
-another effect which wasn't accounted for: During the first change, status
-pages would be freed.  During the second change they would be allocated
-again.  Hence across the full pair of change the addresses of the status
-pages may change, rendering stale previously calculated pointers into the
-status array.
+For XSA-308 logic was introduced, as VMX VMEntry checks do not like the
+exact combination of state which occurs when #DB in intercepted, Single
+Stepping is active, and blocked by STI/MovSS is active, despite this being
+a legitimate state to be in.  The resulting VMEntry failure is fatal to
+the guest.
 
-An unprivileged guest may be able to elevate its privileges to that of the
-host.  Information leaks and Denial of Service (DoS) are possible as well.
+Sadly there is another special sub-case of the above, with branch tracing
+enabled.  In that case the prior adjustment would still cause a VMentry
+failure, as before fatal to the guest.
 
-https://xenbits.xenproject.org/xsa/advisory-517.html
+HVM/PVH guest userspace code may be able to crash the guest, resulting
+in a guest Denial of Service.
 
+https://xenbits.xenproject.org/xsa/advisory-518.html
+
+Not-cherry-picked-because: NixOS 26.05 ships with Xen 4.20, which requires the special xsa518-4.20.patch file. This is in contrast with unstable, which ships with Xen 4.22 and thus can use the regular patch.
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
-
-(cherry picked from commit 7cc8e0a45a8227506a5e65f81d489349599b9896)
 ---
  pkgs/by-name/xe/xen/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index f1cdac8e15f9..edbb16cb33c0 100644
+index edbb16cb33c0..c1a25b83e703 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -219,6 +219,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xenproject.org/xsa/xsa516.patch";
-       hash = "sha256-k+3i0akBvIDz6EnEaas+tzzVFAD9/SAOpjBFA6WnDcA=";
+@@ -224,6 +224,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://xenbits.xenproject.org/xsa/xsa517.patch";
+       hash = "sha256-3IyzQwK3+rM0BulhaAUBQCceLp/AuiXZSKMHaCkeMy8=";
      })
 +
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa517.patch";
-+      hash = "sha256-3IyzQwK3+rM0BulhaAUBQCceLp/AuiXZSKMHaCkeMy8=";
++      url = "https://xenbits.xenproject.org/xsa/xsa518-4.20.patch";
++      hash = "sha256-8rWeuMwn7Nk7Q8yXCRNIp5CJCS/e5kZBpKQkkz6ETwM=";
 +    })
    ]
    ++ optionals (versionOlder finalAttrs.version "4.21") [
