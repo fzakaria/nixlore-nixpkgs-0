@@ -1,17 +1,21 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-cpp: add syclSupport; llama-cpp-sycl: init at 0.6.0
-Date: Sun, 18 Oct 2026 00:09:06 +0000
-Message-ID: <575183.c6243557393@nixpkgs.nixlore.dev>
-In-Reply-To: <575183@nixpkgs.nixlore.dev>
-References: <575183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] project-midas: init at 1.0.1
+Date: Sun, 18 Oct 2026 00:10:53 +0000
+Message-ID: <575444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575183#issuecomment-6243557393
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575444
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@booxter Added the Assisted-by trailer to the first commit. Thanks for running nixpkgs-review. I'm running it too.
+A PC port of GoldenEye 007 based on the decompilation of the Nintendo 64 game
 
-P.S. A few packages fail to build, but they seem to be only ones that already fail on master.
+This is based on the packaging code from `perfect_dark` and is currently mostly written by an LLM, which is why it's a draft.
+
+I'm publishing it now so people can try out the game easily on NixOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575444
+base-commit: 5093c5accfab6b394323e2489d678f3b41c1557a
