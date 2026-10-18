@@ -1,58 +1,81 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <opensource@vlaci.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-agecrypt: 0-unstable-2024-03-11 -> 0.6.0
-Date: Sun, 18 Oct 2026 19:19:08 +0000
-Message-ID: <575717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-agecrypt: 0-unstable-2024-03-11 -> 0.6.0
+Date: Sun, 18 Oct 2026 19:19:09 +0000
+Message-ID: <575717.patch.46512c02bbed@nixpkgs.nixlore.dev>
+In-Reply-To: <575717@nixpkgs.nixlore.dev>
+References: <575717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575717/commits/46512c02bbed7bc3c858195c77cfc255b714c326
 X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a long hiatus, I released git-agecrypt 0.6.0
-
-As this is a tagged version, I added `versionCheckHook` and also
+As this is a tagged version, added `versionCheckHook` and also
 nix-update-script.
 
 Git is needed only for the tests, so it is moved to `nativeCheckInputs`
 
 Changelog: https://github.com/vlaci/git-agecrypt/blob/v0.6.0/CHANGELOG.md
-
-Relates-to: #570945
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575717
-base-commit: fa60a5b07193de65811d4f041b5c7c8ea9593afc
+ pkgs/by-name/gi/git-agecrypt/package.nix | 26 +++++++++++++++---------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/gi/git-agecrypt/package.nix b/pkgs/by-name/gi/git-agecrypt/package.nix
+index d0cc66b65549..5167e8278503 100644
+--- a/pkgs/by-name/gi/git-agecrypt/package.nix
++++ b/pkgs/by-name/gi/git-agecrypt/package.nix
+@@ -6,36 +6,42 @@
+   git,
+   pkg-config,
+   zlib,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "git-agecrypt";
+-  version = "0-unstable-2024-03-11";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vlaci";
+     repo = "git-agecrypt";
+-    rev = "126be86c515466c5878a60561f754a9ab4af6ee8";
+-    hash = "sha256-cmnBW/691mmLHq8tWpD3+zwCf7Wph5fcVdSxQGxqd1k=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-tN5APSipMAS/vFQV9SsFlTGA8K4eF2U10kBVAzp1z/E=";
+   };
+ 
+-  cargoHash = "sha256-71puTOjuV3egkip8pbiYbKxfhoZYtnirp4NrgiXR13I=";
++  cargoHash = "sha256-xeucrpQb/fVN5XzPvr1VAR82/kAzj4DphdtqQUAzWpI=";
+ 
+-  nativeBuildInputs = [
+-    pkg-config
+-    git
+-  ];
++  nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [
+     libgit2
+     zlib
+   ];
+ 
++  nativeCheckInputs = [ git ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Alternative to git-crypt using age instead of GPG";
+     homepage = "https://github.com/vlaci/git-agecrypt";
++    changelog = "https://github.com/vlaci/git-agecrypt/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [ kuznetsss ];
+     mainProgram = "git-agecrypt";
+   };
+-}
++})
