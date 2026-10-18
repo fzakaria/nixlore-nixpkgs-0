@@ -1,54 +1,31 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-tauri: fix tests on darwin
-Date: Sun, 18 Oct 2026 04:44:01 +0000
-Message-ID: <575487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-tauri: fix tests on darwin
+Date: Sun, 18 Oct 2026 04:44:02 +0000
+Message-ID: <575487.patch.027dd1d4c6ae@nixpkgs.nixlore.dev>
+In-Reply-To: <575487@nixpkgs.nixlore.dev>
+References: <575487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575487/commits/027dd1d4c6ae32a5b1d41757d25e6ddda72aeffb
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really understand how this one works and I don't have a mac, but I've seen this issue pop up in a quite a few rust and go repos (2). This has been the solution.
-
-Sources:
-
-* https://github.com/NixOS/nixpkgs/pull/572688#discussion_r4245474082
-* https://github.com/NixOS/nixpkgs/pull/572121#issuecomment-6242284990
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575487
-base-commit: 1c1e8fcc1d0b9d3831eb20ffc6652d0b9753b4d4
+ pkgs/by-name/ca/cargo-tauri/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
+index 16a5472192dc..8c955086b096 100644
+--- a/pkgs/by-name/ca/cargo-tauri/package.nix
++++ b/pkgs/by-name/ca/cargo-tauri/package.nix
+@@ -25,6 +25,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-qFJ0mA+kmhvXcjPaYnSr7gR2GZ2rfqcS1t2HMtAaFcc=";
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeBuildInputs = lib.optionals (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isLinux) [
+     pkg-config
+   ];
