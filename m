@@ -1,51 +1,23 @@
-From: "Anish Pallati" <i@anish.land>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/comma: add nushell integration
-Date: Sun, 18 Oct 2026 19:37:08 +0000
-Message-ID: <575727.patch.cb14267c909d@nixpkgs.nixlore.dev>
-In-Reply-To: <575727@nixpkgs.nixlore.dev>
-References: <575727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.imgborders: 1.0.2-unstable-2026-05-17 -> 2.0.0-unstable-2026-08-16
+Date: Sun, 18 Oct 2026 19:38:27 +0000
+Message-ID: <575677.c6254261535@nixpkgs.nixlore.dev>
+In-Reply-To: <575677@nixpkgs.nixlore.dev>
+References: <575677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575727/commits/cb14267c909d553bd9e1aa4b95c2326c5369d674
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575677#issuecomment-6254261535
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- nixos/modules/programs/comma.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> ## `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> 
+> Command: `nixpkgs-review pr 575677` Commit: `fe9238492d2d11b04dfc841196741d0f600d10e9`
+> ### `x86_64-linux`
+> ✅ 1 package built:
 
-diff --git a/nixos/modules/programs/comma.nix b/nixos/modules/programs/comma.nix
-index 89fa20fd4812..81824511268b 100644
---- a/nixos/modules/programs/comma.nix
-+++ b/nixos/modules/programs/comma.nix
-@@ -21,6 +21,9 @@ in
-     enableFishIntegration = lib.mkEnableOption "comma command-not-found handler for fish" // {
-       default = true;
-     };
-+    enableNushellIntegration = lib.mkEnableOption "comma command-not-found handler for nushell" // {
-+      default = true;
-+    };
-   };
- 
-   config = lib.mkIf cfg.enable {
-@@ -35,6 +38,9 @@ in
-       fish.interactiveShellInit = ''
-         source ${cfg.package}/share/comma/command-not-found.fish
-       '';
-+      nushell.interactiveShellInit = lib.mkIf cfg.enableNushellIntegration ''
-+        source ${cfg.package}/share/comma/command-not-found.nu
-+      '';
- 
-       # Disable *other* command-not-found handlers
-       command-not-found.enable = lib.mkIf (
-@@ -44,6 +50,7 @@ in
-         enableBashIntegration = lib.mkIf (cfg.enableBashIntegration) (lib.mkDefault false);
-         enableZshIntegration = lib.mkIf (cfg.enableZshIntegration) (lib.mkDefault false);
-         enableFishIntegration = lib.mkIf (cfg.enableFishIntegration) (lib.mkDefault false);
-+        enableNushellIntegration = lib.mkIf (cfg.enableNushellIntegration) (lib.mkDefault false);
-       };
-     };
-   };
+Thx ^^
