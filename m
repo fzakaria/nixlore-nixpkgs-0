@@ -1,15 +1,31 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.0.45 -> 0.1.0
-Date: Sat, 17 Oct 2026 23:55:40 +0000
-Message-ID: <575132.c6243411177@nixpkgs.nixlore.dev>
-In-Reply-To: <575132@nixpkgs.nixlore.dev>
-References: <575132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mongodb-7_0: 7.0.43 -> 7.0.45
+Date: Sun, 18 Oct 2026 00:00:34 +0000
+Message-ID: <575422.c6243456575@nixpkgs.nixlore.dev>
+In-Reply-To: <575422@nixpkgs.nixlore.dev>
+References: <575422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575132#issuecomment-6243411177
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575422#issuecomment-6243456575
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575422 --additional-package nixosTests.mongodb`
+Commit: `60e06bfc9252e6154ceaa8af2f41b19d7c861a71`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.mongodb
+
+  ✅ 1 package built:
+
+- mongodb (mongodb-7_0)
