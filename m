@@ -1,27 +1,17 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] okular: add mobile version
-Date: Sun, 18 Oct 2026 11:58:38 +0000
-Message-ID: <575303.rc4306926193@nixpkgs.nixlore.dev>
-In-Reply-To: <575303.rc4306917873@nixpkgs.nixlore.dev>
-References: <575303@nixpkgs.nixlore.dev> <575303.rc4306917873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pdfium: 8066 -> 8110; devendorize more libraries
+Date: Sun, 18 Oct 2026 12:04:23 +0000
+Message-ID: <575442.c6249694084@nixpkgs.nixlore.dev>
+In-Reply-To: <575442@nixpkgs.nixlore.dev>
+References: <575442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575303#discussion_r4306926193
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575442#issuecomment-6249694084
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/okular/default.nix b/pkgs/kde/gear/okular/default.nix
-> @@ -30,7 +35,24 @@ mkKdeDerivation {
-> [...]
->      ebook_tools
->      discount
-> +
-> +    # Needed at runtime by the mobile UI
-> +    kirigami-addons
->    ];
->  
-> +  # Move the mobile (Kirigami) UI into a separate output, so it doesn't show up
+> Builder called die: makeWrapper doesn't understand the arg --set FRONTEND_BUILD_DIR /nix/store/gq42dyc3w2mgyyx5k2whg4bc9scbilmi-open-webui-frontend-0.12.3/share/open-webui
 
-Sure.
+Did we manage to break the wrapper on master?
