@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 2.4.0 -> 2.6.0
-Date: Sun, 18 Oct 2026 16:39:28 +0000
-Message-ID: <575609.merged.1792341568@nixpkgs.nixlore.dev>
-In-Reply-To: <575609@nixpkgs.nixlore.dev>
-References: <575609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-machine-learning: fix OpenVINO GPU session loading
+Date: Sun, 18 Oct 2026 16:43:17 +0000
+Message-ID: <575639.rc4307832178@nixpkgs.nixlore.dev>
+In-Reply-To: <575639.rc4307716791@nixpkgs.nixlore.dev>
+References: <575639@nixpkgs.nixlore.dev> <575639.rc4307716791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575609
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575639#discussion_r4307832178
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a4509dabf6f68d2cc2682be717a1e3d50689eb9.
+> diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
+> @@ -18,6 +20,12 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+>  
+>    __structuredAttrs = true;
+>  
+> +  postPatch = ''
+> +    substituteInPlace immich_ml/sessions/ort.py \
+> +      --replace-fail 'Path(ort.__file__).parent / "capi" / "libopenvino_c.so"' '"${lib.getLib openvino}/lib/libopenvino_c.so"' \
+
+It doesn't seem like it.
