@@ -1,37 +1,23 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "shamil2" <shamil2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goose-cli, goose-desktop: 1.49.0 -> 1.55.0
-Date: Sun, 18 Oct 2026 18:38:00 +0000
-Message-ID: <569940.c6253631606@nixpkgs.nixlore.dev>
-In-Reply-To: <569940@nixpkgs.nixlore.dev>
-References: <569940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode, opencode-desktop: 1.19.0 -> 2.0.32
+Date: Sun, 18 Oct 2026 19:15:01 +0000
+Message-ID: <569770.c6254021722@nixpkgs.nixlore.dev>
+In-Reply-To: <569770@nixpkgs.nixlore.dev>
+References: <569770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569940#issuecomment-6253631606
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569770#issuecomment-6254021722
+X-GitHub-Login: shamil2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Good catch on the desktop issue! Tracked down what was causing it:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+Upstream CLI releases set `OPENCODE_CHANNEL = "latest"`, which registers the background service to `service.json` on port 49374 (`0xc0de`). Because we had set `OPENCODE_CHANNEL = "prod"`, the CLI was writing to `service-prod.json` on a hashed port instead. Meanwhile, `@opencode/client` in Desktop polls `service.json`, so it never saw the service come up and timed out.
 
-Command: `nixpkgs-review pr 569940`
-Commit: [`985c457427fd513482042c1d4c3b94097e8452de`](https://github.com/NixOS/nixpkgs/commit/985c457427fd513482042c1d4c3b94097e8452de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/985c457427fd513482042c1d4c3b94097e8452de..pull/569940/head))
-Merge: [`72b7def87471c33663aaed885b29e92c5a3ce6dc`](https://github.com/NixOS/nixpkgs/commit/72b7def87471c33663aaed885b29e92c5a3ce6dc)
-
-Triggered by @FliegendeWurst (12560461)
-Logs: https://github.com/FliegendeWurst/nixpkgs-review-gha/actions/runs/39152147131/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- goose-cli
-- goose-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- goose-cli
+Pushed an update addressing everything:
+- **Desktop service connection**: Changed `OPENCODE_CHANNEL` to `"latest"` (and patched `service-config.ts` so `prod` is also handled as canonical `service.json`), so Desktop connects immediately and loads the UI.
+- **Darwin launcher**: Applied @delafthi's fix to use `makeWrapper` instead of a symlink for macOS `opencode-desktop` to resolve the helper app crash.
+- **Linux resources**: Patched `process.resourcesPath` in `early.ts` and `sidecar-probe.ts` so icons and version probes resolve to `$out/opt/opencode-desktop/resources`.
+- **Optional Wayland**: Added a `waylandSupport ? stdenv.hostPlatform.isLinux` argument to `opencode` per @graham33's question, so it stays enabled by default on Linux but can be disabled via override.
