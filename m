@@ -1,33 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wangl-cc" <wangl-cc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.vscjava.vscode-java-pack: 0.31.1 -> 0.31.2
-Date: Sun, 18 Oct 2026 21:39:21 +0000
-Message-ID: <575755.patch.7e5fbbb2507e@nixpkgs.nixlore.dev>
-In-Reply-To: <575755@nixpkgs.nixlore.dev>
-References: <575755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] maa-assistant-arknights: 5.24.2 -> 6.22.0
+Date: Sun, 18 Oct 2026 21:40:19 +0000
+Message-ID: <575756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575755/commits/7e5fbbb2507eab44a2b55ab18b06079e8778cd35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575756
+X-GitHub-Login: wangl-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update [MAA to 6.22.0](https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/tag/v6.22.0), with the matching MaaUtils revision and FastDeploy revision from MaaDeps v2.15.1.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 82efe9b84ff6..0a5c4b11970a 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5234,8 +5234,8 @@ let
-         mktplcRef = {
-           name = "vscode-java-pack";
-           publisher = "vscjava";
--          version = "0.31.1";
--          hash = "sha256-SfrsL27uQyrtsNyqZe0q5Fv5sHMwRvBZ+iS6/JIpFVo=";
-+          version = "0.31.2";
-+          hash = "sha256-CNq8jhhVgc3doJNRGkvggwDgdATUzZsS08SAfk7qzto=";
-         };
-         meta = {
-           description = "Popular extensions for Java development that provides Java IntelliSense, debugging, testing, Maven/Gradle support, project management and more";
+Remove downstream fixes now included upstream: the missing `<unordered_map>` include ([#18750](https://github.com/MaaAssistantArknights/MaaAssistantArknights/pull/18750)), MaaCore CoreML platform detection ([#18833](https://github.com/MaaAssistantArknights/MaaAssistantArknights/pull/18833)), MaaUtils Boost.Process v1 selection, and FastDeploy libc++ and installed-header fixes. Retain the system-dependency adaptation and remaining FastDeploy-specific fixes.
+
+Validation of 6.22.0:
+- aarch64-darwin: MaaCore and FastDeploy builds pass without sandboxing. Core version, resource loading, and assistant creation/destruction checks pass.
+- Targeted `nixpkgs-review` passes for `maa-assistant-arknights` and `maa-cli` on aarch64-darwin. The downstream CLI passes 314 unit tests and 3 integration tests (25 ignored); packaged version/help checks pass and report MaaCore 6.22.0.
+- x86_64-linux, aarch64-linux and x86_64-linux CUDA configurations were evaluated but not built. The Linux builder was unreachable during this update.
+- The update script fetched the release and MaaUtils hashes successfully; nixfmt and `git diff --check` pass.
+
+### AI assistance
+
+OpenAI Codex (GPT-6) assisted with the package update, patch cleanup and validation described above.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575756
+base-commit: 0f5d4118dc6e2f5c0f94d774e3748699d76bdfae
