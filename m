@@ -1,30 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "0x5t4l1n" <0x5t4l1n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer: 15.81.5 -> 15.82.6
-Date: Sun, 18 Oct 2026 14:42:15 +0000
-Message-ID: <575623.c6251220485@nixpkgs.nixlore.dev>
-In-Reply-To: <575623@nixpkgs.nixlore.dev>
-References: <575623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: set PYTHONPATH so subprocesses can find dependencies
+Date: Sun, 18 Oct 2026 14:42:19 +0000
+Message-ID: <575605.c6251221214@nixpkgs.nixlore.dev>
+In-Reply-To: <575605@nixpkgs.nixlore.dev>
+References: <575605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575623#issuecomment-6251220485
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575605#issuecomment-6251221214
+X-GitHub-Login: 0x5t4l1n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c4patino wants to merge this PR.
+### Eval failure — root cause and fix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: c4patino is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: c4patino is a maintainer of all touched packages on the master branch.
+The CI eval was failing on all platforms with:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+error: attribute 'dependencies' missing
+at pkgs/by-name/op/open-webui/package.nix:249:56
+  249|     "--set PYTHONPATH ${python3Packages.makePythonPath finalAttrs.dependencies}"
+```
+
+**Root cause:** `finalAttrs` in `buildPythonApplication (finalAttrs: { ... })` refers to the processed `mkDerivation` attribute set, not the raw user attrset. Package-level fields like `dependencies` are consumed into `propagatedBuildInputs` internally and not re-exposed — so `finalAttrs.dependencies` does not exist.
+
+**Fix (latest commit):** The dependency list is now hoisted to a `let`-binding (`pyDeps`) in the existing outer `let` block. Both `dependencies = pyDeps` and `makePythonPath pyDeps` in `makeWrapperArgs` reference the same in-scope variable without any `finalAttrs` indirection. The optional-dependencies attribute paths are also fully qualified since they now sit outside the original `with python3Packages;` scope.
+
+The pattern follows the same approach as other packages that need to reference their own dep list from `makeWrapperArgs`.
