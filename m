@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lichess-bot: 2026.8.9.2 -> 2026.11.22.1
-Date: Sun, 18 Oct 2026 19:30:31 +0000
-Message-ID: <575725.patch.2d20ed5bb9bd@nixpkgs.nixlore.dev>
-In-Reply-To: <575725@nixpkgs.nixlore.dev>
-References: <575725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.imgborders: 1.0.2-unstable-2026-05-17 -> 2.0.0-unstable-2026-08-16
+Date: Sun, 18 Oct 2026 19:30:38 +0000
+Message-ID: <575677.c6254183197@nixpkgs.nixlore.dev>
+In-Reply-To: <575677@nixpkgs.nixlore.dev>
+References: <575677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575725/commits/2d20ed5bb9bd23a67319d15a1cde43f432dc12d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575677#issuecomment-6254183197
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lichess-bot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@mrdev023 wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/lichess-bot/package.nix b/pkgs/by-name/li/lichess-bot/package.nix
-index 6534a99cfc44..0e5aac2f55ed 100644
---- a/pkgs/by-name/li/lichess-bot/package.nix
-+++ b/pkgs/by-name/li/lichess-bot/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "lichess-bot";
--  version = "2026.8.9.2";
-+  version = "2026.11.22.1";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "lichess-bot-devs";
-     repo = "lichess-bot";
--    rev = "df7e730de58cc3ef2f1415a0dc2eeda842d39167";
--    hash = "sha256-nMG94EZMvLOA1ob0RRNCaE0Ks4d4l9O4aHO1ZYM0q5E=";
-+    rev = "a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd";
-+    hash = "sha256-GZVAoRYohWZq/W7vciUOxMNq62UgDOGvLfIIKPTyu+U=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mrdev023 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
