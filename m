@@ -1,32 +1,15 @@
-From: "Robert Sliwinski" <r@sliwi.org>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ansible-compat: Add robsliwi to maintainers
-Date: Sun, 18 Oct 2026 17:24:05 +0000
-Message-ID: <575672.patch.99207252c1c1@nixpkgs.nixlore.dev>
-In-Reply-To: <575672@nixpkgs.nixlore.dev>
-References: <575672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.doas: fix build
+Date: Sun, 18 Oct 2026 17:25:31 +0000
+Message-ID: <575669.merged.1792344331@nixpkgs.nixlore.dev>
+In-Reply-To: <575669@nixpkgs.nixlore.dev>
+References: <575669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575672/commits/99207252c1c14910ecab20e62cd0628b0ab9594f
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575669
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stumbled across https://github.com/NixOS/nixpkgs/pull/575006 and the
-poor package has no maintainer. Let's change it!
----
- pkgs/development/python-modules/ansible-compat/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
-index dccaaee22f8a..6e06d9347f26 100644
---- a/pkgs/development/python-modules/ansible-compat/default.nix
-+++ b/pkgs/development/python-modules/ansible-compat/default.nix
-@@ -90,6 +90,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/ansible/ansible-compat";
-     changelog = "https://github.com/ansible/ansible-compat/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.robsliwi ];
-   };
- }
+Merged into master as bf2113a7132689b248b381179df77d6a52358996.
