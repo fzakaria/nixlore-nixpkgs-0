@@ -1,15 +1,15 @@
-From: "katjakwast" <katjakwast@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomuks-web: 26.09 -> 26.10
-Date: Sun, 18 Oct 2026 11:17:32 +0000
-Message-ID: <575134.c6249251518@nixpkgs.nixlore.dev>
-In-Reply-To: <575134@nixpkgs.nixlore.dev>
-References: <575134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sox_ng: 14.7.1.2 -> 14.8.1
+Date: Sun, 18 Oct 2026 11:20:19 +0000
+Message-ID: <575406.merged.1792322419@nixpkgs.nixlore.dev>
+In-Reply-To: <575406@nixpkgs.nixlore.dev>
+References: <575406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575134#issuecomment-6249251518
-X-GitHub-Login: katjakwast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575406
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as a60542f8f457c99781eb3b9571be8a72011f6a74.
