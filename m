@@ -1,18 +1,35 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stasis: update license
-Date: Sun, 18 Oct 2026 13:49:32 +0000
-Message-ID: <575224.r5563250040@nixpkgs.nixlore.dev>
-In-Reply-To: <575224@nixpkgs.nixlore.dev>
-References: <575224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] SDL{,2}_{image,mixer,net,ttf}: add CPE and pkg-config testers
+Date: Sun, 18 Oct 2026 13:53:39 +0000
+Message-ID: <575541.c6250730243@nixpkgs.nixlore.dev>
+In-Reply-To: <575541@nixpkgs.nixlore.dev>
+References: <575541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575224#pullrequestreview-5563250040
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575541#issuecomment-6250730243
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks to me like for the current version 1.6.3 it's strictly speaking only GPL.
-The PR with the AGPL aspect isn't yet included in a release: https://github.com/saltnpepper97/stasis/pull/103
+## `nixpkgs-review` result
 
-Not quite sure how to best handle this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575541 --package SDL_image.tests --package SDL_net.tests --package SDL2_ttf.tests --package SDL2_net.tests --package SDL_ttf.tests --package SDL2_mixer.tests --package SDL2_image.tests --package SDL_mixer.tests`
+Commit: `f5daa8577fcccc854ac97b366cec4bb08c2a8b4c`
+
+---
+### `x86_64-linux`
+
+  ✅ 9 tests built:
+
+- SDL2_ttf.tests.pkg-config
+- SDL2_mixer.tests.pkg-config
+- SDL2_net.tests.pkg-config
+- SDL_mixer.tests.pkg-config
+- SDL2_image.tests.pkg-config
+- SDL_net.tests.pkg-config
+- SDL_image.tests.pkg-config
+- SDL_ttf.tests.pkg-config
+- SDL_mixer.tests.onscripter
