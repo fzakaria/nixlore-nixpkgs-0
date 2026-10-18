@@ -1,99 +1,24 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rill: init at 0.7.0
-Date: Sun, 18 Oct 2026 15:29:44 +0000
-Message-ID: <575637.patch.31baf6873fa1@nixpkgs.nixlore.dev>
-In-Reply-To: <575637@nixpkgs.nixlore.dev>
-References: <575637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zizmor: 1.31.0 -> 1.31.1
+Date: Sun, 18 Oct 2026 15:30:00 +0000
+Message-ID: <575638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575637/commits/31baf6873fa1786bffb30990e992f197757e9689
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yiyu Zhou <yiyu@yiyuzhou.io>
-Co-authored-by: Gaétan Lepage <gaetan@glepage.com>
----
- pkgs/by-name/ri/rill/package.nix | 72 ++++++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/ri/rill/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #575427.
 
-diff --git a/pkgs/by-name/ri/rill/package.nix b/pkgs/by-name/ri/rill/package.nix
-new file mode 100644
-index 000000000000..49f67547f83c
---- /dev/null
-+++ b/pkgs/by-name/ri/rill/package.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromCodeberg,
-+
-+  # nativeBuildInputs
-+  pkg-config,
-+  zig_0_16,
-+
-+  # buildInputs
-+  libxkbcommon,
-+  wayland,
-+  wayland-protocols,
-+  wayland-scanner,
-+
-+  # passthru
-+  nix-update-script,
-+}:
-+let
-+  zig = zig_0_16;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rill";
-+  version = "0.7.0";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromCodeberg {
-+    owner = "lzj15";
-+    repo = "rill";
-+    tag = finalAttrs.version;
-+    hash = "sha256-KRwvk1yeq1urgNpPH2ZK25orlFE0/KzCKhUsCVVjrhE=";
-+  };
-+
-+  zigDeps = zig.fetchDeps {
-+    inherit (finalAttrs) src pname version;
-+    fetchAll = true;
-+    hash = "sha256-+FqBKmzOEqhPEykvMhNsuyKTKWc5/x19anbk5LNxokM=";
-+  };
-+
-+  postConfigure = ''
-+    ln -s ${finalAttrs.zigDeps} "$ZIG_GLOBAL_CACHE_DIR/p"
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    zig
-+  ];
-+
-+  buildInputs = [
-+    libxkbcommon
-+    wayland
-+    wayland-protocols
-+    wayland-scanner
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Minimalist scrolling window manager for river";
-+    homepage = "https://codeberg.org/lzj15/rill";
-+    changelog = "https://codeberg.org/lzj15/rill/src/branch/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      evanwporter
-+      yiyu
-+    ];
-+    inherit (wayland.meta) platforms;
-+    mainProgram = "rill";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575638
+base-commit: be9555707a7dd32676319a0fc6474d02b417155b
