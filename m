@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aegisub: clipboard copy fails from the second copy on under Wayland (GTK 3.24.52)
-Date: Sun, 18 Oct 2026 10:58:34 +0000
-Message-ID: <573123.c6249015195@nixpkgs.nixlore.dev>
-In-Reply-To: <573123@nixpkgs.nixlore.dev>
-References: <573123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcevcdec: add riscv64-linux support
+Date: Sun, 18 Oct 2026 13:26:29 +0000
+Message-ID: <573153.merged.1792329989@nixpkgs.nixlore.dev>
+In-Reply-To: <573153@nixpkgs.nixlore.dev>
+References: <573153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573123#issuecomment-6249015195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573153
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be better to update wxWidgets to 3.2.12 rather than fix the issue locally in Aegisub, so @FliegendeWurst is better suited than me to handle this.
+Merged into master as bad19c35f465e8a225b0fdd2bf3c6663f18f6900.
