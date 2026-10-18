@@ -1,31 +1,62 @@
-From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
+From: "jungfred" <jungfred@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 2.4.0 -> 2.6.0
-Date: Sun, 18 Oct 2026 16:23:26 +0000
-Message-ID: <575609.r5563852104@nixpkgs.nixlore.dev>
-In-Reply-To: <575609@nixpkgs.nixlore.dev>
-References: <575609@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tika_2.9.3_=E2=86=92_4.1.0?=
+Date: Sun, 18 Oct 2026 16:24:34 +0000
+Message-ID: <575656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575609#pullrequestreview-5563852104
-X-GitHub-Login: parthiv-krishna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575656
+X-GitHub-Login: jungfred
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-## `nixpkgs-review` result
+- Unstable (26.11)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+### Package name
 
-Command: `nixpkgs-review pr 575609`
-Commit: `5c3d0d10e7442aea6b547ccca5697a724afdfbd4`
+tika
+
+### Upstream version
+
+4.1.0
+
+### Nixpkgs version
+
+2.9.3
+
+### Changelog
+- https://tika.apache.org/4.1.0/index.html
+- https://downloads.apache.org/tika/4.1.0/CHANGES-4.1.0.txt
+- https://github.com/apache/tika/releases/tag/4.1.0
+
+### Additional context
+
+I've noticed that tika hasn't been updated for a while and i'm not sure if there is a reason for it.
+
+### Notify maintainers
+
+@TomaSajt 
 
 ---
-### `aarch64-linux`
 
- ✅ 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- homepage-dashboard
 
-Reviewed-by: parthiv-krishna <parthiv-krishna@users.noreply.github.com>
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/575656
