@@ -1,15 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-acp: 1.2.1 -> 1.3.0
-Date: Sun, 18 Oct 2026 12:10:38 +0000
-Message-ID: <570780.merged.1792325438@nixpkgs.nixlore.dev>
-In-Reply-To: <570780@nixpkgs.nixlore.dev>
-References: <570780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autopush-rs: fix stored messages not getting deleted after ack
+Date: Sun, 18 Oct 2026 13:43:11 +0000
+Message-ID: <570956.c6250628942@nixpkgs.nixlore.dev>
+In-Reply-To: <570956@nixpkgs.nixlore.dev>
+References: <570956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570780
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570956#issuecomment-6250628942
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4f6a6e777b81af68a489cbf893537f67a52fa05.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570956`
+Commit: `2839197407103fb21ff1e818b2a6f4958d88d271`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- autopush-rs
+- autopush-rs.fernet
