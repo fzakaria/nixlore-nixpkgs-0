@@ -1,27 +1,21 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nuvio-desktop: init at 0.1.39-alpha, nuvio-engine: init at 0.1.7
-Date: Fri, 16 Oct 2026 12:14:39 +0000
-Message-ID: <543092.rc4294533582@nixpkgs.nixlore.dev>
-In-Reply-To: <543092.rc4294384280@nixpkgs.nixlore.dev>
-References: <543092@nixpkgs.nixlore.dev> <543092.rc4294384280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/tests: implement X11 for nspawn; nixos/tests/firefox*: migrate to nspawn
+Date: Sun, 18 Oct 2026 12:05:17 +0000
+Message-ID: <543078.c6249702616@nixpkgs.nixlore.dev>
+In-Reply-To: <543078@nixpkgs.nixlore.dev>
+References: <543078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543092#discussion_r4294533582
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#issuecomment-6249702616
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/nuvio-desktop/package.nix b/pkgs/by-name/nu/nuvio-desktop/package.nix
-> @@ -0,0 +1,207 @@
-> [...]
-> +    substituteInPlace scripts/linux/linux-shortcut-definition.sh \
-> +      --replace-fail "usr/share/applications/" "share/applications/"
-> +
-> +    # remove vendored bins
-> +    rm -r composeApp/src/desktopMain/native/{linux/engine,macos,windows}
-> +
-> +    # set gradle props
-> +    cp --no-preserve=mode ${./local.properties} local.properties
+@mweinelt Raito did some great work on pushing nsresourced forward. Once this is implement, we can revisit unprivileged runs (which I'm also looking forward to).
 
-they are automatically extracted by the update script though
+@booxter while I have a dislike towards sleep as load-bearing part of tests, I'm OK with improving this in a follow-up change, so feel free to do what works better for you.
+
+Re. comment nr. 2 from me, I'm mostly curious what I'm supposed to do on interactive runs :sweat_smile: 
+
+In other words, while I'd like to get feedback from you on some things, merging and doing this in a second iteration is fine for me.
