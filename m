@@ -1,45 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] php: 8.4 -> 8.5
-Date: Sun, 18 Oct 2026 21:52:28 +0000
-Message-ID: <575759.patch.47ae95de36bc@nixpkgs.nixlore.dev>
-In-Reply-To: <575759@nixpkgs.nixlore.dev>
-References: <575759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setxkbmap: enable structuredAttrs
+Date: Sun, 18 Oct 2026 21:53:29 +0000
+Message-ID: <575590.r5565183620@nixpkgs.nixlore.dev>
+In-Reply-To: <575590@nixpkgs.nixlore.dev>
+References: <575590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575759/commits/47ae95de36bc2d960f33c5ea39ab2aa355d68089
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575590#pullrequestreview-5565183620
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
- pkgs/top-level/all-packages.nix                   | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 687661258f3c..4e25530213f7 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -235,6 +235,8 @@
- 
- - `qt.platformTheme` no longer supports the `gtk2` option as GTK 2 had reached end-of-life and will be removed in Nixpkgs.
- 
-+- `pkgs.php` now points to PHP 8.5
-+
- - `services.paperless` has been updated to paperless-ngx 3.0, a major release; review the [upstream v3 migration guide](https://docs.paperless-ngx.com/migration-v3/) before upgrading.
-   - paperless-ngx 3 requires a non-default `PAPERLESS_SECRET_KEY`. The module now generates one automatically, reusing the key from earlier NixOS releases so existing sessions keep working; a key set via `environmentFile` still takes precedence.
-   - The full-text search backend changed from Whoosh to Tantivy. The search index is rebuilt automatically on the first start after upgrading, which can take a while for large document sets.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5696b74c4b32..b9098a42515a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4391,7 +4391,7 @@ with pkgs;
-   # PHP interpreters, packages and extensions.
-   #
-   # Set default PHP interpreter, extensions and packages
--  php = php84;
-+  php = php85;
-   phpExtensions = recurseIntoAttrs php.extensions;
-   phpPackages = recurseIntoAttrs php.packages;
- 
+rewrote '/nix/store/kskf623bhbmly0cvnl3x41a5w04y24yw-setxkbmap-1.3.4' to '/nix/store/ls5dm1j5m4fj76j3i939lbzq77bdrc3a-setxkbmap-1.3.4'
+rewrote '/nix/store/65k5afa60vj19jf77v76ihi8sgrvra1m-setxkbmap-1.3.4' to '/nix/store/ls5dm1j5m4fj76j3i939lbzq77bdrc3a-setxkbmap-1.3.4'
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
