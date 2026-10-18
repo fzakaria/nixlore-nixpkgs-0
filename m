@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma-panel-spacer-extended: 1.16.0 -> 1.16.1
-Date: Sun, 18 Oct 2026 10:20:41 +0000
-Message-ID: <575555.patch.bcedac1172cc@nixpkgs.nixlore.dev>
-In-Reply-To: <575555@nixpkgs.nixlore.dev>
-References: <575555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] okular: add mobile version
+Date: Sun, 18 Oct 2026 10:21:22 +0000
+Message-ID: <575303.rc4306652450@nixpkgs.nixlore.dev>
+In-Reply-To: <575303.patch.8404e15a2ed5@nixpkgs.nixlore.dev>
+References: <575303@nixpkgs.nixlore.dev> <575303.patch.8404e15a2ed5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575555/commits/bcedac1172ccc2715cf8278301d1d8a5130a7afc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575303#discussion_r4306652450
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/kde/gear/okular/default.nix b/pkgs/kde/gear/okular/default.nix
+> @@ -30,7 +40,20 @@ mkKdeDerivation {
+> [...]
+>      discount
+> +
+> +    # Needed at runtime by the mobile UI
+> +    kirigami-addons
+>    ];
+>  
+> +  # Move the mobile (Kirigami) UI into a separate output, so it doesn't show up
+> +  # next to the desktop one. The QML module stays in $out, where the wrapper
 
-diff --git a/pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix b/pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix
-index c4633c65946c..50d8eee3aacd 100644
---- a/pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix
-+++ b/pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "plasma-panel-spacer-extended";
--  version = "1.16.0";
-+  version = "1.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "luisbocanegra";
-     repo = "plasma-panel-spacer-extended";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HmRCdOpwTs9WOnMkzVeB/YjPO+FjD04VpMp0l7Re2XU=";
-+    hash = "sha256-4Pwkz139dU+wUX1ozUTO+NU3W+rOmsBhik2ELTcwK2I=";
-   };
- 
-   nativeBuildInputs = [
+So does this make the mobile version always depend on the desktop one? Should we maybe have a shared lib output instead?
