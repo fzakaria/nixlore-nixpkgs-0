@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/umbriel: fix path of buhdled effects was not linked in the enverionment
-Date: Sun, 18 Oct 2026 15:27:03 +0000
-Message-ID: <575556.merged.1792337223@nixpkgs.nixlore.dev>
-In-Reply-To: <575556@nixpkgs.nixlore.dev>
-References: <575556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.readerwriterlock: 1.0.9 -> 1.0.10
+Date: Sun, 18 Oct 2026 15:28:39 +0000
+Message-ID: <575602.merged.1792337319@nixpkgs.nixlore.dev>
+In-Reply-To: <575602@nixpkgs.nixlore.dev>
+References: <575602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575556
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575602
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5733f4f8cbca0b9acac67c21695b5019f6a7d06.
+Merged into master as 10cc786bba1608373284c19e6c617b0107bae7d0.
