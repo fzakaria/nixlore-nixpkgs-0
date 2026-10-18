@@ -1,62 +1,35 @@
 From: "zirancumin" <zirancumin@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] cdecl: 18.5 -> 18.7.2
-Date: Sun, 18 Oct 2026 05:51:41 +0000
-Message-ID: <575496.patch.5dbddf6a3765@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] maintainers: add zirancumin
+Date: Sun, 18 Oct 2026 05:51:42 +0000
+Message-ID: <575496.patch.ff8c5fbb3c89@nixpkgs.nixlore.dev>
 In-Reply-To: <575496@nixpkgs.nixlore.dev>
 References: <575496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575496/commits/5dbddf6a37652d8078026da0dca82d56e0152714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575496/commits/ff8c5fbb3c89f021ba6874197b69eab9b70d5881
 X-GitHub-Login: zirancumin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cd/cdecl/package.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/cd/cdecl/package.nix b/pkgs/by-name/cd/cdecl/package.nix
-index 494604a65625..93d93d6d5535 100644
---- a/pkgs/by-name/cd/cdecl/package.nix
-+++ b/pkgs/by-name/cd/cdecl/package.nix
-@@ -11,18 +11,23 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cdecl";
--  version = "18.5";
-+  version = "18.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "paul-j-lucas";
-     repo = "cdecl";
-     tag = "cdecl-${finalAttrs.version}";
--    hash = "sha256-cC098+W8cbcumBv+3ZFwGYXmens4u0aQSx5Lvw6maYM=";
-+    hash = "sha256-j6NEKnc/2j4Btlo1fzTWoO0DdqRNV9iksRQCADaW3w8=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d8b07e0ace9c..21b414be2e4a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -32797,6 +32797,12 @@
+     github = "zinzilulo";
+     githubId = 214774502;
    };
- 
-   strictDeps = true;
-   preConfigure = "./bootstrap";
- 
-+  # Manually generate lexer.c to avoid triggering the broken ylwrap logic
-+  preBuild = ''
-+    flex -o src/lexer.c src/lexer.l
-+  '';
-+
-   nativeBuildInputs = [
-     autoconf
-     automake
-@@ -70,9 +75,11 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/paul-j-lucas/cdecl";
-     changelog = "https://github.com/paul-j-lucas/cdecl/blob/cdecl-${finalAttrs.version}/ChangeLog";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ sigmanificient ];
-+    maintainers = with lib.maintainers; [
-+      sigmanificient
-+      zirancumin
-+    ];
-     platforms = lib.platforms.unix;
-     mainProgram = "cdecl";
--    broken = true;
-   };
- })
++  zirancumin = {
++    email = "zirancumin@hotmail.com";
++    github = "zirancumin";
++    githubId = 204525452;
++    name = "zirancumin";
++  };
+   Zirconium419122 = {
+     name = "Rasmus Liaskar";
+     github = "Zirconium419122";
