@@ -1,15 +1,27 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomplate: 5.2.0 -> 5.3.0
-Date: Sun, 18 Oct 2026 10:26:24 +0000
-Message-ID: <575474.c6248740493@nixpkgs.nixlore.dev>
-In-Reply-To: <575474@nixpkgs.nixlore.dev>
-References: <575474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] okular: add mobile version
+Date: Sun, 18 Oct 2026 10:26:46 +0000
+Message-ID: <575303.rc4306666748@nixpkgs.nixlore.dev>
+In-Reply-To: <575303.rc4306653450@nixpkgs.nixlore.dev>
+References: <575303@nixpkgs.nixlore.dev> <575303.rc4306653450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575474#issuecomment-6248740493
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575303#discussion_r4306666748
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/kde/gear/okular/default.nix b/pkgs/kde/gear/okular/default.nix
+> @@ -12,10 +12,20 @@
+> [...]
+>    fetchpatch,
+>    discount,
+> +  kirigami-addons,
+>  }:
+>  mkKdeDerivation {
+>    pname = "okular";
+>  
+> +  outputs = [
+
+Yeah, one package is a hack, two is a statistic. Do you want to do the honors?
