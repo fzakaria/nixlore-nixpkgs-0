@@ -1,47 +1,53 @@
-From: "Hleb Shauchenka" <me@marleb.org>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-machine-learning: fix OpenVINO GPU session loading
-Date: Sun, 18 Oct 2026 15:30:48 +0000
-Message-ID: <575639.patch.2b1c6a6209e0@nixpkgs.nixlore.dev>
-In-Reply-To: <575639@nixpkgs.nixlore.dev>
-References: <575639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asn1scc: init at 4.9.28.0
+Date: Sun, 18 Oct 2026 15:31:40 +0000
+Message-ID: <575640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575639/commits/2b1c6a6209e0ca2cdaca7f3c63d338b3a7d24108
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575640
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolve the OpenVINO C API and OpenCL loader through their Nix store paths. The upstream onnxruntime wheel bundles libopenvino_c.so next to its Python module, but the nixpkgs package provides it through openvino instead.
+This adds the [asn1scc](https://github.com/esa/asn1scc) compiler from the ESA to nixpkgs, which is to my knowledge the only sensible ASN.1 compiler with a Rust output.
 
-Assisted-by: oh-my-pi (openai-codex/gpt-6.1-sol)
+Unfortunately, the test suite was not super easy to integrate into the package because it is not of very good quality, e.g. assumes a certain version of gcc and hard-codes to it, etc.
+
+Yet, I have verified that it works by compiling some ASN.1 files myself and checking the output.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/im/immich-machine-learning/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
-index 2536cd3d6455..dec5d9b09663 100644
---- a/pkgs/by-name/im/immich-machine-learning/package.nix
-+++ b/pkgs/by-name/im/immich-machine-learning/package.nix
-@@ -1,6 +1,8 @@
- {
-   lib,
-   immich,
-+  ocl-icd,
-+  openvino,
-   python3,
-   nixosTests,
-   stdenv,
-@@ -18,6 +20,12 @@ python.pkgs.buildPythonApplication (finalAttrs: {
- 
-   __structuredAttrs = true;
- 
-+  postPatch = ''
-+    substituteInPlace immich_ml/sessions/ort.py \
-+      --replace-fail 'Path(ort.__file__).parent / "capi" / "libopenvino_c.so"' '"${lib.getLib openvino}/lib/libopenvino_c.so"' \
-+      --replace-fail '"libOpenCL.so.1"' '"${lib.getLib ocl-icd}/lib/libOpenCL.so.1"'
-+  '';
-+
-   pythonRelaxDeps = [
-     "onnx"
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/575640
+base-commit: 5413d7cbf423c5f3d65c93c3a0f0d374d55cccee
