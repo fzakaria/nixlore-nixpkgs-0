@@ -1,30 +1,46 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsysprof-capture: correct platforms
-Date: Sun, 18 Oct 2026 05:36:43 +0000
-Message-ID: <575492.patch.4ffe34bab356@nixpkgs.nixlore.dev>
-In-Reply-To: <575492@nixpkgs.nixlore.dev>
-References: <575492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: fix tests on darwin
+Date: Sun, 18 Oct 2026 05:38:35 +0000
+Message-ID: <575487.c6246176973@nixpkgs.nixlore.dev>
+In-Reply-To: <575487@nixpkgs.nixlore.dev>
+References: <575487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575492/commits/4ffe34bab356624bc48adbdcc070ffac37fa663b
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575487#issuecomment-6246176973
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/sysprof/capture.nix | 1 -
- 1 file changed, 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sy/sysprof/capture.nix b/pkgs/by-name/sy/sysprof/capture.nix
-index 4b56197d88c0..8ffe83e91d4d 100644
---- a/pkgs/by-name/sy/sysprof/capture.nix
-+++ b/pkgs/by-name/sy/sysprof/capture.nix
-@@ -35,7 +35,6 @@ stdenv.mkDerivation {
-   meta = sysprof.meta // {
-     description = "Static library for Sysprof capture data generation";
-     license = lib.licenses.bsd2Patent;
--    platforms = lib.platforms.all;
-     pkgConfigModules = [ "sysprof-capture-4" ];
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 575487 -p cargo-tauri`
+Commit: [`027dd1d4c6ae32a5b1d41757d25e6ddda72aeffb`](https://github.com/NixOS/nixpkgs/commit/027dd1d4c6ae32a5b1d41757d25e6ddda72aeffb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/027dd1d4c6ae32a5b1d41757d25e6ddda72aeffb..pull/575487/head))
+Merge: [`bec72c908f0789dc2aa728c65e21fa707a228a0e`](https://github.com/NixOS/nixpkgs/commit/bec72c908f0789dc2aa728c65e21fa707a228a0e)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/39100360009/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- cargo-tauri
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- cargo-tauri
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- cargo-tauri
