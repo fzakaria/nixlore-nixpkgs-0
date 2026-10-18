@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtk: 0.50.0 -> 1.0.1
-Date: Sun, 18 Oct 2026 13:57:13 +0000
-Message-ID: <575549.merged.1792331833@nixpkgs.nixlore.dev>
-In-Reply-To: <575549@nixpkgs.nixlore.dev>
-References: <575549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: improve build determinism
+Date: Sun, 18 Oct 2026 14:00:24 +0000
+Message-ID: <575372.c6250796948@nixpkgs.nixlore.dev>
+In-Reply-To: <575372@nixpkgs.nixlore.dev>
+References: <575372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575549
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575372#issuecomment-6250796948
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd8ad6c3828a4004c66c04e9340b5d660213a5e3.
+The two packages that are still failing in the second `npb` results above are at least in part due to #571330, and therefore will be fixed by #574373.
