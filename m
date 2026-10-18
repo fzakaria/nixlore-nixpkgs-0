@@ -1,17 +1,17 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins: fix update script writing wrong zipHash
-Date: Sun, 18 Oct 2026 15:00:25 +0000
-Message-ID: <572162.c6251399155@nixpkgs.nixlore.dev>
-In-Reply-To: <572162@nixpkgs.nixlore.dev>
-References: <572162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: init at 2.3.0
+Date: Sun, 18 Oct 2026 15:21:59 +0000
+Message-ID: <572363.c6251619480@nixpkgs.nixlore.dev>
+In-Reply-To: <572363@nixpkgs.nixlore.dev>
+References: <572363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572162#issuecomment-6251399155
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572363#issuecomment-6251619480
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you drop the data source changes here?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-cc @nickcao for landing
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7785
