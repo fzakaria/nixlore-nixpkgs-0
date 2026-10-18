@@ -1,26 +1,41 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsysprof-capture: correct platforms
-Date: Sun, 18 Oct 2026 08:57:26 +0000
-Message-ID: <575492.rc4306425620@nixpkgs.nixlore.dev>
-In-Reply-To: <575492.patch.4ffe34bab356@nixpkgs.nixlore.dev>
-References: <575492@nixpkgs.nixlore.dev> <575492.patch.4ffe34bab356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandbox-runtime: 0.0.79 -> 0.0.80
+Date: Sun, 18 Oct 2026 09:01:06 +0000
+Message-ID: <575477.c6247983310@nixpkgs.nixlore.dev>
+In-Reply-To: <575477@nixpkgs.nixlore.dev>
+References: <575477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575492#discussion_r4306425620
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575477#issuecomment-6247983310
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/sysprof/capture.nix b/pkgs/by-name/sy/sysprof/capture.nix
-> @@ -35,7 +35,7 @@ stdenv.mkDerivation {
->    meta = sysprof.meta // {
->      description = "Static library for Sysprof capture data generation";
->      license = lib.licenses.bsd2Patent;
-> -    platforms = lib.platforms.all;
-> +    platforms = lib.platforms.unix;
+## `nixpkgs-review` result
 
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I guess we could also simply remove this line. `sysprof` already sets `platforms = lib.platforms.unix`.
+Command: `nixpkgs-review pr 575477`
+Commit: `75ec922ec4e8bf2ec53541e32ec97231cc2ac7d7`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sandbox-runtime
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- sandbox-runtime
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- sandbox-runtime
