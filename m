@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nushell: add interactiveShellInit option
-Date: Sun, 18 Oct 2026 16:01:12 +0000
-Message-ID: <568943.merged.1792339272@nixpkgs.nixlore.dev>
-In-Reply-To: <568943@nixpkgs.nixlore.dev>
-References: <568943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/direnv: add nushell integration
+Date: Sun, 18 Oct 2026 19:35:42 +0000
+Message-ID: <568949.r5564622701@nixpkgs.nixlore.dev>
+In-Reply-To: <568949@nixpkgs.nixlore.dev>
+References: <568949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568943
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568949#pullrequestreview-5564622701
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d09c291a8cee083690d9cdf847e123cb37f9f64.
+Approved.
+
+Looks good to me, but i don't know nushell.
+
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
