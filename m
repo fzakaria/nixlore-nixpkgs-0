@@ -1,15 +1,17 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightspark: 0.9.0 -> 0.10.0
-Date: Sun, 18 Oct 2026 22:37:39 +0000
-Message-ID: <575616.c6256030503@nixpkgs.nixlore.dev>
-In-Reply-To: <575616@nixpkgs.nixlore.dev>
-References: <575616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iconpack-jade: fix build
+Date: Sun, 18 Oct 2026 22:40:19 +0000
+Message-ID: <575676.r5565381986@nixpkgs.nixlore.dev>
+In-Reply-To: <575676@nixpkgs.nixlore.dev>
+References: <575676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575616#issuecomment-6256030503
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575676#pullrequestreview-5565381986
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
