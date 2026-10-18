@@ -1,51 +1,44 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] floorp-bin: 12.20.1 -> 12.20.2
-Date: Sun, 18 Oct 2026 19:06:25 +0000
-Message-ID: <575713.patch.412e8bfee919@nixpkgs.nixlore.dev>
-In-Reply-To: <575713@nixpkgs.nixlore.dev>
-References: <575713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bend2: 2.0.5 -> 2.0.37
+Date: Sun, 18 Oct 2026 19:07:10 +0000
+Message-ID: <575709.c6253928890@nixpkgs.nixlore.dev>
+In-Reply-To: <575709@nixpkgs.nixlore.dev>
+References: <575709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575713/commits/412e8bfee919189a1eecac157efc64ef55836c79
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575709#issuecomment-6253928890
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/Floorp-Projects/Floorp/compare/v12.20.1...v12.20.2
-Git changelog: https://blog.floorp.app/release/12.20.2
+## :white_check_mark: `nixpkgs-review` result
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575709`
+Commit: [`26c74387e51e594d36591d85c89cc5453b1b2873`](https://github.com/NixOS/nixpkgs/commit/26c74387e51e594d36591d85c89cc5453b1b2873) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26c74387e51e594d36591d85c89cc5453b1b2873..pull/575709/head))
+Merge: [`bb2bebf38c55993d02b92155f9e0cbedbc6bf3fe`](https://github.com/NixOS/nixpkgs/commit/bb2bebf38c55993d02b92155f9e0cbedbc6bf3fe)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/39156934238/attempts/1
+
 ---
- pkgs/by-name/fl/floorp-bin-unwrapped/sources.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-index 3edfd5048203..ae619e5686f2 100644
---- a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-+++ b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-@@ -1,17 +1,17 @@
- {
--  "version": "12.20.1",
-+  "version": "12.20.2",
-   "sources": {
-     "aarch64-linux": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.20.1/floorp-linux-aarch64.tar.xz",
--      "sha256": "22e15319f316b9a087f97234200847e401bd255b16c1b536ada6210a7315c56b"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.20.2/floorp-linux-aarch64.tar.xz",
-+      "sha256": "3521183a928c7e2a43577e1cccb9fc70c71c90ed7538221e1f4435e051d00d22"
-     },
-     "x86_64-linux": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.20.1/floorp-linux-x86_64.tar.xz",
--      "sha256": "9edbf80d4ced1f29b1910048d75b8f23f3905576e11b859f22b38001042060b0"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.20.2/floorp-linux-x86_64.tar.xz",
-+      "sha256": "059a85f0e40c9f3649ae61fe716ecbdde85f06971a600aeec5c3e8f3a0af6004"
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.20.1/floorp-macOS-universal.dmg",
--      "sha256": "06c31a6ae08b2819fd7c56080ca2aed44c085beabe72f48b106f1540d55c2e64"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.20.2/floorp-macOS-universal.dmg",
-+      "sha256": "f45684a19cd787cc78e151fc6d60fbc9605b3526a7f272fa1d2c896905824674"
-     }
-   }
- }
+  :white_check_mark: 1 package built:
+
+- bend2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bend2
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bend2
