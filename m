@@ -1,32 +1,30 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] latte-integrale: fix build with stdc++17
-Date: Sun, 18 Oct 2026 18:59:05 +0000
-Message-ID: <575710.patch.1cfa3904fd00@nixpkgs.nixlore.dev>
-In-Reply-To: <575710@nixpkgs.nixlore.dev>
-References: <575710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] defuddle: 0.19.4 -> 0.19.5
+Date: Sun, 18 Oct 2026 19:00:04 +0000
+Message-ID: <575568.c6253855148@nixpkgs.nixlore.dev>
+In-Reply-To: <575568@nixpkgs.nixlore.dev>
+References: <575568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575710/commits/1cfa3904fd0003baef1f6accf6fbedda460da371
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575568#issuecomment-6253855148
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/latte-integrale/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@surfaceflinger wants to merge this PR.
 
-diff --git a/pkgs/by-name/la/latte-integrale/package.nix b/pkgs/by-name/la/latte-integrale/package.nix
-index 57060b7864e9..5798e43acc9b 100644
---- a/pkgs/by-name/la/latte-integrale/package.nix
-+++ b/pkgs/by-name/la/latte-integrale/package.nix
-@@ -28,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
-+  # fails with configure: error: C compiler cannot create executables
-+  makeFlags = lib.optionals stdenv.hostPlatform.isLinux [ "CXXFLAGS=-std=gnu++17" ];
-+
-   buildInputs = [
-     gmp
-     ntl
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: surfaceflinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: surfaceflinger is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
