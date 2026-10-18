@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-next-26.05] libx11: 1.8.13 -> 1.8.14
-Date: Sun, 18 Oct 2026 18:39:22 +0000
-Message-ID: <575706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libx11: 1.8.13 -> 1.8.14
+Date: Sun, 18 Oct 2026 18:39:23 +0000
+Message-ID: <575706.patch.758d338833fe@nixpkgs.nixlore.dev>
+In-Reply-To: <575706@nixpkgs.nixlore.dev>
+References: <575706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575706/commits/758d338833fea6fd689f0bac18ecdba78d7af8af
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-next-26.05`, triggered by a label in #574991.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e7fb77e13dcfd9196c6bc944972e6ab1bda33339)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575706
-base-commit: 3ee3fe490f731c6d5fdf953f89ba4c631444167c
+ pkgs/by-name/li/libx11/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/li/libx11/package.nix b/pkgs/by-name/li/libx11/package.nix
+index aaf77bf3a701..08e2b297af61 100644
+--- a/pkgs/by-name/li/libx11/package.nix
++++ b/pkgs/by-name/li/libx11/package.nix
+@@ -14,7 +14,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libx11";
+-  version = "1.8.13";
++  version = "1.8.14";
+ 
+   outputs = [
+     "out"
+@@ -24,17 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/lib/libX11-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-aWBvSFwsB8FO9k91t7sybUhYevM3ldmrPmB8C1+U8Rw=";
++    hash = "sha256-u8eMRiFxdGVcKzKxOK0RnzrBX1CAi00LOiZ3pLGvyVA=";
+   };
+ 
+-  patches = [
+-    # fixes CVE-2026-88806
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/6d4432b13c0b3b6a644c13de9c793a14db48d545.patch";
+-      hash = "sha256-ahsf/DYeaOjkd9TcH9ZkfzB9qAaj4jRNi1AGyjoIycY=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
