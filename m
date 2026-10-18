@@ -1,15 +1,28 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sox_ng: 14.7.1.2 -> 14.8.1
-Date: Sun, 18 Oct 2026 11:20:19 +0000
-Message-ID: <575406.merged.1792322419@nixpkgs.nixlore.dev>
-In-Reply-To: <575406@nixpkgs.nixlore.dev>
-References: <575406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] okular: add mobile version
+Date: Sun, 18 Oct 2026 11:20:23 +0000
+Message-ID: <575303.rc4306815642@nixpkgs.nixlore.dev>
+In-Reply-To: <575303.rc4306652450@nixpkgs.nixlore.dev>
+References: <575303@nixpkgs.nixlore.dev> <575303.rc4306652450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575406
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575303#discussion_r4306815642
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a60542f8f457c99781eb3b9571be8a72011f6a74.
+> diff --git a/pkgs/kde/gear/okular/default.nix b/pkgs/kde/gear/okular/default.nix
+> @@ -30,7 +40,20 @@ mkKdeDerivation {
+> [...]
+>      discount
+> +
+> +    # Needed at runtime by the mobile UI
+> +    kirigami-addons
+>    ];
+>  
+> +  # Move the mobile (Kirigami) UI into a separate output, so it doesn't show up
+> +  # next to the desktop one. The QML module stays in $out, where the wrapper
+
+Yes. Making a shared lib output isn't that easy - we would need to bypass `qtOwnPathsHook` somehow that would add dependency to $out anyway. Asked LLM to do that and it isn't looking pretty :)
+Also, other apps might want to use some parts of okular at runtime, so we would need to specify `outputsToInstall = [ "out" "lib" ]`.
