@@ -1,27 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos: switch to kernel-bound systemd by default
-Date: Sun, 18 Oct 2026 03:37:45 +0000
-Message-ID: <569868.rc4305589158@nixpkgs.nixlore.dev>
-In-Reply-To: <569868.patch.2e6d0f31866c@nixpkgs.nixlore.dev>
-References: <569868@nixpkgs.nixlore.dev> <569868.patch.2e6d0f31866c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode, opencode-desktop: 1.19.0 -> 2.0.32
+Date: Sun, 18 Oct 2026 05:36:22 +0000
+Message-ID: <569770.rc4305885985@nixpkgs.nixlore.dev>
+In-Reply-To: <569770.patch.5253ee8797e6@nixpkgs.nixlore.dev>
+References: <569770@nixpkgs.nixlore.dev> <569770.patch.5253ee8797e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569868#discussion_r4305589158
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569770#discussion_r4305885985
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -259,7 +267,17 @@ in
->  
->    options.systemd = {
->  
-> -    package = mkPackageOption pkgs "systemd" { };
-> +    package = mkOption {
-> +      type = types.package;
-> +      default = config.boot.kernelPackages.systemd or pkgs.systemd;
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -4,14 +4,15 @@
+> [...]
+>    models-dev,
+>    nodejs,
+>    nix-update-script,
+>    ripgrep,
+>    sysctl,
+> -  installShellFiles,
+>    versionCheckHook,
+> +  wayland,
 
-https://hydra.nixos.org/eval/1830348?filter=.systemd&compare=1830315&full=#tabs-now-fail
-
-kernelPackages.systemd is failing on 6.1 and 6.6, not sure if that is worth trying to fix or if you just want to guard this on >= 6.12?
+I imagine some people would not be too keen on bringing in the wayland closure for a CLI tool, is there a way to make this optional (even if on by default)?
