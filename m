@@ -1,15 +1,17 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] grimoire-deadlock: init at 1.35.1
-Date: Sun, 18 Oct 2026 19:50:26 +0000
-Message-ID: <519608.c6254379145@nixpkgs.nixlore.dev>
+Date: Sun, 18 Oct 2026 19:53:23 +0000
+Message-ID: <519608.c6254408167@nixpkgs.nixlore.dev>
 In-Reply-To: <519608@nixpkgs.nixlore.dev>
 References: <519608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519608#issuecomment-6254379145
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519608#issuecomment-6254408167
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated the package to build from source using the above-mentioned upstream code. This is great!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7792
