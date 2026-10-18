@@ -1,24 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] okular: add mobile version
-Date: Sun, 18 Oct 2026 10:34:24 +0000
-Message-ID: <575303.rc4306686959@nixpkgs.nixlore.dev>
-In-Reply-To: <575303.rc4306655446@nixpkgs.nixlore.dev>
-References: <575303@nixpkgs.nixlore.dev> <575303.rc4306655446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nam-shub-of-enki: init at 0-unstable-2026-08-16
+Date: Sun, 18 Oct 2026 10:36:04 +0000
+Message-ID: <575149.r5562569277@nixpkgs.nixlore.dev>
+In-Reply-To: <575149@nixpkgs.nixlore.dev>
+References: <575149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575303#discussion_r4306686959
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575149#pullrequestreview-5562569277
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/okular/default.nix b/pkgs/kde/gear/okular/default.nix
-> @@ -30,7 +40,20 @@ mkKdeDerivation {
->      djvulibre
->      ebook_tools
->      discount
-> +
-> +    # Needed at runtime by the mobile UI
-> +    kirigami-addons
+Approved.
 
-I guess that can work, yeah. Are you sure you need the `/share`?
+didn't actually test it with my iocaine instance (and probably won't be able to for a while) but the package builds fine on `aarch64-linux` and looks good
+
+Reviewed-by: imnotpoz <imnotpoz@users.noreply.github.com>
