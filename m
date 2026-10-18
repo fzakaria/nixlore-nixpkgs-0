@@ -1,42 +1,35 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "paotsaq" <paotsaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridcraft: init at 0.7.0
-Date: Sun, 18 Oct 2026 00:06:17 +0000
-Message-ID: <572121.c6243523979@nixpkgs.nixlore.dev>
-In-Reply-To: <572121@nixpkgs.nixlore.dev>
-References: <572121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Refactor/readme and stylesheet
+Date: Sun, 18 Oct 2026 03:25:59 +0000
+Message-ID: <572065.rc4305560848@nixpkgs.nixlore.dev>
+In-Reply-To: <572065.rc4232310304@nixpkgs.nixlore.dev>
+References: <572065@nixpkgs.nixlore.dev> <572065.rc4232310304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572121#issuecomment-6243523979
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065#discussion_r4305560848
+X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -197,110 +76,11 @@ Watermelon
+> [...]
+> -## Reference {#foo-reference}
+> -
+> -### `buildFooPackage` {#foo-buildFooPackage}
+> -
+> -Builds a Foo application from source.
+> -
+> -#### Inputs {#foo-buildFooPackage-inputs}
+> +The Nixpkgs manual follows a set of conventions.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+Only now did I realise how confusing it is that Nixpkgs has a meaning both as _manual_ and _repository_... 
 
-Command: `nixpkgs-review pr 572121`
-Commit: [`b33ffc74d4069ad8a7204464df58fdef80b520d0`](https://github.com/NixOS/nixpkgs/commit/b33ffc74d4069ad8a7204464df58fdef80b520d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b33ffc74d4069ad8a7204464df58fdef80b520d0..pull/572121/head))
-Merge: [`4edd4d6cc5a3bbc8318bd806a5831cbe445bf9f7`](https://github.com/NixOS/nixpkgs/commit/4edd4d6cc5a3bbc8318bd806a5831cbe445bf9f7)
+In the current state of `doc/README.md`, all NixOS references are incidental, and I suppose this is intended as the NixOS manual lives elsewhere (`nixos/doc`)... even though [it refers back to this file](https://nixos.org/manual/nixos/unstable/#chap-contributing).
 
-Triggered by @sophronesis (13190573)
-Logs: https://github.com/sophronesis/nixpkgs-review-gha/actions/runs/39074289320/attempts/1
+I think that your suggested rewording  _(all documentation within the Nixpkgs repository_) works really well to cover _all manuals_, but, as of now, it's never clear in this document (especially reading top to bottom) that there exists more than one manual.
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+This tension is something I personally struggle with, because `nixpkgs/doc` seems to be the natural place to look for docs on `nixpkgs` the repo. By making `nixpkgs/doc/README.md` mention _all documentation within the Nixpkgs repository_, it seems like it would be an entry point for the documentation of the repository.
 
-- gridcraft
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- gridcraft
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- gridcraft
+I don't want to derail this PR into the structure of all the documentation of the repo (although I'd be happy to discuss it!), and I just want to make sure we are on the same page. I think `nixpkgs/doc/README.md` should definitely be a reference _towards documentation in the repository_ (including Nixpkgs manual _and_ NixOS manual).
