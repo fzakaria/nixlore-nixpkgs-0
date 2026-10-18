@@ -1,19 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] keepassxc: fix CVE-2026-69150
-Date: Sun, 18 Oct 2026 00:05:49 +0000
-Message-ID: <575370.r5560730602@nixpkgs.nixlore.dev>
-In-Reply-To: <575370@nixpkgs.nixlore.dev>
-References: <575370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.45 -> 0.1.0
+Date: Sun, 18 Oct 2026 00:08:07 +0000
+Message-ID: <575132.merged.1792282087@nixpkgs.nixlore.dev>
+In-Reply-To: <575132@nixpkgs.nixlore.dev>
+References: <575132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575370#pullrequestreview-5560730602
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575132
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM (can't use the merge bot because of commit check bot)
-
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+Merged into master as 67fec275e2f06502bc681c4ce0dd453056ff58e7.
