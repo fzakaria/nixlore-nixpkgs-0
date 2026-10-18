@@ -1,36 +1,36 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] SDL2_image: add pkg-config tester
-Date: Sun, 18 Oct 2026 09:30:01 +0000
-Message-ID: <575541.patch.8ae17a120fda@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] SDL2_mixer: add pkg-config tester
+Date: Sun, 18 Oct 2026 09:30:02 +0000
+Message-ID: <575541.patch.0a9e9cb7e9a5@nixpkgs.nixlore.dev>
 In-Reply-To: <575541@nixpkgs.nixlore.dev>
 References: <575541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575541/commits/8ae17a120fdadecbfa72092168a87886af351832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575541/commits/0a9e9cb7e9a570a1ebac167925d59b933a6bb32e
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/SDL2_image/package.nix | 8 ++++++++
+ pkgs/by-name/sd/SDL2_mixer/package.nix | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/sd/SDL2_image/package.nix b/pkgs/by-name/sd/SDL2_image/package.nix
-index 219dcb1bf695..d512054c43ed 100644
---- a/pkgs/by-name/sd/SDL2_image/package.nix
-+++ b/pkgs/by-name/sd/SDL2_image/package.nix
-@@ -10,6 +10,7 @@
-   pkg-config,
-   stdenv,
-   zlib,
+diff --git a/pkgs/by-name/sd/SDL2_mixer/package.nix b/pkgs/by-name/sd/SDL2_mixer/package.nix
+index 1cac2348555b..47960b9c32ce 100644
+--- a/pkgs/by-name/sd/SDL2_mixer/package.nix
++++ b/pkgs/by-name/sd/SDL2_mixer/package.nix
+@@ -15,6 +15,7 @@
+   wavpack,
+   libxmp,
+   game-music-emu,
 +  testers,
    # Boolean flags
-   enableSTB ? true,
-   ## Darwin headless will hang when trying to run the SDL test program
-@@ -67,12 +68,19 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
+   enableSdltest ? (!stdenv.hostPlatform.isDarwin),
+ }:
+@@ -76,12 +77,19 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.enableFeature true "music-ogg-vorbis")
+   ];
  
 +  passthru = {
 +    tests.pkg-config = testers.hasPkgConfigModules {
@@ -39,12 +39,12 @@ index 219dcb1bf695..d512054c43ed 100644
 +  };
 +
    meta = {
-     description = "SDL image library";
-     homepage = "https://github.com/libsdl-org/SDL_image";
+     homepage = "https://github.com/libsdl-org/SDL_mixer";
+     description = "SDL multi-channel audio mixer library";
      license = lib.licenses.zlib;
      teams = [ lib.teams.sdl ];
      platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "SDL2_image" ];
++    pkgConfigModules = [ "SDL2_mixer" ];
      identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "libsdl" finalAttrs.version;
    };
  })
