@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sparsediffpy: 0.6.1 -> 0.8.0
-Date: Sun, 18 Oct 2026 00:56:29 +0000
-Message-ID: <575454.patch.2b6aa75254fc@nixpkgs.nixlore.dev>
-In-Reply-To: <575454@nixpkgs.nixlore.dev>
-References: <575454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pretty: 0.3.0 -> 0.3.1
+Date: Sun, 18 Oct 2026 00:59:03 +0000
+Message-ID: <575383.c6243981048@nixpkgs.nixlore.dev>
+In-Reply-To: <575383@nixpkgs.nixlore.dev>
+References: <575383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575454/commits/2b6aa75254fcf5685db975d66d1108a6952542bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575383#issuecomment-6243981048
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sparsediffpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@VZstless wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/sparsediffpy/default.nix b/pkgs/development/python-modules/sparsediffpy/default.nix
-index 666042fe9794..54612427246a 100644
---- a/pkgs/development/python-modules/sparsediffpy/default.nix
-+++ b/pkgs/development/python-modules/sparsediffpy/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sparsediffpy";
--  version = "0.6.1";
-+  version = "0.8.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
-     # SparseDiffEngine is built from source and their cmake does not support finding it on the
-     # system. We fallback to using the git submodule approach for now.
-     fetchSubmodules = true;
--    hash = "sha256-W0S7VpPrthj5IuXkqPgb9YwuebcjF1e4rAKcStRowII=";
-+    hash = "sha256-KEYhEdWQp3Ze9e51gqE4IpHeXk0M8unlnDbc/9y45r0=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: VZstless is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: VZstless is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
