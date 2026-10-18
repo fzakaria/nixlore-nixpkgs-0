@@ -1,19 +1,33 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enumer: wrap GO path, and reduce bin size
-Date: Sun, 18 Oct 2026 17:19:59 +0000
-Message-ID: <574673.r5564033303@nixpkgs.nixlore.dev>
-In-Reply-To: <574673@nixpkgs.nixlore.dev>
-References: <574673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] praat: quick fix for CVE-2026-110698
+Date: Sun, 18 Oct 2026 18:00:39 +0000
+Message-ID: <574675.r5564180882@nixpkgs.nixlore.dev>
+In-Reply-To: <574675@nixpkgs.nixlore.dev>
+References: <574675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574673#pullrequestreview-5564033303
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574675#pullrequestreview-5564180882
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Verified that it errors without the wrapper and at least gets past the error without it. Don't have a codebase to test functionality against.
+Looks fine, let's try to backport it like that. The patch is small, it might apply cleanly on 26.05.
 
-Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574675`
+Commit: `703eb616f135dbeaeb23afd466adff8aba3d97fa`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- praat
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
