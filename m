@@ -1,17 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openxcom-extended: init at 8.7.1; openxcom: update, modernize
-Date: Sun, 18 Oct 2026 18:47:52 +0000
-Message-ID: <575042.c6253732239@nixpkgs.nixlore.dev>
-In-Reply-To: <575042@nixpkgs.nixlore.dev>
-References: <575042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefisettings: 0-unstable-2026-10-02 -> 0-unstable-2026-10-13
+Date: Sun, 18 Oct 2026 19:01:41 +0000
+Message-ID: <574826.c6253871790@nixpkgs.nixlore.dev>
+In-Reply-To: <574826@nixpkgs.nixlore.dev>
+References: <574826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575042#issuecomment-6253732239
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574826#issuecomment-6253871790
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a question: on darwin if you try to launch the game without the game files the screen is completely black. Looks like the text is black on a black background, I fixed it but I do wonder if linux also reproduces this.
-
-I will post a diff here after I test it properly on darwin, but I'd like to know if that specific bug is darwin-only.
+@NixOS/nixpkgs-merge-bot merge
