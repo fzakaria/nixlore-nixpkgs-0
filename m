@@ -1,15 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uefisettings: 0-unstable-2026-10-02 -> 0-unstable-2026-10-13
-Date: Sun, 18 Oct 2026 19:22:40 +0000
-Message-ID: <574826.merged.1792351360@nixpkgs.nixlore.dev>
-In-Reply-To: <574826@nixpkgs.nixlore.dev>
-References: <574826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.monai: 1.5.2 -> 1.6.1
+Date: Sun, 18 Oct 2026 19:23:21 +0000
+Message-ID: <575044.r5564580723@nixpkgs.nixlore.dev>
+In-Reply-To: <575044@nixpkgs.nixlore.dev>
+References: <575044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574826
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575044#pullrequestreview-5564580723
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d7b59e180af74447274c33e18d758296f2a265b.
+Approved.
+
+Looks fine, changelogs seems fine for a backport.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575044`
+Commit: `7167b636fd2777405c8d2caf25843f47a08a1261`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python313Packages.monai
+- python314Packages.monai
+- python313Packages.torchio
+- python314Packages.torchio
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
