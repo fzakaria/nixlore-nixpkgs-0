@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "louwers" <louwers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfp: add riscv64-linux support
-Date: Sun, 18 Oct 2026 13:37:29 +0000
-Message-ID: <573179.merged.1792330649@nixpkgs.nixlore.dev>
-In-Reply-To: <573179@nixpkgs.nixlore.dev>
-References: <573179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bobby: 50.0.2 -> 51.0.2
+Date: Sun, 18 Oct 2026 15:53:43 +0000
+Message-ID: <573337.c6251941321@nixpkgs.nixlore.dev>
+In-Reply-To: <573337@nixpkgs.nixlore.dev>
+References: <573337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573179
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573337#issuecomment-6251941321
+X-GitHub-Login: louwers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f12a003d43c13f37fab71bc9a297dbee1a3b50a2.
+FWIW this runs fine on GNOME 50.
