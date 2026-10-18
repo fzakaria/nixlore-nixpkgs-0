@@ -1,70 +1,51 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.bsuite: sort inputs
-Date: Sun, 18 Oct 2026 12:53:58 +0000
-Message-ID: <575599.patch.949616e27c84@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.bsuite: remove invalid patches
+Date: Sun, 18 Oct 2026 12:53:59 +0000
+Message-ID: <575599.patch.a20d4946a80c@nixpkgs.nixlore.dev>
 In-Reply-To: <575599@nixpkgs.nixlore.dev>
 References: <575599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575599/commits/949616e27c841e91eed6c4d12917472198ba16ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575599/commits/a20d4946a80c2c580993d13087cc2bb1296ef8ef
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bsuite/default.nix         | 28 +++++++++++--------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+ .../development/python-modules/bsuite/default.nix | 15 ---------------
+ 1 file changed, 15 deletions(-)
 
 diff --git a/pkgs/development/python-modules/bsuite/default.nix b/pkgs/development/python-modules/bsuite/default.nix
-index 4bfe96128888..783ddc125d1c 100644
+index 783ddc125d1c..c35a5a7b4203 100644
 --- a/pkgs/development/python-modules/bsuite/default.nix
 +++ b/pkgs/development/python-modules/bsuite/default.nix
-@@ -1,30 +1,36 @@
- {
-   lib,
--  absl-py,
-   buildPythonPackage,
--  distrax,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  absl-py,
-   dm-env,
--  dm-haiku,
--  dm-sonnet,
-   dm-tree,
+@@ -26,7 +26,6 @@
+   dm-haiku,
+   dm-sonnet,
+   fetchPypi,
 -  fetchpatch,
--  fetchPypi,
-   frozendict,
-   gym,
-   matplotlib,
-   mizani,
--  optax,
-   pandas,
-   patsy,
-   plotnine,
--  pytestCheckHook,
--  rlax,
-   scikit-image,
-   scipy,
--  setuptools,
-   statsmodels,
--  tensorflow-probability,
-   termcolor,
-+
-+  # tests
-+  distrax,
-+  dm-haiku,
-+  dm-sonnet,
-+  fetchPypi,
-+  fetchpatch,
-+  optax,
-+  pytestCheckHook,
-+  rlax,
-+  tensorflow-probability,
- }:
+   optax,
+   pytestCheckHook,
+   rlax,
+@@ -43,20 +42,6 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-GPHmxJ/0CSKItlfk+YPHeUaTMA+4U81l1Z4Cfe+hikA=";
+   };
  
- buildPythonPackage (finalAttrs: {
+-  patches = [
+-    # Convert np.int -> np.int32 since np.int is deprecated, https://github.com/google-deepmind/bsuite/pull/48
+-    (fetchpatch {
+-      url = "https://github.com/google-deepmind/bsuite/pull/48/commits/f8d81b2f1c27ef2c8c71ae286001ed879ea306ab.patch";
+-      hash = "sha256-FXtvVS+U8brulq8Z27+yWIimB+kigGiUOIv1SHb1TA8=";
+-    })
+-    # Replace imp with importlib, https://github.com/google-deepmind/bsuite/pull/50
+-    (fetchpatch {
+-      name = "replace-imp.patch";
+-      url = "https://github.com/google-deepmind/bsuite/commit/d08b63655c7efa5b5bb0f35e825e17549d23e812.patch";
+-      hash = "sha256-V5p/6edNXTpEckuSuxJ/mvfJng5yE/pfeMoYbvlNpEo=";
+-    })
+-  ];
+-
+   build-system = [ setuptools ];
+ 
+   dependencies = [
