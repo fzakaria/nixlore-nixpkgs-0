@@ -1,116 +1,74 @@
-From: "C4 Patino" <c4patino@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.harlequin-mysql: init at 1.4.0
-Date: Sun, 18 Oct 2026 20:35:21 +0000
-Message-ID: <575743.patch.5fee721c0494@nixpkgs.nixlore.dev>
-In-Reply-To: <575743@nixpkgs.nixlore.dev>
-References: <575743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zls_0_16: 0.16.0 -> 0.16.1
+Date: Sun, 18 Oct 2026 20:35:37 +0000
+Message-ID: <575740.c6254837945@nixpkgs.nixlore.dev>
+In-Reply-To: <575740@nixpkgs.nixlore.dev>
+References: <575740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575743/commits/5fee721c0494cbe365988f1bb6a67392cad9c7b7
-X-GitHub-Login: c4patino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575740#issuecomment-6254837945
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/harlequin/package.nix         |  2 +
- .../harlequin-mysql/default.nix               | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/harlequin-mysql/default.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-index acfedcc450a5..404de1c7c441 100644
---- a/pkgs/by-name/ha/harlequin/package.nix
-+++ b/pkgs/by-name/ha/harlequin/package.nix
-@@ -9,6 +9,7 @@
-   writableTmpDirAsHomeHook,
-   withPostgresAdapter ? true,
-   withBigQueryAdapter ? true,
-+  withMysqlAdapter ? true,
-   withOdbcAdapter ? true,
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-@@ -62,6 +63,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     ]
-     ++ lib.optionals withPostgresAdapter [ harlequin-postgres ]
-     ++ lib.optionals withBigQueryAdapter [ harlequin-bigquery ]
-+    ++ lib.optionals withMysqlAdapter [ harlequin-mysql ]
-     ++ lib.optionals withOdbcAdapter [ harlequin-odbc ];
- 
-   pythonImportsCheck = [
-diff --git a/pkgs/development/python-modules/harlequin-mysql/default.nix b/pkgs/development/python-modules/harlequin-mysql/default.nix
-new file mode 100644
-index 000000000000..6f0a9f1a4abd
---- /dev/null
-+++ b/pkgs/development/python-modules/harlequin-mysql/default.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonAtLeast,
-+  hatchling,
-+  duckdb,
-+  mysql-connector-python,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "harlequin-mysql";
-+  version = "1.4.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tconbeer";
-+    repo = "harlequin-mysql";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-iaVVYRLWnuwH2huEW/mpzN+BD36S8tdPxWvupwUsxY0=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  # harlequin loads this adapter as a plugin, so depending on harlequin would
-+  # create a cycle, as harlequin can depend on this package.
-+  pythonRemoveDeps = [
-+    "harlequin"
-+  ];
-+
-+  # The requirement is <10, but nixpkgs only ships newer major versions.
-+  pythonRelaxDeps = [
-+    "mysql-connector-python"
-+  ];
-+
-+  dependencies = [
-+    mysql-connector-python
-+  ]
-+  ++ lib.optionals (pythonAtLeast "3.14") [
-+    duckdb
-+  ];
-+
-+  # The test suite needs harlequin (removed above) and a live MySQL server.
-+  doCheck = false;
-+
-+  meta = {
-+    description = "A Harlequin adapter for MySQL and MariaDB";
-+    homepage = "https://github.com/tconbeer/harlequin-mysql";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      c4patino
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9caef2cbfdbd..372fa2c57860 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7547,6 +7547,8 @@ self: super: with self; {
- 
-   harlequin-bigquery = callPackage ../development/python-modules/harlequin-bigquery { };
- 
-+  harlequin-mysql = callPackage ../development/python-modules/harlequin-mysql { };
-+
-   harlequin-odbc = callPackage ../development/python-modules/harlequin-odbc { };
- 
-   harlequin-postgres = callPackage ../development/python-modules/harlequin-postgres { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`9d6f106`](https://github.com/Defelo/nixpkgs-review-gha/commit/9d6f106d4d71055be36c9a54bcb9e326e632a931))
+
+Command: `nixpkgs-review pr 575740 --tests`
+Commit: [`ea832b0e2ca6ea17cd5f5e0340862ce214dace8b`](https://github.com/NixOS/nixpkgs/commit/ea832b0e2ca6ea17cd5f5e0340862ce214dace8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea832b0e2ca6ea17cd5f5e0340862ce214dace8b..pull/575740/head))
+Merge: [`ae4af77655900dcd95d9a426ed33509b45c33049`](https://github.com/NixOS/nixpkgs/commit/ae4af77655900dcd95d9a426ed33509b45c33049)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/39163374053/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/lxja48xnkrgyd5lsxlvqjci82mjz7if4-zls-0.16.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/dbqhbwqxr30zkhvd4jalqkq0panh4h42-zls-0.16.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/4v2h5ilw2fl6m5fapcf9qh9y9mby6anh-zls-0.16.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- zls (zls_0_16)
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- zls (zls_0_16)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- zls (zls_0_16)
