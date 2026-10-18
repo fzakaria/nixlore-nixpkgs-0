@@ -1,26 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kanru" <kanru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sure: init nixos module
-Date: Sat, 17 Oct 2026 15:51:10 +0000
-Message-ID: <532586.r5558596410@nixpkgs.nixlore.dev>
-In-Reply-To: <532586@nixpkgs.nixlore.dev>
-References: <532586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fprintd: Add separate enablePam option to fprintd service
+Date: Sun, 18 Oct 2026 02:21:11 +0000
+Message-ID: <533026.r5561091715@nixpkgs.nixlore.dev>
+In-Reply-To: <533026@nixpkgs.nixlore.dev>
+References: <533026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532586#pullrequestreview-5558596410
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533026#pullrequestreview-5561091715
+X-GitHub-Login: kanru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Looks reasonable and backwards compatible.
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: kanru <kanru@users.noreply.github.com>
