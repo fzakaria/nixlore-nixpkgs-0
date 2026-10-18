@@ -1,50 +1,54 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "proski" <proski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cdecl: use autoreconfHook
-Date: Sun, 18 Oct 2026 05:51:44 +0000
-Message-ID: <575496.patch.29c8a95657bf@nixpkgs.nixlore.dev>
-In-Reply-To: <575496@nixpkgs.nixlore.dev>
-References: <575496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tiddlywiki: use `mkPackageOption`
+Date: Sun, 18 Oct 2026 05:56:53 +0000
+Message-ID: <575497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575496/commits/29c8a95657bf6724b5d0c2110c6e57a9bb3315cd
-X-GitHub-Login: zirancumin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575497
+X-GitHub-Login: proski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cd/cdecl/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+Add a new `services.tiddlywiki.package` option defaulting to `pkgs.tiddlywiki`. The option makes it possible to use a different package e.g. a newer or older version of tiddlywiki.
 
-diff --git a/pkgs/by-name/cd/cdecl/package.nix b/pkgs/by-name/cd/cdecl/package.nix
-index 6b81f241b636..0ea3650205cb 100644
---- a/pkgs/by-name/cd/cdecl/package.nix
-+++ b/pkgs/by-name/cd/cdecl/package.nix
-@@ -2,8 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  autoconf,
--  automake,
-+  autoreconfHook,
-   bison,
-   flex,
-   readline,
-@@ -21,7 +20,6 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   strictDeps = true;
--  preConfigure = "./bootstrap";
- 
-   # Manually generate lexer.c to avoid triggering the broken ylwrap logic
-   preBuild = ''
-@@ -29,8 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   nativeBuildInputs = [
--    autoconf
--    automake
-+    autoreconfHook
-     bison
-     flex
-   ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+Tested in a VM in 3 configurations:
+* services.tiddlywiki.package is unset - tiddlywiki starts normally
+* services.tiddlywiki.package is `pkgs.coreutils` - the tiddlywiki service fails as expected
+* services.tiddlywiki.package is `pkgs.tiddlywiki` - the tiddlywiki service starts normally
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575497
+base-commit: 8fe4700e7ed586e0725176c7d97f461ee81c19ef
