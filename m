@@ -1,35 +1,15 @@
-From: "Robbe Van Petegem" <git@robbevp.be>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] ruby_3_4: 3.4.9 -> 3.4.11
-Date: Sun, 18 Oct 2026 05:19:58 +0000
-Message-ID: <575490.patch.841c647cf71a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_011/100]_[Backport_staging-26.05]_ruby=5F3=5F3:_3.3.10_-?= =?utf-8?q?>_3.3.12,_ruby=5F3=5F4:_3.4.9_=E2=80=A6?=
+Date: Sun, 18 Oct 2026 05:19:59 +0000
+Message-ID: <575490.patch.16edf01b6fff@nixpkgs.nixlore.dev>
 In-Reply-To: <575490@nixpkgs.nixlore.dev>
 References: <575490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490/commits/841c647cf71a35d6bc2523fa4b36da41e94bda81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575490/commits/16edf01b6fffa4861ba8880ea4aece46d5729d40
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ruby/ruby/releases/tag/v3_4_11
-(cherry picked from commit 1fba02bd8c5663535127704ebae9af89744e5eb5)
----
- pkgs/development/interpreters/ruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 623f077a2220..31526b5617d0 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -405,8 +405,8 @@ in
-   };
- 
-   ruby_3_4 = generic {
--    version = rubyVersion "3" "4" "9" "";
--    hash = "sha256-e7TU9egHzCclHRTZ1ghtGCxbJYdRkeRKsVtwnNen3Zw=";
-+    version = rubyVersion "3" "4" "11" "";
-+    hash = "sha256-XCK+RFJDErPUM9aHObzFMGM7HaXvi6CvoKN2gNoX094=";
-     cargoHash = "sha256-5Tp8Kth0yO89/LIcU8K01z6DdZRr8MAA0DPKqDEjIt0=";
-   };
- 
+[nixlore: commit 16edf01b6fffa4861ba8880ea4aece46d5729d40 is a merge and has no patch of its own.]
