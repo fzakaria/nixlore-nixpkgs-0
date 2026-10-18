@@ -1,53 +1,498 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "Clara Engler" <cve@cve.cx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asn1scc: init at 4.9.28.0
-Date: Sun, 18 Oct 2026 15:31:40 +0000
-Message-ID: <575640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asn1scc: init at 4.9.28.0
+Date: Sun, 18 Oct 2026 15:31:41 +0000
+Message-ID: <575640.patch.e4cdb9896efb@nixpkgs.nixlore.dev>
+In-Reply-To: <575640@nixpkgs.nixlore.dev>
+References: <575640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575640/commits/e4cdb9896efbd359449c2f59892f143b7a13b838
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the [asn1scc](https://github.com/esa/asn1scc) compiler from the ESA to nixpkgs, which is to my knowledge the only sensible ASN.1 compiler with a Rust output.
-
-Unfortunately, the test suite was not super easy to integrate into the package because it is not of very good quality, e.g. assumes a certain version of gcc and hard-codes to it, etc.
-
-Yet, I have verified that it works by compiling some ASN.1 files myself and checking the output.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575640
-base-commit: 5413d7cbf423c5f3d65c93c3a0f0d374d55cccee
+ pkgs/by-name/as/asn1scc/deps.json   | 372 ++++++++++++++++++++++++++++
+ pkgs/by-name/as/asn1scc/package.nix |  49 ++++
+ pkgs/by-name/as/asn1scc/test.nix    |  36 +++
+ 3 files changed, 457 insertions(+)
+ create mode 100644 pkgs/by-name/as/asn1scc/deps.json
+ create mode 100644 pkgs/by-name/as/asn1scc/package.nix
+ create mode 100644 pkgs/by-name/as/asn1scc/test.nix
+
+diff --git a/pkgs/by-name/as/asn1scc/deps.json b/pkgs/by-name/as/asn1scc/deps.json
+new file mode 100644
+index 000000000000..10f145b15bde
+--- /dev/null
++++ b/pkgs/by-name/as/asn1scc/deps.json
+@@ -0,0 +1,372 @@
++[
++  {
++    "pname": "Argu",
++    "version": "6.2.5",
++    "hash": "sha256-5HcZcvco4e8+hgLhzlxk7ZmFVLtZL9LVr7LbmXsLmNU="
++  },
++  {
++    "pname": "coverlet.collector",
++    "version": "3.2.0",
++    "hash": "sha256-2aM3pKX5toQQRLKpH5ArzND2Rgq1fSpMsLxcEDbat+M="
++  },
++  {
++    "pname": "FSharp.Collections.ParallelSeq",
++    "version": "1.2.0",
++    "hash": "sha256-2/3Bs9shlzkNGvR+m0R9Izb8UUb8VKO60dAlBDiIUls="
++  },
++  {
++    "pname": "FSharp.Core",
++    "version": "4.6.2",
++    "hash": "sha256-17QZc+S6FPSiHnrWOEuIxL1Aw1UZiXX0v58KeTuk2Sw="
++  },
++  {
++    "pname": "FSharp.Core",
++    "version": "6.0.0",
++    "hash": "sha256-aQDRgiGC7iTyzNEmvyd2RBCDcLG0I1dbfncHlkbeUMI="
++  },
++  {
++    "pname": "FSharp.Core",
++    "version": "9.0.300-beta.25079.4",
++    "hash": "sha256-GoHmLWad7fOC4XEVoUWg900H0V29wKxJm0ybEYOnfWU="
++  },
++  {
++    "pname": "FsToolkit.ErrorHandling",
++    "version": "2.7.0",
++    "hash": "sha256-J5Mf5ManlsEMcy/DZoIlWAii6lFVJotUBFTwY6G1LUk="
++  },
++  {
++    "pname": "MediatR",
++    "version": "8.1.0",
++    "hash": "sha256-dyqhDG1NJjY1b+dj37sMmklGkxAm3zKdhh2lBJ0/HTM="
++  },
++  {
++    "pname": "Microsoft.Bcl.AsyncInterfaces",
++    "version": "1.0.0",
++    "hash": "sha256-cC29sl84h4uVyJq2IPiRNk1G27Zx/Ebn7hLPXbMqvQE="
++  },
++  {
++    "pname": "Microsoft.Bcl.AsyncInterfaces",
++    "version": "1.1.1",
++    "hash": "sha256-fAcX4sxE0veWM1CZBtXR/Unky+6sE33yrV7ohrWGKig="
++  },
++  {
++    "pname": "Microsoft.Build",
++    "version": "17.7.2",
++    "hash": "sha256-k35nFdPxC8t0zAltVSmAJtsepp/ubNIjPOsJ6k8jSqM="
++  },
++  {
++    "pname": "Microsoft.Build.Framework",
++    "version": "17.7.2",
++    "hash": "sha256-fNWmVQYFTJDveAGmxEdNqJRAczV6+Ep8RA8clKBJFqw="
++  },
++  {
++    "pname": "Microsoft.CodeCoverage",
++    "version": "17.7.2",
++    "hash": "sha256-FfKMhyVEAiRd3VDkotnFHnSmlYGQTh4ZqkEF2+8sriY="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration",
++    "version": "2.0.0",
++    "hash": "sha256-SSemrjaokMnzOF8ynrgEV6xEh4TlesUE7waW2BLuWns="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration",
++    "version": "3.0.0",
++    "hash": "sha256-lpP5mBEYnDZIS/ceg8U35Tq/Ve20q8WoGzOw9+6wIJc="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "2.0.0",
++    "hash": "sha256-jveXZPNvx30uWT3q80OA1YaSb4K/KGOhlyun97IXn8Y="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "3.0.0",
++    "hash": "sha256-GJDvt3qFAif5ToFjHgs8imCaUER7yvYJghnlYXiHrHU="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Binder",
++    "version": "2.0.0",
++    "hash": "sha256-7GVLiJupIL3BS5XgB44M95TxzF4KwvVUsShko+pqO98="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Binder",
++    "version": "3.0.0",
++    "hash": "sha256-fyepoZ8UhC9qbFt1eD0crVWoeVYL5l/Skz5Qs4WBJZA="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "2.0.0",
++    "hash": "sha256-+KqiuV8ncy9b1xhtDExh4s4U57tKxqx4pAyr6d//EQU="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "3.0.0",
++    "hash": "sha256-RyT+m4OsHb1csXt5OYtjdx8LIsRlOKEWzSbAm4jfCzM="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "2.0.0",
++    "hash": "sha256-H1rEnq/veRWvmp8qmUsrQkQIcVlKilUNzmmKsxJ0md8="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "3.0.0",
++    "hash": "sha256-dGTb6sHsjZ86fiLnwbauGf9CQdN7G96lCM4ADjaSSBs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging",
++    "version": "3.0.0",
++    "hash": "sha256-GfRf11n3wZj92l6e0n5uTMY4KdPZCMWQHWraeyhWNKk="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "3.0.0",
++    "hash": "sha256-p70uTENWQc0J7ibLHlRHWk3RYZg0DMP3g2m4kAUaoxA="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "2.0.0",
++    "hash": "sha256-EMvaXxGzueI8lT97bYJQr0kAj1IK0pjnAcWN82hTnzw="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "3.0.0",
++    "hash": "sha256-43Unnj57IA5OzebT6XMAXylzDDBuk8KNFaR4chRE/e8="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
++    "version": "2.0.0",
++    "hash": "sha256-lD4xwvlLRLdJ2WdaHWGpEIRWOtWcvbr4ccD8v2QeTMc="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "2.0.0",
++    "hash": "sha256-q44LtMvyNEKSvgERvA+BrasKapP92Sc91QR4u2TJ9/Y="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "3.0.0",
++    "hash": "sha256-cwlj0X19gngcOB7kpODhF/h96/L6psMLBIOd2pf3CbU="
++  },
++  {
++    "pname": "Microsoft.NET.StringTools",
++    "version": "17.7.2",
++    "hash": "sha256-hQE07TCgcQuyu9ZHVq2gPDb0+xe8ECJUdrgh17bJP4o="
++  },
++  {
++    "pname": "Microsoft.NET.Test.Sdk",
++    "version": "17.7.2",
++    "hash": "sha256-EMtV5zcucAcJMGIb/KSqIQnK7PA6aJCgZSobc+5t6SE="
++  },
++  {
++    "pname": "Microsoft.NETCore.Platforms",
++    "version": "1.1.0",
++    "hash": "sha256-FeM40ktcObQJk4nMYShB61H/E8B7tIKfl9ObJ0IOcCM="
++  },
++  {
++    "pname": "Microsoft.NETCore.Targets",
++    "version": "1.1.0",
++    "hash": "sha256-0AqQ2gMS8iNlYkrD+BxtIg7cXMnr9xZHtKAuN4bjfaQ="
++  },
++  {
++    "pname": "Microsoft.TestPlatform.ObjectModel",
++    "version": "17.7.2",
++    "hash": "sha256-uOe3ELE7iAusTBgxhsx78d4lBw28eDTew13ZnW2bsnU="
++  },
++  {
++    "pname": "Microsoft.TestPlatform.TestHost",
++    "version": "17.7.2",
++    "hash": "sha256-pox8kez5tgXX4mAiu9qybrlI7oURzPm7YsCd42N4+us="
++  },
++  {
++    "pname": "Microsoft.VisualStudio.Threading",
++    "version": "16.7.56",
++    "hash": "sha256-V2HB/0j+I/3iUT7mEVyeF11P/61cSpYcZQa1LnXuoI8="
++  },
++  {
++    "pname": "Microsoft.VisualStudio.Threading.Analyzers",
++    "version": "16.7.56",
++    "hash": "sha256-4lsL6hg1mposZ62buQWBud1B4raV8Pl+BkyvM4FraRM="
++  },
++  {
++    "pname": "Microsoft.VisualStudio.Validation",
++    "version": "15.5.31",
++    "hash": "sha256-/NWbGyad7wejY8QyxK8YWTgiRiUGjimaBgoLkWxOCao="
++  },
++  {
++    "pname": "Microsoft.Win32.SystemEvents",
++    "version": "7.0.0",
++    "hash": "sha256-i6JojctqrqfJ4Wa+BDtaKZEol26jYq5DTQHar2M9B64="
++  },
++  {
++    "pname": "MSTest.TestAdapter",
++    "version": "3.1.1",
++    "hash": "sha256-TLysbO9bgiztIap44o875ZPpuVAOC6ueaRTKsiVicXg="
++  },
++  {
++    "pname": "MSTest.TestFramework",
++    "version": "3.1.1",
++    "hash": "sha256-Vqu+IDuYjiR39QOJW7GHiH7CeF2cBfNIYYTXmVeeb9E="
++  },
++  {
++    "pname": "Nerdbank.Streams",
++    "version": "2.6.81",
++    "hash": "sha256-0Zshmi1IMWj9/MKUieffpgJxKhJyVgBXPKMg9RSDkRs="
++  },
++  {
++    "pname": "Newtonsoft.Json",
++    "version": "11.0.2",
++    "hash": "sha256-YhlAbGfwoxQzxb3Hef4iyV9eGdPQJJNd2GgSR0jsBJ0="
++  },
++  {
++    "pname": "Newtonsoft.Json",
++    "version": "13.0.1",
++    "hash": "sha256-K2tSVW4n4beRPzPu3rlVaBEMdGvWSv/3Q1fxaDh4Mjo="
++  },
++  {
++    "pname": "NuGet.Frameworks",
++    "version": "6.5.0",
++    "hash": "sha256-ElqfN4CcKxT3hP2qvxxObb4mnBlYG89IMxO0Sm5oZ2g="
++  },
++  {
++    "pname": "OmniSharp.Extensions.JsonRpc",
++    "version": "0.19.5",
++    "hash": "sha256-iwluvSBBemilT9iW3TDMB1D6bzKx+fgsalNu1tnYjEY="
++  },
++  {
++    "pname": "OmniSharp.Extensions.JsonRpc.Generators",
++    "version": "0.19.5",
++    "hash": "sha256-aAvS2DLVWtgLTxRwRDPb7cOALN7Anpejd6jRJLonTNU="
++  },
++  {
++    "pname": "OmniSharp.Extensions.LanguageProtocol",
++    "version": "0.19.5",
++    "hash": "sha256-Mcxq+aAYWUpyWVWU8VUgWeFeAuRbQRxjNATSZvjKj7I="
++  },
++  {
++    "pname": "OmniSharp.Extensions.LanguageServer",
++    "version": "0.19.5",
++    "hash": "sha256-lWL4Y+zKMCMV5pK4BuLBk0UczIz3anqgUlYqkgGrfTM="
++  },
++  {
++    "pname": "OmniSharp.Extensions.LanguageServer.Shared",
++    "version": "0.19.5",
++    "hash": "sha256-cBhiB/69T2b3xu+/D5o+AanglYTuaXU5OfIOW3WtnzE="
++  },
++  {
++    "pname": "Serilog",
++    "version": "2.10.0",
++    "hash": "sha256-+8wilkt+VVvW+KFWuLryj7cSFpz9D+sz92KYWICAcSE="
++  },
++  {
++    "pname": "Serilog",
++    "version": "2.5.0",
++    "hash": "sha256-oOf6KDVOq/uf/I18N0N/u5q7DPlQ/5T/TLsOtOqdA1M="
++  },
++  {
++    "pname": "Serilog",
++    "version": "2.8.0",
++    "hash": "sha256-MBL9AWGV8UthhiHXnqH3EsfIyXnxdLWqAdFa6QvQ2To="
++  },
++  {
++    "pname": "Serilog.Extensions.Logging",
++    "version": "3.0.1",
++    "hash": "sha256-KtHMMnepmEpOlHrIGlUkK6Vq1L0iBBnFGavbUtvxOBk="
++  },
++  {
++    "pname": "Serilog.Sinks.Debug",
++    "version": "2.0.0",
++    "hash": "sha256-/PLVAE33lTdUEXdahkI5ddFiGZufWnvfsOodQsFB8sQ="
++  },
++  {
++    "pname": "Serilog.Sinks.File",
++    "version": "4.1.0",
++    "hash": "sha256-ir1quhEV0eLu65sZfJd+SlTcyJVQ/iJDVJb+4GC6x+c="
++  },
++  {
++    "pname": "System.Configuration.ConfigurationManager",
++    "version": "4.4.0",
++    "hash": "sha256-+8wGYllXnIxRzy9dLhZFB88GoPj8ivYXS0KUfcivT8I="
++  },
++  {
++    "pname": "System.Configuration.ConfigurationManager",
++    "version": "7.0.0",
++    "hash": "sha256-SgBexTTjRn23uuXvkzO0mz0qOfA23MiS4Wv+qepMLZE="
++  },
++  {
++    "pname": "System.Diagnostics.EventLog",
++    "version": "7.0.0",
++    "hash": "sha256-aSK1lQN9a/guffT8jUW+zKc5bOIvKRcds/XbVk766Jo="
++  },
++  {
++    "pname": "System.Drawing.Common",
++    "version": "7.0.0",
++    "hash": "sha256-t4FBgTMhuOA5FA23fg0WQOGuH0njV7hJXST/Ln/Znks="
++  },
++  {
++    "pname": "System.IO",
++    "version": "4.3.0",
++    "hash": "sha256-ruynQHekFP5wPrDiVyhNiRIXeZ/I9NpjK5pU+HPDiRY="
++  },
++  {
++    "pname": "System.IO.FileSystem.Primitives",
++    "version": "4.3.0",
++    "hash": "sha256-LMnfg8Vwavs9cMnq9nNH8IWtAtSfk0/Fy4s4Rt9r1kg="
++  },
++  {
++    "pname": "System.IO.Pipelines",
++    "version": "4.7.3",
++    "hash": "sha256-nis1vH2bdwxvbKm00PYvGzIbmCwX9U5AbJFOU3oqVzY="
++  },
++  {
++    "pname": "System.Reactive",
++    "version": "4.4.1",
++    "hash": "sha256-inA6nw9CX0g/AeygMwJoARGOY79pli/jLF54CweUqD8="
++  },
++  {
++    "pname": "System.Reflection.MetadataLoadContext",
++    "version": "7.0.0",
++    "hash": "sha256-VYl6SFD130K9Aw4eJH16ApJ9Sau4Xu0dcxEip2veuTI="
++  },
++  {
++    "pname": "System.Runtime.Handles",
++    "version": "4.3.0",
++    "hash": "sha256-KJ5aXoGpB56Y6+iepBkdpx/AfaJDAitx4vrkLqR7gms="
++  },
++  {
++    "pname": "System.Security.Cryptography.ProtectedData",
++    "version": "4.4.0",
++    "hash": "sha256-Ri53QmFX8I8UH0x4PikQ1ZA07ZSnBUXStd5rBfGWFOE="
++  },
++  {
++    "pname": "System.Security.Cryptography.ProtectedData",
++    "version": "7.0.0",
++    "hash": "sha256-aS5fVYrujUCkAnth2QQPp8knG169BsK/BX8lqaHRSZc="
++  },
++  {
++    "pname": "System.Security.Permissions",
++    "version": "7.0.0",
++    "hash": "sha256-DOFoX+AKRmrkllykHheR8FfUXYx/Ph+I/HYuReQydXI="
++  },
++  {
++    "pname": "System.Text.Encoding",
++    "version": "4.3.0",
++    "hash": "sha256-GctHVGLZAa/rqkBNhsBGnsiWdKyv6VDubYpGkuOkBLg="
++  },
++  {
++    "pname": "System.Text.Encoding.Extensions",
++    "version": "4.3.0",
++    "hash": "sha256-vufHXg8QAKxHlujPHHcrtGwAqFmsCD6HKjfDAiHyAYc="
++  },
++  {
++    "pname": "System.Threading.Tasks",
++    "version": "4.3.0",
++    "hash": "sha256-Z5rXfJ1EXp3G32IKZGiZ6koMjRu0n8C1NGrwpdIen4w="
++  },
++  {
++    "pname": "System.Windows.Extensions",
++    "version": "7.0.0",
++    "hash": "sha256-yRivIiENFKMxbSh8SZ/fmKjshwBdFXzbKmZcfDZwKYc="
++  }
++]
+diff --git a/pkgs/by-name/as/asn1scc/package.nix b/pkgs/by-name/as/asn1scc/package.nix
+new file mode 100644
+index 000000000000..4fd962ead922
+--- /dev/null
++++ b/pkgs/by-name/as/asn1scc/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  pkgs,
++  buildDotnetModule,
++  callPackage,
++  dotnetCorePackages,
++  fetchFromGitHub,
++  nix-update-script,
++  testers,
++}:
++buildDotnetModule (finalAttrs: {
++  pname = "asn1scc";
++  version = "4.9.28.0";
++
++  src = fetchFromGitHub {
++    owner = "esa";
++    repo = "asn1scc";
++    tag = finalAttrs.version;
++    hash = "sha256-0hyyeUIK3oAx16DvV4CqCrW131de0f7QLN5/EyU9Qf0=";
++  };
++
++  nativeBuildInputs = with pkgs; [ jre ];
++  nugetDeps = ./deps.json;
++
++  dotnet-sdk = dotnetCorePackages.sdk_10_0;
++  dotnet-runtime = dotnetCorePackages.runtime_10_0;
++
++  executables = [ "asn1scc" ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      run = callPackage ./test.nix { asn1scc = finalAttrs.finalPackage; };
++      version = testers.testVersion { package = finalAttrs.finalPackage; };
++    };
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  meta = {
++    mainProgram = "asn1scc";
++    homepage = "https://www.thanassis.space/asn1.html";
++    description = "Open Source ASN.1 Compiler";
++    license = lib.licenses.gpl2;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ cve ];
++  };
++})
+diff --git a/pkgs/by-name/as/asn1scc/test.nix b/pkgs/by-name/as/asn1scc/test.nix
+new file mode 100644
+index 000000000000..d586210f237b
+--- /dev/null
++++ b/pkgs/by-name/as/asn1scc/test.nix
+@@ -0,0 +1,36 @@
++# Compiles a simple ASN.1 file and checks whether the output is valid C.
++{
++  runCommand,
++  gcc,
++  asn1scc,
++  writeText,
++}:
++let
++  asn1File = writeText "foo.asn1" ''
++    FooProtocol DEFINITIONS ::= BEGIN
++      FooQuestion ::= SEQUENCE {
++        id   INTEGER,
++        ack  BOOLEAN
++      }
++
++      FooAnswer ::= SEQUENCE {
++        id  INTEGER,
++        ack BOOLEAN
++      }
++
++    END
++  '';
++in
++runCommand "asn1scc-test-run"
++  {
++    nativeBuildInputs = [
++      asn1scc
++      gcc
++    ];
++  }
++  ''
++    asn1scc --c-lang ${asn1File}
++    gcc -c asn1crt.c
++    gcc -c *-foo.c
++    touch $out
++  ''
