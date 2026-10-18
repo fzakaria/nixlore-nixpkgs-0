@@ -1,17 +1,41 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 18.10.4 -> 18.11.0
-Date: Sun, 18 Oct 2026 02:02:37 +0000
-Message-ID: <574152.c6244521875@nixpkgs.nixlore.dev>
-In-Reply-To: <574152@nixpkgs.nixlore.dev>
-References: <574152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-cli: 2.40.0 -> 2.41.0
+Date: Sun, 18 Oct 2026 02:44:35 +0000
+Message-ID: <574112.c6244853991@nixpkgs.nixlore.dev>
+In-Reply-To: <574112@nixpkgs.nixlore.dev>
+References: <574112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574152#issuecomment-6244521875
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574112#issuecomment-6244853991
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> based on timestamps, it seems upstream re-published this tag...
+## `nixpkgs-review` result
 
-@adamcstephens I heard someone tripped by this while updating their system, while ideally we should wait newer versions being brought in `nixos-unstable`, did you ask the upstream why they intentionally moved the tag? (Note that I don't use this)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 574112`
+Commit: `0929d20d19565d0ba9ad1d00b2c02dfba592ba81`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- _1password-cli
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- _1password-cli
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- _1password-cli
