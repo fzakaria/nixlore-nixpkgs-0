@@ -1,37 +1,31 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/tt-rss: use php84
-Date: Sun, 18 Oct 2026 21:52:26 +0000
-Message-ID: <575759.patch.6363a86317cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/roundcube: use php85
+Date: Sun, 18 Oct 2026 21:52:27 +0000
+Message-ID: <575759.patch.1d251f39b495@nixpkgs.nixlore.dev>
 In-Reply-To: <575759@nixpkgs.nixlore.dev>
 References: <575759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575759/commits/6363a86317cddc310ce7ceb0f03d17b00af5da07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575759/commits/1d251f39b495366fcb04ff1b3543d2b22af032fa
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise the test fails with
-
-    machine # [   10.916519] tt-rss[800]: [21:47:40/800] Migration finished, current version: 151
-    machine # [   10.927926] tt-rss[800]: [21:47:40/800] !! Fatal error: The predefined locally scoped $http_response_header variable is deprecated, call http_get_last_response_headers() instead (plugins.local/feediron/init.php:426)
 ---
- nixos/modules/services/web-apps/tt-rss.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/mail/roundcube.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
-index eb33661a8637..14b6665b9f4b 100644
---- a/nixos/modules/services/web-apps/tt-rss.nix
-+++ b/nixos/modules/services/web-apps/tt-rss.nix
-@@ -479,8 +479,8 @@ in
+diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+index 6a1712af58da..de1d9a7f1cda 100644
+--- a/nixos/modules/services/mail/roundcube.nix
++++ b/nixos/modules/services/mail/roundcube.nix
+@@ -9,7 +9,7 @@ let
+   fpm = config.services.phpfpm.pools.roundcube;
+   localDB = cfg.database.host == "localhost";
+   user = cfg.database.username;
+-  phpWithPspell = pkgs.php84.withExtensions ({ enabled, all }: [ all.pspell ] ++ enabled);
++  phpWithPspell = pkgs.php85.withExtensions ({ enabled, all }: [ all.pspell ] ++ enabled);
  
-       phpPackage = lib.mkOption {
-         type = lib.types.package;
--        default = pkgs.php;
--        defaultText = "pkgs.php";
-+        default = pkgs.php84;
-+        defaultText = "pkgs.php84";
-         description = ''
-           php package to use for php fpm and update daemon.
-         '';
+   env = {
+     ASPELL_CONF = "dict-dir ${pkgs.aspellWithDicts (_: cfg.dicts)}/lib/aspell";
