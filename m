@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: use FFmpeg v8
-Date: Sun, 18 Oct 2026 08:37:37 +0000
-Message-ID: <573316.merged.1792312657@nixpkgs.nixlore.dev>
-In-Reply-To: <573316@nixpkgs.nixlore.dev>
-References: <573316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thokr: 0.5.0 -> 0.7.0
+Date: Sun, 18 Oct 2026 10:08:42 +0000
+Message-ID: <573315.r5562492816@nixpkgs.nixlore.dev>
+In-Reply-To: <573315@nixpkgs.nixlore.dev>
+References: <573315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573316
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573315#pullrequestreview-5562492816
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da5c0a8370d8e342a191c610e91d4fc281025046.
+Approved.
+
+Reviewed-by: AiyionPrime <AiyionPrime@users.noreply.github.com>
