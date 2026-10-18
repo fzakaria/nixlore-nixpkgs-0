@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tonewinner-rs232: 1.2.2 -> 1.3.0
-Date: Sun, 18 Oct 2026 10:24:54 +0000
-Message-ID: <575551.merged.1792319094@nixpkgs.nixlore.dev>
-In-Reply-To: <575551@nixpkgs.nixlore.dev>
-References: <575551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] okular: add mobile version
+Date: Sun, 18 Oct 2026 10:25:49 +0000
+Message-ID: <575303.rc4306664076@nixpkgs.nixlore.dev>
+In-Reply-To: <575303.rc4306653450@nixpkgs.nixlore.dev>
+References: <575303@nixpkgs.nixlore.dev> <575303.rc4306653450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575551
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575303#discussion_r4306664076
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a48827025b7142f8aa7911c7e73759256f30485.
+> diff --git a/pkgs/kde/gear/okular/default.nix b/pkgs/kde/gear/okular/default.nix
+> @@ -12,10 +12,20 @@
+> [...]
+>    fetchpatch,
+>    discount,
+> +  kirigami-addons,
+>  }:
+>  mkKdeDerivation {
+>    pname = "okular";
+>  
+> +  outputs = [
+
+It was done similarly here: https://github.com/NixOS/nixpkgs/blob/e0b46fefdea0b666445e3d9a481c307d7be32e0f/pkgs/kde/plasma/plasma-workspace/default.nix#L48 so it might be useful :)
