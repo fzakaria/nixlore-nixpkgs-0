@@ -1,15 +1,15 @@
-From: "Fijxu" <Fijxu@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] crystal: 1.20.x -> 1.21.x; crystalline: 0.18.0 -> 0.20.0
-Date: Sun, 18 Oct 2026 08:06:28 +0000
-Message-ID: <575465.c6247450913@nixpkgs.nixlore.dev>
-In-Reply-To: <575465@nixpkgs.nixlore.dev>
-References: <575465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-next-26.05] tinysparql: include upstream patch for sqlite float-related test fixes
+Date: Sun, 18 Oct 2026 08:15:28 +0000
+Message-ID: <575520.merged.1792311328@nixpkgs.nixlore.dev>
+In-Reply-To: <575520@nixpkgs.nixlore.dev>
+References: <575520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575465#issuecomment-6247450913
-X-GitHub-Login: Fijxu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575520
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ty!
+Merged into staging-next-26.05 as 618b7368c327f827ce388d9f1e625d5962a176df.
