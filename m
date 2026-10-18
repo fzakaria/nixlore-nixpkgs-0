@@ -2,14 +2,14 @@ From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: janus-gateway: security issues < 1.4.3
 Date: Sun, 18 Oct 2026 11:20:29 +0000
-Message-ID: <573573.c6249286820@nixpkgs.nixlore.dev>
+Message-ID: <573573.closed.1792322429@nixpkgs.nixlore.dev>
 In-Reply-To: <573573@nixpkgs.nixlore.dev>
 References: <573573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573573#issuecomment-6249286820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573573
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by #566498.
+Closed.
