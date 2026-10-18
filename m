@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "lebensterben" <lebensterben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] armagetronad: 0.2.9.3.0 -> 0.2.9.3.1
-Date: Sun, 18 Oct 2026 19:38:15 +0000
-Message-ID: <575508.merged.1792352295@nixpkgs.nixlore.dev>
-In-Reply-To: <575508@nixpkgs.nixlore.dev>
-References: <575508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxgw-wenkai-tc: 1.522 -> 1.530
+Date: Sun, 18 Oct 2026 19:49:32 +0000
+Message-ID: <575412.r5564668151@nixpkgs.nixlore.dev>
+In-Reply-To: <575412@nixpkgs.nixlore.dev>
+References: <575412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575508
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575412#pullrequestreview-5564668151
+X-GitHub-Login: lebensterben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 16735912ee0ef9eeef4939575a90e3dc50563a75.
+Approved.
+
+LGTM
+
+Reviewed-by: lebensterben <lebensterben@users.noreply.github.com>
