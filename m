@@ -1,49 +1,15 @@
-From: "zendo" <linzway@qq.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helixnotes: fix pnpm hash
-Date: Sun, 18 Oct 2026 01:11:20 +0000
-Message-ID: <575457.patch.878f5538da77@nixpkgs.nixlore.dev>
-In-Reply-To: <575457@nixpkgs.nixlore.dev>
-References: <575457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.posthog: 7.62.0 -> 7.71.0
+Date: Sun, 18 Oct 2026 01:16:24 +0000
+Message-ID: <575415.merged.1792286184@nixpkgs.nixlore.dev>
+In-Reply-To: <575415@nixpkgs.nixlore.dev>
+References: <575415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575457/commits/878f5538da773daa3005b1004acedcc143f3da3f
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575415
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/helixnotes/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/he/helixnotes/package.nix b/pkgs/by-name/he/helixnotes/package.nix
-index 2231538eeb10..84ed3e0edc5e 100644
---- a/pkgs/by-name/he/helixnotes/package.nix
-+++ b/pkgs/by-name/he/helixnotes/package.nix
-@@ -5,7 +5,7 @@
-   fetchPnpmDeps,
-   cargo-tauri,
-   pnpmConfigHook,
--  pnpm,
-+  pnpm_11,
-   nodejs,
-   pkg-config,
-   jq,
-@@ -32,14 +32,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-+    pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-mwM4439o+j8C9XhSHh9QB3nMSVObxmQmbdoTeMs1bVc=";
-+    hash = "sha256-xfzamKcryQIYBm+b3dul0lRK3O8+sLVF4vibVS3NWGU=";
-   };
- 
-   nativeBuildInputs = [
-     cargo-tauri.hook
-     pnpmConfigHook
--    pnpm
-+    pnpm_11
-     nodejs
-     pkg-config
-     jq
+Merged into master as 638af23b175180cfcb43c2ad177869b1df503976.
