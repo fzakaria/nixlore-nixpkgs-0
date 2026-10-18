@@ -1,51 +1,70 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] t3code: fix name
-Date: Sun, 18 Oct 2026 17:56:41 +0000
-Message-ID: <575686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] t3code: use stable Electron app name
+Date: Sun, 18 Oct 2026 17:56:42 +0000
+Message-ID: <575686.patch.53feaacf4b24@nixpkgs.nixlore.dev>
+In-Reply-To: <575686@nixpkgs.nixlore.dev>
+References: <575686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575686/commits/53feaacf4b245d152edd971f3a05a2ec6d2d708d
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close https://github.com/NixOS/nixpkgs/issues/575671
+Electron takes the app name from package.json `productName`, which is
+also the safeStorage keyring/Keychain identity, so the upstream Alpha ->
+Beta rename broke decryption of existing secrets. Install package.json
+with `name: "t3code"` and no `productName`, like the official builds.
 
-Follow up after https://github.com/NixOS/nixpkgs/pull/575132
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Cursor (Claude Fable 5.1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575686
-base-commit: 1af298929399ac163c09c2fa951e095f04ed9071
+ pkgs/by-name/t3/t3code/unwrapped.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
+index 9eda7a3fe6e1..c54f40454601 100644
+--- a/pkgs/by-name/t3/t3code/unwrapped.nix
++++ b/pkgs/by-name/t3/t3code/unwrapped.nix
+@@ -4,6 +4,7 @@
+   electron_44,
+   fetchFromGitHub,
+   installShellFiles,
++  jq,
+   lib,
+   libicns,
+   libsecret,
+@@ -28,7 +29,7 @@
+ stdenv.mkDerivation (
+   finalAttrs:
+   let
+-    appName = "T3 Code (Alpha)";
++    appName = "T3 Code (Beta)";
+     electron = electron_44;
+     pnpm = pnpm_11;
+     desktopIcon =
+@@ -63,6 +64,7 @@ stdenv.mkDerivation (
+ 
+     nativeBuildInputs = [
+       installShellFiles
++      jq
+       makeBinaryWrapper
+       node-gyp
+       nodejs
+@@ -145,9 +147,15 @@ stdenv.mkDerivation (
+       cp --recursive --no-preserve=mode node_modules "$out"/libexec/t3code
+       cp --recursive --no-preserve=mode apps/server/{node_modules,dist} "$out"/libexec/t3code/apps/server
+       cp --recursive --no-preserve=mode \
+-        apps/desktop/{package.json,node_modules,dist-electron} \
++        apps/desktop/{node_modules,dist-electron} \
+         "$out"/libexec/t3code/apps/desktop
+ 
++      # Electron derives the app name, and with it the safeStorage keyring /
++      # Keychain identity, from `productName` or `name`. Use `t3code` like the
++      # official builds so encrypted data stays readable across rebrands.
++      jq '.name = "t3code" | del(.productName)' apps/desktop/package.json \
++        > "$out"/libexec/t3code/apps/desktop/package.json
++
+       mkdir --parents "$out"/libexec/t3code/apps/desktop/prod-resources
+       install --mode=444 ${desktopIcon} \
+         "$out"/libexec/t3code/apps/desktop/prod-resources/icon.png
