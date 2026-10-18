@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-panel-spacer-extended: 1.16.0 -> 1.16.1
-Date: Sun, 18 Oct 2026 11:34:46 +0000
-Message-ID: <575555.merged.1792323286@nixpkgs.nixlore.dev>
-In-Reply-To: <575555@nixpkgs.nixlore.dev>
-References: <575555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-orgs: 0.188 -> 0.192
+Date: Sun, 18 Oct 2026 11:36:53 +0000
+Message-ID: <575543.merged.1792323413@nixpkgs.nixlore.dev>
+In-Reply-To: <575543@nixpkgs.nixlore.dev>
+References: <575543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575555
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8a74dd3e72700588bf2825a408c254e8a520886.
+Merged into master as 2b8d57d8265f2c3bc59a0cdbf4b4cfbf30f76bf7.
