@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub-store: 2.42.3 -> 2.42.5
-Date: Sun, 18 Oct 2026 02:34:24 +0000
-Message-ID: <575146.c6244774781@nixpkgs.nixlore.dev>
-In-Reply-To: <575146@nixpkgs.nixlore.dev>
-References: <575146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: 26.1013.31256 -> 26.1013.40934
+Date: Sun, 18 Oct 2026 02:34:25 +0000
+Message-ID: <575359.c6244774904@nixpkgs.nixlore.dev>
+In-Reply-To: <575359@nixpkgs.nixlore.dev>
+References: <575359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575146#issuecomment-6244774781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575359#issuecomment-6244774904
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,8 +20,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
