@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-allauth: 65.19.7 -> 65.20.0
-Date: Sun, 18 Oct 2026 08:53:34 +0000
-Message-ID: <575533.patch.47dc23536f03@nixpkgs.nixlore.dev>
-In-Reply-To: <575533@nixpkgs.nixlore.dev>
-References: <575533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsysprof-capture: correct platforms
+Date: Sun, 18 Oct 2026 08:54:27 +0000
+Message-ID: <575492.r5562198922@nixpkgs.nixlore.dev>
+In-Reply-To: <575492@nixpkgs.nixlore.dev>
+References: <575492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575533/commits/47dc23536f0383af79d521f691c09706726948e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575492#pullrequestreview-5562198922
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-allauth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
-index 2a3c3cc431e1..8118803de676 100644
---- a/pkgs/development/python-modules/django-allauth/default.nix
-+++ b/pkgs/development/python-modules/django-allauth/default.nix
-@@ -41,14 +41,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-allauth";
--  version = "65.19.7";
-+  version = "65.20.0";
-   pyproject = true;
- 
-   src = fetchFromCodeberg {
-     owner = "allauth";
-     repo = "django-allauth";
-     tag = version;
--    hash = "sha256-AqwlJZQz9uzsQtQBTZq3F9RSyUVX1p5EWBbfonzMK+s=";
-+    hash = "sha256-cAxrgKuIl9wlAU3luje8w2YdDlcPlGamw/qEhBphzhA=";
-   };
- 
-   nativeBuildInputs = [ gettext ];
+Reviewed-by: thunze <thunze@users.noreply.github.com>
