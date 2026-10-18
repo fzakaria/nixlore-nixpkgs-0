@@ -1,57 +1,97 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtk: 0.50.0 -> 1.0.1
-Date: Sun, 18 Oct 2026 09:52:27 +0000
-Message-ID: <575549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtk: 0.50.0 -> 1.0.1
+Date: Sun, 18 Oct 2026 09:52:28 +0000
+Message-ID: <575549.patch.e529d68ad3bc@nixpkgs.nixlore.dev>
+In-Reply-To: <575549@nixpkgs.nixlore.dev>
+References: <575549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575549/commits/e529d68ad3bc55e89133aec9942d44034223a920
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix: https://nixpkgs-update-logs.nixos.org/rtk/2026-10-16.log
-
 Diff: https://github.com/rtk-ai/rtk/compare/v0.50.0...v1.0.1
+
 Changelog: https://github.com/rtk-ai/rtk/blob/v1.0.1/CHANGELOG.md
 
-- Provide missing test tools, fix hardcoded system binary paths, and skip loopback socket tests blocked on Darwin so the test suite passes in the isolated build environment.
-- Update package license metadata to reflect the Business Source License 1.1 compression engine introduced in 1.0 alongside the Apache 2.0 CLI.
-
 Assisted-by: Crush (gemini-4-argon)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575549
-base-commit: f64989c6469c57520025cc78de1dacba13909439
+ pkgs/by-name/rt/rtk/package.nix | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/rt/rtk/package.nix b/pkgs/by-name/rt/rtk/package.nix
+index 23e41ecc3f7d..1d28d4f71d90 100644
+--- a/pkgs/by-name/rt/rtk/package.nix
++++ b/pkgs/by-name/rt/rtk/package.nix
+@@ -6,6 +6,9 @@
+   pkg-config,
+   sqlite,
+   gitMinimal,
++  curl,
++  jq,
++  coreutils,
+   writableTmpDirAsHomeHook,
+   versionCheckHook,
+   nix-update-script,
+@@ -13,17 +16,25 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rtk";
+-  version = "0.50.0";
++  version = "1.0.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rtk-ai";
+     repo = "rtk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cQq+iJ6L7YTc9oinNw1X+qt8PkDhYM/mi7tXMJf7fp8=";
++    hash = "sha256-8nf2q6SGupoOqaf97TdD37lSCj7cMNfYGwX+42mWz1k=";
+   };
+ 
+-  cargoHash = "sha256-COpR8TZJgim/WxRG//bEKc4tAEWy0GfkGcFK/dnpRlQ=";
++  cargoHash = "sha256-WoBuQ+Meml4wXSp8bQTckjvjriKsSOs0vSijWo0frq8=";
++
++  postPatch = ''
++    substituteInPlace tests/run_shell_test.rs \
++      --replace-fail /usr/bin/printf ${lib.getExe' coreutils "printf"} \
++      --replace-fail /bin/echo ${lib.getExe' coreutils "echo"} \
++      --replace-fail /bin/true ${lib.getExe' coreutils "true"} \
++      --replace-fail /bin/false ${lib.getExe' coreutils "false"}
++  '';
+ 
+   nativeBuildInputs = [
+     makeWrapper
+@@ -45,7 +56,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   nativeCheckInputs = [
++    curl
+     gitMinimal
++    jq
+     writableTmpDirAsHomeHook
+   ];
+ 
+@@ -55,6 +68,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=signalled_run_still_prints_captured_output"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+@@ -72,7 +87,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands";
+     homepage = "https://github.com/rtk-ai/rtk";
+     changelog = "https://github.com/rtk-ai/rtk/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+-    license = lib.licenses.asl20;
++    license = with lib.licenses; [
++      asl20
++      bsl11
++    ];
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+     mainProgram = "rtk";
+   };
