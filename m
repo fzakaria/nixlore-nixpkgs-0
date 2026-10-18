@@ -1,29 +1,19 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "gruve-p" <gruve-p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add nora caching proxy
-Date: Sun, 18 Oct 2026 17:31:36 +0000
-Message-ID: <572563.rc4307985434@nixpkgs.nixlore.dev>
-In-Reply-To: <572563.patch.9dd64d60bffd@nixpkgs.nixlore.dev>
-References: <572563@nixpkgs.nixlore.dev> <572563.patch.9dd64d60bffd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] groestlcoin: fix build with boost 1.91
+Date: Sun, 18 Oct 2026 17:40:14 +0000
+Message-ID: <572971.c6253037775@nixpkgs.nixlore.dev>
+In-Reply-To: <572971@nixpkgs.nixlore.dev>
+References: <572971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572563#discussion_r4307985434
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572971#issuecomment-6253037775
+X-GitHub-Login: gruve-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nora/package.nix b/pkgs/by-name/no/nora/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +  doCheck = true;
-> +  doInstallCheck = true;
-> +
-> +  meta = {
-> +    description = "NORA Artifact Registry";
-> +    longDescription = "Lightweight multi-format artifact registry supporting Docker, Maven, npm, and more.";
-> +    homepage = "https://github.com/getnora-io/nora";
+@Stunkymonkey Apologies, I meant v32.0 (which is coming end of this month). Since v32.0 is the version we want to package, I’d prefer to wait until it is officially released, then update this PR directly to v32.0 and merge it. 
 
-```suggestion
-    homepage = "https://getnora.dev";
-```
+The Boost.MultiIndex fix is already included upstream in [this commit](https://github.com/Groestlcoin/groestlcoin/commit/0bc9d354dfd8074d1c36a891a69b6585a8775c65), so the separate Boost patch should not be needed for v32.0. 
+
+Could we hold off until that release is available?
