@@ -1,15 +1,28 @@
-From: "nkalupahana" <nkalupahana@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fastlane: fails to launch on aarch64-darwin
-Date: Sun, 18 Oct 2026 03:35:31 +0000
-Message-ID: <534404.c6245245779@nixpkgs.nixlore.dev>
-In-Reply-To: <534404@nixpkgs.nixlore.dev>
-References: <534404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] corefonts: refactor
+Date: Sun, 18 Oct 2026 13:13:33 +0000
+Message-ID: <534354.c6250341081@nixpkgs.nixlore.dev>
+In-Reply-To: <534354@nixpkgs.nixlore.dev>
+References: <534354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534404#issuecomment-6245245779
-X-GitHub-Login: nkalupahana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534354#issuecomment-6250341081
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still broken for me in 26.05, but seems to now be working for me in unstable, so I'm good to go :) not sure what changed, but I'm glad it works now.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534354`
+Commit: `a797b22169c0d41d65c4eb8baa45789c2cef7b69`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- corefonts
+- unityhub
