@@ -1,45 +1,76 @@
-From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcloud: 2.3.0 -> 2.3.1
-Date: Mon, 19 Oct 2026 11:22:01 +0000
-Message-ID: <575959.patch.e4b8d71dda16@nixpkgs.nixlore.dev>
-In-Reply-To: <575959@nixpkgs.nixlore.dev>
-References: <575959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bootdev-cli: 1.32.5 -> 1.32.6
+Date: Mon, 19 Oct 2026 11:23:42 +0000
+Message-ID: <575685.c6266060666@nixpkgs.nixlore.dev>
+In-Reply-To: <575685@nixpkgs.nixlore.dev>
+References: <575685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575959/commits/e4b8d71dda1656b73aeb2f6190a28c6be96fbe6c
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575685#issuecomment-6266060666
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream release notes:
+## :white_check_mark: `nixpkgs-review` result
 
-> 2.3.1(19/10/2026)
-> This release introduces timed pause options for synchronization, a convenient
-> shortcut to my.pcloud.com in the Account tab, and various stability improvements
-> and optimizations for a smoother, more reliable user experience.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575685`
+Commit: [`010208d9b42910034231f4b43c3e274dced33410`](https://github.com/NixOS/nixpkgs/commit/010208d9b42910034231f4b43c3e274dced33410) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/010208d9b42910034231f4b43c3e274dced33410..pull/575685/head))
+Merge: [`1d0682b28252d1291517f9ff04c2db55d933dea2`](https://github.com/NixOS/nixpkgs/commit/1d0682b28252d1291517f9ff04c2db55d933dea2)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39243625372/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/n8arvijfn1x671nq196l8cfjq1ygyfja-bootdev-cli-1.32.6
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/g4x9bm71z6qnbmvhfwj4kkp07bs7d82l-bootdev-cli-1.32.6
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/cz6wxzjjybb8yhia2y5nylak54vyrm0q-bootdev-cli-1.32.6
+```
 ---
- pkgs/by-name/pc/pcloud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pc/pcloud/package.nix b/pkgs/by-name/pc/pcloud/package.nix
-index cae3619d0626..72ef6f2a22f5 100644
---- a/pkgs/by-name/pc/pcloud/package.nix
-+++ b/pkgs/by-name/pc/pcloud/package.nix
-@@ -41,13 +41,13 @@
- 
- let
-   pname = "pcloud";
--  version = "2.3.0";
--  code = "XZrYdRJZLS6RF4kf6Jy6GFr4jqkc4S34Rlgy";
-+  version = "2.3.1";
-+  code = "XZtJmbJZp6YyRQOCSjbAwPVct6fTXJloyHhy";
- 
-   # Archive link's codes: https://www.pcloud.com/release-notes/linux.html
-   src = fetchzip {
-     url = "https://api.pcloud.com/getpubzip?code=${code}&filename=pcloud-${version}.zip";
--    hash = "sha256-aeZHTtqw7ml8k1GZt013WG3GFVXfIzGhEDdBKMkzpj4=";
-+    hash = "sha256-MrEuAwKsGXHwTr7garKLN0OQYkqRji/RxN/DACKcLa0=";
-   };
- 
- in
+  :white_check_mark: 1 package built:
+
+- bootdev-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bootdev-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- bootdev-cli
