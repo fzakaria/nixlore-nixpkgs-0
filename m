@@ -1,30 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgschema: 1.13.1 -> 1.13.3
-Date: Mon, 19 Oct 2026 12:48:08 +0000
-Message-ID: <575805.c6267575380@nixpkgs.nixlore.dev>
-In-Reply-To: <575805@nixpkgs.nixlore.dev>
-References: <575805@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: onetbb
+Date: Mon, 19 Oct 2026 12:48:20 +0000
+Message-ID: <575963.c6267579177@nixpkgs.nixlore.dev>
+In-Reply-To: <575963@nixpkgs.nixlore.dev>
+References: <575963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575805#issuecomment-6267575380
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575963#issuecomment-6267579177
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bengsparks wants to merge this PR.
+Also fails with `nix build --cores 4` or `--cores 1`.
+On another machine with the following `nix-info -m`:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.11-cachyos-lto, NixOS, 26.05 (Yarara), 26.05.20261018.8ce7336`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Determinate Nix 3.23.3) 2.35.3`
+ - nixpkgs: `/nix/store/yqlqyj2bswr8fsmkgdzz5hfqprswigr4-source`
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: bengsparks is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It builds successfully with `--cores 8`, `--cores 6` or `--cores 4`.
