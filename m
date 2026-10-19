@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pillow: 12.3.0 -> 13.0.0
-Date: Mon, 19 Oct 2026 20:35:42 +0000
-Message-ID: <575689.c6276749435@nixpkgs.nixlore.dev>
-In-Reply-To: <575689@nixpkgs.nixlore.dev>
-References: <575689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcpomatic: 2.18.50 -> 2.18.51
+Date: Mon, 19 Oct 2026 20:45:19 +0000
+Message-ID: <575812.c6276932478@nixpkgs.nixlore.dev>
+In-Reply-To: <575812@nixpkgs.nixlore.dev>
+References: <575812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575689#issuecomment-6276749435
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575812#issuecomment-6276932478
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #576110
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575812`
+Commit: `3b4051dd877101cb1276bde1e1421aa2f324dd89`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- dcpomatic
