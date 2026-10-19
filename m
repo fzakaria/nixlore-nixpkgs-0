@@ -1,22 +1,36 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs/wrapper: add font support on darwin
-Date: Mon, 19 Oct 2026 16:49:57 +0000
-Message-ID: <575847.rc4316451838@nixpkgs.nixlore.dev>
-In-Reply-To: <575847.rc4315796582@nixpkgs.nixlore.dev>
-References: <575847@nixpkgs.nixlore.dev> <575847.rc4315796582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.m2crypto: 0.50.0 -> 0.51.0
+Date: Mon, 19 Oct 2026 16:50:46 +0000
+Message-ID: <575791.c6272447158@nixpkgs.nixlore.dev>
+In-Reply-To: <575791@nixpkgs.nixlore.dev>
+References: <575791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575847#discussion_r4316451838
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575791#issuecomment-6272447158
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/tests/with-packages.el b/pkgs/applications/editors/emacs/build-support/tests/with-packages.el
-> @@ -298,7 +298,6 @@ This is a regression test for URL `https://github.com/NixOS/nixpkgs/pull/538964'
->  
->  (define-with-packages-non-batch-ert-test
->      with-packages-fonts-of-requested-packages-are-available
-> -  :expected-result (if (eq system-type 'darwin) :failed :passed)
+## `nixpkgs-review` result
 
-`xvfb-run` (and `$DISPLAY` inside `xvfb-run`) works on darwin, but I believe you said the test currently doesn't build on darwin, but if it gets to build it should work
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575791`
+Commit: `374e0a0d7a1dd00c99b5988e1ee3c1ad09cdbdd5`
+
+---
+### `x86_64-linux`
+
+  ✅ 10 packages built:
+
+- python313Packages.m2crypto
+- python313Packages.pysimplesoap
+- python314Packages.m2crypto
+- python314Packages.pysimplesoap
+- dnsviz
+- python313Packages.debianbts
+- python314Packages.debianbts
+- python313Packages.bugwarrior
+- python314Packages.bugwarrior
+- hash-slinger
