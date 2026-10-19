@@ -1,112 +1,122 @@
-From: "Yann Hodiesne" <yann@hodiesne.me>
+From: "StudioLE" <StudioLE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cider-2: add aarch64 support
-Date: Mon, 19 Oct 2026 21:02:10 +0000
-Message-ID: <576121.patch.55f122a37c93@nixpkgs.nixlore.dev>
-In-Reply-To: <576121@nixpkgs.nixlore.dev>
-References: <576121@nixpkgs.nixlore.dev>
+Subject: nixos/atuin: fails with `could not create config file` when settings is empty
+Date: Mon, 19 Oct 2026 21:03:30 +0000
+Message-ID: <576122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576121/commits/55f122a37c9394d58c6ff3f0311ceae7cd4141bf
-X-GitHub-Login: yannhodiesne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576122
+X-GitHub-Login: StudioLE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fetch the arm64 .deb from the cider repo on aarch64 hosts instead of the x64 build
----
- pkgs/by-name/ci/cider-2/package.nix | 21 +++++++++++++++-----
- pkgs/by-name/ci/cider-2/updater.sh  | 30 ++++++++++++++++-------------
- 2 files changed, 33 insertions(+), 18 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ci/cider-2/package.nix b/pkgs/by-name/ci/cider-2/package.nix
-index fe6de60c3096..12fffb049c47 100644
---- a/pkgs/by-name/ci/cider-2/package.nix
-+++ b/pkgs/by-name/ci/cider-2/package.nix
-@@ -20,10 +20,18 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "cider-2";
-   version = "4.0.17";
- 
--  src = fetchurl {
--    url = "https://repo.cider.sh/apt/pool/main/cider-v${finalAttrs.version}-linux-x64.deb";
--    hash = "sha256-CanpS0yydWOkGKp/8SIVSJ7EavFUs9xBxUgmL9AUXJU=";
--  };
-+  src = fetchurl (
-+    if stdenv.hostPlatform.isAarch64 then
-+      {
-+        url = "https://repo.cider.sh/apt/pool/main/cider-v${finalAttrs.version}-linux-arm64.deb";
-+        hash = "sha256-HA68YE3z08yFg+1OETondI44ysT/PKjRmntObS+nTe4=";
-+      }
-+    else
-+      {
-+        url = "https://repo.cider.sh/apt/pool/main/cider-v${finalAttrs.version}-linux-x64.deb";
-+        hash = "sha256-CanpS0yydWOkGKp/8SIVSJ7EavFUs9xBxUgmL9AUXJU=";
-+      }
-+  );
- 
-   nativeBuildInputs = [
-     dpkg
-@@ -99,6 +107,9 @@ stdenv.mkDerivation (finalAttrs: {
-       antoineco
-       l0r3v
-     ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-   };
- })
-diff --git a/pkgs/by-name/ci/cider-2/updater.sh b/pkgs/by-name/ci/cider-2/updater.sh
-index ddc0cd6afbed..c24229477e3d 100755
---- a/pkgs/by-name/ci/cider-2/updater.sh
-+++ b/pkgs/by-name/ci/cider-2/updater.sh
-@@ -4,32 +4,36 @@
- set -euo pipefail
- cd "$(dirname "${BASH_SOURCE[0]}")"
- 
--LATEST_DEB=$(curl -s https://repo.cider.sh/apt/pool/main/ | \
--    grep -oP 'cider-v(\d+\.\d+\.\d+(?:\.\d+)?)-linux-x64\.deb' | \
--    sort -rV | head -n 1)
-+NEW_VERSION=$(curl -s https://repo.cider.sh/apt/pool/main/ |
-+  grep -oP 'cider-v(\d+\.\d+\.\d+(?:\.\d+)?)-linux-x64\.deb' |
-+  sed -E 's|cider-v([0-9.]+)-linux-x64\.deb|\1|' |
-+  sort -rV | head -n 1)
- 
--if [[ -z "$LATEST_DEB" ]]; then
-+if [[ -z "$NEW_VERSION" ]]; then
-   echo "Could not find latest Cider .deb!" >&2
-   exit 1
- fi
- 
--NEW_VERSION=$(echo "$LATEST_DEB" | sed -E 's|cider-v([0-9.]+)-linux-x64\.deb|\1|')
--DEB_URL="https://repo.cider.sh/apt/pool/main/${LATEST_DEB}"
-+X64_DEB_URL="https://repo.cider.sh/apt/pool/main/cider-v${NEW_VERSION}-linux-x64.deb"
-+ARM64_DEB_URL="https://repo.cider.sh/apt/pool/main/cider-v${NEW_VERSION}-linux-arm64.deb"
- 
- OLD_VERSION="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./package.nix)"
- 
- echo "comparing versions $OLD_VERSION -> $NEW_VERSION"
- if [[ "$OLD_VERSION" == "$NEW_VERSION" ]]; then
--    echo "Already up to date!"
--    if [[ "${1-default}" != "--deps-only" ]]; then
--      exit 0
--    fi
-+  echo "Already up to date!"
-+  if [[ "${1-default}" != "--deps-only" ]]; then
-+    exit 0
-+  fi
- fi
- 
- cd ../../../..
- 
- if [[ "${1-default}" != "--deps-only" ]]; then
--    SHA="$(nix-prefetch-url --quiet --type sha256 $DEB_URL)"
--    SRI=$(nix --experimental-features nix-command hash to-sri "sha256:$SHA")
--    update-source-version cider-2 "$NEW_VERSION" "$SRI"
-+  X64_SHA="$(nix-prefetch-url --quiet --type sha256 $X64_DEB_URL)"
-+  ARM64_SHA="$(nix-prefetch-url --quiet --type sha256 $ARM64_DEB_URL)"
-+  X64_SRI=$(nix --experimental-features nix-command hash convert --hash-algo sha256 --to sri "$X64_SHA")
-+  ARM64_SRI=$(nix --experimental-features nix-command hash convert --hash-algo sha256 --to sri "$ARM64_SHA")
-+  update-source-version cider-2 "$NEW_VERSION" "$X64_SRI"  --system=x86_64-linux
-+  update-source-version cider-2 "$NEW_VERSION" "$ARM64_SRI" --system=aarch64-linux --ignore-same-version
- fi
+- Stable (26.05)
+
+### Describe the bug
+
+If atuin is enabled but no atuin settings are set then it fails with an error as the `/etc/atuin` directory does not exist.
+
+The module defines `/etc/atuin` as the config directory:
+
+https://github.com/NixOS/nixpkgs/blob/8ce73368d1efd4d657e9064d29b144a52046b4e8/nixos/modules/programs/atuin.nix#L125
+
+But it only creates the settings file (and directory) if settings are provided:
+
+https://github.com/NixOS/nixpkgs/blob/8ce73368d1efd4d657e9064d29b144a52046b4e8/nixos/modules/programs/atuin.nix#L128-L129
+
+atuin then expects the directory to exist when it tries to write a settings file:
+
+https://github.com/atuinsh/atuin/blob/1b4eb4901d256637c75849f0e4f82e476934b922/crates/atuin-client/src/settings.rs#L1673
+
+
+### Steps to reproduce
+
+1. Enable the atuin module without any atuin settings
+
+```nix
+{
+  programs.atuin.enable = true;
+}
+```
+2. Rebuild and login
+
+3. The following error appears at the top of the session:
+
+```
+Error: could not load client settings
+
+Caused by:
+   0: could not create config file
+   1: failed to create file `/etc/atuin/config.toml`: No such file or directory (os error 2)
+
+Location:
+    crates/atuin-client/src/settings.rs:1673:54
+```
+
+
+### Expected behaviour
+
+Expected atuin to start with default settings.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+This occurred using ZSH but I don't believe that's related to the bug itself. 
+
+All programs:
+
+```nix
+  programs.zsh.enable = true;
+  programs.atuin.enable = true;
+  programs.direnv.enable = true;
+  programs.starship.enable = true;
+  programs.zoxide.enable = true;
+```
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.56, NixOS, 26.05 (Yarara), 26.05.20261012.7993f34`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/5asg9p28d93d13jq7ddpqc25djza5wml-source`
+```
+
+### Notify maintainers
+
+@SuperSandro2000 @Sciencentistguy @0x4A6F @r-vdp 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/576122
