@@ -1,15 +1,15 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pnpm_*: various updates
-Date: Mon, 19 Oct 2026 21:38:24 +0000
-Message-ID: <569968.c6277963707@nixpkgs.nixlore.dev>
-In-Reply-To: <569968@nixpkgs.nixlore.dev>
-References: <569968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flix: 0.76.2 -> 0.78.0
+Date: Mon, 19 Oct 2026 21:46:50 +0000
+Message-ID: <570041.merged.1792446410@nixpkgs.nixlore.dev>
+In-Reply-To: <570041@nixpkgs.nixlore.dev>
+References: <570041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569968#issuecomment-6277963707
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570041
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a working build using the approach from that NetBSD pkgsrc I'd be happy to contribute if desired -- we'd need to bump esbuild in nixpkgs and accept fetching a few specific packages from npm ourselves (either with direct fetchurl calls or a custom package.json/lock), but it works flawlessly if you don't think about it being an ugly hack. 😅
+Merged into master as 7832fb6e57f802b9ab50f5185d2a533cb952975c.
