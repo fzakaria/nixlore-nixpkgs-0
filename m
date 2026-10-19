@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vscjava.vscode-java-pack: 0.31.1 -> 0.31.2
-Date: Mon, 19 Oct 2026 10:56:14 +0000
-Message-ID: <575755.r5570518433@nixpkgs.nixlore.dev>
-In-Reply-To: <575755@nixpkgs.nixlore.dev>
-References: <575755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] floorp-bin: 12.17.2 -> 12.20.2
+Date: Mon, 19 Oct 2026 10:58:10 +0000
+Message-ID: <575715.c6265616621@nixpkgs.nixlore.dev>
+In-Reply-To: <575715@nixpkgs.nixlore.dev>
+References: <575715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575755#pullrequestreview-5570518433
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575715#issuecomment-6265616621
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Diffs from original commits are due to release-26.05 still supporting darwin-x86_64.
