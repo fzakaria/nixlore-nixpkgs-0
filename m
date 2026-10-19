@@ -1,53 +1,61 @@
-From: "svistoi" <svistoi@zohomailcloud.ca>
+From: "julia-is-online" <julia-is-online@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.framework-laptop-kmod: install module through modules_install
-Date: Mon, 19 Oct 2026 01:57:18 +0000
-Message-ID: <575818.patch.e81ffa28fd66@nixpkgs.nixlore.dev>
-In-Reply-To: <575818@nixpkgs.nixlore.dev>
-References: <575818@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mango_0.18.0_=E2=86=92_0.18.2?=
+Date: Mon, 19 Oct 2026 01:59:33 +0000
+Message-ID: <575819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575818/commits/e81ffa28fd6639477befaa7fd2a925a5943e130c
-X-GitHub-Login: svistoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575819
+X-GitHub-Login: julia-is-online
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing the module by hand bypasses Kbuild's module installation
-flow, which since #571181 is what signs each module with kmodigest and
-installs its per-module certificate. The package therefore only
-produced `framework_laptop.ko`, and building `system.modulesTree`
-failed while concatenating the certificates of external modules:
+### Nixpkgs version
 
-    cat: extra/framework_laptop.ko.cer: No such file or directory
+- Unstable (26.11)
 
-Install via `modules_install` so the module is signed and its
-certificate is installed alongside it, matching the other kernel
-module packages fixed in this way.
+### Package name
 
-See #575192.
+mango
+
+### Upstream version
+
+0.18.2
+
+### Nixpkgs version
+
+0.18.0
+
+### Changelog
+
+Fix several edge scene issues introduced in 0.18
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
 ---
- pkgs/os-specific/linux/framework-laptop-kmod/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/framework-laptop-kmod/default.nix b/pkgs/os-specific/linux/framework-laptop-kmod/default.nix
-index e7580c388fec..531b85a1e88d 100644
---- a/pkgs/os-specific/linux/framework-laptop-kmod/default.nix
-+++ b/pkgs/os-specific/linux/framework-laptop-kmod/default.nix
-@@ -22,13 +22,12 @@ stdenv.mkDerivation {
- 
-   makeFlags = kernelModuleMakeFlags ++ [
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+    "INSTALL_MOD_DIR=extra"
-+    "DEPMOD=true"
-   ];
- 
--  installPhase = ''
--    runHook preInstall
--    install -D framework_laptop.ko -t $out/lib/modules/${kernel.modDirVersion}/extra
--    runHook postInstall
--  '';
-+  installTargets = [ "modules_install" ];
- 
-   passthru.updateScript = unstableGitUpdater { };
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/575819
