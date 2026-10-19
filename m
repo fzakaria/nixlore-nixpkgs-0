@@ -1,15 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lldap: fix shellcheck issue
-Date: Mon, 19 Oct 2026 17:33:38 +0000
-Message-ID: <575348.merged.1792431218@nixpkgs.nixlore.dev>
-In-Reply-To: <575348@nixpkgs.nixlore.dev>
-References: <575348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spflashtool: init at x.2228
+Date: Mon, 19 Oct 2026 18:12:06 +0000
+Message-ID: <575466.c6274018064@nixpkgs.nixlore.dev>
+In-Reply-To: <575466@nixpkgs.nixlore.dev>
+References: <575466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575348
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575466#issuecomment-6274018064
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07b58be58c16d91ee16ad6bb648bc2ad969edac1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7804
