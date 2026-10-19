@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libical through 4.0.6 Heap Out-of-Bounds Read via icalvalue_decode_ical_string
-Date: Mon, 19 Oct 2026 09:37:07 +0000
-Message-ID: <575915@nixpkgs.nixlore.dev>
+Subject: GNU LibreDWG through 0.14.8612 Out-of-Bounds Read in acds_private AcDs Decoder
+Date: Mon, 19 Oct 2026 09:37:17 +0000
+Message-ID: <575916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575916
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3090)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3091)
 
-## [CVE-2026-111269](https://tracker.security.nixos.org/suggestions/by-id/55671) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-111269))
+## [CVE-2026-111167](https://tracker.security.nixos.org/suggestions/by-id/55678) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-111167))
 
 **6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
@@ -49,28 +49,26 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**libical through 4.0.6 Heap Out-of-Bounds Read via icalvalue_decode_ical_string**
-libical through 4.0.6 contains a heap-based out-of-bounds read in icalvalue_decode_ical_string() in src/libical/icalvalue.c when decoding input ending in a backslash. Attackers can supply escaped iCalendar text with a trailing backslash, causing the loop to read past the terminator and crash the application or leak adjacent heap memory.
+**GNU LibreDWG through 0.14.8612 Out-of-Bounds Read in acds_private AcDs Decoder**
+GNU LibreDWG through 0.14.8612 contains a global out-of-bounds read vulnerability in the AcDs decoder acds_private() that allows attackers to read beyond a static table via an unchecked schema property type index. Attackers can supply a crafted R2004 or R2010+ DWG file with a large 'schdat' property type value to crash dwgread, dwg2dxf, or any application using LibreDWG.
 
 ### References
 
-- https://hackmd.io/@haind-pwn/libical-icalvalue-decode-ical-string-oob-read (`technical-description`)
-- https://github.com/libical/libical/pull/1455 (`patch`, `issue-tracking`)
-- https://github.com/libical/libical/commit/d753885ce2de7c105d6b8c405aa7aee1d98ad8de (`patch`)
-- https://github.com/libical/libical/blob/9cfca65c122fa23b9680a28e0c9225a2fd015fc5/src/libical/icalvalue.c#L1608-L1645 (`technical-description`)
-- https://github.com/libical/libical (`product`)
-- [VulnCheck Advisory: libical through 4.0.6 Heap Out-of-Bounds Read via icalvalue_decode_ical_string](https://www.vulncheck.com/advisories/libical-through-4.0.6-heap-out-of-bounds-read-via-icalvalue-decode-ical-string) (`third-party-advisory`)
+- https://hackmd.io/@haind-pwn/libredwg-acds-schema-prop-type-oob-read (`technical-description`)
+- https://github.com/LibreDWG/libredwg/blob/d9468ae948b8f07a08efa756c19f8916052358c0/src/acds.spec#L250-L260 (`technical-description`)
+- https://github.com/LibreDWG/libredwg (`product`)
+- [VulnCheck Advisory: GNU LibreDWG through 0.14.8612 Out-of-Bounds Read in acds_private AcDs Decoder](https://www.vulncheck.com/advisories/gnu-libredwg-through-0.14.8612-out-of-bounds-read-in-acds-private-acds-decoder) (`third-party-advisory`)
 
-### Additional comment
-```
-Fixed in 4.0
-```
 ## Affected packages
 
-- `libical` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libical+in%3Atitle+-%3E+in%3Atitle))
-  - 3.0.20@master
-  - 3.0.20@release-25.11
-  - 3.0.20@release-26.05
+- `libredwg` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libredwg+in%3Atitle+-%3E+in%3Atitle))
+  - 0.14@master
+  - 0.13.4.8200@release-25.11
+  - 0.13.4.8200@release-26.05
+
+## Affected package maintainers
+
+@thorstenweber83
 
 # Next steps
 
@@ -78,4 +76,4 @@ Fixed in 4.0
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/575915
+GitHub: https://github.com/NixOS/nixpkgs/issues/575916
