@@ -1,31 +1,41 @@
-From: "andre4ik3" <andre4ik3@fastmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zapret2: copy files to ZAPRET_BASE
-Date: Mon, 19 Oct 2026 07:54:11 +0000
-Message-ID: <575872.patch.d2c5b07119af@nixpkgs.nixlore.dev>
-In-Reply-To: <575872@nixpkgs.nixlore.dev>
-References: <575872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] box2d: 3.1.1 -> 3.2.0
+Date: Mon, 19 Oct 2026 07:58:49 +0000
+Message-ID: <575869.c6262497911@nixpkgs.nixlore.dev>
+In-Reply-To: <575869@nixpkgs.nixlore.dev>
+References: <575869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575872/commits/d2c5b07119af46a7b5966837e932b6b5da04fd5e
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575869#issuecomment-6262497911
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zapret2/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/za/zapret2/package.nix b/pkgs/by-name/za/zapret2/package.nix
-index e7e98f8631f3..ff199d44b320 100644
---- a/pkgs/by-name/za/zapret2/package.nix
-+++ b/pkgs/by-name/za/zapret2/package.nix
-@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     mkdir -p "$ZAPRET_BASE"
--    for spec in "blockcheck2.sh" "blockcheck2.d" "common" "ipset" "lua"; do
-+    for spec in "blockcheck2.sh" "blockcheck2.d" "common" "ipset" "lua" "files"; do
-       cp -R "$spec" "$ZAPRET_BASE/"
-     done
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575869`
+Commit: `007ac1725e86404faa17d1020c95982f0be14f94`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- box2d
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- box2d
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- box2d
