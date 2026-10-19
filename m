@@ -1,141 +1,59 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] nixosTests.nginx-{modsecurity,moreheaders,otel,njs}: migrate to new structure
-Date: Mon, 19 Oct 2026 16:44:31 +0000
-Message-ID: <576042.patch.a4f4e68d643e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/19] nixosTests.nginx-redirectcode: merge into globalredirect test
+Date: Mon, 19 Oct 2026 16:44:32 +0000
+Message-ID: <576042.patch.dc1d9d9ebac9@nixpkgs.nixlore.dev>
 In-Reply-To: <576042@nixpkgs.nixlore.dev>
 References: <576042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576042/commits/a4f4e68d643ec088b4cbf1eca4feffa1cde8ff66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576042/commits/dc1d9d9ebac91567391a9000dad62c282512aecb
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's pretty wasteful to have a second VM-test just for testing a
+different HTTP status code.
 ---
- nixos/tests/all-tests.nix                     |  4 --
- nixos/tests/nginx-modsecurity.nix             | 49 ---------------
- nixos/tests/nginx-moreheaders.nix             | 40 ------------
- nixos/tests/nginx-njs.nix                     | 41 ------------
- nixos/tests/nginx-otel.nix                    | 56 -----------------
- nixos/tests/nginx/default.nix                 |  4 ++
- nixos/tests/nginx/modsecurity.nix             | 52 ++++++++++++++++
- nixos/tests/nginx/moreheaders.nix             | 45 ++++++++++++++
- nixos/tests/nginx/njs.nix                     | 47 ++++++++++++++
- nixos/tests/nginx/otel.nix                    | 62 +++++++++++++++++++
- pkgs/servers/http/nginx/generic.nix           |  4 ++
- .../http/nginx/modules/njs/package.nix        |  2 +-
- .../http/nginx/modules/otel/package.nix       |  2 +-
- 13 files changed, 216 insertions(+), 192 deletions(-)
- delete mode 100644 nixos/tests/nginx-modsecurity.nix
- delete mode 100644 nixos/tests/nginx-moreheaders.nix
- delete mode 100644 nixos/tests/nginx-njs.nix
- delete mode 100644 nixos/tests/nginx-otel.nix
- create mode 100644 nixos/tests/nginx/modsecurity.nix
- create mode 100644 nixos/tests/nginx/moreheaders.nix
- create mode 100644 nixos/tests/nginx/njs.nix
- create mode 100644 nixos/tests/nginx/otel.nix
+ nixos/tests/all-tests.nix            |  1 -
+ nixos/tests/nginx-redirectcode.nix   | 28 ----------------------------
+ nixos/tests/nginx/globalredirect.nix |  8 ++++++++
+ 3 files changed, 8 insertions(+), 29 deletions(-)
+ delete mode 100644 nixos/tests/nginx-redirectcode.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e3218067a208..899dc4065bfb 100644
+index 899dc4065bfb..8a626ee7beef 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -1274,10 +1274,6 @@ in
-   nginx-http3 = import ./nginx-http3.nix { inherit pkgs runTest; };
-   nginx-lua = runTest ./nginx-lua.nix;
+@@ -1276,7 +1276,6 @@ in
    nginx-mime = runTest ./nginx-mime.nix;
--  nginx-modsecurity = runTest ./nginx-modsecurity.nix;
--  nginx-moreheaders = runTest ./nginx-moreheaders.nix;
--  nginx-njs = runTest ./nginx-njs.nix;
--  nginx-otel = runTest ./nginx-otel.nix;
    nginx-proxyprotocol = runTest ./nginx-proxyprotocol/default.nix;
    nginx-pubhtml = runTest ./nginx-pubhtml.nix;
-   nginx-redirectcode = runTest ./nginx-redirectcode.nix;
-diff --git a/nixos/tests/nginx-modsecurity.nix b/nixos/tests/nginx-modsecurity.nix
+-  nginx-redirectcode = runTest ./nginx-redirectcode.nix;
+   nginx-sso = runTest ./nginx-sso.nix;
+   nginx-status-page = runTest ./nginx-status-page.nix;
+   nginx-tmpdir = runTest ./nginx-tmpdir.nix;
+diff --git a/nixos/tests/nginx-redirectcode.nix b/nixos/tests/nginx-redirectcode.nix
 deleted file mode 100644
-index f6aa58b79859..000000000000
---- a/nixos/tests/nginx-modsecurity.nix
+index a48b1021bb80..000000000000
+--- a/nixos/tests/nginx-redirectcode.nix
 +++ /dev/null
-@@ -1,49 +0,0 @@
--{ ... }:
+@@ -1,28 +0,0 @@
+-{ lib, ... }:
 -{
--  name = "nginx-modsecurity";
--
--  nodes.machine =
--    {
--      config,
--      lib,
--      pkgs,
--      ...
--    }:
--    {
--      services.nginx = {
--        enable = true;
--        additionalModules = [ pkgs.nginxModules.modsecurity ];
--        virtualHosts.localhost =
--          let
--            modsecurity_conf = pkgs.writeText "modsecurity.conf" ''
--              SecRuleEngine On
--              SecDefaultAction "phase:1,log,auditlog,deny,status:403"
--              SecDefaultAction "phase:2,log,auditlog,deny,status:403"
--              SecRule REQUEST_METHOD   "HEAD"        "id:100, phase:1, block"
--              SecRule REQUEST_FILENAME "secret.html" "id:101, phase:2, block"
--            '';
--            testroot = pkgs.runCommand "testroot" { } ''
--              mkdir -p $out
--              echo "<html><body>Hello World!</body></html>" > $out/index.html
--              echo "s3cret" > $out/secret.html
--            '';
--          in
--          {
--            root = testroot;
--            extraConfig = ''
--              modsecurity on;
--              modsecurity_rules_file ${modsecurity_conf};
--            '';
--          };
--      };
--    };
--  testScript = ''
--    machine.wait_for_unit("nginx")
--
--    response = machine.wait_until_succeeds("curl -fvvv -s http://127.0.0.1/")
--    assert "Hello World!" in response
--
--    machine.fail("curl -fvvv -X HEAD -s http://127.0.0.1/")
--    machine.fail("curl -fvvv -s http://127.0.0.1/secret.html")
--  '';
--}
-diff --git a/nixos/tests/nginx-moreheaders.nix b/nixos/tests/nginx-moreheaders.nix
-deleted file mode 100644
-index 446f0ed179e2..000000000000
---- a/nixos/tests/nginx-moreheaders.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{ ... }:
--{
--  name = "nginx-more-headers";
+-  name = "nginx-redirectcode";
+-  meta.maintainers = with lib.maintainers; [ misterio77 ];
 -
 -  nodes = {
 -    webserver =
--      { pkgs, ... }:
+-      { pkgs, lib, ... }:
 -      {
 -        services.nginx = {
 -          enable = true;
--
--          virtualHosts.test = {
--            locations = {
--              "/".return = "200 blub";
--              "/some" = {
--                return = "200 blub";
--                extraConfig = ''
--                  more_set_headers "Referrer-Policy: no-referrer";
--                '';
--              };
--            };
--            extraConfig = ''
--              more_set_headers "X-Powered-By: nixos";
--            '';
+-          virtualHosts.localhost = {
+-            globalRedirect = "example.com/foo";
+-            # With 308 (and 307), the method and body are to be kept when following it
+-            redirectCode = 308;
 -          };
 -        };
 -      };
@@ -145,405 +63,32 @@ index 446f0ed179e2..000000000000
 -    webserver.wait_for_unit("nginx")
 -    webserver.wait_for_open_port(80)
 -
--    webserver.succeed("curl --fail --resolve test:80:127.0.0.1 --head --verbose http://test | grep -q \"X-Powered-By: nixos\"")
--    webserver.fail("curl --fail --resolve test:80:127.0.0.1 --head --verbose http://test | grep -q \"Referrer-Policy: no-referrer\"")
--
--    webserver.succeed("curl --fail --resolve test:80:127.0.0.1 --head --verbose http://test/some | grep -q \"X-Powered-By: nixos\"")
--    webserver.succeed("curl --fail --resolve test:80:127.0.0.1 --head --verbose http://test/some | grep -q \"Referrer-Policy: no-referrer\"")
+-    # Check the status code
+-    webserver.succeed("curl -si http://localhost | grep '^HTTP/[0-9.]\+ 308 Permanent Redirect'")
 -  '';
 -}
-diff --git a/nixos/tests/nginx-njs.nix b/nixos/tests/nginx-njs.nix
-deleted file mode 100644
-index 9610acdb19cc..000000000000
---- a/nixos/tests/nginx-njs.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--_: {
--  name = "nginx-njs";
--
--  nodes.machine =
--    {
--      pkgs,
--      ...
--    }:
--    {
--      services.nginx = {
--        enable = true;
--        additionalModules = [ pkgs.nginxModules.njs ];
--        commonHttpConfig = ''
--          js_import http from ${builtins.toFile "http.js" ''
--            function hello(r) {
--                r.return(200, "Hello world!");
--            }
--            export default {hello};
--          ''};
--        '';
--        virtualHosts."localhost".locations = {
--          "/njs".extraConfig = ''
--            js_content http.hello;
--          '';
--          "/qjs".extraConfig = ''
--            js_engine qjs;
--            js_content http.hello;
--          '';
--        };
--      };
--    };
--  testScript = ''
--    machine.wait_for_unit("nginx")
--
--    response = machine.wait_until_succeeds("curl -fvvv -s http://127.0.0.1/njs")
--    assert "Hello world!" == response, f"Expected 'Hello world!', got '{response}'"
--
--    response = machine.wait_until_succeeds("curl -fvvv -s http://127.0.0.1/qjs")
--    assert "Hello world!" == response, f"Expected 'Hello world!', got '{response}'"
--  '';
--}
-diff --git a/nixos/tests/nginx-otel.nix b/nixos/tests/nginx-otel.nix
-deleted file mode 100644
-index 7aa37d532cca..000000000000
---- a/nixos/tests/nginx-otel.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{
--  name = "nginx-otel";
--
--  nodes.machine =
--    { pkgs, ... }:
--    {
--      services.opentelemetry-collector = {
--        enable = true;
--        settings = {
--          receivers.otlp.protocols.grpc.endpoint = "127.0.0.1:4317";
--          exporters.debug.verbosity = "detailed";
--          service.pipelines.traces = {
--            receivers = [ "otlp" ];
--            exporters = [ "debug" ];
--          };
--        };
--      };
--      services.nginx = {
--        enable = true;
--        additionalModules = [ pkgs.nginxModules.otel ];
--        commonHttpConfig = ''
--          otel_exporter {
--            endpoint localhost:4317;
--          }
--          otel_service_name "nginx-test";
--          otel_trace on;
--        '';
--        virtualHosts."localhost".locations."/".extraConfig = ''
--          otel_trace_context propagate;
--          otel_span_name "handle";
--          return 200 "otel-ok";
--        '';
--      };
--    };
--
--  testScript =
--    { nodes, ... }:
--    let
--      cfg = nodes.machine.services.nginx;
--    in
--    ''
--      machine.wait_for_unit("opentelemetry-collector")
--      machine.wait_for_open_port(4317)
--      machine.wait_for_unit("nginx")
--      machine.wait_for_open_port(80)
--
--      machine.succeed("test -e ${cfg.package}/modules/ngx_otel_module.so")
--      machine.succeed("grep -F ngx_otel_module.so ${cfg.package}/etc/nginx/dynamic-modules.conf")
--
--      response = machine.wait_until_succeeds("curl -fsS http://127.0.0.1/")
--      t.assertIn("otel-ok", response)
--
--      machine.wait_until_succeeds("journalctl -u opentelemetry-collector --grep 'service.name: Str\\(nginx-test\\)'")
--      machine.wait_until_succeeds("journalctl -u opentelemetry-collector --grep 'Name +: handle'")
--    '';
--}
-diff --git a/nixos/tests/nginx/default.nix b/nixos/tests/nginx/default.nix
-index 20e78980438d..8e60785c6194 100644
---- a/nixos/tests/nginx/default.nix
-+++ b/nixos/tests/nginx/default.nix
-@@ -21,6 +21,10 @@ recurseIntoAttrs (
-       globalredirect = ./globalredirect.nix;
-       dynamic-modules = ./dynamic-modules.nix;
-       grpc-error-pages = ./grpc-error-pages.nix;
-+      modsecurity = ./modsecurity.nix;
-+      moreheaders = ./moreheaders.nix;
-+      njs = ./njs.nix;
-+      otel = ./otel.nix;
-     }
-   ) packages
- )
-diff --git a/nixos/tests/nginx/modsecurity.nix b/nixos/tests/nginx/modsecurity.nix
-new file mode 100644
-index 000000000000..d2ebb1a192f8
---- /dev/null
-+++ b/nixos/tests/nginx/modsecurity.nix
-@@ -0,0 +1,52 @@
-+{
-+  mkPackage ? builtins.getAttr "nginx",
-+  name ? "default",
-+  ...
-+}:
-+{
-+  name = "nginx-modsecurity-${name}";
-+
-+  nodes.machine =
-+    {
-+      pkgs,
-+      ...
-+    }:
-+    {
-+      services.nginx = {
-+        enable = true;
-+        package = mkPackage pkgs;
-+        additionalModules = [ pkgs.nginxModules.modsecurity ];
-+        virtualHosts.localhost =
-+          let
-+            modsecurity_conf = pkgs.writeText "modsecurity.conf" ''
-+              SecRuleEngine On
-+              SecDefaultAction "phase:1,log,auditlog,deny,status:403"
-+              SecDefaultAction "phase:2,log,auditlog,deny,status:403"
-+              SecRule REQUEST_METHOD   "HEAD"        "id:100, phase:1, block"
-+              SecRule REQUEST_FILENAME "secret.html" "id:101, phase:2, block"
-+            '';
-+            testroot = pkgs.runCommand "testroot" { } ''
-+              mkdir -p $out
-+              echo "<html><body>Hello World!</body></html>" > $out/index.html
-+              echo "s3cret" > $out/secret.html
-+            '';
-+          in
-+          {
-+            root = testroot;
-+            extraConfig = ''
-+              modsecurity on;
-+              modsecurity_rules_file ${modsecurity_conf};
-+            '';
+diff --git a/nixos/tests/nginx/globalredirect.nix b/nixos/tests/nginx/globalredirect.nix
+index 9798becb1a80..1344e4a03e99 100644
+--- a/nixos/tests/nginx/globalredirect.nix
++++ b/nixos/tests/nginx/globalredirect.nix
+@@ -18,6 +18,11 @@
+             # Add an exception
+             locations."/noredirect".return = "200 'foo'";
+           };
++          virtualHosts."different-code.localhost" = {
++            globalRedirect = "example.com/foo";
++            # With 308 (and 307), the method and body are to be kept when following it
++            redirectCode = 308;
 +          };
-+      };
-+    };
-+  testScript = ''
-+    machine.wait_for_unit("nginx")
-+
-+    response = machine.wait_until_succeeds("curl -fvvv -s http://127.0.0.1/")
-+    assert "Hello World!" in response
-+
-+    machine.fail("curl -fvvv -X HEAD -s http://127.0.0.1/")
-+    machine.fail("curl -fvvv -s http://127.0.0.1/secret.html")
-+  '';
-+}
-diff --git a/nixos/tests/nginx/moreheaders.nix b/nixos/tests/nginx/moreheaders.nix
-new file mode 100644
-index 000000000000..8fe5ef6efa4e
---- /dev/null
-+++ b/nixos/tests/nginx/moreheaders.nix
-@@ -0,0 +1,45 @@
-+{
-+  mkPackage ? builtins.getAttr "stable",
-+  name ? "default",
-+  ...
-+}:
-+{
-+  name = "nginx-more-headers-${name}";
-+
-+  nodes = {
-+    webserver =
-+      { pkgs, ... }:
-+      {
-+        services.nginx = {
-+          enable = true;
-+          package = mkPackage pkgs;
-+
-+          virtualHosts.test = {
-+            locations = {
-+              "/".return = "200 blub";
-+              "/some" = {
-+                return = "200 blub";
-+                extraConfig = ''
-+                  more_set_headers "Referrer-Policy: no-referrer";
-+                '';
-+              };
-+            };
-+            extraConfig = ''
-+              more_set_headers "X-Powered-By: nixos";
-+            '';
-+          };
-+        };
-+      };
-+  };
-+
-+  testScript = ''
-+    webserver.wait_for_unit("nginx")
-+    webserver.wait_for_open_port(80)
-+
-+    webserver.succeed("curl --fail --resolve test:80:127.0.0.1 --head --verbose http://test | grep -q \"X-Powered-By: nixos\"")
-+    webserver.fail("curl --fail --resolve test:80:127.0.0.1 --head --verbose http://test | grep -q \"Referrer-Policy: no-referrer\"")
-+
-+    webserver.succeed("curl --fail --resolve test:80:127.0.0.1 --head --verbose http://test/some | grep -q \"X-Powered-By: nixos\"")
-+    webserver.succeed("curl --fail --resolve test:80:127.0.0.1 --head --verbose http://test/some | grep -q \"Referrer-Policy: no-referrer\"")
-+  '';
-+}
-diff --git a/nixos/tests/nginx/njs.nix b/nixos/tests/nginx/njs.nix
-new file mode 100644
-index 000000000000..8ce75b0ee999
---- /dev/null
-+++ b/nixos/tests/nginx/njs.nix
-@@ -0,0 +1,47 @@
-+{
-+  name ? "default",
-+  mkPackage ? builtins.getAttr "nginx",
-+  ...
-+}:
-+{
-+  name = "nginx-njs-${name}";
-+
-+  nodes.machine =
-+    {
-+      pkgs,
-+      ...
-+    }:
-+    {
-+      services.nginx = {
-+        enable = true;
-+        package = mkPackage pkgs;
-+        additionalModules = [ pkgs.nginxModules.njs ];
-+        commonHttpConfig = ''
-+          js_import http from ${builtins.toFile "http.js" ''
-+            function hello(r) {
-+                r.return(200, "Hello world!");
-+            }
-+            export default {hello};
-+          ''};
-+        '';
-+        virtualHosts."localhost".locations = {
-+          "/njs".extraConfig = ''
-+            js_content http.hello;
-+          '';
-+          "/qjs".extraConfig = ''
-+            js_engine qjs;
-+            js_content http.hello;
-+          '';
-+        };
-+      };
-+    };
-+  testScript = ''
-+    machine.wait_for_unit("nginx")
-+
-+    response = machine.wait_until_succeeds("curl -fvvv -s http://127.0.0.1/njs")
-+    assert "Hello world!" == response, f"Expected 'Hello world!', got '{response}'"
-+
-+    response = machine.wait_until_succeeds("curl -fvvv -s http://127.0.0.1/qjs")
-+    assert "Hello world!" == response, f"Expected 'Hello world!', got '{response}'"
-+  '';
-+}
-diff --git a/nixos/tests/nginx/otel.nix b/nixos/tests/nginx/otel.nix
-new file mode 100644
-index 000000000000..2d758ef408f2
---- /dev/null
-+++ b/nixos/tests/nginx/otel.nix
-@@ -0,0 +1,62 @@
-+{
-+  mkPackage ? builtins.getAttr "nginx",
-+  name ? "default",
-+  ...
-+}:
-+{
-+  name = "nginx-otel-${name}";
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      services.opentelemetry-collector = {
-+        enable = true;
-+        settings = {
-+          receivers.otlp.protocols.grpc.endpoint = "127.0.0.1:4317";
-+          exporters.debug.verbosity = "detailed";
-+          service.pipelines.traces = {
-+            receivers = [ "otlp" ];
-+            exporters = [ "debug" ];
-+          };
-+        };
-+      };
-+      services.nginx = {
-+        enable = true;
-+        package = mkPackage pkgs;
-+        additionalModules = [ pkgs.nginxModules.otel ];
-+        commonHttpConfig = ''
-+          otel_exporter {
-+            endpoint localhost:4317;
-+          }
-+          otel_service_name "nginx-test";
-+          otel_trace on;
-+        '';
-+        virtualHosts."localhost".locations."/".extraConfig = ''
-+          otel_trace_context propagate;
-+          otel_span_name "handle";
-+          return 200 "otel-ok";
-+        '';
-+      };
-+    };
-+
-+  testScript =
-+    { nodes, ... }:
-+    let
-+      cfg = nodes.machine.services.nginx;
-+    in
-+    ''
-+      machine.wait_for_unit("opentelemetry-collector")
-+      machine.wait_for_open_port(4317)
-+      machine.wait_for_unit("nginx")
-+      machine.wait_for_open_port(80)
-+
-+      machine.succeed("test -e ${cfg.package}/modules/ngx_otel_module.so")
-+      machine.succeed("grep -F ngx_otel_module.so ${cfg.package}/etc/nginx/dynamic-modules.conf")
-+
-+      response = machine.wait_until_succeeds("curl -fsS http://127.0.0.1/")
-+      t.assertIn("otel-ok", response)
-+
-+      machine.wait_until_succeeds("journalctl -u opentelemetry-collector --grep 'service.name: Str\\(nginx-test\\)'")
-+      machine.wait_until_succeeds("journalctl -u opentelemetry-collector --grep 'Name +: handle'")
-+    '';
-+}
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index e2fde2fa5e95..81cdc9f94166 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -324,6 +324,10 @@ mkDerivation {
-           dynamic-modules
-           globalredirect
-           grpc-error-pages
-+          modsecurity
-+          moreheaders
-+          njs
-+          otel
-           ;
-         inherit (nixosTests)
-           nginx-auth
-diff --git a/pkgs/servers/http/nginx/modules/njs/package.nix b/pkgs/servers/http/nginx/modules/njs/package.nix
-index 0307eebcb8ca..e09ec1979302 100644
---- a/pkgs/servers/http/nginx/modules/njs/package.nix
-+++ b/pkgs/servers/http/nginx/modules/njs/package.nix
-@@ -33,7 +33,7 @@ mkNginxPlugin (finalAttrs: {
-     zlib
-   ];
- 
--  passthru.tests = nixosTests.nginx-njs;
-+  passthru.tests = nixosTests.nginx.stable.njs;
-   meta = {
-     description = "Subset of the JavaScript language that allows extending nginx functionality";
-     homepage = "https://nginx.org/en/docs/njs/";
-diff --git a/pkgs/servers/http/nginx/modules/otel/package.nix b/pkgs/servers/http/nginx/modules/otel/package.nix
-index 436074995cce..b57658456203 100644
---- a/pkgs/servers/http/nginx/modules/otel/package.nix
-+++ b/pkgs/servers/http/nginx/modules/otel/package.nix
-@@ -59,7 +59,7 @@ mkNginxPlugin (finalAttrs: {
-     # cmake's setup hook would replace nginx's configurePhase.
-     forNginx.dontUseCmakeConfigure = true;
- 
--    tests = { inherit (nixosTests) nginx-otel; };
-+    tests = { inherit (nixosTests.nginx.stable) otel; };
+         };
+       };
    };
+@@ -28,5 +33,8 @@
  
-   meta = {
+     webserver.succeed("curl --fail -si http://localhost/alf | grep '^Location:.*/alf'")
+     webserver.fail("curl --fail -si http://localhost/noredirect | grep '^Location:'")
++
++    # Check the status code
++    webserver.succeed("curl -H 'Host: different-code.localhost' -si http://localhost | grep '^HTTP/[0-9.]\+ 308 Permanent Redirect'")
+   '';
+ }
