@@ -1,19 +1,29 @@
-From: "I-Al-Istannen" <I-Al-Istannen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] diffle: init at 0.5.5
-Date: Mon, 19 Oct 2026 09:42:51 +0000
-Message-ID: <563908.r5569640586@nixpkgs.nixlore.dev>
-In-Reply-To: <563908@nixpkgs.nixlore.dev>
-References: <563908@nixpkgs.nixlore.dev>
+Date: Mon, 19 Oct 2026 22:24:27 +0000
+Message-ID: <563908.rc4319488019@nixpkgs.nixlore.dev>
+In-Reply-To: <563908.patch.d22a173d49eb@nixpkgs.nixlore.dev>
+References: <563908@nixpkgs.nixlore.dev> <563908.patch.d22a173d49eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563908#pullrequestreview-5569640586
-X-GitHub-Login: I-Al-Istannen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563908#discussion_r4319488019
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/di/diffle/package.nix b/pkgs/by-name/di/diffle/package.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    makeBinaryWrapper
+> +    versionCheckHook
+> +  ];
+> +
+> +  # The test suite builds real repositories with `git`.
+> +  nativeCheckInputs = [
+> +    git
 
-Happy to co-maintain too :)
-
-Reviewed-by: I-Al-Istannen <I-Al-Istannen@users.noreply.github.com>
+```suggestion
+    gitMinimal
+```
