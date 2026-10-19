@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Atuin: Cargo tests failing
-Date: Mon, 19 Oct 2026 08:29:20 +0000
-Message-ID: <575388.c6263015317@nixpkgs.nixlore.dev>
-In-Reply-To: <575388@nixpkgs.nixlore.dev>
-References: <575388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: 15.6.0 -> 15.6.2
+Date: Mon, 19 Oct 2026 08:46:20 +0000
+Message-ID: <575535.c6263317574@nixpkgs.nixlore.dev>
+In-Reply-To: <575535@nixpkgs.nixlore.dev>
+References: <575535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575388#issuecomment-6263015317
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575535#issuecomment-6263317574
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build succeeds on Hydra again, so presumably https://github.com/NixOS/nixpkgs/pull/574509 _did_ fix the failure: https://hydra.nixos.org/job/nixpkgs/unstable/atuin.aarch64-darwin
+Just FYI / for future reference: If you want to check where technitium (or another package) is in the queue, visit https://nixpkgs-update-logs.nixos.org/~supervisor/queue.html and search or the package name. Currently, technitium is at the bottom and has been skipped probably due to this PR.
+
+Thank you for your first PR!
