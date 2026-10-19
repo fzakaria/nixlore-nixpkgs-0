@@ -1,19 +1,29 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sticky: 1.32 -> 1.33
-Date: Mon, 19 Oct 2026 10:53:12 +0000
-Message-ID: <575761.r5570488731@nixpkgs.nixlore.dev>
-In-Reply-To: <575761@nixpkgs.nixlore.dev>
-References: <575761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_23.openmp: fix build to work with llvm 23 cmake changes
+Date: Mon, 19 Oct 2026 10:53:35 +0000
+Message-ID: <575951.c6265540426@nixpkgs.nixlore.dev>
+In-Reply-To: <575951@nixpkgs.nixlore.dev>
+References: <575951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575761#pullrequestreview-5570488731
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575951#issuecomment-6265540426
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Command: `nixpkgs-review --package llvmPackages_22.openmp --package rocmPackages.llvm.openmp --package llvmPackages_23.openmp`
+Commit: `ca375b111a0785221584a4d582a6ee2e580bf534`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- llvmPackages_23.openmp
+- llvmPackages_22.openmp
+- rocmPackages.llvm.openmp
