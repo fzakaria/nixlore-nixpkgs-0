@@ -1,42 +1,62 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.libpass: 1.9.3 -> 1.9.4
-Date: Mon, 19 Oct 2026 22:12:53 +0000
-Message-ID: <576138.patch.4dbd2c94d869@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.libpass: use finalAttrs
+Date: Mon, 19 Oct 2026 22:12:54 +0000
+Message-ID: <576138.patch.fdf18c4cf757@nixpkgs.nixlore.dev>
 In-Reply-To: <576138@nixpkgs.nixlore.dev>
 References: <576138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576138/commits/4dbd2c94d869552ca5e00d83f8671b769145df31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576138/commits/fdf18c4cf75724c45d3a96fe5aba263a946e47f8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ThirVondukr/passlib/compare/1.9.3...1.9.4
-
-Changelog: https://github.com/ThirVondukr/passlib/blob/1.9.4/CHANGELOG.md
 ---
- pkgs/development/python-modules/libpass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/libpass/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/libpass/default.nix b/pkgs/development/python-modules/libpass/default.nix
-index 412de0e08820..9befd5626403 100644
+index 9befd5626403..ff93897c47da 100644
 --- a/pkgs/development/python-modules/libpass/default.nix
 +++ b/pkgs/development/python-modules/libpass/default.nix
-@@ -14,14 +14,14 @@
+@@ -12,7 +12,7 @@
+   typing-extensions,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "libpass";
--  version = "1.9.3";
-+  version = "1.9.4";
+   version = "1.9.4";
    pyproject = true;
- 
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "ThirVondukr";
      repo = "passlib";
-     tag = version;
--    hash = "sha256-fzI9HpGE3wNK41ZSOeA5NAr5T4r3Jzdqe5+SHoWVXUs=";
-+    hash = "sha256-d+iBTJrUzzLXAnbIJ56NHg8dZrv7Qd3ikNWOhXBiUzM=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-d+iBTJrUzzLXAnbIJ56NHg8dZrv7Qd3ikNWOhXBiUzM=";
    };
  
-   build-system = [ hatchling ];
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+     pytest-xdist
+     pytestCheckHook
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   pythonImportsCheck = [ "passlib" ];
+ 
+@@ -57,10 +57,10 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/ThirVondukr/passlib/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/ThirVondukr/passlib/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Comprehensive password hashing framework supporting over 30 schemes";
+     homepage = "https://github.com/ThirVondukr/passlib";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
