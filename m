@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkslides: init at 2.0.21
-Date: Mon, 19 Oct 2026 05:13:41 +0000
-Message-ID: <568383.c6260188871@nixpkgs.nixlore.dev>
-In-Reply-To: <568383@nixpkgs.nixlore.dev>
-References: <568383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages: add assistant
+Date: Mon, 19 Oct 2026 08:37:43 +0000
+Message-ID: <568349.c6263159100@nixpkgs.nixlore.dev>
+In-Reply-To: <568349@nixpkgs.nixlore.dev>
+References: <568349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568383#issuecomment-6260188871
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568349#issuecomment-6263159100
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> For the task processing worker systemd service.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3417
+Done.
+
+I remove -t 60 because it runs by default in continous.
+
+I don't know if I keep the verbose mode -v 
+
+@provokateurin 
+
+
+I set in draft the time to test my PR on my server configuration if it works as expected.
