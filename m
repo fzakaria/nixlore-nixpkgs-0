@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lichess-bot: 2026.8.9.2 -> 2026.11.22.1
-Date: Mon, 19 Oct 2026 11:12:16 +0000
-Message-ID: <575725.r5570688406@nixpkgs.nixlore.dev>
-In-Reply-To: <575725@nixpkgs.nixlore.dev>
-References: <575725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smoked-salmon: 0.10.1 -> 0.19.0
+Date: Mon, 19 Oct 2026 11:12:24 +0000
+Message-ID: <575886.c6265865694@nixpkgs.nixlore.dev>
+In-Reply-To: <575886@nixpkgs.nixlore.dev>
+References: <575886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575725#pullrequestreview-5570688406
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575886#issuecomment-6265865694
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Thanks for the merge!
