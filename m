@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/27] tree-sitter: install nushell completions
-Date: Mon, 19 Oct 2026 09:58:48 +0000
-Message-ID: <575942.patch.d71295a975ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/27] ty: install nushell completions
+Date: Mon, 19 Oct 2026 09:58:49 +0000
+Message-ID: <575942.patch.7634e1655863@nixpkgs.nixlore.dev>
 In-Reply-To: <575942@nixpkgs.nixlore.dev>
 References: <575942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575942/commits/d71295a975ef124ead570898015e96ae80b05ea2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575942/commits/7634e1655863fac1ecfd2b06678662b408772722
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/tr/tree-sitter/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ty/ty/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
-index 9f37aec7c971..6d920ca2e3c2 100644
---- a/pkgs/by-name/tr/tree-sitter/package.nix
-+++ b/pkgs/by-name/tr/tree-sitter/package.nix
-@@ -279,12 +279,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     installShellCompletion --cmd tree-sitter \
-       --bash <("$out/bin/tree-sitter" complete --shell bash) \
-       --zsh <("$out/bin/tree-sitter" complete --shell zsh) \
-+      --nushell <("$out/bin/tree-sitter" complete --shell nushell) \
-       --fish <("$out/bin/tree-sitter" complete --shell fish)
-   ''
-   + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd tree-sitter \
-       --bash "${buildPackages.tree-sitter}"/share/bash-completion/completions/*.bash \
-       --zsh "${buildPackages.tree-sitter}"/share/zsh/site-functions/* \
-+      --nushell "${buildPackages.tree-sitter}"/share/nushell/vendor/autoload/* \
-       --fish "${buildPackages.tree-sitter}"/share/fish/*/*
-   '';
- 
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index e6028b5cbf66..a4329d87d7c0 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -99,6 +99,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       installShellCompletion --cmd ty \
+         --bash <(${emulator} $out/bin/ty generate-shell-completion bash) \
+         --fish <(${emulator} $out/bin/ty generate-shell-completion fish) \
++        --nushell <(${emulator} $out/bin/ty generate-shell-completion nushell) \
+         --zsh <(${emulator} $out/bin/ty generate-shell-completion zsh)
+     ''
+   );
