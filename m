@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot-mono: allow using dotnet from environment
-Date: Mon, 19 Oct 2026 15:48:44 +0000
-Message-ID: <563053.c6271280152@nixpkgs.nixlore.dev>
-In-Reply-To: <563053@nixpkgs.nixlore.dev>
-References: <563053@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Mon, 19 Oct 2026 18:12:09 +0000
+Message-ID: <562905.c6274018815@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563053#issuecomment-6271280152
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6274018815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That'll be #575473
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/39300392338).
