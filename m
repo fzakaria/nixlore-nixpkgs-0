@@ -1,55 +1,56 @@
 From: "WitteShadovv" <contact@witteshadovv.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] portmaster: use wrapGAppsHook3
-Date: Mon, 19 Oct 2026 13:09:36 +0000
-Message-ID: <575990.patch.809c9534c7bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] portmaster: fix installCheckPhase
+Date: Mon, 19 Oct 2026 13:09:37 +0000
+Message-ID: <575990.patch.1fa0b5dac4c4@nixpkgs.nixlore.dev>
 In-Reply-To: <575990@nixpkgs.nixlore.dev>
 References: <575990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575990/commits/809c9534c7bd42a4b3e8454148889215df94e3ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575990/commits/1fa0b5dac4c4b7f10f597e05b9f3f8ba1c5b1a5d
 X-GitHub-Login: WitteShadovv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The desktop app is a GTK 3 application: Tauri 2 uses webkit2gtk-4.1
-and the gtk-sys 0.18 bindings. wrapGAppsHook4 added gtk4 and its media
-stack (GStreamer plugins, FFmpeg, PipeWire, Vulkan) to the closure,
-which made it about 318 MiB larger.
+- The check that assets.zip contains no data/ directory could never
+  fail: set -e ignores a pipeline negated with `!`. Run it in a
+  subshell, whose failure does stop the build.
+- Save the listing of assets.zip to a file and grep that. grep -q exits
+  at the first match, so when SIGPIPE isn't ignored, unzip can be
+  killed, and pipefail then fails the check, or makes the negated one
+  pass despite a match.
+- Use unzip from nativeInstallCheckInputs instead of interpolating the
+  host package, which also pulled the host unzip into cross builds.
+- Don't print the matching binary "line" of the desktop app.
 
 Assisted-by: OpenCode (Claude Opus 5.5)
 ---
- pkgs/by-name/po/portmaster/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/portmaster/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
-index 123fc72fb20f..223547eb24ed 100644
+index 223547eb24ed..8037afe48841 100644
 --- a/pkgs/by-name/po/portmaster/package.nix
 +++ b/pkgs/by-name/po/portmaster/package.nix
-@@ -21,7 +21,7 @@
-   stdenv,
-   unzip,
-   webkitgtk_4_1,
--  wrapGAppsHook4,
-+  wrapGAppsHook3,
-   zip,
- }:
+@@ -254,13 +254,15 @@ buildGoModule (finalAttrs: {
+     runHook preInstallCheck
  
-@@ -101,7 +101,7 @@ let
-     nativeBuildInputs = [
-       cargo-tauri.hook
-       pkg-config
--      wrapGAppsHook4
-+      wrapGAppsHook3
-     ];
- 
-     buildInputs = [
-@@ -158,7 +158,7 @@ buildGoModule (finalAttrs: {
-   nativeBuildInputs = [
-     copyDesktopItems
-     makeBinaryWrapper
--    wrapGAppsHook4
-+    wrapGAppsHook3
-     zip
-   ];
+     $out/bin/portmaster-core version | grep -F 'Portmaster ${version}'
+-    ${lib.getExe unzip} -tq $out/lib/portmaster/portmaster.zip
+-    ${lib.getExe unzip} -tq $out/lib/portmaster/assets.zip
+-    ${lib.getExe unzip} -Z1 $out/lib/portmaster/portmaster.zip | grep -Fx index.html
+-    ${lib.getExe unzip} -Z1 $out/lib/portmaster/assets.zip | grep -q '^img/flags/'
+-    ! ${lib.getExe unzip} -Z1 $out/lib/portmaster/assets.zip | grep -q '^data/'
++    unzip -tq $out/lib/portmaster/portmaster.zip
++    unzip -tq $out/lib/portmaster/assets.zip
++    unzip -Z1 $out/lib/portmaster/portmaster.zip | grep -Fx index.html
++    unzip -Z1 $out/lib/portmaster/assets.zip > assets.list
++    grep -q '^img/flags/' assets.list
++    # A negated command doesn't trigger set -e, but a failing subshell does.
++    (! grep -q '^data/' assets.list)
+     test -x $out/lib/portmaster/portmaster
+-    grep -aF \
++    grep -qaF \
+       '${libayatana-appindicator}/lib/libayatana-appindicator3.so.1' \
+       $out/lib/portmaster/portmaster
  
