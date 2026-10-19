@@ -1,55 +1,95 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "Jamie Quigley" <jamie@quigley.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/atuin: fix startup when settings is empty
-Date: Mon, 19 Oct 2026 21:35:27 +0000
-Message-ID: <576132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/atuin: fix startup when settings is empty
+Date: Mon, 19 Oct 2026 21:35:28 +0000
+Message-ID: <576132.patch.9e6d06ad543e@nixpkgs.nixlore.dev>
+In-Reply-To: <576132@nixpkgs.nixlore.dev>
+References: <576132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576132/commits/9e6d06ad543e6306572b8cf4d62413d2983c3fe0
 X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`programs.atuin` sets `ATUIN_CONFIG_DIR=/etc/atuin`, but `/etc/atuin/config.toml` was only created when `settings` was non-empty. With the default configuration the directory didn't exist, so atuin failed on every shell start with `could not create config file`.
+ATUIN_CONFIG_DIR points at /etc/atuin, but config.toml was only
+created when settings was non-empty. Without the directory, atuin
+failed to load its client settings. Always generate config.toml.
 
-`config.toml` is now always generated (empty when no settings are set), and a new test covers the default configuration. The test fails without the module change.
+Add a test covering the default configuration.
 
 Resolves #576122
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests] (`atuin`, `atuin-programs`, new `atuin-default-settings`).
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code:claude-sonnet-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576132
-base-commit: 0f574a1da0ed0eab3ea3b863d23264abb3636fcd
+ nixos/modules/programs/atuin.nix       |  4 ++--
+ nixos/tests/all-tests.nix              |  1 +
+ nixos/tests/atuin-default-settings.nix | 17 +++++++++++++++++
+ pkgs/by-name/at/atuin/package.nix      |  2 +-
+ 4 files changed, 21 insertions(+), 3 deletions(-)
+ create mode 100644 nixos/tests/atuin-default-settings.nix
+
+diff --git a/nixos/modules/programs/atuin.nix b/nixos/modules/programs/atuin.nix
+index c473c56e21f1..1dcaf4d62987 100644
+--- a/nixos/modules/programs/atuin.nix
++++ b/nixos/modules/programs/atuin.nix
+@@ -125,9 +125,9 @@ in
+     environment.variables.ATUIN_CONFIG_DIR = "/etc/atuin";
+ 
+     environment.etc = lib.mkMerge [
+-      (lib.mkIf (cfg.settings != { }) {
++      {
+         "atuin/config.toml".source = settingsFile;
+-      })
++      }
+ 
+       (lib.mkIf (cfg.themes != { }) (
+         builtins.mapAttrs' (
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5ea9e2a0665a..160bb6aa3323 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -300,6 +300,7 @@ in
+   atticd = runTest ./atticd.nix;
+   attr = pkgs.callPackage ./attr.nix { };
+   atuin = runTest ./atuin.nix;
++  atuin-default-settings = runTest ./atuin-default-settings.nix;
+   atuin-programs = runTest ./atuin-programs.nix;
+   audiobookshelf = runTest ./audiobookshelf.nix;
+   audit = runTest ./audit.nix;
+diff --git a/nixos/tests/atuin-default-settings.nix b/nixos/tests/atuin-default-settings.nix
+new file mode 100644
+index 000000000000..e75f0e291e94
+--- /dev/null
++++ b/nixos/tests/atuin-default-settings.nix
+@@ -0,0 +1,17 @@
++{ pkgs, ... }:
++{
++  name = "atuin-default-settings";
++  meta.maintainers = pkgs.atuin.meta.maintainers;
++
++  nodes.machine = {
++    programs.atuin.enable = true;
++  };
++
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("default.target")
++
++    machine.succeed("test -f /etc/atuin/config.toml")
++    machine.succeed("bash -lc 'atuin doctor'")
++  '';
++}
+diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
+index e7dea3421118..634658c8dc82 100644
+--- a/pkgs/by-name/at/atuin/package.nix
++++ b/pkgs/by-name/at/atuin/package.nix
+@@ -99,7 +99,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   passthru = {
+     tests = {
+-      inherit (nixosTests) atuin atuin-programs;
++      inherit (nixosTests) atuin atuin-programs atuin-default-settings;
+     };
+     updateScript = nix-update-script { };
+   };
