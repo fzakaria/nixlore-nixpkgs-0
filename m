@@ -1,108 +1,30 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.bumps: build from GitHub, enable tests
-Date: Mon, 19 Oct 2026 22:52:25 +0000
-Message-ID: <576155.patch.2adb410d5ed9@nixpkgs.nixlore.dev>
-In-Reply-To: <576155@nixpkgs.nixlore.dev>
-References: <576155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] croaring: 5.2.3 -> 5.2.4
+Date: Mon, 19 Oct 2026 22:53:36 +0000
+Message-ID: <576149.c6279127676@nixpkgs.nixlore.dev>
+In-Reply-To: <576149@nixpkgs.nixlore.dev>
+References: <576149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576155/commits/2adb410d5ed9a0490dec21885e456458205b34cc
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576149#issuecomment-6279127676
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bumps/default.nix          | 42 +++++++++++++------
- 1 file changed, 30 insertions(+), 12 deletions(-)
+@shymega wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/bumps/default.nix b/pkgs/development/python-modules/bumps/default.nix
-index 321914eb59ea..1098e0b8b48d 100644
---- a/pkgs/development/python-modules/bumps/default.nix
-+++ b/pkgs/development/python-modules/bumps/default.nix
-@@ -1,21 +1,28 @@
- {
-   lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-   aiohttp,
-   blinker,
--  buildPythonPackage,
-   cloudpickle,
-   dill,
--  fetchPypi,
-   h5py,
-   matplotlib,
-   msgpack,
-   numpy,
-   plotly,
-   python-socketio,
--  python,
-   scipy,
--  setuptools,
--  versioningit,
-+  uncertainties,
-+
-+  # testing
-+  pytestCheckHook,
-+  pytest-cov-stub,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -24,18 +31,27 @@ buildPythonPackage (finalAttrs: {
-   pyproject = true;
-   __structuredAttrs = true;
- 
--  src = fetchPypi {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-mpfKnzG8TV364kE7VmWa2Rzc0/6mZOmMvczPEHEDqjo=";
-+  src = fetchFromGitHub {
-+    owner = "bumps";
-+    repo = "bumps";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-s+SZRH53R5itCUww+lCxk7iEm4tgZcGkvIDyI12fKcY=";
-   };
- 
-+  postPatch = ''
-+    # Upstream uses versioningit to set the version
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'requires = ["setuptools", "versioningit"]' 'requires = ["setuptools"]'
-+    sed -i '/^name =.*/a version = "${finalAttrs.version}"' pyproject.toml
-+    sed -i "/dynamic =/d" pyproject.toml
-+  '';
-+
-   pythonRemoveDeps = [
-     "mpld3" # not packaged
-   ];
- 
-   build-system = [
-     setuptools
--    versioningit
-   ];
- 
-   dependencies = [
-@@ -48,14 +64,16 @@ buildPythonPackage (finalAttrs: {
-     msgpack
-     numpy
-     plotly
--    python
-     python-socketio
-     scipy
-+    uncertainties
-     # mpld3 # not packaged
-   ];
- 
--  # Module has no tests
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov-stub
-+  ];
- 
-   pythonImportsCheck = [ "bumps" ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: shymega is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
