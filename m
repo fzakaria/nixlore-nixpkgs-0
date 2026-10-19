@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snx-rs: 6.4.1 -> 6.5.3
-Date: Mon, 19 Oct 2026 03:26:07 +0000
-Message-ID: <575830.patch.0ca3206ff65f@nixpkgs.nixlore.dev>
-In-Reply-To: <575830@nixpkgs.nixlore.dev>
-References: <575830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sip: make wheel ordering deterministic
+Date: Mon, 19 Oct 2026 03:34:15 +0000
+Message-ID: <575831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575830/commits/0ca3206ff65fa8433cb825d0e3e60f9591277b17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575831
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snx-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Sort wheel traversal and filenames so filesystem directory enumeration cannot change ZIP member order.
 
-diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
-index 90a72c9dffd6..41e913b4fcb4 100644
---- a/pkgs/by-name/sn/snx-rs/package.nix
-+++ b/pkgs/by-name/sn/snx-rs/package.nix
-@@ -15,13 +15,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "snx-rs";
--  version = "6.4.1";
-+  version = "6.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "ancwrd1";
-     repo = "snx-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-J0wjLavv6OCdYzIMsRnQEoK4OJU68QLvTbIL4hTOOCU=";
-+    hash = "sha256-raEGV/3qK3feAta8YjXxo2LLH3wb2k7FZQSsEX9QbNE=";
-   };
- 
-   passthru.updateScript = nix-update-script { };
-@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     versionCheckHook
-   ];
- 
--  cargoHash = "sha256-nQ2lQbPaK0rZE3XscSBgeceIHqLAFxeU9agBoPlffBI=";
-+  cargoHash = "sha256-7Nb3gflXCu86H8ZF2Qh9KbbWhhFg2iMwdK55UtaP5pM=";
- 
-   doInstallCheck = true;
-   versionCheckProgram = "${placeholder "out"}/bin/snx-rs";
+Assisted-by: pi (OpenAI gpt-6.1-sol).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575831
+base-commit: 002d673826c83d7594321d094687d566b005aadd
