@@ -1,44 +1,35 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.layout-card: init at 2.4.7
-Date: Mon, 19 Oct 2026 12:10:46 +0000
-Message-ID: <575960.c6266883205@nixpkgs.nixlore.dev>
-In-Reply-To: <575960@nixpkgs.nixlore.dev>
-References: <575960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taskwarrior{2,3}: misc small changes
+Date: Mon, 19 Oct 2026 12:10:48 +0000
+Message-ID: <575978.c6266883735@nixpkgs.nixlore.dev>
+In-Reply-To: <575978@nixpkgs.nixlore.dev>
+References: <575978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575960#issuecomment-6266883205
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575978#issuecomment-6266883735
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · 319e4cebef10cbb636c6ea392137b52ad105336a → 3e4eed15be9b2f8f8812bfe5e874134a4a9c04f9
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+Expand this for a reproducible command.
+```sh
+npb --base 319e4cebef10cbb636c6ea392137b52ad105336a --head 3e4eed15be9b2f8f8812bfe5e874134a4a9c04f9 -s x86_64-linux
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Command: `nixpkgs-review pr 575960`
-Commit: [`efa51d21baafef1be7c7457ff15c78352370552f`](https://github.com/NixOS/nixpkgs/commit/efa51d21baafef1be7c7457ff15c78352370552f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/efa51d21baafef1be7c7457ff15c78352370552f..pull/575960/head))
-Merge: [`c7eb1e7966c920bb12dda79cfb21da662a674e90`](https://github.com/NixOS/nixpkgs/commit/c7eb1e7966c920bb12dda79cfb21da662a674e90)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/39249516599/attempts/1
-
----
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-lovelace-modules.layout-card
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-lovelace-modules.layout-card
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-lovelace-modules.layout-card
+✅ → ✅ · 4 packages
+- `python313Packages.bugwarrior`
+- `python314Packages.bugwarrior`
+- `taskwarrior3.tests.nixos`
+- `taskwarrior3`
