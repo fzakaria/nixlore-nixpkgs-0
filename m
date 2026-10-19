@@ -1,55 +1,26 @@
-From: "WitteShadovv" <contact@witteshadovv.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] nixos/portmaster: remove unused service settings
-Date: Mon, 19 Oct 2026 13:09:45 +0000
-Message-ID: <575990.patch.336564a03e46@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] portmaster, nixos/portmaster: fix updates, log permissions, config merge
+Date: Mon, 19 Oct 2026 13:10:27 +0000
+Message-ID: <575990.r5572027992@nixpkgs.nixlore.dev>
 In-Reply-To: <575990@nixpkgs.nixlore.dev>
 References: <575990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575990/commits/336564a03e46c1725391062e11d21ddbcff8f64c
-X-GitHub-Login: WitteShadovv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575990#pullrequestreview-5572027992
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These came from upstream's unit file but have no effect with
-Portmaster 2:
-- PIDFile: portmaster-core no longer writes core-lock.pid.
-- RestartPreventExitStatus=24: no code path exits with 24.
-- LOGLEVEL=info: portmaster-core never reads it; upstream's own unit
-  only starts passing it as --log in 2.2.5. Use settings or extraArgs
-  to set the log level.
+Thanks for contributing to the documentation.
 
-Assisted-by: OpenCode (Claude Opus 5.5)
----
- nixos/modules/services/networking/portmaster.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-diff --git a/nixos/modules/services/networking/portmaster.nix b/nixos/modules/services/networking/portmaster.nix
-index 161e4c38107b..ef729845cb59 100644
---- a/nixos/modules/services/networking/portmaster.nix
-+++ b/nixos/modules/services/networking/portmaster.nix
-@@ -769,7 +769,6 @@ in
-             ExecStopPost = "-${getExe' cfg.package "portmaster-core"} recover-iptables";
-             Restart = "on-failure";
-             RestartSec = "10";
--            RestartPreventExitStatus = "24";
-             User = "root";
-             Group = "root";
-             LockPersonality = true;
-@@ -777,7 +776,6 @@ in
-             MemoryLow = "2G";
-             NoNewPrivileges = true;
-             PrivateTmp = true;
--            PIDFile = "${stateDir}/core-lock.pid";
-             WorkingDirectory = stateDir;
-             ProtectSystem = true;
-             ReadOnlyPaths = [ builtins.storeDir ];
-@@ -796,7 +794,6 @@ in
-               "AF_INET"
-               "AF_INET6"
-             ];
--            Environment = [ "LOGLEVEL=info" ];
-           };
-       };
- 
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
