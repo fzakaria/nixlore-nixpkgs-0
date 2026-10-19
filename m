@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.fcgiwrap: fix build
-Date: Mon, 19 Oct 2026 12:55:33 +0000
-Message-ID: <575691.c6267713389@nixpkgs.nixlore.dev>
-In-Reply-To: <575691@nixpkgs.nixlore.dev>
-References: <575691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] php: 8.4 -> 8.5
+Date: Mon, 19 Oct 2026 12:57:01 +0000
+Message-ID: <575759.r5571859329@nixpkgs.nixlore.dev>
+In-Reply-To: <575759@nixpkgs.nixlore.dev>
+References: <575759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575691#issuecomment-6267713389
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575759#pullrequestreview-5571859329
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7801
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
