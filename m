@@ -1,31 +1,31 @@
 From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/84] apgdiff: update mvnHash after maven package update
-Date: Mon, 19 Oct 2026 11:49:34 +0000
-Message-ID: <575970.patch.a294977cacf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/84] cfr: update mvnHash after maven package update
+Date: Mon, 19 Oct 2026 11:49:35 +0000
+Message-ID: <575970.patch.bf644057d5b6@nixpkgs.nixlore.dev>
 In-Reply-To: <575970@nixpkgs.nixlore.dev>
 References: <575970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/a294977cacf6fc8e10edaeaca5bdaf58213e8181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/bf644057d5b6dbcfc017b0498ae098ec7c4ab9e6
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apgdiff/package.nix | 2 +-
+ pkgs/by-name/cf/cfr/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ap/apgdiff/package.nix b/pkgs/by-name/ap/apgdiff/package.nix
-index 17bd4b786974..897f00514831 100644
---- a/pkgs/by-name/ap/apgdiff/package.nix
-+++ b/pkgs/by-name/ap/apgdiff/package.nix
-@@ -23,7 +23,7 @@ maven.buildMavenPackage rec {
-       src/main/resources/cz/startnet/utils/pgdiff/Resources.properties
-   '';
+diff --git a/pkgs/by-name/cf/cfr/package.nix b/pkgs/by-name/cf/cfr/package.nix
+index 589a73fa062f..3266e6e9d177 100644
+--- a/pkgs/by-name/cf/cfr/package.nix
++++ b/pkgs/by-name/cf/cfr/package.nix
+@@ -22,7 +22,7 @@ maven.buildMavenPackage (finalAttrs: {
  
--  mvnHash = "sha256-zJQirS8sVqHKZsBukEOf7ox5IeiAVOP6wEHWb4CAyxc=";
-+  mvnHash = "sha256-xfXD/YnK3v++YJA6EJC/F7xz6G4J65gyB1Kf50Jsug4=";
+   mvnJdk = jdk11;
+ 
+-  mvnHash = "sha256-JvmOCMmZJIeIaYkGvhwRPGK/Q1LCHSVJFRF7WIBJFDg=";
++  mvnHash = "sha256-uiC3VXGTnZWQY1SMcZOklTUguABbI6U0zocf1aMBMSg=";
  
    nativeBuildInputs = [ makeWrapper ];
  
