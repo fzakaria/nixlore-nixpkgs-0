@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jellyfin-apiclient-python: 1.20.1 -> 1.20.2
-Date: Mon, 19 Oct 2026 20:57:12 +0000
-Message-ID: <575481.r5577677854@nixpkgs.nixlore.dev>
-In-Reply-To: <575481@nixpkgs.nixlore.dev>
-References: <575481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: add patch for CVE-2025-46394
+Date: Mon, 19 Oct 2026 20:57:23 +0000
+Message-ID: <575361.merged.1792443443@nixpkgs.nixlore.dev>
+In-Reply-To: <575361@nixpkgs.nixlore.dev>
+References: <575361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575481#pullrequestreview-5577677854
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575361
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into staging-nixos as 0095c3461b8de0aaf17c40f59321a6002b0034f5.
