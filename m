@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno-cli: remove canvas buildtime dependencies
-Date: Mon, 19 Oct 2026 07:23:56 +0000
-Message-ID: <572790.c6261948389@nixpkgs.nixlore.dev>
-In-Reply-To: <572790@nixpkgs.nixlore.dev>
-References: <572790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.160.0 -> 1.161.0
+Date: Mon, 19 Oct 2026 09:11:25 +0000
+Message-ID: <572741.c6263740461@nixpkgs.nixlore.dev>
+In-Reply-To: <572741@nixpkgs.nixlore.dev>
+References: <572741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572790#issuecomment-6261948389
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572741#issuecomment-6263740461
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #575866
+@NixOS/nixpkgs-merge-bot merge
