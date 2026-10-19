@@ -1,15 +1,15 @@
-From: "Tobiichi-Origuchi" <Tobiichi-Origuchi@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piliplus: 2.1.0 -> 2.1.6.2
-Date: Sat, 17 Oct 2026 04:54:57 +0000
-Message-ID: <557448.c6229869349@nixpkgs.nixlore.dev>
-In-Reply-To: <557448@nixpkgs.nixlore.dev>
-References: <557448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv/problems: use generated problems for legacy field values
+Date: Mon, 19 Oct 2026 18:27:06 +0000
+Message-ID: <557381.c6274296381@nixpkgs.nixlore.dev>
+In-Reply-To: <557381@nixpkgs.nixlore.dev>
+References: <557381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557448#issuecomment-6229869349
-X-GitHub-Login: Tobiichi-Origuchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557381#issuecomment-6274296381
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libappindicator` should be removed https://github.com/bggRGjQaUbCoE/PiliPlus/commit/e4bf4248fcf94dac46ec0fd50403853c845b635a
+Somehow, this causes `meta.broken = true` and `problems.broken` to disappear with `allowBroken = true` in the Nixpkgs config. This surely can't be the intention? It's still useful meta data which may be useful to query. In particular, it would be useful to be able to inspect the meta data even when the broken problem is ignored – without tryEval.
