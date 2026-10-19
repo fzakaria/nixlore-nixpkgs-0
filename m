@@ -1,33 +1,33 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] nixos/ifstate: Drop systemd stage 1 assertion
-Date: Mon, 19 Oct 2026 04:21:49 +0000
-Message-ID: <575840.patch.6f103ef2668b@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] nixos/nixos-init: Drop systemd stage 1 assertion
+Date: Mon, 19 Oct 2026 04:21:50 +0000
+Message-ID: <575840.patch.16e6c1be8eb6@nixpkgs.nixlore.dev>
 In-Reply-To: <575840@nixpkgs.nixlore.dev>
 References: <575840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575840/commits/6f103ef2668bc8d384330b16bb43400b632d5491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575840/commits/16e6c1be8eb6393c608eb8cf7640d031655eefb2
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ifstate.nix | 4 ----
+ nixos/modules/system/activation/nixos-init.nix | 4 ----
  1 file changed, 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ifstate.nix b/nixos/modules/services/networking/ifstate.nix
-index e25521ad825e..bd389938fa38 100644
---- a/nixos/modules/services/networking/ifstate.nix
-+++ b/nixos/modules/services/networking/ifstate.nix
-@@ -210,10 +210,6 @@ in
-           assertion = cfg.enable;
-           message = "If IfState is used in initrd, it should also be used for the stage 2 system (networking.ifstate), as initrd IfState does not clean up the network stack like it was before after execution.";
-         }
+diff --git a/nixos/modules/system/activation/nixos-init.nix b/nixos/modules/system/activation/nixos-init.nix
+index 1ab2e546d40a..2ca9949eceba 100644
+--- a/nixos/modules/system/activation/nixos-init.nix
++++ b/nixos/modules/system/activation/nixos-init.nix
+@@ -42,10 +42,6 @@ in
+     }
+     (lib.mkIf cfg.enable {
+       assertions = [
 -        {
 -          assertion = config.boot.initrd.systemd.enable;
--          message = "IfState only supports systemd stage one. See `boot.initrd.systemd.enable` option.";
+-          message = "nixos-init can only be used with boot.initrd.systemd.enable";
 -        }
-       ];
- 
-       environment.etc = {
+         {
+           assertion = config.system.etc.overlay.enable;
+           message = "nixos-init can only be used with system.etc.overlay.enable";
