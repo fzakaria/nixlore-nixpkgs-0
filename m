@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] durdraw: 0.30.1 -> 0.31.0
-Date: Mon, 19 Oct 2026 12:22:28 +0000
-Message-ID: <575876.c6267099758@nixpkgs.nixlore.dev>
-In-Reply-To: <575876@nixpkgs.nixlore.dev>
-References: <575876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.bambu_lab: init at 2.2.26
+Date: Mon, 19 Oct 2026 12:26:56 +0000
+Message-ID: <575956.rc4313786996@nixpkgs.nixlore.dev>
+In-Reply-To: <575956.rc4313481167@nixpkgs.nixlore.dev>
+References: <575956@nixpkgs.nixlore.dev> <575956.rc4313481167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575876#issuecomment-6267099758
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575956#discussion_r4313786996
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tahuffman1s wants to merge this PR.
+> diff --git a/pkgs/servers/home-assistant/custom-components/bambu_lab/package.nix b/pkgs/servers/home-assistant/custom-components/bambu_lab/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  dependencies = [
+> +    aiofiles
+> +    beautifulsoup4
+> +    packaging
+> +    paho-mqtt
+> +    pillow
+> +    python-dateutil
+> +    requests
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: tahuffman1s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: tahuffman1s is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Sorry, fixed. Added a `longDescription` telling to add the `mqtt`component as well, since `paho-mqtt` is no longer in the deps.
