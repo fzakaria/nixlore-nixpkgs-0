@@ -1,39 +1,34 @@
-From: "icynstant" <icynstant@users.noreply.github.com>
+From: "icynstant" <127024748+icynstant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update zapret2.nix
-Date: Mon, 19 Oct 2026 08:28:28 +0000
-Message-ID: <575878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update zapret2.nix
+Date: Mon, 19 Oct 2026 08:28:29 +0000
+Message-ID: <575878.patch.99202c477824@nixpkgs.nixlore.dev>
+In-Reply-To: <575878@nixpkgs.nixlore.dev>
+References: <575878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575878/commits/99202c47782485b2fed7d5cbb6afb8ba335e84fa
 X-GitHub-Login: icynstant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed an explanation, source is author of zapret2.
+Fix an explanation, source is author of zapret2.
 
 https://github.com/bol-van/zapret2/discussions/330#discussioncomment-19034688
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575878
-base-commit: 984d56b619bedd9c243190c5d42663a391140a01
+ nixos/modules/services/networking/zapret2.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/zapret2.nix b/nixos/modules/services/networking/zapret2.nix
+index 4bf88e4ecb74..ec05bcfdf796 100644
+--- a/nixos/modules/services/networking/zapret2.nix
++++ b/nixos/modules/services/networking/zapret2.nix
+@@ -132,7 +132,7 @@ let
+               defaultText = "/var/lib/zapret2/‹name›-hosts.txt";
+               description = ''
+                 The file where the automatic host list is saved. This path must
+-                be writable by the user Zapret2 runs as (by default, it uses a
++                be readable by the user Zapret2 runs as (by default, it uses a
+                 dynamic user, so it should generally be in
+                 {file}`/var/lib/zapret2`).
+               '';
