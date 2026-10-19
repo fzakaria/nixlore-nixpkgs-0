@@ -1,77 +1,49 @@
-From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.windrose-card: init at 2.7.0
-Date: Mon, 19 Oct 2026 11:39:02 +0000
-Message-ID: <575967.patch.19cfa30b506d@nixpkgs.nixlore.dev>
-In-Reply-To: <575967@nixpkgs.nixlore.dev>
-References: <575967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop gloaming
+Date: Mon, 19 Oct 2026 11:39:46 +0000
+Message-ID: <575968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575967/commits/19cfa30b506d3620915cd22aa69e2672323445ce
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575968
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../windrose-card/package.nix                 | 52 +++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/windrose-card/package.nix
+Last PR was 3 years ago.
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/windrose-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/windrose-card/package.nix
-new file mode 100644
-index 000000000000..150caa96a1b4
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/windrose-card/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "windrose-card";
-+  version = "2.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "aukedejong";
-+    repo = "lovelace-windrose-card";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hnrhMCKCJRZXWVs7vW4RjHqOwvwOXmxmGqT0zzqz8cU=";
-+  };
-+
-+  npmDepsHash = "sha256-lqp6U4HY/oHuiJnd5b7bULmBApij003YY5Pse9d6CI4=";
-+
-+  npmBuildScript = "esbuild";
-+
-+  doCheck = true;
-+
-+  # the `test` script is a placeholder, run jest directly
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    # FullTimeMatcher tests were not updated for the v2.0.0 rewrite of the matcher
-+    npx jest --testPathIgnorePatterns FullTimeMatcher
-+
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 build/windrose-card.js $out/windrose-card.js
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Home Assistant Lovelace card showing wind speed and direction in a windrose diagram";
-+    homepage = "https://github.com/aukedejong/lovelace-windrose-card";
-+    changelog = "https://github.com/aukedejong/lovelace-windrose-card/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ charludo ];
-+  };
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575968
+base-commit: 584c00091b3dd10d8c00c855cb45bdac8668e052
