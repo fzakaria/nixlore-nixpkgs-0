@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jan Christoph Ebersbach" <jan-christoph.ebersbach@identinet.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] sope: 5.12.9 -> 5.12.11
-Date: Mon, 19 Oct 2026 09:01:54 +0000
-Message-ID: <575889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sope: 5.12.9 -> 5.12.11
+Date: Mon, 19 Oct 2026 09:01:55 +0000
+Message-ID: <575889.patch.30952d1fe40d@nixpkgs.nixlore.dev>
+In-Reply-To: <575889@nixpkgs.nixlore.dev>
+References: <575889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575889/commits/30952d1fe40df29f986ef186697232dd415144a0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #566753.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 854e704809acb2416ec829f8583469376a0dc93b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575889
-base-commit: 4299e767a83f94d78818d9ef09191532da6e6611
+ pkgs/by-name/so/sope/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/so/sope/package.nix b/pkgs/by-name/so/sope/package.nix
+index 652003a12876..dd0b276d1e6e 100644
+--- a/pkgs/by-name/so/sope/package.nix
++++ b/pkgs/by-name/so/sope/package.nix
+@@ -14,7 +14,7 @@
+ 
+ clangStdenv.mkDerivation rec {
+   pname = "sope";
+-  version = "5.12.9";
++  version = "5.12.11";
+ 
+   src = fetchFromGitHub {
+     owner = "Alinto";
