@@ -1,49 +1,44 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.fff-nvim: 0.10.3 -> 0.11.0
-Date: Mon, 19 Oct 2026 19:05:38 +0000
-Message-ID: <576073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.fff-nvim: 0.10.3 -> 0.11.0
+Date: Mon, 19 Oct 2026 19:05:39 +0000
+Message-ID: <576073.patch.8f8ca4055f22@nixpkgs.nixlore.dev>
+In-Reply-To: <576073@nixpkgs.nixlore.dev>
+References: <576073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576073/commits/8f8ca4055f229d8379d4521f4bfd7ae4887b106e
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted by: I used omp to find a fix for the build
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576073
-base-commit: 10d12e1e27724577e9d8e5e603576b87c6bdaad0
+ .../editors/vim/plugins/non-generated/fff-nvim/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
+index 82ff9db40a82..2d7f43118148 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
+@@ -13,18 +13,18 @@
+   writableTmpDirAsHomeHook,
+ }:
+ let
+-  version = "0.10.3";
++  version = "0.11.0";
+   src = fetchFromGitHub {
+     owner = "dmtrKovalenko";
+     repo = "fff";
+     tag = "v${version}";
+-    hash = "sha256-pE4DsaCvlvgTKJtyV8uGhAQvbJpxpgXlIkoVh8I15qw=";
++    hash = "sha256-GSjvvdLkuezFUrHqiSeePa64VRb3tabOKZNqEE5XSAw=";
+   };
+   fff-nvim-lib = rustPlatform.buildRustPackage {
+     pname = "fff-nvim-lib";
+     inherit version src;
+ 
+-    cargoHash = "sha256-iRQa3K5/E520hbq6yO+RRG8pjJBTamj/nm13XCHNOZs=";
++    cargoHash = "sha256-VKI7MnqCGis78qmYuBkViT96ZhG4Wy9vARdnmGV048A=";
+ 
+     cargoBuildFlags = [
+       "-p"
