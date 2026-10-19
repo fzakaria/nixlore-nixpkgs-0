@@ -1,26 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/oauth2-proxy-multi: init
-Date: Mon, 19 Oct 2026 17:18:53 +0000
-Message-ID: <576051.r5575160002@nixpkgs.nixlore.dev>
-In-Reply-To: <576051@nixpkgs.nixlore.dev>
-References: <576051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taskwarrior{2,3}: misc small changes
+Date: Mon, 19 Oct 2026 17:20:31 +0000
+Message-ID: <575978.rc4316731535@nixpkgs.nixlore.dev>
+In-Reply-To: <575978.rc4314014834@nixpkgs.nixlore.dev>
+References: <575978@nixpkgs.nixlore.dev> <575978.rc4314014834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576051#pullrequestreview-5575160002
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575978#discussion_r4316731535
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
+> @@ -20,6 +20,7 @@
+>  
+>    # nativeCheckInputs
+>    python3,
+> +  libfaketime,
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+The test is one that's skipped automatically if libfaketime isn't available rather than one that will fail and needs skipping explicitly.
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+That said, I spotted this while recompiling earlier today, but I'm not managing to reproduce the log now. I wonder if it's something to do with my earlier builds running on WSL, while I'm now running on bare-metal NixOS; that *shouldn't* make a difference, but I've definitely seen similar behaviour with Git tests around what `/bin/sh` points to.  I'll investigate further when I'm back at my work computer tomorrow...
