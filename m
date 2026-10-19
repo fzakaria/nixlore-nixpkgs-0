@@ -1,15 +1,15 @@
-From: "jgopel" <jgopel@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins: fix update script writing wrong zipHash
-Date: Mon, 19 Oct 2026 03:43:15 +0000
-Message-ID: <572162.c6259169974@nixpkgs.nixlore.dev>
-In-Reply-To: <572162@nixpkgs.nixlore.dev>
-References: <572162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefoxpwa-unwrapped: 2.20.0 -> 2.20.1
+Date: Mon, 19 Oct 2026 04:32:33 +0000
+Message-ID: <572226.c6259712303@nixpkgs.nixlore.dev>
+In-Reply-To: <572226@nixpkgs.nixlore.dev>
+References: <572226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572162#issuecomment-6259169974
-X-GitHub-Login: jgopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572226#issuecomment-6259712303
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempt at a more complete solution here: https://github.com/NixOS/nixpkgs/pull/575835
+This PR also fixes the issue for me.
