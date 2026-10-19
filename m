@@ -1,23 +1,59 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvino: enable oneDNN for GPU
-Date: Mon, 19 Oct 2026 06:36:47 +0000
-Message-ID: <575642.rc4310953008@nixpkgs.nixlore.dev>
-In-Reply-To: <575642.rc4308825179@nixpkgs.nixlore.dev>
-References: <575642@nixpkgs.nixlore.dev> <575642.rc4308825179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: enable strictDeps, __structuredAttrs
+Date: Mon, 19 Oct 2026 06:36:49 +0000
+Message-ID: <575697.c6261256979@nixpkgs.nixlore.dev>
+In-Reply-To: <575697@nixpkgs.nixlore.dev>
+References: <575697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575642#discussion_r4310953008
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575697#issuecomment-6261256979
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-> @@ -127,7 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
->      (cmakeBool "ENABLE_INTEL_NPU" stdenv.hostPlatform.isx86_64)
->      (cmakeBool "ENABLE_JS" false)
->      (cmakeBool "ENABLE_LTO" (!stdenv.hostPlatform.isAarch64)) # LTO leaks SVE into generic code on ARM (SIGILL); upstream defaults it off there.
-> -    (cmakeBool "ENABLE_ONEDNN_FOR_GPU" false)
-> +    (cmakeBool "ENABLE_ONEDNN_FOR_GPU" stdenv.hostPlatform.isx86_64)
+## `nixpkgs-review` result
 
-Will double check soon, thanks for the suggestion.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575697 --checkout commit --package libsodium.passthru.tests --package libsodium --package python3Packages.pynacl`
+Commit: `9aced67273bbf9797a6bd90561f794dceac13a09`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- libsodium.passthru.tests.pkg-config
+
+  ✅ 2 packages built:
+
+- libsodium
+- python3Packages.pynacl
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- libsodium.passthru.tests.pkg-config
+
+  ✅ 2 packages built:
+
+- libsodium
+- python3Packages.pynacl
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- python3Packages.pynacl
+
+  ✅ 1 test built:
+
+- libsodium.passthru.tests.pkg-config
+
+  ✅ 1 package built:
+
+- libsodium
