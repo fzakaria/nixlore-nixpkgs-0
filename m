@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wdt: 1.27.1612021-unstable-2026-09-15 -> 1.27.1612021-unstable-2026-10-07
-Date: Mon, 19 Oct 2026 20:49:39 +0000
-Message-ID: <575426.r5577586826@nixpkgs.nixlore.dev>
-In-Reply-To: <575426@nixpkgs.nixlore.dev>
-References: <575426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-delete-merged-branches: 7.6.1 -> 7.7.0
+Date: Mon, 19 Oct 2026 20:49:57 +0000
+Message-ID: <575174.merged.1792442997@nixpkgs.nixlore.dev>
+In-Reply-To: <575174@nixpkgs.nixlore.dev>
+References: <575174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575426#pullrequestreview-5577586826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575174
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 9117993d26c4034f37e217c0b396dd041a685350.
