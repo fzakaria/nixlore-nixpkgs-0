@@ -1,30 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lastpass-cli: 1.6.1 -> 1.6.2
-Date: Mon, 19 Oct 2026 16:34:22 +0000
-Message-ID: <576018.c6272121237@nixpkgs.nixlore.dev>
-In-Reply-To: <576018@nixpkgs.nixlore.dev>
-References: <576018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.m2crypto: 0.50.0 -> 0.51.0
+Date: Mon, 19 Oct 2026 16:36:51 +0000
+Message-ID: <575791.c6272168412@nixpkgs.nixlore.dev>
+In-Reply-To: <575791@nixpkgs.nixlore.dev>
+References: <575791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576018#issuecomment-6272121237
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575791#issuecomment-6272168412
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vinylen wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: vinylen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: vinylen is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 575791 --checkout commit`
+Commit: `374e0a0d7a1dd00c99b5988e1ee3c1ad09cdbdd5`
+
+---
+### `aarch64-darwin`
+
+  ✅ 9 packages built:
+
+- python313Packages.m2crypto
+- python313Packages.pysimplesoap
+- dnsviz
+- python314Packages.debianbts
+- python314Packages.m2crypto
+- python314Packages.pysimplesoap
+- python313Packages.debianbts
+- python314Packages.bugwarrior
+- python313Packages.bugwarrior
