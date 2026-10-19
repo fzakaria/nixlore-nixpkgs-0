@@ -1,8 +1,8 @@
 From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [Backport release-26.05] firefoxpwa-unwrapped: 2.18.2 -> 2.20.1
-Date: Mon, 19 Oct 2026 18:58:18 +0000
-Message-ID: <570721.reopened.1792436298@nixpkgs.nixlore.dev>
+Date: Mon, 19 Oct 2026 19:04:16 +0000
+Message-ID: <570721.closed.1792436656@nixpkgs.nixlore.dev>
 In-Reply-To: <570721@nixpkgs.nixlore.dev>
 References: <570721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
