@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "knightpp" <knightpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] contracts: init
-Date: Fri, 16 Oct 2026 19:35:00 +0000
-Message-ID: <506343.c6223217202@nixpkgs.nixlore.dev>
-In-Reply-To: <506343@nixpkgs.nixlore.dev>
-References: <506343@nixpkgs.nixlore.dev>
+Subject: Re: intel-media-driver: `Bus error (core dumped)` on Intel Arc B580 (Battlemage)
+Date: Mon, 19 Oct 2026 17:30:44 +0000
+Message-ID: <506234.c6273208769@nixpkgs.nixlore.dev>
+In-Reply-To: <506234@nixpkgs.nixlore.dev>
+References: <506234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#issuecomment-6223217202
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506234#issuecomment-6273208769
+X-GitHub-Login: knightpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+~~@SuperSandro2000 sorry to bother, but can you confirm that https://github.com/intel/media-driver/releases#release-intel-media-26.3.5 is good to update to?~~
 
-https://discourse.nixos.org/t/modular-services-meeting-10-2026-10-16/80596/1
+https://github.com/NixOS/nixpkgs/pull/573616 was merged, this issue should be closed
