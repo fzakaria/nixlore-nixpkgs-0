@@ -1,26 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/vouch-proxy: init
-Date: Mon, 19 Oct 2026 15:37:19 +0000
-Message-ID: <576030.r5574020695@nixpkgs.nixlore.dev>
-In-Reply-To: <576030@nixpkgs.nixlore.dev>
-References: <576030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs/wrapper: add font support on darwin
+Date: Mon, 19 Oct 2026 15:39:17 +0000
+Message-ID: <575847.rc4315796582@nixpkgs.nixlore.dev>
+In-Reply-To: <575847.patch.26f19fc0a5dc@nixpkgs.nixlore.dev>
+References: <575847@nixpkgs.nixlore.dev> <575847.patch.26f19fc0a5dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576030#pullrequestreview-5574020695
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575847#discussion_r4315796582
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/applications/editors/emacs/build-support/tests/with-packages.el b/pkgs/applications/editors/emacs/build-support/tests/with-packages.el
+> @@ -298,7 +298,6 @@ This is a regression test for URL `https://github.com/NixOS/nixpkgs/pull/538964'
+>  
+>  (define-with-packages-non-batch-ert-test
+>      with-packages-fonts-of-requested-packages-are-available
+> -  :expected-result (if (eq system-type 'darwin) :failed :passed)
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+The test uses `xvfb-run` and create a graphical frame on `$DISPLAY`.  Does the test work on darwin?
