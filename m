@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 18.11.2 -> 18.12.2
-Date: Mon, 19 Oct 2026 03:53:28 +0000
-Message-ID: <575401.merged.1792382008@nixpkgs.nixlore.dev>
-In-Reply-To: <575401@nixpkgs.nixlore.dev>
-References: <575401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: mitigate test timeouts and fix Darwin installation
+Date: Mon, 19 Oct 2026 04:40:01 +0000
+Message-ID: <575198.r5567005054@nixpkgs.nixlore.dev>
+In-Reply-To: <575198@nixpkgs.nixlore.dev>
+References: <575198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575401
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575198#pullrequestreview-5567005054
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27347cc2965498fa03393739031c9ef8ecd72c0a.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
