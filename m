@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "s0ssh" <s0ssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dufs: add module
-Date: Mon, 19 Oct 2026 00:59:09 +0000
-Message-ID: <565692.merged.1792371549@nixpkgs.nixlore.dev>
-In-Reply-To: <565692@nixpkgs.nixlore.dev>
-References: <565692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 359.260904.0 -> 361.261006.0
+Date: Mon, 19 Oct 2026 03:21:20 +0000
+Message-ID: <565583.r5566562841@nixpkgs.nixlore.dev>
+In-Reply-To: <565583@nixpkgs.nixlore.dev>
+References: <565583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565692
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565583#pullrequestreview-5566562841
+X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52a12bfc679e1930f1a043407935b7eddf55b999.
+Approved.
+
+LGTM
+
+Reviewed-by: s0ssh <s0ssh@users.noreply.github.com>
