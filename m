@@ -1,40 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.argoproj-labs_argocd: 7.17.1 -> 7.17.2
-Date: Mon, 19 Oct 2026 07:07:57 +0000
-Message-ID: <575862.patch.adffb6981c72@nixpkgs.nixlore.dev>
-In-Reply-To: <575862@nixpkgs.nixlore.dev>
-References: <575862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfpgaloader: 1.1.1 -> 1.2.0
+Date: Mon, 19 Oct 2026 07:09:28 +0000
+Message-ID: <575607.c6261727499@nixpkgs.nixlore.dev>
+In-Reply-To: <575607@nixpkgs.nixlore.dev>
+References: <575607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575862/commits/adffb6981c7278af26385e78830c9c1e0550abbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575607#issuecomment-6261727499
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 505a4e0636ca..d5da35c2db77 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -72,14 +72,14 @@
-     "vendorHash": null
-   },
-   "argoproj-labs_argocd": {
--    "hash": "sha256-g1CODe6zh+uBTHNW5AXopieJ7vDljm50uxSLErsJHKA=",
-+    "hash": "sha256-PV4DCJktFzWkrYDQYUjIVOLNaoTdAijOQ2nNIZZvWHI=",
-     "homepage": "https://registry.terraform.io/providers/argoproj-labs/argocd",
-     "owner": "argoproj-labs",
-     "proxyVendor": true,
-     "repo": "terraform-provider-argocd",
--    "rev": "v7.17.1",
-+    "rev": "v7.17.2",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-pel9JeZDAw4LVMf8+a2f9fnj1gTlYSzyLYMqIRQBECI="
-+    "vendorHash": "sha256-oHSKkSBw58s5J5riePXZCuztafUEwDi8mgHNtXt1JnI="
-   },
-   "auth0_auth0": {
-     "hash": "sha256-VALASnJ+uoHJHs6HyVJZ8NvN1YAPgurQykWQtpWj+HU=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575607`
+Commit: [`d2d584e8529ba10249d4d99b48a62a4c0ddc85f6`](https://github.com/NixOS/nixpkgs/commit/d2d584e8529ba10249d4d99b48a62a4c0ddc85f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2d584e8529ba10249d4d99b48a62a4c0ddc85f6..pull/575607/head))
+Merge: [`53d351e55fa73bc23bf8737e209b2c1dbe8d2ca6`](https://github.com/NixOS/nixpkgs/commit/53d351e55fa73bc23bf8737e209b2c1dbe8d2ca6)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39213529177/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/4b2ggd0qj61795d6xm1d778mc7hi7jlf-openfpgaloader-1.2.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/da9sprnqri5shn2796qalr7mk4qzzkc0-openfpgaloader-1.2.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/ah4r8a2mvl82b9s5835kb1xm3fjlljag-openfpgaloader-1.2.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openfpgaloader
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openfpgaloader
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- openfpgaloader
