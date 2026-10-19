@@ -1,42 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.garminconnect: 0.3.18 -> 0.3.19
-Date: Mon, 19 Oct 2026 20:43:35 +0000
-Message-ID: <576114.patch.f97e78f84afd@nixpkgs.nixlore.dev>
-In-Reply-To: <576114@nixpkgs.nixlore.dev>
-References: <576114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi: add patch to use pcre2
+Date: Mon, 19 Oct 2026 20:43:40 +0000
+Message-ID: <576115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576114/commits/f97e78f84afdcafb7a3771a2bf2b11d30e79d8a3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576115
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cyberjunky/python-garminconnect/compare/0.3.18...0.3.19
+See https://github.com/NixOS/nixpkgs/issues/356387#issuecomment-6113105244
 
-Changelog: https://github.com/cyberjunky/python-garminconnect/releases/tag/0.3.19
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/garminconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/garminconnect/default.nix b/pkgs/development/python-modules/garminconnect/default.nix
-index 3f5ef978a494..d6c73370e69b 100644
---- a/pkgs/development/python-modules/garminconnect/default.nix
-+++ b/pkgs/development/python-modules/garminconnect/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "garminconnect";
--  version = "0.3.18";
-+  version = "0.3.19";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cyberjunky";
-     repo = "python-garminconnect";
-     tag = finalAttrs.version;
--    hash = "sha256-YT6keE60qlsP3Z58UqBhjgBSUCld5KEDNtK/4MS/qY4=";
-+    hash = "sha256-Fn0rqxvl34QowjTOPcppLK98FvchJQ+hfsDscw82mmQ=";
-   };
- 
-   pythonRelaxDeps = [ "garth" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/576115
+base-commit: 99cf821ba0b7a281b2ee46063db19155fcecf46e
