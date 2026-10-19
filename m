@@ -1,47 +1,52 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pixelorama: 1.1.8 -> 1.2.3
-Date: Mon, 19 Oct 2026 09:09:53 +0000
-Message-ID: <575892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pixelorama: 1.1.8 -> 1.2.3
+Date: Mon, 19 Oct 2026 09:09:54 +0000
+Message-ID: <575892.patch.98d97b00a4ff@nixpkgs.nixlore.dev>
+In-Reply-To: <575892@nixpkgs.nixlore.dev>
+References: <575892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575892/commits/98d97b00a4ff3cb804bd40bad5c19c07fe110469
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575892
-base-commit: e43ddccc1fab6ddfd91a7e5ae1ccdd0e645afcad
+ pkgs/by-name/pi/pixelorama/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pixelorama/package.nix b/pkgs/by-name/pi/pixelorama/package.nix
+index 4bfcc81eea7c..180a535dc8b4 100644
+--- a/pkgs/by-name/pi/pixelorama/package.nix
++++ b/pkgs/by-name/pi/pixelorama/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  godot_4_5,
++  godot_4_7,
+   nix-update-script,
+ }:
+ 
+@@ -16,17 +16,17 @@ let
+     presets.${stdenv.hostPlatform.system}
+       or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+-  godot = godot_4_5;
++  godot = godot_4_7;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pixelorama";
+-  version = "1.1.8";
++  version = "1.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Orama-Interactive";
+     repo = "Pixelorama";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-21DNwr5D8Bl2fkMnOtyB3tZrYS/1yZAxo9OkCqV+SYs=";
++    hash = "sha256-StYW7eDcUP7eY/6DMbCxWwznTndwB7qBNFnxKIcdsHM=";
+   };
+ 
+   strictDeps = true;
