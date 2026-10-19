@@ -1,15 +1,51 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] Merge master into staging-nixos
-Date: Mon, 19 Oct 2026 04:20:51 +0000
-Message-ID: <575840.patch.847f5599e3d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] ty: 0.0.88 -> 0.0.89
+Date: Mon, 19 Oct 2026 04:20:52 +0000
+Message-ID: <575840.patch.04447e98784f@nixpkgs.nixlore.dev>
 In-Reply-To: <575840@nixpkgs.nixlore.dev>
 References: <575840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575840/commits/847f5599e3d378ea2f26414f8e0ee4bbaa5c4949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575840/commits/04447e98784f2ae55db7c4cacaceaaf1b0f9d7be
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 847f5599e3d378ea2f26414f8e0ee4bbaa5c4949 is a merge and has no patch of its own.]
+Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.89
+Diff: https://github.com/astral-sh/ty/compare/0.0.88...0.0.89
+---
+ pkgs/by-name/ty/ty/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index ef74a33878ec..e1842a752357 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -18,7 +18,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "0.0.88";
++  version = "0.0.89";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-0GE9wc8t4fAAbotdsYsNVL5bVQJiLIZTZMdYwuZSARw=";
++    hash = "sha256-fOXiJT/fcNzDuY/vcXh7NX/nYOB3PAMQ2PQhywMGlzg=";
+   };
+ 
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoBuildFlags = [ "--package=ty" ];
+ 
+-  cargoHash = "sha256-AJKkR3e9IjKOSQJqUPOBObce4YJeiqoe+RcDd1sxt7M=";
++  cargoHash = "sha256-ReUgCkoWNvoN/tCXSm0mwJm3amyDGA1CScf3Tzud6EM=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ];
