@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open62541pp: 0.21.3 -> 0.22.0
-Date: Mon, 19 Oct 2026 19:39:39 +0000
-Message-ID: <576086.patch.70e88764c821@nixpkgs.nixlore.dev>
-In-Reply-To: <576086@nixpkgs.nixlore.dev>
-References: <576086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.fff-nvim: 0.10.3 -> 0.11.0
+Date: Mon, 19 Oct 2026 19:40:18 +0000
+Message-ID: <576073.c6275710718@nixpkgs.nixlore.dev>
+In-Reply-To: <576073@nixpkgs.nixlore.dev>
+References: <576073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576086/commits/70e88764c821798ce62aa8ab85b4096421f3084a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576073#issuecomment-6275710718
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open62541pp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/open62541pp/package.nix b/pkgs/by-name/op/open62541pp/package.nix
-index 153a8677a00b..8bb8eea83036 100644
---- a/pkgs/by-name/op/open62541pp/package.nix
-+++ b/pkgs/by-name/op/open62541pp/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open62541pp";
--  version = "0.21.3";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "open62541pp";
-     repo = "open62541pp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-inweo5RGhNkUIRjQh43l5tRhfXoFRcRTHZFpETdIJgg=";
-+    hash = "sha256-4l5cqugKCi7yeZqY5+gHBk1OLur3JbgaK2cWVLUq8/k=";
-   };
- 
-   cmakeFlags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 576073 -p vimPlugins.fff-nvim`
+Commit: [`80d6145ad2d93a1ec88b335f5683a53dadc4abec`](https://github.com/NixOS/nixpkgs/commit/80d6145ad2d93a1ec88b335f5683a53dadc4abec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/80d6145ad2d93a1ec88b335f5683a53dadc4abec..pull/576073/head))
+Merge: [`34ace095b9eaf04260bb85a05dfc6116f7055b33`](https://github.com/NixOS/nixpkgs/commit/34ace095b9eaf04260bb85a05dfc6116f7055b33)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/39308878130/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- vimPlugins.fff-nvim
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- vimPlugins.fff-nvim
