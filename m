@@ -1,27 +1,35 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magpie: init at 0.1.1290
-Date: Mon, 19 Oct 2026 11:10:54 +0000
-Message-ID: <575839.rc4313123558@nixpkgs.nixlore.dev>
-In-Reply-To: <575839.patch.6010c68c6ffe@nixpkgs.nixlore.dev>
-References: <575839@nixpkgs.nixlore.dev> <575839.patch.6010c68c6ffe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_23.openmp: fix build for LLVM 23+
+Date: Mon, 19 Oct 2026 11:11:51 +0000
+Message-ID: <575569.c6265855981@nixpkgs.nixlore.dev>
+In-Reply-To: <575569@nixpkgs.nixlore.dev>
+References: <575569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575839#discussion_r4313123558
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575569#issuecomment-6265855981
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magpie/package.nix b/pkgs/by-name/ma/magpie/package.nix
-> @@ -0,0 +1,201 @@
-> [...]
-> +          '<key>LSMinimumSystemVersion</key><string>12.0</string>' \
-> +          '<key>LSMinimumSystemVersion</key><string>${stdenv.hostPlatform.darwinMinVersion}</string>'
-> +    ''
-> +    + ''
-> +      install -Dm644 LICENSE "$out/share/licenses/${finalAttrs.pname}/LICENSE"
-> +    '';
-> +
-> +  # wrapGAppsHook3 reads gappsWrapperArgs in preFixup.
+## `nixpkgs-review` result
 
-Comments like this are for you to understand agent output (if you haven't yet), and shouldn't appear in final PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package llvmPackages_22.openmp --package llvmPackages_23.openmp --package rocmPackages.llvm.openmp`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- llvmPackages_22.openmp
+- rocmPackages.llvm.openmp
+- llvmPackages_23.openmp
+
+Also helps with
+- https://github.com/NixOS/nixpkgs/issues/566956
+
+And may help
+- https://github.com/NixOS/nixpkgs/issues/565344
+- https://github.com/NixOS/nixpkgs/issues/563742
