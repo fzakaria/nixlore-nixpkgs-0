@@ -1,17 +1,17 @@
 From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nordvpn: add meshnet support
-Date: Mon, 19 Oct 2026 14:46:10 +0000
-Message-ID: <564752.rc4315214369@nixpkgs.nixlore.dev>
-In-Reply-To: <564752.rc4175182796@nixpkgs.nixlore.dev>
-References: <564752@nixpkgs.nixlore.dev> <564752.rc4175182796@nixpkgs.nixlore.dev>
+Date: Mon, 19 Oct 2026 14:51:24 +0000
+Message-ID: <564752.r5571496807@nixpkgs.nixlore.dev>
+In-Reply-To: <564752@nixpkgs.nixlore.dev>
+References: <564752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564752#discussion_r4315214369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564752#pullrequestreview-5571496807
 X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nordvpn/hosts-readonly.patch b/pkgs/by-name/no/nordvpn/hosts-readonly.patch
+Changes requested.
 
- NordSecurity/nordvpn-linux#1648
+Hello @novalkun, thank you for the changes. After review I've realized that many of my *request changes* effectively mean *use what I have instead*. Let me create a meshnet PR with most of my present meshnet branch and some of the new changes I've obtained in this PR. Feel free to close this.
