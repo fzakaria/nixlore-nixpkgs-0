@@ -1,84 +1,80 @@
 From: "Marc Zander" <76619468+m4rc2a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyodata: init at 1.12.1
-Date: Mon, 19 Oct 2026 22:43:42 +0000
-Message-ID: <576151.patch.8b8448f1c4e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sapcli: init at 1.0.0-unstable-2026-10-19
+Date: Mon, 19 Oct 2026 22:43:43 +0000
+Message-ID: <576151.patch.8e2040c4d04a@nixpkgs.nixlore.dev>
 In-Reply-To: <576151@nixpkgs.nixlore.dev>
 References: <576151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576151/commits/8b8448f1c4e3e0952c57c173b52223a866d25368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576151/commits/8e2040c4d04adf74a4d8f420c7e50a7c539dce73
 X-GitHub-Login: m4rc2a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyodata/default.nix        | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyodata/default.nix
+ pkgs/by-name/sa/sapcli/package.nix | 55 ++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/sa/sapcli/package.nix
 
-diff --git a/pkgs/development/python-modules/pyodata/default.nix b/pkgs/development/python-modules/pyodata/default.nix
+diff --git a/pkgs/by-name/sa/sapcli/package.nix b/pkgs/by-name/sa/sapcli/package.nix
 new file mode 100644
-index 000000000000..4b7fab8ef6ae
+index 000000000000..b443356660c1
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyodata/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/sa/sapcli/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  lxml,
-+  httpx,
-+  pytest-aiohttp,
-+  pytestCheckHook,
-+  requests,
-+  responses,
-+  respx,
++  nix-update-script,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pyodata";
-+  version = "1.12.1";
-+  format = "setuptools";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "sapcli";
++  version = "1.0.0-unstable-2026-10-19";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "SAP";
-+    repo = "python-pyodata";
-+    tag = version;
-+    hash = "sha256-OdpUDQDpX1xjw59mbbHpeMA+WN6mKn53QvNU63p3AF0=";
++    owner = "jfilak";
++    repo = "sapcli";
++    rev = "767e665d3ce9c51b2da66672dd40f2424c316eeb";
++    hash = "sha256-5g00aw9MqSirbp645tFCcX/eLeMc+b58OoYCLI4K5kA=";
 +  };
 +
-+  dependencies = [ lxml ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools>=84.0.0" setuptools
++  '';
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-aiohttp
++  build-system = [ python3Packages.setuptools ];
++
++  dependencies = with python3Packages; [
++    platformdirs
++    pyodata
++    pyyaml
 +    requests
-+    responses
-+    httpx
-+    respx
++    truststore
 +  ];
 +
-+  pythonImportsCheck = [ "pyodata" ];
++  checkPhase = ''
++    runHook preCheck
++    export HOME=$(mktemp -d)
++    python -m unittest discover -b -v -s test/unit
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "sap" ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
 +
 +  meta = {
-+    description = "Enterprise ready Python OData client";
-+    homepage = "https://github.com/SAP/python-pyodata";
++    description = "Command line interface to SAP products";
++    homepage = "https://github.com/jfilak/sapcli";
 +    license = lib.licenses.asl20;
 +    maintainers = [ ];
++    mainProgram = "sapcli";
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9caef2cbfdbd..4bbea701e0bc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15782,6 +15782,8 @@ self: super: with self; {
- 
-   pyoctoprintapi = callPackage ../development/python-modules/pyoctoprintapi { };
- 
-+  pyodata = callPackage ../development/python-modules/pyodata { };
-+
-   pyodbc = callPackage ../development/python-modules/pyodbc { };
- 
-   pyogg = callPackage ../development/python-modules/pyogg { };
++})
