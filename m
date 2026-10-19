@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snac2: 2.94 -> 2.95
-Date: Mon, 19 Oct 2026 10:14:32 +0000
-Message-ID: <575946.patch.949fdebb055d@nixpkgs.nixlore.dev>
-In-Reply-To: <575946@nixpkgs.nixlore.dev>
-References: <575946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] treewide: install nushell completions
+Date: Mon, 19 Oct 2026 10:14:41 +0000
+Message-ID: <575942.rc4312626501@nixpkgs.nixlore.dev>
+In-Reply-To: <575942.patch.78e904cb5b02@nixpkgs.nixlore.dev>
+References: <575942@nixpkgs.nixlore.dev> <575942.patch.78e904cb5b02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575946/commits/949fdebb055d51db670f3ec03d2d8440ad2710ea
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575942#discussion_r4312626501
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aaacc9a4ee56b1c2425d7fb2e1536f248e903d43)
----
- pkgs/by-name/sn/snac2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/as/asdf-vm/package.nix b/pkgs/by-name/as/asdf-vm/package.nix
+> @@ -46,7 +46,8 @@ buildGoModule (finalAttrs: {
+>      installShellCompletion --cmd asdf \
+>        --bash <($out/bin/asdf completion bash) \
+>        --fish <($out/bin/asdf completion fish) \
+> -      --zsh <($out/bin/asdf completion zsh)
+> +      --zsh <($out/bin/asdf completion zsh) \
+> +      --nushell <($out/bin/asdf completion nushell)
 
-diff --git a/pkgs/by-name/sn/snac2/package.nix b/pkgs/by-name/sn/snac2/package.nix
-index 1cdb0e9b8ec4..4da394279fc5 100644
---- a/pkgs/by-name/sn/snac2/package.nix
-+++ b/pkgs/by-name/sn/snac2/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snac2";
--  version = "2.94";
-+  version = "2.95";
- 
-   src = fetchFromCodeberg {
-     owner = "grunfink";
-     repo = "snac2";
-     tag = finalAttrs.version;
--    hash = "sha256-qaoB8jEWE2mzfMsu3xoRuy/PwY/P8m3nagLKygRNaHE=";
-+    hash = "sha256-ktuZCCcvMlrUPuFZ5g3JgPtIMT4LzhmTVh95m72//0Q=";
-   };
- 
-   buildInputs = [
+there would be less line diff (just +29 instead of +58 -29) if you put the completions in alphabetical order
+```suggestion
+      --nushell <($out/bin/asdf completion nushell) \
+      --zsh <($out/bin/asdf completion zsh)
+```
+same for all other files
