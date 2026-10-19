@@ -1,31 +1,31 @@
 From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/84] joularjx: update mvnHash after maven package update
-Date: Mon, 19 Oct 2026 11:49:55 +0000
-Message-ID: <575970.patch.122106136a4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/84] forge-mtg: update mvnHash after maven package update
+Date: Mon, 19 Oct 2026 11:49:56 +0000
+Message-ID: <575970.patch.ab1a33a4a930@nixpkgs.nixlore.dev>
 In-Reply-To: <575970@nixpkgs.nixlore.dev>
 References: <575970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/122106136a4c21edbc731262c3afeb035e32a2f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/ab1a33a4a930dc40aedea24e90692ab725b87268
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jo/joularjx/package.nix | 2 +-
+ pkgs/by-name/fo/forge-mtg/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/jo/joularjx/package.nix b/pkgs/by-name/jo/joularjx/package.nix
-index 240b0b6756b5..a30f6fc719b1 100644
---- a/pkgs/by-name/jo/joularjx/package.nix
-+++ b/pkgs/by-name/jo/joularjx/package.nix
-@@ -17,7 +17,7 @@ maven.buildMavenPackage rec {
-     hash = "sha256-hr8a3Qr1LdFfGBLVJVkm6hhCW7knG4VpXj7nCtcptuU=";
-   };
+diff --git a/pkgs/by-name/fo/forge-mtg/package.nix b/pkgs/by-name/fo/forge-mtg/package.nix
+index 8dbf399aff69..7b6640d7b37c 100644
+--- a/pkgs/by-name/fo/forge-mtg/package.nix
++++ b/pkgs/by-name/fo/forge-mtg/package.nix
+@@ -33,7 +33,7 @@ maven.buildMavenPackage {
+   pname = "forge-mtg";
+   inherit version src patches;
  
--  mvnHash = "sha256-XXqpajmHCjDxMZvYnW7EiCsPIuWF8tsE7RmI/gt3iZQ=";
-+  mvnHash = "sha256-AZqYh7Qt+ReP04btjAxotFEG61L/QzmEjTyUSlrwu1g=";
+-  mvnHash = "sha256-LkrZ1Ufem57dfYpBadQxsdb38kLedGYtJAceMi+jt2w=";
++  mvnHash = "sha256-Dek7HJ89eOx7Yu+X76uAddyd2v7Y0Lre767F5gWTuIY=";
  
-   mvnParameters = "-DskipTests -Dmaven.javadoc.skip=true";
+   doCheck = false; # Needs a running Xorg
  
