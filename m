@@ -1,55 +1,46 @@
-From: "Mop-u" <Mop-u@users.noreply.github.com>
+From: "Quinn Unger" <quinn.unger@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] quartus-prime-{standard,pro}: init
-Date: Mon, 19 Oct 2026 13:01:22 +0000
-Message-ID: <575988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] quartus-prime-lite: use concatLines to ensure trailing newlines
+Date: Mon, 19 Oct 2026 13:01:23 +0000
+Message-ID: <575988.patch.ea52bbc8e766@nixpkgs.nixlore.dev>
+In-Reply-To: <575988@nixpkgs.nixlore.dev>
+References: <575988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575988/commits/ea52bbc8e7669784f8180644bd91811574142d1c
 X-GitHub-Login: Mop-u
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both the standard and pro variants use pretty much all the existing machinery of `quartus-prime-lite`. I would have liked to build these packages by referencing two common wrapped/unwrapped .nix files, but it seems to not be possible in the `pkgs/by-name` structure?
-
-Two new `by-name` entries were added for `quartus-prime-pro` and `quartus-prime-standard`, which override `quartus-prime-lite` with the appropriate device ids and hashes.
-
-Support was also added for multi-part installers via the `installerParts` passthru attribute (`quartus-prime-pro` wants a part2.qdz during installation)
-
-If there's a better way to do things I'm more than happy to take a different angle here.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575988
-base-commit: 9f32a64127b439cab210662b53997ecaa516512f
+ pkgs/by-name/qu/quartus-prime-lite/quartus.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/qu/quartus-prime-lite/quartus.nix b/pkgs/by-name/qu/quartus-prime-lite/quartus.nix
+index fd59a7643383..df384c13ade4 100644
+--- a/pkgs/by-name/qu/quartus-prime-lite/quartus.nix
++++ b/pkgs/by-name/qu/quartus-prime-lite/quartus.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+       chmod u+w,+x $TEMP/${installer.name}
+       patchelf --interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $TEMP/${installer.name}
+     ''))
+-    (lib.concatStringsSep "\n")
++    lib.concatLines
+   ]
+   + (
+     let
+@@ -75,13 +75,10 @@ stdenv.mkDerivation (finalAttrs: {
+       ))
+       # See NOTE above `map` that iterates the installers.
+       (map (component: "ln -s ${component} $TEMP/${component.name}"))
+-      (lib.concatStringsSep "\n")
++      lib.concatLines
+     ]
+   )
+-  # New line preceding the below bash commands is required for the `echo` below
+-  # to be in its own line.
+   + ''
+-
+     echo "executing installer..."
+     # "Could not load seccomp program: Invalid argument" might occur if unstick
+     # itself is compiled for x86_64 instead of the non-x86 host. In that case,
