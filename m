@@ -1,72 +1,43 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyopenjtalk-plus: fix build with Cython 3.3.0
-Date: Mon, 19 Oct 2026 18:26:53 +0000
-Message-ID: <576063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyopenjtalk-plus: fix build with Cython 3.3.0
+Date: Mon, 19 Oct 2026 18:26:54 +0000
+Message-ID: <576063.patch.dfb035a64942@nixpkgs.nixlore.dev>
+In-Reply-To: <576063@nixpkgs.nixlore.dev>
+References: <576063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576063/commits/dfb035a64942586c6d4c0d1ffcc3d629d74b9e3b
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failing packages succeed, when building together with #576062.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576063`
-Commit: `dfb035a64942586c6d4c0d1ffcc3d629d74b9e3b`
-
 ---
-### `x86_64-linux`
+ .../python-modules/pyopenjtalk-plus/default.nix            | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-  ❌ 3 packages failed to build:
-
-- calibre
-- unbook
-- convertx
-
-  ✅ 4 packages built:
-
-- piper-tts
-- python313Packages.pyopenjtalk-plus
-- python314Packages.pyopenjtalk-plus
-- wyoming-piper
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/576063
-base-commit: f963bf7ac24fabd62f25777f070a04e6a9fae2f6
+diff --git a/pkgs/development/python-modules/pyopenjtalk-plus/default.nix b/pkgs/development/python-modules/pyopenjtalk-plus/default.nix
+index 8bf2064a361a..d9f224d0acb6 100644
+--- a/pkgs/development/python-modules/pyopenjtalk-plus/default.nix
++++ b/pkgs/development/python-modules/pyopenjtalk-plus/default.nix
+@@ -5,6 +5,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   fetchgit,
++  fetchpatch,
+   cmake,
+   cython,
+   numpy,
+@@ -43,6 +44,12 @@ buildPythonPackage (finalAttrs: {
+     (replaceVars ./tsqyomi_model_dir.patch {
+       model_dir = finalAttrs.tsqyomiModelDir;
+     })
++    (fetchpatch {
++      name = "fix-cython-3.3.0.patch";
++      url = "https://github.com/tsukumijima/pyopenjtalk-plus/commit/90b644f9e9d397882e6eafe4dcd1843a4fde6a63.patch";
++      includes = [ "tests/test_frontend.py" ];
++      hash = "sha256-Jb7T/bRUHxqwBLwV6xYC/teaFHm5GmqJxA7sCX+oiNI=";
++    })
+   ];
+ 
+   postPatch = ''
