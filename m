@@ -1,55 +1,52 @@
-From: "niklasthorild" <niklasthorild@users.noreply.github.com>
+From: "Niklas Thorild" <niklas@thorild.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qidi-studio: 2.07.02.60 -> 2.07.02.73
-Date: Mon, 19 Oct 2026 09:45:24 +0000
-Message-ID: <575923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qidi-studio: 2.07.02.60 -> 2.07.02.73
+Date: Mon, 19 Oct 2026 09:45:25 +0000
+Message-ID: <575923.patch.85c1a23fe273@nixpkgs.nixlore.dev>
+In-Reply-To: <575923@nixpkgs.nixlore.dev>
+References: <575923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575923/commits/85c1a23fe273ebe27dcbda8a505cca2834826f64
 X-GitHub-Login: niklasthorild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update qidi-studio from 2.07.02.60 to 2.07.02.73.
-
-Release notes: https://github.com/QIDITECH/QIDIStudio/releases/tag/v2.07.02.73
-
-Add `libsoup_3` to the FHS environment because the new upstream executable directly requires `libsoup-3.0.so.0`, which is not bundled in the AppImage. Without it, the application fails to launch.
-
-Built on x86_64-linux and manually GUI-tested in a NixOS VM.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add libsoup_3 to the FHS environment for the new runtime dependency.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575923
-base-commit: a8b1da5a72392457fee6b259b88c0fb966825b33
+ pkgs/by-name/qi/qidi-studio/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/qi/qidi-studio/package.nix b/pkgs/by-name/qi/qidi-studio/package.nix
+index 161fb9cbeeb7..3eb76a751ffb 100644
+--- a/pkgs/by-name/qi/qidi-studio/package.nix
++++ b/pkgs/by-name/qi/qidi-studio/package.nix
+@@ -1,17 +1,18 @@
+ {
+   appimageTools,
+   fetchurl,
++  libsoup_3,
+   webkitgtk_4_1,
+   lib,
+   makeWrapper,
+ }:
+ let
+   pname = "qidi-studio";
+-  version = "2.07.02.60";
++  version = "2.07.02.73";
+ 
+   src = fetchurl {
+     url = "https://github.com/QIDITECH/QIDIStudio/releases/download/v${version}/QIDIStudio_v0${version}_Ubuntu24.AppImage";
+-    hash = "sha256-1H0rLI3V8W1I+KIbolQg/Wat9WsACMy1RIdyU0s8seg=";
++    hash = "sha256-sPOdXxGjzK4NNTwZzhfkgix+GL60wEMqaZRzfBiidvg=";
+   };
+ 
+   appimageContents = appimageTools.extract {
+@@ -21,6 +22,7 @@ in
+ appimageTools.wrapType2 {
+   inherit pname version src;
+   extraPkgs = pkgs: [
++    libsoup_3
+     webkitgtk_4_1
+   ];
+ 
