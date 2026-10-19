@@ -1,74 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gto: cleanup & fix build
-Date: Mon, 19 Oct 2026 19:34:32 +0000
-Message-ID: <576084.patch.6347284971ec@nixpkgs.nixlore.dev>
-In-Reply-To: <576084@nixpkgs.nixlore.dev>
-References: <576084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-firmware: 20260916 -> 20261019
+Date: Mon, 19 Oct 2026 19:35:21 +0000
+Message-ID: <576085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576084/commits/6347284971ec89abac356aa265f5a5c3ee2a652c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576085
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gto/default.nix            | 28 ++++++++++++-------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+Diff: https://gitlab.com/kernel-firmware/linux-firmware/-/compare/20260916...20261019
 
-diff --git a/pkgs/development/python-modules/gto/default.nix b/pkgs/development/python-modules/gto/default.nix
-index af5b9e92dbba..878b6529c79c 100644
---- a/pkgs/development/python-modules/gto/default.nix
-+++ b/pkgs/development/python-modules/gto/default.nix
-@@ -1,26 +1,33 @@
- {
-   lib,
-   buildPythonPackage,
--  cacert,
--  entrypoints,
-   fetchFromGitHub,
--  freezegun,
-+
-+  # build-system
-+  setuptools,
-+  setuptools-scm,
-+
-+  # dependencies
-+  click,
-+  entrypoints,
-   funcy,
--  gitSetupHook,
-   pydantic,
-   pydantic-settings,
--  pytest-cov-stub,
--  pytest-mock,
--  pytest-test-utils,
--  pytestCheckHook,
-   rich,
-   ruamel-yaml,
-   scmrepo,
-   semver,
--  setuptools-scm,
--  setuptools,
-   tabulate,
-   typer,
-+
-+  # tests
-+  cacert,
-+  freezegun,
-+  gitSetupHook,
-+  pytest-cov-stub,
-+  pytest-mock,
-+  pytest-test-utils,
-+  pytestCheckHook,
-   writableTmpDirAsHomeHook,
- }:
- 
-@@ -42,6 +49,7 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   dependencies = [
-+    click
-     entrypoints
-     funcy
-     pydantic
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576085
+base-commit: b7ae05338ad4c0783d041c818c9e2873c786454f
