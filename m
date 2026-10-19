@@ -1,71 +1,76 @@
-From: "Benedikt Ritter" <beneritter@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 84/84] ghidra-delinker-extension: fix build on aarch64-darwin
-Date: Mon, 19 Oct 2026 11:50:52 +0000
-Message-ID: <575970.patch.89aec6e40d75@nixpkgs.nixlore.dev>
-In-Reply-To: <575970@nixpkgs.nixlore.dev>
-References: <575970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.discloud.discloud: 2.29.14 -> 2.30.0
+Date: Mon, 19 Oct 2026 11:52:14 +0000
+Message-ID: <575573.c6266557734@nixpkgs.nixlore.dev>
+In-Reply-To: <575573@nixpkgs.nixlore.dev>
+References: <575573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/89aec6e40d75e8d8734639e40840f3c7e66303e1
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575573#issuecomment-6266557734
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Gradle client could not connect to its single-use daemon: the
-daemon binds to 127.0.0.1, but the Nix darwin sandbox denies connect()
-to 127.0.0.1 on hosts where "localhost" resolves to ::1 first. Since
-Nix replaced the interface-based loopback filters
-`(allow network* (local ip) (local tcp) (local udp))` with
-`(allow network* (remote ip "localhost:*"))`, the only permitted
-loopback address in that filter is ::1, and literal IPs like
-"127.0.0.1:*" are rejected by the sandbox compiler with "host must be
-* or localhost in network address".
+## :white_check_mark: `nixpkgs-review` result
 
-The extension is affected because its mitmCache causes the Gradle
-setup hook to pass JVM system properties on the command line, which
-makes Gradle fork a single-use daemon that the client must reach over
-loopback TCP.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
 
-Fix it by appending an interface-based loopback allowance to the
-sandbox profile on Darwin via the sandboxProfile derivation attribute:
+Command: `nixpkgs-review pr 575573`
+Commit: [`d6ae1b24e45946f4dd79f24fb761e58bffd5e755`](https://github.com/NixOS/nixpkgs/commit/d6ae1b24e45946f4dd79f24fb761e58bffd5e755) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6ae1b24e45946f4dd79f24fb761e58bffd5e755..pull/575573/head))
+Merge: [`20bd9d1ffd7303e19410ed8723beb64e5641c303`](https://github.com/NixOS/nixpkgs/commit/20bd9d1ffd7303e19410ed8723beb64e5641c303)
 
-    (allow network* (local ip))
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39247185984/attempts/1
 
-Linux builds are unaffected and keep an empty sandbox profile.
+Download packages from cache:
 
-Assisted-by: OpenCode (GLM-5.3-Flash)
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/fad23nwnqrrw1d7kjmvzm681pyghhsc2-vscode-extension-discloud-discloud-2.30.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/vznmq37wqggils9hvzd3d0862fasb9fn-vscode-extension-discloud-discloud-2.30.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/922pmp2cc5rw4w1xxylswkkl6jlqajyc-vscode-extension-discloud-discloud-2.30.0
+```
 ---
- .../extensions/ghidra-delinker-extension/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/tools/security/ghidra/extensions/ghidra-delinker-extension/default.nix b/pkgs/tools/security/ghidra/extensions/ghidra-delinker-extension/default.nix
-index 14484df45efb..990ec9f3dac1 100644
---- a/pkgs/tools/security/ghidra/extensions/ghidra-delinker-extension/default.nix
-+++ b/pkgs/tools/security/ghidra/extensions/ghidra-delinker-extension/default.nix
-@@ -1,6 +1,7 @@
- {
-   callPackage,
-   lib,
-+  stdenv,
-   ghidra,
-   gradle,
-   fetchFromGitHub,
-@@ -37,6 +38,17 @@ ghidra.buildGhidraExtension (finalAttrs: {
- 
-   __darwinAllowLocalNetworking = true;
- 
-+  # Work around a Nix darwin sandbox regression: the default profile only
-+  # allows outbound connections to `(remote ip "localhost:*")`, which on
-+  # some hosts resolves to ::1 only, so connect() to 127.0.0.1 is denied
-+  # (and literal IPs like "127.0.0.1:*" are rejected by the sandbox
-+  # compiler). The Gradle client needs to connect to its daemon, which
-+  # binds to 127.0.0.1. Restore the interface-based loopback allowance
-+  # that Nix used before.
-+  sandboxProfile = lib.optionalString stdenv.buildPlatform.isDarwin ''
-+    (allow network* (local ip))
-+  '';
-+
-   mitmCache = gradle.fetchDeps {
-     pkg = finalAttrs.finalPackage;
-     data = ./deps.json;
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.discloud.discloud
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.discloud.discloud
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.discloud.discloud
