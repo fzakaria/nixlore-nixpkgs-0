@@ -1,47 +1,52 @@
-From: "wtf9880" <wtf9880@users.noreply.github.com>
+From: "wtf9880" <231052470+wtf9880@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-devtools-mcp: 0.9.9 -> 0.10.6
-Date: Mon, 19 Oct 2026 11:36:41 +0000
-Message-ID: <575966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-devtools-mcp: 0.9.9 -> 0.10.6
+Date: Mon, 19 Oct 2026 11:36:42 +0000
+Message-ID: <575966.patch.a64214b694d0@nixpkgs.nixlore.dev>
+In-Reply-To: <575966@nixpkgs.nixlore.dev>
+References: <575966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575966/commits/a64214b694d0d3570f061c14b12a8629336e019f
 X-GitHub-Login: wtf9880
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575966
-base-commit: 8d352d19a55d11d42078b79a3d6dc329d912181a
+ pkgs/by-name/fi/firefox-devtools-mcp/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firefox-devtools-mcp/package.nix b/pkgs/by-name/fi/firefox-devtools-mcp/package.nix
+index fb87d07a6648..9196d438076f 100644
+--- a/pkgs/by-name/fi/firefox-devtools-mcp/package.nix
++++ b/pkgs/by-name/fi/firefox-devtools-mcp/package.nix
+@@ -9,7 +9,7 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "firefox-devtools-mcp";
+-  version = "0.9.9";
++  version = "0.10.6";
+ 
+   __structuredAttrs = true;
+ 
+@@ -17,18 +17,10 @@ buildNpmPackage (finalAttrs: {
+     owner = "mozilla";
+     repo = "firefox-devtools-mcp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Bz6LkiUbgu81OnPv6xegmo7EYVgGJdlbB5HZsW4QO/Q=";
++    hash = "sha256-Z3cxGgJia1QrYewLGjmVR1f6daZNI+K4qGFg3vYIN6M=";
+   };
+ 
+-  npmDepsHash = "sha256-JnAivSiThEm+EPm6gY08zQfD/aaF2sLfz6YSfsle9uE=";
+-
+-  # 0.9.9 ships a stale hardcoded server version (0.7.1) in constants.ts; upstream switched to
+-  # build-time injection right after release (Bug 2050918), so this substitution should be dropped
+-  # once that fix lands in a tagged release.
+-  postPatch = ''
+-    substituteInPlace src/config/constants.ts \
+-      --replace-fail "'0.7.1'" "'${finalAttrs.version}'"
+-  '';
++  npmDepsHash = "sha256-x6MnmMZPDQtBC2p7oL5p9yWlI9CkvvzoPB323OMCzv0=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
