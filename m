@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] better-adb-sync: fix build
-Date: Mon, 19 Oct 2026 00:30:11 +0000
-Message-ID: <575273.merged.1792369811@nixpkgs.nixlore.dev>
-In-Reply-To: <575273@nixpkgs.nixlore.dev>
-References: <575273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: reject unprivileged container runs early (plus docs)
+Date: Mon, 19 Oct 2026 01:14:34 +0000
+Message-ID: <575323.closed.1792372474@nixpkgs.nixlore.dev>
+In-Reply-To: <575323@nixpkgs.nixlore.dev>
+References: <575323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575273
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575323
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e44e98dbe7ba93ba7fa4e85fa7d8c675de440390.
+Closed without merging.
