@@ -1,41 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnotify: 0.8.8 -> 0.8.9
-Date: Mon, 19 Oct 2026 20:28:41 +0000
-Message-ID: <576109.patch.c5d0a30e1f43@nixpkgs.nixlore.dev>
-In-Reply-To: <576109@nixpkgs.nixlore.dev>
-References: <576109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] vimPlugins: update on 2026-10-15
+Date: Mon, 19 Oct 2026 20:32:26 +0000
+Message-ID: <576081.c6276688074@nixpkgs.nixlore.dev>
+In-Reply-To: <576081@nixpkgs.nixlore.dev>
+References: <576081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576109/commits/c5d0a30e1f43e219f7615310158ec29256ffa1ca
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576081#issuecomment-6276688074
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.gnome.org/GNOME/libnotify/-/blob/0.8.9/NEWS?ref_type=tags
----
- pkgs/by-name/li/libnotify/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Avante related failures will be held in a separate bump.
 
-diff --git a/pkgs/by-name/li/libnotify/package.nix b/pkgs/by-name/li/libnotify/package.nix
-index d31ba706e0a8..9d71e6d6a59c 100644
---- a/pkgs/by-name/li/libnotify/package.nix
-+++ b/pkgs/by-name/li/libnotify/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libnotify";
--  version = "0.8.8";
-+  version = "0.8.9";
- 
-   outputs = [
-     "out"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/libnotify/${lib.versions.majorMinor version}/libnotify-${version}.tar.xz";
--    hash = "sha256-I0IO9hncLLWuutYT9II6L6QcB+Wh0FYo1A9uxLNb/d0=";
-+    hash = "sha256-yQa7CEAn6lEvlKYPv8DMjU8X5LTVJb7TcNB6bYcUySM=";
-   };
- 
-   mesonFlags = [
+What failures?
