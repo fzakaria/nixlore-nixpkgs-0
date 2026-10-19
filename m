@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-nextcloud-exporter: 0.9.1 -> 0.9.2
-Date: Mon, 19 Oct 2026 07:01:29 +0000
-Message-ID: <575720.c6261610073@nixpkgs.nixlore.dev>
-In-Reply-To: <575720@nixpkgs.nixlore.dev>
-References: <575720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-integrale: fix build with stdc++17
+Date: Mon, 19 Oct 2026 07:02:05 +0000
+Message-ID: <575710.c6261618329@nixpkgs.nixlore.dev>
+In-Reply-To: <575710@nixpkgs.nixlore.dev>
+References: <575710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575720#issuecomment-6261610073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575710#issuecomment-6261618329
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
 
-Command: `nixpkgs-review pr 575720`
-Commit: [`e4504f988cdb70d9c3f991f7001971a25bf2d04d`](https://github.com/NixOS/nixpkgs/commit/e4504f988cdb70d9c3f991f7001971a25bf2d04d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e4504f988cdb70d9c3f991f7001971a25bf2d04d..pull/575720/head))
-Merge: [`7cd3dc81ce47b4607cab9a27a5cef038cb61991a`](https://github.com/NixOS/nixpkgs/commit/7cd3dc81ce47b4607cab9a27a5cef038cb61991a)
+Command: `nixpkgs-review pr 575710`
+Commit: [`5a6d34f84a170c3975ab679f3604f4295e49ba06`](https://github.com/NixOS/nixpkgs/commit/5a6d34f84a170c3975ab679f3604f4295e49ba06) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a6d34f84a170c3975ab679f3604f4295e49ba06..pull/575710/head))
+Merge: [`4df7504cc64e1abae21da8bc5979e1322dd6e1ec`](https://github.com/NixOS/nixpkgs/commit/4df7504cc64e1abae21da8bc5979e1322dd6e1ec)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39212818056/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39212900223/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ha688ykpff9fp33wdyvc83h0shr8lj6m-prometheus-nextcloud-exporter-0.9.2
+  /nix/store/31w32caavzxn4cd8s0p2lxpmm8fl8scc-latte-integrale-1.7.6
 ```
 - `aarch64-linux`
 ```shell
@@ -42,25 +42,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/xv8c8fgd6isjq2d3lb811mz95l0hhr0s-prometheus-nextcloud-exporter-0.9.2
+  /nix/store/ynlwx58kx9i8irrl4s0gp63kcjlva4nv-latte-integrale-1.7.6
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- prometheus-nextcloud-exporter
+- latte-integrale
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- prometheus-nextcloud-exporter
+- latte-integrale
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :x: 1 package failed to build:
 
-- prometheus-nextcloud-exporter
+- latte-integrale
