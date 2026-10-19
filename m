@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makejinja: 2.8.2 -> 2.9.1
-Date: Mon, 19 Oct 2026 15:45:44 +0000
-Message-ID: <575822.c6271227492@nixpkgs.nixlore.dev>
-In-Reply-To: <575822@nixpkgs.nixlore.dev>
-References: <575822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scip-go: 0.2.7 -> 0.2.8
+Date: Mon, 19 Oct 2026 15:45:45 +0000
+Message-ID: <576001.c6271227708@nixpkgs.nixlore.dev>
+In-Reply-To: <576001@nixpkgs.nixlore.dev>
+References: <576001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575822#issuecomment-6271227492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576001#issuecomment-6271227708
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mirkolenz wants to merge this PR.
+@arikgrahl wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: mirkolenz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: mirkolenz is a maintainer of all touched packages on the master branch.
+- :white_check_mark: arikgrahl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: arikgrahl is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
