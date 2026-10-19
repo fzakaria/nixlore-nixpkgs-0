@@ -1,15 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scip-go: 0.2.7 -> 0.2.8
-Date: Mon, 19 Oct 2026 15:55:30 +0000
-Message-ID: <576001.merged.1792425330@nixpkgs.nixlore.dev>
-In-Reply-To: <576001@nixpkgs.nixlore.dev>
-References: <576001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sip: make wheel ordering deterministic
+Date: Mon, 19 Oct 2026 15:56:41 +0000
+Message-ID: <575831.c6271428991@nixpkgs.nixlore.dev>
+In-Reply-To: <575831@nixpkgs.nixlore.dev>
+References: <575831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576001
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575831#issuecomment-6271428991
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e64548d8b13f490dd8f175828f6b07facf8ef686.
+
+```sh
+disorderfs \
+  --sort-dirents=yes \
+  --reverse-dirents=no \
+  --shuffle-dirents=no \
+  --pad-blocks=0 \
+  -o attr_timeout=0,entry_timeout=0,negative_timeout=0 \
+  "$underlying" "$mountpoint"
+```
+
+For the reversed run, only --reverse-dirents=yes changed.
