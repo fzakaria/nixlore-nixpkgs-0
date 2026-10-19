@@ -1,17 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] space-station-14-launcher: 0.40.2-> 0.40.3; use upstream desktop item; add gaming team
-Date: Mon, 19 Oct 2026 18:46:17 +0000
-Message-ID: <570451.rc4317530916@nixpkgs.nixlore.dev>
-In-Reply-To: <570451.patch.293f02ad05eb@nixpkgs.nixlore.dev>
-References: <570451@nixpkgs.nixlore.dev> <570451.patch.293f02ad05eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: lsfgSupport
+Date: Mon, 19 Oct 2026 18:48:03 +0000
+Message-ID: <570296.c6274705345@nixpkgs.nixlore.dev>
+In-Reply-To: <570296@nixpkgs.nixlore.dev>
+References: <570296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570451#discussion_r4317530916
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570296#issuecomment-6274705345
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
+## `nixpkgs-review` result
 
-TIL this is possible
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570296`
+Commit: `c6281946efe6556d38fdaeb69c8bb0611cc84b06`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- faugus-launcher
