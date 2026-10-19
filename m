@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: 3.5.0 -> 3.5.1
-Date: Mon, 19 Oct 2026 17:12:04 +0000
-Message-ID: <570192.c6272857110@nixpkgs.nixlore.dev>
-In-Reply-To: <570192@nixpkgs.nixlore.dev>
-References: <570192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] space-station-14-launcher: 0.40.2-> 0.40.3; use upstream desktop item; add gaming team
+Date: Mon, 19 Oct 2026 18:46:17 +0000
+Message-ID: <570451.rc4317530916@nixpkgs.nixlore.dev>
+In-Reply-To: <570451.patch.293f02ad05eb@nixpkgs.nixlore.dev>
+References: <570451@nixpkgs.nixlore.dev> <570451.patch.293f02ad05eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570192#issuecomment-6272857110
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570451#discussion_r4317530916
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3419
+TIL this is possible
