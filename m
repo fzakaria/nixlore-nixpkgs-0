@@ -1,72 +1,116 @@
 From: "WitteShadovv" <contact@witteshadovv.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] nixos/tests/portmaster: add a smoke test with the real package
-Date: Mon, 19 Oct 2026 13:09:43 +0000
-Message-ID: <575990.patch.64cd08fc0f09@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] nixos/portmaster: fix and extend docs
+Date: Mon, 19 Oct 2026 13:09:44 +0000
+Message-ID: <575990.patch.ba23bd74f07d@nixpkgs.nixlore.dev>
 In-Reply-To: <575990@nixpkgs.nixlore.dev>
 References: <575990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575990/commits/64cd08fc0f092daba3ae9eb3e45c7c7fa5307412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575990/commits/ba23bd74f07d5c87359875def092072a897c7beb
 X-GitHub-Login: WitteShadovv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test only used a fake package, so it never started the real
-portmaster-core. Add a node that runs the real package offline with a
-declarative profile and a non-default API address, and check that the
-profile sync succeeds, the API and DNS listeners and the iptables rules
-are set up, the log directory is private, and the rules are removed
-when the service stops.
+- The Firefox examples could never match: Portmaster identifies a
+  process by /proc/<pid>/exe, and the firefox wrapper runs
+  lib/firefox/firefox through a symlink. Use directory = "lib/firefox"
+  like the LibreWolf example, and pkgs.curl in the packages example.
+- devmode doesn't relax the API authentication, it turns it off for all
+  local processes and users.
+- Portmaster recognizes the system DNS resolver only at FHS paths, so
+  with nscd, the default on NixOS, domains aren't attributed to the
+  requesting apps and per-app domain rules don't apply. Recommend
+  services.resolved.enable until Portmaster supports this.
 
 Assisted-by: OpenCode (Claude Opus 5.5)
 ---
- nixos/tests/portmaster.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ .../modules/services/networking/portmaster.md | 19 +++++++++++++++----
+ .../services/networking/portmaster.nix        | 17 ++++++++++++-----
+ 2 files changed, 27 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/tests/portmaster.nix b/nixos/tests/portmaster.nix
-index 2369863cb895..f0a0182844ac 100644
---- a/nixos/tests/portmaster.nix
-+++ b/nixos/tests/portmaster.nix
-@@ -248,6 +248,18 @@ in
-     };
-   };
+diff --git a/nixos/modules/services/networking/portmaster.md b/nixos/modules/services/networking/portmaster.md
+index 4b7d2c44fcce..a5950cc3c88d 100644
+--- a/nixos/modules/services/networking/portmaster.md
++++ b/nixos/modules/services/networking/portmaster.md
+@@ -10,15 +10,20 @@ per application. A minimal configuration is:
+ ```
  
-+  # The real package. The VM has no network, so Portmaster runs without intel data.
-+  nodes.real = {
-+    environment.systemPackages = [ pkgs.iptables ];
+ The desktop client is installed in the system environment when the service is enabled and starts in the background with
+-graphical sessions. It is authenticated through the package's immutable binary directory. Set
+-`services.portmaster.settings.devmode = true` only when unrestricted browser or debugging access to
+-`http://127.0.0.1:817` is required.
++graphical sessions. It is authenticated through the package's immutable binary directory. Only set
++`services.portmaster.settings.devmode = true` for debugging: it turns off authentication of the local API at
++`http://127.0.0.1:817`, so every local process and user gets full control over Portmaster.
+ 
+ Portmaster's binary self-updater is disabled because Nix owns the installed files. Intelligence data updates remain
+ enabled and are stored under {option}`services.portmaster.stateDir`.
+ Changing `stateDir` does not automatically move Portmaster's existing state or remove module-managed files from its old
+ location.
+ 
++Portmaster only recognizes the system's DNS resolver at fixed paths that don't exist on NixOS. Name lookups through nscd,
++which is enabled by default, are therefore attributed to an `nsncd` application instead of the requesting one, and
++per-application domain rules don't apply to them. Until Portmaster supports this, enable
++{option}`services.resolved.enable`, which lets Portmaster learn the resolved domains from systemd-resolved.
 +
-+    services.portmaster = {
-+      enable = true;
-+      # Also checks that the profile sync uses the configured API address.
-+      settings."core/listenAddress" = "127.0.0.1:818";
-+      profiles.Curl.packages = [ pkgs.curl ];
-+    };
-+  };
-+
-   testScript =
-     { nodes, ... }:
-     let
-@@ -257,6 +269,8 @@ in
-       nestedDevMode = "${nodes.machine.system.build.toplevel}/specialisation/nestedDevMode";
-     in
-     ''
-+      start_all()
-+
-       machine.wait_for_unit("portmaster.service")
-       machine.wait_for_unit("portmaster-managed-profiles.service")
-       machine.succeed("grep -Fx nfnetlink_queue /etc/modules-load.d/nixos.conf")
-@@ -329,5 +343,13 @@ in
-       machine.succeed("${nestedDevMode}/bin/switch-to-configuration test >&2")
-       machine.wait_for_unit("portmaster.service")
-       machine.succeed("jq -e '. == {\"core/devMode\": true}' ${stateDir}/config.json")
-+
-+      real.wait_for_unit("portmaster-managed-profiles.service")
-+      real.succeed("ss -lnt | grep -F 127.0.0.1:818")
-+      real.wait_until_succeeds("ss -lnu | grep -F 127.0.0.17:53")
-+      real.wait_until_succeeds("iptables-save | grep -F -- '-A OUTPUT -j PORTMASTER-INGEST-OUTPUT'")
-+      real.succeed("test \"$(stat -c %a /var/lib/portmaster/logs)\" = 700")
-+      real.succeed("systemctl stop portmaster.service")
-+      real.fail("iptables-save | grep -F PORTMASTER")
-     '';
- }
+ ## Declarative configuration {#module-services-portmaster-declarative-configuration}
+ 
+ Global settings can be set with {option}`services.portmaster.settings`. Later inputs override earlier inputs in this
+@@ -41,7 +46,13 @@ added to their display names so that module-managed profiles are easy to recogni
+ 
+     profiles = {
+       Firefox = {
+-        packages = [ pkgs.firefox ];
++        # The firefox wrapper starts lib/firefox/firefox, not bin/firefox.
++        packages = [
++          {
++            package = pkgs.firefox;
++            directory = "lib/firefox";
++          }
++        ];
+         settings.filter.defaultAction = "permit";
+       };
+ 
+diff --git a/nixos/modules/services/networking/portmaster.nix b/nixos/modules/services/networking/portmaster.nix
+index 32fb6e8e1577..161e4c38107b 100644
+--- a/nixos/modules/services/networking/portmaster.nix
++++ b/nixos/modules/services/networking/portmaster.nix
+@@ -513,9 +513,11 @@ in
+           type = types.bool;
+           default = false;
+           description = ''
+-            Enable development mode, which relaxes local API authentication
+-            for debugging and browser access to 127.0.0.1:817. The packaged
+-            desktop client does not require this option.
++            Enable development mode for debugging. It turns off authentication
++            of the local API on 127.0.0.1:817, so every local process and user
++            gets full control over Portmaster, and pages served from
++            `localhost` can access the API. The packaged desktop client does
++            not require this option.
+           '';
+         };
+       };
+@@ -588,7 +590,7 @@ in
+                 default = [ ];
+                 example = literalExpression ''
+                   [
+-                    pkgs.firefox
++                    pkgs.curl
+                     {
+                       package = pkgs.go;
+                       directory = "share/go/bin";
+@@ -653,7 +655,12 @@ in
+       example = literalExpression ''
+         {
+           Firefox = {
+-            packages = [ pkgs.firefox ];
++            packages = [
++              {
++                package = pkgs.firefox;
++                directory = "lib/firefox";
++              }
++            ];
+             settings.filter.defaultAction = "permit";
+           };
+         }
