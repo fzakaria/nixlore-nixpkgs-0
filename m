@@ -1,46 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "RollingTom" <RollingTom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.odp-amsterdam: 7.2.0 -> 7.2.1
-Date: Mon, 19 Oct 2026 20:41:18 +0000
-Message-ID: <576113.patch.05a089f551f1@nixpkgs.nixlore.dev>
-In-Reply-To: <576113@nixpkgs.nixlore.dev>
-References: <576113@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_ovhcloud-cli:_upstream_supply-chain_compromise_of_v0.11.0?= =?utf-8?q?=E2=80=93v0.15.0,_update_to_0.16.0?=
+Date: Mon, 19 Oct 2026 20:41:42 +0000
+Message-ID: <576096.c6276864508@nixpkgs.nixlore.dev>
+In-Reply-To: <576096@nixpkgs.nixlore.dev>
+References: <576096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576113/commits/05a089f551f1a138ad3fb66845e937c0a74925c0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576096#issuecomment-6276864508
+X-GitHub-Login: RollingTom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/klaasnicolaas/python-odp-amsterdam/releases/tag/v7.2.1
----
- pkgs/development/python-modules/odp-amsterdam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update: only the **release assets** (prebuilt binaries + `checksums.txt`) of v0.13.0–v0.15.0 were replaced, not the source. Tags weren't moved and no malicious code was committed. See https://github.com/ovh/ovhcloud-cli/issues/300
 
-diff --git a/pkgs/development/python-modules/odp-amsterdam/default.nix b/pkgs/development/python-modules/odp-amsterdam/default.nix
-index 460d9fa17734..aa561d438e9f 100644
---- a/pkgs/development/python-modules/odp-amsterdam/default.nix
-+++ b/pkgs/development/python-modules/odp-amsterdam/default.nix
-@@ -15,19 +15,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "odp-amsterdam";
--  version = "7.2.0";
-+  version = "7.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "klaasnicolaas";
-     repo = "python-odp-amsterdam";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aK6BGOkkHdKkiojg56qxkyZklpdstQWNzaTLM1s8//s=";
-+    hash = "sha256-ZhmfmdH4orby2QH1HQoEKZk6ocTPnBDbDV6vChHa0q8=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.12.13,<0.13" "uv_build"
-+      --replace-fail "uv_build>=0.13,<0.14" "uv_build"
-   '';
- 
-   build-system = [ uv-build ];
+nixpkgs builds from the tagged source with pinned hashes (0.15.0 pinned on 2026-09-16 in #564004), so Nix users are not affected. Only possible exposure: running `ovhcloud upgrade` during the window (not verified).
