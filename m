@@ -1,49 +1,34 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgit2: disable failing Darwin test
-Date: Mon, 19 Oct 2026 01:05:03 +0000
-Message-ID: <575809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgit2: disable failing Darwin test
+Date: Mon, 19 Oct 2026 01:05:04 +0000
+Message-ID: <575809.patch.951d897e4746@nixpkgs.nixlore.dev>
+In-Reply-To: <575809@nixpkgs.nixlore.dev>
+References: <575809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575809/commits/951d897e47460789b629053b88b2aa5e5c427c0b
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-macOS 27 changed `errno` value for some `rmdir()` calls (returning `EINVAL` instead of `ENOTEMPTY` in some symlink-related scenarios), which broke the test case. I am reporting the issue to upstream in an adjacent security sensitive context, hence no public upstream tracker yet.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575809
-base-commit: 002d673826c83d7594321d094687d566b005aadd
+ pkgs/by-name/li/libgit2/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
+index 2bf5b5cdf4ca..50efd755a613 100644
+--- a/pkgs/by-name/li/libgit2/package.nix
++++ b/pkgs/by-name/li/libgit2/package.nix
+@@ -85,6 +85,11 @@ stdenv.mkDerivation (finalAttrs: {
+     testArgs+=(-xrepo::init::extended_1)
+     testArgs+=(-xrepo::template::extended_with_template_and_shared_mode)
+ 
++    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
++      # macOS 27 returns EINVAL where earlier versions returned ENOTEMPTY.
++      testArgs+=(-xcheckout::icase::overwrites_links_for_folders_when_forced)
++    ''}
++
+     (
+       set -x
+       ./libgit2_tests ''${testArgs[@]}
