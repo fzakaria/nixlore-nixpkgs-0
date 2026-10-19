@@ -1,66 +1,45 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuios: 0.10.0 -> 0.10.1
+Subject: Text::CSV_XS versions before 1.65 for Perl allow memory exhaustion by allocating one entry per index of an RFC 7111 selector in fragment
 Date: Mon, 19 Oct 2026 09:53:00 +0000
-Message-ID: <575836.c6264482897@nixpkgs.nixlore.dev>
-In-Reply-To: <575836@nixpkgs.nixlore.dev>
-References: <575836@nixpkgs.nixlore.dev>
+Message-ID: <575927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575836#issuecomment-6264482897
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575927
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3096)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+## [CVE-2026-110752](https://tracker.security.nixos.org/suggestions/by-id/56260) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-110752))
 
-Command: `nixpkgs-review pr 575836`
-Commit: [`2650128e235f3fd160adfc706f27c9ebea5df7c9`](https://github.com/NixOS/nixpkgs/commit/2650128e235f3fd160adfc706f27c9ebea5df7c9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2650128e235f3fd160adfc706f27c9ebea5df7c9..pull/575836/head))
-Merge: [`92339e3f67fc41d6a4c0f51f8a84898eafe806a6`](https://github.com/NixOS/nixpkgs/commit/92339e3f67fc41d6a4c0f51f8a84898eafe806a6)
+**Text::CSV_XS versions before 1.65 for Perl allow memory exhaustion by allocating one entry per index of an RFC 7111 selector in fragment**
+Text::CSV_XS versions before 1.65 for Perl allow memory exhaustion by allocating one entry per index of an RFC 7111 selector in fragment.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39232387928/attempts/1
+fragment expands a row= or col= selector into an array with one element per selected index before it reads any data, and it does not clamp an explicit end column in a cell= selector to the row. Only the syntax and order of the ranges are checked, so row=1-400000000 on a two-line file allocates 400 million elements.
 
-Download packages from cache:
+An application that passes a request-supplied fragment to fragment or csv can be made to exhaust memory, which ends the process with an Out of memory error that eval cannot catch.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/shh3ph20z0v6dzyh83l7h5y1giflxnq7-tuios-0.10.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/y60gq6816alf7qxvdbk9xzj3i43qicna-tuios-0.10.1
-```
----
-### `x86_64-linux`
+### References
 
-  :white_check_mark: 1 package built:
+- https://github.com/cpan-authors/Text-CSV_XS/commit/d9d3d66f9ff6a8a1bc255a6ef05100f9b102b92b.patch (`patch`)
+- https://metacpan.org/release/HMBRAND/Text-CSV_XS-1.65/changes (`release-notes`)
 
-- tuios
+## Affected packages
+
+- `perlPackages.TextCSV_XS` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.TextCSV_XS+in%3Atitle+-%3E+in%3Atitle))
+  - 1.62@master
+  - 1.62@release-25.11
+  - 1.62@release-26.05
+- `perl5Packages.TextCSV_XS` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.TextCSV_XS+in%3Atitle+-%3E+in%3Atitle))
+  - 1.62@master
+  - 1.62@release-26.05
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tuios
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- tuios
+GitHub: https://github.com/NixOS/nixpkgs/issues/575927
