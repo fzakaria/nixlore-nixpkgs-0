@@ -1,67 +1,85 @@
-From: "WitteShadovv" <WitteShadovv@users.noreply.github.com>
+From: "WitteShadovv" <contact@witteshadovv.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] portmaster, nixos/portmaster: fix updates, log permissions, config merge
-Date: Mon, 19 Oct 2026 13:09:32 +0000
-Message-ID: <575990@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] portmaster: regenerate patches with context
+Date: Mon, 19 Oct 2026 13:09:33 +0000
+Message-ID: <575990.patch.9191543d515c@nixpkgs.nixlore.dev>
+In-Reply-To: <575990@nixpkgs.nixlore.dev>
+References: <575990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575990/commits/9191543d515ceacb0f62086aa7ef3589aefd2025
 X-GitHub-Login: WitteShadovv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes from a review of the package and the NixOS module. Each commit explains its change.
+Both patches had hunks without context lines, so they were applied
+wherever the line numbers pointed. After an upstream change that moves
+these lines, the hunk meant for the software updates option could turn
+off intel updates instead, without any error.
 
-**Package**
-- Also disable manual binary updates: "Check for Updates", `updates/check`, `updates/apply` and `portmaster-core update` still ran the binary updater. `updates/from-url` stays until 2.2.5, which removes it.
-- Keep the desktop app at `lib/portmaster/portmaster`, where the core recognises its UI, so it gets the restricted "Portmaster User Interface" profile.
-- Use `wrapGAppsHook3`, as the app is GTK 3: the closure shrinks from 1.2 GiB to 950 MiB.
-- Regenerate the patches with context, fix `installCheckPhase` and make the zip archives reproducible.
-
-**Module**
-- Make the log directory `0700`; with `0755`, every local user could read the logs.
-- Merge settings per flattened key: a nested spelling such as `core.apiKeys` next to the module's flat key made the value Portmaster used vary between starts.
-- Use `core/listenAddress` from `settings` for the profile sync instead of always `127.0.0.1:817`.
-- Fix the docs (Firefox example, `devmode`, systemd-resolved) and remove unit settings that have no effect with Portmaster 2.
-
-**NixOS test**: fix the manual-config check, which never restarted the service, and add a smoke test with the real package.
-
-**Testing**: built on x86_64-linux, and a `--check` rebuild is bit-for-bit identical. `nixosTests.portmaster` passes and the NixOS manual builds. Extra VM tests: no binaries are downloaded, the desktop app starts and gets its profile, and the profile sync works with custom API addresses. On my own NixOS machine with my regular configuration, the service, profiles, DNS, HTTPS and the desktop app work, the log directory is `0700`, and "Check for Updates" only updated the intel data.
-
-AI disclosure: the review, the changes, the commit messages, this description and the testing were done with OpenCode(Claude Opus 5.5). I reviewed the changes and the results.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenCode (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575990
-base-commit: b501b3774725275375077eb5babd38ed4a688a94
+ .../portmaster/allow-read-only-bin-dir.patch  |  8 ++++++-
+ .../portmaster/disable-software-updates.patch | 23 ++++++++++++++++---
+ 2 files changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/po/portmaster/allow-read-only-bin-dir.patch b/pkgs/by-name/po/portmaster/allow-read-only-bin-dir.patch
+index 8ea610ba41fd..7375fe490af1 100644
+--- a/pkgs/by-name/po/portmaster/allow-read-only-bin-dir.patch
++++ b/pkgs/by-name/po/portmaster/allow-read-only-bin-dir.patch
+@@ -1,7 +1,10 @@
+ diff --git a/base/utils/fs.go b/base/utils/fs.go
+ --- a/base/utils/fs.go
+ +++ b/base/utils/fs.go
+-@@ -26,0 +27,7 @@ func EnsureDirectory(path string, perm FSPermission) error {
++@@ -24,6 +24,13 @@ func EnsureDirectory(path string, perm FSPermission) error {
++ 		// file exists
++ 		if f.IsDir() {
++ 			// directory exists, check permissions
+ +			//
+ +			// Public read-only directories are valid executable artifact
+ +			// directories. In particular, --bin-dir is documented to support
+@@ -9,3 +12,6 @@ diff --git a/base/utils/fs.go b/base/utils/fs.go
+ +			if perm == PublicReadExecPermission && f.Mode().Perm() == 0o555 {
+ +				return nil
+ +			}
++ 			if isWindows {
++ 				// Ignore windows permission error. For none admin users it will always fail.
++ 				_ = SetFilePermission(path, perm)
+diff --git a/pkgs/by-name/po/portmaster/disable-software-updates.patch b/pkgs/by-name/po/portmaster/disable-software-updates.patch
+index 62fa0023a9a0..a98e3eab6fe3 100644
+--- a/pkgs/by-name/po/portmaster/disable-software-updates.patch
++++ b/pkgs/by-name/po/portmaster/disable-software-updates.patch
+@@ -1,12 +1,29 @@
+ diff --git a/service/core/update_config.go b/service/core/update_config.go
+ --- a/service/core/update_config.go
+ +++ b/service/core/update_config.go
+-@@ -86 +86 @@ func registerUpdateConfig() error {
++@@ -83,7 +83,7 @@ func registerUpdateConfig() error {
++ 		ExpertiseLevel:  config.ExpertiseLevelExpert,
++ 		ReleaseLevel:    config.ReleaseLevelStable,
++ 		RequiresRestart: false,
+ -		DefaultValue:    true,
+ +		DefaultValue:    false,
+-@@ -119 +119 @@ func initUpdateConfig() {
++ 		Annotations: config.Annotations{
++ 			config.DisplayOrderAnnotation: -12,
++ 			config.CategoryAnnotation:     "Updates",
++@@ -116,7 +116,7 @@ func registerUpdateConfig() error {
++ 
++ func initUpdateConfig() {
++ 	releaseChannel = config.Concurrent.GetAsString(ReleaseChannelKey, ReleaseChannelStable)
+ -	enableSoftwareUpdates = config.Concurrent.GetAsBool(enableSoftwareUpdatesKey, true)
+ +	enableSoftwareUpdates = config.Concurrent.GetAsBool(enableSoftwareUpdatesKey, false)
+-@@ -132 +132 @@ func configureUpdates() {
++ 	enableIntelUpdates = config.Concurrent.GetAsBool(enableIntelUpdatesKey, true)
++ 
++ 	initialReleaseChannel = releaseChannel()
++@@ -129,6 +129,6 @@ func initUpdateConfig() {
++ }
++ 
++ func configureUpdates() {
+ -	module.instance.BinaryUpdates().Configure(enableSoftwareUpdates(), configure.GetBinaryUpdateURLs(releaseChannel()))
+ +	module.instance.BinaryUpdates().Configure(false, configure.GetBinaryUpdateURLs(releaseChannel()))
++ 	module.instance.IntelUpdates().Configure(enableIntelUpdates(), configure.DefaultIntelIndexURLs)
++ }
