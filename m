@@ -1,80 +1,75 @@
-From: "Marc Zander" <76619468+m4rc2a@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sapcli: init at 1.0.0-unstable-2026-10-19
-Date: Mon, 19 Oct 2026 22:43:43 +0000
-Message-ID: <576151.patch.8e2040c4d04a@nixpkgs.nixlore.dev>
-In-Reply-To: <576151@nixpkgs.nixlore.dev>
-References: <576151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] fluidsynth: 2.5.6 -> 2.6.3, modernize, enable tests
+Date: Mon, 19 Oct 2026 22:46:01 +0000
+Message-ID: <576152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576151/commits/8e2040c4d04adf74a4d8f420c7e50a7c539dce73
-X-GitHub-Login: m4rc2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576152
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sapcli/package.nix | 55 ++++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/sa/sapcli/package.nix
+Changelogs:
+https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.3
+https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.2
+https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.1
+https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.0
+https://github.com/FluidSynth/fluidsynth/releases/tag/v2.5.7
 
-diff --git a/pkgs/by-name/sa/sapcli/package.nix b/pkgs/by-name/sa/sapcli/package.nix
-new file mode 100644
-index 000000000000..b443356660c1
---- /dev/null
-+++ b/pkgs/by-name/sa/sapcli/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "sapcli";
-+  version = "1.0.0-unstable-2026-10-19";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "jfilak";
-+    repo = "sapcli";
-+    rev = "767e665d3ce9c51b2da66672dd40f2424c316eeb";
-+    hash = "sha256-5g00aw9MqSirbp645tFCcX/eLeMc+b58OoYCLI4K5kA=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools>=84.0.0" setuptools
-+  '';
-+
-+  build-system = [ python3Packages.setuptools ];
-+
-+  dependencies = with python3Packages; [
-+    platformdirs
-+    pyodata
-+    pyyaml
-+    requests
-+    truststore
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    export HOME=$(mktemp -d)
-+    python -m unittest discover -b -v -s test/unit
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [ "sap" ];
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
-+  };
-+
-+  meta = {
-+    description = "Command line interface to SAP products";
-+    homepage = "https://github.com/jfilak/sapcli";
-+    license = lib.licenses.asl20;
-+    maintainers = [ ];
-+    mainProgram = "sapcli";
-+  };
-+})
+Diff: https://github.com/FluidSynth/fluidsynth/compare/v2.5.6...v2.6.3
+
+Supersedes #548688
+
+Closes https://github.com/NixOS/nixpkgs/issues/575913
+
+- Bump to 2.6.3
+- Modernize, format with `pedantix`
+- Enable tests
+- Add update script
+- Add PipeWire, LADSPA, D-Bus and systemd (`sd_notify` in server mode) support
+- Set every optional feature explicitly
+- Drop the ~450 MB manual regression test data
+- Add me to maintainers
+
+If dbus shouldn't be here, please let me know.
+
+# LLM Disclosure
+
+I used Claude Code to generate an update script for the signalsmith plugins
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576152
+base-commit: f42909034539e9abc43d72b127b2e9cb07aea71a
