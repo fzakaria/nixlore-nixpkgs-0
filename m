@@ -1,48 +1,43 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/82] swift: 6.3.3 -> 6.4.0
-Date: Mon, 19 Oct 2026 22:55:34 +0000
-Message-ID: <574002.rc4319696363@nixpkgs.nixlore.dev>
-In-Reply-To: <574002.patch.b38407baee18@nixpkgs.nixlore.dev>
-References: <574002@nixpkgs.nixlore.dev> <574002.patch.b38407baee18@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composefs: fix check with restricted listxattr
+Date: Mon, 19 Oct 2026 23:05:35 +0000
+Message-ID: <573977.c6279295996@nixpkgs.nixlore.dev>
+In-Reply-To: <573977@nixpkgs.nixlore.dev>
+References: <573977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002#discussion_r4319696363
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573977#issuecomment-6279295996
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
-> @@ -29,6 +32,23 @@
-> [...]
-> +
-> +  swift' = swift.override {
-> +    enableRepl = false;
-> +    enableSourceKitLSP = false;
-> +  };
-> +
-> +  # FIXME: Drop once `darwin.sigtool` has a new release.
-> +  sigtool = darwin.sigtool.overrideAttrs (old: {
+## :x: `nixpkgs-review` result
 
-This broke `swiftpm.tests.swift-testing` as follows:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
 
-```
-[52 / 63] SmokeTests-product
-[59 / 63] SmokeTests-product
-codesign: error: Failed to spawn codesign_allocate: No such file or directory
-error: CodeSign /nix/var/nix/builds/nix-80098-3788774818/src/.build/out/Products/Debu
-g/SmokeTests.xctest failed with a nonzero exit code. Command line:     cd /nix/var/ni
-x/builds/nix-80098-3788774818/src
-    
-    Signing Identity:     "-"
-    
-    /nix/store/7z3ks5ycydhw48n3gknbg312d20aiyhy-sigtool-0.2.2-unstable-2026-10-14/bin
-/codesign --force --sign - --entitlements /nix/var/nix/builds/nix-80098-3788774818/sr
-c/.build/out/Intermediates.noindex/SwiftTestingSmokeTest.build/Debug/SmokeTests-p.bui
-ld/SmokeTests.xctest.xcent --timestamp\=none --generate-entitlement-der /nix/var/nix/
-builds/nix-80098-3788774818/src/.build/out/Products/Debug/SmokeTests.xctest
-error: Build failed
-error: fatalError
-```
+Command: `nixpkgs-review pr 573977`
+Commit: [`a5253e093aaffdc359276092b6ea2a989ff18a51`](https://github.com/NixOS/nixpkgs/commit/a5253e093aaffdc359276092b6ea2a989ff18a51) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5253e093aaffdc359276092b6ea2a989ff18a51..pull/573977/head))
+Merge: [`6c745e0bfa13354017381dc658890759e00b58b0`](https://github.com/NixOS/nixpkgs/commit/6c745e0bfa13354017381dc658890759e00b58b0)
 
-Because apparently the fork needs `cctools` wrapped and nixpkgs `sigtool` package erroneously missed it.
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/39338752326/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- composefs
+- rauc
+- ostree-full
+- bootc
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- composefs
+- rauc
+- ostree-full
+- bootc
