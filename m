@@ -1,65 +1,49 @@
-From: "Vladislav Grechannik" <vgrechannik@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dnglab: improve packaging
-Date: Mon, 19 Oct 2026 00:59:36 +0000
-Message-ID: <575808.patch.02aa624d9ac2@nixpkgs.nixlore.dev>
-In-Reply-To: <575808@nixpkgs.nixlore.dev>
-References: <575808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgit2: disable failing Darwin test
+Date: Mon, 19 Oct 2026 01:05:03 +0000
+Message-ID: <575809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575808/commits/02aa624d9ac24ec896007a14d67718c0471324f9
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575809
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dn/dnglab/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+macOS 27 changed `errno` value for some `rmdir()` calls (returning `EINVAL` instead of `ENOTEMPTY` in some symlink-related scenarios), which broke the test case. I am reporting the issue to upstream in an adjacent security sensitive context, hence no public upstream tracker yet.
 
-diff --git a/pkgs/by-name/dn/dnglab/package.nix b/pkgs/by-name/dn/dnglab/package.nix
-index 43c3033643da..f138a5d53f08 100644
---- a/pkgs/by-name/dn/dnglab/package.nix
-+++ b/pkgs/by-name/dn/dnglab/package.nix
-@@ -1,7 +1,9 @@
- {
-+  fetchFromGitHub,
-   lib,
-   rustPlatform,
--  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dnglab";
-@@ -10,20 +12,30 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "dnglab";
-     repo = "dnglab";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-2I7VOJdeJP4NjSosUpRFyPGtbREDkJvJPXbXWImCgpQ=";
-   };
- 
-   cargoHash = "sha256-BDhfxsd//SJvkiGjaFlZCPLCHFNV55GlzqAN1LDQQfE=";
- 
-+  strictDeps = true;
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   postInstall = ''
-     rm $out/bin/benchmark $out/bin/identify
-   '';
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=v([\\d.]+)" ];
-+  };
-+
-   meta = {
-     description = "Camera RAW to DNG file format converter";
-     homepage = "https://github.com/dnglab/dnglab";
-     license = lib.licenses.lgpl21Only;
-+    changelog = "https://github.com/dnglab/dnglab/releases/tag/${finalAttrs.src.tag}";
-     maintainers = with lib.maintainers; [ VlaDexa ];
-     mainProgram = "dnglab";
-   };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575809
+base-commit: 002d673826c83d7594321d094687d566b005aadd
