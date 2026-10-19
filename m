@@ -1,76 +1,51 @@
-From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.simple-swipe-card: init at 3.1.0
-Date: Mon, 19 Oct 2026 20:15:09 +0000
-Message-ID: <576100.patch.453357f50605@nixpkgs.nixlore.dev>
-In-Reply-To: <576100@nixpkgs.nixlore.dev>
-References: <576100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.tensordict: 0.14.3 -> 0.15.2
+Date: Mon, 19 Oct 2026 20:17:25 +0000
+Message-ID: <576101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576100/commits/453357f50605d5682939c5bf157f3f4732fddf4b
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576101
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../simple-swipe-card/package.nix             | 51 +++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/simple-swipe-card/package.nix
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/simple-swipe-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/simple-swipe-card/package.nix
-new file mode 100644
-index 000000000000..744e2cbc4aba
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/simple-swipe-card/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "simple-swipe-card";
-+  version = "3.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "nutteloost";
-+    repo = "simple-swipe-card";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-V1u+XFimwCtKrCD3LcNF7jwszRpYj+nLg2Lx59riHeE=";
-+  };
-+
-+  npmDepsHash = "sha256-mvJe3DEZ/8bxy54uHdNLWxF6+Gzim7K4UcJKelD+kT8=";
-+
-+  # drop the prebuilt bundle checked into the repo, so the build regenerates it
-+  postPatch = ''
-+    rm build/simple-swipe-card.js
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    NODE_ENV=production MINIFY=true npx rollup -c
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 build/simple-swipe-card.js $out/simple-swipe-card.js
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Swipeable container for multiple cards with touch and mouse gestures";
-+    homepage = "https://github.com/nutteloost/simple-swipe-card";
-+    changelog = "https://github.com/nutteloost/simple-swipe-card/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ charludo ];
-+  };
-+})
+Diff: https://github.com/pytorch/tensordict/compare/v0.14.3...v0.15.2
+Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.15.2
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576101
+base-commit: e17a5fb5cc2cb4ffdb53e202ed43cbca013fcc2a
