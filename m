@@ -1,43 +1,44 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] taskwarrior{2,3}: add me-and as maintainer
-Date: Mon, 19 Oct 2026 12:10:35 +0000
-Message-ID: <575978.patch.909f91444095@nixpkgs.nixlore.dev>
-In-Reply-To: <575978@nixpkgs.nixlore.dev>
-References: <575978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.layout-card: init at 2.4.7
+Date: Mon, 19 Oct 2026 12:10:46 +0000
+Message-ID: <575960.c6266883205@nixpkgs.nixlore.dev>
+In-Reply-To: <575960@nixpkgs.nixlore.dev>
+References: <575960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575978/commits/909f914440959dc8d6147391142dbf2821657664
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575960#issuecomment-6266883205
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taskwarrior2/package.nix | 1 +
- pkgs/by-name/ta/taskwarrior3/package.nix | 1 +
- 2 files changed, 2 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/taskwarrior2/package.nix b/pkgs/by-name/ta/taskwarrior2/package.nix
-index 53e4ce97e3a4..4c6e21aa2869 100644
---- a/pkgs/by-name/ta/taskwarrior2/package.nix
-+++ b/pkgs/by-name/ta/taskwarrior2/package.nix
-@@ -78,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       oxalica
-       Necior
-+      me-and
-     ];
-     mainProgram = "task";
-     platforms = lib.platforms.unix;
-diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
-index 1e738ab904a9..1349172cdbbd 100644
---- a/pkgs/by-name/ta/taskwarrior3/package.nix
-+++ b/pkgs/by-name/ta/taskwarrior3/package.nix
-@@ -130,6 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
-       mlaradji
-       doronbehar
-       Necior
-+      me-and
-     ];
-     mainProgram = "task";
-     platforms = lib.platforms.unix;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575960`
+Commit: [`efa51d21baafef1be7c7457ff15c78352370552f`](https://github.com/NixOS/nixpkgs/commit/efa51d21baafef1be7c7457ff15c78352370552f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/efa51d21baafef1be7c7457ff15c78352370552f..pull/575960/head))
+Merge: [`c7eb1e7966c920bb12dda79cfb21da662a674e90`](https://github.com/NixOS/nixpkgs/commit/c7eb1e7966c920bb12dda79cfb21da662a674e90)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/39249516599/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.layout-card
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.layout-card
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.layout-card
