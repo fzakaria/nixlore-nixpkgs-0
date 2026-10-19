@@ -1,108 +1,112 @@
 From: "Quinn Unger" <quinn.unger@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] quartus-prime-standard: init at 25.1std.0.1129
-Date: Mon, 19 Oct 2026 13:01:28 +0000
-Message-ID: <575988.patch.d0c8bbcd7f17@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] quartus-prime-pro: init at 26.1.0.110
+Date: Mon, 19 Oct 2026 13:01:29 +0000
+Message-ID: <575988.patch.e26b6bc92c89@nixpkgs.nixlore.dev>
 In-Reply-To: <575988@nixpkgs.nixlore.dev>
 References: <575988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575988/commits/d0c8bbcd7f17a2a03525ea53bf20e01e74fba501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575988/commits/e26b6bc92c89b792bc7c0a2a288a9843f76fb109
 X-GitHub-Login: Mop-u
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/qu/quartus-prime-lite/package.nix |  3 ++
- .../by-name/qu/quartus-prime-lite/quartus.nix | 39 +++++++++++++++++++
- .../qu/quartus-prime-standard/package.nix     | 30 ++++++++++++++
- 3 files changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/qu/quartus-prime-standard/package.nix
+ .../by-name/qu/quartus-prime-lite/package.nix |  4 ++
+ .../by-name/qu/quartus-prime-lite/quartus.nix | 39 ++++++++++++++++++-
+ pkgs/by-name/qu/quartus-prime-pro/package.nix | 26 +++++++++++++
+ 3 files changed, 68 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/qu/quartus-prime-pro/package.nix
 
 diff --git a/pkgs/by-name/qu/quartus-prime-lite/package.nix b/pkgs/by-name/qu/quartus-prime-lite/package.nix
-index 249c0d92a902..a8b1ca437515 100644
+index a8b1ca437515..890e1da50375 100644
 --- a/pkgs/by-name/qu/quartus-prime-lite/package.nix
 +++ b/pkgs/by-name/qu/quartus-prime-lite/package.nix
-@@ -273,6 +273,9 @@ buildFHSEnv (finalAttrs: {
-                 touch "$out"
-               '';
+@@ -276,6 +276,10 @@ buildFHSEnv (finalAttrs: {
+         standard = {
+           # quartus-prime-standard requires a license to run synthesis so we can't run tests here :(
          };
-+        standard = {
-+          # quartus-prime-standard requires a license to run synthesis so we can't run tests here :(
++        pro = {
++          # No encrypted models to test in questa_fse/intel/verilog/src
++          # Hangs on the buildSof test (due to issues with faketime?)
 +        };
        }
        .${variant};
    };
 diff --git a/pkgs/by-name/qu/quartus-prime-lite/quartus.nix b/pkgs/by-name/qu/quartus-prime-lite/quartus.nix
-index ab214aeccb28..d7e236338feb 100644
+index d7e236338feb..50d2e78dff37 100644
 --- a/pkgs/by-name/qu/quartus-prime-lite/quartus.nix
 +++ b/pkgs/by-name/qu/quartus-prime-lite/quartus.nix
-@@ -141,6 +141,45 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -107,7 +107,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # replace /proc pentium check with a true statement. this allows usage under emulation.
+     substituteInPlace $out/quartus/adm/qenv.sh \
+-      --replace-fail 'grep sse /proc/cpuinfo > /dev/null 2>&1' ':'
++      --replace-fail 'grep ${
++        if variant == "pro" then "sse4_2" else "sse"
++      } /proc/cpuinfo > /dev/null 2>&1' ':'
+   '';
+ 
+   passthru =
+@@ -180,6 +182,41 @@ stdenv.mkDerivation (finalAttrs: {
          installerParts = { };
-         mainInstaller = "QuartusLiteSetup-${finalAttrs.version}-linux.run";
+         mainInstaller = "QuartusSetup-${finalAttrs.version}-linux.run";
        };
-+      standard = {
-+        version' = "25.1std.0.1129";
++      pro = {
++        # Quartus Prime Pro doesn't provide device files for Cyclone 10 GX or Arria 10 on x.x.1 releases
++        version' = "26.1.0.110";
 +        deviceIds = {
-+          "Arria II" = "arria";
-+          "Arria V" = "arriav";
-+          "Arria V GZ" = "arriavgz";
++          "Agilex common files" = "agilex_common";
++          "Agilex 3" = "agilex3";
++          "Agilex 5" = "agilex5";
++          "Agilex 7" = "agilex7";
 +          "Arria 10" = "arria10";
-+          "Cyclone V" = "cyclonev";
-+          "Cyclone IV" = "cyclone";
-+          "Cyclone 10 LP" = "cyclone10lp";
-+          "MAX II/V" = "max";
-+          "MAX 10 FPGA" = "max10";
-+          "Stratix IV" = "stratixiv";
-+          "Stratix V" = "stratixv";
++          "Cyclone 10 GX" = "cyclone10gx";
++          "Stratix 10" = "stratix10";
 +        };
 +        components = {
-+          arria = "sha256-BNfOuJ7e4s3hVNx6J6+UEh4NWW+5z0Muz6Ty7NfVkf0=";
-+          arria10 = "sha256-v3cfAu7qX4uerHH0uJWsi4uK+sSMfdyprqXyWThrYzY=";
-+          arriav = "sha256-WpQAJE6OrGcQhxINkLYJt6KP1zn/LmU6KkDklCl8vSU=";
-+          arriavgz = "sha256-1jgeM3u/tdjwh5k38UblHq2a/Y/iwT8qI3pOA12RIPg=";
-+          cyclone = "sha256-lKOYy61BHxY4OyonxADg6d7IGwckGX8zu0x6dpGB5Lo=";
-+          cyclone10lp = "sha256-lurSlhCuE6i2ULKNFvlWNtk6rqdvVwREC607HbMSH2I=";
-+          cyclonev = "sha256-1uSE/RsKR3hbyLzTGOQn1Ml5j5J26e+SmFI1hl9ry28=";
-+          max = "sha256-jY/b906fJKgJOL3h5nWR5RQdvAJ3U9of6y4VopGo2z0=";
-+          max10 = "sha256-gFeESwuRwrp+8rN7GYbRmOxPGDHMm+ClLRjl/rTBnOk=";
-+          stratixiv = "sha256-DalqBhE/97sAt015o4hUmo93NBKGSFJPPZO49YcoSMM=";
-+          stratixv = "sha256-UJbBk6UQ/DKm1Uvl5o3FUPYDvai95t8Obb/c1It0fjg=";
++          agilex_common = "sha256-iP/AwGnSVpUFk3pqp6r920ldHQnmBaZY5SWf8XpPtAM=";
++          agilex3 = "sha256-XSaV+NbeEYh5CMWnUqvz0cW3PaKhdzXAz8GdoA/cgi4=";
++          agilex5 = "sha256-sceVIybyPDQ/KPyQpefPfD15WzwclnesV7nHPN3MgCc=";
++          agilex7 = "sha256-dUF0qDZefP+ssxs2u0n6pssbKr4CTe4KU4A3Uo3UiB0=";
++          arria10 = "sha256-xvAp5Hrd/zukIyNxviaXHZwLjrF6Q+AIneyzk0xKSng=";
++          cyclone10gx = "sha256-bkwkBButejpJpkXSpwHNxk1ko6iqZDnsDwxb85k8Nfs=";
++          stratix10 = "sha256-uBUKcYcN1FcKrzTumzFnyVZ5pR9jT9Y4a94FXC9TWCA=";
 +        };
 +        installers = {
-+          "QuartusSetup-${finalAttrs.version}-linux.run" =
-+            "sha256-b++VtYqGBXW+yYEMddMjk8bwH0oiLmjb143Of6QDoog=";
++          "QuartusProSetup-${finalAttrs.version}-linux.run" =
++            "sha256-hE8qbaRDCvEDlpbz0Stmn9WBPgPuJr0flN3Inx03RjI=";
 +        }
 +        // lib.optionalAttrs withQuesta {
 +          "QuestaSetup-${finalAttrs.version}-linux.run" =
-+            "sha256-0F7psE+jTimCoy+UVJRgxNC6GEVdY/PJu49hf+D7T3U=";
++            "sha256-79ZqW7CRTWqzm+VqKAJbbzJnBKfRA19uzQRIBj19aoo=";
 +        };
-+        installerParts = { };
-+        mainInstaller = "QuartusSetup-${finalAttrs.version}-linux.run";
++        installerParts = {
++          "QuartusProSetup-part2-${finalAttrs.version}.qdz" =
++            "sha256-fQDStWkoq4+CJsWefckZaofm603w217GefFyELMhUrs=";
++        };
++        mainInstaller = "QuartusProSetup-${finalAttrs.version}-linux.run";
 +      };
      }
      .${variant}
      // {
-diff --git a/pkgs/by-name/qu/quartus-prime-standard/package.nix b/pkgs/by-name/qu/quartus-prime-standard/package.nix
+diff --git a/pkgs/by-name/qu/quartus-prime-pro/package.nix b/pkgs/by-name/qu/quartus-prime-pro/package.nix
 new file mode 100644
-index 000000000000..0a935109a7cc
+index 000000000000..9fb2d00f53f3
 --- /dev/null
-+++ b/pkgs/by-name/qu/quartus-prime-standard/package.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/by-name/qu/quartus-prime-pro/package.nix
+@@ -0,0 +1,26 @@
 +{
 +  quartus-prime-lite,
 +  supportedDevices ? [
-+    "Arria II"
-+    "Arria V"
-+    "Arria V GZ"
++    "Agilex common files"
++    "Agilex 3"
++    "Agilex 5"
++    "Agilex 7"
 +    "Arria 10"
-+    "Cyclone V"
-+    "Cyclone IV"
-+    "Cyclone 10 LP"
-+    "MAX II/V"
-+    "MAX 10 FPGA"
-+    "Stratix IV"
-+    "Stratix V"
++    "Cyclone 10 GX"
++    "Stratix 10"
 +  ],
 +  ...
 +}@args:
@@ -116,6 +120,6 @@ index 000000000000..0a935109a7cc
 +    inherit
 +      supportedDevices
 +      ;
-+    variant = "standard";
++    variant = "pro";
 +  }
 +)
