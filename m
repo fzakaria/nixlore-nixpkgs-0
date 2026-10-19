@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] docker: 29.8.2 -> 29.9.1
-Date: Mon, 19 Oct 2026 22:49:43 +0000
-Message-ID: <576014.merged.1792450183@nixpkgs.nixlore.dev>
-In-Reply-To: <576014@nixpkgs.nixlore.dev>
-References: <576014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tank-utility: 1.5.1 -> 1.5.3
+Date: Mon, 19 Oct 2026 22:49:44 +0000
+Message-ID: <575802.merged.1792450184@nixpkgs.nixlore.dev>
+In-Reply-To: <575802@nixpkgs.nixlore.dev>
+References: <575802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576014
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575802
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 2422d9c2dd8ef97fc718ed60e58d655e496febeb.
+Merged into master as 5003d9830e3182e2954f4742815b6217c5954936.
