@@ -1,23 +1,19 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "icynstant" <icynstant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvino: enable oneDNN for GPU
-Date: Mon, 19 Oct 2026 08:10:13 +0000
-Message-ID: <575642.rc4311594677@nixpkgs.nixlore.dev>
-In-Reply-To: <575642.rc4308825179@nixpkgs.nixlore.dev>
-References: <575642@nixpkgs.nixlore.dev> <575642.rc4308825179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update zapret2.nix
+Date: Mon, 19 Oct 2026 08:13:41 +0000
+Message-ID: <575875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575642#discussion_r4311594677
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575875
+X-GitHub-Login: icynstant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-> @@ -127,7 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
->      (cmakeBool "ENABLE_INTEL_NPU" stdenv.hostPlatform.isx86_64)
->      (cmakeBool "ENABLE_JS" false)
->      (cmakeBool "ENABLE_LTO" (!stdenv.hostPlatform.isAarch64)) # LTO leaks SVE into generic code on ARM (SIGILL); upstream defaults it off there.
-> -    (cmakeBool "ENABLE_ONEDNN_FOR_GPU" false)
-> +    (cmakeBool "ENABLE_ONEDNN_FOR_GPU" stdenv.hostPlatform.isx86_64)
+Fix an explanation, source is author of zapret2.
 
-Implemented. Thanks!
+https://github.com/bol-van/zapret2/discussions/330#discussioncomment-19034688
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575875
+base-commit: 984d56b619bedd9c243190c5d42663a391140a01
