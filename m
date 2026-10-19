@@ -1,55 +1,123 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agentaps: 0.5.0 -> 0.6.0
-Date: Mon, 19 Oct 2026 09:37:45 +0000
-Message-ID: <575919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agentaps: 0.5.0 -> 0.6.0
+Date: Mon, 19 Oct 2026 09:37:46 +0000
+Message-ID: <575919.patch.66957a8fe770@nixpkgs.nixlore.dev>
+In-Reply-To: <575919@nixpkgs.nixlore.dev>
+References: <575919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575919/commits/66957a8fe770931458372ee7739de2d907f9d374
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Agentaps from 0.5.0 to [0.6.0](https://github.com/cachix/agentaps/releases/tag/v0.6.0), including the embedded Ghostty terminal and voice recording support.
+https://github.com/cachix/agentaps/releases/tag/v0.6.0
 
-Add Zig 0.16 and use its dependency fetcher to make the Ghostty build work offline in the Nix sandbox. Add libc++, libxml2, and ALSA, refresh the source and Cargo hashes, and follow the upstream move to `cachix/agentaps`.
+Add Zig 0.16 and prefetch the embedded Ghostty dependencies for offline
+sandbox builds. Include libc++, libxml2, and ALSA for the terminal and
+voice recording features, and follow the upstream repository transfer.
 
-Validation: `nix-build -A agentaps --no-out-link --option sandbox true` passed on x86_64-linux, including the upstream Rust tests and the installed `agentaps --version` check (0.6.0). The existing login-shell test skip is unchanged. Formatting and whitespace checks pass. An isolated sandboxed Ghostty build was also used during debugging. GUI smoke testing and nixpkgs-review were not performed.
-
-Assistance disclosure: prepared with OpenAI Codex (GPT-6), including this description. Validation uses nix-build, nixfmt, and git diff --check. This PR remains a draft pending human review under the automation/AI policy.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575919
-base-commit: 0024ef4097f8998868024d4da7ead5efbacfcc66
+ pkgs/by-name/ag/agentaps/package.nix | 39 +++++++++++++++++++++++-----
+ 1 file changed, 33 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ag/agentaps/package.nix b/pkgs/by-name/ag/agentaps/package.nix
+index 36b5b5cd728a..860ef3ab7267 100644
+--- a/pkgs/by-name/ag/agentaps/package.nix
++++ b/pkgs/by-name/ag/agentaps/package.nix
+@@ -7,51 +7,78 @@
+   makeWrapper,
+   wrapGAppsHook4,
+   versionCheckHook,
++  alsa-lib,
+   fontconfig,
+   freetype,
+   gtk4,
+   libGL,
+   libxcb,
+   libxkbcommon,
++  libxml2,
++  llvmPackages,
+   qt6,
+   vulkan-loader,
+   wayland,
++  zig_0_16,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "agentaps";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+-    owner = "domenkozar";
++    owner = "cachix";
+     repo = "agentaps";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nPA3kRbWyWWUa8L/dVGXaHCQ9onKL0Loe5mxE+mIfQM=";
++    hash = "sha256-JBAIr21yk81+pSQnnNXv4hdZEUY9HngYGJP+5/Wqa2I=";
+   };
+ 
+-  cargoHash = "sha256-wg56HjRsGm0noQRD5hdHQkmbe56h3JHfZunuPzko66I=";
++  cargoHash = "sha256-K3c1FZWUE5bX56OcdO452qrQ4St0HXWZiWFBKWoyjX4=";
++
++  zigDeps = zig_0_16.fetchDeps {
++    inherit (finalAttrs) pname version;
++    src = "${finalAttrs.cargoDeps}/source-registry-0/gpui-libghostty-0.3.1/vendor/ghostty";
++    fetchAll = true;
++    hash = "sha256-l6BjpfE7S/q4D0BIx5p6EfdawgovZ2PtOUWH3eWEuc8=";
++  };
+ 
+   nativeBuildInputs = [
+     makeWrapper
+     pkg-config
+     qt6.wrapQtAppsHook
+     wrapGAppsHook4
++    zig_0_16
+   ];
+ 
+   buildInputs = [
++    alsa-lib
+     fontconfig
+     freetype
+     gtk4
+     libGL
+     libxcb
+     libxkbcommon
++    libxml2
++    llvmPackages.libcxx
+     qt6.qtbase
+     vulkan-loader
+     wayland
+   ];
+ 
++  # Cargo drives the embedded Ghostty build.
++  dontUseZigBuild = true;
++  dontUseZigCheck = true;
++  dontUseZigInstall = true;
++
++  postConfigure = ''
++    export GHOSTTY_ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
++    cp -r ${finalAttrs.zigDeps} "$GHOSTTY_ZIG_GLOBAL_CACHE_DIR/p"
++    chmod -R u+w "$GHOSTTY_ZIG_GLOBAL_CACHE_DIR/p"
++    mkdir -p "$GHOSTTY_ZIG_GLOBAL_CACHE_DIR/tmp"
++  '';
++
+   nativeCheckInputs = [ git ];
+ 
+   # The login shell test requires /bin/sh and /usr/bin/env, which are absent in the sandbox.
+@@ -81,8 +108,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Desktop client for Agent Client Protocol agents";
+-    homepage = "https://github.com/domenkozar/agentaps";
+-    changelog = "https://github.com/domenkozar/agentaps/blob/v${finalAttrs.version}/CHANGELOG.md";
++    homepage = "https://github.com/cachix/agentaps";
++    changelog = "https://github.com/cachix/agentaps/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     mainProgram = "agentaps";
+     maintainers = with lib.maintainers; [ domenkozar ];
