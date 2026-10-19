@@ -1,39 +1,43 @@
-From: "VZstless" <i@vzstless.moe>
+From: "martinholters" <martinholters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdrpp: 1.3.0-unstable-2026-03-24 -> 1.3.0-unstable-2026-07-05
-Date: Mon, 19 Oct 2026 09:02:09 +0000
-Message-ID: <575890.patch.b89390f9e746@nixpkgs.nixlore.dev>
-In-Reply-To: <575890@nixpkgs.nixlore.dev>
-References: <575890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: set PYTHONPATH so subprocesses can find dependencies
+Date: Mon, 19 Oct 2026 09:07:16 +0000
+Message-ID: <575605.rc4312058532@nixpkgs.nixlore.dev>
+In-Reply-To: <575605.patch.30787727de37@nixpkgs.nixlore.dev>
+References: <575605@nixpkgs.nixlore.dev> <575605.patch.30787727de37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575890/commits/b89390f9e746e7e3a1687a5c17e405b09b51bbb9
-X-GitHub-Login: VZstless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575605#discussion_r4312058532
+X-GitHub-Login: martinholters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdrpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+> @@ -239,7 +241,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> +  makeWrapperArgs = [
+> +    "--set FRONTEND_BUILD_DIR ${frontend}/share/open-webui"
+> +    # Subprocesses spawned at runtime (e.g. the RRULE parser) do not inherit
+> +    # the Python path configured via site.addsitedir in the wrapper, causing
+> +    # ImportErrors and silent failures (e.g. "Invalid RRULE: ").  Expose the
+> +    # complete runtime dependency tree as PYTHONPATH so child processes can
+> +    # find all required modules.  See https://github.com/NixOS/nixpkgs/issues/574466
+> +    "--set PYTHONPATH ${python3Packages.makePythonPath pyDeps}"
 
-diff --git a/pkgs/by-name/sd/sdrpp/package.nix b/pkgs/by-name/sd/sdrpp/package.nix
-index e6789ff39352..2678412aeb1c 100644
---- a/pkgs/by-name/sd/sdrpp/package.nix
-+++ b/pkgs/by-name/sd/sdrpp/package.nix
-@@ -84,13 +84,13 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "sdrpp";
- 
-   upstreamVersion = "1.3.0";
--  version = "${finalAttrs.upstreamVersion}-unstable-2026-03-24";
-+  version = "${finalAttrs.upstreamVersion}-unstable-2026-07-05";
- 
-   src = fetchFromGitHub {
-     owner = "AlexandreRouma";
-     repo = "SDRPlusPlus";
--    rev = "a6df4d58e5f6b3045883a70aeb8fb41fd5dbf1d9";
--    hash = "sha256-VzeLGQTnRur5vB+M5TovpLhI2QYKvpZjZjthuGyjcm0=";
-+    rev = "8c9f5ee8fe405775bfcd62c8c8f8c0fc928a64af";
-+    hash = "sha256-P5wFOqdjRQTzUyI7pPaO1cYj3QZSeu5YZsl2qKou4Is=";
-   };
- 
-   patches = [
+ I've tried this out by setting `services.open-webui.package` to the package from importing this rev and it fails to build with
+```
+Builder called die: makeWrapper doesn't understand the arg --set FRONTEND_BUILD_DIR /nix/store/88raxqhjdyfh85kdkl4970mgaggs7scq-open-webui-frontend-0.12.3/share/open-webui
+```
+
+Should this be
+```suggestion
+    "--set" "FRONTEND_BUILD_DIR" "${frontend}/share/open-webui"
+    # Subprocesses spawned at runtime (e.g. the RRULE parser) do not inherit
+    # the Python path configured via site.addsitedir in the wrapper, causing
+    # ImportErrors and silent failures (e.g. "Invalid RRULE: ").  Expose the
+    # complete runtime dependency tree as PYTHONPATH so child processes can
+    # find all required modules.  See https://github.com/NixOS/nixpkgs/issues/574466
+    "--set" "PYTHONPATH" "${python3Packages.makePythonPath pyDeps}"
+```
+?
+I'm a bit confused as it worked before, so maybe I'm on a wrong track here.
