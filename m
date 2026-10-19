@@ -1,19 +1,41 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open62541pp: 0.21.3 -> 0.22.0
-Date: Mon, 19 Oct 2026 19:49:40 +0000
-Message-ID: <576086.r5576885239@nixpkgs.nixlore.dev>
-In-Reply-To: <576086@nixpkgs.nixlore.dev>
-References: <576086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.fff-nvim: 0.10.3 -> 0.11.0
+Date: Mon, 19 Oct 2026 19:50:40 +0000
+Message-ID: <576073.c6275904083@nixpkgs.nixlore.dev>
+In-Reply-To: <576073@nixpkgs.nixlore.dev>
+References: <576073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576086#pullrequestreview-5576885239
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576073#issuecomment-6275904083
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically on behalf of @sikmir (688044) following the successful run of `nixpkgs-review` ([Logs](https://github.com/sikmir/nixpkgs-review-gha/actions/runs/39313454492/attempts/1))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Command: `nixpkgs-review pr 576073`
+Commit: `80d6145ad2d93a1ec88b335f5683a53dadc4abec`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-linux`
+
+  ❌ 1 package failed to build:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- vimPlugins.fff-nvim
