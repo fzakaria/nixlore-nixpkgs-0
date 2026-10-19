@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vvoland" <vvoland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-functional-tests: test failure: local-overlay-store - nix-functional-tests:stale-file-handle
-Date: Sat, 17 Oct 2026 16:44:14 +0000
-Message-ID: <496466.c6236908990@nixpkgs.nixlore.dev>
-In-Reply-To: <496466@nixpkgs.nixlore.dev>
-References: <496466@nixpkgs.nixlore.dev>
+Subject: Re: minikube: docker driver doesn't work
+Date: Mon, 19 Oct 2026 12:28:58 +0000
+Message-ID: <496177.c6267221091@nixpkgs.nixlore.dev>
+In-Reply-To: <496177@nixpkgs.nixlore.dev>
+References: <496177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496466#issuecomment-6236908990
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496177#issuecomment-6267221091
+X-GitHub-Login: vvoland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I think this would be fixed by https://github.com/moby/moby/pull/53981.
 
-https://discourse.nixos.org/t/how-to-allowunfree-in-dependant-flake/41015/5
+I hit this outside of NixOS but looks like the root cause is the same.
