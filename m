@@ -1,56 +1,65 @@
 From: "Vladislav Grechannik" <vgrechannik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dnglab: 0.7.2 -> 0.8.0
-Date: Mon, 19 Oct 2026 00:59:35 +0000
-Message-ID: <575808.patch.b9005da139e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dnglab: improve packaging
+Date: Mon, 19 Oct 2026 00:59:36 +0000
+Message-ID: <575808.patch.02aa624d9ac2@nixpkgs.nixlore.dev>
 In-Reply-To: <575808@nixpkgs.nixlore.dev>
 References: <575808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575808/commits/b9005da139e0b760824377702afac6ece408def9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575808/commits/02aa624d9ac24ec896007a14d67718c0471324f9
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dnglab/dnglab/compare/v0.7.2...v0.8.0
 ---
- pkgs/by-name/dn/dnglab/package.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/by-name/dn/dnglab/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/dn/dnglab/package.nix b/pkgs/by-name/dn/dnglab/package.nix
-index bf5b6489bfa9..43c3033643da 100644
+index 43c3033643da..f138a5d53f08 100644
 --- a/pkgs/by-name/dn/dnglab/package.nix
 +++ b/pkgs/by-name/dn/dnglab/package.nix
-@@ -5,20 +5,16 @@
+@@ -1,7 +1,9 @@
+ {
++  fetchFromGitHub,
+   lib,
+   rustPlatform,
+-  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
  }:
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "dnglab";
--  version = "0.7.2";
-+  version = "0.8.0";
- 
+@@ -10,20 +12,30 @@ rustPlatform.buildRustPackage (finalAttrs: {
    src = fetchFromGitHub {
      owner = "dnglab";
      repo = "dnglab";
-     rev = "v${finalAttrs.version}";
--    # darwin/linux hash mismatch
--    postFetch = ''
--      rm -rf "$out"/rawler/data/testdata/cameras/Canon/{"EOS REBEL T7i","EOS Rebel T7i"}
--    '';
--    hash = "sha256-uCOdfCeec//5CnkuDEIgCy9B7SsqiXN8oGkoHhJ4N5Y=";
-+    hash = "sha256-2I7VOJdeJP4NjSosUpRFyPGtbREDkJvJPXbXWImCgpQ=";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-2I7VOJdeJP4NjSosUpRFyPGtbREDkJvJPXbXWImCgpQ=";
    };
  
--  cargoHash = "sha256-CFtCONFL1qRTg67AxfuEeIqLq/+57xMGbTKKMFPAhuo=";
-+  cargoHash = "sha256-BDhfxsd//SJvkiGjaFlZCPLCHFNV55GlzqAN1LDQQfE=";
+   cargoHash = "sha256-BDhfxsd//SJvkiGjaFlZCPLCHFNV55GlzqAN1LDQQfE=";
  
++  strictDeps = true;
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
    postInstall = ''
      rm $out/bin/benchmark $out/bin/identify
-@@ -28,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=v([\\d.]+)" ];
++  };
++
+   meta = {
      description = "Camera RAW to DNG file format converter";
      homepage = "https://github.com/dnglab/dnglab";
      license = lib.licenses.lgpl21Only;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ VlaDexa ];
++    changelog = "https://github.com/dnglab/dnglab/releases/tag/${finalAttrs.src.tag}";
+     maintainers = with lib.maintainers; [ VlaDexa ];
      mainProgram = "dnglab";
    };
- })
