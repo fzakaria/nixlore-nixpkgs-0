@@ -1,46 +1,22 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.blackfire: add PHP 8.6 support
-Date: Mon, 19 Oct 2026 10:06:54 +0000
-Message-ID: <575870.c6264732516@nixpkgs.nixlore.dev>
-In-Reply-To: <575870@nixpkgs.nixlore.dev>
-References: <575870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] treewide: install nushell completions
+Date: Mon, 19 Oct 2026 10:07:09 +0000
+Message-ID: <575942.r5569963328@nixpkgs.nixlore.dev>
+In-Reply-To: <575942@nixpkgs.nixlore.dev>
+References: <575942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575870#issuecomment-6264732516
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575942#pullrequestreview-5569963328
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
-
-Command: `nixpkgs-review pr 575870`
-Commit: [`45a6321d89af69a78c594283cc1b9e91153c9c1a`](https://github.com/NixOS/nixpkgs/commit/45a6321d89af69a78c594283cc1b9e91153c9c1a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45a6321d89af69a78c594283cc1b9e91153c9c1a..pull/575870/head))
-Merge: [`eb424e98e6e4deed6efb038f0c0871b9099ed090`](https://github.com/NixOS/nixpkgs/commit/eb424e98e6e4deed6efb038f0c0871b9099ed090)
-
-Triggered by @piotrkwiecinski (2151333)
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/39234431470/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- php86Extensions.blackfire
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- php86Extensions.blackfire
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- php86Extensions.blackfire
+The PR's base branch is set to `master`, but 1897 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto f3a77a0c9b182bf55b71c8f22f99725f38b69a3e 170037d5e14ceb81212a4628a91bbf2ce5149c46
+  git push --force-with-lease
+  ```
