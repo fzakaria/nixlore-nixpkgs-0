@@ -1,21 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
-Date: Sun, 18 Oct 2026 23:28:45 +0000
-Message-ID: <563175.r5565572381@nixpkgs.nixlore.dev>
+Date: Mon, 19 Oct 2026 00:12:30 +0000
+Message-ID: <563175.c6256911419@nixpkgs.nixlore.dev>
 In-Reply-To: <563175@nixpkgs.nixlore.dev>
 References: <563175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#pullrequestreview-5565572381
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#issuecomment-6256911419
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Does the diff looks good to you?
 
-LGTM.  The `withPackages` test passes.
-
-If @HeitorAugustoLN and others have no objection, we can merge this!
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Yes, looks good! I will merge it
