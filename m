@@ -1,31 +1,39 @@
-From: "Benedikt Ritter" <beneritter@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/84] cfr: update mvnHash after maven package update
-Date: Mon, 19 Oct 2026 11:49:35 +0000
-Message-ID: <575970.patch.bf644057d5b6@nixpkgs.nixlore.dev>
-In-Reply-To: <575970@nixpkgs.nixlore.dev>
-References: <575970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repath-studio: 0.4.18 -> 0.4.26
+Date: Mon, 19 Oct 2026 11:49:36 +0000
+Message-ID: <575895.c6266513242@nixpkgs.nixlore.dev>
+In-Reply-To: <575895@nixpkgs.nixlore.dev>
+References: <575895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/bf644057d5b6dbcfc017b0498ae098ec7c4ab9e6
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575895#issuecomment-6266513242
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cf/cfr/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cf/cfr/package.nix b/pkgs/by-name/cf/cfr/package.nix
-index 589a73fa062f..3266e6e9d177 100644
---- a/pkgs/by-name/cf/cfr/package.nix
-+++ b/pkgs/by-name/cf/cfr/package.nix
-@@ -22,7 +22,7 @@ maven.buildMavenPackage (finalAttrs: {
- 
-   mvnJdk = jdk11;
- 
--  mvnHash = "sha256-JvmOCMmZJIeIaYkGvhwRPGK/Q1LCHSVJFRF7WIBJFDg=";
-+  mvnHash = "sha256-uiC3VXGTnZWQY1SMcZOklTUguABbI6U0zocf1aMBMSg=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 575895 -a repath-studio.tests`
+Commit: [`eb05aa56cf717fa8920bcd2cf04e59afd3314631`](https://github.com/NixOS/nixpkgs/commit/eb05aa56cf717fa8920bcd2cf04e59afd3314631) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb05aa56cf717fa8920bcd2cf04e59afd3314631..pull/575895/head))
+Merge: [`82fa92372e2600db47c8309b1edd90d1abcaf7b5`](https://github.com/NixOS/nixpkgs/commit/82fa92372e2600db47c8309b1edd90d1abcaf7b5)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/39246073585/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- repath-studio
+- repath-studio.tests.repath-studio
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- repath-studio
+- repath-studio.tests.repath-studio
