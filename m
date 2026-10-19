@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-securitycenter: 1.47.0 -> 1.48.0
-Date: Mon, 19 Oct 2026 21:05:24 +0000
-Message-ID: <576061.merged.1792443924@nixpkgs.nixlore.dev>
-In-Reply-To: <576061@nixpkgs.nixlore.dev>
-References: <576061@nixpkgs.nixlore.dev>
+Subject: Re: pyxel: Missing upstream
+Date: Mon, 19 Oct 2026 21:05:46 +0000
+Message-ID: <576105.c6277310306@nixpkgs.nixlore.dev>
+In-Reply-To: <576105@nixpkgs.nixlore.dev>
+References: <576105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576061
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576105#issuecomment-6277310306
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86dc24e39bb989ae9771e658b17f237be955875a.
+Kitao as stated:
+> *It appears my GitHub token was used without my permission. I've revoked it and taken steps to prevent further harm, but my account is currently suspended, including the Pyxel repository 😭*
+> 
+> *I've contacted GitHub and am now waiting for my account to be restored.*
