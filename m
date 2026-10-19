@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidraw: 1.6.5 -> 1.6.6
-Date: Mon, 19 Oct 2026 16:34:21 +0000
-Message-ID: <575762.c6272120955@nixpkgs.nixlore.dev>
-In-Reply-To: <575762@nixpkgs.nixlore.dev>
-References: <575762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lastpass-cli: 1.6.1 -> 1.6.2
+Date: Mon, 19 Oct 2026 16:34:22 +0000
+Message-ID: <576018.c6272121237@nixpkgs.nixlore.dev>
+In-Reply-To: <576018@nixpkgs.nixlore.dev>
+References: <576018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575762#issuecomment-6272120955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576018#issuecomment-6272121237
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PhiliPdB wants to merge this PR.
+@vinylen wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: PhiliPdB is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: PhiliPdB is a maintainer of all touched packages on the master branch.
+- :white_check_mark: vinylen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: vinylen is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
