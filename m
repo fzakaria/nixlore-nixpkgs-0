@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Add Gramps Web packages
-Date: Mon, 19 Oct 2026 09:04:40 +0000
-Message-ID: <566475.rc4312038537@nixpkgs.nixlore.dev>
+Date: Mon, 19 Oct 2026 09:58:51 +0000
+Message-ID: <566475.rc4312492557@nixpkgs.nixlore.dev>
 In-Reply-To: <566475.rc4103448417@nixpkgs.nixlore.dev>
 References: <566475@nixpkgs.nixlore.dev> <566475.rc4103448417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475#discussion_r4312038537
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475#discussion_r4312492557
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    changelog = "https://github.com/gramps-project/gramps-web/releases/tag/v${finalAttrs.version}";
 > +    license = lib.licenses.agpl3Only;
 
-Since this is resolved, have you found evidence it's `Only`?
-
-If not can we open an issue upstream to ask and put it here in a comment. Or just a comment that we need to confirm it but start with Only
+Issue upstream: https://github.com/gramps-project/gramps-web/issues/1561
