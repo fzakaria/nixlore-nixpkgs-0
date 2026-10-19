@@ -1,31 +1,15 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacsPackages.nerd-icons: add font dependency
-Date: Mon, 19 Oct 2026 17:11:14 +0000
-Message-ID: <576050.patch.ba81fa3ac8e2@nixpkgs.nixlore.dev>
-In-Reply-To: <576050@nixpkgs.nixlore.dev>
-References: <576050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: fix php job names in aggregate jobs
+Date: Mon, 19 Oct 2026 17:13:47 +0000
+Message-ID: <576048.c6272891553@nixpkgs.nixlore.dev>
+In-Reply-To: <576048@nixpkgs.nixlore.dev>
+References: <576048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576050/commits/ba81fa3ac8e2aa66d49d4db7ae597585a238de84
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576048#issuecomment-6272891553
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs/elisp-packages/melpa-packages.nix             | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index db8bf70777f7..41c82ca37859 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -1465,6 +1465,8 @@ let
-           # empty tools/ncl-mode-keywords.el causing native-compiler-error-empty-byte
-           ncl-mode = ignoreCompilationError super.ncl-mode;
- 
-+          nerd-icons = addPackageRequires super.nerd-icons [ pkgs.nerd-fonts.symbols-only ];
-+
-           # missing optional dependencies
-           netease-cloud-music = addPackageRequires super.netease-cloud-music [ self.async ];
- 
+Since they're called `*php85*` now, I suspect there will be increased tendency to forget updating these files when switching from 85 to something else.
