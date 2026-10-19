@@ -1,427 +1,518 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] nixosTests.nginx.etag*: migrate to new testing structure
-Date: Mon, 19 Oct 2026 11:25:28 +0000
-Message-ID: <575962.patch.de8086c0d2a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] nixosTests.nginx-{compression,dynamic-modules,globalredirect,grpc-error-pages}: move to new structure
+Date: Mon, 19 Oct 2026 11:25:29 +0000
+Message-ID: <575962.patch.627152fdb679@nixpkgs.nixlore.dev>
 In-Reply-To: <575962@nixpkgs.nixlore.dev>
 References: <575962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575962/commits/de8086c0d2a16f3bec3d57254bdbf7f562cef6f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575962/commits/627152fdb679eea2875b79c52927e1806950dc33
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix              |   2 -
- nixos/tests/nginx-etag-compression.nix |  50 -----------
- nixos/tests/nginx-etag.nix             | 111 -----------------------
- nixos/tests/nginx/default.nix          |   2 +
- nixos/tests/nginx/etag-compression.nix |  55 ++++++++++++
- nixos/tests/nginx/etag.nix             | 116 +++++++++++++++++++++++++
- pkgs/servers/http/nginx/generic.nix    |   2 +-
- 7 files changed, 174 insertions(+), 164 deletions(-)
- delete mode 100644 nixos/tests/nginx-etag-compression.nix
- delete mode 100644 nixos/tests/nginx-etag.nix
- create mode 100644 nixos/tests/nginx/etag-compression.nix
- create mode 100644 nixos/tests/nginx/etag.nix
+ nixos/tests/all-tests.nix              |  4 --
+ nixos/tests/nginx-compression.nix      | 80 ------------------------
+ nixos/tests/nginx-dynamic-modules.nix  | 32 ----------
+ nixos/tests/nginx-globalredirect.nix   | 27 --------
+ nixos/tests/nginx-grpc-error-pages.nix | 40 ------------
+ nixos/tests/nginx/compression.nix      | 86 ++++++++++++++++++++++++++
+ nixos/tests/nginx/default.nix          |  4 ++
+ nixos/tests/nginx/dynamic-modules.nix  | 39 ++++++++++++
+ nixos/tests/nginx/globalredirect.nix   | 32 ++++++++++
+ nixos/tests/nginx/grpc-error-pages.nix | 45 ++++++++++++++
+ pkgs/servers/http/nginx/generic.nix    |  7 ++-
+ 11 files changed, 210 insertions(+), 186 deletions(-)
+ delete mode 100644 nixos/tests/nginx-compression.nix
+ delete mode 100644 nixos/tests/nginx-dynamic-modules.nix
+ delete mode 100644 nixos/tests/nginx-globalredirect.nix
+ delete mode 100644 nixos/tests/nginx-grpc-error-pages.nix
+ create mode 100644 nixos/tests/nginx/compression.nix
+ create mode 100644 nixos/tests/nginx/dynamic-modules.nix
+ create mode 100644 nixos/tests/nginx/globalredirect.nix
+ create mode 100644 nixos/tests/nginx/grpc-error-pages.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index fb452b6c93a2..eda6aa80dfb3 100644
+index eda6aa80dfb3..1ae87bcc8ba0 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -1248,8 +1248,6 @@ in
+@@ -1246,10 +1246,6 @@ in
+   nghttpx = runTest ./nghttpx.nix;
+   nginx = import ./nginx { inherit lib runTest; };
    nginx-auth = runTest ./nginx-auth.nix;
-   nginx-compression = runTest ./nginx-compression.nix;
-   nginx-dynamic-modules = runTest ./nginx-dynamic-modules.nix;
--  nginx-etag = runTest ./nginx-etag.nix;
--  nginx-etag-compression = runTest ./nginx-etag-compression.nix;
-   nginx-globalredirect = runTest ./nginx-globalredirect.nix;
-   nginx-grpc-error-pages = runTest ./nginx-grpc-error-pages.nix;
+-  nginx-compression = runTest ./nginx-compression.nix;
+-  nginx-dynamic-modules = runTest ./nginx-dynamic-modules.nix;
+-  nginx-globalredirect = runTest ./nginx-globalredirect.nix;
+-  nginx-grpc-error-pages = runTest ./nginx-grpc-error-pages.nix;
    nginx-http3 = import ./nginx-http3.nix { inherit pkgs runTest; };
-diff --git a/nixos/tests/nginx-etag-compression.nix b/nixos/tests/nginx-etag-compression.nix
+   nginx-lua = runTest ./nginx-lua.nix;
+   nginx-mime = runTest ./nginx-mime.nix;
+diff --git a/nixos/tests/nginx-compression.nix b/nixos/tests/nginx-compression.nix
 deleted file mode 100644
-index a194c6fd26b4..000000000000
---- a/nixos/tests/nginx-etag-compression.nix
+index e5a412d2b4a5..000000000000
+--- a/nixos/tests/nginx-compression.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
--{ ... }:
--{
--  name = "nginx-etag-compression";
+@@ -1,80 +0,0 @@
+-{ lib, ... }:
+-let
+-  # defaultMimeTypes holds file extensions, selected by the property that nginx's mime.types maps
+-  # each one to a MIME type that gzip ought to cover. The test doesn't assert a specific
+-  # Content-Type but the actual file extension, so that if requesting test.rss, nginx already knows
+-  # this will have Content-Type: application/rss+xml and the test will check it is gzipped, without
+-  # hardcoding the content type.
+-  compressible = [
+-    "atom"
+-    "bmp"
+-    "css"
+-    "eot"
+-    "html"
+-    "ico"
+-    "js"
+-    "json"
+-    "rss"
+-    "svg"
+-    "txt"
+-    "wasm"
+-    "xhtml"
+-    "xml"
+-  ];
 -
--  nodes.machine =
--    { pkgs, lib, ... }:
+-  # Formats that are already compressed and must be served verbatim.
+-  incompressible = [
+-    "jpg"
+-    "png"
+-    "zip"
+-  ];
+-in
+-{
+-  name = "nginx-compression";
+-
+-  containers.machine =
+-    { pkgs, ... }:
 -    {
 -      services.nginx = {
 -        enable = true;
 -        recommendedGzipSettings = true;
--        virtualHosts.default = {
--          root = pkgs.runCommandLocal "testdir" { } ''
--            mkdir "$out"
--            cat > "$out/index.html" <<EOF
--            Hello, world!
--            Hello, world!
--            Hello, world!
--            Hello, world!
--            Hello, world!
--            Hello, world!
--            Hello, world!
--            Hello, world!
--            EOF
--            ${pkgs.gzip}/bin/gzip -k "$out/index.html"
--          '';
--        };
+-        virtualHosts.default.root = pkgs.runCommandLocal "nginx-compression-testdir" { } ''
+-          mkdir "$out"
+-          for ext in ${lib.concatStringsSep " " (compressible ++ incompressible)}; do
+-            # Well past gzip_min_length, and trivially compressible.
+-            printf 'the quick brown fox jumps over the lazy dog\n%.0s' {1..32} > "$out/test.$ext"
+-          done
+-        '';
+-      };
+-    };
+-
+-  testScript = ''
+-    machine.wait_for_unit("nginx")
+-    machine.wait_for_open_port(80)
+-
+-    def probe(ext):
+-        out = machine.succeed(
+-            "curl -sSf -o /dev/null -H 'Accept-Encoding: gzip' "
+-            "-w '%{content_type}|%header{content-encoding}' "
+-            f"http://127.0.0.1/test.{ext}"
+-        )
+-        content_type, _, encoding = out.partition("|")
+-        return content_type.strip(), encoding.strip()
+-
+-    with subtest("compressible types are gzipped"):
+-        for ext in ${builtins.toJSON compressible}:
+-            content_type, encoding = probe(ext)
+-            assert encoding == "gzip", (
+-                f".{ext} is served as {content_type} but came back uncompressed "
+-                f"(content-encoding: {encoding}); is that type in compressMimeTypes?"
+-            )
+-
+-    with subtest("already compressed types are served verbatim"):
+-        for ext in ${builtins.toJSON incompressible}:
+-            content_type, encoding = probe(ext)
+-            assert encoding == "", (
+-                f".{ext} is served as {content_type} and should not be recompressed, "
+-                f"but content-encoding was {encoding}"
+-            )
+-  '';
+-}
+diff --git a/nixos/tests/nginx-dynamic-modules.nix b/nixos/tests/nginx-dynamic-modules.nix
+deleted file mode 100644
+index 608e95e62f24..000000000000
+--- a/nixos/tests/nginx-dynamic-modules.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{
+-  name = "nginx-dynamic-modules";
+-
+-  nodes.machine =
+-    { pkgs, ... }:
+-    {
+-      services.nginx = {
+-        enable = true;
+-        additionalModules = [ (pkgs.nginxModules.echo // { dynamic = true; }) ];
+-        virtualHosts."localhost".locations."/".extraConfig = ''
+-          echo "dynamic-module-ok";
+-        '';
 -      };
 -    };
 -
 -  testScript =
 -    { nodes, ... }:
+-    let
+-      cfg = nodes.machine.services.nginx;
+-    in
 -    ''
 -      machine.wait_for_unit("nginx")
 -      machine.wait_for_open_port(80)
 -
--      etag_plain = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:' http://127.0.0.1/")
--      etag_gzip = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:gzip' http://127.0.0.1/")
+-      machine.succeed("ls ${cfg.package}/modules/*.so")
+-      machine.succeed("grep -F load_module ${cfg.package}/etc/nginx/dynamic-modules.conf")
 -
--      with subtest("different representations have different etags"):
--        assert etag_plain != etag_gzip, f"etags should differ: {etag_plain} == {etag_gzip}"
--
--      with subtest("etag for uncompressed response is reproducible"):
--        etag_plain_repeat = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:' http://127.0.0.1/")
--        assert etag_plain == etag_plain_repeat, f"etags should be the same: {etag_plain} != {etag_plain_repeat}"
--
--      with subtest("etag for compressed response is reproducible"):
--        etag_gzip_repeat = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:gzip' http://127.0.0.1/")
--        assert etag_gzip == etag_gzip_repeat, f"etags should be the same: {etag_gzip} != {etag_gzip_repeat}"
+-      # The echo directive only exists once nginx has dlopen'd the .so.
+-      response = machine.wait_until_succeeds("curl -fsS http://127.0.0.1/")
+-      assert "dynamic-module-ok" in response, response
 -    '';
 -}
-diff --git a/nixos/tests/nginx-etag.nix b/nixos/tests/nginx-etag.nix
+diff --git a/nixos/tests/nginx-globalredirect.nix b/nixos/tests/nginx-globalredirect.nix
 deleted file mode 100644
-index a6ced2eba537..000000000000
---- a/nixos/tests/nginx-etag.nix
+index ba1c0623593b..000000000000
+--- a/nixos/tests/nginx-globalredirect.nix
 +++ /dev/null
-@@ -1,111 +0,0 @@
+@@ -1,27 +0,0 @@
 -{ ... }:
 -{
--  name = "nginx-etag";
+-  name = "nginx-globalredirect";
 -
 -  nodes = {
--    server =
+-    webserver =
 -      { pkgs, lib, ... }:
 -      {
--        networking.firewall.enable = false;
--        services.nginx.enable = true;
--        services.nginx.virtualHosts.server = {
--          root = pkgs.runCommandLocal "testdir" { } ''
--            mkdir "$out"
--            cat > "$out/test.js" <<EOF
--            document.getElementById('foobar').setAttribute('foo', 'bar');
--            EOF
--            cat > "$out/index.html" <<EOF
--            <!DOCTYPE html>
--            <div id="foobar">test</div>
--            <script src="test.js"></script>
--            EOF
--          '';
--        };
--
--        specialisation.pass-checks.configuration = {
--          services.nginx.virtualHosts.server = {
--            root = lib.mkForce (
--              pkgs.runCommandLocal "testdir2" { } ''
--                mkdir "$out"
--                cat > "$out/test.js" <<EOF
--                document.getElementById('foobar').setAttribute('foo', 'yay');
--                EOF
--                cat > "$out/index.html" <<EOF
--                <!DOCTYPE html>
--                <div id="foobar">test</div>
--                <script src="test.js"></script>
--                EOF
--              ''
--            );
+-        services.nginx = {
+-          enable = true;
+-          virtualHosts.localhost = {
+-            globalRedirect = "other.example.com";
+-            # Add an exception
+-            locations."/noredirect".return = "200 'foo'";
 -          };
 -        };
 -      };
+-  };
 -
--    client =
--      { pkgs, lib, ... }:
+-  testScript = ''
+-    webserver.wait_for_unit("nginx")
+-    webserver.wait_for_open_port(80)
+-
+-    webserver.succeed("curl --fail -si http://localhost/alf | grep '^Location:.*/alf'")
+-    webserver.fail("curl --fail -si http://localhost/noredirect | grep '^Location:'")
+-  '';
+-}
+diff --git a/nixos/tests/nginx-grpc-error-pages.nix b/nixos/tests/nginx-grpc-error-pages.nix
+deleted file mode 100644
+index 284ef345100e..000000000000
+--- a/nixos/tests/nginx-grpc-error-pages.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ ... }:
+-{
+-  name = "nginx-grpc-error-pages";
+-
+-  containers = {
+-    webserver =
+-      { pkgs, ... }:
 -      {
--        environment.systemPackages =
--          let
--            testRunner =
--              pkgs.writers.writePython3Bin "test-runner"
--                {
--                  libraries = [ pkgs.python3Packages.selenium ];
--                }
--                ''
--                  import os
--                  import shutil
--                  import time
+-        services.nginx = {
+-          enable = true;
 -
--                  from selenium.webdriver import Firefox
--                  from selenium.webdriver.firefox.options import Options
--                  from selenium.webdriver.firefox.service import Service
--
--                  service = Service(shutil.which("geckodriver"))
--
--                  options = Options()
--                  options.add_argument('--headless')
--                  driver = Firefox(options=options, service=service)
--
--                  driver.implicitly_wait(20)
--                  driver.get('http://server/')
--                  driver.find_element('xpath', '//div[@foo="bar"]')
--                  open('/tmp/passed_stage1', 'w')
--
--                  while not os.path.exists('/tmp/proceed'):
--                      time.sleep(0.5)
--
--                  driver.get('http://server/')
--                  driver.find_element('xpath', '//div[@foo="yay"]')
--                  open('/tmp/passed', 'w')
+-          virtualHosts.test = {
+-            locations = {
+-              "=/".return = "200 blub";
+-              "/grpc.reflection.v1.ServerReflection" = {
+-                useGrpcErrorPages = true;
+-                extraConfig = ''
+-                  grpc_pass unix:/run/some-service.sock;
+-                  # Let's pretend there was a more sophisticated check here
+-                  return 401;
 -                '';
--          in
--          [
--            pkgs.firefox-unwrapped
--            pkgs.geckodriver
--            testRunner
--          ];
+-              };
+-            };
+-          };
+-        };
 -      };
 -  };
 -
--  testScript =
--    { nodes, ... }:
--    let
--      inherit (nodes.server.system.build) toplevel;
--      newSystem = "${toplevel}/specialisation/pass-checks";
--    in
--    ''
--      start_all()
+-  testScript = ''
+-    webserver.wait_for_unit("nginx")
+-    webserver.wait_for_open_port(80)
 -
--      server.wait_for_unit("nginx.service")
--      client.wait_for_unit("multi-user.target")
--      client.execute("test-runner >&2 &")
--      client.wait_for_file("/tmp/passed_stage1")
+-    # regular HTTP requests should behave normally
+-    webserver.succeed("curl --fail http://localhost")
+-    t.assertEqual(webserver.succeed("curl -s -o /dev/null -w '%{http_code}' http://localhost/404").strip(), "404")
 -
--      server.succeed(
--          "${newSystem}/bin/switch-to-configuration test >&2"
--      )
--      client.succeed("touch /tmp/proceed")
--
--      client.wait_for_file("/tmp/passed")
--    '';
+-    # a gRPC 401 becomes HTTP code 2xx, with grpc-message and grpc-status headers set.
+-    t.assertEqual(webserver.succeed("curl -s -o /dev/null --fail -w '%header{grpc-status}_%header{grpc-message}' http://localhost/grpc.reflection.v1.ServerReflection").strip(), "16_unauthenticated")
+-  '';
 -}
-diff --git a/nixos/tests/nginx/default.nix b/nixos/tests/nginx/default.nix
-index 926ce3448576..afa3bd1d0e3b 100644
---- a/nixos/tests/nginx/default.nix
-+++ b/nixos/tests/nginx/default.nix
-@@ -15,6 +15,8 @@ recurseIntoAttrs (
-     in
-     mapAttrs (const callTest) {
-       basic = ./basic.nix;
-+      etag = ./etag.nix;
-+      etag-compression = ./etag-compression.nix;
-     }
-   ) packages
- )
-diff --git a/nixos/tests/nginx/etag-compression.nix b/nixos/tests/nginx/etag-compression.nix
+diff --git a/nixos/tests/nginx/compression.nix b/nixos/tests/nginx/compression.nix
 new file mode 100644
-index 000000000000..218c754eecfd
+index 000000000000..95499b2d5047
 --- /dev/null
-+++ b/nixos/tests/nginx/etag-compression.nix
-@@ -0,0 +1,55 @@
++++ b/nixos/tests/nginx/compression.nix
+@@ -0,0 +1,86 @@
 +{
-+  mkPackage ? builtins.getAttr "nginx",
 +  name ? "default",
++  mkPackage ? builtins.getAttr "nginx",
 +  ...
 +}:
-+{
-+  name = "nginx-etag-compression-${name}";
 +
-+  nodes.machine =
++let
++  # defaultMimeTypes holds file extensions, selected by the property that nginx's mime.types maps
++  # each one to a MIME type that gzip ought to cover. The test doesn't assert a specific
++  # Content-Type but the actual file extension, so that if requesting test.rss, nginx already knows
++  # this will have Content-Type: application/rss+xml and the test will check it is gzipped, without
++  # hardcoding the content type.
++  compressible = [
++    "atom"
++    "bmp"
++    "css"
++    "eot"
++    "html"
++    "ico"
++    "js"
++    "json"
++    "rss"
++    "svg"
++    "txt"
++    "wasm"
++    "xhtml"
++    "xml"
++  ];
++
++  # Formats that are already compressed and must be served verbatim.
++  incompressible = [
++    "jpg"
++    "png"
++    "zip"
++  ];
++in
++{
++  name = "nginx-compression-${name}";
++
++  containers.machine =
 +    { pkgs, lib, ... }:
 +    {
 +      services.nginx = {
 +        enable = true;
 +        package = mkPackage pkgs;
 +        recommendedGzipSettings = true;
-+        virtualHosts.default = {
-+          root = pkgs.runCommandLocal "testdir" { } ''
-+            mkdir "$out"
-+            cat > "$out/index.html" <<EOF
-+            Hello, world!
-+            Hello, world!
-+            Hello, world!
-+            Hello, world!
-+            Hello, world!
-+            Hello, world!
-+            Hello, world!
-+            Hello, world!
-+            EOF
-+            ${pkgs.gzip}/bin/gzip -k "$out/index.html"
-+          '';
-+        };
++        virtualHosts.default.root = pkgs.runCommandLocal "nginx-compression-testdir" { } ''
++          mkdir "$out"
++          for ext in ${lib.concatStringsSep " " (compressible ++ incompressible)}; do
++            # Well past gzip_min_length, and trivially compressible.
++            printf 'the quick brown fox jumps over the lazy dog\n%.0s' {1..32} > "$out/test.$ext"
++          done
++        '';
++      };
++    };
++
++  testScript = ''
++    machine.wait_for_unit("nginx")
++    machine.wait_for_open_port(80)
++
++    def probe(ext):
++        out = machine.succeed(
++            "curl -sSf -o /dev/null -H 'Accept-Encoding: gzip' "
++            "-w '%{content_type}|%header{content-encoding}' "
++            f"http://127.0.0.1/test.{ext}"
++        )
++        content_type, _, encoding = out.partition("|")
++        return content_type.strip(), encoding.strip()
++
++    with subtest("compressible types are gzipped"):
++        for ext in ${builtins.toJSON compressible}:
++            content_type, encoding = probe(ext)
++            assert encoding == "gzip", (
++                f".{ext} is served as {content_type} but came back uncompressed "
++                f"(content-encoding: {encoding}); is that type in compressMimeTypes?"
++            )
++
++    with subtest("already compressed types are served verbatim"):
++        for ext in ${builtins.toJSON incompressible}:
++            content_type, encoding = probe(ext)
++            assert encoding == "", (
++                f".{ext} is served as {content_type} and should not be recompressed, "
++                f"but content-encoding was {encoding}"
++            )
++  '';
++}
+diff --git a/nixos/tests/nginx/default.nix b/nixos/tests/nginx/default.nix
+index afa3bd1d0e3b..20e78980438d 100644
+--- a/nixos/tests/nginx/default.nix
++++ b/nixos/tests/nginx/default.nix
+@@ -15,8 +15,12 @@ recurseIntoAttrs (
+     in
+     mapAttrs (const callTest) {
+       basic = ./basic.nix;
++      compression = ./compression.nix;
+       etag = ./etag.nix;
+       etag-compression = ./etag-compression.nix;
++      globalredirect = ./globalredirect.nix;
++      dynamic-modules = ./dynamic-modules.nix;
++      grpc-error-pages = ./grpc-error-pages.nix;
+     }
+   ) packages
+ )
+diff --git a/nixos/tests/nginx/dynamic-modules.nix b/nixos/tests/nginx/dynamic-modules.nix
+new file mode 100644
+index 000000000000..08bf7a79fdc4
+--- /dev/null
++++ b/nixos/tests/nginx/dynamic-modules.nix
+@@ -0,0 +1,39 @@
++{
++  name ? "default",
++  mkPackage ? builtins.getAttr "nginx",
++  ...
++}:
++
++{
++  name = "nginx-dynamic-modules-${name}";
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.nginx = {
++        enable = true;
++        package = mkPackage pkgs;
++        additionalModules = [ (pkgs.nginxModules.echo // { dynamic = true; }) ];
++        virtualHosts."localhost".locations."/".extraConfig = ''
++          echo "dynamic-module-ok";
++        '';
 +      };
 +    };
 +
 +  testScript =
 +    { nodes, ... }:
++    let
++      cfg = nodes.machine.services.nginx;
++    in
 +    ''
 +      machine.wait_for_unit("nginx")
 +      machine.wait_for_open_port(80)
 +
-+      etag_plain = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:' http://127.0.0.1/")
-+      etag_gzip = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:gzip' http://127.0.0.1/")
++      machine.succeed("ls ${cfg.package}/modules/*.so")
++      machine.succeed("grep -F load_module ${cfg.package}/etc/nginx/dynamic-modules.conf")
 +
-+      with subtest("different representations have different etags"):
-+        assert etag_plain != etag_gzip, f"etags should differ: {etag_plain} == {etag_gzip}"
-+
-+      with subtest("etag for uncompressed response is reproducible"):
-+        etag_plain_repeat = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:' http://127.0.0.1/")
-+        assert etag_plain == etag_plain_repeat, f"etags should be the same: {etag_plain} != {etag_plain_repeat}"
-+
-+      with subtest("etag for compressed response is reproducible"):
-+        etag_gzip_repeat = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:gzip' http://127.0.0.1/")
-+        assert etag_gzip == etag_gzip_repeat, f"etags should be the same: {etag_gzip} != {etag_gzip_repeat}"
++      # The echo directive only exists once nginx has dlopen'd the .so.
++      response = machine.wait_until_succeeds("curl -fsS http://127.0.0.1/")
++      assert "dynamic-module-ok" in response, response
 +    '';
 +}
-diff --git a/nixos/tests/nginx/etag.nix b/nixos/tests/nginx/etag.nix
+diff --git a/nixos/tests/nginx/globalredirect.nix b/nixos/tests/nginx/globalredirect.nix
 new file mode 100644
-index 000000000000..1748acb75845
+index 000000000000..9798becb1a80
 --- /dev/null
-+++ b/nixos/tests/nginx/etag.nix
-@@ -0,0 +1,116 @@
++++ b/nixos/tests/nginx/globalredirect.nix
+@@ -0,0 +1,32 @@
 +{
 +  mkPackage ? builtins.getAttr "nginx",
 +  name ? "default",
 +  ...
 +}:
 +{
-+  name = "nginx-etag-${name}";
++  name = "nginx-globalredirect-${name}";
 +
 +  nodes = {
-+    server =
++    webserver =
 +      { pkgs, lib, ... }:
 +      {
-+        networking.firewall.enable = false;
-+        services.nginx.enable = true;
-+        services.nginx.package = mkPackage pkgs;
-+        services.nginx.virtualHosts.server = {
-+          root = pkgs.runCommandLocal "testdir" { } ''
-+            mkdir "$out"
-+            cat > "$out/test.js" <<EOF
-+            document.getElementById('foobar').setAttribute('foo', 'bar');
-+            EOF
-+            cat > "$out/index.html" <<EOF
-+            <!DOCTYPE html>
-+            <div id="foobar">test</div>
-+            <script src="test.js"></script>
-+            EOF
-+          '';
-+        };
-+
-+        specialisation.pass-checks.configuration = {
-+          services.nginx.virtualHosts.server = {
-+            root = lib.mkForce (
-+              pkgs.runCommandLocal "testdir2" { } ''
-+                mkdir "$out"
-+                cat > "$out/test.js" <<EOF
-+                document.getElementById('foobar').setAttribute('foo', 'yay');
-+                EOF
-+                cat > "$out/index.html" <<EOF
-+                <!DOCTYPE html>
-+                <div id="foobar">test</div>
-+                <script src="test.js"></script>
-+                EOF
-+              ''
-+            );
++        services.nginx = {
++          enable = true;
++          package = mkPackage pkgs;
++          virtualHosts.localhost = {
++            globalRedirect = "other.example.com";
++            # Add an exception
++            locations."/noredirect".return = "200 'foo'";
 +          };
 +        };
 +      };
++  };
 +
-+    client =
-+      { pkgs, lib, ... }:
++  testScript = ''
++    webserver.wait_for_unit("nginx")
++    webserver.wait_for_open_port(80)
++
++    webserver.succeed("curl --fail -si http://localhost/alf | grep '^Location:.*/alf'")
++    webserver.fail("curl --fail -si http://localhost/noredirect | grep '^Location:'")
++  '';
++}
+diff --git a/nixos/tests/nginx/grpc-error-pages.nix b/nixos/tests/nginx/grpc-error-pages.nix
+new file mode 100644
+index 000000000000..559b6471e360
+--- /dev/null
++++ b/nixos/tests/nginx/grpc-error-pages.nix
+@@ -0,0 +1,45 @@
++{
++  name ? "default",
++  mkPackage ? builtins.getAttr "default",
++  ...
++}:
++{
++  name = "nginx-grpc-error-pages-${name}";
++
++  containers = {
++    webserver =
++      { pkgs, ... }:
 +      {
-+        environment.systemPackages =
-+          let
-+            testRunner =
-+              pkgs.writers.writePython3Bin "test-runner"
-+                {
-+                  libraries = [ pkgs.python3Packages.selenium ];
-+                }
-+                ''
-+                  import os
-+                  import shutil
-+                  import time
++        services.nginx = {
++          enable = true;
++          package = mkPackage pkgs;
 +
-+                  from selenium.webdriver import Firefox
-+                  from selenium.webdriver.firefox.options import Options
-+                  from selenium.webdriver.firefox.service import Service
-+
-+                  service = Service(shutil.which("geckodriver"))
-+
-+                  options = Options()
-+                  options.add_argument('--headless')
-+                  driver = Firefox(options=options, service=service)
-+
-+                  driver.implicitly_wait(20)
-+                  driver.get('http://server/')
-+                  driver.find_element('xpath', '//div[@foo="bar"]')
-+                  open('/tmp/passed_stage1', 'w')
-+
-+                  while not os.path.exists('/tmp/proceed'):
-+                      time.sleep(0.5)
-+
-+                  driver.get('http://server/')
-+                  driver.find_element('xpath', '//div[@foo="yay"]')
-+                  open('/tmp/passed', 'w')
++          virtualHosts.test = {
++            locations = {
++              "=/".return = "200 blub";
++              "/grpc.reflection.v1.ServerReflection" = {
++                useGrpcErrorPages = true;
++                extraConfig = ''
++                  grpc_pass unix:/run/some-service.sock;
++                  # Let's pretend there was a more sophisticated check here
++                  return 401;
 +                '';
-+          in
-+          [
-+            pkgs.firefox-unwrapped
-+            pkgs.geckodriver
-+            testRunner
-+          ];
++              };
++            };
++          };
++        };
 +      };
 +  };
 +
-+  testScript =
-+    { nodes, ... }:
-+    let
-+      inherit (nodes.server.system.build) toplevel;
-+      newSystem = "${toplevel}/specialisation/pass-checks";
-+    in
-+    ''
-+      start_all()
++  testScript = ''
++    webserver.wait_for_unit("nginx")
++    webserver.wait_for_open_port(80)
 +
-+      server.wait_for_unit("nginx.service")
-+      client.wait_for_unit("multi-user.target")
-+      client.execute("test-runner >&2 &")
-+      client.wait_for_file("/tmp/passed_stage1")
++    # regular HTTP requests should behave normally
++    webserver.succeed("curl --fail http://localhost")
++    t.assertEqual(webserver.succeed("curl -s -o /dev/null -w '%{http_code}' http://localhost/404").strip(), "404")
 +
-+      server.succeed(
-+          "${newSystem}/bin/switch-to-configuration test >&2"
-+      )
-+      client.succeed("touch /tmp/proceed")
-+
-+      client.wait_for_file("/tmp/passed")
-+    '';
++    # a gRPC 401 becomes HTTP code 2xx, with grpc-message and grpc-status headers set.
++    t.assertEqual(webserver.succeed("curl -s -o /dev/null --fail -w '%header{grpc-status}_%header{grpc-message}' http://localhost/grpc.reflection.v1.ServerReflection").strip(), "16_unauthenticated")
++  '';
 +}
 diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 29e0e8e0e0d7..7bc66f232e97 100644
+index 7bc66f232e97..677b58267dc0 100644
 --- a/pkgs/servers/http/nginx/generic.nix
 +++ b/pkgs/servers/http/nginx/generic.nix
-@@ -319,11 +319,11 @@ mkDerivation {
-       passthru.tests or {
+@@ -320,12 +320,13 @@ mkDerivation {
          inherit (nixosTests.nginx.${flavor})
            basic
-+          etag
+           etag
++          etag-compression
++          dynamic-modules
++          globalredirect
++          grpc-error-pages
            ;
          inherit (nixosTests)
            nginx-auth
-           nginx-dynamic-modules
--          nginx-etag
-           nginx-etag-compression
-           nginx-globalredirect
+-          nginx-dynamic-modules
+-          nginx-etag-compression
+-          nginx-globalredirect
            nginx-http3
+           nginx-lua
+           nginx-proxyprotocol
