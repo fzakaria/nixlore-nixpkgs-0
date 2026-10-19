@@ -1,38 +1,24 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefoxpwa-unwrapped: 2.20.0 -> 2.20.1
-Date: Mon, 19 Oct 2026 07:23:29 +0000
-Message-ID: <575865.patch.c0f06f007056@nixpkgs.nixlore.dev>
-In-Reply-To: <575865@nixpkgs.nixlore.dev>
-References: <575865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bruno-cli: remove canvas buildtime dependencies
+Date: Mon, 19 Oct 2026 07:23:53 +0000
+Message-ID: <575866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575865/commits/c0f06f007056bb0fb5f309bdece8e6ccd25a0f6c
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575866
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #572790.
 
-diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-index b1fddffe7f16..434f53096e1d 100644
---- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-+++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-@@ -17,13 +17,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "firefoxpwa-unwrapped";
--  version = "2.20.0";
-+  version = "2.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "filips123";
-     repo = "PWAsForFirefox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4Gbwfx/Gv21dvCEeS6HE1zHflD7xABRX3rAJdHWIsHU=";
-+    hash = "sha256-kOtdGRW2DN0qQLrtvbsywBdGlM/1cboQGu2NM7cO8E8=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/native";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575866
+base-commit: e16b7a8dc0d467861b053a85f437d7dede44963c
