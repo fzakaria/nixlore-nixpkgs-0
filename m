@@ -1,57 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "boogiewoogit" <boogiewoogit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kicad-testing-small: 10.0-2026-10-07 -> 10.0-2026-11-01
-Date: Mon, 19 Oct 2026 15:34:57 +0000
-Message-ID: <576029.patch.2673d8bc0b13@nixpkgs.nixlore.dev>
-In-Reply-To: <576029@nixpkgs.nixlore.dev>
-References: <576029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/vouch-proxy: init
+Date: Mon, 19 Oct 2026 15:36:12 +0000
+Message-ID: <576030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576029/commits/2673d8bc0b13440aeead32cc2967652103596aa6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576030
+X-GitHub-Login: boogiewoogit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kicad/versions.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+Another attempt at a module for https://github.com/vouch/vouch-proxy. Should address https://github.com/NixOS/nixpkgs/pull/299381#issuecomment-2030991986.
 
-diff --git a/pkgs/by-name/ki/kicad/versions.nix b/pkgs/by-name/ki/kicad/versions.nix
-index b8929b689972..096b80e75d59 100644
---- a/pkgs/by-name/ki/kicad/versions.nix
-+++ b/pkgs/by-name/ki/kicad/versions.nix
-@@ -25,23 +25,23 @@
-   };
-   "kicad-testing" = {
-     kicadVersion = {
--      version = "10.0-2026-10-07";
-+      version = "10.0-2026-11-01";
-       src = {
--        rev = "e863081677e459686ccf8759c87755cadde34aae";
--        sha256 = "1ncijhdls5w257qr18fphlzwl6as0fdxc1h3pa75b443am9crv20";
-+        rev = "c853991b7815bfe3fb78e4b5cf5686be0b318a5d";
-+        sha256 = "0rxdch9ry4jphkf4v66cj52ci1bx7dr8xmdnjv20xfliwzvinf9f";
-       };
-     };
-     libVersion = {
--      version = "10.0-2026-10-07";
-+      version = "10.0-2026-11-01";
-       libSources = {
--        symbols.rev = "1b2b42d49bc41559e43f590b084e7fe8f1e7f5fc";
--        symbols.sha256 = "056m402jkzz3pl5h2k48ywcqcrivvnhwrpc1rrxblcsmk1psfsxb";
--        templates.rev = "4648afc6db95e2d4f1fef21274ccf82235cedf1f";
-+        symbols.rev = "402e704beb3ed5d6d15f689d31a3273fdce7240f";
-+        symbols.sha256 = "043jj2wadj5w9f0w9rh3fr2c36cf5alb4qyd16x8gr9h87v7grg1";
-+        templates.rev = "8adfc177a031f82bd3a6ad20aa08c68f7ab0a06b";
-         templates.sha256 = "0zs29zn8qjgxv0w1vyr8yxmj02m8752zagn4vcraqgik46dwg2id";
--        footprints.rev = "25a0b01dd7d0f130582e535f368f64a90ecd3f1a";
--        footprints.sha256 = "06qc8nkgfd5301bzqqiqwg44g6pgjn0i9gp8j4585ay1vfd19ab4";
--        packages3d.rev = "dd37eac8d2f52389c61120439c04a6617f11aff5";
--        packages3d.sha256 = "1q9jdrqcbxypy5zw50ganhkri71pq796ghxx3b10pin0300d1lwl";
-+        footprints.rev = "99694033651ae651ef44771b0755ebb4c81d63b9";
-+        footprints.sha256 = "16fjhdnzwigabr8kh0cm1kgxqy8hcmzdkmaayzb18y1fcax7fda1";
-+        packages3d.rev = "52b42dcd8b733a0ac3f1630343058f235e93a3bb";
-+        packages3d.sha256 = "10ipxri2qxjhsd1rhy8q9mra8ws5545bb7prniw8wyinxg2s8v7f";
-       };
-     };
-   };
+The module is intended to run one instance of vouch-proxy per domain/app to be protected (that is, per entry in `services.vouch-proxy.clients`), as oauth2 clients should not be shared between applications. By default, it configures every nginx virtualHost matched by a `services.vouch-proxy.clients.<name>.domain` to use vouch-proxy.
+
+Minimal working example below, where everything runs on the same host.
+`services.nginx.virtualHosts.myAppDomain1` and `services.nginx.virtualHosts.myAppDomain2` are assumed to be already defined (as they would be without vouch-proxy), and the clients `myoauthclient1` and `myoauthclient2` should be configured for vouch-proxy in the oauth2 provider.
+This example uses kanidm, which the module takes care of (for every client) on vouch-proxy's side if `kanidmUrl` is set.
+For other oauth2 providers, the correct `auth_url`, `token_url` and `user_info_url` need to be set either globally, under `services.vouch-proxy.settings.oauth`,  or, if required (as it is with kanidm for `user_info_url`), per client under `services.vouch-proxy.clients.<name>.settings.oauth`.
+```
+  services.vouch-proxy = {
+    enable = true;
+    kanidmUrl = config.services.kanidm.server.settings.domain;
+  };
+
+  services.vouch-proxy.clients = {
+    myoauthclient1 = {
+      port = 12345;
+      domain = "myAppDomain1";
+      environmentFile = "./myApp1.env"; # this file should contain `VOUCH_JWT_SECRET` and `OAUTH_CLIENT_SECRET`
+    };
+    myoauthclient2 = {
+      port = 23456;
+      domain = "myAppDomain2";
+      environmentFile = "./myApp2.env";
+    };
+  };
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576030
+base-commit: c4f353ac4a4179840c3f196a33b02053958a3f1d
