@@ -1,17 +1,17 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "Voxi0" <Voxi0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.116.0 -> 0.116.1
-Date: Mon, 19 Oct 2026 10:29:50 +0000
-Message-ID: <575944.r5570233801@nixpkgs.nixlore.dev>
-In-Reply-To: <575944@nixpkgs.nixlore.dev>
-References: <575944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-bongocat: 2.0.2 -> 2.1.0
+Date: Mon, 19 Oct 2026 10:30:58 +0000
+Message-ID: <575848.r5570249872@nixpkgs.nixlore.dev>
+In-Reply-To: <575848@nixpkgs.nixlore.dev>
+References: <575848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575944#pullrequestreview-5570233801
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575848#pullrequestreview-5570249872
+X-GitHub-Login: Voxi0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Yethal <Yethal@users.noreply.github.com>
+Reviewed-by: Voxi0 <Voxi0@users.noreply.github.com>
