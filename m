@@ -1,19 +1,19 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxyromon: init at 0.24.0
-Date: Sat, 17 Oct 2026 20:57:51 +0000
-Message-ID: <549918.r5560058878@nixpkgs.nixlore.dev>
-In-Reply-To: <549918@nixpkgs.nixlore.dev>
-References: <549918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libreqos: init at 2.2
+Date: Mon, 19 Oct 2026 13:55:29 +0000
+Message-ID: <549846.r5572607729@nixpkgs.nixlore.dev>
+In-Reply-To: <549846@nixpkgs.nixlore.dev>
+References: <549846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549918#pullrequestreview-5560058878
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#pullrequestreview-5572607729
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-It runs. Had to make a directory to run the benchmark. Don't really have any ROMs to run it with though.
+@stepbrobd , thank you very much for your work. Looks good to me.
 
-Reviewed-by: RoGreat <RoGreat@users.noreply.github.com>
+Reviewed-by: imincik <imincik@users.noreply.github.com>
