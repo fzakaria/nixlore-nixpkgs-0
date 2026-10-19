@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "svistoi" <svistoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-izone: 1.3.10 -> 1.3.11
-Date: Mon, 19 Oct 2026 01:44:27 +0000
-Message-ID: <575817.patch.64eaa1fe6264@nixpkgs.nixlore.dev>
-In-Reply-To: <575817@nixpkgs.nixlore.dev>
-References: <575817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.framework-laptop-kmod: install module through modules_install
+Date: Mon, 19 Oct 2026 01:57:17 +0000
+Message-ID: <575818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575817/commits/64eaa1fe62643f1a2317ebf7f25cc8ed0416c1a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575818
+X-GitHub-Login: svistoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-izone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Related to issue report #575192
 
-diff --git a/pkgs/development/python-modules/python-izone/default.nix b/pkgs/development/python-modules/python-izone/default.nix
-index 02b1ea48a590..61e364d95f08 100644
---- a/pkgs/development/python-modules/python-izone/default.nix
-+++ b/pkgs/development/python-modules/python-izone/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-izone";
--  version = "1.3.10";
-+  version = "1.3.11";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "Swamp-Ig";
-     repo = "pizone";
-     tag = "v${version}";
--    hash = "sha256-X5yH3mzevCq4hO1IikfcvXmk9rTfL3jiMaf7mACZ+k0=";
-+    hash = "sha256-I6lenTAcGWwE6CJ7vCfEL5VdIa1VMwIYOSoe5K9vtAg=";
-   };
- 
-   build-system = [
+I am using nixos-hardware `framework/13-inch/common/default.nix` profile, which fails with against fa60a5b07193de65811d4f041b5c7c8ea9593afc which introduced recently via https://github.com/NixOS/nixpkgs/pull/571181 module signatures
+```
+        > kernel version is 7.2.11
+        > cat: extra/framework_laptop.ko.cer: No such file or directory
+```
+
+## Things done
+
+Remove copying the kernel module and lets Kbuild install (and thus sign) it, so the .ko.cer that the module aggregator expects actually exists.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575818
+base-commit: 9b516cadfe0b88302bcc588a3e12c9f320e65ab6
