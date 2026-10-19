@@ -1,38 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] boxfort: 0.1.5 -> 0.1.8
-Date: Mon, 19 Oct 2026 12:36:22 +0000
-Message-ID: <575983.patch.159b3ea7e458@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] boxfort: set __structuredAttrs, strictDeps
+Date: Mon, 19 Oct 2026 12:36:23 +0000
+Message-ID: <575983.patch.1f82aacb3a31@nixpkgs.nixlore.dev>
 In-Reply-To: <575983@nixpkgs.nixlore.dev>
 References: <575983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575983/commits/159b3ea7e45875cd1b44c6c1e4d4e3a65a17877c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575983/commits/1f82aacb3a31127549287c89a571227377cdc053
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/boxfort/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bo/boxfort/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/bo/boxfort/package.nix b/pkgs/by-name/bo/boxfort/package.nix
-index 7e6a73695eb7..dafadc590811 100644
+index dafadc590811..530ab67e736b 100644
 --- a/pkgs/by-name/bo/boxfort/package.nix
 +++ b/pkgs/by-name/bo/boxfort/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
+@@ -13,6 +13,9 @@ stdenv.mkDerivation (finalAttrs: {
    pname = "boxfort";
--  version = "0.1.5";
-+  version = "0.1.8";
+   version = "0.1.8";
  
++  __structuredAttrs = true;
++  __strictDeps = true;
++
    src = fetchFromGitHub {
      owner = "Snaipe";
      repo = "BoxFort";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-fgX2Ilb01qa9myuz6yiC67WKeai2m/csncS6u5and3o=";
-+    hash = "sha256-A79IDBDo/pX03aEaXZbmNW+0k/TTtpT1e6HZsLz8I+E=";
-   };
- 
-   nativeBuildInputs = [
