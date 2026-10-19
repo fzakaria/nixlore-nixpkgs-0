@@ -1,15 +1,24 @@
-From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waypaper-engine: 3.1.1 -> 3.3.0
-Date: Mon, 19 Oct 2026 02:14:49 +0000
-Message-ID: <575821.c6258215445@nixpkgs.nixlore.dev>
-In-Reply-To: <575821@nixpkgs.nixlore.dev>
-References: <575821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vivaldi: stop exporting glibc through LD_LIBRARY_PATH
+Date: Mon, 19 Oct 2026 02:17:16 +0000
+Message-ID: <575824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575821#issuecomment-6258215445
-X-GitHub-Login: ZainKergaye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575824
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just bumped the version, didn't touch the patches or anything else. Lmk what you think. Thanks!
+Bot-based backport to `release-26.05`, triggered by a label in #575437.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575824
+base-commit: e16b7a8dc0d467861b053a85f437d7dede44963c
