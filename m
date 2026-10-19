@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valeronoi: 0.2.2 -> 0.4.2
-Date: Sun, 18 Oct 2026 20:38:21 +0000
-Message-ID: <553567.merged.1792355901@nixpkgs.nixlore.dev>
-In-Reply-To: <553567@nixpkgs.nixlore.dev>
-References: <553567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qcengine: 0.51.0 -> 0.52.0
+Date: Mon, 19 Oct 2026 15:11:55 +0000
+Message-ID: <553611.merged.1792422715@nixpkgs.nixlore.dev>
+In-Reply-To: <553611@nixpkgs.nixlore.dev>
+References: <553611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553567
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553611
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4a56c84f022f3cb293dac1aead478200491af14.
+Merged into master as 24942c1874a115cd76e3b85fbc7f7952b84e77ee.
