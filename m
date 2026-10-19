@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-scala: 0.26.2 -> 0.26.3
-Date: Mon, 19 Oct 2026 20:17:29 +0000
-Message-ID: <575395.merged.1792441049@nixpkgs.nixlore.dev>
-In-Reply-To: <575395@nixpkgs.nixlore.dev>
-References: <575395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sif: 0-unstable-2026-10-05 -> 0-unstable-2026-10-09
+Date: Mon, 19 Oct 2026 20:18:11 +0000
+Message-ID: <575356.r5577227391@nixpkgs.nixlore.dev>
+In-Reply-To: <575356@nixpkgs.nixlore.dev>
+References: <575356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575356#pullrequestreview-5577227391
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e99cbafd75df07352a6f76cdf85ba760ac94bdff.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
