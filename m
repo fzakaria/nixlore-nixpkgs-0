@@ -1,34 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vboot-utils upgrade and fix cross compilation
-Date: Mon, 19 Oct 2026 23:07:06 +0000
-Message-ID: <576156.c6279318330@nixpkgs.nixlore.dev>
-In-Reply-To: <576156@nixpkgs.nixlore.dev>
-References: <576156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytt: 0.55.3 -> 0.55.4
+Date: Mon, 19 Oct 2026 23:08:05 +0000
+Message-ID: <576064.merged.1792451285@nixpkgs.nixlore.dev>
+In-Reply-To: <576064@nixpkgs.nixlore.dev>
+References: <576064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576156#issuecomment-6279318330
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576064
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576156`
-Commit: `2c7117130e37b89a93bafea518ef6a9129978a60`
-
----
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- ubootPythonTools.binman
-
-  ✅ 2 packages built:
-
-- depthcharge-tools
-- vboot-utils
-
-ubootPythonTools.binman fails on master as well
+Merged into master as 1f823ea16ba3d7ae50306bb9f1cf554cc2ca4b6c.
