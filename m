@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] audiobookshelf: clean up and modernization
-Date: Mon, 19 Oct 2026 12:11:44 +0000
-Message-ID: <575784.c6266901020@nixpkgs.nixlore.dev>
-In-Reply-To: <575784@nixpkgs.nixlore.dev>
-References: <575784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.blackfire: add PHP 8.6 support
+Date: Mon, 19 Oct 2026 12:12:17 +0000
+Message-ID: <575870.merged.1792411937@nixpkgs.nixlore.dev>
+In-Reply-To: <575870@nixpkgs.nixlore.dev>
+References: <575870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575784#issuecomment-6266901020
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575870
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@connor-grady thanks! I’ll try this PR out today.
+Merged into master as 3c5a57c1bf072964ff43b014da77345e6e864885.
