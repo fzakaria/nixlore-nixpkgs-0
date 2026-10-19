@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ruby_3_3: end of life
-Date: Mon, 19 Oct 2026 10:47:41 +0000
-Message-ID: <575271.c6265443479@nixpkgs.nixlore.dev>
-In-Reply-To: <575271@nixpkgs.nixlore.dev>
-References: <575271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vencord: 1.15.10 -> 1.15.11
+Date: Mon, 19 Oct 2026 10:47:52 +0000
+Message-ID: <575403.c6265446494@nixpkgs.nixlore.dev>
+In-Reply-To: <575403@nixpkgs.nixlore.dev>
+References: <575403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575271#issuecomment-6265443479
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575403#issuecomment-6265446494
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For GitLab, #575425 will bump it to `ruby_3_4`.
+@NixOS/nixpkgs-merge-bot merge
