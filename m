@@ -1,35 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komga: 1.28.1 -> 1.29.1
-Date: Mon, 19 Oct 2026 20:47:03 +0000
-Message-ID: <575758.c6276964535@nixpkgs.nixlore.dev>
-In-Reply-To: <575758@nixpkgs.nixlore.dev>
-References: <575758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki-mcp-server: init at 0.22.0
+Date: Mon, 19 Oct 2026 20:48:54 +0000
+Message-ID: <575651.rc4318712656@nixpkgs.nixlore.dev>
+In-Reply-To: <575651.patch.78e558a3a38f@nixpkgs.nixlore.dev>
+References: <575651@nixpkgs.nixlore.dev> <575651.patch.78e558a3a38f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575758#issuecomment-6276964535
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575651#discussion_r4318712656
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tebriel wants to merge this PR.
+> diff --git a/pkgs/by-name/me/mediawiki-mcp-server/package.nix b/pkgs/by-name/me/mediawiki-mcp-server/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    hash = "sha256-TZ4SwtZ69Eg4tRpWjaeRx7bBFeO94SOYvWFGllVxxOE=";
+> +  };
+> +
+> +  # Drop the `prepare` lifecycle script: npm runs it automatically after
+> +  # `npm install` and it usually triggers a build/bundle step that
+> +  # reaches for paths outside the Nix store.
+> +  preBuild = ''
+> +    ${jq}/bin/jq 'del(.scripts.prepare)' package.json > package.json.tmp
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: tebriel is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
-> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
-> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
+```suggestion
+    jq 'del(.scripts.prepare)' package.json > package.json.tmp
+```
+add that to nativeBuildInputs instead
