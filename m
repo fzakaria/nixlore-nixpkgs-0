@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.acer-wmi-battery: fix kernel module not loading
-Date: Mon, 19 Oct 2026 20:54:41 +0000
-Message-ID: <574499.merged.1792443281@nixpkgs.nixlore.dev>
-In-Reply-To: <574499@nixpkgs.nixlore.dev>
-References: <574499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ace-of-penguins: fix .desktop Exec path
+Date: Mon, 19 Oct 2026 20:59:51 +0000
+Message-ID: <574522.merged.1792443591@nixpkgs.nixlore.dev>
+In-Reply-To: <574522@nixpkgs.nixlore.dev>
+References: <574522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574499
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574522
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7281b2fbf1825e2970f5e49d949efaef47f1c8c5.
+Merged into master as b8bcf35e615f83903cc6328e2d3af66bf0c12176.
