@@ -1,31 +1,31 @@
 From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/84] h2: update mvnHash after maven package update
-Date: Mon, 19 Oct 2026 11:49:50 +0000
-Message-ID: <575970.patch.14e57aea64fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/84] jaxodraw: update mvnHash after maven package update
+Date: Mon, 19 Oct 2026 11:49:51 +0000
+Message-ID: <575970.patch.a6716041817d@nixpkgs.nixlore.dev>
 In-Reply-To: <575970@nixpkgs.nixlore.dev>
 References: <575970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/14e57aea64fda92b8bdcadffe74b9201bf474ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/a6716041817db9ecd201db709d01d3ff866eeacf
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/h2/h2/package.nix | 2 +-
+ pkgs/by-name/ja/jaxodraw/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/h2/h2/package.nix b/pkgs/by-name/h2/h2/package.nix
-index 8bf8ba66fcb8..fc20c72e456c 100644
---- a/pkgs/by-name/h2/h2/package.nix
-+++ b/pkgs/by-name/h2/h2/package.nix
-@@ -24,7 +24,7 @@ maven.buildMavenPackage (finalAttrs: {
-   };
+diff --git a/pkgs/by-name/ja/jaxodraw/package.nix b/pkgs/by-name/ja/jaxodraw/package.nix
+index 4f4b9b864ab4..150fd2e8170b 100644
+--- a/pkgs/by-name/ja/jaxodraw/package.nix
++++ b/pkgs/by-name/ja/jaxodraw/package.nix
+@@ -31,7 +31,7 @@ maven.buildMavenPackage {
  
-   mvnParameters = "-f h2/pom.xml";
--  mvnHash = "sha256-j4Uso/bl4UhQbJc7Wre0btgC+9RKvuCHkn9euQFuTxk=";
-+  mvnHash = "sha256-mAiLfTfAi6KhdmUdN3CMYjJWhXLhm3ttkojegWLtTFM=";
+   mvnJdk = jdk;
+   mvnParameters = "-PskipTests"; # Tests fail
+-  mvnHash = "sha256-QfMyiz0zWFi3kUwH8pcgu7FiXleP/KO111avs1WWWG0=";
++  mvnHash = "sha256-E2DRl3GZLc0PB6EzW4trk8pZilhJhinX8jXw8Z1oXbk=";
  
-   nativeBuildInputs = [ makeWrapper ];
- 
+   nativeBuildInputs = [
+     makeWrapper
