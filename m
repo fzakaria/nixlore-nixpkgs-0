@@ -1,19 +1,78 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-bongocat: 2.0.2 -> 2.1.0
-Date: Mon, 19 Oct 2026 09:35:13 +0000
-Message-ID: <575848.r5569540817@nixpkgs.nixlore.dev>
-In-Reply-To: <575848@nixpkgs.nixlore.dev>
-References: <575848@nixpkgs.nixlore.dev>
+Subject: unarr through 1.1.1 Heap Out-of-Bounds Read via zip_parse_extra_fields
+Date: Mon, 19 Oct 2026 09:35:17 +0000
+Message-ID: <575905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575848#pullrequestreview-5569540817
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575905
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3080)
 
-Approved automatically following the successful run of `nixpkgs-review`.
+## [CVE-2026-111274](https://tracker.security.nixos.org/suggestions/by-id/55702) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-111274))
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**unarr through 1.1.1 Heap Out-of-Bounds Read via zip_parse_extra_fields**
+unarr through 1.1.1 contains a heap-based out-of-bounds read in zip_parse_extra_fields() in zip/parse-zip.c due to an incorrect ZIP64 extra field length check. Attackers can supply a crafted ZIP archive with 0xFFFFFFFF sentinel values and a truncated ZIP64 record to read past the heap buffer and crash the process.
+
+### References
+
+- https://hackmd.io/@haind-pwn/unarr-tar-zip-oob (`technical-description`)
+- https://github.com/selmf/unarr/blob/b211040df83dee513362cdeb9bd87afa26fd5e38/zip/parse-zip.c#L48-L72 (`technical-description`)
+- [VulnCheck Advisory: unarr through 1.1.1 Heap Out-of-Bounds Read via zip_parse_extra_fields](https://www.vulncheck.com/advisories/unarr-through-1.1.1-heap-out-of-bounds-read-via-zip-parse-extra-fields) (`third-party-advisory`)
+
+## Affected packages
+
+- `libunarr` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libunarr+in%3Atitle+-%3E+in%3Atitle))
+  - 1.1.1@master
+  - 1.1.1@release-25.11
+  - 1.1.1@release-26.05
+
+## Affected package maintainers
+
+@wegank
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/575905
