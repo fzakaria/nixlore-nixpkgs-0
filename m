@@ -1,31 +1,31 @@
 From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/84] forge-mtg: update mvnHash after maven package update
-Date: Mon, 19 Oct 2026 11:49:56 +0000
-Message-ID: <575970.patch.ab1a33a4a930@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/84] jpmml-evaluator: update mvnHash after maven package update
+Date: Mon, 19 Oct 2026 11:49:57 +0000
+Message-ID: <575970.patch.cd02526d849f@nixpkgs.nixlore.dev>
 In-Reply-To: <575970@nixpkgs.nixlore.dev>
 References: <575970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/ab1a33a4a930dc40aedea24e90692ab725b87268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/cd02526d849fa4718c0939f64579aa3011370bf9
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fo/forge-mtg/package.nix | 2 +-
+ pkgs/by-name/jp/jpmml-evaluator/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fo/forge-mtg/package.nix b/pkgs/by-name/fo/forge-mtg/package.nix
-index 8dbf399aff69..7b6640d7b37c 100644
---- a/pkgs/by-name/fo/forge-mtg/package.nix
-+++ b/pkgs/by-name/fo/forge-mtg/package.nix
-@@ -33,7 +33,7 @@ maven.buildMavenPackage {
-   pname = "forge-mtg";
-   inherit version src patches;
+diff --git a/pkgs/by-name/jp/jpmml-evaluator/package.nix b/pkgs/by-name/jp/jpmml-evaluator/package.nix
+index 9436fcc34834..8c16c4ebef38 100644
+--- a/pkgs/by-name/jp/jpmml-evaluator/package.nix
++++ b/pkgs/by-name/jp/jpmml-evaluator/package.nix
+@@ -37,7 +37,7 @@ maven.buildMavenPackage (finalAttrs: {
+         '<guava.version>33.5.0-jre</guava.version>'
+   '';
  
--  mvnHash = "sha256-LkrZ1Ufem57dfYpBadQxsdb38kLedGYtJAceMi+jt2w=";
-+  mvnHash = "sha256-Dek7HJ89eOx7Yu+X76uAddyd2v7Y0Lre767F5gWTuIY=";
+-  mvnHash = "sha256-xnFwQGjLEX59zeYKX+R7+F9hRRmRXtkP6Xw2hRi6Jbc=";
++  mvnHash = "sha256-+sgeNjZs1bWCqdi2JQ2LxoW6BC3+0EQMr/cjWh1NbZA=";
  
-   doCheck = false; # Needs a running Xorg
- 
+   nativeBuildInputs = [
+     makeBinaryWrapper
