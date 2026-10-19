@@ -1,27 +1,16 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] rocmPackages: 7.2.3 -> 10.1.0
-Date: Mon, 19 Oct 2026 10:05:57 +0000
-Message-ID: <573885.rc4312553156@nixpkgs.nixlore.dev>
-In-Reply-To: <573885.rc4277916394@nixpkgs.nixlore.dev>
-References: <573885@nixpkgs.nixlore.dev> <573885.rc4277916394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snac2: 2.95 -> 2.96
+Date: Mon, 19 Oct 2026 10:27:43 +0000
+Message-ID: <573993.c6265104482@nixpkgs.nixlore.dev>
+In-Reply-To: <573993@nixpkgs.nixlore.dev>
+References: <573993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885#discussion_r4312553156
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573993#issuecomment-6265104482
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/openmp/default.nix b/pkgs/development/compilers/llvm/common/openmp/default.nix
-> @@ -24,98 +24,140 @@
-> [...]
-> +      # License (a BSD-like license)":
-> +      license = with lib.licenses; [
-> +        mit
-> +        ncsa
-> +      ];
-> +    };
-> +  }
-> +  # Kept conditional so that derivations for older LLVMs stay unchanged.
-
-https://github.com/ROCm/llvm-project/commit/ceab53ea39aa2121c5c3399d5c980f08a8e41673#diff-3a672d4745f00e038440e0bc905155bff4847b16ad54051ea3e8127a04b62e5b Initial commit turned it on for `reasons`
+Successfully created backport PR for `release-26.05`:
+- #575949
