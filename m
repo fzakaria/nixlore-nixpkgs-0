@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Atilil" <Atilil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.*: remove __structuredAttrs
-Date: Mon, 19 Oct 2026 20:26:46 +0000
-Message-ID: <576103.r5577324704@nixpkgs.nixlore.dev>
-In-Reply-To: <576103@nixpkgs.nixlore.dev>
-References: <576103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aquamarine: backport DisplayLink/evdi hotplug fix
+Date: Mon, 19 Oct 2026 20:28:27 +0000
+Message-ID: <576098.c6276613241@nixpkgs.nixlore.dev>
+In-Reply-To: <576098@nixpkgs.nixlore.dev>
+References: <576098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576103#pullrequestreview-5577324704
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576098#issuecomment-6276613241
+X-GitHub-Login: Atilil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, but this PR causes 63472 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+I've been running aquamarine 0.12.x (which includes this fix) on 26.05 NixOs for something around ~2 months, with a Dell D6000 DisplayLink dock. It solved my issue: monitors now re-attach correctly on hotplug and after resume
