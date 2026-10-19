@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: stop exporting glibc through LD_LIBRARY_PATH
-Date: Mon, 19 Oct 2026 02:17:18 +0000
-Message-ID: <575437.c6258243259@nixpkgs.nixlore.dev>
-In-Reply-To: <575437@nixpkgs.nixlore.dev>
-References: <575437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 18.11.2 -> 18.12.2
+Date: Mon, 19 Oct 2026 03:53:28 +0000
+Message-ID: <575401.merged.1792382008@nixpkgs.nixlore.dev>
+In-Reply-To: <575401@nixpkgs.nixlore.dev>
+References: <575401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575437#issuecomment-6258243259
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575401
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #575824
+Merged into master as 27347cc2965498fa03393739031c9ef8ecd72c0a.
