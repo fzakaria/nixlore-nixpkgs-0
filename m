@@ -1,48 +1,30 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-ge-bin: GE-Proton11-7 -> GE-Proton11-11
-Date: Mon, 19 Oct 2026 12:47:19 +0000
-Message-ID: <575986.patch.07e0ec92ad66@nixpkgs.nixlore.dev>
-In-Reply-To: <575986@nixpkgs.nixlore.dev>
-References: <575986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgschema: 1.13.1 -> 1.13.3
+Date: Mon, 19 Oct 2026 12:48:08 +0000
+Message-ID: <575805.c6267575380@nixpkgs.nixlore.dev>
+In-Reply-To: <575805@nixpkgs.nixlore.dev>
+References: <575805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575986/commits/07e0ec92ad664408233cb0ea74dbdd565c587f66
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575805#issuecomment-6267575380
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@bengsparks wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index 22fdbb4309fc..942352ebf44d 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -15,7 +15,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   steamDisplayName = "GE-Proton";
- 
-   pname = "proton-ge-bin";
--  version = "GE-Proton11-7";
-+  version = "GE-Proton11-11";
- 
-   inherit (finalAttrs.passthru.variants.${stdenvNoCC.hostPlatform.system}) src toolName;
- 
-@@ -54,14 +54,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         toolName = "${finalAttrs.version}-x86_64";
-         src = fetchzip {
-           url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-x86_64.tar.gz";
--          hash = "sha256-ftW0vE45v2JsbaYqo/So0ZFfvdtakHX0XEXEE4TdxLk=";
-+          hash = "sha256-3tVgf83IkteFtVo/bHd4yG1xCtPeuW8FXaTrHOLjvKQ=";
-         };
-       };
-       "aarch64-linux" = {
-         toolName = "${finalAttrs.version}-aarch64";
-         src = fetchzip {
-           url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-aarch64.tar.gz";
--          hash = "sha256-tyI95zCUQklRVA9YtarD+gBQouMVcJmv7BafNx5CQu8=";
-+          hash = "sha256-ev2dO+vZAHmobs0OCLOODGerS3AfZIavWDr7Ftt3dUM=";
-         };
-       };
-     };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: bengsparks is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
