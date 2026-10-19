@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-scq30: 2.12.0 -> 2.13.0
-Date: Mon, 19 Oct 2026 22:20:46 +0000
-Message-ID: <576144.patch.e1010e52e40f@nixpkgs.nixlore.dev>
-In-Reply-To: <576144@nixpkgs.nixlore.dev>
-References: <576144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exa-agent-skills: 2026.10.05-5c3fd25 -> 2026.10.19-627da25
+Date: Mon, 19 Oct 2026 22:22:18 +0000
+Message-ID: <576128.c6278663258@nixpkgs.nixlore.dev>
+In-Reply-To: <576128@nixpkgs.nixlore.dev>
+References: <576128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576144/commits/e1010e52e40f67b96af41d020bb8bd97fb5b017a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576128#issuecomment-6278663258
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open-scq30/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@ethancedwards8 wants to merge this PR.
 
-diff --git a/pkgs/by-name/op/open-scq30/package.nix b/pkgs/by-name/op/open-scq30/package.nix
-index b683747dc683..6a5595919b70 100644
---- a/pkgs/by-name/op/open-scq30/package.nix
-+++ b/pkgs/by-name/op/open-scq30/package.nix
-@@ -25,13 +25,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "open-scq30";
--  version = "2.12.0";
-+  version = "2.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "Oppzippy";
-     repo = "OpenSCQ30";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5/b71nZrvN7Q/56FM/orMz6vb+FKf6k/qqYgusirTyI=";
-+    hash = "sha256-u9bOq1oAIrm6161t/SFbPprc9851+Yq38jX43aZ8Ut4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -62,7 +62,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libxi
-   ];
- 
--  cargoHash = "sha256-mLKK2J3CJ6qSM5EDjB6LkrFWKxijFl6jjcjrCgXVg8c=";
-+  cargoHash = "sha256-R3iSKgNtqMLzKzaAbq6IWvlLNBQpU+21TS7QUjwABYA=";
- 
-   # Requires headphones
-   doCheck = false;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
