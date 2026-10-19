@@ -1,47 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diskwatch: 0.6.0 -> 0.6.1
-Date: Mon, 19 Oct 2026 22:19:25 +0000
-Message-ID: <576142.patch.2012b137f426@nixpkgs.nixlore.dev>
-In-Reply-To: <576142@nixpkgs.nixlore.dev>
-References: <576142@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_python3Packages.validate-pyproject-schema-store:_20?= =?utf-8?q?26.10.06_->_2026.1=E2=80=A6?=
+Date: Mon, 19 Oct 2026 22:19:42 +0000
+Message-ID: <576143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576142/commits/2012b137f426215be1d09e26bb994f47569d2c07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576143
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/matthart1983/diskwatch/compare/v0.6.0...v0.6.1
+…0.17
 
-Changelog: https://github.com/matthart1983/diskwatch/releases/tag/v0.6.1
+Diff: https://github.com/henryiii/validate-pyproject-schema-store/compare/2026.10.06...2026.10.17
+
+Changelog: https://github.com/henryiii/validate-pyproject-schema-store/releases/tag/2026.10.17
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/di/diskwatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/di/diskwatch/package.nix b/pkgs/by-name/di/diskwatch/package.nix
-index 7a64e2054695..29bf460f11a1 100644
---- a/pkgs/by-name/di/diskwatch/package.nix
-+++ b/pkgs/by-name/di/diskwatch/package.nix
-@@ -11,18 +11,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "diskwatch";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "matthart1983";
-     repo = "diskwatch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qSPTnOYiaY1vcFoGaNppgjmwLbl03kQMvNUgbFP5eWw=";
-+    hash = "sha256-n0yTv+RQOKUmhsAx59wPe7Y+wzkBscGFCAvGWoLoF1s=";
-   };
- 
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-Xaq49j2JhrcqCY7bLiIf6yKC99Je5WwSgzV/vk1VsZU=";
-+  cargoHash = "sha256-LsPcEEO1fPdWNUd7ML3wOBc/TiPJAEd6MVPqhQZDFG0=";
- 
-   nativeCheckInputs = [ versionCheckHook ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/576143
+base-commit: e7ca13e97f79feefd57730dbd5625fffc2a879cd
