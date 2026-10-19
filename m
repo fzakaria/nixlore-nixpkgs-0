@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] croaring: 5.2.3 -> 5.2.4
-Date: Mon, 19 Oct 2026 22:40:42 +0000
-Message-ID: <576149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] croaring: 5.2.3 -> 5.2.4
+Date: Mon, 19 Oct 2026 22:40:43 +0000
+Message-ID: <576149.patch.51e7c0307779@nixpkgs.nixlore.dev>
+In-Reply-To: <576149@nixpkgs.nixlore.dev>
+References: <576149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576149/commits/51e7c03077796c219d9346f43037aaea7f11d114
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #574559.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f2e4c6a9a14a750774cf015918d57fe3d47959a3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576149
-base-commit: c4e5bcc625bd88ba8ea792fa6616ab914fe990d0
+ pkgs/by-name/cr/croaring/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cr/croaring/package.nix b/pkgs/by-name/cr/croaring/package.nix
+index 785ea2a6448d..2596faf0f461 100644
+--- a/pkgs/by-name/cr/croaring/package.nix
++++ b/pkgs/by-name/cr/croaring/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "croaring";
+-  version = "5.2.3";
++  version = "5.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "RoaringBitmap";
+     repo = "CRoaring";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8xQx+awukfCMjoSxWTbKbjCIIGUHF5VKeVlZiaC1h2g=";
++    hash = "sha256-ykAF7rX4UnTIPtvZXO3ssTUX7IFOSrBPn1KXp/qNA/o=";
+   };
+ 
+   # roaring.pc.in cannot handle absolute CMAKE_INSTALL_*DIRs, nor
