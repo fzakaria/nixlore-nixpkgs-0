@@ -1,35 +1,27 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/affine-server: init
-Date: Mon, 19 Oct 2026 19:55:22 +0000
-Message-ID: <573013.rc4318200756@nixpkgs.nixlore.dev>
-In-Reply-To: <573013.patch.2cf841c48990@nixpkgs.nixlore.dev>
-References: <573013@nixpkgs.nixlore.dev> <573013.patch.2cf841c48990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scilab-bin: 6.1.1 -> 2027.0.0
+Date: Mon, 19 Oct 2026 20:35:52 +0000
+Message-ID: <572560.rc4318592638@nixpkgs.nixlore.dev>
+In-Reply-To: <572560.rc4302899582@nixpkgs.nixlore.dev>
+References: <572560@nixpkgs.nixlore.dev> <572560.rc4302899582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573013#discussion_r4318200756
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572560#discussion_r4318592638
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/affine-server.nix b/nixos/modules/services/web-apps/affine-server.nix
-> @@ -0,0 +1,484 @@
+> diff --git a/pkgs/by-name/sc/scilab-bin/package.nix b/pkgs/by-name/sc/scilab-bin/package.nix
+> @@ -119,7 +162,25 @@ let
 > [...]
-> +            Group = cfg.group;
-> +            WorkingDirectory = cfg.dataDir;
-> +            ExecStart = "${cfg.package}/bin/affine-server";
-> +            Restart = "on-failure";
-> +            RestartSec = "5s";
+> +      done
+> +    '';
 > +
-> +            RuntimeDirectoryMode = "0700";
-> +          };
+> +    # A small version test for scilab
+> +    passthru.tests.version = testers.testVersion {
+> +      package = finalAttrs.finalPackage;
+> +      command = "scilab -version";
+> +    };
 
-```suggestion
-
-            ProtectSystem = "strict";
-            ProtectHome = true;
-            PrivateTmp = true;
-            NoNewPrivileges = true;
-          };
-```
-additional hardening you can do alongside `StateDirectory`
+You are correct. That was a smart idea. I forced me to define the launch script dependencies.
