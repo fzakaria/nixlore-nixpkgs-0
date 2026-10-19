@@ -1,214 +1,176 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] nginxModules.otel: move to nginx*DynamicModules
-Date: Mon, 19 Oct 2026 16:44:44 +0000
-Message-ID: <576042.patch.dd5ba8173785@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] nginxModules: move to nginx*DynamicModules
+Date: Mon, 19 Oct 2026 16:44:45 +0000
+Message-ID: <576042.patch.6fc8fe19bb71@nixpkgs.nixlore.dev>
 In-Reply-To: <576042@nixpkgs.nixlore.dev>
 References: <576042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576042/commits/dd5ba81737854d1d002957dcfe166342b649e450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576042/commits/6fc8fe19bb71c8aa03492724f775fb00ee2d91d0
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Such that it can be built independent of nginx.
 ---
- nixos/tests/nginx/otel.nix                    |  5 +-
- .../nginx/dynamic-modules/otel/package.nix    | 72 +++++++++++++++++++
+ .../services/web-servers/nginx/default.nix    |  5 +-
+ .../brotli-compression/package.nix            | 77 +++++++++++++++++++
  pkgs/servers/http/nginx/module-aliases.nix    |  1 +
- .../http/nginx/modules/otel/package.nix       | 71 ------------------
- 4 files changed, 74 insertions(+), 75 deletions(-)
- create mode 100644 pkgs/servers/http/nginx/dynamic-modules/otel/package.nix
- delete mode 100644 pkgs/servers/http/nginx/modules/otel/package.nix
+ .../http/nginx/modules/brotli/package.nix     | 36 ---------
+ 4 files changed, 80 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/servers/http/nginx/dynamic-modules/brotli-compression/package.nix
+ delete mode 100644 pkgs/servers/http/nginx/modules/brotli/package.nix
 
-diff --git a/nixos/tests/nginx/otel.nix b/nixos/tests/nginx/otel.nix
-index 2d758ef408f2..e4f2614b2bb6 100644
---- a/nixos/tests/nginx/otel.nix
-+++ b/nixos/tests/nginx/otel.nix
-@@ -23,7 +23,7 @@
-       services.nginx = {
-         enable = true;
-         package = mkPackage pkgs;
--        additionalModules = [ pkgs.nginxModules.otel ];
-+        dynamicModules = ms: [ ms.otel ];
-         commonHttpConfig = ''
-           otel_exporter {
-             endpoint localhost:4317;
-@@ -50,9 +50,6 @@
-       machine.wait_for_unit("nginx")
-       machine.wait_for_open_port(80)
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 6a8d13a0f95b..1e259b664b19 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -1564,9 +1564,8 @@ in
+         }
+       ) vhostCertNames;
  
--      machine.succeed("test -e ${cfg.package}/modules/ngx_otel_module.so")
--      machine.succeed("grep -F ngx_otel_module.so ${cfg.package}/etc/nginx/dynamic-modules.conf")
--
-       response = machine.wait_until_succeeds("curl -fsS http://127.0.0.1/")
-       t.assertIn("otel-ok", response)
+-    services.nginx.additionalModules =
+-      optional cfg.recommendedBrotliSettings pkgs.nginxModules.brotli
+-      ++ lib.optional cfg.experimentalZstdSettings pkgs.nginxModules.zstd;
++    services.nginx.additionalModules = lib.optional cfg.experimentalZstdSettings pkgs.nginxModules.zstd;
++    services.nginx.dynamicModules = lib.mkIf cfg.recommendedBrotliSettings (ms: [ms.brotli-compression]);
  
-diff --git a/pkgs/servers/http/nginx/dynamic-modules/otel/package.nix b/pkgs/servers/http/nginx/dynamic-modules/otel/package.nix
+     services.nginx.virtualHosts.localhost = mkIf cfg.statusPage {
+       serverAliases = [ "127.0.0.1" ] ++ lib.optional config.networking.enableIPv6 "[::1]";
+diff --git a/pkgs/servers/http/nginx/dynamic-modules/brotli-compression/package.nix b/pkgs/servers/http/nginx/dynamic-modules/brotli-compression/package.nix
 new file mode 100644
-index 000000000000..f82ae8f4867a
+index 000000000000..e6e10bffe24b
 --- /dev/null
-+++ b/pkgs/servers/http/nginx/dynamic-modules/otel/package.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/servers/http/nginx/dynamic-modules/brotli-compression/package.nix
+@@ -0,0 +1,77 @@
 +{
-+  abseil-cpp,
-+  c-ares,
-+  cmake,
++  brotli,
 +  fetchFromGitHub,
-+  grpc,
 +  lib,
-+  nixosTests,
-+  nlohmann_json,
-+  openssl,
-+  opentelemetry-cpp,
-+  pkg-config,
-+  protobuf,
-+  re2,
-+  zlib,
 +  stdenv,
 +  nginx,
++  pkg-config,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "otel";
-+  version = "0.1.2";
++  pname = "brotli";
++  version = "1.0.0rc-unstable-2023-10-09";
 +
 +  src = fetchFromGitHub {
-+    owner = "nginxinc";
-+    repo = "nginx-otel";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-pGe+1nPH8zUQhcyVxH5/nxwNFMsoOYCUecuDVs1rS4o=";
++    owner = "google";
++    repo = "ngx_brotli";
++    rev = "a71f9312c2deb28875acc7bacfdd5695a111aa53";
++    hash = "sha256-5XSEqXyaIKoUzs1OC6WGPwqpx8JWaE0aMlfjvOoYs3U=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    protobuf
-+    grpc
-+  ];
++  buildInputs = [ brotli nginx ] ++ nginx.buildInputs;
++  nativeBuildInputs = [ pkg-config ];
 +
-+  buildInputs = [
-+    grpc
-+    protobuf
-+    opentelemetry-cpp
-+    c-ares
-+    re2
-+    abseil-cpp
-+    nlohmann_json
-+    openssl
-+    zlib
-+    nginx
-+  ] ++ nginx.buildInputs;
++  buildPhase = ''
++    runHook preBuild
 +
-+  strictDeps = true;
++    mkdir -p $out/modules
 +
-+  cmakeFlags = [
-+    "-DNGX_OTEL_GRPC=package"
-+    "-DNGX_OTEL_SDK=package"
-+    "-DNGX_OTEL_PROTO_DIR=${opentelemetry-cpp.opentelemetry-proto}"
-+    "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=${placeholder "out"}/modules"
-+  ];
++    cat >static/modules.c <<EOF
++    #include <ngx_config.h>
++    #include <ngx_core.h>
++
++    extern ngx_module_t ngx_http_brotli_static_module;
++
++    ngx_module_t* ngx_modules[] = {
++        &ngx_http_brotli_static_module,
++        NULL
++    };
++
++    char* ngx_module_names[] = {
++        "ngx_http_brotli_static_module",
++        NULL
++    };
++    EOF
++
++    $CC static/*.c -shared -o $out/modules/ngx_http_brotli_static_module.so
++
++    cat >filter/modules.c <<EOF
++    #include <ngx_config.h>
++    #include <ngx_core.h>
++
++    extern ngx_module_t ngx_http_brotli_filter_module;
++
++    ngx_module_t* ngx_modules[] = {
++        &ngx_http_brotli_filter_module,
++        NULL
++    };
++
++    char* ngx_module_names[] = {
++        "ngx_http_brotli_filter_module",
++        NULL
++    };
++    EOF
++    $CC filter/*.c -lbrotlienc -lbrotlidec -shared -o $out/modules/ngx_http_brotli_filter_module.so
++
++    runHook postBuild
++  '';
 +
 +  dontInstall = true;
 +
-+  passthru = {
-+    tests = { inherit (nixosTests.nginx.stable) otel; };
-+  };
-+
 +  meta = {
-+    description = "OpenTelemetry support for nginx";
-+    homepage = "https://github.com/nginxinc/nginx-otel";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ kranzes ];
++    description = "Brotli compression";
++    homepage = "https://github.com/google/ngx_brotli";
++    license = lib.licenses.bsd2;
++    maintainers = [ ];
 +  };
 +})
 diff --git a/pkgs/servers/http/nginx/module-aliases.nix b/pkgs/servers/http/nginx/module-aliases.nix
-index e0c2018765b3..be977d0bfa93 100644
+index be977d0bfa93..461e14c10688 100644
 --- a/pkgs/servers/http/nginx/module-aliases.nix
 +++ b/pkgs/servers/http/nginx/module-aliases.nix
-@@ -12,6 +12,7 @@ self: {
-   naxsi = throw "naxsi was removed because the build was broken & the repo is archived"; # Added 2026-08-02
-   ngx_aws_auth = throw "ngx_aws_auth was renamed to aws-auth";
-   opentracing = throw "opentracing-cpp was removed because opentracing as been archived upstream"; # Added 2025-10-19
-+  otel = throw "otel was removed from nginxModules because it's a dynamic module now. Use services.nginx.dynamicModules to install it."; # Added 2026-10-19
-   pagespeed = throw "pagespeed was removed because the upstream repo is archived & the build was broken"; # Added 2026-08-02
-   statsd = throw "statsd was removed because its upstream source vanished"; # Added 2026-07-28
-   # keep-sorted end
-diff --git a/pkgs/servers/http/nginx/modules/otel/package.nix b/pkgs/servers/http/nginx/modules/otel/package.nix
+@@ -4,6 +4,7 @@ self: {
+   # keep-sorted start case=no numeric=yes block=yes
+ 
+   auth-a2aclr = throw "auth-a2aclr was removed because its upstream is unmaintained and its pinned arpa2common dependency no longer builds"; # Added 2026-09-02
++  brotli = throw "brotli was removed from nginxModules because it's a dynamic module now. Use services.nginx.dynamicModules to install it."; # Added 2026-10-19
+   fastcgi-cache-purge = throw "fastcgi-cache-purge was renamed to cache-purge";
+   fluentd = throw "fluentd was removed due to lack of maintenance"; # Added 2026-08-02
+   http_proxy_connect_module_v24 = throw "http_proxy_connect_module_v24 was removed because it was not compatible with any supported nginx version"; # Added 2026-07-29
+diff --git a/pkgs/servers/http/nginx/modules/brotli/package.nix b/pkgs/servers/http/nginx/modules/brotli/package.nix
 deleted file mode 100644
-index b57658456203..000000000000
---- a/pkgs/servers/http/nginx/modules/otel/package.nix
+index 822f5232cbd6..000000000000
+--- a/pkgs/servers/http/nginx/modules/brotli/package.nix
 +++ /dev/null
-@@ -1,71 +0,0 @@
+@@ -1,36 +0,0 @@
 -{
--  abseil-cpp,
--  c-ares,
--  cmake,
+-  brotli,
 -  fetchFromGitHub,
--  grpc,
 -  lib,
 -  mkNginxPlugin,
--  nixosTests,
--  nlohmann_json,
--  openssl,
--  opentelemetry-cpp,
--  pkg-config,
--  protobuf,
--  re2,
--  zlib,
 -}:
 -
 -mkNginxPlugin (finalAttrs: {
--  pname = "otel";
--  version = "0.1.2";
+-  pname = "brotli";
+-  version = "1.0.0rc-unstable-2023-10-09";
 -
 -  src = fetchFromGitHub {
--    owner = "nginxinc";
--    repo = "nginx-otel";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-pGe+1nPH8zUQhcyVxH5/nxwNFMsoOYCUecuDVs1rS4o=";
+-    owner = "google";
+-    repo = "ngx_brotli";
+-    rev = "a71f9312c2deb28875acc7bacfdd5695a111aa53";
+-    hash = "sha256-5XSEqXyaIKoUzs1OC6WGPwqpx8JWaE0aMlfjvOoYs3U=";
 -  };
 -
--  # nginx-otel can only be loaded dynamically.
--  dynamic = true;
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    protobuf
--    grpc
--  ];
--
--  buildInputs = [
--    grpc
--    protobuf
--    opentelemetry-cpp
--    c-ares
--    re2
--    abseil-cpp
--    nlohmann_json
--    openssl
--    zlib
--  ];
--
--  # Read by the module's config script. nginx's install step does not know
--  # about the cmake-built .so, so cmake writes it into the modules dir itself.
--  preConfigure = ''
--    export NGX_OTEL_CMAKE_OPTS="-DNGX_OTEL_GRPC=package -DNGX_OTEL_SDK=package -DNGX_OTEL_PROTO_DIR=${opentelemetry-cpp.opentelemetry-proto} -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=$out/modules"
+-  postPatch = ''
+-    substituteInPlace filter/config \
+-      --replace-fail '$ngx_addon_dir/deps/brotli/c' ${lib.getDev brotli}
 -  '';
 -
--  passthru = {
--    # cmake's setup hook would replace nginx's configurePhase.
--    forNginx.dontUseCmakeConfigure = true;
+-  buildInputs = [ brotli ];
 -
--    tests = { inherit (nixosTests.nginx.stable) otel; };
+-  passthru = {
+-    dynamic = true;
 -  };
 -
 -  meta = {
--    description = "OpenTelemetry support for nginx";
--    homepage = "https://github.com/nginxinc/nginx-otel";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ kranzes ];
+-    description = "Brotli compression";
+-    homepage = "https://github.com/google/ngx_brotli";
+-    license = lib.licenses.bsd2;
+-    maintainers = [ ];
 -  };
 -})
