@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "m4rc2a" <m4rc2a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aminueza_minio: 3.44.0 -> 3.45.0
-Date: Mon, 19 Oct 2026 22:43:37 +0000
-Message-ID: <576150.patch.07e558e024af@nixpkgs.nixlore.dev>
-In-Reply-To: <576150@nixpkgs.nixlore.dev>
-References: <576150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sapcli: init at 1.0.0-unstable-2026-10-19
+Date: Mon, 19 Oct 2026 22:43:41 +0000
+Message-ID: <576151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576150/commits/07e558e024afede6528eca7394a6905b487370b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576151
+X-GitHub-Login: m4rc2a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d5da35c2db77..f422d2053390 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -54,13 +54,13 @@
-     "vendorHash": "sha256-GIKSIlWD+TTm0EsUu9ga3emENwGLXMDYqp//BmjNwDA="
-   },
-   "aminueza_minio": {
--    "hash": "sha256-Qyj7913SxoGFWT+0j34sm99e609BxmvQEifVTVMM1AM=",
-+    "hash": "sha256-57IhDRu6YrJgXl2bkCeIeRIs4702wb0z/52eJoTAp70=",
-     "homepage": "https://registry.terraform.io/providers/aminueza/minio",
-     "owner": "aminueza",
-     "repo": "terraform-provider-minio",
--    "rev": "v3.44.0",
-+    "rev": "v3.45.0",
-     "spdx": "AGPL-3.0",
--    "vendorHash": "sha256-wpPKseArd+TbQq03QZZuUHQ/l9ttYFE5o2X1HNmxaNI="
-+    "vendorHash": "sha256-hKSqgc+Gf0vzQuXKlErWVC/EbHatu/9oTW25PnRMyxQ="
-   },
-   "archessmn_powerdns": {
-     "hash": "sha256-1bjQFu3k0ERBga94pQ8HZjbfu3qlxnMQLjSkDU6Vp/I=",
+Adds `sapcli`, a command line interface for interaction with SAP tools, together with its missing runtime dependency `python3Packages.pyodata`.
+
+Upstream `sapcli` does not publish versioned release tags yet; the only tag is a moving `latest` pre-release. The package is therefore pinned to the current master commit as `1.0.0-unstable-2026-10-19`.
+
+- `python3Packages.pyodata`: init at 1.12.1 (295 tests passed)
+- `sapcli`: init at 1.0.0-unstable-2026-10-19 (3215 tests passed)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested, as applicable:
+  - [x] `nix-build -A python3Packages.pyodata`
+  - [x] `nix-build -A sapcli`
+  - [x] `./result/bin/sapcli --version`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576151
+base-commit: 03d281ee022f4976b5be9f79badaebadc5d23e7e
