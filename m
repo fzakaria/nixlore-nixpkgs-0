@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: run pre/post hooks automatically
-Date: Sun, 18 Oct 2026 21:36:28 +0000
-Message-ID: <570194.r5565067726@nixpkgs.nixlore.dev>
-In-Reply-To: <570194@nixpkgs.nixlore.dev>
-References: <570194@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored OpenSSL libraries
+Date: Mon, 19 Oct 2026 00:40:01 +0000
+Message-ID: <570550.c6257210350@nixpkgs.nixlore.dev>
+In-Reply-To: <570550@nixpkgs.nixlore.dev>
+References: <570550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570194#pullrequestreview-5565067726
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-6257210350
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a significant change that will require some communication in the release notes and documentation. Simply removing all examples of `runHook` in the docs does not document this new behavior nor how one can work around it.
+> on the topic of julia, it seems to also vendor mbedtls, and a significantly older version at that
+
+yeah, 1.10 is LTS (and quite outdated, the next major release should be LTS) and 1.11 is EOL and will be dropped soon
