@@ -1,62 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lifx-emulator-core: 3.12.4 -> 3.12.7
-Date: Mon, 19 Oct 2026 10:37:04 +0000
-Message-ID: <575950.patch.1ff698c7bc60@nixpkgs.nixlore.dev>
-In-Reply-To: <575950@nixpkgs.nixlore.dev>
-References: <575950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goperf: 0-unstable-2026-09-08 -> 0-unstable-2026-10-09
+Date: Mon, 19 Oct 2026 10:37:20 +0000
+Message-ID: <575804.c6265272792@nixpkgs.nixlore.dev>
+In-Reply-To: <575804@nixpkgs.nixlore.dev>
+References: <575804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575950/commits/1ff698c7bc607c25536b27ebe5314258e0da451b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575804#issuecomment-6265272792
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/lifx-emulator-core/default.nix  | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/lifx-emulator-core/default.nix b/pkgs/development/python-modules/lifx-emulator-core/default.nix
-index 4df20f5f9af1..c5ce936ecea1 100644
---- a/pkgs/development/python-modules/lifx-emulator-core/default.nix
-+++ b/pkgs/development/python-modules/lifx-emulator-core/default.nix
-@@ -7,20 +7,21 @@
-   pytest-asyncio,
-   pytestCheckHook,
-   pyyaml,
-+  stdenv,
-   writableTmpDirAsHomeHook,
-   zeroconf,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lifx-emulator-core";
--  version = "3.12.4";
-+  version = "3.12.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Djelibeybi";
-     repo = "lifx-emulator";
-     tag = "core-v${finalAttrs.version}";
--    hash = "sha256-ppknjmEEhDgtRNv/BXOGqGYafE9BqdGzd6Esq3QRGM8=";
-+    hash = "sha256-Asb/n37gU1RqinqtVvbOAu4GHZmEbkkdzg2DmyFuHLo=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/lifx-emulator-core";
-@@ -41,6 +42,15 @@ buildPythonPackage (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
- 
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # mdns is not supported in Darwin build sandbox
-+    "tests/test_mdns_config.py::test_mdns_mixed_records"
-+    "tests/test_mdns_lifecycle.py::test_membership_add_remove_readd_wire"
-+    "tests/test_mdns_responder.py::test_default_record_sets"
-+    "tests/test_mdns_responder.py::test_tracer_legacy_unicast"
-+    "tests/test_mdns_review.py::test_readd_after_wire_ttl_with_delayed_self_cached_ptr"
-+  ];
-+
-   pythonImportsCheck = [ "lifx_emulator" ];
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575804`
+Commit: [`74169bc5ff404d39ad2aa2d9c1d19b871674d6ee`](https://github.com/NixOS/nixpkgs/commit/74169bc5ff404d39ad2aa2d9c1d19b871674d6ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/74169bc5ff404d39ad2aa2d9c1d19b871674d6ee..pull/575804/head))
+Merge: [`8a2e88106eaaf4c9a5785677632528f6170b659f`](https://github.com/NixOS/nixpkgs/commit/8a2e88106eaaf4c9a5785677632528f6170b659f)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39237488926/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/c0j5yskfj58ndmhin6v1zhhsr98xar65-goperf-0-unstable-2026-10-09
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/j8hlrhsh4ry0jq0dm1ypwbr8a3ny75gz-goperf-0-unstable-2026-10-09
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goperf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goperf
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- goperf
