@@ -1,17 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meep: 1.34.0 -> 1.35.0
-Date: Mon, 19 Oct 2026 12:36:31 +0000
-Message-ID: <575850.r5571619814@nixpkgs.nixlore.dev>
-In-Reply-To: <575850@nixpkgs.nixlore.dev>
-References: <575850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.windrose-card: init at 2.7.0
+Date: Mon, 19 Oct 2026 12:36:45 +0000
+Message-ID: <575967.c6267365088@nixpkgs.nixlore.dev>
+In-Reply-To: <575967@nixpkgs.nixlore.dev>
+References: <575967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575850#pullrequestreview-5571619814
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575967#issuecomment-6267365088
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> You probably want nix-update-script for automated updates.
 
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Oops, yes, thanks. Added to the other PRs as well.
