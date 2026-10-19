@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: add patch for CVE-2025-46394
-Date: Mon, 19 Oct 2026 20:57:23 +0000
-Message-ID: <575361.merged.1792443443@nixpkgs.nixlore.dev>
-In-Reply-To: <575361@nixpkgs.nixlore.dev>
-References: <575361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fceumm: 0-unstable-2026-09-26 -> 0-unstable-2026-10-11
+Date: Mon, 19 Oct 2026 21:01:12 +0000
+Message-ID: <575540.r5577719664@nixpkgs.nixlore.dev>
+In-Reply-To: <575540@nixpkgs.nixlore.dev>
+References: <575540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575361
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575540#pullrequestreview-5577719664
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 0095c3461b8de0aaf17c40f59321a6002b0034f5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
