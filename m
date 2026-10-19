@@ -1,450 +1,427 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] nginx: move test into per-package structure
-Date: Mon, 19 Oct 2026 11:25:27 +0000
-Message-ID: <575962.patch.c3fef3523594@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] nixosTests.nginx.etag*: migrate to new testing structure
+Date: Mon, 19 Oct 2026 11:25:28 +0000
+Message-ID: <575962.patch.de8086c0d2a1@nixpkgs.nixlore.dev>
 In-Reply-To: <575962@nixpkgs.nixlore.dev>
 References: <575962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575962/commits/c3fef3523594ea3804ededdeec073c59ca410a84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575962/commits/de8086c0d2a16f3bec3d57254bdbf7f562cef6f1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Such that we can test against stable & mainline. For greater coverage &
-because it doesn't make sense to have tests for stable in
-`nginxMainline.tests`.
 ---
- nixos/tests/all-tests.nix            |   2 +-
- nixos/tests/nginx.nix                | 150 -----------------------
- nixos/tests/nginx/basic.nix          | 171 +++++++++++++++++++++++++++
- nixos/tests/nginx/default.nix        |  20 ++++
- pkgs/servers/http/nginx/generic.nix  |   7 +-
- pkgs/servers/http/nginx/mainline.nix |   1 +
- pkgs/servers/http/nginx/stable.nix   |   1 +
- 7 files changed, 199 insertions(+), 153 deletions(-)
- delete mode 100644 nixos/tests/nginx.nix
- create mode 100644 nixos/tests/nginx/basic.nix
- create mode 100644 nixos/tests/nginx/default.nix
+ nixos/tests/all-tests.nix              |   2 -
+ nixos/tests/nginx-etag-compression.nix |  50 -----------
+ nixos/tests/nginx-etag.nix             | 111 -----------------------
+ nixos/tests/nginx/default.nix          |   2 +
+ nixos/tests/nginx/etag-compression.nix |  55 ++++++++++++
+ nixos/tests/nginx/etag.nix             | 116 +++++++++++++++++++++++++
+ pkgs/servers/http/nginx/generic.nix    |   2 +-
+ 7 files changed, 174 insertions(+), 164 deletions(-)
+ delete mode 100644 nixos/tests/nginx-etag-compression.nix
+ delete mode 100644 nixos/tests/nginx-etag.nix
+ create mode 100644 nixos/tests/nginx/etag-compression.nix
+ create mode 100644 nixos/tests/nginx/etag.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 19ddf9ab9b64..fb452b6c93a2 100644
+index fb452b6c93a2..eda6aa80dfb3 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -1244,7 +1244,7 @@ in
-   nfs3 = handleTest ./nfs { version = 3; };
-   nfs4 = handleTest ./nfs { version = 4; };
-   nghttpx = runTest ./nghttpx.nix;
--  nginx = runTest ./nginx.nix;
-+  nginx = import ./nginx { inherit lib runTest; };
+@@ -1248,8 +1248,6 @@ in
    nginx-auth = runTest ./nginx-auth.nix;
    nginx-compression = runTest ./nginx-compression.nix;
    nginx-dynamic-modules = runTest ./nginx-dynamic-modules.nix;
-diff --git a/nixos/tests/nginx.nix b/nixos/tests/nginx.nix
+-  nginx-etag = runTest ./nginx-etag.nix;
+-  nginx-etag-compression = runTest ./nginx-etag-compression.nix;
+   nginx-globalredirect = runTest ./nginx-globalredirect.nix;
+   nginx-grpc-error-pages = runTest ./nginx-grpc-error-pages.nix;
+   nginx-http3 = import ./nginx-http3.nix { inherit pkgs runTest; };
+diff --git a/nixos/tests/nginx-etag-compression.nix b/nixos/tests/nginx-etag-compression.nix
 deleted file mode 100644
-index 8797da73a134..000000000000
---- a/nixos/tests/nginx.nix
+index a194c6fd26b4..000000000000
+--- a/nixos/tests/nginx-etag-compression.nix
 +++ /dev/null
-@@ -1,150 +0,0 @@
--# verifies:
--#   1. nginx generates config file with shared http context definitions above
--#      generated virtual hosts config.
--#   2. whether the ETag header is properly generated whenever we're serving
--#      files in Nix store paths
--#   3. nginx doesn't restart on configuration changes (only reloads)
+@@ -1,50 +0,0 @@
 -{ ... }:
 -{
--  name = "nginx";
--  meta = {
--    maintainers = [ ];
--  };
+-  name = "nginx-etag-compression";
+-
+-  nodes.machine =
+-    { pkgs, lib, ... }:
+-    {
+-      services.nginx = {
+-        enable = true;
+-        recommendedGzipSettings = true;
+-        virtualHosts.default = {
+-          root = pkgs.runCommandLocal "testdir" { } ''
+-            mkdir "$out"
+-            cat > "$out/index.html" <<EOF
+-            Hello, world!
+-            Hello, world!
+-            Hello, world!
+-            Hello, world!
+-            Hello, world!
+-            Hello, world!
+-            Hello, world!
+-            Hello, world!
+-            EOF
+-            ${pkgs.gzip}/bin/gzip -k "$out/index.html"
+-          '';
+-        };
+-      };
+-    };
+-
+-  testScript =
+-    { nodes, ... }:
+-    ''
+-      machine.wait_for_unit("nginx")
+-      machine.wait_for_open_port(80)
+-
+-      etag_plain = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:' http://127.0.0.1/")
+-      etag_gzip = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:gzip' http://127.0.0.1/")
+-
+-      with subtest("different representations have different etags"):
+-        assert etag_plain != etag_gzip, f"etags should differ: {etag_plain} == {etag_gzip}"
+-
+-      with subtest("etag for uncompressed response is reproducible"):
+-        etag_plain_repeat = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:' http://127.0.0.1/")
+-        assert etag_plain == etag_plain_repeat, f"etags should be the same: {etag_plain} != {etag_plain_repeat}"
+-
+-      with subtest("etag for compressed response is reproducible"):
+-        etag_gzip_repeat = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:gzip' http://127.0.0.1/")
+-        assert etag_gzip == etag_gzip_repeat, f"etags should be the same: {etag_gzip} != {etag_gzip_repeat}"
+-    '';
+-}
+diff --git a/nixos/tests/nginx-etag.nix b/nixos/tests/nginx-etag.nix
+deleted file mode 100644
+index a6ced2eba537..000000000000
+--- a/nixos/tests/nginx-etag.nix
++++ /dev/null
+@@ -1,111 +0,0 @@
+-{ ... }:
+-{
+-  name = "nginx-etag";
 -
 -  nodes = {
--    webserver =
+-    server =
 -      { pkgs, lib, ... }:
 -      {
+-        networking.firewall.enable = false;
 -        services.nginx.enable = true;
--        services.nginx.commonHttpConfig = ''
--          log_format ceeformat '@cee: {"status":"$status",'
--            '"request_time":$request_time,'
--            '"upstream_response_time":$upstream_response_time,'
--            '"pipe":"$pipe","bytes_sent":$bytes_sent,'
--            '"connection":"$connection",'
--            '"remote_addr":"$remote_addr",'
--            '"host":"$host",'
--            '"timestamp":"$time_iso8601",'
--            '"request":"$request",'
--            '"http_referer":"$http_referer",'
--            '"upstream_addr":"$upstream_addr"}';
--        '';
--        services.nginx.virtualHosts."0.my.test" = {
--          extraConfig = ''
--            access_log syslog:server=unix:/dev/log,facility=user,tag=mytag,severity=info ceeformat;
--            location /favicon.ico { allow all; access_log off; log_not_found off; }
--          '';
--        };
--
--        services.nginx.virtualHosts.localhost = {
--          root = pkgs.runCommand "testdir" { } ''
+-        services.nginx.virtualHosts.server = {
+-          root = pkgs.runCommandLocal "testdir" { } ''
 -            mkdir "$out"
--            echo hello world > "$out/index.html"
+-            cat > "$out/test.js" <<EOF
+-            document.getElementById('foobar').setAttribute('foo', 'bar');
+-            EOF
+-            cat > "$out/index.html" <<EOF
+-            <!DOCTYPE html>
+-            <div id="foobar">test</div>
+-            <script src="test.js"></script>
+-            EOF
 -          '';
 -        };
 -
--        services.nginx.enableReload = true;
--
--        specialisation.etagSystem.configuration = {
--          services.nginx.virtualHosts.localhost = {
+-        specialisation.pass-checks.configuration = {
+-          services.nginx.virtualHosts.server = {
 -            root = lib.mkForce (
--              pkgs.runCommand "testdir2" { } ''
+-              pkgs.runCommandLocal "testdir2" { } ''
 -                mkdir "$out"
--                echo content changed > "$out/index.html"
+-                cat > "$out/test.js" <<EOF
+-                document.getElementById('foobar').setAttribute('foo', 'yay');
+-                EOF
+-                cat > "$out/index.html" <<EOF
+-                <!DOCTYPE html>
+-                <div id="foobar">test</div>
+-                <script src="test.js"></script>
+-                EOF
 -              ''
 -            );
 -          };
 -        };
+-      };
 -
--        specialisation.justReloadSystem.configuration = {
--          services.nginx.virtualHosts."1.my.test".listen = [
--            {
--              addr = "127.0.0.1";
--              port = 8080;
--            }
+-    client =
+-      { pkgs, lib, ... }:
+-      {
+-        environment.systemPackages =
+-          let
+-            testRunner =
+-              pkgs.writers.writePython3Bin "test-runner"
+-                {
+-                  libraries = [ pkgs.python3Packages.selenium ];
+-                }
+-                ''
+-                  import os
+-                  import shutil
+-                  import time
+-
+-                  from selenium.webdriver import Firefox
+-                  from selenium.webdriver.firefox.options import Options
+-                  from selenium.webdriver.firefox.service import Service
+-
+-                  service = Service(shutil.which("geckodriver"))
+-
+-                  options = Options()
+-                  options.add_argument('--headless')
+-                  driver = Firefox(options=options, service=service)
+-
+-                  driver.implicitly_wait(20)
+-                  driver.get('http://server/')
+-                  driver.find_element('xpath', '//div[@foo="bar"]')
+-                  open('/tmp/passed_stage1', 'w')
+-
+-                  while not os.path.exists('/tmp/proceed'):
+-                      time.sleep(0.5)
+-
+-                  driver.get('http://server/')
+-                  driver.find_element('xpath', '//div[@foo="yay"]')
+-                  open('/tmp/passed', 'w')
+-                '';
+-          in
+-          [
+-            pkgs.firefox-unwrapped
+-            pkgs.geckodriver
+-            testRunner
 -          ];
--        };
--
--        specialisation.reloadRestartSystem.configuration = {
--          services.nginx.package = pkgs.nginxMainline;
--        };
--
--        specialisation.reloadWithErrorsSystem.configuration = {
--          services.nginx.package = pkgs.nginxMainline;
--          services.nginx.virtualHosts."!@$$(#*%".locations."~@#*$*!)".proxyPass = ";;;";
--        };
 -      };
 -  };
 -
 -  testScript =
 -    { nodes, ... }:
 -    let
--      etagSystem = "${nodes.webserver.system.build.toplevel}/specialisation/etagSystem";
--      justReloadSystem = "${nodes.webserver.system.build.toplevel}/specialisation/justReloadSystem";
--      reloadRestartSystem = "${nodes.webserver.system.build.toplevel}/specialisation/reloadRestartSystem";
--      reloadWithErrorsSystem = "${nodes.webserver.system.build.toplevel}/specialisation/reloadWithErrorsSystem";
+-      inherit (nodes.server.system.build) toplevel;
+-      newSystem = "${toplevel}/specialisation/pass-checks";
 -    in
 -    ''
--      url = "http://localhost/index.html"
+-      start_all()
 -
+-      server.wait_for_unit("nginx.service")
+-      client.wait_for_unit("multi-user.target")
+-      client.execute("test-runner >&2 &")
+-      client.wait_for_file("/tmp/passed_stage1")
 -
--      def check_etag():
--          etag = webserver.succeed(
--              f'curl -v {url} 2>&1 | sed -n -e "s/^< etag: *//ip"'
--          ).rstrip()
--          http_code = webserver.succeed(
--              f"curl -w '%{{http_code}}' --head --fail -H 'If-None-Match: {etag}' {url}"
--          )
--          assert http_code.split("\n")[-1] == "304"
+-      server.succeed(
+-          "${newSystem}/bin/switch-to-configuration test >&2"
+-      )
+-      client.succeed("touch /tmp/proceed")
 -
--          return etag
--
--
--      def wait_for_nginx_on_port(port):
--          webserver.wait_for_unit("nginx")
--          webserver.wait_for_open_port(port)
--
--
--      # nginx can be ready before multi-user.target, in which case switching to
--      # a different configuration might not realize it needs to restart nginx.
--      webserver.wait_for_unit("multi-user.target")
--
--      wait_for_nginx_on_port(80)
--
--      with subtest("check ETag if serving Nix store paths"):
--          old_etag = check_etag()
--          webserver.succeed(
--              "${etagSystem}/bin/switch-to-configuration test >&2"
--          )
--          wait_for_nginx_on_port(80)
--          new_etag = check_etag()
--          assert old_etag != new_etag
--
--      with subtest("config is reloaded on nixos-rebuild switch"):
--          webserver.succeed(
--              "${justReloadSystem}/bin/switch-to-configuration test >&2"
--          )
--          wait_for_nginx_on_port(8080)
--          webserver.fail("journalctl -u nginx | grep -q -i stopped")
--          webserver.succeed("journalctl -u nginx | grep -q -i reloaded")
--
--      with subtest("restart when nginx package changes"):
--          webserver.succeed(
--              "${reloadRestartSystem}/bin/switch-to-configuration test >&2"
--          )
--          wait_for_nginx_on_port(80)
--          webserver.succeed("journalctl -u nginx | grep -q -i stopped")
--
--      with subtest("nixos-rebuild --switch should fail when there are configuration errors"):
--          webserver.fail(
--              "${reloadWithErrorsSystem}/bin/switch-to-configuration test >&2"
--          )
--          webserver.succeed("[[ $(systemctl is-failed nginx-config-reload) == failed ]]")
--          webserver.succeed("[[ $(systemctl is-failed nginx) == active ]]")
--          # just to make sure operation is idempotent. During development I had a situation
--          # when first time it shows error, but stops showing it on subsequent rebuilds
--          webserver.fail(
--              "${reloadWithErrorsSystem}/bin/switch-to-configuration test >&2"
--          )
+-      client.wait_for_file("/tmp/passed")
 -    '';
 -}
-diff --git a/nixos/tests/nginx/basic.nix b/nixos/tests/nginx/basic.nix
+diff --git a/nixos/tests/nginx/default.nix b/nixos/tests/nginx/default.nix
+index 926ce3448576..afa3bd1d0e3b 100644
+--- a/nixos/tests/nginx/default.nix
++++ b/nixos/tests/nginx/default.nix
+@@ -15,6 +15,8 @@ recurseIntoAttrs (
+     in
+     mapAttrs (const callTest) {
+       basic = ./basic.nix;
++      etag = ./etag.nix;
++      etag-compression = ./etag-compression.nix;
+     }
+   ) packages
+ )
+diff --git a/nixos/tests/nginx/etag-compression.nix b/nixos/tests/nginx/etag-compression.nix
 new file mode 100644
-index 000000000000..65d9ea872e04
+index 000000000000..218c754eecfd
 --- /dev/null
-+++ b/nixos/tests/nginx/basic.nix
-@@ -0,0 +1,171 @@
-+# verifies:
-+#   1. nginx generates config file with shared http context definitions above
-+#      generated virtual hosts config.
-+#   2. whether the ETag header is properly generated whenever we're serving
-+#      files in Nix store paths
-+#   3. nginx doesn't restart on configuration changes (only reloads)
++++ b/nixos/tests/nginx/etag-compression.nix
+@@ -0,0 +1,55 @@
 +{
 +  mkPackage ? builtins.getAttr "nginx",
 +  name ? "default",
-+  lib,
 +  ...
 +}:
 +{
-+  name = "nginx-${name}";
-+  meta = {
-+    maintainers = with lib.maintainers; [ ma27 ];
-+  };
++  name = "nginx-etag-compression-${name}";
++
++  nodes.machine =
++    { pkgs, lib, ... }:
++    {
++      services.nginx = {
++        enable = true;
++        package = mkPackage pkgs;
++        recommendedGzipSettings = true;
++        virtualHosts.default = {
++          root = pkgs.runCommandLocal "testdir" { } ''
++            mkdir "$out"
++            cat > "$out/index.html" <<EOF
++            Hello, world!
++            Hello, world!
++            Hello, world!
++            Hello, world!
++            Hello, world!
++            Hello, world!
++            Hello, world!
++            Hello, world!
++            EOF
++            ${pkgs.gzip}/bin/gzip -k "$out/index.html"
++          '';
++        };
++      };
++    };
++
++  testScript =
++    { nodes, ... }:
++    ''
++      machine.wait_for_unit("nginx")
++      machine.wait_for_open_port(80)
++
++      etag_plain = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:' http://127.0.0.1/")
++      etag_gzip = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:gzip' http://127.0.0.1/")
++
++      with subtest("different representations have different etags"):
++        assert etag_plain != etag_gzip, f"etags should differ: {etag_plain} == {etag_gzip}"
++
++      with subtest("etag for uncompressed response is reproducible"):
++        etag_plain_repeat = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:' http://127.0.0.1/")
++        assert etag_plain == etag_plain_repeat, f"etags should be the same: {etag_plain} != {etag_plain_repeat}"
++
++      with subtest("etag for compressed response is reproducible"):
++        etag_gzip_repeat = machine.succeed("curl -s -w'%header{etag}' -o/dev/null -H 'Accept-encoding:gzip' http://127.0.0.1/")
++        assert etag_gzip == etag_gzip_repeat, f"etags should be the same: {etag_gzip} != {etag_gzip_repeat}"
++    '';
++}
+diff --git a/nixos/tests/nginx/etag.nix b/nixos/tests/nginx/etag.nix
+new file mode 100644
+index 000000000000..1748acb75845
+--- /dev/null
++++ b/nixos/tests/nginx/etag.nix
+@@ -0,0 +1,116 @@
++{
++  mkPackage ? builtins.getAttr "nginx",
++  name ? "default",
++  ...
++}:
++{
++  name = "nginx-etag-${name}";
 +
 +  nodes = {
-+    webserver =
++    server =
++      { pkgs, lib, ... }:
 +      {
-+        config,
-+        pkgs,
-+        lib,
-+        ...
-+      }:
-+      {
++        networking.firewall.enable = false;
 +        services.nginx.enable = true;
 +        services.nginx.package = mkPackage pkgs;
-+        services.nginx.commonHttpConfig = ''
-+          log_format ceeformat '@cee: {"status":"$status",'
-+            '"request_time":$request_time,'
-+            '"upstream_response_time":$upstream_response_time,'
-+            '"pipe":"$pipe","bytes_sent":$bytes_sent,'
-+            '"connection":"$connection",'
-+            '"remote_addr":"$remote_addr",'
-+            '"host":"$host",'
-+            '"timestamp":"$time_iso8601",'
-+            '"request":"$request",'
-+            '"http_referer":"$http_referer",'
-+            '"upstream_addr":"$upstream_addr"}';
-+        '';
-+        services.nginx.virtualHosts."0.my.test" = {
-+          extraConfig = ''
-+            access_log syslog:server=unix:/dev/log,facility=user,tag=mytag,severity=info ceeformat;
-+            location /favicon.ico { allow all; access_log off; log_not_found off; }
-+          '';
-+        };
-+
-+        services.nginx.virtualHosts.localhost = {
-+          root = pkgs.runCommand "testdir" { } ''
++        services.nginx.virtualHosts.server = {
++          root = pkgs.runCommandLocal "testdir" { } ''
 +            mkdir "$out"
-+            echo hello world > "$out/index.html"
++            cat > "$out/test.js" <<EOF
++            document.getElementById('foobar').setAttribute('foo', 'bar');
++            EOF
++            cat > "$out/index.html" <<EOF
++            <!DOCTYPE html>
++            <div id="foobar">test</div>
++            <script src="test.js"></script>
++            EOF
 +          '';
 +        };
 +
-+        services.nginx.enableReload = true;
++        specialisation.pass-checks.configuration = {
++          services.nginx.virtualHosts.server = {
++            root = lib.mkForce (
++              pkgs.runCommandLocal "testdir2" { } ''
++                mkdir "$out"
++                cat > "$out/test.js" <<EOF
++                document.getElementById('foobar').setAttribute('foo', 'yay');
++                EOF
++                cat > "$out/index.html" <<EOF
++                <!DOCTYPE html>
++                <div id="foobar">test</div>
++                <script src="test.js"></script>
++                EOF
++              ''
++            );
++          };
++        };
++      };
 +
-+        specialisation = lib.mkMerge [
-+          {
-+            etagSystem.configuration = {
-+              services.nginx.virtualHosts.localhost = {
-+                root = lib.mkForce (
-+                  pkgs.runCommand "testdir2" { } ''
-+                    mkdir "$out"
-+                    echo content changed > "$out/index.html"
-+                  ''
-+                );
-+              };
-+            };
-+            justReloadSystem.configuration = {
-+              services.nginx.virtualHosts."1.my.test".listen = [
++    client =
++      { pkgs, lib, ... }:
++      {
++        environment.systemPackages =
++          let
++            testRunner =
++              pkgs.writers.writePython3Bin "test-runner"
 +                {
-+                  addr = "127.0.0.1";
-+                  port = 8080;
++                  libraries = [ pkgs.python3Packages.selenium ];
 +                }
-+              ];
-+            };
-+          }
-+          (lib.mkIf (config.services.nginx.package.flavor == "stable") {
-+            reloadRestartSystem.configuration = {
-+              services.nginx.package = lib.mkForce pkgs.nginxMainline;
-+            };
++                ''
++                  import os
++                  import shutil
++                  import time
 +
-+            reloadWithErrorsSystem.configuration = {
-+              services.nginx.package = lib.mkForce pkgs.nginxMainline;
-+              services.nginx.virtualHosts."!@$$(#*%".locations."~@#*$*!)".proxyPass = ";;;";
-+            };
-+          })
-+        ];
++                  from selenium.webdriver import Firefox
++                  from selenium.webdriver.firefox.options import Options
++                  from selenium.webdriver.firefox.service import Service
++
++                  service = Service(shutil.which("geckodriver"))
++
++                  options = Options()
++                  options.add_argument('--headless')
++                  driver = Firefox(options=options, service=service)
++
++                  driver.implicitly_wait(20)
++                  driver.get('http://server/')
++                  driver.find_element('xpath', '//div[@foo="bar"]')
++                  open('/tmp/passed_stage1', 'w')
++
++                  while not os.path.exists('/tmp/proceed'):
++                      time.sleep(0.5)
++
++                  driver.get('http://server/')
++                  driver.find_element('xpath', '//div[@foo="yay"]')
++                  open('/tmp/passed', 'w')
++                '';
++          in
++          [
++            pkgs.firefox-unwrapped
++            pkgs.geckodriver
++            testRunner
++          ];
 +      };
 +  };
 +
 +  testScript =
 +    { nodes, ... }:
 +    let
-+      etagSystem = "${nodes.webserver.system.build.toplevel}/specialisation/etagSystem";
-+      justReloadSystem = "${nodes.webserver.system.build.toplevel}/specialisation/justReloadSystem";
++      inherit (nodes.server.system.build) toplevel;
++      newSystem = "${toplevel}/specialisation/pass-checks";
 +    in
 +    ''
-+      url = "http://localhost/index.html"
++      start_all()
 +
++      server.wait_for_unit("nginx.service")
++      client.wait_for_unit("multi-user.target")
++      client.execute("test-runner >&2 &")
++      client.wait_for_file("/tmp/passed_stage1")
 +
-+      def check_etag():
-+          etag = webserver.succeed(
-+              f'curl -v {url} 2>&1 | sed -n -e "s/^< etag: *//ip"'
-+          ).rstrip()
-+          http_code = webserver.succeed(
-+              f"curl -w '%{{http_code}}' --head --fail -H 'If-None-Match: {etag}' {url}"
-+          )
-+          assert http_code.split("\n")[-1] == "304"
++      server.succeed(
++          "${newSystem}/bin/switch-to-configuration test >&2"
++      )
++      client.succeed("touch /tmp/proceed")
 +
-+          return etag
-+
-+
-+      def wait_for_nginx_on_port(port):
-+          webserver.wait_for_unit("nginx")
-+          webserver.wait_for_open_port(port)
-+
-+
-+      # nginx can be ready before multi-user.target, in which case switching to
-+      # a different configuration might not realize it needs to restart nginx.
-+      webserver.wait_for_unit("multi-user.target")
-+
-+      wait_for_nginx_on_port(80)
-+
-+      with subtest("check ETag if serving Nix store paths"):
-+          old_etag = check_etag()
-+          webserver.succeed(
-+              "${etagSystem}/bin/switch-to-configuration test >&2"
-+          )
-+          wait_for_nginx_on_port(80)
-+          new_etag = check_etag()
-+          assert old_etag != new_etag
-+
-+      with subtest("config is reloaded on nixos-rebuild switch"):
-+          webserver.succeed(
-+              "${justReloadSystem}/bin/switch-to-configuration test >&2"
-+          )
-+          wait_for_nginx_on_port(8080)
-+          webserver.fail("journalctl -u nginx | grep -q -i stopped")
-+          webserver.succeed("journalctl -u nginx | grep -q -i reloaded")
-+
-+      ${lib.optionalString (nodes.webserver.services.nginx.package.flavor == "stable") (
-+        let
-+          reloadRestartSystem = "${nodes.webserver.system.build.toplevel}/specialisation/reloadRestartSystem";
-+          reloadWithErrorsSystem = "${nodes.webserver.system.build.toplevel}/specialisation/reloadWithErrorsSystem";
-+        in
-+        ''
-+          with subtest("restart when nginx package changes"):
-+              webserver.succeed(
-+                  "${reloadRestartSystem}/bin/switch-to-configuration test >&2"
-+              )
-+              wait_for_nginx_on_port(80)
-+              webserver.succeed("journalctl -u nginx | grep -q -i stopped")
-+
-+          with subtest("nixos-rebuild --switch should fail when there are configuration errors"):
-+              webserver.fail(
-+                  "${reloadWithErrorsSystem}/bin/switch-to-configuration test >&2"
-+              )
-+              webserver.succeed("[[ $(systemctl is-failed nginx-config-reload) == failed ]]")
-+              webserver.succeed("[[ $(systemctl is-failed nginx) == active ]]")
-+              # just to make sure operation is idempotent. During development I had a situation
-+              # when first time it shows error, but stops showing it on subsequent rebuilds
-+              webserver.fail(
-+                  "${reloadWithErrorsSystem}/bin/switch-to-configuration test >&2"
-+              )
-+        ''
-+      )}
++      client.wait_for_file("/tmp/passed")
 +    '';
 +}
-diff --git a/nixos/tests/nginx/default.nix b/nixos/tests/nginx/default.nix
-new file mode 100644
-index 000000000000..926ce3448576
---- /dev/null
-+++ b/nixos/tests/nginx/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, runTest, ... }:
-+let
-+  inherit (lib) recurseIntoAttrs mapAttrs const;
-+
-+  packages = {
-+    mainline = builtins.getAttr "nginxMainline";
-+    stable = builtins.getAttr "nginxStable";
-+  };
-+in
-+recurseIntoAttrs (
-+  mapAttrs (
-+    name: mkPackage:
-+    let
-+      callTest = path: runTest (import path { inherit mkPackage name lib; });
-+    in
-+    mapAttrs (const callTest) {
-+      basic = ./basic.nix;
-+    }
-+  ) packages
-+)
 diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 17c29bff7ef3..29e0e8e0e0d7 100644
+index 29e0e8e0e0d7..7bc66f232e97 100644
 --- a/pkgs/servers/http/nginx/generic.nix
 +++ b/pkgs/servers/http/nginx/generic.nix
-@@ -32,6 +32,7 @@ outer@{
-   pname ? "nginx",
-   version,
-   nginxVersion ? version,
-+  flavor ? "stable",
-   src ? null, # defaults to upstream nginx ${version}
-   hash ? null, # when not specifying src
-   configureFlags ? [ ],
-@@ -313,11 +314,13 @@ mkDerivation {
-     postInstall + dynamicPost;
- 
-   passthru = {
--    inherit modules dynamicModules;
-+    inherit modules dynamicModules flavor;
-     tests =
+@@ -319,11 +319,11 @@ mkDerivation {
        passthru.tests or {
-+        inherit (nixosTests.nginx.${flavor})
-+          basic
-+          ;
+         inherit (nixosTests.nginx.${flavor})
+           basic
++          etag
+           ;
          inherit (nixosTests)
--          nginx
            nginx-auth
            nginx-dynamic-modules
-           nginx-etag
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index 953b95ff0c38..433699d6f168 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -3,4 +3,5 @@
- callPackage ./generic.nix args {
-   version = "1.31.8";
-   hash = "sha256-BlK3YLO3ctLsF7R8L8FdmpXm/jXNW4d+rcGmLZvHWvE=";
-+  flavor = "mainline";
- }
-diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
-index 72e2e43222ad..23deb5c95659 100644
---- a/pkgs/servers/http/nginx/stable.nix
-+++ b/pkgs/servers/http/nginx/stable.nix
-@@ -3,4 +3,5 @@
- callPackage ./generic.nix args {
-   version = "1.30.6";
-   hash = "sha256-PPRvXtdQTUYBJYZre+qZ+zV/MdiH4uY7NVAzEOm4tsg=";
-+  flavor = "stable";
- }
+-          nginx-etag
+           nginx-etag-compression
+           nginx-globalredirect
+           nginx-http3
