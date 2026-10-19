@@ -1,51 +1,60 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.xiaomi_miio_fan: init at 2026.8.0.0
-Date: Mon, 19 Oct 2026 11:20:47 +0000
-Message-ID: <575957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.xiaomi_miio_fan: init at 2026.8.0.0
+Date: Mon, 19 Oct 2026 11:20:48 +0000
+Message-ID: <575957.patch.6d93eff5695b@nixpkgs.nixlore.dev>
+In-Reply-To: <575957@nixpkgs.nixlore.dev>
+References: <575957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575957/commits/6d93eff5695b88a77c07509d7d0a7c83ccb5a626
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Home Assistant integration for Xiaomi Mi Smart Fans.
-
-https://github.com/syssi/xiaomi_fan
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575957
-base-commit: 49838cd33209d1c58ceac0646f90d3823b5c0e34
+ .../xiaomi_miio_fan/package.nix               | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/xiaomi_miio_fan/package.nix
+
+diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miio_fan/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miio_fan/package.nix
+new file mode 100644
+index 000000000000..1ae4aa2adcc9
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/xiaomi_miio_fan/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  construct,
++  python-miio,
++}:
++
++buildHomeAssistantComponent (finalAttrs: {
++  owner = "syssi";
++  domain = "xiaomi_miio_fan";
++  version = "2026.8.0.0";
++
++  src = fetchFromGitHub {
++    inherit (finalAttrs) owner;
++    repo = "xiaomi_fan";
++    tag = finalAttrs.version;
++    hash = "sha256-ad70/bcLis+ZEGqAyQY0P7YX09A/pyQ/nlRdBGt2IOQ=";
++  };
++
++  dependencies = [
++    construct
++    python-miio
++  ];
++
++  ignoreVersionRequirement = [ "construct" ];
++
++  meta = {
++    description = "Home Assistant integration for Xiaomi Mi Smart Fans";
++    homepage = "https://github.com/syssi/xiaomi_fan";
++    changelog = "https://github.com/syssi/xiaomi_fan/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ charludo ];
++  };
++})
