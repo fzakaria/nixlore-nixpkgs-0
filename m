@@ -1,15 +1,15 @@
-From: "podocarp" <podocarp@users.noreply.github.com>
+From: "jyap808" <jyap808@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] speedtest-ookla-exporter: init at 1.1.4 + nixos/prometheus-exporters: init speedtest-ookla-exporter
-Date: Wed, 07 Oct 2026 06:56:54 +0000
-Message-ID: <467982.closed.1791356214@nixpkgs.nixlore.dev>
-In-Reply-To: <467982@nixpkgs.nixlore.dev>
-References: <467982@nixpkgs.nixlore.dev>
+Subject: Re: FreeCAD: FreeCAD 1.0.2 crashes when opening any file dialog
+Date: Mon, 19 Oct 2026 08:33:28 +0000
+Message-ID: <467783.c6263086113@nixpkgs.nixlore.dev>
+In-Reply-To: <467783@nixpkgs.nixlore.dev>
+References: <467783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467982
-X-GitHub-Login: podocarp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467783#issuecomment-6263086113
+X-GitHub-Login: jyap808
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This should be resolved with the merged #520037
