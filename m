@@ -1,86 +1,30 @@
-From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.config-template-card: init at 1.3.6
-Date: Mon, 19 Oct 2026 11:54:46 +0000
-Message-ID: <575972.patch.d2dd24d4cad3@nixpkgs.nixlore.dev>
-In-Reply-To: <575972@nixpkgs.nixlore.dev>
-References: <575972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exegol: 6.0.1 -> 6.0.2
+Date: Mon, 19 Oct 2026 11:54:57 +0000
+Message-ID: <575844.c6266604654@nixpkgs.nixlore.dev>
+In-Reply-To: <575844@nixpkgs.nixlore.dev>
+References: <575844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575972/commits/d2dd24d4cad33349cdc992dd36dfbabaff667802
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575844#issuecomment-6266604654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../config-template-card/package.nix          | 61 +++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/config-template-card/package.nix
+@Macbucheron1 wants to merge this PR.
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/config-template-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/config-template-card/package.nix
-new file mode 100644
-index 000000000000..66aca822e677
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/config-template-card/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  fetchYarnDeps,
-+  nodejs,
-+  yarnConfigHook,
-+  yarnBuildHook,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "config-template-card";
-+  version = "1.3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "iantrich";
-+    repo = "config-template-card";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Vly812iOkER7XUDcAYgxCipfX/j4slVUaX+QFqZSobA=";
-+  };
-+
-+  offlineCache = fetchYarnDeps {
-+    yarnLock = finalAttrs.src + "/yarn.lock";
-+    hash = "sha256-xXU/0od1FTge40S4slwL1gpTKrH0Y/JgcUP+kvcon8o=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    yarnConfigHook
-+    yarnBuildHook
-+  ];
-+
-+  # rollup-plugin-typescript2 tries to require tslib/package.json, but the bundled tslib 2.1.0 uses the legacy "./": "./" exports subpath pattern,
-+  # which newer Node no longer honours. Rewrite it to the supported wildcard form.
-+  preBuild = ''
-+    substituteInPlace node_modules/rollup-plugin-typescript2/node_modules/tslib/package.json \
-+      --replace-fail '"./": "./"' '"./*": "./*"'
-+  '';
-+
-+  # `build` also runs eslint
-+  yarnBuildScript = "rollup";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 dist/config-template-card.js $out/config-template-card.js
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Templatable Lovelace configurations";
-+    homepage = "https://github.com/iantrich/config-template-card";
-+    changelog = "https://github.com/iantrich/config-template-card/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ charludo ];
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Macbucheron1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Macbucheron1 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
