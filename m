@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] linux-firmware: 20260916 -> 20261019
-Date: Mon, 19 Oct 2026 19:48:57 +0000
-Message-ID: <576088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-firmware: 20260916 -> 20261019
+Date: Mon, 19 Oct 2026 19:48:58 +0000
+Message-ID: <576088.patch.b3e729383427@nixpkgs.nixlore.dev>
+In-Reply-To: <576088@nixpkgs.nixlore.dev>
+References: <576088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576088/commits/b3e729383427ce5c91c2d715d0910416941268bf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #576085.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://gitlab.com/kernel-firmware/linux-firmware/-/compare/20260916...20261019
+(cherry picked from commit 031dad59de798c95f93440a1e01ae881d48a4179)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576088
-base-commit: ee1a640d1b8777cbf08e6cb95c95a5e56cfe081f
+ pkgs/by-name/li/linux-firmware/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/linux-firmware/package.nix b/pkgs/by-name/li/linux-firmware/package.nix
+index 0919d3131dbd..c158a737b16d 100644
+--- a/pkgs/by-name/li/linux-firmware/package.nix
++++ b/pkgs/by-name/li/linux-firmware/package.nix
+@@ -23,13 +23,13 @@ let
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "linux-firmware";
+-  version = "20260916";
++  version = "20261019";
+ 
+   src = fetchFromGitLab {
+     owner = "kernel-firmware";
+     repo = "linux-firmware";
+     tag = version;
+-    hash = "sha256-VbDTRN/i+a1BrKnDtdDFxanp3BQujBhe9CyWay9GTXY=";
++    hash = "sha256-0LreLm2Syct6IHCZpE9uJorhl1H3l3fBEMZR/Cy1AVI=";
+   };
+ 
+   postUnpack = ''
