@@ -1,15 +1,17 @@
-From: "SeTSeR" <SeTSeR@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] far2l: 2.9.1-unstable-2026-10-10 -> _2.9.1-unstable-2026-10-10
-Date: Mon, 19 Oct 2026 20:58:40 +0000
-Message-ID: <575859.closed.1792443520@nixpkgs.nixlore.dev>
-In-Reply-To: <575859@nixpkgs.nixlore.dev>
-References: <575859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samblaster: add riscv64-linux support
+Date: Mon, 19 Oct 2026 20:58:42 +0000
+Message-ID: <575571.r5577693627@nixpkgs.nixlore.dev>
+In-Reply-To: <575571@nixpkgs.nixlore.dev>
+References: <575571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575859
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575571#pullrequestreview-5577693627
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
