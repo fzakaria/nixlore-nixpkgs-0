@@ -1,38 +1,19 @@
-From: "Anund" <anundm@gmail.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocmPackages.hiprt: fix build failure
-Date: Mon, 19 Oct 2026 16:23:44 +0000
-Message-ID: <576039.patch.caab10afaa89@nixpkgs.nixlore.dev>
-In-Reply-To: <576039@nixpkgs.nixlore.dev>
-References: <576039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidraw: 1.6.5 -> 1.6.6
+Date: Mon, 19 Oct 2026 16:23:50 +0000
+Message-ID: <575762.r5574536014@nixpkgs.nixlore.dev>
+In-Reply-To: <575762@nixpkgs.nixlore.dev>
+References: <575762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576039/commits/caab10afaa89d68316ab2aa30f2a0bd8b073ae09
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575762#pullrequestreview-5574536014
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recent change somewhere on staging changed the way cmake invokes
-a command. Instead of calling a .sh file passed to a command cmake fails
-silently instead? In this case hiprt never calls bakeKernel.sh which
-means it never creates hiprt/cache/Kernels.h (and other files). Add
-bash to the command to fix the build.
----
- pkgs/development/rocm-modules/hiprt/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/rocm-modules/hiprt/default.nix b/pkgs/development/rocm-modules/hiprt/default.nix
-index bd2a9f6f11fd..f3d0d9b64abd 100644
---- a/pkgs/development/rocm-modules/hiprt/default.nix
-+++ b/pkgs/development/rocm-modules/hiprt/default.nix
-@@ -21,6 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     substituteInPlace contrib/Orochi/contrib/hipew/src/hipew.cpp --replace-fail '"/opt/rocm/hip/lib/' '"${clr}/lib'
-     substituteInPlace hiprt/hiprt_libpath.h --replace-fail '"/opt/rocm/hip/lib/' '"${clr}/lib/'
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail \
-+        'COMMAND ''${CMAKE_CURRENT_SOURCE_DIR}/tools/bakeKernel.sh' \
-+        'COMMAND bash ''${CMAKE_CURRENT_SOURCE_DIR}/tools/bakeKernel.sh'
-   '';
- 
-   nativeBuildInputs = [
+Builds and works as expected on `x86_64-linux`.
+
+Reviewed-by: PhiliPdB <PhiliPdB@users.noreply.github.com>
