@@ -1,19 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml-server: 1.2026.8 -> 1.2026.9
-Date: Mon, 19 Oct 2026 11:12:39 +0000
-Message-ID: <575721.r5570692419@nixpkgs.nixlore.dev>
-In-Reply-To: <575721@nixpkgs.nixlore.dev>
-References: <575721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magpie: init at 0.1.1290
+Date: Mon, 19 Oct 2026 11:12:40 +0000
+Message-ID: <575839.rc4313138948@nixpkgs.nixlore.dev>
+In-Reply-To: <575839.patch.6010c68c6ffe@nixpkgs.nixlore.dev>
+References: <575839@nixpkgs.nixlore.dev> <575839.patch.6010c68c6ffe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575721#pullrequestreview-5570692419
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575839#discussion_r4313138948
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/magpie/package.nix b/pkgs/by-name/ma/magpie/package.nix
+> @@ -0,0 +1,201 @@
+> [...]
+> +          '<key>LSMinimumSystemVersion</key><string>${stdenv.hostPlatform.darwinMinVersion}</string>'
+> +    ''
+> +    + ''
+> +      install -Dm644 LICENSE "$out/share/licenses/${finalAttrs.pname}/LICENSE"
+> +    '';
+> +
+> +  # wrapGAppsHook3 reads gappsWrapperArgs in preFixup.
+> +  preFixup =
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Is it possible simplify {pre,post}Fixup?  e.g. we could set dontWrapGApps and do all wrapping manually?
