@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.amplitude-analytics: 1.2.3 -> 1.3.0
-Date: Mon, 19 Oct 2026 22:47:18 +0000
-Message-ID: <575491.c6279039804@nixpkgs.nixlore.dev>
-In-Reply-To: <575491@nixpkgs.nixlore.dev>
-References: <575491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.divyanshuagrawal.competitive-programming-helper: 2026.9.1789578855 -> 2026.10.1792170155
+Date: Mon, 19 Oct 2026 22:50:29 +0000
+Message-ID: <575471.c6279084125@nixpkgs.nixlore.dev>
+In-Reply-To: <575471@nixpkgs.nixlore.dev>
+References: <575471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575491#issuecomment-6279039804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575471#issuecomment-6279084125
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
 
-Command: `nixpkgs-review pr 575491`
-Commit: [`484a8e0db746619069a66c0cb0714836c180a23a`](https://github.com/NixOS/nixpkgs/commit/484a8e0db746619069a66c0cb0714836c180a23a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/484a8e0db746619069a66c0cb0714836c180a23a..pull/575491/head))
-Merge: [`73d2f842ca6fbbd91defd84db88c9ba1fd75afdf`](https://github.com/NixOS/nixpkgs/commit/73d2f842ca6fbbd91defd84db88c9ba1fd75afdf)
+Command: `nixpkgs-review pr 575471`
+Commit: [`55ed1910d38b6ecfec84d9a16bec3f95092f7380`](https://github.com/NixOS/nixpkgs/commit/55ed1910d38b6ecfec84d9a16bec3f95092f7380) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55ed1910d38b6ecfec84d9a16bec3f95092f7380..pull/575471/head))
+Merge: [`efb8e6b5e0e26ea81b89e1cc8a7ec9807b8140d7`](https://github.com/NixOS/nixpkgs/commit/efb8e6b5e0e26ea81b89e1cc8a7ec9807b8140d7)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39335286090/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39336614964/attempts/1
 
 Download packages from cache:
 
@@ -32,10 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/s785dl7w3gmw4m37s9i5pvq4mr53f2nh-python3.14-amplitude-analytics-1.3.0-dist \
-  /nix/store/xwi0qkyiy7mq6ww889pnragblafhymh5-python3.13-amplitude-analytics-1.3.0-dist \
-  /nix/store/8cmmqb5q6nn0i29rv7yywq2vygsr1f6x-python3.14-amplitude-analytics-1.3.0 \
-  /nix/store/lz6ix16d7pbxdak4sc8d2wi0ns1jarxr-python3.13-amplitude-analytics-1.3.0
+  /nix/store/j60z83cdyaz342x2azb0q7jaslcfldhc-vscode-extension-DivyanshuAgrawal-competitive-programming-helper-2026.10.1792170155
 ```
 - `aarch64-linux`
 ```shell
@@ -45,10 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/myi62hc1vb6ra5zgir6cdh47ngsmcj3l-python3.13-amplitude-analytics-1.3.0-dist \
-  /nix/store/apl4gczg4v87qrf0c97iq1dxhkvfh3v3-python3.14-amplitude-analytics-1.3.0-dist \
-  /nix/store/mhv8j8b7miydxhpnxpgqymn2x7zy2zdi-python3.14-amplitude-analytics-1.3.0 \
-  /nix/store/q8b6fm4yjrxigifwzdkai800slnf97hi-python3.13-amplitude-analytics-1.3.0
+  /nix/store/z6qkxfbdw40saf5gvplk0p9d7qkdh4my-vscode-extension-DivyanshuAgrawal-competitive-programming-helper-2026.10.1792170155
 ```
 - `aarch64-darwin`
 ```shell
@@ -58,47 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/sj74k13vjbcd3hcp7ql5shbrn9lplgjm-python3.13-amplitude-analytics-1.3.0-dist \
-  /nix/store/fnsixf0nkv21mjs73ic2hrk49qn1x4s1-python3.13-amplitude-analytics-1.3.0
+  /nix/store/znmqrsi69mvhbf3b91d9z4ix3299rhl0-vscode-extension-DivyanshuAgrawal-competitive-programming-helper-2026.10.1792170155
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 3 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- prefect
-- python314Packages.prefect
-- python313Packages.prefect
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.amplitude-analytics
-- python314Packages.amplitude-analytics
+- vscode-extensions.divyanshuagrawal.competitive-programming-helper
 
 ---
 ### `aarch64-linux`
 
-  :x: 3 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- python313Packages.prefect
-- prefect
-- python314Packages.prefect
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.amplitude-analytics
-- python314Packages.amplitude-analytics
+- vscode-extensions.divyanshuagrawal.competitive-programming-helper
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 4 packages failed to build:
-
-- prefect
-- python313Packages.prefect
-- python314Packages.amplitude-analytics
-- python314Packages.prefect
-
   :white_check_mark: 1 package built:
 
-- python313Packages.amplitude-analytics
+- vscode-extensions.divyanshuagrawal.competitive-programming-helper
