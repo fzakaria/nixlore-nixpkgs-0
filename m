@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wangl-cc" <wangl-cc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ha-garmin: 0.1.49 -> 0.1.52
-Date: Mon, 19 Oct 2026 10:20:18 +0000
-Message-ID: <575948.patch.04ef2f3a8dd8@nixpkgs.nixlore.dev>
-In-Reply-To: <575948@nixpkgs.nixlore.dev>
-References: <575948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maa-assistant-arknights: 5.24.2 -> 6.22.0
+Date: Mon, 19 Oct 2026 10:23:21 +0000
+Message-ID: <575756.rc4312704034@nixpkgs.nixlore.dev>
+In-Reply-To: <575756.rc4310040684@nixpkgs.nixlore.dev>
+References: <575756@nixpkgs.nixlore.dev> <575756.rc4310040684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575948/commits/04ef2f3a8dd8a5744953d1df398ce48233574326
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575756#discussion_r4312704034
+X-GitHub-Login: wangl-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ha-garmin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ma/maa-assistant-arknights/fastdeploy-ppocr.nix b/pkgs/by-name/ma/maa-assistant-arknights/fastdeploy-ppocr.nix
+> @@ -16,14 +16,14 @@ let
+> [...]
+>    src = fetchFromGitHub {
+> -    owner = "MaaAssistantArknights";
+> +    owner = "MaaXYZ";
+>      repo = "FastDeploy";
+> -    # follows but not fully follows https://github.com/MaaAssistantArknights/MaaDeps/blob/master/vcpkg-overlay/ports/maa-fastdeploy/portfile.cmake#L4
+> -    rev = "0db6000aaac250824266ac37451f43ce272d80a3";
+> -    hash = "sha256-5TItnPDc5WShpZAgBYeqgI9KKkk3qw/M8HPMlq/H4BM=";
+> +    # Match MaaDeps v2.14.1, used by MAA 6.20.0.
 
-diff --git a/pkgs/development/python-modules/ha-garmin/default.nix b/pkgs/development/python-modules/ha-garmin/default.nix
-index c51c5794e0c7..c615771f3b9c 100644
---- a/pkgs/development/python-modules/ha-garmin/default.nix
-+++ b/pkgs/development/python-modules/ha-garmin/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ha-garmin";
--  version = "0.1.49";
-+  version = "0.1.52";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cyberjunky";
-     repo = "ha-garmin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6qYFeyLlW5udr0paOz1tVLm0TsaLwEvkaFVILan4oNQ=";
-+    hash = "sha256-EyVuv6V9uIifn0tLf12kcutEUvlFN4GZ7B3p6Lp31nI=";
-   };
- 
-   build-system = [ setuptools ];
+I have added some URLs to related files, which should be helpful.
