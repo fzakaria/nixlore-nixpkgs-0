@@ -1,53 +1,62 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] reaction: 2.5.1 -> 2.6.0; nixos/tests/reaction: test plugins
-Date: Mon, 19 Oct 2026 08:05:37 +0000
-Message-ID: <575873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] reaction: 2.5.1 -> 2.6.0
+Date: Mon, 19 Oct 2026 08:05:38 +0000
+Message-ID: <575873.patch.08d8ddd5b811@nixpkgs.nixlore.dev>
+In-Reply-To: <575873@nixpkgs.nixlore.dev>
+References: <575873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575873/commits/08d8ddd5b8111214ae39d7eb9cd543c34263ed8b
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **reaction: 2.5.1 -> 2.6.0**
-- **reaction-plugins: share cargoDeps from reaction derivation**
-- **nixos/tests/reaction: test plugins**
+reaction-plugins.reaction-plugin-httpban: init
 
-replaces/closes #575185
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575873
-base-commit: 1f37570233cc9bdac54a58054daccee1e91d989d
+ pkgs/by-name/re/reaction/package.nix                      | 6 +++---
+ .../re/reaction/plugins/reaction-plugin-httpban.nix       | 8 ++++++++
+ 2 files changed, 11 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/re/reaction/plugins/reaction-plugin-httpban.nix
+
+diff --git a/pkgs/by-name/re/reaction/package.nix b/pkgs/by-name/re/reaction/package.nix
+index 2ac26aeb3a47..cd07c205f522 100644
+--- a/pkgs/by-name/re/reaction/package.nix
++++ b/pkgs/by-name/re/reaction/package.nix
+@@ -13,17 +13,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "reaction";
+-  version = "2.5.1";
++  version = "2.6.0";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "ppom";
+     repo = "reaction";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-a1ioQ+1CvC22tUeyVG8A7hciP+bXvX/UcRi0++To5Ik=";
++    hash = "sha256-8AAebeVbonWipmdwwdHp5W+uDBa9ueMZ50eYWfqGKV0=";
+   };
+ 
+-  cargoHash = "sha256-qbhNswQW6ExkMQ+KiAr50EOLiDScwm9hILiiN9GxGWU=";
++  cargoHash = "sha256-SOMYAdaMY3GGJotZRRY62rV9L0p86OJodC291oc76YQ=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+diff --git a/pkgs/by-name/re/reaction/plugins/reaction-plugin-httpban.nix b/pkgs/by-name/re/reaction/plugins/reaction-plugin-httpban.nix
+new file mode 100644
+index 000000000000..eecd54876b96
+--- /dev/null
++++ b/pkgs/by-name/re/reaction/plugins/reaction-plugin-httpban.nix
+@@ -0,0 +1,8 @@
++{
++  reaction,
++  cmake,
++  ...
++}:
++reaction.mkReactionPlugin "reaction-plugin-httpban" {
++  nativeBuildInputs = [ cmake ];
++}
