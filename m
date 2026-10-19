@@ -1,12 +1,12 @@
 From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/36] rocmPackages: 7.2.3 -> 10.1.0
-Date: Mon, 19 Oct 2026 09:04:23 +0000
-Message-ID: <573885.rc4312036309@nixpkgs.nixlore.dev>
+Date: Mon, 19 Oct 2026 09:44:51 +0000
+Message-ID: <573885.rc4312372619@nixpkgs.nixlore.dev>
 In-Reply-To: <573885.rc4277916394@nixpkgs.nixlore.dev>
 References: <573885@nixpkgs.nixlore.dev> <573885.rc4277916394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885#discussion_r4312036309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885#discussion_r4312372619
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  }
 > +  # Kept conditional so that derivations for older LLVMs stay unchanged.
 
-https://github.com/llvm/llvm-project/blob/llvmorg-20.1.8/openmp/runtime/cmake/LibompExports.cmake#L49
-Logic and fix for this issue seems wrong. Writing to src/../exports was present as far back as at least 20.1.8.
+Looks like the `runtimes` change is a problem on master. https://hydra.nixos.org/build/339813014. The exports problem is something specific to rocm as that code path is normally disabled. https://github.com/llvm/llvm-project/blob/03e570bd8d3b3a7947ab2d89a0943d48a99abcef/openmp/runtime/CMakeLists.txt#L160
