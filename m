@@ -1,17 +1,29 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fceux: 2.6.6-unstable-2026-05-30 -> 2.7.0
-Date: Mon, 19 Oct 2026 17:45:26 +0000
-Message-ID: <572743.r5575461968@nixpkgs.nixlore.dev>
-In-Reply-To: <572743@nixpkgs.nixlore.dev>
-References: <572743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/affine-server: init
+Date: Mon, 19 Oct 2026 19:35:30 +0000
+Message-ID: <573013.rc4318000484@nixpkgs.nixlore.dev>
+In-Reply-To: <573013.patch.3747bad38151@nixpkgs.nixlore.dev>
+References: <573013@nixpkgs.nixlore.dev> <573013.patch.3747bad38151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572743#pullrequestreview-5575461968
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573013#discussion_r4318000484
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/af/affine-server/package.nix b/pkgs/by-name/af/affine-server/package.nix
+> @@ -0,0 +1,252 @@
+> [...]
+> +    else if stdenv.hostPlatform.isArm then
+> +      "armv7"
+> +    else
+> +      throw "Unsupported architecture";
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "affine-server";
+> +  version = "v0.27.4";
 
-Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
+```suggestion
+  version = "0.27.4";
+```
