@@ -1,131 +1,214 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] nginx.allDynamicModules: init infrastructure for building modules outside of nginx
-Date: Mon, 19 Oct 2026 16:44:43 +0000
-Message-ID: <576042.patch.6f6eaa394aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] nginxModules.otel: move to nginx*DynamicModules
+Date: Mon, 19 Oct 2026 16:44:44 +0000
+Message-ID: <576042.patch.dd5ba8173785@nixpkgs.nixlore.dev>
 In-Reply-To: <576042@nixpkgs.nixlore.dev>
 References: <576042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576042/commits/6f6eaa394aeabc9abb258476b332b7975d630727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576042/commits/dd5ba81737854d1d002957dcfe166342b649e450
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Such that it can be built independent of nginx.
 ---
- .../services/web-servers/nginx/default.nix    | 28 +++++++++++++++++++
- pkgs/servers/http/nginx/generic.nix           | 19 +++++++++++++
- pkgs/top-level/all-packages.nix               |  3 ++
- 3 files changed, 50 insertions(+)
+ nixos/tests/nginx/otel.nix                    |  5 +-
+ .../nginx/dynamic-modules/otel/package.nix    | 72 +++++++++++++++++++
+ pkgs/servers/http/nginx/module-aliases.nix    |  1 +
+ .../http/nginx/modules/otel/package.nix       | 71 ------------------
+ 4 files changed, 74 insertions(+), 75 deletions(-)
+ create mode 100644 pkgs/servers/http/nginx/dynamic-modules/otel/package.nix
+ delete mode 100644 pkgs/servers/http/nginx/modules/otel/package.nix
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index e834899ed5b0..6a8d13a0f95b 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -37,6 +37,21 @@ let
-   ) cfg.virtualHosts;
-   inherit (config.networking) enableIPv6;
+diff --git a/nixos/tests/nginx/otel.nix b/nixos/tests/nginx/otel.nix
+index 2d758ef408f2..e4f2614b2bb6 100644
+--- a/nixos/tests/nginx/otel.nix
++++ b/nixos/tests/nginx/otel.nix
+@@ -23,7 +23,7 @@
+       services.nginx = {
+         enable = true;
+         package = mkPackage pkgs;
+-        additionalModules = [ pkgs.nginxModules.otel ];
++        dynamicModules = ms: [ ms.otel ];
+         commonHttpConfig = ''
+           otel_exporter {
+             endpoint localhost:4317;
+@@ -50,9 +50,6 @@
+       machine.wait_for_unit("nginx")
+       machine.wait_for_open_port(80)
  
-+  dynamicModules = cfg.dynamicModules cfg.package.allDynamicModules;
-+
-+  dynamicModulesImport = pkgs.runCommand "nginx-modules.conf" { } ''
-+    shopt -s nullglob
-+    ${lib.concatMapStrings (module: ''
-+      sofiles=("${module}"/modules/*.so)
-+      if (( ''${#sofiles[@]} == 0 )); then
-+        echo "nginx: dynamic modules were requested but no .so was produced in ${module}/modules" >&2
-+        exit 1
-+      fi
-+    '') dynamicModules}
-+    mkdir -p "$out/etc/nginx"
-+    printf 'load_module %s;\n' "''${sofiles[@]}" > "$out/etc/nginx/dynamic-modules.conf"
-+  '';
-+
-   # Mime.types values are taken from brotli sample configuration - https://github.com/google/ngx_brotli
-   # and Nginx Server Configs - https://github.com/h5bp/server-configs-nginx
-   # "text/html" is implicitly included in {brotli,gzip,zstd}_types
-@@ -202,6 +217,10 @@ let
-           (cfg.package.dynamicModules or [ ]) != [ ]
-         ) "include ${cfg.package}/etc/nginx/dynamic-modules.conf;"}
+-      machine.succeed("test -e ${cfg.package}/modules/ngx_otel_module.so")
+-      machine.succeed("grep -F ngx_otel_module.so ${cfg.package}/etc/nginx/dynamic-modules.conf")
+-
+       response = machine.wait_until_succeeds("curl -fsS http://127.0.0.1/")
+       t.assertIn("otel-ok", response)
  
-+        ${optionalString (
-+          dynamicModules != [ ]
-+        ) "include ${dynamicModulesImport}/etc/nginx/dynamic-modules.conf;"}
+diff --git a/pkgs/servers/http/nginx/dynamic-modules/otel/package.nix b/pkgs/servers/http/nginx/dynamic-modules/otel/package.nix
+new file mode 100644
+index 000000000000..f82ae8f4867a
+--- /dev/null
++++ b/pkgs/servers/http/nginx/dynamic-modules/otel/package.nix
+@@ -0,0 +1,72 @@
++{
++  abseil-cpp,
++  c-ares,
++  cmake,
++  fetchFromGitHub,
++  grpc,
++  lib,
++  nixosTests,
++  nlohmann_json,
++  openssl,
++  opentelemetry-cpp,
++  pkg-config,
++  protobuf,
++  re2,
++  zlib,
++  stdenv,
++  nginx,
++}:
 +
-         ${optionalString cfg.enableQuicBPF ''
-           quic_bpf on;
-         ''}
-@@ -849,6 +868,15 @@ in
-         '';
-       };
- 
-+      dynamicModules = mkOption {
-+        default = [ ];
-+        type = types.functionTo (types.listOf types.package);
-+        example = literalExpression "ms: [ ms.otel ]";
-+        description = ''
-+          Function that evaluates to a list of dynamically built modules to add.
-+        '';
-+      };
++stdenv.mkDerivation (finalAttrs: {
++  pname = "otel";
++  version = "0.1.2";
 +
-       lua = {
-         enable = mkEnableOption ''
-           Lua scripting in nginx via OpenResty's lua-nginx-module,
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 20c4f4ddb176..6311417e68fa 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -9,6 +9,8 @@ outer@{
-   libxml2,
-   libxslt,
-   nginx-doc,
-+  makeScopeWithSplicing',
-+  generateSplicesForMkScope,
- 
-   nixosTests,
-   installShellFiles,
-@@ -33,6 +35,7 @@ outer@{
-   version,
-   nginxVersion ? version,
-   flavor ? "stable",
-+  attrName ? "nginx${lib.toSentenceCase flavor}",
-   src ? null, # defaults to upstream nginx ${version}
-   hash ? null, # when not specifying src
-   configureFlags ? [ ],
-@@ -325,6 +328,22 @@ mkDerivation (finalAttrs: {
-     '';
- 
-   passthru = {
-+    allDynamicModules = makeScopeWithSplicing' {
-+      otherSplices = generateSplicesForMkScope "${attrName}DynamicModules";
-+      f =
-+        self:
-+        let
-+          packages = lib.packagesFromDirectoryRecursive {
-+            inherit (self) callPackage;
-+            directory = ./dynamic-modules;
-+          };
-+        in
-+        packages
-+        // {
-+          nginx = finalAttrs.finalPackage;
-+        };
-+    };
++  src = fetchFromGitHub {
++    owner = "nginxinc";
++    repo = "nginx-otel";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-pGe+1nPH8zUQhcyVxH5/nxwNFMsoOYCUecuDVs1rS4o=";
++  };
 +
-     inherit modules dynamicModules flavor;
-     tests =
-       passthru.tests or {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 20cb59028e30..9f2f3092a147 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7280,6 +7280,9 @@ with pkgs;
-     ];
-   };
- 
-+  nginxMainlineDynamicModules = nginxMainline.allDynamicModules;
-+  nginxStableDynamicModules = nginxStable.allDynamicModules;
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    protobuf
++    grpc
++  ];
 +
-   mkNginxPlugin = callPackage ../servers/http/nginx/modules/builder.nix { };
-   nginxModules = recurseIntoAttrs (
-     lib.makeExtensible (
++  buildInputs = [
++    grpc
++    protobuf
++    opentelemetry-cpp
++    c-ares
++    re2
++    abseil-cpp
++    nlohmann_json
++    openssl
++    zlib
++    nginx
++  ] ++ nginx.buildInputs;
++
++  strictDeps = true;
++
++  cmakeFlags = [
++    "-DNGX_OTEL_GRPC=package"
++    "-DNGX_OTEL_SDK=package"
++    "-DNGX_OTEL_PROTO_DIR=${opentelemetry-cpp.opentelemetry-proto}"
++    "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=${placeholder "out"}/modules"
++  ];
++
++  dontInstall = true;
++
++  passthru = {
++    tests = { inherit (nixosTests.nginx.stable) otel; };
++  };
++
++  meta = {
++    description = "OpenTelemetry support for nginx";
++    homepage = "https://github.com/nginxinc/nginx-otel";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ kranzes ];
++  };
++})
+diff --git a/pkgs/servers/http/nginx/module-aliases.nix b/pkgs/servers/http/nginx/module-aliases.nix
+index e0c2018765b3..be977d0bfa93 100644
+--- a/pkgs/servers/http/nginx/module-aliases.nix
++++ b/pkgs/servers/http/nginx/module-aliases.nix
+@@ -12,6 +12,7 @@ self: {
+   naxsi = throw "naxsi was removed because the build was broken & the repo is archived"; # Added 2026-08-02
+   ngx_aws_auth = throw "ngx_aws_auth was renamed to aws-auth";
+   opentracing = throw "opentracing-cpp was removed because opentracing as been archived upstream"; # Added 2025-10-19
++  otel = throw "otel was removed from nginxModules because it's a dynamic module now. Use services.nginx.dynamicModules to install it."; # Added 2026-10-19
+   pagespeed = throw "pagespeed was removed because the upstream repo is archived & the build was broken"; # Added 2026-08-02
+   statsd = throw "statsd was removed because its upstream source vanished"; # Added 2026-07-28
+   # keep-sorted end
+diff --git a/pkgs/servers/http/nginx/modules/otel/package.nix b/pkgs/servers/http/nginx/modules/otel/package.nix
+deleted file mode 100644
+index b57658456203..000000000000
+--- a/pkgs/servers/http/nginx/modules/otel/package.nix
++++ /dev/null
+@@ -1,71 +0,0 @@
+-{
+-  abseil-cpp,
+-  c-ares,
+-  cmake,
+-  fetchFromGitHub,
+-  grpc,
+-  lib,
+-  mkNginxPlugin,
+-  nixosTests,
+-  nlohmann_json,
+-  openssl,
+-  opentelemetry-cpp,
+-  pkg-config,
+-  protobuf,
+-  re2,
+-  zlib,
+-}:
+-
+-mkNginxPlugin (finalAttrs: {
+-  pname = "otel";
+-  version = "0.1.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "nginxinc";
+-    repo = "nginx-otel";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-pGe+1nPH8zUQhcyVxH5/nxwNFMsoOYCUecuDVs1rS4o=";
+-  };
+-
+-  # nginx-otel can only be loaded dynamically.
+-  dynamic = true;
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    protobuf
+-    grpc
+-  ];
+-
+-  buildInputs = [
+-    grpc
+-    protobuf
+-    opentelemetry-cpp
+-    c-ares
+-    re2
+-    abseil-cpp
+-    nlohmann_json
+-    openssl
+-    zlib
+-  ];
+-
+-  # Read by the module's config script. nginx's install step does not know
+-  # about the cmake-built .so, so cmake writes it into the modules dir itself.
+-  preConfigure = ''
+-    export NGX_OTEL_CMAKE_OPTS="-DNGX_OTEL_GRPC=package -DNGX_OTEL_SDK=package -DNGX_OTEL_PROTO_DIR=${opentelemetry-cpp.opentelemetry-proto} -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=$out/modules"
+-  '';
+-
+-  passthru = {
+-    # cmake's setup hook would replace nginx's configurePhase.
+-    forNginx.dontUseCmakeConfigure = true;
+-
+-    tests = { inherit (nixosTests.nginx.stable) otel; };
+-  };
+-
+-  meta = {
+-    description = "OpenTelemetry support for nginx";
+-    homepage = "https://github.com/nginxinc/nginx-otel";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ kranzes ];
+-  };
+-})
