@@ -1,19 +1,15 @@
-From: "untio11" <untio11@users.noreply.github.com>
+From: "me-nx" <me-nx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pulumi-aws: 7.43.0 -> 7.55.0
-Date: Mon, 19 Oct 2026 06:47:46 +0000
-Message-ID: <508848.r5567825243@nixpkgs.nixlore.dev>
-In-Reply-To: <508848@nixpkgs.nixlore.dev>
-References: <508848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw3-minecraft: switch to LWJGL-CI/glfw
+Date: Mon, 19 Oct 2026 22:33:46 +0000
+Message-ID: <509002.c6278846329@nixpkgs.nixlore.dev>
+In-Reply-To: <509002@nixpkgs.nixlore.dev>
+References: <509002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508848#pullrequestreview-5567825243
-X-GitHub-Login: untio11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509002#issuecomment-6278846329
+X-GitHub-Login: me-nx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks all right to me based on the `nixpkgs-review` output.
-
-Reviewed-by: untio11 <untio11@users.noreply.github.com>
+fyi http://github.com/jdkeke142/glfw-wayland-minecraft/ seems to be unlicensed
