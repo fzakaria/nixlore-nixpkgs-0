@@ -1,32 +1,19 @@
-From: "icynstant" <127024748+icynstant@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update zapret2.nix
-Date: Mon, 19 Oct 2026 08:09:29 +0000
-Message-ID: <575874.patch.94f921874a98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update zapret2.nix
+Date: Mon, 19 Oct 2026 08:10:01 +0000
+Message-ID: <575874.r5568620128@nixpkgs.nixlore.dev>
 In-Reply-To: <575874@nixpkgs.nixlore.dev>
 References: <575874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575874/commits/94f921874a98d61a8d509cd2336e0e2d1d884f3d
-X-GitHub-Login: icynstant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575874#pullrequestreview-5568620128
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bol-van/zapret2/discussions/330#discussioncomment-19034688
----
- nixos/modules/services/networking/zapret2.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/nixos/modules/services/networking/zapret2.nix b/nixos/modules/services/networking/zapret2.nix
-index 4bf88e4ecb74..ec05bcfdf796 100644
---- a/nixos/modules/services/networking/zapret2.nix
-+++ b/nixos/modules/services/networking/zapret2.nix
-@@ -132,7 +132,7 @@ let
-               defaultText = "/var/lib/zapret2/‹name›-hosts.txt";
-               description = ''
-                 The file where the automatic host list is saved. This path must
--                be writable by the user Zapret2 runs as (by default, it uses a
-+                be readable by the user Zapret2 runs as (by default, it uses a
-                 dynamic user, so it should generally be in
-                 {file}`/var/lib/zapret2`).
-               '';
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Please target `master` instead.
