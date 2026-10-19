@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jgopel" <jgopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscreen: Fix clearly bad homepage #security
-Date: Sun, 18 Oct 2026 22:20:51 +0000
-Message-ID: <572221.c6255870999@nixpkgs.nixlore.dev>
-In-Reply-To: <572221@nixpkgs.nixlore.dev>
-References: <572221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins: fix update script writing wrong zipHash
+Date: Mon, 19 Oct 2026 03:43:15 +0000
+Message-ID: <572162.c6259169974@nixpkgs.nixlore.dev>
+In-Reply-To: <572162@nixpkgs.nixlore.dev>
+References: <572162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572221#issuecomment-6255870999
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572162#issuecomment-6259169974
+X-GitHub-Login: jgopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #575766
+Attempt at a more complete solution here: https://github.com/NixOS/nixpkgs/pull/575835
