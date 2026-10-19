@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/27] pace: install nushell completions
-Date: Mon, 19 Oct 2026 09:58:41 +0000
-Message-ID: <575942.patch.6f7933775d18@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/27] pixi: install nushell completions
+Date: Mon, 19 Oct 2026 09:58:42 +0000
+Message-ID: <575942.patch.89f1540f27df@nixpkgs.nixlore.dev>
 In-Reply-To: <575942@nixpkgs.nixlore.dev>
 References: <575942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575942/commits/6f7933775d1878312fd4b29261218c3bc4e080e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575942/commits/89f1540f27df0d3cb9519190ff8cd22f2103c50d
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/pa/pace/package.nix | 1 +
+ pkgs/by-name/pi/pixi/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/pa/pace/package.nix b/pkgs/by-name/pa/pace/package.nix
-index d2289e9998dd..99864e2c47bb 100644
---- a/pkgs/by-name/pa/pace/package.nix
-+++ b/pkgs/by-name/pa/pace/package.nix
-@@ -27,6 +27,7 @@ rustPlatform.buildRustPackage {
-     installShellCompletion --cmd pace \
-       --bash <($out/bin/pace setup completions bash) \
-       --fish <($out/bin/pace setup completions fish) \
-+      --nushell <($out/bin/pace setup completions nushell) \
-       --zsh <($out/bin/pace setup completions zsh)
-   '';
- 
+diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
+index e185acbddd32..f4a8b1e303e3 100644
+--- a/pkgs/by-name/pi/pixi/package.nix
++++ b/pkgs/by-name/pi/pixi/package.nix
+@@ -57,6 +57,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       installShellCompletion --cmd pixi \
+         --bash <(${emulator} $out/bin/pixi completion --shell bash) \
+         --fish <(${emulator} $out/bin/pixi completion --shell fish) \
++        --nushell <(${emulator} $out/bin/pixi completion --shell nushell) \
+         --zsh <(${emulator} $out/bin/pixi completion --shell zsh)
+     ''
+   );
