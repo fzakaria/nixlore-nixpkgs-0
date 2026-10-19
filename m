@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro: 0.12.333 -> 1.3.11
-Date: Mon, 19 Oct 2026 19:22:57 +0000
-Message-ID: <575699.merged.1792437777@nixpkgs.nixlore.dev>
-In-Reply-To: <575699@nixpkgs.nixlore.dev>
-References: <575699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: use patched patchelf to fix build failures
+Date: Mon, 19 Oct 2026 19:24:12 +0000
+Message-ID: <575979.merged.1792437852@nixpkgs.nixlore.dev>
+In-Reply-To: <575979@nixpkgs.nixlore.dev>
+References: <575979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575699
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575979
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39d6fcbdea31b191feba6ac467ced91570fb5b06.
+Merged into master as e995b84f65eb3063c27f00d534bad728f9936365.
