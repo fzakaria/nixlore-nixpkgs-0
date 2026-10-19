@@ -1,31 +1,31 @@
 From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/84] openrefine: update mvnHash after maven package update
-Date: Mon, 19 Oct 2026 11:50:22 +0000
-Message-ID: <575970.patch.ff2bdbc88aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/84] openapi-generator-cli: update mvnHash after maven package update
+Date: Mon, 19 Oct 2026 11:50:23 +0000
+Message-ID: <575970.patch.16a106c52607@nixpkgs.nixlore.dev>
 In-Reply-To: <575970@nixpkgs.nixlore.dev>
 References: <575970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/ff2bdbc88aea276652f0b3099007cfed9abefb34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/16a106c526071224c056ff734c828ef1a9611841
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openrefine/package.nix | 2 +-
+ pkgs/by-name/op/openapi-generator-cli/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/openrefine/package.nix b/pkgs/by-name/op/openrefine/package.nix
-index cb29771172c1..ab0a43d86cd3 100644
---- a/pkgs/by-name/op/openrefine/package.nix
-+++ b/pkgs/by-name/op/openrefine/package.nix
-@@ -55,7 +55,7 @@ maven.buildMavenPackage rec {
+diff --git a/pkgs/by-name/op/openapi-generator-cli/package.nix b/pkgs/by-name/op/openapi-generator-cli/package.nix
+index d18fe7f61286..d5b1ed3991e4 100644
+--- a/pkgs/by-name/op/openapi-generator-cli/package.nix
++++ b/pkgs/by-name/op/openapi-generator-cli/package.nix
+@@ -52,7 +52,7 @@ let
+       })
+     ];
  
-   mvnJdk = jdk;
-   mvnParameters = "-pl !packaging";
--  mvnHash = "sha256-FvHM9pZ50kMv6RlPvpTWqrNM81WBZxArYDqtjHpFQjg=";
-+  mvnHash = "sha256-ub2ETaZ06tflEO1CI1phNydfM9VZrk1iaBB3eqJ62TY=";
-   mvnFetchExtraArgs.env = {
-     inherit (env) SOURCE_DATE_EPOCH;
-   };
+-    mvnHash = "sha256-YePEx215CgQZucTzBzqaL6neiyvwowyGojRmWtU+yB0=";
++    mvnHash = "sha256-E9nNtv/g4HI1hAnUbXQYxnYaWsS5jNdrx8Vy7cU6KxE=";
+     mvnParameters = "-Duser.home=$TMPDIR";
+     doCheck = false;
+ 
