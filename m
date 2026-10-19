@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marvin: 26.1.1 -> 26.1.4
-Date: Mon, 19 Oct 2026 13:29:23 +0000
-Message-ID: <576002.patch.67a85ff9e320@nixpkgs.nixlore.dev>
-In-Reply-To: <576002@nixpkgs.nixlore.dev>
-References: <576002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pgschema: 1.13.1 -> 1.13.3
+Date: Mon, 19 Oct 2026 13:29:24 +0000
+Message-ID: <575987.c6268396761@nixpkgs.nixlore.dev>
+In-Reply-To: <575987@nixpkgs.nixlore.dev>
+References: <575987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576002/commits/67a85ff9e3205ebb9372d22752c758fd3fba52ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575987#issuecomment-6268396761
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/marvin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@bengsparks wants to merge this PR.
 
-diff --git a/pkgs/by-name/ma/marvin/package.nix b/pkgs/by-name/ma/marvin/package.nix
-index b28b0d12b8c9..b3c40187e52f 100644
---- a/pkgs/by-name/ma/marvin/package.nix
-+++ b/pkgs/by-name/ma/marvin/package.nix
-@@ -20,12 +20,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "marvin";
--  version = "26.1.1";
-+  version = "26.1.4";
- 
-   src = fetchurl {
-     name = "marvin-${finalAttrs.version}.deb";
-     url = "https://dl.chemaxon.com/marvin/${finalAttrs.version}/marvin_linux_${finalAttrs.version}.deb";
--    hash = "sha256-s52e/J6ohtUv5mSfEXaOGeC1FKkjwgFUH7wLSGqZRFM=";
-+    hash = "sha256-fEbMF9ci4WfFWCvj5F35o9mKtaujVeyR17p+Fh0+zgc=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: bengsparks is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
