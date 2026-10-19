@@ -1,27 +1,44 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] incus-lts: 7.0.1 -> 7.0.2
-Date: Mon, 19 Oct 2026 12:34:43 +0000
-Message-ID: <574882.rc4313857317@nixpkgs.nixlore.dev>
-In-Reply-To: <574882.rc4313521302@nixpkgs.nixlore.dev>
-References: <574882@nixpkgs.nixlore.dev> <574882.rc4313521302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wandb: 0.30.0 -> 0.31.0
+Date: Mon, 19 Oct 2026 13:03:26 +0000
+Message-ID: <574994.c6267866864@nixpkgs.nixlore.dev>
+In-Reply-To: <574994@nixpkgs.nixlore.dev>
+References: <574994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574882#discussion_r4313857317
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574994#issuecomment-6267866864
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/incus/lts.nix b/pkgs/by-name/in/incus/lts.nix
-> @@ -1,173 +1,8 @@
-> [...]
-> -      url = "https://github.com/lxc/incus/commit/f22d8a92dff8e4cf01260ab85405db754bcfc026.patch?full_index=1";
-> -      hash = "sha256-LwQRWQzZewU0QjdaerKFJb4h99RKuTLBZ80PifJONkM=";
-> -    })
-> -  ];
-> +  hash = "sha256-LYQ7PFYLjXGqztovhvfJ9XR7xpinPvMvKZgiqsAUvbc=";
-> +  version = "7.0.2";
-> +  vendorHash = "sha256-huplVEZrpV5jI2nXJcmtFeY5SPDBSYwoZ1EtvEUY5Q0=";
-> +  patches = fetchpatch: [ ];
+## :x: `nixpkgs-review` result
 
-We'll be adding patches again in about 10 days. So i didn't see much point in dropping it. But i did do it for now. Not having patches here is quite a nice view. So let's enjoy it while it lasts :sweat_smile:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 574994 -p python3Packages.wandb`
+Commit: [`8fbfcdf67cf75534176d76e489b0e4dd32bfa38d`](https://github.com/NixOS/nixpkgs/commit/8fbfcdf67cf75534176d76e489b0e4dd32bfa38d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8fbfcdf67cf75534176d76e489b0e4dd32bfa38d..pull/574994/head))
+Merge: [`8d9bf86cc74687da359eac7a709b7bf6d4f18be8`](https://github.com/NixOS/nixpkgs/commit/8d9bf86cc74687da359eac7a709b7bf6d4f18be8)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/39247087698/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.wandb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.wandb
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- python3Packages.wandb
