@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-slurm-exporter: 0.20 -> 0.24
-Date: Mon, 19 Oct 2026 09:42:42 +0000
-Message-ID: <575380.merged.1792402962@nixpkgs.nixlore.dev>
-In-Reply-To: <575380@nixpkgs.nixlore.dev>
-References: <575380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/manticore: Add package option
+Date: Mon, 19 Oct 2026 09:57:28 +0000
+Message-ID: <575204.merged.1792403848@nixpkgs.nixlore.dev>
+In-Reply-To: <575204@nixpkgs.nixlore.dev>
+References: <575204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575380
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575204
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3cea8449b8931c60767ba69e1877ef975b06c2a.
+Merged into release-26.05 as f1ae923f5c7cad8ad5ba513a5cac645969e80292.
