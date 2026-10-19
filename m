@@ -1,17 +1,17 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miasma: init at 0.4.3
-Date: Sun, 18 Oct 2026 10:39:43 +0000
-Message-ID: <504917.r5562579524@nixpkgs.nixlore.dev>
-In-Reply-To: <504917@nixpkgs.nixlore.dev>
-References: <504917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: make disabled python packages enable-able via overrides
+Date: Mon, 19 Oct 2026 09:14:34 +0000
+Message-ID: <504618.c6263798643@nixpkgs.nixlore.dev>
+In-Reply-To: <504618@nixpkgs.nixlore.dev>
+References: <504618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504917#pullrequestreview-5562579524
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504618#issuecomment-6263798643
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kpbaks <kpbaks@users.noreply.github.com>
+Please replicate the `meta.problems.unsupportedPython` on `python2Packages` if you want to override it.
+- #540720
+- #570621
