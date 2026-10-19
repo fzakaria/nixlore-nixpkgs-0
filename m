@@ -1,49 +1,39 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kin-openapi: 0.150.0 -> 0.151.0
-Date: Mon, 19 Oct 2026 13:49:54 +0000
-Message-ID: <576004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kin-openapi: 0.150.0 -> 0.151.0
+Date: Mon, 19 Oct 2026 13:49:55 +0000
+Message-ID: <576004.patch.81ba082c928f@nixpkgs.nixlore.dev>
+In-Reply-To: <576004@nixpkgs.nixlore.dev>
+References: <576004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576004/commits/81ba082c928fcc6602bbf9f14575aa611a053864
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-address https://github.com/NixOS/nixpkgs/issues/575903 and https://github.com/NixOS/nixpkgs/issues/575899 by bump to https://github.com/getkin/kin-openapi/releases/tag/v0.151.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576004
-base-commit: db34bed52bb1bd3537664e962dfa7c916af167be
+ pkgs/by-name/ki/kin-openapi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ki/kin-openapi/package.nix b/pkgs/by-name/ki/kin-openapi/package.nix
+index f3b114f9c005..a66cdcfd44cc 100644
+--- a/pkgs/by-name/ki/kin-openapi/package.nix
++++ b/pkgs/by-name/ki/kin-openapi/package.nix
+@@ -5,14 +5,14 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "kin-openapi";
+-  version = "0.150.0";
++  version = "0.151.0";
+   vendorHash = "sha256-SCuvGh6m9lq/tR1vKioh3EWbgJsKbocXzqxPy4uPvaw=";
+ 
+   src = fetchFromGitHub {
+     owner = "getkin";
+     repo = "kin-openapi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pbTpgl+RgcctE4lT6QJLdHIr9MH3Q+H81h0gy6HyNm0=";
++    hash = "sha256-Uw6FdR/q4q48034L3w/rv+5Jcr491FXVelZXAaAi2CM=";
+   };
+ 
+   checkFlags =
