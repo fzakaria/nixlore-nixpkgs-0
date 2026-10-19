@@ -1,76 +1,92 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LibRaw through 0.22.2 Heap Out-of-Bounds Read via parseNikonMakernote ShotInfo
-Date: Mon, 19 Oct 2026 09:37:24 +0000
-Message-ID: <575917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyorc: 0.10.0 -> 0.12.0
+Date: Mon, 19 Oct 2026 09:37:30 +0000
+Message-ID: <575918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575917
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575918
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3092)
+https://github.com/noirello/pyorc/blob/refs/tags/v0.12.0/CHANGELOG.rst
+https://github.com/noirello/pyorc/compare/refs/tags/v0.10.0...refs/tags/v0.12.0
 
-## [CVE-2026-111272](https://tracker.security.nixos.org/suggestions/by-id/55743) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-111272))
+fixes build (https://hydra.nixos.org/build/349753096)
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+## `nixpkgs-review` result
 
-**LibRaw through 0.22.2 Heap Out-of-Bounds Read via parseNikonMakernote ShotInfo**
-LibRaw through 0.22.2 contains a heap-based out-of-bounds read in LibRaw::parseNikonMakernote() that allows attackers to read past a short ShotInfo buffer. Attackers can supply a crafted Nikon NEF/TIFF with a 5-byte ShotInfo tag declaring version 243 to crash applications decoding the image.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### References
-
-- https://hackmd.io/@haind-pwn/libraw-nikon-shotinfo-orientationoffset-oob-read (`technical-description`)
-- https://github.com/LibRaw/LibRaw/blob/b93f6e45c194f5df9b02a43b1af9a54b4f41f33f/src/metadata/nikon.cpp#L873-L967 (`technical-description`)
-- https://github.com/LibRaw/LibRaw (`product`)
-- [VulnCheck Advisory: LibRaw through 0.22.2 Heap Out-of-Bounds Read via parseNikonMakernote ShotInfo](https://www.vulncheck.com/advisories/libraw-through-0.22.2-heap-out-of-bounds-read-via-parsenikonmakernote-shotinfo) (`third-party-advisory`)
-
-## Affected packages
-
-- `libraw` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libraw+in%3Atitle+-%3E+in%3Atitle))
-  - 0.22.1@master
-  - 0.21.4@release-25.05
-  - 0.21.4@release-25.11
-  - 0.22.1@release-26.05
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+Command: `nixpkgs-review pr 575918`
+Commit: `9f9025fdfa26f17acfda58f231a5fb7761650ba6`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/575917
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python313Packages.pyorc
+- python313Packages.swh-export
+- python314Packages.pyorc
+- python314Packages.swh-export
+- swh
+
+---
+### `aarch64-linux`
+
+  ✅ 5 packages built:
+
+- python313Packages.pyorc
+- python314Packages.pyorc
+- python314Packages.swh-export
+- python313Packages.swh-export
+- swh
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- python314Packages.pyorc
+- python313Packages.pyorc
+- python313Packages.swh-export
+- python314Packages.swh-export
+- swh
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575918
+base-commit: 14aa882930c71ba2693a74d2e1b98c94263a87b7
