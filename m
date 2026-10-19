@@ -1,21 +1,26 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waypaper-engine: 3.1.1 -> 3.3.0
-Date: Mon, 19 Oct 2026 05:39:02 +0000
-Message-ID: <575821.rc4310651549@nixpkgs.nixlore.dev>
-In-Reply-To: <575821.rc4310594438@nixpkgs.nixlore.dev>
-References: <575821@nixpkgs.nixlore.dev> <575821.rc4310594438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs/wrapper: add font support on darwin
+Date: Mon, 19 Oct 2026 05:39:04 +0000
+Message-ID: <575847.r5567351638@nixpkgs.nixlore.dev>
+In-Reply-To: <575847@nixpkgs.nixlore.dev>
+References: <575847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575821#discussion_r4310651549
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575847#pullrequestreview-5567351638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waypaper-engine/package.nix b/pkgs/by-name/wa/waypaper-engine/package.nix
+Thanks for contributing to the documentation.
 
-For [fixed-output-derivations](https://nix.dev/manual/nix/2.34/glossary#gloss-fixed-output-derivation) if you don't change the `hash` - if it already exists in your system's nix store or available from a substituter (eg. cache.nixos.org) then nix doesn't bother verifying its output hash is up-to-date.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-In this case, a fod with hash `"sha256-MnxxHJ6ff13N2ABqr/29uTxBbgmm1hySROVCwXEYCc0="` existed on your system, so the changed `version` didn't cause a hash mismatch (and the fod also existed on cache.nixos.org, so it got substituted on nixpkgs-review-gha gha runner).
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-You can set `hash = "";` i.e to an empty string and build the derivation again and you will find nix outputs an error with a hash that is different. (You should do this for all fixed output hashes in a package definition when you bump a version, which is what people do in `passthru.updateScript`)
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
