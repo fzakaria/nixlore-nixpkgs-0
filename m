@@ -1,55 +1,38 @@
-From: "edoars" <edoars@users.noreply.github.com>
+From: "Edoardo Signorini" <mail@edoars.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sage: fix build with cython 3.3
-Date: Mon, 19 Oct 2026 11:36:34 +0000
-Message-ID: <575965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sage: fix build with cython 3.3
+Date: Mon, 19 Oct 2026 11:36:35 +0000
+Message-ID: <575965.patch.03b984726c29@nixpkgs.nixlore.dev>
+In-Reply-To: <575965@nixpkgs.nixlore.dev>
+References: <575965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575965/commits/03b984726c295e86853f692bbac8fecf495f8ac5
 X-GitHub-Login: edoars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sage 10.9 fails to build with Cython 3.3.0, which is now the default `cython`. This backports the upstream fix (https://github.com/sagemath/sage/pull/42742, landed in 10.10.rc0).
-
-Also drops two workarounds that are no longer needed:
-- the IPython 9.15 `--debug` doctest workaround: IPython 9.16 fixed the banner shown when `SOURCE_DATE_EPOCH` is set (https://github.com/ipython/ipython/pull/15314), and the old workaround now makes the doctest fail.
-- the Cython relpaths workaround as https://github.com/cython/cython/pull/6755 is part of Cython 3.3.0.
-
-Depends on #575291 (pplpy fails to build on Python 3.14).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575965
-base-commit: 8d352d19a55d11d42078b79a3d6dc329d912181a
+ pkgs/by-name/sa/sage/sage-src.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
+index a5d68c8e7974..36e7bf35da5f 100644
+--- a/pkgs/by-name/sa/sage/sage-src.nix
++++ b/pkgs/by-name/sa/sage/sage-src.nix
+@@ -167,6 +167,15 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-msXUEbeO2rbP5m+EV8WmX6i8oQIfRLWEDGbIdz//lek=";
+     })
+ 
++    # https://github.com/sagemath/sage/pull/42742, landed in 10.10.rc0
++    (fetchpatch2 {
++      name = "cython-3.3-update.patch";
++      url = "https://github.com/sagemath/sage/commit/0c6f9825c5347cd8b455928950a1336fe7f630f2.patch?full_index=1";
++      # only reverts a cython version constraint that 10.9 does not have
++      excludes = [ "pyproject.toml" ];
++      hash = "sha256-br8WpGWNsYTrZ1lSkaKqnDNusBQ1SDCStBNSiXrptME=";
++    })
++
+     # work around https://github.com/ipython/ipython/issues/15207, which
+     # will likely be properly fixed in IPython 9.16.
+     ./patches/ipython-9_15-workaround.patch
