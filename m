@@ -1,40 +1,48 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/82] swift: 6.3.3 -> 6.4.0
-Date: Mon, 19 Oct 2026 22:36:49 +0000
-Message-ID: <574002.rc4319572610@nixpkgs.nixlore.dev>
+Date: Mon, 19 Oct 2026 22:55:34 +0000
+Message-ID: <574002.rc4319696363@nixpkgs.nixlore.dev>
 In-Reply-To: <574002.patch.b38407baee18@nixpkgs.nixlore.dev>
 References: <574002@nixpkgs.nixlore.dev> <574002.patch.b38407baee18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002#discussion_r4319572610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002#discussion_r4319696363
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/package.nix b/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/package.nix
-> @@ -30,55 +48,54 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
+> @@ -29,6 +32,23 @@
 > [...]
-> +    swift-corelibs-foundation
-> +    swift-corelibs-libdispatch
-> +    swift-foundation
-> +    swift-foundation-icu
-> +  ];
-> 
->    # Tests crash with `*** bit out of range 0 - FD_SETSIZE on fd_set ***: terminated`
->    doCheck = false; # !stdenv.hostPlatform.isDarwin;
+> +
+> +  swift' = swift.override {
+> +    enableRepl = false;
+> +    enableSourceKitLSP = false;
+> +  };
+> +
+> +  # FIXME: Drop once `darwin.sigtool` has a new release.
+> +  sigtool = darwin.sigtool.overrideAttrs (old: {
 
-I guess that's why we get:
+This broke `swiftpm.tests.swift-testing` as follows:
+
 ```
-> ./result/bin/sourcekit-lsp --help
-dyld[58943]: Library not loaded: @rpath/libCLMDB.dylib
-  Referenced from: <16A22525-8462-346F-B548-9456979F28DA> /nix/store/km7s179z4m97gf3dc2sk3gg2r1gqdd37-indexstore-db-6.4.0/lib/libIndexStoreDB.dylib
-  Reason: tried: '/usr/lib/swift/libCLMDB.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libCLMDB.dylib' (no such file), '/usr/lib/swift/libCLMDB.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libCLMDB.dylib' (no such file), '/usr/lib/swift/libCLMDB.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libCLMDB.dylib' (no such file)
-zsh: abort      ./result/bin/sourcekit-lsp --help
+[52 / 63] SmokeTests-product
+[59 / 63] SmokeTests-product
+codesign: error: Failed to spawn codesign_allocate: No such file or directory
+error: CodeSign /nix/var/nix/builds/nix-80098-3788774818/src/.build/out/Products/Debu
+g/SmokeTests.xctest failed with a nonzero exit code. Command line:     cd /nix/var/ni
+x/builds/nix-80098-3788774818/src
+    
+    Signing Identity:     "-"
+    
+    /nix/store/7z3ks5ycydhw48n3gknbg312d20aiyhy-sigtool-0.2.2-unstable-2026-10-14/bin
+/codesign --force --sign - --entitlements /nix/var/nix/builds/nix-80098-3788774818/sr
+c/.build/out/Intermediates.noindex/SwiftTestingSmokeTest.build/Debug/SmokeTests-p.bui
+ld/SmokeTests.xctest.xcent --timestamp\=none --generate-entitlement-der /nix/var/nix/
+builds/nix-80098-3788774818/src/.build/out/Products/Debug/SmokeTests.xctest
+error: Build failed
+error: fatalError
 ```
-Linux is also borked but in a different way.
-```
-error while loading shared libraries: libArgumentParser.so:
-cannot open shared object file: No such file or directory
-```
-Maybe worth having a cheap "test" that would execute the binary and confirm it doesn't crash?
+
+Because apparently the fork needs `cctools` wrapped and nixpkgs `sigtool` package erroneously missed it.
