@@ -1,48 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harlequin: 2.16.1 -> 2.16.2
-Date: Mon, 19 Oct 2026 20:14:17 +0000
-Message-ID: <576099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harlequin: 2.16.1 -> 2.16.2
+Date: Mon, 19 Oct 2026 20:14:18 +0000
+Message-ID: <576099.patch.53e0a69e4afc@nixpkgs.nixlore.dev>
+In-Reply-To: <576099@nixpkgs.nixlore.dev>
+References: <576099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576099/commits/53e0a69e4afc5e90ff4f593c019578ef51124062
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/tconbeer/harlequin/compare/v2.16.1...v2.16.2
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/tconbeer/harlequin/releases/tag/v2.16.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576099
-base-commit: 2c393cf68e5155caadde52db978a964e79104725
+ pkgs/by-name/ha/harlequin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
+index acfedcc450a5..0b9402aff0f8 100644
+--- a/pkgs/by-name/ha/harlequin/package.nix
++++ b/pkgs/by-name/ha/harlequin/package.nix
+@@ -13,7 +13,7 @@
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "harlequin";
+-  version = "2.16.1";
++  version = "2.16.2";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -21,7 +21,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "tconbeer";
+     repo = "harlequin";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0ZVqA7A8JWpUSx4uABWgaKtNlINwzY4Gld1z2cypJKc=";
++    hash = "sha256-Y6cIKzq7zl+k2m/3FFkM5C9l19vzXglBmPvYOx2nXZM=";
+   };
+ 
+   postPatch =
