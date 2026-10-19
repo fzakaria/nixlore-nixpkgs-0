@@ -1,62 +1,32 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] reaction: 2.5.1 -> 2.6.0
-Date: Mon, 19 Oct 2026 08:05:38 +0000
-Message-ID: <575873.patch.08d8ddd5b811@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] reaction-plugins: share cargoDeps from reaction derivation
+Date: Mon, 19 Oct 2026 08:05:39 +0000
+Message-ID: <575873.patch.6d778350a5c2@nixpkgs.nixlore.dev>
 In-Reply-To: <575873@nixpkgs.nixlore.dev>
 References: <575873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575873/commits/08d8ddd5b8111214ae39d7eb9cd543c34263ed8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575873/commits/6d778350a5c29eef978bf8997baeeb42eced29ec
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reaction-plugins.reaction-plugin-httpban: init
-
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/re/reaction/package.nix                      | 6 +++---
- .../re/reaction/plugins/reaction-plugin-httpban.nix       | 8 ++++++++
- 2 files changed, 11 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/re/reaction/plugins/reaction-plugin-httpban.nix
+ pkgs/by-name/re/reaction/plugins/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/re/reaction/package.nix b/pkgs/by-name/re/reaction/package.nix
-index 2ac26aeb3a47..cd07c205f522 100644
---- a/pkgs/by-name/re/reaction/package.nix
-+++ b/pkgs/by-name/re/reaction/package.nix
-@@ -13,17 +13,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "reaction";
--  version = "2.5.1";
-+  version = "2.6.0";
+diff --git a/pkgs/by-name/re/reaction/plugins/default.nix b/pkgs/by-name/re/reaction/plugins/default.nix
+index 37be39a9bd2d..042437429398 100644
+--- a/pkgs/by-name/re/reaction/plugins/default.nix
++++ b/pkgs/by-name/re/reaction/plugins/default.nix
+@@ -16,7 +16,7 @@
+           version
+           src
+           patches
+-          cargoHash
++          cargoDeps
+           ;
+         buildAndTestSubdir = "plugins/${name}";
  
-   src = fetchFromGitLab {
-     domain = "framagit.org";
-     owner = "ppom";
-     repo = "reaction";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-a1ioQ+1CvC22tUeyVG8A7hciP+bXvX/UcRi0++To5Ik=";
-+    hash = "sha256-8AAebeVbonWipmdwwdHp5W+uDBa9ueMZ50eYWfqGKV0=";
-   };
- 
--  cargoHash = "sha256-qbhNswQW6ExkMQ+KiAr50EOLiDScwm9hILiiN9GxGWU=";
-+  cargoHash = "sha256-SOMYAdaMY3GGJotZRRY62rV9L0p86OJodC291oc76YQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-diff --git a/pkgs/by-name/re/reaction/plugins/reaction-plugin-httpban.nix b/pkgs/by-name/re/reaction/plugins/reaction-plugin-httpban.nix
-new file mode 100644
-index 000000000000..eecd54876b96
---- /dev/null
-+++ b/pkgs/by-name/re/reaction/plugins/reaction-plugin-httpban.nix
-@@ -0,0 +1,8 @@
-+{
-+  reaction,
-+  cmake,
-+  ...
-+}:
-+reaction.mkReactionPlugin "reaction-plugin-httpban" {
-+  nativeBuildInputs = [ cmake ];
-+}
