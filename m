@@ -1,140 +1,154 @@
 From: "blokyk" <courvoisier.zoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] dart.flutter_vodozemac: add 0.8.1 version
-Date: Mon, 19 Oct 2026 12:44:58 +0000
-Message-ID: <575985.patch.42d89922c793@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] dart.media_kit: init
+Date: Mon, 19 Oct 2026 12:44:59 +0000
+Message-ID: <575985.patch.00045e9c8eb9@nixpkgs.nixlore.dev>
 In-Reply-To: <575985@nixpkgs.nixlore.dev>
 References: <575985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575985/commits/42d89922c793c775bb471596b1b51870eb96ad19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575985/commits/00045e9c8eb98eb73af196169b353b48788d34f2
 X-GitHub-Login: blokyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/famedly/dart-vodozemac/compare/0.7.1...0.8.1
----
- .../flutter_vodozemac/default.nix             | 33 +++++++------------
- .../nixed-lib-path_post-0.8.patch             | 22 +++++++++++++
- .../nixed-lib-path_pre-0.8.patch              | 22 +++++++++++++
- 3 files changed, 55 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/nixed-lib-path_post-0.8.patch
- create mode 100644 pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/nixed-lib-path_pre-0.8.patch
+mostly useful to avoid dependents from needing mpv-unwrapped at runtime
 
-diff --git a/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/default.nix b/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/default.nix
-index d17a582f4153..01215c77888b 100644
---- a/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/default.nix
-+++ b/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/default.nix
-@@ -21,6 +21,7 @@ let
-         _0_4_1 = "sha256-eKKrcroV2yl/FV2WmgZWFPO5MPAGz0xCvpr0fgIuGZ4=";
-         _0_5_0 = "sha256-eKKrcroV2yl/FV2WmgZWFPO5MPAGz0xCvpr0fgIuGZ4=";
-         _0_7_1 = "sha256-KsOyQyz9TqcmkHwuf3iA0NQU+pOOtoBVKv1AxZCjxnw=";
-+        _0_8_1 = "sha256-F2p3kD0MbBaT3Mc/aKoIYP1tfX/DxHuZSY3Z8EPco0k=";
-       }
-       .${"_" + (lib.replaceStrings [ "." ] [ "_" ] version)} or (throw ''
-         Unsupported version of pub 'flutter_vodozemac': '${version}'
-@@ -36,19 +37,6 @@ let
-       set("''${target}_cargokit_lib" ${rustDep}/${rustDep.passthru.libraryPath} PARENT_SCOPE)
-     endfunction()
-   '';
--
--  getLibraryPath = ''
--    String _getLibraryPath() {
--      if (kIsWeb) {
--        return './';
--      }
--      try {
--        return Platform.resolvedExecutable + '/../lib/libvodozemac_bindings_dart.so';
--      } catch (_) {
--        return './';
--      }
--    }
--  '';
- in
- stdenv.mkDerivation {
-   pname = "flutter_vodozemac";
-@@ -58,18 +46,19 @@ stdenv.mkDerivation {
-     inherit (rustDep) cargoDeps;
+unfortunately, this doesn't solve media_kit_video needing mpv at
+build-time, that one is a little thornier :(
+---
+ pkgs/by-name/mu/musicpod/package.nix          | 22 --------------
+ pkgs/by-name/on/oneanime/package.nix          | 22 --------------
+ .../dart/package-source-builders/default.nix  |  1 +
+ .../media_kit/default.nix                     | 30 +++++++++++++++++++
+ 4 files changed, 31 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/development/compilers/dart/package-source-builders/media_kit/default.nix
+
+diff --git a/pkgs/by-name/mu/musicpod/package.nix b/pkgs/by-name/mu/musicpod/package.nix
+index 0f608d6830da..1ce057a2f993 100644
+--- a/pkgs/by-name/mu/musicpod/package.nix
++++ b/pkgs/by-name/mu/musicpod/package.nix
+@@ -4,7 +4,6 @@
+   flutter341,
+   fetchFromGitHub,
+   alsa-lib,
+-  mimalloc,
+   mpv-unwrapped,
+   libass,
+   libnotify,
+@@ -28,27 +27,6 @@ flutter341.buildFlutterApplication (finalAttrs: {
    };
  
-+  patches =
-+    [ ]
-+    ++ (lib.optional (lib.versionOlder version "0.8") ./nixed-lib-path_pre-0.8.patch)
-+    ++ (lib.optional (lib.versionAtLeast version "0.8") ./nixed-lib-path_post-0.8.patch);
+   customSourceBuilders = {
+-    # unofficial media_kit_libs_linux
+-    media_kit_libs_linux =
+-      { version, src, ... }:
+-      stdenv.mkDerivation {
+-        pname = "media_kit_libs_linux";
+-        inherit version src;
+-        inherit (src) passthru;
+-
+-        postPatch = ''
+-          sed -i '/set(MIMALLOC "mimalloc-/,/add_custom_target/d' libs/linux/media_kit_libs_linux/linux/CMakeLists.txt
+-          sed -i '/set(PLUGIN_NAME "media_kit_libs_linux_plugin")/i add_custom_target("MIMALLOC_TARGET" ALL DEPENDS ${mimalloc}/lib/mimalloc.o)' libs/linux/media_kit_libs_linux/linux/CMakeLists.txt
+-        '';
+-
+-        installPhase = ''
+-          runHook preInstall
+-
+-          cp --recursive . "$out"
+-
+-          runHook postInstall
+-        '';
+-      };
+     # unofficial media_kit_video
+     media_kit_video =
+       { version, src, ... }:
+diff --git a/pkgs/by-name/on/oneanime/package.nix b/pkgs/by-name/on/oneanime/package.nix
+index ef7c325d2fda..80d8313e9aec 100644
+--- a/pkgs/by-name/on/oneanime/package.nix
++++ b/pkgs/by-name/on/oneanime/package.nix
+@@ -12,7 +12,6 @@
+   libgbm,
+   libpulseaudio,
+   mpv-unwrapped,
+-  mimalloc,
+   imagemagick,
+   runCommand,
+   yq-go,
+@@ -80,27 +79,6 @@ flutter347.buildFlutterApplication {
+   gitHashes = lib.importJSON ./git-hashes.json;
+ 
+   customSourceBuilders = {
+-    # unofficial media_kit_libs_linux
+-    media_kit_libs_linux =
+-      { version, src, ... }:
+-      stdenv.mkDerivation rec {
+-        pname = "media_kit_libs_linux";
+-        inherit version src;
+-        inherit (src) passthru;
+-
+-        postPatch = ''
+-          sed -i '/set(MIMALLOC "mimalloc-/,/add_custom_target/d' libs/linux/media_kit_libs_linux/linux/CMakeLists.txt
+-          sed -i '/set(PLUGIN_NAME "media_kit_libs_linux_plugin")/i add_custom_target("MIMALLOC_TARGET" ALL DEPENDS ${mimalloc}/lib/mimalloc.o)' libs/linux/media_kit_libs_linux/linux/CMakeLists.txt
+-        '';
+-
+-        installPhase = ''
+-          runHook preInstall
+-
+-          cp -r . $out
+-
+-          runHook postInstall
+-        '';
+-      };
+     # unofficial media_kit_video
+     media_kit_video =
+       { version, src, ... }:
+diff --git a/pkgs/development/compilers/dart/package-source-builders/default.nix b/pkgs/development/compilers/dart/package-source-builders/default.nix
+index a24eae957027..f4a11ffaf32a 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/default.nix
+@@ -10,6 +10,7 @@
+   handy_window = callPackage ./handy-window { };
+   hotkey_manager_linux = callPackage ./hotkey_manager_linux { };
+   matrix = callPackage ./matrix { };
++  media_kit = callPackage ./media_kit { };
+   media_kit_libs_linux = callPackage ./media_kit_libs_linux { };
+   olm = callPackage ./olm { };
+   pdfium_dart = callPackage ./pdfium_dart { };
+diff --git a/pkgs/development/compilers/dart/package-source-builders/media_kit/default.nix b/pkgs/development/compilers/dart/package-source-builders/media_kit/default.nix
+new file mode 100644
+index 000000000000..b911224fc0b7
+--- /dev/null
++++ b/pkgs/development/compilers/dart/package-source-builders/media_kit/default.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  stdenv,
++  mpv-unwrapped,
++}:
++
++{ version, src, ... }:
++
++stdenv.mkDerivation {
++  pname = "media_kit";
++  inherit version src;
++  inherit (src) passthru;
++
++  dontBuild = true;
 +
 +  postPatch = ''
-+    cp ${fakeCargokitCmake} cargokit/cmake/cargokit.cmake
++    pushd '${src.passthru.packageRoot}'
++    substituteInPlace lib/src/player/native/core/native_library.dart \
++      --replace-fail "Platform.environment['LIBMPV_LIBRARY_PATH']" '"${lib.getLib mpv-unwrapped}/lib/libmpv.so"'
++    popd
 +  '';
 +
-   installPhase = ''
-     runHook preInstall
- 
--    cp -r "$src" "$out"
--    pushd $out
--      chmod +rwx cargokit/cmake/cargokit.cmake
--      cp ${fakeCargokitCmake} cargokit/cmake/cargokit.cmake
--      chmod +rw lib/flutter_vodozemac.dart
--      substituteInPlace lib/flutter_vodozemac.dart \
--        --replace-warn "libraryPath: './'" "libraryPath: _getLibraryPath()"
--      echo "${getLibraryPath}" >> lib/flutter_vodozemac.dart
--    popd
-+    cp -r ./ "$out"
- 
-     runHook postInstall
-   '';
-diff --git a/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/nixed-lib-path_post-0.8.patch b/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/nixed-lib-path_post-0.8.patch
-new file mode 100644
-index 000000000000..acda9171f5d9
---- /dev/null
-+++ b/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/nixed-lib-path_post-0.8.patch
-@@ -0,0 +1,22 @@
-+--- a/lib/flutter_vodozemac.dart
-++++ b/lib/flutter_vodozemac.dart
-+@@ -8,13 +8,12 @@ import 'package:vodozemac/vodozemac.dart' as vod;
-+ /// The directory [init] loads the native library from when no `libraryPath`
-+ /// is given.
-+ String defaultLibraryPath() {
-+-  if (kIsWeb || !Platform.isMacOS) return './';
-+-  final parts = Platform.resolvedExecutable.split('/');
-+-  final bundle = parts.lastIndexWhere((part) => part.endsWith('.app'));
-+-  if (bundle == -1) return './';
-+-  return Uri.directory(
-+-    '${parts.sublist(0, bundle + 1).join('/')}/Contents/Frameworks',
-+-  ).toString();
-++  if (kIsWeb) return './';
-++  try {
-++    return Platform.resolvedExecutable + '/../lib/libvodozemac_bindings_dart.so';
-++  } catch (_) {
-++    return './';
-++  }
-+ }
-+ 
-+ Future<void> init({String wasmPath = './pkg/', String? libraryPath}) =>
-diff --git a/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/nixed-lib-path_pre-0.8.patch b/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/nixed-lib-path_pre-0.8.patch
-new file mode 100644
-index 000000000000..f9282a731877
---- /dev/null
-+++ b/pkgs/development/compilers/dart/package-source-builders/flutter_vodozemac/nixed-lib-path_pre-0.8.patch
-@@ -0,0 +1,22 @@
-+--- a/lib/flutter_vodozemac.dart
-++++ b/lib/flutter_vodozemac.dart
-+@@ -5,9 +5,18 @@ import 'dart:io';
-+ import 'package:flutter/foundation.dart';
-+ import 'package:vodozemac/vodozemac.dart' as vod;
-+ 
-++String _getLibraryPath() {
-++  if (kIsWeb) return './';
-++  try {
-++    return Platform.resolvedExecutable + '/../lib/libvodozemac_bindings_dart.so';
-++  } catch (_) {
-++    return './';
-++  }
-++}
-++
-+ Future<void> init({String wasmPath = './pkg/'}) => vod.init(
-+       wasmPath: wasmPath,
-+-      libraryPath: './',
-++      libraryPath: _getLibraryPath(),
-+       stem: !kIsWeb && (Platform.isIOS || Platform.isMacOS)
-+           ? 'flutter_vodozemac'
-+           : 'vodozemac_bindings_dart',
++  installPhase = ''
++    runHook preInstall
++
++    cp -r ./ -T "$out/"
++
++    runHook postInstall
++  '';
++}
