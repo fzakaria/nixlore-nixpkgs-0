@@ -1,21 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update umpire, SIRIUS and LibVdwXC
-Date: Mon, 19 Oct 2026 15:22:28 +0000
-Message-ID: <574846.c6270785329@nixpkgs.nixlore.dev>
-In-Reply-To: <574846@nixpkgs.nixlore.dev>
-References: <574846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wandb: 0.30.0 -> 0.31.0
+Date: Mon, 19 Oct 2026 15:28:58 +0000
+Message-ID: <574994.merged.1792423738@nixpkgs.nixlore.dev>
+In-Reply-To: <574994@nixpkgs.nixlore.dev>
+References: <574994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574846#issuecomment-6270785329
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574994
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's split off the CUDA issues into seperate PR:
-`umpire` fails to build with CUDA enabled:
-```
-/build/source/tests/integration/resource_aware_pool_tests.cpp:366:169: error: expected primary-expression before 'class'
-  366 |   EXPECT_EQ(res, camp::resources::Resource{Host{}});
-```
-(nix-build -A umpire --arg config '{cudaSupport=true;}')
+Merged into master as 9d22eab42f40113cc53423c36d2e4de78faac35b.
