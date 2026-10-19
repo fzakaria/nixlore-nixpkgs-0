@@ -1,50 +1,37 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "Vladislav Grechannik" <vgrechannik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dnglab: 0.7.2 -> 0.8.0
-Date: Mon, 19 Oct 2026 00:59:33 +0000
-Message-ID: <575808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add VlaDexa
+Date: Mon, 19 Oct 2026 00:59:34 +0000
+Message-ID: <575808.patch.5d6eee7f3671@nixpkgs.nixlore.dev>
+In-Reply-To: <575808@nixpkgs.nixlore.dev>
+References: <575808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575808/commits/5d6eee7f3671235a44aa83566c365dafcca565f5
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **maintainers: add VlaDexa**
-- **dnglab: 0.7.2 -> 0.8.0**
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575808
-base-commit: 52a12bfc679e1930f1a043407935b7eddf55b999
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d239109471cd..844ae5124791 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -31163,6 +31163,14 @@
+     githubId = 1771332;
+     name = "László Vaskó";
+   };
++  VlaDexa = {
++    name = "Vladislav Grechannik";
++    email = "nixpkgs@vladexa.xyz";
++    keys = [ { fingerprint = "1E21 85DA D156 B08C 2740  D301 D58B FE42 A558 7A72"; } ];
++    github = "VlaDexa";
++    githubId = 52157081;
++    matrix = "@vladexa:vladexa.xyz";
++  };
+   vlinkz = {
+     email = "vmfuentes64@gmail.com";
+     github = "vlinkz";
