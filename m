@@ -1,35 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podofo{,0}: fix darwin build with std::from_chars polyform
-Date: Mon, 19 Oct 2026 01:25:35 +0000
-Message-ID: <575763.c6257684074@nixpkgs.nixlore.dev>
-In-Reply-To: <575763@nixpkgs.nixlore.dev>
-References: <575763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dcpomatic: 2.18.50 -> 2.18.51
+Date: Mon, 19 Oct 2026 01:27:56 +0000
+Message-ID: <575812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575763#issuecomment-6257684074
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575812
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+[Release notes](https://dcpomatic.com/release-notes?v=2.18.51)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+## Things done
 
-Command: `nixpkgs-review pr 575763`
-Commit: [`f3f2cc43333e46d39ecce5f554f0df3e120e184a`](https://github.com/NixOS/nixpkgs/commit/f3f2cc43333e46d39ecce5f554f0df3e120e184a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f3f2cc43333e46d39ecce5f554f0df3e120e184a..pull/575763/head))
-Merge: [`2e96841a0784b85f2c5eb0546da439b10525308f`](https://github.com/NixOS/nixpkgs/commit/2e96841a0784b85f2c5eb0546da439b10525308f)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @kuflierl (41301536)
-Logs: https://github.com/kuflierl/nixpkgs-review-gha/actions/runs/39170839520/attempts/2
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- cie-middleware-linux
-:white_check_mark: 3 packages built:
-
-- pdfmixtool
-- podofo
-- podofo0
+GitHub: https://github.com/NixOS/nixpkgs/pull/575812
+base-commit: f58ffaaf4253f1a48ad51e23e2a0bedb166e8602
