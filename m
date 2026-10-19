@@ -1,19 +1,23 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gbsplay: 0.0.102 -> 0.0.103
-Date: Mon, 19 Oct 2026 10:59:25 +0000
-Message-ID: <575741.r5570549252@nixpkgs.nixlore.dev>
-In-Reply-To: <575741@nixpkgs.nixlore.dev>
-References: <575741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] far2l: 2.9.1-unstable-2026-10-10 -> _2.9.1-unstable-2026-10-10
+Date: Mon, 19 Oct 2026 10:59:56 +0000
+Message-ID: <575859.rc4313027049@nixpkgs.nixlore.dev>
+In-Reply-To: <575859.patch.e1a2adf5e6ba@nixpkgs.nixlore.dev>
+References: <575859@nixpkgs.nixlore.dev> <575859.patch.e1a2adf5e6ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575741#pullrequestreview-5570549252
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575859#discussion_r4313027049
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fa/far2l/package.nix b/pkgs/by-name/fa/far2l/package.nix
+> @@ -46,7 +46,7 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "far2l";
+> -  version = "2.9.1-unstable-2026-10-10";
+> +  version = "_2.9.1-unstable-2026-10-10";
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Looks like some bug in `nixpkgs-update`, asked in Matrix whether such change is really correct.
