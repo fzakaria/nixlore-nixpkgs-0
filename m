@@ -1,93 +1,51 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: onetbb
-Date: Mon, 19 Oct 2026 11:27:08 +0000
-Message-ID: <575963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.my-cards: init at 2.3.1
+Date: Mon, 19 Oct 2026 11:29:02 +0000
+Message-ID: <575964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575963
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575964
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bundle of custom Lovelace cards: my-slider, my-slider-v2 and my-button.
 
-- Stable (26.05)
+https://github.com/AnthonMS/my-cards
 
-### Steps to reproduce
+## Things done
 
-```sh
-nix build --no-link --rebuild --cores 6 github:NixOS/nixpkgs/6fcc160353f63555b560f25588925133c8f61f2a#onetbb
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-### Can Hydra reproduce this build failure?
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-No, Hydra cannot reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/348249869
-
-### Relevant log output
-
-```console
-Start  30: test_mutex
- 30/140 Test  #30: test_mutex ...............................***Failed    2.92 sec
-[doctest] doctest version is "2.4.11"
-[doctest] run with "--help" for options
-===============================================================================
-test/tbb/test_mutex.cpp:113:
-TEST CASE:  Transaction test
-
-test/tbb/test_mutex.cpp:109: FATAL ERROR: REQUIRE( n_transactions_attempted.load(std::memory_order_relaxed) ) is NOT correct!
-  values: REQUIRE( 0 )
-  logged: ERROR for 0x5555555a1702: transactions were never attempted
-
-===============================================================================
-[doctest] test cases:      12 |      11 passed | 1 failed | 0 skipped
-[doctest] assertions: 1528573 | 1528572 passed | 1 failed |
-[doctest] Status: FAILURE!
-```
-
-### Additional context
-
-#453597 fails on the same test but building for the previous version `2022.2.0` on 32-bit `i686-linux`.
-Debian already disabled this test: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1094260
-Its source https://github.com/uxlfoundation/oneTBB/blob/f0d4aba544ab15d7d3d5937aad314b538dd90672/test/tbb/test_mutex.cpp#L109 haven't changed since the initial open-source commit https://github.com/uxlfoundation/oneTBB/commits/51c0b2f742920535178560f31c6e91065bf87b41/
-
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.9-cachyos-lto, NixOS, 26.05 (Yarara), 26.05.19800101.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Determinate Nix 3.23.1) 2.35.2`
- - nixpkgs: `/nix/store/k1vyrhach56zhxf4835z5whii9mdr485-source`
-
-
-### Notify maintainers
-
-@silvanshade @thoughtpolice @hesiod
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/575963
+GitHub: https://github.com/NixOS/nixpkgs/pull/575964
+base-commit: 203a885df9a34e5ff8259c3efafa51b8b6fb153d
