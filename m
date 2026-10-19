@@ -1,102 +1,111 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] nixosTests.{angie,openresty}: init
-Date: Mon, 19 Oct 2026 16:44:38 +0000
-Message-ID: <576042.patch.e7386035c6a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] nixosTests.nginx-variants: remove
+Date: Mon, 19 Oct 2026 16:44:39 +0000
+Message-ID: <576042.patch.9ad2ccf7de46@nixpkgs.nixlore.dev>
 In-Reply-To: <576042@nixpkgs.nixlore.dev>
 References: <576042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576042/commits/e7386035c6a272b5e11969ac6a70af9a1a30fc49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576042/commits/9ad2ccf7de46bc1f7acd3697ccf7c93217db1819
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We have sufficient coverage with the other tests. Instead, inistantiate
+`basic` for all other tests.
 ---
- nixos/tests/all-tests.nix               |  2 ++
- nixos/tests/angie.nix                   | 10 ++++++++++
- nixos/tests/openresty.nix               | 10 ++++++++++
- pkgs/servers/http/angie/default.nix     |  2 +-
- pkgs/servers/http/openresty/default.nix |  2 +-
- 5 files changed, 24 insertions(+), 2 deletions(-)
- create mode 100644 nixos/tests/angie.nix
- create mode 100644 nixos/tests/openresty.nix
+ nixos/tests/all-tests.nix               |  1 -
+ nixos/tests/nginx-variants.nix          | 32 -------------------------
+ pkgs/servers/http/angie/default.nix     |  1 -
+ pkgs/servers/http/nginx/generic.nix     |  1 -
+ pkgs/servers/http/openresty/default.nix |  1 -
+ 5 files changed, 36 deletions(-)
+ delete mode 100644 nixos/tests/nginx-variants.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index deb027cfc882..f5576e006659 100644
+index f5576e006659..6a8564fc53ed 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -281,6 +281,7 @@ in
-   amd-sev = runTest ./amd-sev.nix;
-   amuled = runTest ./amuled.nix;
-   android-translation-layer = runTest ./android-translation-layer.nix;
-+  angie = import ./angie.nix { inherit lib runTest; };
-   angie-api = runTest ./angie-api.nix;
-   angrr = runTest ./angrr.nix;
-   anki-sync-server = runTest ./anki-sync-server.nix;
-@@ -1401,6 +1402,7 @@ in
-     _module.args.name = "opencloud-production";
-   };
-   openldap = runTest ./openldap.nix;
-+  openresty = import ./openresty.nix { inherit lib runTest; };
-   openresty-lua = runTest ./openresty-lua.nix;
-   opensearch = discoverTests (import ./opensearch.nix);
-   opensearch-dashboards = handleTest ./opensearch-dashboards.nix { };
-diff --git a/nixos/tests/angie.nix b/nixos/tests/angie.nix
-new file mode 100644
-index 000000000000..d67ca4e51953
---- /dev/null
-+++ b/nixos/tests/angie.nix
-@@ -0,0 +1,10 @@
-+{ lib, runTest, ... }:
-+let
-+  inherit (lib) const mapAttrs recurseIntoAttrs;
-+  inherit (import ./nginx { inherit lib runTest; }) callTest tests;
-+in
-+recurseIntoAttrs (
-+  mapAttrs (const (callTest (builtins.getAttr "angie") "angie")) {
-+    inherit (tests) basic;
-+  }
-+)
-diff --git a/nixos/tests/openresty.nix b/nixos/tests/openresty.nix
-new file mode 100644
-index 000000000000..ccf8337035f7
---- /dev/null
-+++ b/nixos/tests/openresty.nix
-@@ -0,0 +1,10 @@
-+{ lib, runTest, ... }:
-+let
-+  inherit (lib) const mapAttrs recurseIntoAttrs;
-+  inherit (import ./nginx { inherit lib runTest; }) callTest tests;
-+in
-+recurseIntoAttrs (
-+  mapAttrs (const (callTest (builtins.getAttr "openresty") "openresty")) {
-+    inherit (tests) basic;
-+  }
-+)
+@@ -1272,7 +1272,6 @@ in
+   nghttpx = runTest ./nghttpx.nix;
+   nginx = import ./nginx { inherit lib runTest; };
+   nginx-http3 = import ./nginx-http3.nix { inherit pkgs runTest; };
+-  nginx-variants = import ./nginx-variants.nix { inherit runTest; };
+   nifi = runTestOn [ "x86_64-linux" ] ./web-apps/nifi.nix;
+   nimdow = runTest ./nimdow.nix;
+   nipap = runTest ./web-apps/nipap.nix;
+diff --git a/nixos/tests/nginx-variants.nix b/nixos/tests/nginx-variants.nix
+deleted file mode 100644
+index cd32130b76be..000000000000
+--- a/nixos/tests/nginx-variants.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ runTest }:
+-builtins.listToAttrs (
+-  map
+-    (packageName: {
+-      name = packageName;
+-      value = runTest {
+-        name = "nginx-variant-${packageName}";
+-
+-        nodes.machine =
+-          { pkgs, ... }:
+-          {
+-            services.nginx = {
+-              enable = true;
+-              virtualHosts.localhost.locations."/".return = "200 'foo'";
+-              package = pkgs.${packageName};
+-            };
+-          };
+-
+-        testScript = ''
+-          machine.wait_for_unit("nginx")
+-          machine.wait_for_open_port(80)
+-          machine.succeed('test "$(curl -fvvv http://localhost/)" = foo')
+-        '';
+-      };
+-    })
+-    [
+-      "angie"
+-      "nginxStable"
+-      "nginxMainline"
+-      "openresty"
+-    ]
+-)
 diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
-index 01e023c6d27f..26d86c0a69a5 100644
+index 26d86c0a69a5..5066137fc59f 100644
 --- a/pkgs/servers/http/angie/default.nix
 +++ b/pkgs/servers/http/angie/default.nix
-@@ -31,7 +31,7 @@ callPackage ../nginx/generic.nix args rec {
-     ln -s $out/bin/nginx $out/bin/angie
+@@ -32,7 +32,6 @@ callPackage ../nginx/generic.nix args rec {
    '';
  
--  passthru.tests = {
-+  passthru.tests = nixosTests.angie // {
-     angie = nixosTests.nginx-variants.angie;
+   passthru.tests = nixosTests.angie // {
+-    angie = nixosTests.nginx-variants.angie;
      angie-api = nixosTests.angie-api;
      angie-http3 = nixosTests.nginx-http3.angie;
+   };
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index 8ea482b65140..60efd30380ca 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -341,7 +341,6 @@ mkDerivation {
+         inherit (nixosTests)
+           nginx-http3
+           ;
+-        variants = lib.recurseIntoAttrs nixosTests.nginx-variants;
+         acme-integration = nixosTests.acme.nginx;
+         acme-integration-without-reload = nixosTests.acme.nginx-without-reload;
+       };
 diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
-index b13602e410f0..8ee111453306 100644
+index 8ee111453306..39a1d952de7a 100644
 --- a/pkgs/servers/http/openresty/default.nix
 +++ b/pkgs/servers/http/openresty/default.nix
-@@ -81,7 +81,7 @@ callPackage ../nginx/generic.nix args rec {
-   ];
- 
+@@ -83,7 +83,6 @@ callPackage ../nginx/generic.nix args rec {
    passthru = {
--    tests = {
-+    tests = nixosTests.openresty // {
+     tests = nixosTests.openresty // {
        inherit (nixosTests) openresty-lua;
-       inherit (nixosTests.nginx-variants) openresty;
+-      inherit (nixosTests.nginx-variants) openresty;
      };
+     updateScript = lib.getExe (writeShellApplication {
+       name = "openresty-update";
