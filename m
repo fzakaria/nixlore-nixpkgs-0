@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.99.0 -> 1.99.1
-Date: Mon, 19 Oct 2026 14:35:18 +0000
-Message-ID: <574572.c6269785923@nixpkgs.nixlore.dev>
-In-Reply-To: <574572@nixpkgs.nixlore.dev>
-References: <574572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.29.0 -> 8.31.0
+Date: Mon, 19 Oct 2026 14:38:16 +0000
+Message-ID: <574866.merged.1792420696@nixpkgs.nixlore.dev>
+In-Reply-To: <574866@nixpkgs.nixlore.dev>
+References: <574866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574572#issuecomment-6269785923
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574866
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nope, unfortunately, reverting 5b4742e823054dbfa66d3cc5ac67d6048eb12b48 on top of 1.99.1 still fails >.> oh well, we'll keep the hack
+Merged into master as 5c63f47ca27a3d3101f328dbb77c108ffa2c4be7.
