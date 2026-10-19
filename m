@@ -1,19 +1,15 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marvin: 26.1.1 -> 26.1.4
-Date: Mon, 19 Oct 2026 22:21:47 +0000
-Message-ID: <576002.r5578474944@nixpkgs.nixlore.dev>
-In-Reply-To: <576002@nixpkgs.nixlore.dev>
-References: <576002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tuttieee.emacs-mcx: 0.111.3 -> 0.111.5
+Date: Mon, 19 Oct 2026 22:22:49 +0000
+Message-ID: <575841.merged.1792448569@nixpkgs.nixlore.dev>
+In-Reply-To: <575841@nixpkgs.nixlore.dev>
+References: <575841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576002#pullrequestreview-5578474944
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575841
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-Reviewed-by: fusion809 <fusion809@users.noreply.github.com>
+Merged into master as 951c1177ff48877f4e179751cccf3d7b4328b1d8.
