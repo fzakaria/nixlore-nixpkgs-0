@@ -1,15 +1,19 @@
-From: "m4rc2a" <m4rc2a@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sapcli: init at 1.0.0-unstable-2026-10-19
-Date: Mon, 19 Oct 2026 22:49:37 +0000
-Message-ID: <576151.closed.1792450177@nixpkgs.nixlore.dev>
-In-Reply-To: <576151@nixpkgs.nixlore.dev>
-References: <576151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: add patch to use pcre2
+Date: Mon, 19 Oct 2026 22:50:38 +0000
+Message-ID: <576115.r5578695521@nixpkgs.nixlore.dev>
+In-Reply-To: <576115@nixpkgs.nixlore.dev>
+References: <576115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576151
-X-GitHub-Login: m4rc2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576115#pullrequestreview-5578695521
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+thanks @Scrumplex! sorry it came to this...
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
