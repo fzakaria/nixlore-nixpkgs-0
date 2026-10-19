@@ -1,75 +1,78 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] fluidsynth: 2.5.6 -> 2.6.3, modernize, enable tests
-Date: Mon, 19 Oct 2026 22:46:01 +0000
-Message-ID: <576152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] fluidsynth: 2.5.6 -> 2.6.3
+Date: Mon, 19 Oct 2026 22:46:02 +0000
+Message-ID: <576152.patch.06fcbaa5eef5@nixpkgs.nixlore.dev>
+In-Reply-To: <576152@nixpkgs.nixlore.dev>
+References: <576152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576152/commits/06fcbaa5eef5489dd54baa097074f9e3e26f2673
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
 https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.3
 https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.2
 https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.1
 https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.0
 https://github.com/FluidSynth/fluidsynth/releases/tag/v2.5.7
-
-Diff: https://github.com/FluidSynth/fluidsynth/compare/v2.5.6...v2.6.3
-
-Supersedes #548688
-
-Closes https://github.com/NixOS/nixpkgs/issues/575913
-
-- Bump to 2.6.3
-- Modernize, format with `pedantix`
-- Enable tests
-- Add update script
-- Add PipeWire, LADSPA, D-Bus and systemd (`sd_notify` in server mode) support
-- Set every optional feature explicitly
-- Drop the ~450 MB manual regression test data
-- Add me to maintainers
-
-If dbus shouldn't be here, please let me know.
-
-# LLM Disclosure
-
-I used Claude Code to generate an update script for the signalsmith plugins
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576152
-base-commit: f42909034539e9abc43d72b127b2e9cb07aea71a
+ pkgs/by-name/fl/fluidsynth/package.nix | 30 ++++++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fl/fluidsynth/package.nix b/pkgs/by-name/fl/fluidsynth/package.nix
+index 13b0587b9f22..af6a0de3f6c9 100644
+--- a/pkgs/by-name/fl/fluidsynth/package.nix
++++ b/pkgs/by-name/fl/fluidsynth/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fluidsynth";
+-  version = "2.5.6";
++  version = "2.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "FluidSynth";
+     repo = "fluidsynth";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-q4NdfemCprYEYCrKlHumeRM8TyNz8eJcFM18EsB0p0c=";
++    hash = "sha256-FsGVQlxH87P5FlCS087WQ40bA/sDlbVtG8giVZog0zM=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -47,10 +47,32 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     "-Denable-framework=off"
+-    "-Dosal=cpp11"
+-    "-Denable-libinstpatch=0"
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SIGNALSMITH-LINEAR" finalAttrs.passthru.signalsmith.linear.outPath)
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SIGNALSMITH-DSP" finalAttrs.passthru.signalsmith.dsp.outPath)
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SIGNALSMITH-HILBERT" finalAttrs.passthru.signalsmith.hilbert.outPath)
+   ];
+ 
++  passthru.signalsmith = {
++    dsp = fetchFromGitHub {
++      owner = "Signalsmith-Audio";
++      repo = "dsp";
++      tag = "v1.7.1";
++      hash = "sha256-6TCk3PDJApVnzv6YYDMlqEt5ydmEvYJWmcE8LrD0XEg=";
++    };
++    hilbert = fetchFromGitHub {
++      owner = "Signalsmith-Audio";
++      repo = "hilbert-iir";
++      tag = "1.0.0";
++      hash = "sha256-QSwj1hNdR60GK446jdlH7PPc5HEjmXihZdUfW/ZSC04=";
++    };
++    linear = fetchFromGitHub {
++      owner = "Signalsmith-Audio";
++      repo = "linear";
++      tag = "0.3.1";
++      hash = "sha256-m8zQJeZCQcHIwcGq17F2bmuZc4g7mFsxzRCUEpUrkr4=";
++    };
++  };
++
+   meta = {
+     changelog = "https://github.com/FluidSynth/fluidsynth/blob/${finalAttrs.src.tag}/doc/wiki/ChangeLog.md";
+     description = "Real-time software synthesizer based on the SoundFont 2 specifications";
