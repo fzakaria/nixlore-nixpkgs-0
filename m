@@ -1,27 +1,19 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "fin444" <fin444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vfox: 1.0.11 -> 1.0.13
-Date: Mon, 19 Oct 2026 19:29:27 +0000
-Message-ID: <575512.c6275510064@nixpkgs.nixlore.dev>
-In-Reply-To: <575512@nixpkgs.nixlore.dev>
-References: <575512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblhdcv5: init at 0.1.1
+Date: Mon, 19 Oct 2026 19:30:01 +0000
+Message-ID: <575109.r5576661001@nixpkgs.nixlore.dev>
+In-Reply-To: <575109@nixpkgs.nixlore.dev>
+References: <575109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575512#issuecomment-6275510064
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575109#pullrequestreview-5576661001
+X-GitHub-Login: fin444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I was able to build it on `x86_64-linux` and use it to build and run PipeWire `master`. However, I don't own any other devices that speak this codec to test its functionality.
 
-Command: `nixpkgs-review pr 575512`
-Commit: `9b055c61a5439a959bd25a9d746d179d912c7593`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- vfox
+Reviewed-by: fin444 <fin444@users.noreply.github.com>
