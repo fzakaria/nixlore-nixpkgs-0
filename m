@@ -1,43 +1,37 @@
-From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcp-proxy-for-aws: init at v1.8.0
-Date: Sat, 17 Oct 2026 18:59:29 +0000
-Message-ID: <542430.c6239081841@nixpkgs.nixlore.dev>
-In-Reply-To: <542430@nixpkgs.nixlore.dev>
-References: <542430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisp: init at 1.6.1
+Date: Mon, 19 Oct 2026 19:58:15 +0000
+Message-ID: <542081.c6276044250@nixpkgs.nixlore.dev>
+In-Reply-To: <542081@nixpkgs.nixlore.dev>
+References: <542081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542430#issuecomment-6239081841
-X-GitHub-Login: DerGrumpf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542081#issuecomment-6276044250
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I might remind you to read the CONTRIBUTION.md again :)
-please squash your commits and reorder them, so your maintainer commit is first as CONTRIBUTION.md says.
+## :white_check_mark: `nixpkgs-review` result
 
-## Commit conventions
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
 
-  • Create one commit for each logical unit.
-  • If you have commits  pkg-name: oh, forgot to insert whitespace : squash
-  commits in this case.
-  Use  git rebase -i .
-  See Squashing Commits https://git-scm.com/book/en/v2/Git-Tools-Rewriting-
-  History#_squashing for additional information.
-  • For consistency, there should not be a period at the end of the commit
-  message's summary line (the first line of the commit message).
-  • When adding yourself to  maintainer-list.nix , make a separate commit with
-  the message  maintainers: add <handle> .
-  Add the commit before those making changes to the package or module.
-  See Nixpkgs Maintainers /storage/programming/nixpkgs/maintainers/README.md
-  for details.
-  • Make sure you read about any commit conventions specific to the area
-  you're touching.
-  See:
-    • Commit conventions /storage/programming/nixpkgs/doc/README.md#commit-
-    conventions for changes to  doc , the Nixpkgs manual.
-    • Commit conventions /storage/programming/nixpkgs/lib/README.md#commit-
-    conventions for changes to  lib .
-    • Commit conventions /storage/programming/nixpkgs/nixos/README.md#commit-
-    conventions for changes to  nixos .
-    • Commit conventions /storage/programming/nixpkgs/pkgs/README.md#commit-
-    conventions for changes to  pkgs .
+Command: `nixpkgs-review pr 542081`
+Commit: [`72e309d088b45f436cb677da83237b3276089ec8`](https://github.com/NixOS/nixpkgs/commit/72e309d088b45f436cb677da83237b3276089ec8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/72e309d088b45f436cb677da83237b3276089ec8..pull/542081/head))
+Merge: [`9d92473dc484be13b11b2d8f1ba1f01b55c00d6d`](https://github.com/NixOS/nixpkgs/commit/9d92473dc484be13b11b2d8f1ba1f01b55c00d6d)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/39315010439/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- whisp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- whisp
