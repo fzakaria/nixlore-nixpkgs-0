@@ -1,15 +1,16 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: remove redundent configure flags
-Date: Mon, 19 Oct 2026 10:45:22 +0000
-Message-ID: <574436.merged.1792406722@nixpkgs.nixlore.dev>
-In-Reply-To: <574436@nixpkgs.nixlore.dev>
-References: <574436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: more durable HIP patching
+Date: Mon, 19 Oct 2026 10:59:37 +0000
+Message-ID: <574457.c6265640375@nixpkgs.nixlore.dev>
+In-Reply-To: <574457@nixpkgs.nixlore.dev>
+References: <574457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574436
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574457#issuecomment-6265640375
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1ecf80b13593c3c806087257371d8e1f8152eaac.
+I wonder if we should remove patching blender and instead wrap it instead, setting LD_LIBRARY_PATH and PATH.
+That way the main blender build can be the same one with and without ROCm and shared in the cache.
