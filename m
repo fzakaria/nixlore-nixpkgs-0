@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.genai-prices: 0.1.9 -> 0.1.13
-Date: Mon, 19 Oct 2026 18:04:08 +0000
-Message-ID: <576036.merged.1792433048@nixpkgs.nixlore.dev>
-In-Reply-To: <576036@nixpkgs.nixlore.dev>
-References: <576036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svelte-check: 4.7.6 -> 4.7.7
+Date: Mon, 19 Oct 2026 18:04:43 +0000
+Message-ID: <576053.c6273862654@nixpkgs.nixlore.dev>
+In-Reply-To: <576053@nixpkgs.nixlore.dev>
+References: <576053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576036
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576053#issuecomment-6273862654
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 232f4cb37ed1a420e47fa1ee6979ccdd2eda2134.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576053`
+Commit: `fa35a08d95b199d47376cd003572ba69a59db5eb`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- svelte-check
