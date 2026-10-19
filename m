@@ -1,31 +1,31 @@
 From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/84] protege: update mvnHash after maven package update
-Date: Mon, 19 Oct 2026 11:50:24 +0000
-Message-ID: <575970.patch.cdbcdcc21cdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/84] pdfsam-basic: update mvnHash after maven package update
+Date: Mon, 19 Oct 2026 11:50:25 +0000
+Message-ID: <575970.patch.bfbcaf34858d@nixpkgs.nixlore.dev>
 In-Reply-To: <575970@nixpkgs.nixlore.dev>
 References: <575970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/cdbcdcc21cdf992184b5698edaea66bd7eca85fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970/commits/bfbcaf34858d6e6bde87c10c30c132c667513932
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/protege/package.nix | 2 +-
+ pkgs/by-name/pd/pdfsam-basic/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
-index 4d62b1530a65..45c51989133e 100644
---- a/pkgs/by-name/pr/protege/package.nix
-+++ b/pkgs/by-name/pr/protege/package.nix
-@@ -21,7 +21,7 @@ maven.buildMavenPackage rec {
+diff --git a/pkgs/by-name/pd/pdfsam-basic/package.nix b/pkgs/by-name/pd/pdfsam-basic/package.nix
+index 8b6dbeab2cab..8c8b367bf593 100644
+--- a/pkgs/by-name/pd/pdfsam-basic/package.nix
++++ b/pkgs/by-name/pd/pdfsam-basic/package.nix
+@@ -122,7 +122,7 @@ maven.buildMavenPackage rec {
    };
  
-   mvnJdk = jdk11;
--  mvnHash = "sha256-xC/zLPPLbQ8tZIkCZHOfY6FEaWXFF5ZC1LX4ovaSSqg=";
-+  mvnHash = "sha256-/M8hWBDjtHkCetFB3ZuJrU23OOUsHi+MdqGRdwk4uRs=";
+   mvnParameters = "-Drelease -Dmaven.test.skip";
+-  mvnHash = "sha256-l8ns++RTK69AV2dq8EFPOzhfzhcgYQlF/OUZ0IZ7QII=";
++  mvnHash = "sha256-W0RDSDcUYG2Pd11rf68o7X1BjMWk4SMwH1fFwWqd1Lg=";
  
-   patches = [
-     # Pin built-in Maven plugins to avoid checksum variations on Maven updates
+   # The mac profile declares exec-maven-plugin twice (jpackage and
+   # notarize-dmg executions). Maven >= 3.10 rejects duplicate plugins as a
