@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "fschoenfeldt" <fschoenfeldt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
-Date: Sun, 18 Oct 2026 20:02:38 +0000
-Message-ID: <524420.c6254499119@nixpkgs.nixlore.dev>
-In-Reply-To: <524420@nixpkgs.nixlore.dev>
-References: <524420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-storage: 24.0.1 -> 25.3.0
+Date: Mon, 19 Oct 2026 15:39:11 +0000
+Message-ID: <524114.r5574042244@nixpkgs.nixlore.dev>
+In-Reply-To: <524114@nixpkgs.nixlore.dev>
+References: <524114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#issuecomment-6254499119
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524114#pullrequestreview-5574042244
+X-GitHub-Login: fschoenfeldt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Have capacity for another pass and merge?
+Approved.
+
+Reviewed-by: fschoenfeldt <fschoenfeldt@users.noreply.github.com>
