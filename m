@@ -1,63 +1,30 @@
-From: "tkpmonke" <boykisser@sillyboy.fyi>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nuklear: init at 4.13.3 Nuklear is a cool UI library that I personally really like, and it'd be nice to have in the repos. Version Notes https://github.com/Immediate-Mode-UI/Nuklear/releases/tag/v4.13.3
-Date: Mon, 19 Oct 2026 01:32:13 +0000
-Message-ID: <575813.patch.79727d12486b@nixpkgs.nixlore.dev>
-In-Reply-To: <575813@nixpkgs.nixlore.dev>
-References: <575813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-modbus-exporter: 0.4.1 -> 0.5.0
+Date: Mon, 19 Oct 2026 01:36:27 +0000
+Message-ID: <575806.c6257796870@nixpkgs.nixlore.dev>
+In-Reply-To: <575806@nixpkgs.nixlore.dev>
+References: <575806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575813/commits/79727d12486b09379745a72a860875d3327d239d
-X-GitHub-Login: tkpmonke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575806#issuecomment-6257796870
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nuklear/package.nix | 38 +++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/nu/nuklear/package.nix
+@paepckehh wants to merge this PR.
 
-diff --git a/pkgs/by-name/nu/nuklear/package.nix b/pkgs/by-name/nu/nuklear/package.nix
-new file mode 100644
-index 000000000000..87c694b0bfd0
---- /dev/null
-+++ b/pkgs/by-name/nu/nuklear/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "nuklear";
-+  version = "4.13.3";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Immediate-Mode-UI";
-+    repo = "Nuklear";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6mT8bV39UCnUoTH6lsuwIgFmuakxA9+vCNxlcU+5jbU=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm 644 nuklear.h -t $out/include
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Single-header ANSI C immediate mode cross-platform GUI library";
-+    homepage = "https://immediate-mode-ui.github.io/Nuklear";
-+    license = with lib.licenses; [
-+      mit # OR
-+      publicDomain
-+    ];
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [
-+      tkpmonke
-+    ];
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: paepckehh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: paepckehh is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
