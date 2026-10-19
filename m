@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mistune: 3.3.4 -> 3.4.0
-Date: Mon, 19 Oct 2026 18:12:56 +0000
-Message-ID: <576059.closed.1792433576@nixpkgs.nixlore.dev>
+Date: Mon, 19 Oct 2026 18:12:59 +0000
+Message-ID: <576059.reopened.1792433579@nixpkgs.nixlore.dev>
 In-Reply-To: <576059@nixpkgs.nixlore.dev>
 References: <576059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
