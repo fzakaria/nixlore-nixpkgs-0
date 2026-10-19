@@ -1,26 +1,30 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] incus-lts: 7.0.1 -> 7.0.2
-Date: Mon, 19 Oct 2026 10:05:06 +0000
-Message-ID: <574882.c6264701094@nixpkgs.nixlore.dev>
-In-Reply-To: <574882@nixpkgs.nixlore.dev>
-References: <574882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapper: 5.7.2 -> 5.7.3
+Date: Mon, 19 Oct 2026 10:07:37 +0000
+Message-ID: <574966.c6264744987@nixpkgs.nixlore.dev>
+In-Reply-To: <574966@nixpkgs.nixlore.dev>
+References: <574966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574882#issuecomment-6264701094
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574966#issuecomment-6264744987
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm really not quite sure yet why the apparmor adjustment is needed to make the test run.
+@Anntoin wants to merge this PR.
 
-I'm still seeing the following in the test log (but it doesn't abort the test):
-```
-server # [  165.368444] audit: type=1400 audit(1792403082.354:61): apparmor="DENIED" operation="open" class="file" profile="incus-calm-snake_</var/lib/incus>" name="/nix/store/m419ayyrwpqfkgazp2iyv0x7jfj973bn-cyrus-sasl-2.1.28/lib/sasl2/" pid=7284 comm=".qemu-system-x8" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
-server # [  164.997865] qemu-system-x86_64[7284]: looking for plugins in '/nix/store/m419ayyrwpqfkgazp2iyv0x7jfj973bn-cyrus-sasl-2.1.28/lib/sasl2', failed to open directory, error: Permission denied
-```
-The following doesn't work because it resolves to a different store path:
-```
-r ${pkgs.cyrus_sasl}/lib/sasl2/,
-r ${pkgs.cyrus_sasl}/lib/sasl2/**,
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Anntoin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Anntoin is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
