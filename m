@@ -1,15 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.160.0 -> 1.161.0
-Date: Mon, 19 Oct 2026 09:40:05 +0000
-Message-ID: <572741.merged.1792402805@nixpkgs.nixlore.dev>
-In-Reply-To: <572741@nixpkgs.nixlore.dev>
-References: <572741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bezel: init at 1.0.0
+Date: Mon, 19 Oct 2026 09:57:58 +0000
+Message-ID: <572577.rc4312484899@nixpkgs.nixlore.dev>
+In-Reply-To: <572577.rc4306905527@nixpkgs.nixlore.dev>
+References: <572577@nixpkgs.nixlore.dev> <572577.rc4306905527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572741
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572577#discussion_r4312484899
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86d015894e6bcfd5fa09629ff6f15c3625968d4d.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -12389,6 +12389,11 @@
+>      matrix = "@indium114:matrix.org";
+>      keys = [ { fingerprint = "FEC7 A1E4 0F1A 528B 865C  A0B8 6249 5C16 5883 2CF0"; } ];
+>    };
+> +  Indra55 = {
+> +    name = "Hitanshu";
+> +    github = "Indra55";
+> +    githubId = 121685112;
+
+...my copy-paste error. Apologies!
