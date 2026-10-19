@@ -1,19 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nuklear: init at 4.13.3
-Date: Mon, 19 Oct 2026 06:54:50 +0000
-Message-ID: <575813.r5567898984@nixpkgs.nixlore.dev>
-In-Reply-To: <575813@nixpkgs.nixlore.dev>
-References: <575813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sip: make wheel ordering deterministic
+Date: Mon, 19 Oct 2026 06:58:06 +0000
+Message-ID: <575831.c6261562596@nixpkgs.nixlore.dev>
+In-Reply-To: <575831@nixpkgs.nixlore.dev>
+References: <575831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575813#pullrequestreview-5567898984
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575831#issuecomment-6261562596
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Is there any documentation on how to find such issues using disorderfs?
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+I'm particularly interested in which mount options were used.
