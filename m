@@ -1,93 +1,39 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "icynstant" <icynstant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.pygame: cleanup, fix build
-Date: Mon, 19 Oct 2026 08:27:39 +0000
-Message-ID: <575599.c6262987542@nixpkgs.nixlore.dev>
-In-Reply-To: <575599@nixpkgs.nixlore.dev>
-References: <575599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update zapret2.nix
+Date: Mon, 19 Oct 2026 08:28:28 +0000
+Message-ID: <575878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575599#issuecomment-6262987542
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575878
+X-GitHub-Login: icynstant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixed an explanation, source is author of zapret2.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/bol-van/zapret2/discussions/330#discussioncomment-19034688
 
-Command: `nixpkgs-review pr 575599`
-Commit: `9a761d3ae7a72d54eac1cfe6a4cbe8d60ee5eb3b`
+## Things done
 
----
-### `x86_64-linux`
-
-  ✅ 22 packages built:
-
-- python313Packages.npe2
-- python313Packages.pygame (python313Packages.pygame-original)
-- python313Packages.pyrect
-- python313Packages.pyautogui
-- python313Packages.pygetwindow
-- python313Packages.gym
-- python314Packages.npe2
-- python313Packages.napari
-- python313Packages.baselines
-- python314Packages.napari
-- napari
-- python314Packages.bsuite
-- python313Packages.bsuite
-- python313Packages.pytmx
-- python313Packages.shimmy
-- python313Packages.tianshou
-- python313Packages.vmas
-- python313Packages.brax
-- python313Packages.evosax
-- python314Packages.shimmy
-- python314Packages.vmas
-- python313Packages.skrl
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
-### `aarch64-linux`
-
-  ✅ 22 packages built:
-
-- python313Packages.npe2
-- napari
-- python313Packages.pygetwindow
-- python313Packages.pygame (python313Packages.pygame-original)
-- python313Packages.pyrect
-- python313Packages.napari
-- python313Packages.gym
-- python314Packages.bsuite
-- python314Packages.npe2
-- python313Packages.tianshou
-- python313Packages.skrl
-- python313Packages.pyautogui
-- python313Packages.baselines
-- python313Packages.pytmx
-- python314Packages.vmas
-- python314Packages.shimmy
-- python314Packages.napari
-- python313Packages.bsuite
-- python313Packages.shimmy
-- python313Packages.vmas
-- python313Packages.brax
-- python313Packages.evosax
-
----
-### `aarch64-darwin`
-
-  ✅ 11 packages built:
-
-- python313Packages.npe2
-- python314Packages.npe2
-- python313Packages.pyrect
-- python313Packages.pygetwindow
-- python313Packages.pygame (python313Packages.pygame-original)
-- python313Packages.gym
-- python313Packages.pytmx
-- python313Packages.tianshou
-- python313Packages.baselines
-- python314Packages.bsuite
-- python313Packages.bsuite
+GitHub: https://github.com/NixOS/nixpkgs/pull/575878
+base-commit: 984d56b619bedd9c243190c5d42663a391140a01
