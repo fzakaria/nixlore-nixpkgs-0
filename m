@@ -1,52 +1,35 @@
-From: "tkpmonke" <tkpmonke@users.noreply.github.com>
+From: "tkpmonke" <boykisser@sillyboy.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nuklear: init at 4.13.3
-Date: Mon, 19 Oct 2026 01:32:11 +0000
-Message-ID: <575813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tkpmonke
+Date: Mon, 19 Oct 2026 01:32:12 +0000
+Message-ID: <575813.patch.fc23f07e46a0@nixpkgs.nixlore.dev>
+In-Reply-To: <575813@nixpkgs.nixlore.dev>
+References: <575813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575813/commits/fc23f07e46a08b399c29f87f3130fb40568ac075
 X-GitHub-Login: tkpmonke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added Nuklear to nixpkgs
-
-Nuklear is a header-only C immediate mode ui library.
-https://github.com/Immediate-Mode-UI/Nuklear
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575813
-base-commit: d48bdeb1d4e3a5e192fd4a41b3cfd2f0405ba79c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9b284a2a6e76..47b3624006cb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29856,6 +29856,12 @@
+     name = "Thomas Kerber";
+     keys = [ { fingerprint = "556A 403F B0A2 D423 F656  3424 8489 B911 F9ED 617B"; } ];
+   };
++  tkpmonke = {
++    name = "Miles";
++    email = "boykisser@sillyboy.fyi";
++    github = "tkpmonke";
++    githubId = 344555366;
++  };
+   tljuniper = {
+     email = "tljuniper1@gmail.com";
+     github = "tljuniper";
