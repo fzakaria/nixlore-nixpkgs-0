@@ -1,19 +1,26 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcpomatic: 2.18.50 -> 2.18.51
-Date: Mon, 19 Oct 2026 04:11:42 +0000
-Message-ID: <575812.r5566803125@nixpkgs.nixlore.dev>
-In-Reply-To: <575812@nixpkgs.nixlore.dev>
-References: <575812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magpie: init at 0.1.1290
+Date: Mon, 19 Oct 2026 04:12:19 +0000
+Message-ID: <575839.r5566807055@nixpkgs.nixlore.dev>
+In-Reply-To: <575839@nixpkgs.nixlore.dev>
+References: <575839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575812#pullrequestreview-5566803125
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575839#pullrequestreview-5566807055
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
