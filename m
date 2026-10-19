@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-delete-merged-branches: 7.6.1 -> 7.7.0
-Date: Mon, 19 Oct 2026 20:49:57 +0000
-Message-ID: <575174.merged.1792442997@nixpkgs.nixlore.dev>
-In-Reply-To: <575174@nixpkgs.nixlore.dev>
-References: <575174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proto: 0.63.0 -> 0.63.1
+Date: Mon, 19 Oct 2026 20:52:31 +0000
+Message-ID: <575505.r5577625986@nixpkgs.nixlore.dev>
+In-Reply-To: <575505@nixpkgs.nixlore.dev>
+References: <575505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575505#pullrequestreview-5577625986
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9117993d26c4034f37e217c0b396dd041a685350.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
