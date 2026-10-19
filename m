@@ -1,15 +1,19 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "untio11" <untio11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clavy: init at 0.1.1
-Date: Fri, 16 Oct 2026 17:15:21 +0000
-Message-ID: <508647.merged.1792170921@nixpkgs.nixlore.dev>
-In-Reply-To: <508647@nixpkgs.nixlore.dev>
-References: <508647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pulumi-aws: 7.43.0 -> 7.55.0
+Date: Mon, 19 Oct 2026 06:47:46 +0000
+Message-ID: <508848.r5567825243@nixpkgs.nixlore.dev>
+In-Reply-To: <508848@nixpkgs.nixlore.dev>
+References: <508848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508647
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508848#pullrequestreview-5567825243
+X-GitHub-Login: untio11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b1a946d98315cc0e52a090e81a1e4dd5fbe6ad6.
+Approved.
+
+Looks all right to me based on the `nixpkgs-review` output.
+
+Reviewed-by: untio11 <untio11@users.noreply.github.com>
