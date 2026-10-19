@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncoid: fix missing user attribute in BindPaths
-Date: Mon, 19 Oct 2026 20:11:20 +0000
-Message-ID: <573177.merged.1792440680@nixpkgs.nixlore.dev>
-In-Reply-To: <573177@nixpkgs.nixlore.dev>
-References: <573177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
+Date: Mon, 19 Oct 2026 20:49:40 +0000
+Message-ID: <573087.c6277012356@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573177
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6277012356
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87d176c31133bd0d8a967e80cd9f345636181ca6.
+@ofborg build sable-desktop
