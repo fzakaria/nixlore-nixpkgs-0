@@ -1,48 +1,42 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tone3000: init at 0.0.12
-Date: Mon, 19 Oct 2026 09:14:42 +0000
-Message-ID: <571548.c6263800990@nixpkgs.nixlore.dev>
-In-Reply-To: <571548@nixpkgs.nixlore.dev>
-References: <571548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorcraft: init at 0.17.0
+Date: Mon, 19 Oct 2026 11:02:42 +0000
+Message-ID: <571429.c6265693613@nixpkgs.nixlore.dev>
+In-Reply-To: <571429@nixpkgs.nixlore.dev>
+References: <571429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571548#issuecomment-6263800990
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571429#issuecomment-6265693613
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
 
-Command: `nixpkgs-review pr 571548`
-Commit: [`981bd00319cc632a20b101a4aa70c0e68e882c08`](https://github.com/NixOS/nixpkgs/commit/981bd00319cc632a20b101a4aa70c0e68e882c08) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/981bd00319cc632a20b101a4aa70c0e68e882c08..pull/571548/head))
-Merge: [`d8ba0555f87c808c73d0cd49f895bf09aa8d8a20`](https://github.com/NixOS/nixpkgs/commit/d8ba0555f87c808c73d0cd49f895bf09aa8d8a20)
+Command: `nixpkgs-review pr 571429`
+Commit: [`df20374143bd352d68517902604651c9953de151`](https://github.com/NixOS/nixpkgs/commit/df20374143bd352d68517902604651c9953de151) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df20374143bd352d68517902604651c9953de151..pull/571429/head))
+Merge: [`211cdb690305a3c205bd2c631d69ac40cd13d4bc`](https://github.com/NixOS/nixpkgs/commit/211cdb690305a3c205bd2c631d69ac40cd13d4bc)
 
-Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/39228065131/attempts/1
+Triggered by @eveeifyeve (88671402)
+Logs: https://github.com/eveeifyeve/nixpkgs-review-gha/actions/runs/39237579621/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- tone3000-bin
+- vectorcraft
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- tone3000-bin
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- vectorcraft
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- tone3000-bin
+- vectorcraft
