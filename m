@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg8: 3.1.4 -> 3.1.90
-Date: Mon, 12 Oct 2026 20:36:36 +0000
-Message-ID: <514849.closed.1791837396@nixpkgs.nixlore.dev>
-In-Reply-To: <514849@nixpkgs.nixlore.dev>
-References: <514849@nixpkgs.nixlore.dev>
+Subject: Re: bruno / bruno-cli: unnecessary dev packages pulled
+Date: Mon, 19 Oct 2026 07:23:34 +0000
+Message-ID: <514862.closed.1792394614@nixpkgs.nixlore.dev>
+In-Reply-To: <514862@nixpkgs.nixlore.dev>
+References: <514862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514849
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514862
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
