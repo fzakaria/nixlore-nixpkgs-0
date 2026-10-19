@@ -1,42 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wechat: add update script; 4.1.13.8 -> 4.1.13.26; 4.1.13.59-269627 -> 4.1.15.55-270135 (darwin)
-Date: Mon, 19 Oct 2026 05:51:33 +0000
-Message-ID: <574719.c6260642840@nixpkgs.nixlore.dev>
-In-Reply-To: <574719@nixpkgs.nixlore.dev>
-References: <574719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maka{,-desktop}: init at 0.2.0
+Date: Mon, 19 Oct 2026 06:21:21 +0000
+Message-ID: <574603.c6261031355@nixpkgs.nixlore.dev>
+In-Reply-To: <574603@nixpkgs.nixlore.dev>
+References: <574603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574719#issuecomment-6260642840
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574603#issuecomment-6261031355
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
 
-Command: `nixpkgs-review pr 574719`
-Commit: [`f4457f74cf6f5c27a2d785b118d484aa8b283e5d`](https://github.com/NixOS/nixpkgs/commit/f4457f74cf6f5c27a2d785b118d484aa8b283e5d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f4457f74cf6f5c27a2d785b118d484aa8b283e5d..pull/574719/head))
-Merge: [`82121db5ee5f17a77eb2925c0f4cd1292075f114`](https://github.com/NixOS/nixpkgs/commit/82121db5ee5f17a77eb2925c0f4cd1292075f114)
+Command: `nixpkgs-review pr 574603`
+Commit: [`fe30dfa667bfc199a430cf63856640889bfa47f6`](https://github.com/NixOS/nixpkgs/commit/fe30dfa667bfc199a430cf63856640889bfa47f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe30dfa667bfc199a430cf63856640889bfa47f6..pull/574603/head))
+Merge: [`ca2d985cc8f66c2a337f948b6a84a38b4f27cfd8`](https://github.com/NixOS/nixpkgs/commit/ca2d985cc8f66c2a337f948b6a84a38b4f27cfd8)
 
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/39205348412/attempts/1
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/39208022457/attempts/1
 
 ---
 ### `x86_64-linux`
-:x: 1 package failed to build:
 
-- wechat
+  :white_check_mark: 2 packages built:
+
+- maka
+- maka-desktop
 
 ---
 ### `aarch64-linux`
-:x: 1 package failed to build:
 
-- wechat
+  :white_check_mark: 2 packages built:
+
+- maka
+- maka-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- wechat
+  :white_check_mark: 2 packages built:
+
+- maka
+- maka-desktop
