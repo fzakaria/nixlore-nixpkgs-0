@@ -1,25 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] luaPackages: update on 2026-10-19
-Date: Mon, 19 Oct 2026 15:51:56 +0000
-Message-ID: <574101.rc4315919999@nixpkgs.nixlore.dev>
-In-Reply-To: <574101.patch.bbd68d38ae70@nixpkgs.nixlore.dev>
-References: <574101@nixpkgs.nixlore.dev> <574101.patch.bbd68d38ae70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.8.9 -> 3.8.10
+Date: Mon, 19 Oct 2026 17:32:25 +0000
+Message-ID: <574213.c6273244837@nixpkgs.nixlore.dev>
+In-Reply-To: <574213@nixpkgs.nixlore.dev>
+References: <574213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574101#discussion_r4315919999
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574213#issuecomment-6273244837
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -1143,6 +1135,12 @@ in
->    };
->  
->    rocks-nvim = prev.rocks-nvim.overrideAttrs (oa: {
-> +    # Inserting keys during pairs() traversal can omit the WARN log level.
-> +    postPatch = (oa.postPatch or "") + ''
-> +      substituteInPlace lua/rocks/log.lua \
-> +        --replace-fail 'pairs(log_levels)' 'pairs(vim.log.levels)'
+From side-channels (no privileged information), there would be *at least, maybe* the following GHSAs, if they get published:
 
-@mrcjkb considering I copied rocks' logger into avante.nvim and had this report https://github.com/avante-corp/avante.nvim/pull/3273, the same fix might be worth applying to rocks.nvim
+ - GHSA-92q9-j8h4-5rqj → https://redirect.github.com/libarchive/libarchive/pull/3526
+ - GHSA-w5q4-qm9c-46p2 → https://redirect.github.com/libarchive/libarchive/pull/3596
+
+Both PRs' merge commits having been cherry-picked into 3.8.10.
+
+The same approach found 4 unpublished GHSAs for `v3.8.8`, and 2 for `v3.8.9`. Both releases like this one, not detailing the security changes.
