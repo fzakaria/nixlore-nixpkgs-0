@@ -1,17 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: fix build
-Date: Mon, 19 Oct 2026 20:24:46 +0000
-Message-ID: <575619.r5577303068@nixpkgs.nixlore.dev>
-In-Reply-To: <575619@nixpkgs.nixlore.dev>
-References: <575619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kddockwidgets: 2.4.1 -> 2.5.0
+Date: Mon, 19 Oct 2026 20:33:03 +0000
+Message-ID: <575739.merged.1792441983@nixpkgs.nixlore.dev>
+In-Reply-To: <575739@nixpkgs.nixlore.dev>
+References: <575739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575619#pullrequestreview-5577303068
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575739
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: corngood <corngood@users.noreply.github.com>
+Merged into master as b2f9346d3022c4fe08a4e19e3c42d6a64c8185d2.
