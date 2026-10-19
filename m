@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.pythonRuntimeDepsCheckHook: use per-call prerelease policy
-Date: Mon, 19 Oct 2026 20:11:18 +0000
-Message-ID: <576094.closed.1792440678@nixpkgs.nixlore.dev>
+Date: Mon, 19 Oct 2026 20:11:20 +0000
+Message-ID: <576094.reopened.1792440680@nixpkgs.nixlore.dev>
 In-Reply-To: <576094@nixpkgs.nixlore.dev>
 References: <576094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
