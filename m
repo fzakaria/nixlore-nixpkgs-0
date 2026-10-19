@@ -1,22 +1,157 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: 3.8.9 -> 3.8.10
-Date: Mon, 19 Oct 2026 17:32:25 +0000
-Message-ID: <574213.c6273244837@nixpkgs.nixlore.dev>
-In-Reply-To: <574213@nixpkgs.nixlore.dev>
-References: <574213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] luaPackages: update on 2026-10-19
+Date: Mon, 19 Oct 2026 17:49:31 +0000
+Message-ID: <574101.c6273581370@nixpkgs.nixlore.dev>
+In-Reply-To: <574101@nixpkgs.nixlore.dev>
+References: <574101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574213#issuecomment-6273244837
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574101#issuecomment-6273581370
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From side-channels (no privileged information), there would be *at least, maybe* the following GHSAs, if they get published:
+## `nixpkgs-review` result
 
- - GHSA-92q9-j8h4-5rqj → https://redirect.github.com/libarchive/libarchive/pull/3526
- - GHSA-w5q4-qm9c-46p2 → https://redirect.github.com/libarchive/libarchive/pull/3596
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Both PRs' merge commits having been cherry-picked into 3.8.10.
+Command: `nixpkgs-review pr 574101`
+Commit: `bbd68d38ae70b2a004650da64f8452125b88af83`
 
-The same approach found 4 unpublished GHSAs for `v3.8.8`, and 2 for `v3.8.9`. Both releases like this one, not detailing the security changes.
+---
+### `x86_64-linux`
+
+  ✅ 40 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.lua-resty-openidc
+- lua51Packages.lua-resty-jwt
+- lua51Packages.luaffi-tkl
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua52Packages.fzf-lua
+- lua52Packages.lua-resty-jwt
+- lua52Packages.lua-resty-openidc
+- lua52Packages.luaffi-tkl
+- lua53Packages.fzf-lua
+- lua53Packages.lua-resty-jwt
+- lua53Packages.lua-resty-openidc
+- lua53Packages.luaffi-tkl
+- lua54Packages.fzf-lua
+- lua54Packages.lua-resty-jwt
+- lua54Packages.lua-resty-openidc
+- lua54Packages.luaffi-tkl
+- lua55Packages.fzf-lua
+- lua55Packages.lua-resty-jwt
+- lua55Packages.lua-resty-openidc
+- lua55Packages.luaffi-tkl
+- luajitPackages.fzf-lua
+- luajitPackages.lua-resty-jwt
+- luajitPackages.lua-resty-openidc
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rocks-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.rocks-lazy-nvim
+- vimPlugins.rocks-nvim
+- lua51Packages.rocks-config-nvim
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 39 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.lua-resty-jwt
+- lua51Packages.lua-resty-openidc
+- lua51Packages.luaffi-tkl
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua52Packages.fzf-lua
+- lua52Packages.lua-resty-jwt
+- lua52Packages.lua-resty-openidc
+- lua52Packages.luaffi-tkl
+- lua53Packages.fzf-lua
+- lua53Packages.lua-resty-jwt
+- lua53Packages.lua-resty-openidc
+- lua53Packages.luaffi-tkl
+- lua54Packages.fzf-lua
+- lua54Packages.lua-resty-jwt
+- lua54Packages.lua-resty-openidc
+- lua54Packages.luaffi-tkl
+- lua55Packages.fzf-lua
+- lua55Packages.lua-resty-jwt
+- lua55Packages.lua-resty-openidc
+- lua55Packages.luaffi-tkl
+- luajitPackages.fzf-lua
+- luajitPackages.lua-resty-jwt
+- luajitPackages.lua-resty-openidc
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rocks-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.rocks-lazy-nvim
+- vimPlugins.rocks-nvim
+- lua51Packages.rocks-dev-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 40 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.luaffi-tkl
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua52Packages.fzf-lua
+- lua52Packages.lua-resty-jwt
+- lua52Packages.lua-resty-openidc
+- lua52Packages.luaffi-tkl
+- lua53Packages.fzf-lua
+- lua53Packages.lua-resty-jwt
+- lua53Packages.lua-resty-openidc
+- lua53Packages.luaffi-tkl
+- lua54Packages.fzf-lua
+- lua54Packages.lua-resty-jwt
+- lua54Packages.lua-resty-openidc
+- lua54Packages.luaffi-tkl
+- lua55Packages.fzf-lua
+- lua55Packages.lua-resty-jwt
+- lua55Packages.lua-resty-openidc
+- lua55Packages.luaffi-tkl
+- luajitPackages.fzf-lua
+- luajitPackages.lua-resty-jwt
+- luajitPackages.lua-resty-openidc
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rocks-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.rocks-lazy-nvim
+- vimPlugins.rocks-nvim
+- lua51Packages.lua-resty-jwt
+- lua51Packages.lua-resty-openidc
+- vimPlugins.vectorcode-nvim
