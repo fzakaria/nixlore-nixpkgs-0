@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lifx-emulator-core: 3.12.4 -> 3.12.7
-Date: Mon, 19 Oct 2026 16:22:08 +0000
-Message-ID: <575950.c6271897361@nixpkgs.nixlore.dev>
-In-Reply-To: <575950@nixpkgs.nixlore.dev>
-References: <575950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context7-mcp: 4.2.0 -> 4.4.4
+Date: Mon, 19 Oct 2026 16:22:34 +0000
+Message-ID: <576037.merged.1792426954@nixpkgs.nixlore.dev>
+In-Reply-To: <576037@nixpkgs.nixlore.dev>
+References: <576037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575950#issuecomment-6271897361
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576037
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope and I just realised that those releases are only a few days old ... I thought we are really behind ....
+Merged into master as fdfb3c49986edf80a027db9698f8159e2ed857f8.
