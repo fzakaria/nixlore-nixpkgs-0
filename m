@@ -1,35 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.m2crypto: 0.50.0 -> 0.51.0
-Date: Mon, 19 Oct 2026 16:36:51 +0000
-Message-ID: <575791.c6272168412@nixpkgs.nixlore.dev>
-In-Reply-To: <575791@nixpkgs.nixlore.dev>
-References: <575791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steelix: 0-unstable-2026-09-30 -> 0-unstable-2026-10-18
+Date: Mon, 19 Oct 2026 16:37:36 +0000
+Message-ID: <576035.r5574686376@nixpkgs.nixlore.dev>
+In-Reply-To: <576035@nixpkgs.nixlore.dev>
+References: <576035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575791#issuecomment-6272168412
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576035#pullrequestreview-5574686376
+X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 575791 --checkout commit`
-Commit: `374e0a0d7a1dd00c99b5988e1ee3c1ad09cdbdd5`
-
----
-### `aarch64-darwin`
-
-  ✅ 9 packages built:
-
-- python313Packages.m2crypto
-- python313Packages.pysimplesoap
-- dnsviz
-- python314Packages.debianbts
-- python314Packages.m2crypto
-- python314Packages.pysimplesoap
-- python313Packages.debianbts
-- python314Packages.bugwarrior
-- python313Packages.bugwarrior
+Reviewed-by: Ra77a3l3-jar <Ra77a3l3-jar@users.noreply.github.com>
