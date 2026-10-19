@@ -1,15 +1,27 @@
-From: "spwhitton" <spwhitton@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ld-wrapper.sh: Fix the fix for #454199 & add a fast path to symlink resolution
-Date: Mon, 19 Oct 2026 10:04:28 +0000
-Message-ID: <566486.c6264690323@nixpkgs.nixlore.dev>
-In-Reply-To: <566486@nixpkgs.nixlore.dev>
-References: <566486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add Gramps Web packages
+Date: Mon, 19 Oct 2026 12:21:32 +0000
+Message-ID: <566475.rc4313738378@nixpkgs.nixlore.dev>
+In-Reply-To: <566475.rc4103448417@nixpkgs.nixlore.dev>
+References: <566475@nixpkgs.nixlore.dev> <566475.rc4103448417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566486#issuecomment-6264690323
-X-GitHub-Login: spwhitton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475#discussion_r4313738378
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli I think this has probably had sufficient review now?
+> diff --git a/pkgs/by-name/gr/gramps-web/package.nix b/pkgs/by-name/gr/gramps-web/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Open source online genealogy system, the frontend of Gramps Web";
+> +    homepage = "https://www.grampsweb.org/";
+> +    changelog = "https://github.com/gramps-project/gramps-web/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.agpl3Only;
+
+Changed to agpl3Plus as stated by the upstream maintainer
