@@ -1,81 +1,63 @@
-From: "Anund" <anundm@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_23.openmp: fix build to work with llvm 23 build changes
-Date: Mon, 19 Oct 2026 10:52:27 +0000
-Message-ID: <575951.patch.ca375b111a07@nixpkgs.nixlore.dev>
-In-Reply-To: <575951@nixpkgs.nixlore.dev>
-References: <575951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sticky: 1.32 -> 1.33
+Date: Mon, 19 Oct 2026 10:53:10 +0000
+Message-ID: <575761.c6265533592@nixpkgs.nixlore.dev>
+In-Reply-To: <575761@nixpkgs.nixlore.dev>
+References: <575761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575951/commits/ca375b111a0785221584a4d582a6ee2e580bf534
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575761#issuecomment-6265533592
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/llvm/common/openmp/default.nix  | 35 +++++++++++++++----
- 1 file changed, 29 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/common/openmp/default.nix b/pkgs/development/compilers/llvm/common/openmp/default.nix
-index 2601e294fccf..640d3d5a5bad 100644
---- a/pkgs/development/compilers/llvm/common/openmp/default.nix
-+++ b/pkgs/development/compilers/llvm/common/openmp/default.nix
-@@ -24,6 +24,10 @@
- 
- assert lib.assertMsg (ompdGdbSupport -> ompdSupport) "OMPD GDB support requires OMPD support!";
- 
-+let
-+  # LLVM 23 removed building openmp from /openmp, new entry is through /runtimes
-+  useRuntimesBuild = lib.versionAtLeast release_version "23";
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openmp";
-   inherit version;
-@@ -36,15 +40,31 @@ stdenv.mkDerivation (finalAttrs: {
-           strictDeps = true;
-           __structuredAttrs = true;
-         }
--        ''
--          mkdir -p "$out"
--          cp -r ${monorepoSrc}/cmake "$out"
--          cp -r ${monorepoSrc}/openmp "$out"
--        ''
-+        (
-+          if useRuntimesBuild then
-+            ''
-+              mkdir -p "$out/llvm"
-+              cp -r ${monorepoSrc}/cmake "$out"
-+              cp -r ${monorepoSrc}/runtimes "$out"
-+              cp -r ${monorepoSrc}/openmp "$out"
-+              cp -r ${monorepoSrc}/llvm/cmake "$out/llvm/"
-+              cp -r ${monorepoSrc}/llvm/utils "$out/llvm/"
-+
-+              # openmp/runtime/unittests unconditionally pulls in gtest from
-+              # ../third-party/unittest, so it must be present even with tests off.
-+              cp -r ${monorepoSrc}/third-party "$out"
-+            ''
-+          else
-+            ''
-+              mkdir -p "$out"
-+              cp -r ${monorepoSrc}/cmake "$out"
-+              cp -r ${monorepoSrc}/openmp "$out"
-+            ''
-+        )
-     else
-       src;
- 
--  sourceRoot = "${finalAttrs.src.name}/openmp";
-+  sourceRoot = "${finalAttrs.src.name}/${if useRuntimesBuild then "runtimes" else "openmp"}";
- 
-   outputs = [
-     "out"
-@@ -89,6 +109,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "OPT_TOOL" "${llvm}/bin/opt")
-     (lib.cmakeFeature "LINK_TOOL" "${llvm}/bin/llvm-link")
-   ]
-+  ++ lib.optionals useRuntimesBuild [
-+    (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "openmp")
-+  ]
-   ++ devExtraCmakeFlags;
- 
-   doCheck = false;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575761`
+Commit: [`13bbd7929b4df7b23b333d1d9f90ed1e1718478a`](https://github.com/NixOS/nixpkgs/commit/13bbd7929b4df7b23b333d1d9f90ed1e1718478a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13bbd7929b4df7b23b333d1d9f90ed1e1718478a..pull/575761/head))
+Merge: [`04387d497eee0b73f008a349ec2de99273740929`](https://github.com/NixOS/nixpkgs/commit/04387d497eee0b73f008a349ec2de99273740929)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39240088597/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/27qrh9p0fpgmrzaaf43nj9fvjm6v5c8n-sticky-1.33
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/kihawv6gf1wig3jnqqscsrb671dzy3qa-sticky-1.33
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sticky
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sticky
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
