@@ -1,26 +1,30 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs/wrapper: add font support on darwin
-Date: Mon, 19 Oct 2026 17:50:10 +0000
-Message-ID: <575847.rc4317008004@nixpkgs.nixlore.dev>
-In-Reply-To: <575847.rc4315796582@nixpkgs.nixlore.dev>
-References: <575847@nixpkgs.nixlore.dev> <575847.rc4315796582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.50.0 -> 1.57.0
+Date: Mon, 19 Oct 2026 17:55:18 +0000
+Message-ID: <576054.c6273687416@nixpkgs.nixlore.dev>
+In-Reply-To: <576054@nixpkgs.nixlore.dev>
+References: <576054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575847#discussion_r4317008004
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576054#issuecomment-6273687416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/tests/with-packages.el b/pkgs/applications/editors/emacs/build-support/tests/with-packages.el
-> @@ -298,7 +298,6 @@ This is a regression test for URL `https://github.com/NixOS/nixpkgs/pull/538964'
->  
->  (define-with-packages-non-batch-ert-test
->      with-packages-fonts-of-requested-packages-are-available
-> -  :expected-result (if (eq system-type 'darwin) :failed :passed)
+@patka-123 wants to merge this PR.
 
-By "work", I mean if `xvfb-run` emulates a darwin graphic environment.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
 
-> I believe you said the test currently doesn't build on darwin,
-
-Yes.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
