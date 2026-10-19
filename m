@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.my-cards: init at 2.3.1
-Date: Mon, 19 Oct 2026 13:57:19 +0000
-Message-ID: <575964.merged.1792418239@nixpkgs.nixlore.dev>
-In-Reply-To: <575964@nixpkgs.nixlore.dev>
-References: <575964@nixpkgs.nixlore.dev>
+Subject: Re: kin-openapi: Nil-pointer dereference panic in openapi3filter for OpenAPI 3.1 array schemas missing items
+Date: Mon, 19 Oct 2026 13:57:31 +0000
+Message-ID: <575899.c6268971025@nixpkgs.nixlore.dev>
+In-Reply-To: <575899@nixpkgs.nixlore.dev>
+References: <575899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575964
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575899#issuecomment-6268971025
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6254201fb775a858610b13a913e19e28b62f7dc0.
+-> https://github.com/NixOS/nixpkgs/pull/576005
