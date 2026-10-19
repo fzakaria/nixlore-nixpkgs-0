@@ -1,27 +1,61 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "smokephil" <smokephil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: claude-code: voice mode fails on non-NixOS PipeWire hosts (ALSA plugin not found)
-Date: Mon, 19 Oct 2026 06:10:42 +0000
-Message-ID: <575600.c6260881753@nixpkgs.nixlore.dev>
-In-Reply-To: <575600@nixpkgs.nixlore.dev>
-References: <575600@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_firefoxpwa_2.20.0_=E2=86=92_2.20.1?=
+Date: Mon, 19 Oct 2026 06:19:21 +0000
+Message-ID: <575855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575600#issuecomment-6260881753
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575855
+X-GitHub-Login: smokephil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @luccahuguet 
+### Nixpkgs version
 
-I can't reproduce it on NixOS: the PipeWire module writes the plugin's absolute path and the alsa-lib patch falls back to `ALSA_PLUGIN_DIR`. That's why this only hits non-NixOS hosts.
+- Unstable (26.11)
 
-I have a related PR in #569098 that drops the `LD_LIBRARY_PATH` prefix from the wrapper and puts alsa-lib into `DT_RPATH` instead, because the variable leaked into every command claude runs and broke host binaries on version mismatch.
+### Package name
 
-It does not fix this issue, since it's the same alsa-lib looking in the same plugin dir, but it removes the line you'd add next to, if that gets merged eventually.
+firefoxpwa
 
-My take on this change:
+### Upstream version
 
-- **Off by default**, via a `withAlsaPlugins ? false` (or similar). Measured on x86_64-linux against claude-code 2.1.303 (357.9 MiB closure): `pipewire` adds 560.5 MiB, `alsa-plugins` on top of that another 35.6 MiB. NixOS users don't need it at all, so the default shouldn't make everyone pay ~600 MiB.
-- **`pipewire` + `alsa-plugins`** in one `symlinkJoin`, like `alsa-utils` and `handy` do. The extra 35.6 MiB also covers hosts routing ALSA to PulseAudio or JACK.
-- **`--set-default ALSA_PLUGIN_DIR`**, so a value set by the user or the system wins.
+2.20.1
+
+### Nixpkgs version
+
+2.20.0
+
+### Changelog
+
+https://github.com/filips123/PWAsForFirefox/releases#release-v2.20.1
+
+### Additional context
+
+Without the update, PWAs will crash with the new Firefox version.
+
+### Notify maintainers
+
+@camillemndn @pasqui23
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/575855
