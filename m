@@ -1,66 +1,102 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] nginxShibboleth: remove
-Date: Mon, 19 Oct 2026 16:44:37 +0000
-Message-ID: <576042.patch.d1418054b0a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] nixosTests.{angie,openresty}: init
+Date: Mon, 19 Oct 2026 16:44:38 +0000
+Message-ID: <576042.patch.e7386035c6a2@nixpkgs.nixlore.dev>
 In-Reply-To: <576042@nixpkgs.nixlore.dev>
 References: <576042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576042/commits/d1418054b0a5549d9c3abb13f7b217c6e24556e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576042/commits/e7386035c6a272b5e11969ac6a70af9a1a30fc49
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It makes no sense to have packages exposed for some modules. Let alone
-generating VM-tests for an arbitrary amount of module combinations.
 ---
- nixos/tests/nginx-variants.nix  | 1 -
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 9 ---------
- 3 files changed, 1 insertion(+), 10 deletions(-)
+ nixos/tests/all-tests.nix               |  2 ++
+ nixos/tests/angie.nix                   | 10 ++++++++++
+ nixos/tests/openresty.nix               | 10 ++++++++++
+ pkgs/servers/http/angie/default.nix     |  2 +-
+ pkgs/servers/http/openresty/default.nix |  2 +-
+ 5 files changed, 24 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/tests/angie.nix
+ create mode 100644 nixos/tests/openresty.nix
 
-diff --git a/nixos/tests/nginx-variants.nix b/nixos/tests/nginx-variants.nix
-index 9511f6612b10..cd32130b76be 100644
---- a/nixos/tests/nginx-variants.nix
-+++ b/nixos/tests/nginx-variants.nix
-@@ -27,7 +27,6 @@ builtins.listToAttrs (
-       "angie"
-       "nginxStable"
-       "nginxMainline"
--      "nginxShibboleth"
-       "openresty"
-     ]
- )
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1129652f47bb..1383d85bfce5 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1894,6 +1894,7 @@ mapAliases {
-   nextcloud32Packages = throw "Nextcloud 32 is EOL!"; # Added 2026-09-19
-   nfstrace = throw "nfstrace has been removed, as it was broken"; # Added 2025-08-25
-   nginxQuic = throw "'nginxQuic' has been removed. QUIC support is now available in the default nginx builds.";
-+  nginxShibboleth = throw "'nginxShibboleth' was removed. Add the shibboleth module yourself via services.nginx.modules."; # Added 2026-10-19
-   ngn-k = throw "'ngn-k' doesn't build with glibc 2.44 and upstream claims that the implementation is no longer supported"; # Added 2026-09-03
-   ngrid = throw "'ngrid' has been removed as it has been unmaintained upstream and broken"; # Added 2025-11-15
-   nhentai = warnAlias "'nhentai' has been renamed to 'doujinshi-dl'" pkgs.doujinshi-dl; # Added 2026-08-27
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 95a65b32c145..20cb59028e30 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7296,15 +7296,6 @@ with pkgs;
-     )
-   );
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index deb027cfc882..f5576e006659 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -281,6 +281,7 @@ in
+   amd-sev = runTest ./amd-sev.nix;
+   amuled = runTest ./amuled.nix;
+   android-translation-layer = runTest ./android-translation-layer.nix;
++  angie = import ./angie.nix { inherit lib runTest; };
+   angie-api = runTest ./angie-api.nix;
+   angrr = runTest ./angrr.nix;
+   anki-sync-server = runTest ./anki-sync-server.nix;
+@@ -1401,6 +1402,7 @@ in
+     _module.args.name = "opencloud-production";
+   };
+   openldap = runTest ./openldap.nix;
++  openresty = import ./openresty.nix { inherit lib runTest; };
+   openresty-lua = runTest ./openresty-lua.nix;
+   opensearch = discoverTests (import ./opensearch.nix);
+   opensearch-dashboards = handleTest ./opensearch-dashboards.nix { };
+diff --git a/nixos/tests/angie.nix b/nixos/tests/angie.nix
+new file mode 100644
+index 000000000000..d67ca4e51953
+--- /dev/null
++++ b/nixos/tests/angie.nix
+@@ -0,0 +1,10 @@
++{ lib, runTest, ... }:
++let
++  inherit (lib) const mapAttrs recurseIntoAttrs;
++  inherit (import ./nginx { inherit lib runTest; }) callTest tests;
++in
++recurseIntoAttrs (
++  mapAttrs (const (callTest (builtins.getAttr "angie") "angie")) {
++    inherit (tests) basic;
++  }
++)
+diff --git a/nixos/tests/openresty.nix b/nixos/tests/openresty.nix
+new file mode 100644
+index 000000000000..ccf8337035f7
+--- /dev/null
++++ b/nixos/tests/openresty.nix
+@@ -0,0 +1,10 @@
++{ lib, runTest, ... }:
++let
++  inherit (lib) const mapAttrs recurseIntoAttrs;
++  inherit (import ./nginx { inherit lib runTest; }) callTest tests;
++in
++recurseIntoAttrs (
++  mapAttrs (const (callTest (builtins.getAttr "openresty") "openresty")) {
++    inherit (tests) basic;
++  }
++)
+diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
+index 01e023c6d27f..26d86c0a69a5 100644
+--- a/pkgs/servers/http/angie/default.nix
++++ b/pkgs/servers/http/angie/default.nix
+@@ -31,7 +31,7 @@ callPackage ../nginx/generic.nix args rec {
+     ln -s $out/bin/nginx $out/bin/angie
+   '';
  
--  # We should move to dynamic modules and create a nginxFull package with all modules
--  nginxShibboleth = nginxStable.override {
--    modules = [
--      nginxModules.rtmp
--      nginxModules.moreheaders
--      nginxModules.shibboleth
--    ];
--  };
--
-   nsdiff = perlPackages.nsdiff;
+-  passthru.tests = {
++  passthru.tests = nixosTests.angie // {
+     angie = nixosTests.nginx-variants.angie;
+     angie-api = nixosTests.angie-api;
+     angie-http3 = nixosTests.nginx-http3.angie;
+diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
+index b13602e410f0..8ee111453306 100644
+--- a/pkgs/servers/http/openresty/default.nix
++++ b/pkgs/servers/http/openresty/default.nix
+@@ -81,7 +81,7 @@ callPackage ../nginx/generic.nix args rec {
+   ];
  
-   opencloud-production = callPackage ../by-name/op/opencloud/production.nix { };
+   passthru = {
+-    tests = {
++    tests = nixosTests.openresty // {
+       inherit (nixosTests) openresty-lua;
+       inherit (nixosTests.nginx-variants) openresty;
+     };
