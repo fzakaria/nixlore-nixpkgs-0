@@ -1,17 +1,27 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] better-adb-sync: fix build
-Date: Sun, 18 Oct 2026 23:44:28 +0000
-Message-ID: <575273.r5565661815@nixpkgs.nixlore.dev>
-In-Reply-To: <575273@nixpkgs.nixlore.dev>
-References: <575273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.{choreographer,kaleido,plotly}: updates
+Date: Mon, 19 Oct 2026 00:25:30 +0000
+Message-ID: <575385.rc4309415918@nixpkgs.nixlore.dev>
+In-Reply-To: <575385.patch.eaa6dc3b8c36@nixpkgs.nixlore.dev>
+References: <575385@nixpkgs.nixlore.dev> <575385.patch.eaa6dc3b8c36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575273#pullrequestreview-5565661815
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575385#discussion_r4309415918
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/kaleido/default.nix b/pkgs/development/python-modules/kaleido/default.nix
+> @@ -1,104 +1,129 @@
+> [...]
+> +      --replace-fail 'dynamic = ["version"]' "version = \"${finalAttrs.version}\""
+> +  '';
+> +
+> +  build-system = [ setuptools_80 ]; # requires `packaging`
+> +
+> +  dependencies = [
+> +    choreographer
+> +    chromium
 
-Reviewed-by: Misaka13514 <Misaka13514@users.noreply.github.com>
+Breaks darwin (chromium lacking darwin support was what blocked my own kaleido update PR)
