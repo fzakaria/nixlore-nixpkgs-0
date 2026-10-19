@@ -1,51 +1,87 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.bambu_lab: init at 2.2.26
-Date: Mon, 19 Oct 2026 11:14:05 +0000
-Message-ID: <575956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.bambu_lab: init at 2.2.26
+Date: Mon, 19 Oct 2026 11:14:06 +0000
+Message-ID: <575956.patch.d0f041f89f68@nixpkgs.nixlore.dev>
+In-Reply-To: <575956@nixpkgs.nixlore.dev>
+References: <575956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575956/commits/d0f041f89f685a729261e9d2304b545b0a088588
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Home Assistant integration for Bambu Lab 3D printers.
-
-https://github.com/greghesp/ha-bambulab
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/575956
-base-commit: 656a062af34ee4d3df212898c57e50a01952106c
+ .../custom-components/bambu_lab/package.nix   | 62 +++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/bambu_lab/package.nix
+
+diff --git a/pkgs/servers/home-assistant/custom-components/bambu_lab/package.nix b/pkgs/servers/home-assistant/custom-components/bambu_lab/package.nix
+new file mode 100644
+index 000000000000..a891d7d60a0f
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/bambu_lab/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  beautifulsoup4,
++  homeassistant,
++  paho-mqtt,
++  pillow,
++  pytestCheckHook,
++  python-dateutil,
++  requests,
++}:
++
++buildHomeAssistantComponent (finalAttrs: {
++  owner = "greghesp";
++  domain = "bambu_lab";
++  version = "2.2.26";
++
++  src = fetchFromGitHub {
++    inherit (finalAttrs) owner;
++    repo = "ha-bambulab";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-9KsIzem7BjImUW+BTnAUYJ7CnU5bFpet7D2HhmOwTbA=";
++  };
++
++  dependencies = [ beautifulsoup4 ];
++
++  nativeCheckInputs = [
++    paho-mqtt
++    pillow
++    pytestCheckHook
++    python-dateutil
++    requests
++  ]
++  ++ (homeassistant.getPackages "ssdp" homeassistant.python3Packages);
++
++  disabledTestPaths = [
++    # tests the release translation script, fails with NameErrors but is also not run by upstream CI either
++    "tests/test_auto_translate.py"
++  ];
++
++  meta = {
++    description = "Home Assistant integration for Bambu Lab 3D printers";
++    longDescription = ''
++      Bambu Lab depends on `ffmpeg` and `mqtt`, example how to setup in NixOS `configuration.nix`:
++
++      ```
++      { config, lib, pkgs, ... }:
++      {
++        services.home-assistant = {
++          customComponents = [ pkgs.home-assistant-custom-components.bambu_lab ];
++          extraComponents = [ "ffmpeg" "mqtt" ];
++        };
++      }
++      ```
++    '';
++    homepage = "https://github.com/greghesp/ha-bambulab";
++    changelog = "https://github.com/greghesp/ha-bambulab/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ charludo ];
++  };
++})
