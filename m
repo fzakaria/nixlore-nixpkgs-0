@@ -1,80 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gto: cleanup & fix build
-Date: Mon, 19 Oct 2026 20:05:01 +0000
-Message-ID: <576084.c6276170230@nixpkgs.nixlore.dev>
-In-Reply-To: <576084@nixpkgs.nixlore.dev>
-References: <576084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] _3proxy: switch to cmake
+Date: Mon, 19 Oct 2026 20:05:51 +0000
+Message-ID: <576097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576084#issuecomment-6276170230
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #575575.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 576084`
-Commit: `6347284971ec89abac356aa265f5a5c3ee2a652c`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ✅ 14 packages built:
-
-- python314Packages.gto
-- python314Packages.dvc-hdfs
-- dvc-with-remotes
-- python313Packages.dvc
-- python313Packages.gto
-- python314Packages.mmcv
-- dvc
-- python313Packages.dvclive
-- python314Packages.dvc
-- python313Packages.dvc-hdfs
-- python314Packages.dvclive
-- python313Packages.mmengine
-- python314Packages.mmengine
-- python313Packages.mmcv
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 14 packages built:
-
-- dvc-with-remotes
-- python313Packages.gto
-- python313Packages.dvclive
-- python314Packages.dvclive
-- python313Packages.dvc
-- dvc
-- python314Packages.dvc
-- python313Packages.dvc-hdfs
-- python314Packages.dvc-hdfs
-- python314Packages.gto
-- python314Packages.mmengine
-- python314Packages.mmcv
-- python313Packages.mmcv
-- python313Packages.mmengine
-
----
-### `aarch64-darwin`
-
-  ✅ 14 packages built:
-
-- python314Packages.gto
-- dvc
-- python313Packages.gto
-- python314Packages.dvc-hdfs
-- dvc-with-remotes
-- python314Packages.mmengine
-- python314Packages.mmcv
-- python314Packages.dvc
-- python314Packages.dvclive
-- python313Packages.dvc
-- python313Packages.dvc-hdfs
-- python313Packages.mmcv
-- python313Packages.mmengine
-- python313Packages.dvclive
+GitHub: https://github.com/NixOS/nixpkgs/pull/576097
+base-commit: e2a06f7a29f8c9f8025b76f84b86e7f2a84b3e36
