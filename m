@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-modules: 0.27.0 -> 0.28.0
-Date: Mon, 19 Oct 2026 01:21:35 +0000
-Message-ID: <575811.patch.97418018b141@nixpkgs.nixlore.dev>
-In-Reply-To: <575811@nixpkgs.nixlore.dev>
-References: <575811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podofo{,0}: fix darwin build with std::from_chars polyform
+Date: Mon, 19 Oct 2026 01:25:35 +0000
+Message-ID: <575763.c6257684074@nixpkgs.nixlore.dev>
+In-Reply-To: <575763@nixpkgs.nixlore.dev>
+References: <575763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575811/commits/97418018b1412329b51ff61d8137feca88c63a89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575763#issuecomment-6257684074
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-modules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-modules/package.nix b/pkgs/by-name/ca/cargo-modules/package.nix
-index baf1af855a42..50e20c453477 100644
---- a/pkgs/by-name/ca/cargo-modules/package.nix
-+++ b/pkgs/by-name/ca/cargo-modules/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-modules";
--  version = "0.27.0";
-+  version = "0.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "regexident";
-     repo = "cargo-modules";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wwGuf6ev2H19XauDN60T9NS/onY6ZKr99S6nGhK/V98=";
-+    hash = "sha256-tNmzhVaA5RehRxYfhrXKpnk8yh9sbLAKX2R8jrgz6r0=";
-   };
- 
--  cargoHash = "sha256-cESCXoETQzy+3Lb/z2jdbPmnyYNEoNUckFsPZWfDF8o=";
-+  cargoHash = "sha256-k+TdO5NNGAWzPpJ7OF5igU4L/Iqt1RAJUObDasAtxEA=";
- 
-   checkFlags = [
-     "--skip=cfg_test::with_tests::smoke"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575763`
+Commit: [`f3f2cc43333e46d39ecce5f554f0df3e120e184a`](https://github.com/NixOS/nixpkgs/commit/f3f2cc43333e46d39ecce5f554f0df3e120e184a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f3f2cc43333e46d39ecce5f554f0df3e120e184a..pull/575763/head))
+Merge: [`2e96841a0784b85f2c5eb0546da439b10525308f`](https://github.com/NixOS/nixpkgs/commit/2e96841a0784b85f2c5eb0546da439b10525308f)
+
+Triggered by @kuflierl (41301536)
+Logs: https://github.com/kuflierl/nixpkgs-review-gha/actions/runs/39170839520/attempts/2
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- cie-middleware-linux
+:white_check_mark: 3 packages built:
+
+- pdfmixtool
+- podofo
+- podofo0
