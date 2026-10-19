@@ -1,24 +1,30 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taskwarrior{2,3}: misc small changes
-Date: Mon, 19 Oct 2026 17:20:31 +0000
-Message-ID: <575978.rc4316731535@nixpkgs.nixlore.dev>
-In-Reply-To: <575978.rc4314014834@nixpkgs.nixlore.dev>
-References: <575978@nixpkgs.nixlore.dev> <575978.rc4314014834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mod-upgrade: 0.12.0 -> 0.13.0
+Date: Mon, 19 Oct 2026 17:21:28 +0000
+Message-ID: <576049.c6273037316@nixpkgs.nixlore.dev>
+In-Reply-To: <576049@nixpkgs.nixlore.dev>
+References: <576049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575978#discussion_r4316731535
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576049#issuecomment-6273037316
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
-> @@ -20,6 +20,7 @@
->  
->    # nativeCheckInputs
->    python3,
-> +  libfaketime,
+@polyfloyd wants to merge this PR.
 
-The test is one that's skipped automatically if libfaketime isn't available rather than one that will fail and needs skipping explicitly.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: polyfloyd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: polyfloyd is a maintainer of all touched packages on the master branch.
 
-That said, I spotted this while recompiling earlier today, but I'm not managing to reproduce the log now. I wonder if it's something to do with my earlier builds running on WSL, while I'm now running on bare-metal NixOS; that *shouldn't* make a difference, but I've definitely seen similar behaviour with Git tests around what `/bin/sh` points to.  I'll investigate further when I'm back at my work computer tomorrow...
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
