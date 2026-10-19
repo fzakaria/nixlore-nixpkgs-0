@@ -1,57 +1,36 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-resourcedetector-gcp: build needs hatchling
-Date: Mon, 19 Oct 2026 17:37:23 +0000
-Message-ID: <576047.c6273351980@nixpkgs.nixlore.dev>
-In-Reply-To: <576047@nixpkgs.nixlore.dev>
-References: <576047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waypaper-engine: 3.1.1 -> 3.3.0
+Date: Mon, 19 Oct 2026 17:37:37 +0000
+Message-ID: <575821.c6273356663@nixpkgs.nixlore.dev>
+In-Reply-To: <575821@nixpkgs.nixlore.dev>
+References: <575821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576047#issuecomment-6273351980
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575821#issuecomment-6273356663
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
 
-Command: `nixpkgs-review pr 576047 --checkout commit`
-Commit: `c87046b928c89eb76ca98d016d5f0b978cd00e1d`
+Command: `nixpkgs-review pr 575821`
+Commit: [`8d7369af2202ed5d06122fcb732e3c3b43f273d0`](https://github.com/NixOS/nixpkgs/commit/8d7369af2202ed5d06122fcb732e3c3b43f273d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d7369af2202ed5d06122fcb732e3c3b43f273d0..pull/575821/head))
+Merge: [`6b5815540166ba13a2d2c524d2bd184d28bb22b3`](https://github.com/NixOS/nixpkgs/commit/6b5815540166ba13a2d2c524d2bd184d28bb22b3)
 
----
-### `aarch64-darwin`
-
-  ❌ 1 package failed to build:
-
-- python313Packages.google-cloud-spanner
-
-  ✅ 3 packages built:
-
-- python314Packages.opentelemetry-resourcedetector-gcp
-- python313Packages.opentelemetry-resourcedetector-gcp
-- python314Packages.google-cloud-spanner
+Triggered by @ZainKergaye (62440012)
+Logs: https://github.com/ZainKergaye/nixpkgs-review-gha/actions/runs/39294647696/attempts/1
 
 ---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-python313Packages.google-cloud-spanner
-<pre>        ^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File &quot;/nix/store/g5lr20l8mcvwx6v3q5fhn7b2mc1kbnll-python3.13-google-api-core-2.29.0/lib/python3.13/site-packages/google/api_core/gapic_v1/method.py&quot;, line 131, in __call__
-    return wrapped_func(*args, **kwargs)
-  File &quot;/nix/store/g5lr20l8mcvwx6v3q5fhn7b2mc1kbnll-python3.13-google-api-core-2.29.0/lib/python3.13/site-packages/google/api_core/timeout.py&quot;, line 130, in func_with_timeout
-    return func(*args, **kwargs)
-  File &quot;/nix/store/g5lr20l8mcvwx6v3q5fhn7b2mc1kbnll-python3.13-google-api-core-2.29.0/lib/python3.13/site-packages/google/api_core/grpc_helpers.py&quot;, line 77, in error_remapped_callable
-    raise exceptions.from_grpc_error(exc) from exc
-google.api_core.exceptions.Unauthenticated: 401 Request is missing required authentication credential. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project. [reason: &quot;CREDENTIALS_MISSING&quot;
-domain: &quot;googleapis.com&quot;
-metadata {
-  key: &quot;service&quot;
-  value: &quot;monitoring.googleapis.com&quot;
-}
-metadata {
-  key: &quot;method&quot;
-  value: &quot;google.monitoring.v3.MetricService.CreateServiceTimeSeries&quot;
-}
-]</pre>
+- waypaper-engine
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- waypaper-engine
