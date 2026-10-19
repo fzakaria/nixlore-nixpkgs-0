@@ -1,18 +1,15 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages: llvmPackages_21 -> llvmPackages_23
-Date: Mon, 19 Oct 2026 11:06:49 +0000
-Message-ID: <562683.c6265764972@nixpkgs.nixlore.dev>
-In-Reply-To: <562683@nixpkgs.nixlore.dev>
-References: <562683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot-mono: allow using dotnet from environment
+Date: Mon, 19 Oct 2026 15:48:44 +0000
+Message-ID: <563053.c6271280152@nixpkgs.nixlore.dev>
+In-Reply-To: <563053@nixpkgs.nixlore.dev>
+References: <563053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562683#issuecomment-6265764972
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563053#issuecomment-6271280152
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-another two big ones broken (x86-64_linux)
-
-- [x] spirv-llvm-translator (https://github.com/NixOS/nixpkgs/pull/575953) --> Mesa 
-- [x] openshadinglanguage (https://github.com/NixOS/nixpkgs/pull/576221) --> Blender
+That'll be #575473
