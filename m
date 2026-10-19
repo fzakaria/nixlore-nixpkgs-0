@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kontact: cant find qtwebengine
-Date: Mon, 19 Oct 2026 17:21:43 +0000
-Message-ID: <575945.closed.1792430503@nixpkgs.nixlore.dev>
-In-Reply-To: <575945@nixpkgs.nixlore.dev>
-References: <575945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia-greeter: 1.6.0 -> 1.7.0
+Date: Mon, 19 Oct 2026 17:23:22 +0000
+Message-ID: <575952.merged.1792430602@nixpkgs.nixlore.dev>
+In-Reply-To: <575952@nixpkgs.nixlore.dev>
+References: <575952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575945
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575952
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 0072585ebbc2da4df1aa789f54219eca1925229f.
