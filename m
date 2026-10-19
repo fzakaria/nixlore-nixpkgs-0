@@ -1,13 +1,13 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 19.4.3 -> 19.5.1
-Date: Mon, 19 Oct 2026 13:04:22 +0000
-Message-ID: <575955.c6267885576@nixpkgs.nixlore.dev>
-In-Reply-To: <575955@nixpkgs.nixlore.dev>
-References: <575955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pgschema: 1.13.1 -> 1.13.3
+Date: Mon, 19 Oct 2026 13:05:07 +0000
+Message-ID: <575987.c6267900313@nixpkgs.nixlore.dev>
+In-Reply-To: <575987@nixpkgs.nixlore.dev>
+References: <575987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575955#issuecomment-6267885576
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575987#issuecomment-6267900313
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,18 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 575955`
-Commit: `aaf7ad1d51aefcdb00ee2328e9e456c11593256a`
+Command: `nixpkgs-review pr 575987`
+Commit: `4f5c22c114ee49466743fb73683c99525bec5747`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  ✅ 7 packages built:
+  ✅ 1 package built:
 
-- gitlab-pages
-- gitlab-shell
-- gitlab-workhorse
-- gitlab-elasticsearch-indexer
-- gitaly
-- gitlab-ee
-- gitlab
+- pgschema
