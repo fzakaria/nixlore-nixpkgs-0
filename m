@@ -1,19 +1,22 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "sarunint" <sarunint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.119 -> 3.16.121
-Date: Mon, 19 Oct 2026 11:34:37 +0000
-Message-ID: <575635.r5570916692@nixpkgs.nixlore.dev>
-In-Reply-To: <575635@nixpkgs.nixlore.dev>
-References: <575635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages/baloo: add patches to prevent Baloo's crash loop
+Date: Mon, 19 Oct 2026 11:34:53 +0000
+Message-ID: <575961.c6266254000@nixpkgs.nixlore.dev>
+In-Reply-To: <575961@nixpkgs.nixlore.dev>
+References: <575961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575635#pullrequestreview-5570916692
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575961#issuecomment-6266254000
+X-GitHub-Login: sarunint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> invent.kde.org seems to be down ...
+> 
+> ```
+> 501 Not Implemented
+> nginx
+> ```
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Weird, KDE Invent seems to load for me?
