@@ -1,31 +1,17 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "bahrom04" <bahrom04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hddtemp: allow to use shell wildcards & eval when building a list of drives to monitor
-Date: Sun, 18 Oct 2026 20:28:36 +0000
-Message-ID: <566889.c6254766555@nixpkgs.nixlore.dev>
-In-Reply-To: <566889@nixpkgs.nixlore.dev>
-References: <566889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-notes-assistant: init at 1.7.3
+Date: Mon, 19 Oct 2026 00:50:03 +0000
+Message-ID: <566741.r5565915505@nixpkgs.nixlore.dev>
+In-Reply-To: <566741@nixpkgs.nixlore.dev>
+References: <566741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566889#issuecomment-6254766555
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566741#pullrequestreview-5565915505
+X-GitHub-Login: bahrom04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not the package, I am mentioning the hddfancontrol option that passes through to the hddtemp option;
+Approved.
 
-```diff
-diff --git a/nixos/modules/services/hardware/hddfancontrol.nix b/nixos/modules/services/hardware/hddfancontrol.nix
-index e6f80950b91b..16d2646fcefa 100644
---- a/nixos/modules/services/hardware/hddfancontrol.nix
-+++ b/nixos/modules/services/hardware/hddfancontrol.nix
-@@ -62,7 +62,7 @@ in
-                   '';
-                   example = [
-                     "/dev/sda"
--                    "`find /dev/disk/by-id -name \"scsi*\" -and -not -name \"*-part*\" -printf \"%p \"`"
-+                    "$(find /dev/disk/by-id -name \"scsi*\" -and -not -name \"*-part*\" -printf \"%p \")"
-                   ];
-                 };
- 
-```
+Reviewed-by: bahrom04 <bahrom04@users.noreply.github.com>
