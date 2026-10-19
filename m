@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.genai-prices: 0.1.9 -> 0.1.13
-Date: Mon, 19 Oct 2026 16:08:01 +0000
-Message-ID: <576036.patch.03b6d18aa954@nixpkgs.nixlore.dev>
-In-Reply-To: <576036@nixpkgs.nixlore.dev>
-References: <576036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podofo{,0}: fix darwin build with std::from_chars polyform
+Date: Mon, 19 Oct 2026 16:08:58 +0000
+Message-ID: <575763.rc4316079426@nixpkgs.nixlore.dev>
+In-Reply-To: <575763.patch.f3f2cc43333e@nixpkgs.nixlore.dev>
+References: <575763@nixpkgs.nixlore.dev> <575763.patch.f3f2cc43333e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576036/commits/03b6d18aa9541c7a655d447f25e404c7e7997c05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575763#discussion_r4316079426
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/genai-prices/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/po/podofo/package.nix b/pkgs/by-name/po/podofo/package.nix
+> @@ -46,6 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      zlib
+>    ];
+>  
+> +  # a hack to bypass an expectation for the apple clang compiler
+> +  env.CXXFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-D__apple_build_version__=17000000";
+> +
 
-diff --git a/pkgs/development/python-modules/genai-prices/default.nix b/pkgs/development/python-modules/genai-prices/default.nix
-index 3d223f03035e..d83d3de3990d 100644
---- a/pkgs/development/python-modules/genai-prices/default.nix
-+++ b/pkgs/development/python-modules/genai-prices/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "genai-prices";
--  version = "0.1.9";
-+  version = "0.1.13";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "genai-prices";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DNNFYB2+Rvq/QTjBSf0bGrTpIm8VmmjIuojvNg+Hbxk=";
-+    hash = "sha256-Zl30BDd6RJaTAS+5EF1HtpyHoPMEyqJifCnyhaQ1pUo=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/python";
+```suggestion
+  # a hack to bypass an expectation for the apple clang compiler
+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+    CXXFLAGS = "-D__apple_build_version__=17000000";
+};
+
+```
