@@ -1,23 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: fix darwin build with Swift compilation
-Date: Mon, 19 Oct 2026 21:07:43 +0000
-Message-ID: <575618.rc4318881778@nixpkgs.nixlore.dev>
-In-Reply-To: <575618.patch.22b14c343186@nixpkgs.nixlore.dev>
-References: <575618@nixpkgs.nixlore.dev> <575618.patch.22b14c343186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxgw-wenkai-screen: 1.522 -> 1.530
+Date: Mon, 19 Oct 2026 21:08:15 +0000
+Message-ID: <575614.r5577793500@nixpkgs.nixlore.dev>
+In-Reply-To: <575614@nixpkgs.nixlore.dev>
+References: <575614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575618#discussion_r4318881778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575614#pullrequestreview-5577793500
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-> @@ -107,12 +111,16 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    dontWrapQtApps = true;
->  
-> +  # Find the Swift SDK overlays needed by the translation provider.
-> +  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-L/usr/lib/swift";
+Approved.
 
-Do other swift programs don't need this?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
