@@ -1,25 +1,21 @@
-From: "27Aaron" <27Aaron@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magpie: init at 0.1.1290
-Date: Mon, 19 Oct 2026 05:38:24 +0000
-Message-ID: <575839.c6260487128@nixpkgs.nixlore.dev>
-In-Reply-To: <575839@nixpkgs.nixlore.dev>
-References: <575839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waypaper-engine: 3.1.1 -> 3.3.0
+Date: Mon, 19 Oct 2026 05:39:02 +0000
+Message-ID: <575821.rc4310651549@nixpkgs.nixlore.dev>
+In-Reply-To: <575821.rc4310594438@nixpkgs.nixlore.dev>
+References: <575821@nixpkgs.nixlore.dev> <575821.rc4310594438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575839#issuecomment-6260487128
-X-GitHub-Login: 27Aaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575821#discussion_r4310651549
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review — all three points were fair, and I've addressed them.
+> diff --git a/pkgs/by-name/wa/waypaper-engine/package.nix b/pkgs/by-name/wa/waypaper-engine/package.nix
 
-1. `installCheckPhase` is now `versionCheckHook`. I kept only the macOS checks (`codesign --verify --deep --strict` and the minimum system version in `Info.plist`), because a bundle can build fine and still fail to launch without them.
+For [fixed-output-derivations](https://nix.dev/manual/nix/2.34/glossary#gloss-fixed-output-derivation) if you don't change the `hash` - if it already exists in your system's nix store or available from a substituter (eg. cache.nixos.org) then nix doesn't bother verifying its output hash is up-to-date.
 
-2. The `postPatch` edits are now `nix-support.patch`. One substitution stays in `postPatch`: the autostart entry has to name the wrapper, whose store path only exists at build time, so the patch leaves an `@self@` placeholder that is replaced with `$out/bin/magpie`.
+In this case, a fod with hash `"sha256-MnxxHJ6ff13N2ABqr/29uTxBbgmm1hySROVCwXEYCc0="` existed on your system, so the changed `version` didn't cause a hash mismatch (and the fod also existed on cache.nixos.org, so it got substituted on nixpkgs-review-gha gha runner).
 
-3. The static `.desktop` file is gone in favour of `makeDesktopItem` and `copyDesktopItems`. `copyDesktopItems` runs after `postInstall`, so pinning `Exec` to the wrapper happens in `preFixup` instead.
-
-Both `magpie` and `magpie-cli` build and pass their install checks on x86_64-linux. I also built and ran both on aarch64-linux and aarch64-darwin.
-
-Thanks for the detailed notes — the `makeDesktopItem` and patch-file points are ones I'll carry into future packages.
+You can set `hash = "";` i.e to an empty string and build the derivation again and you will find nix outputs an error with a hash that is different. (You should do this for all fixed output hashes in a package definition when you bump a version, which is what people do in `passthru.updateScript`)
