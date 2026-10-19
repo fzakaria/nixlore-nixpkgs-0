@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-rime: 0-unstable-2026-09-29 -> 0-unstable-2026-10-08
-Date: Mon, 19 Oct 2026 20:25:25 +0000
-Message-ID: <575302.r5577310283@nixpkgs.nixlore.dev>
-In-Reply-To: <575302@nixpkgs.nixlore.dev>
-References: <575302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sendme: 0.36.1 -> 0.37.0
+Date: Mon, 19 Oct 2026 20:26:57 +0000
+Message-ID: <575305.r5577326841@nixpkgs.nixlore.dev>
+In-Reply-To: <575305@nixpkgs.nixlore.dev>
+References: <575305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575302#pullrequestreview-5577310283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575305#pullrequestreview-5577326841
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
