@@ -1,140 +1,55 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] vimPlugins: update on 2026-10-15
-Date: Mon, 19 Oct 2026 19:32:25 +0000
-Message-ID: <576081.c6275564403@nixpkgs.nixlore.dev>
-In-Reply-To: <576081@nixpkgs.nixlore.dev>
-References: <576081@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [26.05] joplin-desktop: 3.5.13 -> 3.7.21, various fixes
+Date: Mon, 19 Oct 2026 19:33:18 +0000
+Message-ID: <576082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576081#issuecomment-6275564403
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576082
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Joplin's Sync is not usable with older versions than latest, as the server and other client package distributions are more up to date than joplin-desktop on NixOS 26.05. This PR backports all updates and other changes since:
+- #522085
+- #535621
+- #553776
+- #555177
+- #562806
+- #568575
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review`
-Commit: `d0b155682e3e30c5040c045a016c5eba7cbedcf0`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
----
-### `x86_64-linux`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  ✅ 34 packages built:
-
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.astrocore
-- vimPlugins.astroui
-- vimPlugins.atlas-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.corePlugins
-- vimPlugins.demicolon-nvim
-- vimPlugins.diffview-plus-nvim
-- vimPlugins.gitlab-vim
-- vimPlugins.go-nvim
-- vimPlugins.guihua-lua
-- vimPlugins.hunk-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.intellitab-nvim
-- vimPlugins.kanagawa-paper-nvim
-- vimPlugins.multicursor-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neogit
-- vimPlugins.neotest-golang
-- tests.vim.test_vim_with_vim_nix_using_plug
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.octo-nvim
-- vimPlugins.persisted-nvim
-- vimPlugins.tiny-glimmer-nvim
-- vimPlugins.treesitter-modules-nvim
-- vimPlugins.vim-dadbod-manager-ui
-- vimPlugins.vim-lsp
-- vimPlugins.vim-lsp-settings
-- vimPlugins.vim-plug
-- vimPlugins.windsurf-vim
-- vimPlugins.xmake-nvim
-- vimPlugins.nvim-test
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  ✅ 34 packages built:
-
-- tests.vim.test_vim_with_vim_nix_using_plug
-- vimPlugins.astrocore
-- vimPlugins.astroui
-- vimPlugins.atlas-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.corePlugins
-- vimPlugins.demicolon-nvim
-- vimPlugins.diffview-plus-nvim
-- vimPlugins.gitlab-vim
-- vimPlugins.go-nvim
-- vimPlugins.guihua-lua
-- vimPlugins.hunk-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.intellitab-nvim
-- vimPlugins.kanagawa-paper-nvim
-- vimPlugins.multicursor-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neogit
-- vimPlugins.neotest-golang
-- vimPlugins.nvim-test
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.octo-nvim
-- vimPlugins.persisted-nvim
-- vimPlugins.tiny-glimmer-nvim
-- vimPlugins.treesitter-modules-nvim
-- vimPlugins.vim-dadbod-manager-ui
-- vimPlugins.vim-lsp
-- vimPlugins.vim-lsp-settings
-- vimPlugins.vim-plug
-- vimPlugins.windsurf-vim
-- vimPlugins.xmake-nvim
-- vimPlugins.SchemaStore-nvim
-
----
-### `aarch64-darwin`
-
-  ✅ 34 packages built:
-
-- tests.vim.test_vim_with_vim_nix_using_plug
-- vimPlugins.astrocore
-- vimPlugins.astroui
-- vimPlugins.atlas-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.corePlugins
-- vimPlugins.demicolon-nvim
-- vimPlugins.diffview-plus-nvim
-- vimPlugins.gitlab-vim
-- vimPlugins.go-nvim
-- vimPlugins.guihua-lua
-- vimPlugins.hunk-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.intellitab-nvim
-- vimPlugins.kanagawa-paper-nvim
-- vimPlugins.multicursor-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neogit
-- vimPlugins.neotest-golang
-- vimPlugins.nvim-test
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.octo-nvim
-- vimPlugins.persisted-nvim
-- vimPlugins.tiny-glimmer-nvim
-- vimPlugins.treesitter-modules-nvim
-- vimPlugins.vim-dadbod-manager-ui
-- vimPlugins.vim-lsp
-- vimPlugins.vim-lsp-settings
-- vimPlugins.vim-plug
-- vimPlugins.windsurf-vim
-- vimPlugins.xmake-nvim
-- vimPlugins.SchemaStore-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/576082
+base-commit: ee1a640d1b8777cbf08e6cb95c95a5e56cfe081f
