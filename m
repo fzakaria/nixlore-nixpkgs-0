@@ -1,15 +1,15 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nilaway: 0-unstable-2025-03-07 -> 0-unstable-2026-09-18, cleanup
-Date: Mon, 19 Oct 2026 10:41:22 +0000
-Message-ID: <565034.c6265339335@nixpkgs.nixlore.dev>
-In-Reply-To: <565034@nixpkgs.nixlore.dev>
-References: <565034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nordvpn: add meshnet support
+Date: Mon, 19 Oct 2026 11:54:22 +0000
+Message-ID: <564752.c6266594507@nixpkgs.nixlore.dev>
+In-Reply-To: <564752@nixpkgs.nixlore.dev>
+References: <564752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565034#issuecomment-6265339335
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564752#issuecomment-6266594507
+X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken tests on `x86_64-linux` and `aarch64-linux` but somehow not on `aarch64-darwin`?
+Rebased onto master now that #547437 is merged — CI is green and this is conflict-free. @different-error, would appreciate your review since the meshnet design here is based on your original work.
