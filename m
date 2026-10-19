@@ -1,15 +1,37 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] audiobookshelf: clean up and modernization
-Date: Mon, 19 Oct 2026 02:59:23 +0000
-Message-ID: <575784.c6258690133@nixpkgs.nixlore.dev>
-In-Reply-To: <575784@nixpkgs.nixlore.dev>
-References: <575784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mango: 0.18.0 -> 0.18.2
+Date: Mon, 19 Oct 2026 03:14:11 +0000
+Message-ID: <575826.c6258851190@nixpkgs.nixlore.dev>
+In-Reply-To: <575826@nixpkgs.nixlore.dev>
+References: <575826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575784#issuecomment-6258690133
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575826#issuecomment-6258851190
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tebriel thanks! I squashed down from 17 -> 7 commits along those lines. Happy to squash down further if you prefer.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575826`
+Commit: [`dabec9fb59ae765a4843f7556d0381f19d5cd4f7`](https://github.com/NixOS/nixpkgs/commit/dabec9fb59ae765a4843f7556d0381f19d5cd4f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dabec9fb59ae765a4843f7556d0381f19d5cd4f7..pull/575826/head))
+Merge: [`94448d223cb36f835f4219f2b5c8ce7206994e91`](https://github.com/NixOS/nixpkgs/commit/94448d223cb36f835f4219f2b5c8ce7206994e91)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/39193498148/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mango
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mango
