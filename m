@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Safing Portmaster before 2.2.5 Unauthenticated Forced Downgrade via /api/v1/updates/from-url
-Date: Mon, 19 Oct 2026 09:53:02 +0000
-Message-ID: <575928@nixpkgs.nixlore.dev>
+Subject: libmng through 2.0.3 Heap Buffer Overflow via ORDR Chunk Reader mng_read_ordr
+Date: Mon, 19 Oct 2026 09:53:04 +0000
+Message-ID: <575929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575929
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3097)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3098)
 
-## [CVE-2026-111664](https://tracker.security.nixos.org/suggestions/by-id/56264) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-111664))
+## [CVE-2026-112008](https://tracker.security.nixos.org/suggestions/by-id/56407) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-112008))
 
-**4.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,25 +49,22 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Safing Portmaster before 2.2.5 Unauthenticated Forced Downgrade via /api/v1/updates/from-url**
-Safing Portmaster before 2.2.5 contains a missing authorization vulnerability that allows unprivileged local processes to force updates by calling the POST /api/v1/updates/from-url endpoint registered with api.PermitAnyone. Attackers can supply an attacker-controlled index URL that bypasses version checks and auto-apply settings, installing older Safing-signed releases carrying previously fixed vulnerabilities.
+**libmng through 2.0.3 Heap Buffer Overflow via ORDR Chunk Reader mng_read_ordr**
+libmng through 2.0.3 contains a heap-based buffer overflow vulnerability in mng_read_ordr() that allows attackers to corrupt heap memory because ORDR entry buffers are sized by 5-byte on-wire records instead of 8-byte in-memory entries. Attackers can supply a crafted MNG file with MHDR, DHDR and a multi-record ORDR chunk to applications calling mng_read or mng_readdisplay, writing attacker-controlled data past the allocation and crashing the application.
 
 ### References
 
-- https://github.com/safing/portmaster/issues/2292 (`issue-tracking`)
-- https://github.com/safing/portmaster/blob/v2.2.3/service/core/api.go#L145-L159 (`technical-description`)
-- https://github.com/safing/portmaster/commit/f943e1eaf98f45bc48490bf288e1d63c04929ae0 (`patch`)
-- [portmaster v2.2.5 Release Notes](https://github.com/safing/portmaster/releases/tag/v2.2.5) (`release-notes`)
-- [VulnCheck Advisory: Safing Portmaster before 2.2.5 Unauthenticated Forced Downgrade via /api/v1/updates/from-url](https://www.vulncheck.com/advisories/safing-portmaster-before-2.2.5-unauthenticated-forced-downgrade-via-api-v1-updates-from-url) (`third-party-advisory`)
+- https://hackmd.io/@haindpwn/libmng-ordr-chunk-store-oob-write (`technical-description`, `exploit`)
+- https://sourceforge.net/projects/libmng/files/libmng-devel/2.0.3/ (`product`)
+- https://sourceforge.net/projects/libmng/ (`product`)
+- [VulnCheck Advisory: libmng through 2.0.3 Heap Buffer Overflow via ORDR Chunk Reader mng_read_ordr](https://www.vulncheck.com/advisories/libmng-through-2.0.3-heap-buffer-overflow-via-ordr-chunk-reader-mng-read-ordr) (`third-party-advisory`)
 
 ## Affected packages
 
-- `portmaster` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+portmaster+in%3Atitle+-%3E+in%3Atitle))
-  - 2.2.4@master
-
-## Affected package maintainers
-
-@nyabinary, @WitteShadovv
+- `libmng` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libmng+in%3Atitle+-%3E+in%3Atitle))
+  - 2.0.3@master
+  - 2.0.3@release-25.11
+  - 2.0.3@release-26.05
 
 # Next steps
 
@@ -75,4 +72,4 @@ Safing Portmaster before 2.2.5 contains a missing authorization vulnerability th
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/575928
+GitHub: https://github.com/NixOS/nixpkgs/issues/575929
