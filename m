@@ -1,15 +1,17 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/jellystat: init
-Date: Fri, 09 Oct 2026 12:10:41 +0000
-Message-ID: <426270.closed.1791547841@nixpkgs.nixlore.dev>
-In-Reply-To: <426270@nixpkgs.nixlore.dev>
-References: <426270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mozjpeg-lossless-optimization: rename from snake case, do some cleanup
+Date: Mon, 19 Oct 2026 20:56:13 +0000
+Message-ID: <426394.r5577667244@nixpkgs.nixlore.dev>
+In-Reply-To: <426394@nixpkgs.nixlore.dev>
+References: <426394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426270
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426394#pullrequestreview-5577667244
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
