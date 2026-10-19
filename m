@@ -1,32 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "slabity" <nixpkgs@slabity.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] joplin-desktop: 3.6.14 -> 3.6.15
-Date: Mon, 19 Oct 2026 19:33:20 +0000
-Message-ID: <576082.patch.1c991b3a43b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] joplin-desktop: Add libnotify support
+Date: Mon, 19 Oct 2026 19:33:21 +0000
+Message-ID: <576082.patch.cffea1a3bc58@nixpkgs.nixlore.dev>
 In-Reply-To: <576082@nixpkgs.nixlore.dev>
 References: <576082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576082/commits/1c991b3a43b8fb89f0e524e552c0425196961e01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576082/commits/cffea1a3bc5841eebe2541f3029e4833dd56ba53
 X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3affb524b14a8240effde96a0842bf5b2ab74e58)
+(cherry picked from commit d346281183cbff2f332f5d7adb1bec6645dfa824)
 ---
- pkgs/by-name/jo/joplin-desktop/release-data.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/jo/joplin-desktop/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/jo/joplin-desktop/release-data.json b/pkgs/by-name/jo/joplin-desktop/release-data.json
-index 498b2075c049..5015e67861b0 100644
---- a/pkgs/by-name/jo/joplin-desktop/release-data.json
-+++ b/pkgs/by-name/jo/joplin-desktop/release-data.json
-@@ -1,6 +1,6 @@
- {
--  "version": "3.6.14",
--  "hash": "sha256-0mioVPCBhWmcXkVqCOku1KsPN29fGDp5jGhxnwD0MUk=",
-+  "version": "3.6.15",
-+  "hash": "sha256-uCF0nsHZowb9SuqBNni8/MWjGv9JyAUJs/gQprEoGjU=",
-   "plugins": {
-     "io.github.jackgruber.backup": {
-       "name": "joplin-plugin-backup",
+diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
+index 444eecdda5cf..373ff8ac9261 100644
+--- a/pkgs/by-name/jo/joplin-desktop/package.nix
++++ b/pkgs/by-name/jo/joplin-desktop/package.nix
+@@ -18,6 +18,7 @@
+   buildPackages,
+   callPackage,
+   libGL,
++  libnotify,
+   clang_20,
+   jq,
+   glib,
+@@ -72,6 +73,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     libGL
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libnotify
+   ];
+ 
+   nativeBuildInputs = [
+@@ -191,7 +195,13 @@ stdenv.mkDerivation (finalAttrs: {
+       done
+ 
+       makeWrapper "$outdir"/joplin $out/bin/joplin-desktop \
+-        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
++        --prefix LD_LIBRARY_PATH : "${
++          lib.makeLibraryPath [
++            libGL
++            libnotify
++          ]
++        }" \
++        --prefix PATH : "${lib.makeBinPath [ libnotify ]}" \
+         --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath gsettings-desktop-schemas}" \
+         --add-flags "--no-sandbox" \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-wayland-ime --ozone-platform=wayland --enable-features=WaylandWindowDecorations}}" \
