@@ -1,42 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushellPlugins.hcl: 0.116.0 -> 0.116.1
-Date: Mon, 19 Oct 2026 10:10:45 +0000
-Message-ID: <575944.patch.762dfb08717d@nixpkgs.nixlore.dev>
-In-Reply-To: <575944@nixpkgs.nixlore.dev>
-References: <575944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oras: 1.3.4 -> 1.3.5
+Date: Mon, 19 Oct 2026 10:11:18 +0000
+Message-ID: <575825.c6264809429@nixpkgs.nixlore.dev>
+In-Reply-To: <575825@nixpkgs.nixlore.dev>
+References: <575825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575944/commits/762dfb08717dc6d9bfe2159c40d99522a82389e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575825#issuecomment-6264809429
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nushell/plugins/hcl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nu/nushell/plugins/hcl/package.nix b/pkgs/by-name/nu/nushell/plugins/hcl/package.nix
-index 1149c52e681c..ada125020c7d 100644
---- a/pkgs/by-name/nu/nushell/plugins/hcl/package.nix
-+++ b/pkgs/by-name/nu/nushell/plugins/hcl/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nu_plugin_hcl";
--  version = "0.116.0";
-+  version = "0.116.1";
- 
-   src = fetchFromGitHub {
-     owner = "Yethal";
-     repo = "nu_plugin_hcl";
-     tag = finalAttrs.version;
--    hash = "sha256-z4TzLSIB72iFtjEJXiUtEgwMdpbkrvw13GhS0c8Hp+c=";
-+    hash = "sha256-fnK3PgL7KwPEIV+bmflq79dto9bJR4jcLDTjlnRkIO0=";
-   };
- 
--  cargoHash = "sha256-qnrxhDMRKA0UwH48IzndGXBzdHbPRPR3k4UeyFm6J5Q=";
-+  cargoHash = "sha256-FU4dtyiAtqsWj/Kp0OHSrm/ZUk988lkDbx1uYpMIjZE=";
- 
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 575825`
+Commit: [`5d1d902c91a8716fb5f0a41e8f2b6458decf3c94`](https://github.com/NixOS/nixpkgs/commit/5d1d902c91a8716fb5f0a41e8f2b6458decf3c94) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d1d902c91a8716fb5f0a41e8f2b6458decf3c94..pull/575825/head))
+Merge: [`71439efce9f7f58fea297555c0880e520277f2e2`](https://github.com/NixOS/nixpkgs/commit/71439efce9f7f58fea297555c0880e520277f2e2)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39233951184/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/s9w09kxdidbrxli2x9kggn2jd8971j2w-copacetic-0.14.2 \
+  /nix/store/chp02wm2gdw4s0kp6qwsrx6qqv131bs3-oras-1.3.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/zadx3fcy4h8b3hz13dym1khf5brmdfyq-oras-1.3.5 \
+  /nix/store/48fsn5q0fm043sfqrlhwgwjfwy1wzcdk-copacetic-0.14.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/fwlmc1lbf9f9zavc27pnsfxb83m31sys-oras-1.3.5 \
+  /nix/store/yv94bac15xci823jsvi1lk9l53a834jn-copacetic-0.14.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oras
+- copacetic
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oras
+- copacetic
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- copacetic
+- oras
