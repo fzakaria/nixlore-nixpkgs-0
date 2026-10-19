@@ -1,27 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "9Prestidigitator" <9Prestidigitator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
-Date: Mon, 19 Oct 2026 22:43:12 +0000
-Message-ID: <571418.rc4319614787@nixpkgs.nixlore.dev>
-In-Reply-To: <571418.rc4319519691@nixpkgs.nixlore.dev>
-References: <571418@nixpkgs.nixlore.dev> <571418.rc4319519691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tone3000: init at 0.0.12
+Date: Mon, 19 Oct 2026 22:51:16 +0000
+Message-ID: <571548.c6279095003@nixpkgs.nixlore.dev>
+In-Reply-To: <571548@nixpkgs.nixlore.dev>
+References: <571548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#discussion_r4319614787
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571548#issuecomment-6279095003
+X-GitHub-Login: 9Prestidigitator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/photocraft/package.nix b/pkgs/by-name/ph/photocraft/package.nix
-> @@ -0,0 +1,172 @@
-> [...]
-> +  fetchFromGitHub,
-> +  pkg-config,
-> +  patchelf,
-> +  makeWrapper,
-> +  copyDesktopItems,
-> +  makeDesktopItem,
-> +  versionCheckHook,
-> +  craft-fonts,
-
-Is that actually required? It seems like that's something that upstream is doing for their own CI, since they distribute fully-packaged AppImages and Flatpaks.
+Thanks for the review @SuperSandro2000. Do you want me to rename the PR to remove the bin suffix? I have implemented all other changes and condensed to one commit.
