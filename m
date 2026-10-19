@@ -1,76 +1,66 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FluidSynth through 2.6.1 Out-of-Bounds Write via SoundFont Modulator Destination
-Date: Mon, 19 Oct 2026 09:36:42 +0000
-Message-ID: <575913@nixpkgs.nixlore.dev>
+Subject: tinytag: Infinite loop when parsing certain M4A files containing invalid atoms
+Date: Mon, 19 Oct 2026 09:36:59 +0000
+Message-ID: <575914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575914
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3088)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3089)
 
-## [CVE-2026-111123](https://tracker.security.nixos.org/suggestions/by-id/55730) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-111123))
+## [CVE-2026-104266](https://tracker.security.nixos.org/suggestions/by-id/55666) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-104266))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-**FluidSynth through 2.6.1 Out-of-Bounds Write via SoundFont Modulator Destination**
-FluidSynth through 2.6.1 contains an out-of-bounds write vulnerability that allows attackers to corrupt heap and stack memory by supplying unvalidated SoundFont modulator destination values. Attackers can craft an SF2 file with PMOD/IMOD destinations of 63 to 255 that, when loaded and played, write past the voice generator array and updated_gen_bit, causing memory corruption and crashes.
+**tinytag: Infinite loop when parsing certain M4A files containing invalid atoms**
+tinytag is a Python library for reading audio file metadata. From 2.0.0 until 2.3.0, an M4A file containing a sub-atom with a size of zero inside a ---- atom can cause the metadata parser to stop advancing through the input. The custom-field atom traversal repeatedly processes the malformed location, causing an infinite loop and denying service to a program that reads the crafted file. This issue is fixed in version 2.3.0.
 
 ### References
 
-- https://hackmd.io/@haind-pwn/fluidsynth-sf2-modulator-dest-generator-oob-write (`technical-description`, `exploit`)
-- https://github.com/FluidSynth/fluidsynth/blob/71e85b2ca6bf48641ba7e2261d8f2640ae473773/src/synth/fluid_voice.c#L615-L623 (`technical-description`)
-- https://github.com/FluidSynth/fluidsynth/blob/71e85b2ca6bf48641ba7e2261d8f2640ae473773/src/synth/fluid_voice.c#L1184-L1229 (`technical-description`)
-- https://github.com/FluidSynth/fluidsynth/blob/71e85b2ca6bf48641ba7e2261d8f2640ae473773/src/sfloader/fluid_defsfont.c#L1609-L1611 (`technical-description`)
-- https://github.com/FluidSynth/fluidsynth (`product`)
-- [VulnCheck Advisory: FluidSynth through 2.6.1 Out-of-Bounds Write via SoundFont Modulator Destination](https://www.vulncheck.com/advisories/fluidsynth-through-2.6.1-out-of-bounds-write-via-soundfont-modulator-destination) (`third-party-advisory`)
+- [https://github.com/tinytag/tinytag/security/advisories/GHSA-24cc-9352-h2pg](https://github.com/tinytag/tinytag/security/advisories/GHSA-24cc-9352-h2pg) (`x_refsource_CONFIRM`)
+- [https://github.com/tinytag/tinytag/pull/326](https://github.com/tinytag/tinytag/pull/326) (`x_refsource_MISC`)
+- [https://github.com/tinytag/tinytag/commit/9ada221ba44990cb02cd9002d992186e037b515e](https://github.com/tinytag/tinytag/commit/9ada221ba44990cb02cd9002d992186e037b515e) (`x_refsource_MISC`)
+- [https://github.com/tinytag/tinytag/releases/tag/2.3.0](https://github.com/tinytag/tinytag/releases/tag/2.3.0) (`x_refsource_MISC`)
 
+### Additional comment
+```
+Needs something for stable
+```
 ## Affected packages
 
-- `fluidsynth` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fluidsynth+in%3Atitle+-%3E+in%3Atitle))
-  - 2.5.6@master
-  - 2.5.1@release-25.11
-  - 2.5.6@release-26.05
+- `python313Packages.tinytag` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.tinytag+in%3Atitle+-%3E+in%3Atitle))
+  - 2.3.0@master
+  - 2.1.1@release-25.05
+  - 2.1.2@release-25.11
+  - 2.2.1@release-26.05
+- `python314Packages.tinytag` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.tinytag+in%3Atitle+-%3E+in%3Atitle))
+  - 2.3.0@master
+  - 2.2.1@release-26.05
 
 ## Affected package maintainers
 
-@guylamar2006
+@Sigmanificient
 
 # Next steps
 
@@ -78,4 +68,4 @@ FluidSynth through 2.6.1 contains an out-of-bounds write vulnerability that allo
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/575913
+GitHub: https://github.com/NixOS/nixpkgs/issues/575914
