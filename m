@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc-health-probe: 0.4.58 -> 0.4.59
-Date: Mon, 19 Oct 2026 22:36:54 +0000
-Message-ID: <576148.patch.cd1449882994@nixpkgs.nixlore.dev>
-In-Reply-To: <576148@nixpkgs.nixlore.dev>
-References: <576148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] croaring: 5.2.3 -> 5.2.4
+Date: Mon, 19 Oct 2026 22:40:42 +0000
+Message-ID: <576149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576148/commits/cd14498829942b11e60713db50fc7a8cfc79dbd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576149
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grpc-health-probe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #574559.
 
-diff --git a/pkgs/by-name/gr/grpc-health-probe/package.nix b/pkgs/by-name/gr/grpc-health-probe/package.nix
-index f484e58d7eed..60d00c88df8a 100644
---- a/pkgs/by-name/gr/grpc-health-probe/package.nix
-+++ b/pkgs/by-name/gr/grpc-health-probe/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grpc-health-probe";
--  version = "0.4.58";
-+  version = "0.4.59";
- 
-   src = fetchFromGitHub {
-     owner = "grpc-ecosystem";
-     repo = "grpc-health-probe";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-e1Imczj65fzdUwrRElLTPjbs4U1+kvAkrEGPucQ6GiM=";
-+    hash = "sha256-m/v8aYchGabl69+RJhpSNl5sJdvGqCrlLn6+/1fb7xA=";
-   };
- 
-   tags = [
-@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
-     "-X main.versionTag=${finalAttrs.version}"
-   ];
- 
--  vendorHash = "sha256-XU3zWygDsqx3zKPNVkd2TTnFJv3hv9XnIMEhEatIfkM=";
-+  vendorHash = "sha256-c46rSZDEv+uvaq2vaiyB3sfevyp3mDTQTEceFWcMeJI=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576149
+base-commit: c4e5bcc625bd88ba8ea792fa6616ab914fe990d0
