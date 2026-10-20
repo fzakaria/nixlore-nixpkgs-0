@@ -1,48 +1,52 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Eliot00" <Eliot00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-snowflake-exporter: latest-unstable-2026-10-07 -> 0-unstable-2026-10-07, add version-regex
-Date: Tue, 20 Oct 2026 03:27:14 +0000
-Message-ID: <576210.c6282632809@nixpkgs.nixlore.dev>
-In-Reply-To: <576210@nixpkgs.nixlore.dev>
-References: <576210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] goldfish: init at 18.11.51
+Date: Tue, 20 Oct 2026 03:27:38 +0000
+Message-ID: <576213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576210#issuecomment-6282632809
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576213
+X-GitHub-Login: Eliot00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+This adds [Goldfish Scheme](https://github.com/MoganLab/goldfish), an
+R7RS-small compatible Scheme interpreter with a Python-like standard library,
+built on top of the S7 Scheme engine. It provides the `gf` binary and installs
+the Scheme standard library under `share/goldfish`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+## Things done
 
-Command: `nixpkgs-review pr 576210`
-Commit: [`bc228e5ec631cb3a40bb168823f239d1a1cfb402`](https://github.com/NixOS/nixpkgs/commit/bc228e5ec631cb3a40bb168823f239d1a1cfb402) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc228e5ec631cb3a40bb168823f239d1a1cfb402..pull/576210/head))
-Merge: [`b1664f494c842eb4590bc59acdf90956432d13c0`](https://github.com/NixOS/nixpkgs/commit/b1664f494c842eb4590bc59acdf90956432d13c0)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/39363848209/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-snowflake-exporter
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-snowflake-exporter
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- prometheus-snowflake-exporter
+GitHub: https://github.com/NixOS/nixpkgs/pull/576213
+base-commit: 309a5178dc0967ef110558c537a3b73195e01fe9
