@@ -1,70 +1,48 @@
-From: "paige" <paigely@tuta.io>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcodes-app: init at 4.1.1b41
-Date: Tue, 20 Oct 2026 03:59:25 +0000
-Message-ID: <576225.patch.4e7975fe4b41@nixpkgs.nixlore.dev>
-In-Reply-To: <576225@nixpkgs.nixlore.dev>
-References: <576225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarity: 0-unstable-2026-05-20 -> 0-unstable-2026-08-10, add version-regex
+Date: Tue, 20 Oct 2026 04:02:17 +0000
+Message-ID: <576222.c6283079165@nixpkgs.nixlore.dev>
+In-Reply-To: <576222@nixpkgs.nixlore.dev>
+References: <576222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576225/commits/4e7975fe4b41d4be107deeda3dd1af8ab2b8f42a
-X-GitHub-Login: ssalggnikool
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576222#issuecomment-6283079165
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xc/xcodes-app/package.nix | 45 ++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/xc/xcodes-app/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xc/xcodes-app/package.nix b/pkgs/by-name/xc/xcodes-app/package.nix
-new file mode 100644
-index 000000000000..8754e94fd843
---- /dev/null
-+++ b/pkgs/by-name/xc/xcodes-app/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  fetchzip,
-+  stdenvNoCC,
-+  unzip,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  pname = "xcodes-app";
-+  version = "4.1.1b41";
-+
-+  src = fetchzip {
-+    url = "https://github.com/XcodesOrg/XcodesApp/releases/download/v${finalAttrs.version}/Xcodes.zip";
-+    hash = "sha256-Ncm9aeRCMwEfJQuLHQaoo9UVhGQopbDAPK6d5ZjBDYs= ";
-+    stripRoot = false;
-+  };
-+
-+  nativeBuildInputs = [ unzip ];
-+
-+  dontPatch = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    cp -R Xcodes.app $out/Applications/Xcodes.app
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "The easiest way to install and switch between multiple versions of Xcode";
-+    downloadPage = "https://github.com/XcodesOrg/XcodesApp/releases";
-+    homepage = "https://github.com/XcodesOrg/XcodesApp";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [ paige ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 576222`
+Commit: [`cf07ced85ed4623959179a56c6d0ab68f2a38f8d`](https://github.com/NixOS/nixpkgs/commit/cf07ced85ed4623959179a56c6d0ab68f2a38f8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf07ced85ed4623959179a56c6d0ab68f2a38f8d..pull/576222/head))
+Merge: [`23a3907d1c5804ae8249ae05420bd3060cf9035f`](https://github.com/NixOS/nixpkgs/commit/23a3907d1c5804ae8249ae05420bd3060cf9035f)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/39366341390/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- polarity
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- polarity
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- polarity
