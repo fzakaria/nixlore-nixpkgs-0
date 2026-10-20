@@ -1,65 +1,30 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] turbo-unwrapped: update updateScript
-Date: Tue, 20 Oct 2026 20:06:00 +0000
-Message-ID: <576529.patch.2cee6fc20b2a@nixpkgs.nixlore.dev>
-In-Reply-To: <576529@nixpkgs.nixlore.dev>
-References: <576529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] technitium-dns-server-library: fix src.tag
+Date: Tue, 20 Oct 2026 20:06:16 +0000
+Message-ID: <576527.c6300338962@nixpkgs.nixlore.dev>
+In-Reply-To: <576527@nixpkgs.nixlore.dev>
+References: <576527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576529/commits/2cee6fc20b2a17c517fe3e4f4db66b327a758844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576527#issuecomment-6300338962
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b9e896cce48f2b0ac0ec54549b3b3fd530cf94d3)
----
- pkgs/by-name/tu/turbo-unwrapped/package.nix |  8 ++------
- pkgs/by-name/tu/turbo-unwrapped/update.sh   | 12 ++++++++++++
- 2 files changed, 14 insertions(+), 6 deletions(-)
- create mode 100755 pkgs/by-name/tu/turbo-unwrapped/update.sh
+@AWildLeon wants to merge this PR.
 
-diff --git a/pkgs/by-name/tu/turbo-unwrapped/package.nix b/pkgs/by-name/tu/turbo-unwrapped/package.nix
-index 8c3b581be4d1..3403b1d0b8bd 100644
---- a/pkgs/by-name/tu/turbo-unwrapped/package.nix
-+++ b/pkgs/by-name/tu/turbo-unwrapped/package.nix
-@@ -6,7 +6,6 @@
-   fetchFromGitHub,
-   installShellFiles,
-   llvmPackages,
--  nix-update-script,
-   protobuf,
-   rustPlatform,
-   xcbuild,
-@@ -83,11 +82,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
- 
-   passthru = {
--    updateScript = nix-update-script {
--      extraArgs = [
--        "--use-github-releases"
--      ];
--    };
-+    inherit ghostty-src ghostty-deps;
-+    updateScript = ./update.sh;
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/tu/turbo-unwrapped/update.sh b/pkgs/by-name/tu/turbo-unwrapped/update.sh
-new file mode 100755
-index 000000000000..4b4d1a0aa741
---- /dev/null
-+++ b/pkgs/by-name/tu/turbo-unwrapped/update.sh
-@@ -0,0 +1,12 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p nix-update gnugrep gnused
-+
-+set -euo pipefail
-+
-+nix-update turbo-unwrapped
-+
-+src="$(nix-build --no-out-link -A turbo-unwrapped.src)"
-+rev=$(grep "const GHOSTTY_COMMIT" "$src/crates/libghostty-vt-sys/build.rs" | cut -d '"' -f2)
-+sed -i -E "s|\brev = \".*\";|rev = \"$rev\";|" "pkgs/by-name/tu/turbo-unwrapped/package.nix"
-+
-+nix-update turbo-unwrapped --no-src --custom-dep ghostty-src --custom-dep ghostty-deps
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: AWildLeon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: AWildLeon is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
