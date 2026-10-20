@@ -1,23 +1,21 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet: October 2026 SDK channel updates (8.0, 9.0, 10.0, 11.0)
-Date: Tue, 20 Oct 2026 17:00:42 +0000
-Message-ID: <574338.c6296451381@nixpkgs.nixlore.dev>
-In-Reply-To: <574338@nixpkgs.nixlore.dev>
-References: <574338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otb: 10.0-unstable-2025-12-11 -> 10.0.0-rc1
+Date: Tue, 20 Oct 2026 17:11:57 +0000
+Message-ID: <574517.rc4327925381@nixpkgs.nixlore.dev>
+In-Reply-To: <574517.rc4289149556@nixpkgs.nixlore.dev>
+References: <574517@nixpkgs.nixlore.dev> <574517.rc4289149556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574338#issuecomment-6296451381
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574517#discussion_r4327925381
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually do:
+> diff --git a/pkgs/by-name/ot/otb/package.nix b/pkgs/by-name/ot/otb/package.nix
+> @@ -245,14 +234,12 @@ stdenv.mkDerivation (finalAttrs: {
+>    postPatch = ''
+>      substituteInPlace Modules/Core/Wrappers/SWIG/src/python/CMakeLists.txt \
+>        --replace-fail ''\'''${ITK_INCLUDE_DIRS}' "${otb-itk}/include/ITK-${itkMajorMinorVersion}"
 
-```
-nix-shell --pure ./maintainers/scripts/update.nix --argstr path dotnetCorePackages --argstr commit true --argstr keep-going true --argstr skip-prompt true
-```
-
-Did you do something similar?  It's supposed to fail if `fetch-deps` fails, but maybe there's a bug.
-
-In any case the changes look good now.  I'll kick off a nixpkgs-review on my linux machine and the community darwin builder.
+Thanks I have updated it.
