@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/22] python3Packages.mypy-boto3-dynamodb: 1.43.106 -> 1.43.115
-Date: Tue, 20 Oct 2026 17:27:30 +0000
-Message-ID: <576482.patch.74c8270199ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/22] python3Packages.mypy-boto3-ecs: 1.43.106 -> 1.43.115
+Date: Tue, 20 Oct 2026 17:27:31 +0000
+Message-ID: <576482.patch.e18dda2026f3@nixpkgs.nixlore.dev>
 In-Reply-To: <576482@nixpkgs.nixlore.dev>
 References: <576482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576482/commits/74c8270199ecf1873bb284addfc6fa72cf74bfca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576482/commits/e18dda2026f360fc52aab7078df737875ea37f50
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 39ed01045afa..b481b90b324e 100644
+index b481b90b324e..85d0ed7e05ca 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -431,8 +431,8 @@ in
-       "sha256-LE8moRJrwRp3T4UGkj+vdRyq9Qw7t/UxcQm1Dw3/Dfs=";
+@@ -459,8 +459,8 @@ in
+       "sha256-02BUkAFhr9sT8ohkJJFPYNni0O9/UI/G0GUee/Kx5Dw=";
  
-   mypy-boto3-dynamodb =
--    buildMypyBoto3Package "dynamodb" "1.43.106"
--      "sha256-tRRy8nq1XIPZgyac/y5hje6SOFHEM7fJM9IaD4sOGL4=";
-+    buildMypyBoto3Package "dynamodb" "1.43.115"
-+      "sha256-98yiJ+1kKHD1wxy1U1ze+czLjlhX8WIvoqjDVx5qTBk=";
+   mypy-boto3-ecs =
+-    buildMypyBoto3Package "ecs" "1.43.106"
+-      "sha256-aucOYPqDQYEtLG2CuPB8JtRYKQ8loA6jjo0ihw2tisk=";
++    buildMypyBoto3Package "ecs" "1.43.115"
++      "sha256-Lm0uiRBRuvrHJCpOxjW/9j3d1+0DULYh0sFMkuxQgnc=";
  
-   mypy-boto3-dynamodbstreams =
-     buildMypyBoto3Package "dynamodbstreams" "1.43.114"
+   mypy-boto3-efs =
+     buildMypyBoto3Package "efs" "1.43.23"
