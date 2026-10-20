@@ -1,24 +1,19 @@
-From: "VZstless" <VZstless@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libperseus-sdr: init at 0.8.2
-Date: Tue, 20 Oct 2026 08:48:38 +0000
-Message-ID: <576256.rc4323140209@nixpkgs.nixlore.dev>
-In-Reply-To: <576256.rc4323127295@nixpkgs.nixlore.dev>
-References: <576256@nixpkgs.nixlore.dev> <576256.rc4323127295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptoscan: 1.4.0 -> 1.5.0
+Date: Tue, 20 Oct 2026 08:48:56 +0000
+Message-ID: <576173.r5582803886@nixpkgs.nixlore.dev>
+In-Reply-To: <576173@nixpkgs.nixlore.dev>
+References: <576173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576256#discussion_r4323140209
-X-GitHub-Login: VZstless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576173#pullrequestreview-5582803886
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdrpp/package.nix b/pkgs/by-name/sd/sdrpp/package.nix
-> @@ -28,8 +28,8 @@
->    limesdr_source ? true,
->    limesuite,
->    network_source ? true,
-> -  # needs libperseus-sdr, not yet available in nixpks
-> -  perseus_source ? false,
-> +  perseus_source ? true,
+Approved.
 
-:thinking:
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
