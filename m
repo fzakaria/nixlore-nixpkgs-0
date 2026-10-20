@@ -1,15 +1,16 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
-Date: Tue, 20 Oct 2026 09:51:52 +0000
-Message-ID: <573087.r5583446240@nixpkgs.nixlore.dev>
-In-Reply-To: <573087@nixpkgs.nixlore.dev>
-References: <573087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bobby: 50.0.2 -> 51.0.2
+Date: Tue, 20 Oct 2026 09:52:16 +0000
+Message-ID: <573337.c6288256691@nixpkgs.nixlore.dev>
+In-Reply-To: <573337@nixpkgs.nixlore.dev>
+References: <573337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#pullrequestreview-5583446240
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573337#issuecomment-6288256691
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@Hythera thanks for your assessment :)
+I'll take a look at it after mergng this :)
