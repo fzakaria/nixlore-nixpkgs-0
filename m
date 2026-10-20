@@ -1,23 +1,17 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: fix darwin build with Swift compilation
-Date: Tue, 20 Oct 2026 11:28:24 +0000
-Message-ID: <575618.rc4324425029@nixpkgs.nixlore.dev>
-In-Reply-To: <575618.rc4318881778@nixpkgs.nixlore.dev>
-References: <575618@nixpkgs.nixlore.dev> <575618.rc4318881778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust-paddle-ocr: remove, newbee-ocr: init at 0.2.3
+Date: Tue, 20 Oct 2026 11:34:20 +0000
+Message-ID: <575881.r5584429381@nixpkgs.nixlore.dev>
+In-Reply-To: <575881@nixpkgs.nixlore.dev>
+References: <575881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575618#discussion_r4324425029
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575881#pullrequestreview-5584429381
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-> @@ -107,12 +111,16 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    dontWrapQtApps = true;
->  
-> +  # Find the Swift SDK overlays needed by the translation provider.
-> +  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-L/usr/lib/swift";
+Approved.
 
-Should be unneeded after https://github.com/telegramdesktop/tdesktop/commit/e8a7ff26b34bc180c36a1a02b34a6c1d5878c3f5
+Reviewed-by: linsui <linsui@users.noreply.github.com>
