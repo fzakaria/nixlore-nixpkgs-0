@@ -1,15 +1,15 @@
-From: "blokyk" <blokyk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fluffychat: 2.9.4 -> 2.11.1
-Date: Tue, 20 Oct 2026 17:20:49 +0000
-Message-ID: <575985.c6296840496@nixpkgs.nixlore.dev>
-In-Reply-To: <575985@nixpkgs.nixlore.dev>
-References: <575985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.system76{,-io}: install modules through modules_install
+Date: Tue, 20 Oct 2026 17:25:42 +0000
+Message-ID: <575724.c6296936525@nixpkgs.nixlore.dev>
+In-Reply-To: <575724@nixpkgs.nixlore.dev>
+References: <575724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575985#issuecomment-6296840496
-X-GitHub-Login: blokyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575724#issuecomment-6296936525
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw, `flet-client-flutter` also [fails to build on aarch64-darwin](https://hydra.nixos.org/build/349906700) on latest unstable
+The failure only happens on unstable because of changes in the general kernel module infrastructure to support reproducible signing.
