@@ -1,48 +1,47 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu-primehack: 1.0.8 -> 1.0.9
+Subject: [PATCH 0/1] etlegacy-unwrapped: 2.86.1 -> 2.86.2, unbreak build
 Date: Tue, 20 Oct 2026 08:27:56 +0000
-Message-ID: <576258.c6286789093@nixpkgs.nixlore.dev>
-In-Reply-To: <576258@nixpkgs.nixlore.dev>
-References: <576258@nixpkgs.nixlore.dev>
+Message-ID: <576286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576258#issuecomment-6286789093
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576286
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fb991d5`](https://github.com/Defelo/nixpkgs-review-gha/commit/fb991d53fab7985e19fe8bc93cda590c347151ce))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 576258`
-Commit: [`4c1e2ecab37d7ca6f716fa0ef29b9c6ce581b7a7`](https://github.com/NixOS/nixpkgs/commit/4c1e2ecab37d7ca6f716fa0ef29b9c6ce581b7a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c1e2ecab37d7ca6f716fa0ef29b9c6ce581b7a7..pull/576258/head))
-Merge: [`42de15411b92be7d530783f53f9062e089becaf0`](https://github.com/NixOS/nixpkgs/commit/42de15411b92be7d530783f53f9062e089becaf0)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/39389983883/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dolphin-emu-primehack
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dolphin-emu-primehack
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- dolphin-emu-primehack
+GitHub: https://github.com/NixOS/nixpkgs/pull/576286
+base-commit: c4df458a90db303fc41d47a2feb243327c0e4b25
