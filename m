@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/25] ibus-engines.table-others: migrate to finalAttrs
-Date: Tue, 20 Oct 2026 11:52:31 +0000
-Message-ID: <576368.patch.2232c0a81eb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/25] disnix: migrate to finalAttrs
+Date: Tue, 20 Oct 2026 11:52:32 +0000
+Message-ID: <576368.patch.dbbf507bb37d@nixpkgs.nixlore.dev>
 In-Reply-To: <576368@nixpkgs.nixlore.dev>
 References: <576368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576368/commits/2232c0a81eb3949b10208301d890590266f9284d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576368/commits/dbbf507bb37d3bab5767ab31a91434304cd814a4
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: claude-opus-4-8
 ---
- .../inputmethods/ibus-engines/ibus-table-others/default.nix | 6 +++---
+ pkgs/tools/package-management/disnix/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-table-others/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-table-others/default.nix
-index b74249cabd42..7bc82c9074a7 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-table-others/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-table-others/default.nix
-@@ -8,12 +8,12 @@
-   python3,
+diff --git a/pkgs/tools/package-management/disnix/default.nix b/pkgs/tools/package-management/disnix/default.nix
+index c5a268c7f1fa..492b5d9c1f94 100644
+--- a/pkgs/tools/package-management/disnix/default.nix
++++ b/pkgs/tools/package-management/disnix/default.nix
+@@ -13,12 +13,12 @@
+   libiconv,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "ibus-table-others";
-   version = "1.3.22";
+   pname = "disnix";
+   version = "0.10.2";
  
    src = fetchurl {
--    url = "https://github.com/moebiuscurve/ibus-table-others/releases/download/${version}/${pname}-${version}.tar.gz";
-+    url = "https://github.com/moebiuscurve/ibus-table-others/releases/download/${finalAttrs.version}/ibus-table-others-${finalAttrs.version}.tar.gz";
-     hash = "sha256-DnBNOj0fqCkoJThJvEej0qxHAsVgLHm6r4qcOLCrMqM=";
+-    url = "https://github.com/svanderburg/disnix/releases/download/${pname}-${version}/${pname}-${version}.tar.gz";
++    url = "https://github.com/svanderburg/disnix/releases/download/disnix-${finalAttrs.version}/disnix-${finalAttrs.version}.tar.gz";
+     sha256 = "0mc0wy8fca60w0d56cljq2cw1xigbp2dklb43fxa5xph94j3i49a";
    };
  
-@@ -41,4 +41,4 @@ stdenv.mkDerivation rec {
-       McSinyx
+@@ -51,4 +51,4 @@ stdenv.mkDerivation rec {
      ];
+     platforms = lib.platforms.unix;
    };
 -}
 +})
