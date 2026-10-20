@@ -1,17 +1,16 @@
-From: "rhousand" <rhousand@users.noreply.github.com>
+From: "ern775" <ern775@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-snowflake-exporter: latest-unstable-2026-10-07 -> 0-unstable-2026-10-07, add version-regex
-Date: Tue, 20 Oct 2026 05:30:49 +0000
-Message-ID: <576210.r5581113096@nixpkgs.nixlore.dev>
-In-Reply-To: <576210@nixpkgs.nixlore.dev>
-References: <576210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iloader: 2.3.8 -> 2.3.10
+Date: Tue, 20 Oct 2026 05:32:32 +0000
+Message-ID: <576130.c6284157617@nixpkgs.nixlore.dev>
+In-Reply-To: <576130@nixpkgs.nixlore.dev>
+References: <576130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576210#pullrequestreview-5581113096
-X-GitHub-Login: rhousand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576130#issuecomment-6284157617
+X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rhousand <rhousand@users.noreply.github.com>
+Good to see someone who actually uses iloader being added to the maintainers.
+If you're willing to keep up with the updates from now on as well, I have no objections.
