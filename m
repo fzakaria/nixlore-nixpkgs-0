@@ -1,58 +1,26 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tmux-sessionizer: use generateShellCompletions
-Date: Tue, 20 Oct 2026 17:51:34 +0000
-Message-ID: <576489.patch.1f2cd8d1dfae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] generateShellCompletions: init hook
+Date: Tue, 20 Oct 2026 17:52:22 +0000
+Message-ID: <576489.r5589281648@nixpkgs.nixlore.dev>
 In-Reply-To: <576489@nixpkgs.nixlore.dev>
 References: <576489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576489/commits/1f2cd8d1dfaea684beac386686df6de58eeb30a2
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576489#pullrequestreview-5589281648
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/tm/tmux-sessionizer/package.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/tm/tmux-sessionizer/package.nix b/pkgs/by-name/tm/tmux-sessionizer/package.nix
-index fbf09f182422..f54a531feee2 100644
---- a/pkgs/by-name/tm/tmux-sessionizer/package.nix
-+++ b/pkgs/by-name/tm/tmux-sessionizer/package.nix
-@@ -1,10 +1,9 @@
- {
-   fetchFromGitHub,
--  installShellFiles,
-+  generateShellCompletions,
-   lib,
-   pkg-config,
-   rustPlatform,
--  stdenv,
-   versionCheckHook,
-   git,
- }:
-@@ -29,20 +28,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     pkg-config
--    installShellFiles
-+    generateShellCompletions
-   ];
-+  generateShellCompletionsEnv = [ "COMPLETE={shell}" ];
- 
-   nativeCheckInputs = [
-     git
-   ];
- 
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd tms \
--      --bash <(COMPLETE=bash $out/bin/tms) \
--      --fish <(COMPLETE=fish $out/bin/tms) \
--      --zsh <(COMPLETE=zsh $out/bin/tms)
--  '';
--
-   meta = {
-     description = "Fastest way to manage projects as tmux sessions";
-     homepage = "https://github.com/jrmoulton/tmux-sessionizer";
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
