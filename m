@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcdps-log-manager: 1.17 -> 1.17.1
-Date: Tue, 20 Oct 2026 13:34:59 +0000
-Message-ID: <574560.c6292119013@nixpkgs.nixlore.dev>
-In-Reply-To: <574560@nixpkgs.nixlore.dev>
-References: <574560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-alloydb-auth-proxy: 1.17.0 -> 1.17.1
+Date: Tue, 20 Oct 2026 13:35:01 +0000
+Message-ID: <574948.c6292119699@nixpkgs.nixlore.dev>
+In-Reply-To: <574948@nixpkgs.nixlore.dev>
+References: <574948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574560#issuecomment-6292119013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574948#issuecomment-6292119699
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Blu3SoulsIT wants to merge this PR.
+@ShawnToubeau wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Blu3SoulsIT is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Blu3SoulsIT is a maintainer of all touched packages on the master branch.
+- :white_check_mark: ShawnToubeau is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ShawnToubeau is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
