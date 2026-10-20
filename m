@@ -1,62 +1,50 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libdvdnav: 6.1.1 -> 7.0.0
-Date: Tue, 20 Oct 2026 00:52:48 +0000
-Message-ID: <576174.patch.a9961aa889e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] libdvdnav: add updateScript
+Date: Tue, 20 Oct 2026 00:52:49 +0000
+Message-ID: <576174.patch.a22f53ab2590@nixpkgs.nixlore.dev>
 In-Reply-To: <576174@nixpkgs.nixlore.dev>
 References: <576174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576174/commits/a9961aa889e867480ac8008ef7cf4d7cd03cac89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576174/commits/a22f53ab25902f325c5a4feb5cbc9b95a5c4e875
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libdvdnav/package.nix | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ pkgs/by-name/li/libdvdnav/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/li/libdvdnav/package.nix b/pkgs/by-name/li/libdvdnav/package.nix
-index ca7a7bbf0dfe..272e133f6d03 100644
+index 272e133f6d03..b407d8b61131 100644
 --- a/pkgs/by-name/li/libdvdnav/package.nix
 +++ b/pkgs/by-name/li/libdvdnav/package.nix
-@@ -1,21 +1,33 @@
- {
+@@ -2,6 +2,7 @@
    lib,
    stdenv,
--  fetchurl,
-+  fetchFromGitLab,
-+
+   fetchFromGitLab,
++  gitUpdater,
+ 
    pkg-config,
-+  meson,
-+  ninja,
-   libdvdread,
- }:
+   meson,
+@@ -30,6 +31,12 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdvdnav";
--  version = "6.1.1";
-+  version = "7.0.0";
-+
- 
--  src = fetchurl {
--    url = "https://get.videolan.org/libdvdnav/${finalAttrs.version}/libdvdnav-${finalAttrs.version}.tar.bz2";
--    sha256 = "sha256-wZGnR1lH0yP/doDPksD7G+gjdwGIXzdlbGTQTpjRjUg=";
-+  src = fetchFromGitLab {
-+    domain = "code.videolan.org";
-+    owner = "videolan";
-+    repo = "libdvdnav";
-+    tag = finalAttrs.version;
-+    hash = "sha256-WuHgMsCEdIRJxvueixFQLMV4Q0gwh7p/KNKzHZZpLDM=";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    meson
-+    ninja
-+  ];
-+
    buildInputs = [ libdvdread ];
  
++  passthru = {
++    inherit libdvdread;
++
++    updateScript = gitUpdater { };
++  };
++
    meta = {
+     homepage = "http://dvdnav.mplayerhq.hu/";
+     description = "Library that implements DVD navigation features such as DVD menus";
+@@ -37,6 +44,4 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ lib.maintainers.wmertens ];
+     platforms = lib.platforms.unix;
+   };
+-
+-  passthru = { inherit libdvdread; };
+ })
