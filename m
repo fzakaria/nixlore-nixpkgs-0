@@ -1,39 +1,36 @@
-From: "blinry" <blinry@users.noreply.github.com>
+From: "blinry" <mail@blinry.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tic-80: disown
-Date: Tue, 20 Oct 2026 13:13:39 +0000
-Message-ID: <576393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tic-80: disown
+Date: Tue, 20 Oct 2026 13:13:40 +0000
+Message-ID: <576393.patch.44bdc23c43a8@nixpkgs.nixlore.dev>
+In-Reply-To: <576393@nixpkgs.nixlore.dev>
+References: <576393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576393/commits/44bdc23c43a85326f4028323bab47229b0e71b63
 X-GitHub-Login: blinry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It breaks my heart to let this project go, but TIC-80 is being maintained using LLMs since last month. I disagree with that way of leading a community.
+It breaks my heart to let this project go, but TIC-80 is being
+maintained using LLMs since last month. I disagree with that way of
+leading a community.
 
-It has had two new releases since then. I will not spend my free time packaging slop.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
+It has had two new releases since then. I will not spend my free time
+packaging slop.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576393
-base-commit: d9c41166e3a55507b5732e9b69a894b3548639ab
+ pkgs/by-name/ti/tic-80/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ti/tic-80/package.nix b/pkgs/by-name/ti/tic-80/package.nix
+index 0a90d7f497f5..c4dc99de6938 100644
+--- a/pkgs/by-name/ti/tic-80/package.nix
++++ b/pkgs/by-name/ti/tic-80/package.nix
+@@ -118,6 +118,6 @@ stdenv.mkDerivation {
+     license = lib.licenses.mit;
+     platforms = with lib.platforms; linux ++ darwin;
+     mainProgram = "tic80";
+-    maintainers = with lib.maintainers; [ blinry ];
++    maintainers = [ ];
+   };
+ }
