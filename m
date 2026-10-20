@@ -1,13 +1,13 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/river: init, kwm: init at 0.3.0, kwim: init at 0.2.0
-Date: Tue, 20 Oct 2026 05:07:26 +0000
-Message-ID: <550395.rc4321649955@nixpkgs.nixlore.dev>
-In-Reply-To: <550395.patch.08fb2de605ed@nixpkgs.nixlore.dev>
-References: <550395@nixpkgs.nixlore.dev> <550395.patch.08fb2de605ed@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 06:18:52 +0000
+Message-ID: <550395.rc4322031502@nixpkgs.nixlore.dev>
+In-Reply-To: <550395.rc4321649955@nixpkgs.nixlore.dev>
+References: <550395@nixpkgs.nixlore.dev> <550395.rc4321649955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550395#discussion_r4321649955
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550395#discussion_r4322031502
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    kwalletcli = throw "'kwalletcli' has been removed, as Plasma 5 has reached end of life. A Qt6 version is available at 'kdePackages.kwallet' with the application 'kwallet-query'."; # Added 2026-05-14
 > -  kwm = throw "'kwm' has been removed since upstream is a 404"; # Added 2025-12-21
 
-Nice catch, I would’ve never thought to remove this. How did you find it?
+I tried to rebuild my system with this patch and that error was thrown...
