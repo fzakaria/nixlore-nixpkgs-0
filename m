@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.scipp: pin pybind11 dependency
-Date: Tue, 20 Oct 2026 20:30:12 +0000
-Message-ID: <576369.merged.1792528212@nixpkgs.nixlore.dev>
-In-Reply-To: <576369@nixpkgs.nixlore.dev>
-References: <576369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: restore pure Go builds on other platforms
+Date: Tue, 20 Oct 2026 20:33:02 +0000
+Message-ID: <576472.c6300855178@nixpkgs.nixlore.dev>
+In-Reply-To: <576472@nixpkgs.nixlore.dev>
+References: <576472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576369
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576472#issuecomment-6300855178
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a3f3e5b437c6de4f24eb8e386c0293a9458b465.
+I’ve updated to match upstream’s production release configuration in `deployment/docker/Makefile`: CGO is enabled on x86_64-linux and aarch64-linux, and disabled on other platforms.
+
+https://github.com/VictoriaMetrics/VictoriaMetrics/blob/29c43cd2fee05409499a4d1b38e950e1b7f13bd4/deployment/docker/Makefile#L168-L174
