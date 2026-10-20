@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-ecobee-api: 0.4.2 -> 0.4.4
+Subject: Re: [PATCH 0/1] rustls-ffi: 0.15.5 -> 0.15.6
 Date: Tue, 20 Oct 2026 15:28:33 +0000
-Message-ID: <576273.merged.1792510113@nixpkgs.nixlore.dev>
-In-Reply-To: <576273@nixpkgs.nixlore.dev>
-References: <576273@nixpkgs.nixlore.dev>
+Message-ID: <576434.merged.1792510113@nixpkgs.nixlore.dev>
+In-Reply-To: <576434@nixpkgs.nixlore.dev>
+References: <576434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576273
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576434
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56f4fb8cf8d8337b25de239428cf85cc52c47aff.
+Merged into master as 603ba93e4a1c572fed03d7f05af54633bb0a1257.
