@@ -1,149 +1,54 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maturin: use the platform trust store for uploads
-Date: Tue, 20 Oct 2026 22:21:29 +0000
-Message-ID: <576571.patch.a91aa1a8b7c3@nixpkgs.nixlore.dev>
-In-Reply-To: <576571@nixpkgs.nixlore.dev>
-References: <576571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wordpress_*: use cacert bundle instead of vendored bundle
+Date: Tue, 20 Oct 2026 22:22:06 +0000
+Message-ID: <576572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576571/commits/a91aa1a8b7c38af9bae5e5467be82c283dcb37d9
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576572
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maturin uses ureq with the rustls provider. The default ureq root store
-is the compiled-in webpki-roots list. That list still contains
-emSign ECC Root CA - G3, so a cacert update does not apply to it.
+Related to: https://github.com/NixOS/nixpkgs/issues/576541
 
-Make `maturin upload` / `maturin publish` (and the OIDC trusted
-publishing requests) use RootCerts::PlatformVerifier when no
-MATURIN_CA_BUNDLE / REQUESTS_CA_BUNDLE / CURL_CA_BUNDLE is set. On Linux
-this reads SSL_CERT_FILE, SSL_CERT_DIR or the system bundle. cargo-xwin
-already uses the platform verifier for its downloads.
+Opted to use `ca-no-trust-rules-bundle.crt` as there are generally no trust rules in WordPress (and god knows what assumption WordPress makes about the format):
+```
+$ grep -c '^-----BEGIN TRUSTED CERTIFICATE-----'  result/share/wordpress/wp-includes/certificates/ca-bundle.crt
+0
+```
+## Things done
 
-See #576544.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Assisted-by: Claude Code (claude-opus-5)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ma/maturin/package.nix           |  4 +
- .../ma/maturin/use-platform-verifier.patch    | 95 +++++++++++++++++++
- 2 files changed, 99 insertions(+)
- create mode 100644 pkgs/by-name/ma/maturin/use-platform-verifier.patch
-
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index 81c6fa1856bd..abb8c6286017 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -25,6 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-WRVXmhwhbOf2Isjvyqw3d4scA5Vs8Vkyy1m7WC3xb0s=";
- 
-+  patches = [
-+    ./use-platform-verifier.patch
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-   ];
-diff --git a/pkgs/by-name/ma/maturin/use-platform-verifier.patch b/pkgs/by-name/ma/maturin/use-platform-verifier.patch
-new file mode 100644
-index 000000000000..f51779cce996
---- /dev/null
-+++ b/pkgs/by-name/ma/maturin/use-platform-verifier.patch
-@@ -0,0 +1,95 @@
-+diff --git i/Cargo.toml w/Cargo.toml
-+index b144881..1fb28d7 100644
-+--- i/Cargo.toml
-++++ w/Cargo.toml
-+@@ -196,6 +196,7 @@ password-storage = ["upload", "keyring"]
-+ rustls = [
-+     "dep:rustls",
-+     "ureq?/rustls",
-++    "ureq?/platform-verifier",
-+     "cargo-xwin?/rustls-tls",
-+     "dep:rustls-pki-types",
-+ ]
-+diff --git i/src/upload.rs w/src/upload.rs
-+index a432d75..fc52870 100644
-+--- i/src/upload.rs
-++++ w/src/upload.rs
-+@@ -294,12 +294,29 @@ fn resolve_pypi_token_via_oidc(registry_url: &str) -> Result<Option<String>> {
-+         // letting the graceful `Ok(None)` fallback below actually run for
-+         // registries that don't support OIDC (GitLab, Artifactory, pypiserver,
-+         // custom indexes).
-+-        let agent: ureq::Agent = ureq::Agent::config_builder()
-++        #[allow(unused_mut)]
-++        let mut config = ureq::Agent::config_builder()
-+             .proxy(ureq::Proxy::try_from_env())
-+             .http_status_as_error(false)
-+-            .timeout_global(Some(Duration::from_secs(30)))
-+-            .build()
-+-            .into();
-++            .timeout_global(Some(Duration::from_secs(30)));
-++        #[cfg(feature = "rustls")]
-++        {
-++            config = config.tls_config(
-++                ureq::tls::TlsConfig::builder()
-++                    .root_certs(ureq::tls::RootCerts::PlatformVerifier)
-++                    .build(),
-++            );
-++        }
-++        #[cfg(all(feature = "native-tls", not(feature = "rustls")))]
-++        {
-++            config = config.tls_config(
-++                ureq::tls::TlsConfig::builder()
-++                    .provider(ureq::tls::TlsProvider::NativeTls)
-++                    .root_certs(ureq::tls::RootCerts::PlatformVerifier)
-++                    .build(),
-++            );
-++        }
-++        let agent: ureq::Agent = config.build().into();
-+ 
-+         let mut audience_res = agent.get(audience_url.as_str()).call()?;
-+         if audience_res.status() == 404 {
-+@@ -422,8 +439,9 @@ fn load_ca_certs(
-+ 
-+ #[cfg(all(feature = "native-tls", not(feature = "rustls")))]
-+ fn http_agent() -> Result<ureq::Agent, UploadError> {
-+-    let mut tls_config =
-+-        ureq::tls::TlsConfig::builder().provider(ureq::tls::TlsProvider::NativeTls);
-++    let mut tls_config = ureq::tls::TlsConfig::builder()
-++        .provider(ureq::tls::TlsProvider::NativeTls)
-++        .root_certs(ureq::tls::RootCerts::PlatformVerifier);
-+ 
-+     if let Some(ca_bundle) = tls_ca_bundle() {
-+         let certs = load_ca_certs(ca_bundle)?;
-+@@ -440,19 +458,20 @@ fn http_agent() -> Result<ureq::Agent, UploadError> {
-+ 
-+ #[cfg(feature = "rustls")]
-+ fn http_agent() -> Result<ureq::Agent, UploadError> {
-+-    let mut builder = ureq::Agent::config_builder()
-++    let root_certs = match tls_ca_bundle() {
-++        Some(ca_bundle) => ureq::tls::RootCerts::new_with_certs(&load_ca_certs(ca_bundle)?),
-++        None => ureq::tls::RootCerts::PlatformVerifier,
-++    };
-++    let tls_config = ureq::tls::TlsConfig::builder()
-++        .root_certs(root_certs)
-++        .build();
-++
-++    Ok(ureq::Agent::config_builder()
-+         .proxy(ureq::Proxy::try_from_env())
-+-        .http_status_as_error(false);
-+-
-+-    if let Some(ca_bundle) = tls_ca_bundle() {
-+-        let certs = load_ca_certs(ca_bundle)?;
-+-        let tls_config = ureq::tls::TlsConfig::builder()
-+-            .root_certs(ureq::tls::RootCerts::new_with_certs(&certs))
-+-            .build();
-+-        builder = builder.tls_config(tls_config);
-+-    }
-+-
-+-    Ok(builder.build().into())
-++        .http_status_as_error(false)
-++        .tls_config(tls_config)
-++        .build()
-++        .into())
-+ }
-+ 
-+ #[cfg(not(any(feature = "native-tls", feature = "rustls")))]
+GitHub: https://github.com/NixOS/nixpkgs/pull/576572
+base-commit: 808311374c3ab66fdf82ffff5e8bfc9e5d327786
