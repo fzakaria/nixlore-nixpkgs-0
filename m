@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tic-80: disown
-Date: Tue, 20 Oct 2026 13:49:26 +0000
-Message-ID: <576393.merged.1792504166@nixpkgs.nixlore.dev>
-In-Reply-To: <576393@nixpkgs.nixlore.dev>
-References: <576393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nordvpn: add meshnet support
+Date: Tue, 20 Oct 2026 13:50:22 +0000
+Message-ID: <576413.r5585980173@nixpkgs.nixlore.dev>
+In-Reply-To: <576413@nixpkgs.nixlore.dev>
+References: <576413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576393
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576413#pullrequestreview-5585980173
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e6151eb92e424bd54633d65cfc8b407050c7455.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
