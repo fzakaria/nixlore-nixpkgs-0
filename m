@@ -1,41 +1,41 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libxi: 1.8.3 -> 1.8.4
-Date: Tue, 20 Oct 2026 17:24:13 +0000
-Message-ID: <576481.patch.f31e37a4a96e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] libxpm: 3.5.19 -> 3.5.20
+Date: Tue, 20 Oct 2026 17:24:14 +0000
+Message-ID: <576481.patch.5f1fa410f05b@nixpkgs.nixlore.dev>
 In-Reply-To: <576481@nixpkgs.nixlore.dev>
 References: <576481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576481/commits/f31e37a4a96ef9db1af57979ed279c9f1403d6cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576481/commits/5f1fa410f05bc749e4eb18889275892acb447ed6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e5a6d98bf0d97b39bf6cbef466b2762f69c8ef36)
+(cherry picked from commit 5d2c65599e7dfce43ec7a5763bddc49d5a75d57a)
 ---
- pkgs/by-name/li/libxi/package.nix | 4 ++--
+ pkgs/by-name/li/libxpm/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libxi/package.nix b/pkgs/by-name/li/libxi/package.nix
-index 0475ba395175..cbde12862a42 100644
---- a/pkgs/by-name/li/libxi/package.nix
-+++ b/pkgs/by-name/li/libxi/package.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/li/libxpm/package.nix b/pkgs/by-name/li/libxpm/package.nix
+index 09336f30f930..53449eb7aeea 100644
+--- a/pkgs/by-name/li/libxpm/package.nix
++++ b/pkgs/by-name/li/libxpm/package.nix
+@@ -15,7 +15,7 @@
  }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libxi";
--  version = "1.8.3";
-+  version = "1.8.4";
+   pname = "libxpm";
+-  version = "3.5.19";
++  version = "3.5.20";
  
    outputs = [
-     "out"
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "bin"
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://xorg/individual/lib/libXi-${finalAttrs.version}.tar.xz";
--    hash = "sha256-etYAVvAa9PeGz+k7OncHRHcRYm/I2iY3vscakECbq+U=";
-+    hash = "sha256-3dYFe4mpGQO8L4hNVchGdECQaUXkgsNlRyYN/yhmGvw=";
+     url = "mirror://xorg/individual/lib/libXpm-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-rTV21okiGjncco8ODcAsp7tqDXJMmnf9G/oemvg76QA=";
++    hash = "sha256-wGTq0D5N3niv3rEh/gtkTSXFUERM+QP73FN/Gnjz73Q=";
    };
  
    strictDeps = true;
