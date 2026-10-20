@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "blinry" <blinry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xsdata: 26.2 -> 26.10
-Date: Tue, 20 Oct 2026 13:13:34 +0000
-Message-ID: <576392.patch.ca732765f710@nixpkgs.nixlore.dev>
-In-Reply-To: <576392@nixpkgs.nixlore.dev>
-References: <576392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tic-80: disown
+Date: Tue, 20 Oct 2026 13:13:39 +0000
+Message-ID: <576393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576392/commits/ca732765f71083417772241899e95f6122875c4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576393
+X-GitHub-Login: blinry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xsdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It breaks my heart to let this project go, but TIC-80 is being maintained using LLMs since last month. I disagree with that way of leading a community.
 
-diff --git a/pkgs/development/python-modules/xsdata/default.nix b/pkgs/development/python-modules/xsdata/default.nix
-index f36f84862809..98bd1dcf00d8 100644
---- a/pkgs/development/python-modules/xsdata/default.nix
-+++ b/pkgs/development/python-modules/xsdata/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "xsdata";
--  version = "26.2";
-+  version = "26.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tefra";
-     repo = "xsdata";
-     tag = "v${version}";
--    hash = "sha256-h5VGXGXQSG4o8H+Q+Z0SN9rw4mFI8EORNtB+4VAKg/k=";
-+    hash = "sha256-FsmE7Jru4iCQjEREFK9N7+0Q6UkiEg9EwN2whbBsIAA=";
-   };
- 
-   patches = [
+It has had two new releases since then. I will not spend my free time packaging slop.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576393
+base-commit: d9c41166e3a55507b5732e9b69a894b3548639ab
