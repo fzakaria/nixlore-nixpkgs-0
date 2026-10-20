@@ -1,27 +1,26 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
-Date: Wed, 07 Oct 2026 15:54:02 +0000
-Message-ID: <432526.rc4209007821@nixpkgs.nixlore.dev>
-In-Reply-To: <432526.rc4178717133@nixpkgs.nixlore.dev>
-References: <432526@nixpkgs.nixlore.dev> <432526.rc4178717133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: XDG Base Directory Specification environment variables
+Date: Tue, 20 Oct 2026 23:15:38 +0000
+Message-ID: <432111.r5592987244@nixpkgs.nixlore.dev>
+In-Reply-To: <432111@nixpkgs.nixlore.dev>
+References: <432111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#discussion_r4209007821
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432111#pullrequestreview-5592987244
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdformat/package.nix b/pkgs/by-name/sd/sdformat/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +
-> +  strictDeps = true;
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script {
-> +      attrPath = "sdformat";
-> +    };
-> +    tests.version = testers.testVersion;
+Thanks for contributing to the documentation.
 
-Ping
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
