@@ -1,51 +1,57 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "Nivayu" <nivalux@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.xpad-noone: install module through modules_install
-Date: Tue, 20 Oct 2026 16:24:11 +0000
-Message-ID: <576469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.xpad-noone: install module through modules_install
+Date: Tue, 20 Oct 2026 16:24:12 +0000
+Message-ID: <576469.patch.976695f7051a@nixpkgs.nixlore.dev>
+In-Reply-To: <576469@nixpkgs.nixlore.dev>
+References: <576469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576469/commits/976695f7051a2f6bf85c8b934927999020492d52
 X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build to go through modules_install, to create the .ko.cer file.
-
-related to: https://github.com/NixOS/nixpkgs/issues/575192
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576469
-base-commit: b34f0fe374940ad07fd7f07a8bc73167501c2095
+ pkgs/os-specific/linux/xpad-noone/default.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/xpad-noone/default.nix b/pkgs/os-specific/linux/xpad-noone/default.nix
+index 709ba8b0e4e6..c5cd3f035417 100644
+--- a/pkgs/os-specific/linux/xpad-noone/default.nix
++++ b/pkgs/os-specific/linux/xpad-noone/default.nix
+@@ -22,7 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+-  makeFlags = kernelModuleMakeFlags;
++  makeFlags = kernelModuleMakeFlags ++ [
++    "KERNEL_SRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++    "INSTALL_MOD_DIR=kernel/drivers/xpad-noone"
++  ];
+ 
+   patches = [
+     # https://github.com/medusalix/xpad-noone/pull/9
+@@ -37,13 +41,16 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace Makefile --replace-fail "/lib/modules/\$(shell uname -r)/build" "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+   '';
+ 
+-  installPhase = ''
+-    runHook preInstall
++  installTargets = [ "modules_install" ];
+ 
+-    install *.ko -Dm444 -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/xpad-noone
++  installFlags = [
++    "-C"
++    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "M=$(PWD)"
++  ];
+ 
+-    runHook postInstall
+-  '';
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   meta = {
+     homepage = "https://github.com/medusalix/xpad-noone";
