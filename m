@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wxpython_4_3: init at 4.3.2, kicad: use wxwidgets_3_3
-Date: Tue, 20 Oct 2026 19:21:58 +0000
-Message-ID: <573953.merged.1792524118@nixpkgs.nixlore.dev>
-In-Reply-To: <573953@nixpkgs.nixlore.dev>
-References: <573953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composefs: fix check with restricted listxattr
+Date: Tue, 20 Oct 2026 19:26:09 +0000
+Message-ID: <573977.c6299406414@nixpkgs.nixlore.dev>
+In-Reply-To: <573977@nixpkgs.nixlore.dev>
+References: <573977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573953
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573977#issuecomment-6299406414
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6057bfb11aec6c471e5c8e54fcb898efe16606b.
+Oh, the fuse tests also have `mkcomposefs`. That explains the failure...
