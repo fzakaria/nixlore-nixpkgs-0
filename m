@@ -1,19 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "lanovets" <lanovets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgit2: enable strictDeps, __structuredAttrs
-Date: Tue, 20 Oct 2026 09:20:23 +0000
-Message-ID: <575696.r5583142633@nixpkgs.nixlore.dev>
-In-Reply-To: <575696@nixpkgs.nixlore.dev>
-References: <575696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust-paddle-ocr: remove, newbee-ocr: init at 0.2.3
+Date: Tue, 20 Oct 2026 09:37:17 +0000
+Message-ID: <575881.c6288004702@nixpkgs.nixlore.dev>
+In-Reply-To: <575881@nixpkgs.nixlore.dev>
+References: <575881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575696#pullrequestreview-5583142633
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575881#issuecomment-6288004702
+X-GitHub-Login: lanovets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-No change in CA hashes of the outputs.
-
-Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
+Removed platforms = lib.platforms.linux as it is works on all major platforms according to `nbocr` readme page
