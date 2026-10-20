@@ -1,48 +1,21 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "linusemr618" <linusemr618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.9.0
-Date: Tue, 20 Oct 2026 12:09:24 +0000
-Message-ID: <557198.c6290506351@nixpkgs.nixlore.dev>
-In-Reply-To: <557198@nixpkgs.nixlore.dev>
-References: <557198@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 12:17:47 +0000
+Message-ID: <557198.rc4324819827@nixpkgs.nixlore.dev>
+In-Reply-To: <557198.rc4321208867@nixpkgs.nixlore.dev>
+References: <557198@nixpkgs.nixlore.dev> <557198.rc4321208867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557198#issuecomment-6290506351
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557198#discussion_r4324819827
+X-GitHub-Login: linusemr618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pr/proton-drive-cli/update.sh b/pkgs/by-name/pr/proton-drive-cli/update.sh
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+Thanks for testing! I think this comes from setting both `src.hash` and `nodeModules.outputHash` to the same fake hash. nix-update evaluates each old hash and replaces that string everywhere in the file, so the `src` step also overwrites `nodeModules.outputHash` with the `src` hash. On a second run the `nodeModules` step then replaces both, which also leaves `src.hash` wrong.
 
-Command: `nixpkgs-review pr 557198`
-Commit: [`2f287e2d3a1b48b595df18170608bb19bc74ef56`](https://github.com/NixOS/nixpkgs/commit/2f287e2d3a1b48b595df18170608bb19bc74ef56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f287e2d3a1b48b595df18170608bb19bc74ef56..pull/557198/head))
-Merge: [`16508e5704be4c3b133461168e87424734b9e4be`](https://github.com/NixOS/nixpkgs/commit/16508e5704be4c3b133461168e87424734b9e4be)
+In a real update the two old hashes are different, so this doesn't happen. I tested by downgrading to 0.8.0 with its real hashes and running `update.sh`: it produced the current 0.9.0 expression in a single run. Setting only `nodeModules.outputHash` to a fake hash also works in one run.
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/39418861993/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- proton-drive-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- proton-drive-cli
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- proton-drive-cli
+So I would still prefer relying on the `nix-update` script to make `update.sh` much simpler as pointed out by @PhiliPdB.
