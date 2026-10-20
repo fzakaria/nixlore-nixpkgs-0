@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cucumber-tag-expressions: 10.0.0 -> 11.0.0
-Date: Sat, 17 Oct 2026 00:55:09 +0000
-Message-ID: <545157.merged.1792198509@nixpkgs.nixlore.dev>
-In-Reply-To: <545157@nixpkgs.nixlore.dev>
-References: <545157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librejs-cmd: init at 0-unstable-2026-07-27
+Date: Tue, 20 Oct 2026 17:37:05 +0000
+Message-ID: <545356.c6297161501@nixpkgs.nixlore.dev>
+In-Reply-To: <545356@nixpkgs.nixlore.dev>
+References: <545356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545157
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545356#issuecomment-6297161501
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14733b694db92533e97dc573d34027bfb1eeb6e3.
+I'm not sure this package has enough engagement...
+https://www.npmjs.com/package/librejs-cmd
