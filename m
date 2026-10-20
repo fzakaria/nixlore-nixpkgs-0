@@ -1,44 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cagebreak: 3.1.0 -> 3.2.0
-Date: Tue, 20 Oct 2026 04:25:48 +0000
-Message-ID: <576191.c6283360335@nixpkgs.nixlore.dev>
-In-Reply-To: <576191@nixpkgs.nixlore.dev>
-References: <576191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 11.5.4 -> 11.5.5
+Date: Tue, 20 Oct 2026 04:27:08 +0000
+Message-ID: <576131.c6283375816@nixpkgs.nixlore.dev>
+In-Reply-To: <576131@nixpkgs.nixlore.dev>
+References: <576131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576191#issuecomment-6283360335
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576131#issuecomment-6283375816
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@kaynetik wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kaynetik is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 576191`
-Commit: [`f8c49a5111948e84d3e3e8a61c0fc3752f498926`](https://github.com/NixOS/nixpkgs/commit/f8c49a5111948e84d3e3e8a61c0fc3752f498926) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f8c49a5111948e84d3e3e8a61c0fc3752f498926..pull/576191/head))
-Merge: [`457bb355715fcb2478c5a97536945cf9853950b7`](https://github.com/NixOS/nixpkgs/commit/457bb355715fcb2478c5a97536945cf9853950b7)
-
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/39369081483/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- cagebreak
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- cagebreak
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
