@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] buildPythonPackage: move assertions to `meta.problems` to optimise and expand coverage
-Date: Tue, 20 Oct 2026 23:42:42 +0000
-Message-ID: <576379.rc4331508228@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 23:53:23 +0000
+Message-ID: <576379.rc4331571707@nixpkgs.nixlore.dev>
 In-Reply-To: <576379.rc4329137010@nixpkgs.nixlore.dev>
 References: <576379@nixpkgs.nixlore.dev> <576379.rc4329137010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576379#discussion_r4331508228
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576379#discussion_r4331571707
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +              ++ ''
 > +                enabledTest* as empty lists are ambiguous. Use null instead.
 
-Do you think that "Use `null` instead" sentence would give people the false impression that they have to specify it as `null` to opt out white-listing?
-
-People could simply omit it when calling `buildPythonPackage`, but they have to *override* with `null` to achieve the same goal.
+I get your point. We could be clearer with something like:
+```suggestion
+                Defining these attributes as empty lists is ambiguous. Omit them, or set them to `null` when overriding.
+```
