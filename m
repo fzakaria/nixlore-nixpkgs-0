@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/25] qt6Packages.futuresql: migrate to finalAttrs
-Date: Tue, 20 Oct 2026 11:52:18 +0000
-Message-ID: <576368.patch.2b394e39735d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/25] xmlada: migrate to finalAttrs
+Date: Tue, 20 Oct 2026 11:52:19 +0000
+Message-ID: <576368.patch.7e171b0e1475@nixpkgs.nixlore.dev>
 In-Reply-To: <576368@nixpkgs.nixlore.dev>
 References: <576368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576368/commits/2b394e39735ddd1611f150fce6c8d0a4bb75564f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576368/commits/7e171b0e1475ec94d707138454ae408fa06a426e
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: claude-opus-4-8
 ---
- pkgs/development/libraries/futuresql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ada-modules/xmlada/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/futuresql/default.nix b/pkgs/development/libraries/futuresql/default.nix
-index 05e3a86e519b..4f4044d1636b 100644
---- a/pkgs/development/libraries/futuresql/default.nix
-+++ b/pkgs/development/libraries/futuresql/default.nix
-@@ -5,12 +5,12 @@
-   kdePackages,
-   qtbase,
+diff --git a/pkgs/development/ada-modules/xmlada/default.nix b/pkgs/development/ada-modules/xmlada/default.nix
+index 24a08a603955..e57e7d35255d 100644
+--- a/pkgs/development/ada-modules/xmlada/default.nix
++++ b/pkgs/development/ada-modules/xmlada/default.nix
+@@ -8,15 +8,15 @@
+   gprbuild-boot,
  }:
+ 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "futuresql";
-   version = "0.1.1";
+   pname = "xmlada";
+   version = "25.0.0";
  
-   src = fetchurl {
--    url = "mirror://kde/stable/futuresql/futuresql-${version}.tar.xz";
-+    url = "mirror://kde/stable/futuresql/futuresql-${finalAttrs.version}.tar.xz";
-     hash = "sha256-5E7Y1alhizynuimD7ZxfdXLm4KWxmflIaINLccy+vUM=";
+   src = fetchFromGitHub {
+-    name = "xmlada-${version}-src";
++    name = "xmlada-${finalAttrs.version}-src";
+     owner = "AdaCore";
+     repo = "xmlada";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-UMJiXSHMS8+X5gyV1nmC29gF71BFnz7LNPQnwUMD3Yg=";
    };
  
-@@ -23,4 +23,4 @@ stdenv.mkDerivation rec {
- 
-   # a library, nothing to wrap
-   dontWrapQtApps = true;
+@@ -32,4 +32,4 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.all;
+   };
 -}
 +})
