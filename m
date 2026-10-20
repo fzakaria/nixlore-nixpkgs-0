@@ -1,12 +1,12 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/26] rPackages.{DDIwR,xmlrectr,zmij}: fix build
-Date: Tue, 20 Oct 2026 12:02:47 +0000
-Message-ID: <576371.patch.5c8018e30ab7@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/26] rPackages.{tantivyr,telegramR,uqsa}: fix build
+Date: Tue, 20 Oct 2026 12:02:48 +0000
+Message-ID: <576371.patch.f994cbb318be@nixpkgs.nixlore.dev>
 In-Reply-To: <576371@nixpkgs.nixlore.dev>
 References: <576371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576371/commits/5c8018e30ab7ab1c0b53b21f178493a931de26a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576371/commits/f994cbb318be3b04c964057329bd5294e1608d66
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,41 +17,34 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 7e7e1167e1ae..05b7498ec376 100644
+index 05b7498ec376..2fe695f62caa 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1044,6 +1044,7 @@ let
-       rustc
-     ];
-     xml2 = [ pkgs.pkg-config ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.perl ];
-+    xmlrectr = [ pkgs.pkg-config ];
-     xslt = [ pkgs.pkg-config ];
-     yaml12 = with pkgs; [
-       cargo
-@@ -1053,6 +1054,10 @@ let
-       cargo
-       rustc
-     ];
-+    zmij = with pkgs; [
+@@ -991,6 +991,11 @@ let
+     sysfonts = [ pkgs.pkg-config ];
+     systemfonts = [ pkgs.pkg-config ];
+     talib = [ pkgs.pkg-config ];
++    tantivyr = with pkgs; [
 +      cargo
 +      rustc
 +    ];
-     zoomerjoin = with pkgs; [
++    telegramR = [ pkgs.pkg-config ];
+     tergo = with pkgs; [
        cargo
        rustc
-@@ -1087,6 +1092,7 @@ let
-       openbabel
-       zlib
+@@ -1021,6 +1026,7 @@ let
+       cargo
+       rustc
      ];
-+    DDIwR = [ pkgs.zlib ];
-     DEploid = [ pkgs.zlib ];
-     DEploid_utils = [ pkgs.zlib ];
-     DGP4LCF = [
-@@ -1843,6 +1849,7 @@ let
-     writexl = with pkgs; [ zlib ];
-     xdvir = [ pkgs.freetype ];
-     xml2 = [ pkgs.libxml2 ];
-+    xmlrectr = [ pkgs.libxml2 ];
-     xslt =
-       with pkgs;
-       [
++    uqsa = [ pkgs.pkg-config ];
+     uuidx = with pkgs; [
+       cargo
+       rustc
+@@ -1834,6 +1840,7 @@ let
+       zlib
+       zstd
+     ];
++    uqsa = [ pkgs.gsl ];
+     vapour = [ pkgs.proj ];
+     vcfR = with pkgs; [ zlib ];
+     vcfppR = with pkgs; [
