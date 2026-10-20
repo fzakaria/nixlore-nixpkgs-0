@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raylib: 6.0 -> 6.2
-Date: Tue, 20 Oct 2026 06:06:55 +0000
-Message-ID: <574555.c6284587329@nixpkgs.nixlore.dev>
-In-Reply-To: <574555@nixpkgs.nixlore.dev>
-References: <574555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sensu-go-agent: 6.14.2 -> 6.15.0
+Date: Tue, 20 Oct 2026 06:13:32 +0000
+Message-ID: <574507.c6284679329@nixpkgs.nixlore.dev>
+In-Reply-To: <574507@nixpkgs.nixlore.dev>
+References: <574507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574555#issuecomment-6284587329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574507#issuecomment-6284679329
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
 
-Command: `nixpkgs-review pr 574555`
-Commit: [`f9f3703e39bba3e7de9d291cb84b2c20ff26d8cd`](https://github.com/NixOS/nixpkgs/commit/f9f3703e39bba3e7de9d291cb84b2c20ff26d8cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f9f3703e39bba3e7de9d291cb84b2c20ff26d8cd..pull/574555/head))
-Merge: [`7924ea095bbf6bbcfcafdba25f8e823955ce21c7`](https://github.com/NixOS/nixpkgs/commit/7924ea095bbf6bbcfcafdba25f8e823955ce21c7)
+Command: `nixpkgs-review pr 574507`
+Commit: [`3bd5077ee41b64457ab5b8dfc74bbf6a18bf3dd6`](https://github.com/NixOS/nixpkgs/commit/3bd5077ee41b64457ab5b8dfc74bbf6a18bf3dd6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bd5077ee41b64457ab5b8dfc74bbf6a18bf3dd6..pull/574507/head))
+Merge: [`3b628c0d93d46bc82db50f8f68f51eafb81bedd3`](https://github.com/NixOS/nixpkgs/commit/3b628c0d93d46bc82db50f8f68f51eafb81bedd3)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39377766750/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39378588173/attempts/1
 
 Download packages from cache:
 
@@ -32,14 +32,9 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ls32bxj9390336znfbfxksgwgvlmsq09-python3.13-raylib-6.0.1.0-dist \
-  /nix/store/h191h1jmp28nh78pl8572p695jvsy18x-snekim-1.2.0 \
-  /nix/store/f5rmsy5kwa4nl3y3vx0996sidymmagi3-python3.14-raylib-6.0.1.0-dist \
-  /nix/store/q4mdqn66vxjsva1r0pjpacjv3lblkxs8-python3.13-raylib-6.0.1.0 \
-  /nix/store/6nrqi5p9h8n55gay4rnllnsrdbdw0x14-python3.14-raylib-6.0.1.0 \
-  /nix/store/azx3lq05qm6r2qdzxi2zikq8h88nfdzw-eepers-1.3 \
-  /nix/store/ihn2yqqnqdv0khlppqsdfkqc1dry377x-chicken-raylib-1.3.0 \
-  /nix/store/lpzpi4rcdi8ri68dyav5nsmdfkzdpr7k-raylib-6.2
+  /nix/store/2p5jv9jdfagb2w8pd46qc3y9rpn3zg5y-sensu-go-backend-6.15.0 \
+  /nix/store/l4pcr95hcs9zs846b8k8yybvx3lmri17-sensu-go-agent-6.15.0 \
+  /nix/store/5c8gwiinwj64izmyawifjb5mhdbxm1a7-sensu-go-cli-6.15.0
 ```
 - `aarch64-linux`
 ```shell
@@ -49,14 +44,9 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ca2kvp2dcfik002gk79j8gwdrar11b10-chicken-raylib-1.3.0 \
-  /nix/store/lcwpwa3j0bvd37axn8376szldfpxwb3x-eepers-1.3 \
-  /nix/store/wds6b8y4bd3199ap84kkg5hzf3qmpdp8-python3.13-raylib-6.0.1.0-dist \
-  /nix/store/28l6xrdc7kmxxivds6z1dah9ns4ywpz7-python3.14-raylib-6.0.1.0-dist \
-  /nix/store/bfrbbfv5xml05bxyh1cqwss61739f982-python3.14-raylib-6.0.1.0 \
-  /nix/store/njiww8s52glpz880di2xs1rhp9k59v1k-python3.13-raylib-6.0.1.0 \
-  /nix/store/zi95fyqcvg0hkr5c126fc71kbyydqyf4-snekim-1.2.0 \
-  /nix/store/xmwz7h99l831ir2zmzrf0kbwfrjllmp4-raylib-6.2
+  /nix/store/rsxxcvafszb4wmrwk65xkk45xvgv5pnm-sensu-go-agent-6.15.0 \
+  /nix/store/fvlsa76j3wq5lh956zzxmgfzhak4gdpq-sensu-go-cli-6.15.0 \
+  /nix/store/y4zr0s85hyjd9hss3r41g554k4l9wvx7-sensu-go-backend-6.15.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -66,55 +56,33 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/fyr0v7bxab5kq6wxg18skii155x37wfx-chicken-raylib-1.3.0 \
-  /nix/store/axjbs7rzvzfgda9k1cr3wwc9x8rdllmp-snekim-1.2.0 \
-  /nix/store/jl0n346l10wqspvjg5h11mvd18zr29rq-eepers-1.3 \
-  /nix/store/nc75fimmk5m53kk799bm0jlqsv5sf5wl-raylib-6.2
+  /nix/store/ndcfsj6rfhzybkfkmy7wr6gvvnpsvvif-sensu-go-cli-6.15.0 \
+  /nix/store/93a19146dvn4ava7f4598nw8fs1c78cf-sensu-go-agent-6.15.0 \
+  /nix/store/72pya19012gsjx85gz32526fyqajfjrb-sensu-go-backend-6.15.0
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 3 packages built:
 
-- raylib-games
-
-  :white_check_mark: 6 packages built:
-
-- eepers
-- chickenPackages_5.chickenEggs.raylib
-- raylib
-- snekim
-- python314Packages.raylib
-- python313Packages.raylib
+- sensu-go-cli
+- sensu-go-agent
+- sensu-go-backend
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 3 packages built:
 
-- raylib-games
-
-  :white_check_mark: 6 packages built:
-
-- eepers
-- python314Packages.raylib
-- raylib
-- python313Packages.raylib
-- snekim
-- chickenPackages_5.chickenEggs.raylib
+- sensu-go-agent
+- sensu-go-cli
+- sensu-go-backend
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 3 packages failed to build:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.raylib
-- python314Packages.raylib
-- raylib-games
-
-  :white_check_mark: 4 packages built:
-
-- chickenPackages_5.chickenEggs.raylib
-- eepers
-- raylib
-- snekim
+- sensu-go-agent
+- sensu-go-backend
+- sensu-go-cli
