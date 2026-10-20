@@ -1,47 +1,30 @@
-From: "Ali Alali alhammor" <alinader5525@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] spotlight: add mmknisali as maintainer
-Date: Tue, 20 Oct 2026 12:56:29 +0000
-Message-ID: <576391.patch.02b3dbaac059@nixpkgs.nixlore.dev>
-In-Reply-To: <576391@nixpkgs.nixlore.dev>
-References: <576391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llhttp: enable strictDeps, enable structuredAttrs
+Date: Tue, 20 Oct 2026 12:56:52 +0000
+Message-ID: <576367.c6291363097@nixpkgs.nixlore.dev>
+In-Reply-To: <576367@nixpkgs.nixlore.dev>
+References: <576367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576391/commits/02b3dbaac059483b27e404170f20718e969d9de3
-X-GitHub-Login: mmknisali
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576367#issuecomment-6291363097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix       | 5 +++++
- pkgs/by-name/sp/spotlight/package.nix | 1 +
- 2 files changed, 6 insertions(+)
+@aduh95 wants to merge this PR.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 77c5d419719d..a367308720de 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19745,6 +19745,11 @@
-     githubId = 64036912;
-     matrix = "@mmkaram:matrix.org";
-   };
-+  mmknisali = {
-+    name = "Ali Alalialhammor";
-+    github = "mmknisali";
-+    githubId = 96299863;
-+  };
-   mmlb = {
-     email = "i@m.mmlb.dev";
-     github = "mmlb";
-diff --git a/pkgs/by-name/sp/spotlight/package.nix b/pkgs/by-name/sp/spotlight/package.nix
-index cd38b009b4c4..5028aea44203 100644
---- a/pkgs/by-name/sp/spotlight/package.nix
-+++ b/pkgs/by-name/sp/spotlight/package.nix
-@@ -143,6 +143,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     mainProgram = "spotlight";
-     maintainers = [
-       lib.maintainers.danny19862025
-+      lib.maintainers.mmknisali
-     ];
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: aduh95 is a maintainer of all touched packages on the staging branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
