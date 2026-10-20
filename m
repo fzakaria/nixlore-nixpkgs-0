@@ -1,27 +1,19 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cemu: build against curl without HTTP/2
-Date: Tue, 20 Oct 2026 05:51:19 +0000
-Message-ID: <576246.c6284387349@nixpkgs.nixlore.dev>
-In-Reply-To: <576246@nixpkgs.nixlore.dev>
-References: <576246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iloader: 2.3.8 -> 2.3.10
+Date: Tue, 20 Oct 2026 05:52:46 +0000
+Message-ID: <576130.c6284404514@nixpkgs.nixlore.dev>
+In-Reply-To: <576130@nixpkgs.nixlore.dev>
+References: <576130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576246#issuecomment-6284387349
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576130#issuecomment-6284404514
+X-GitHub-Login: mirdukkkkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Good to see someone who actually uses iloader being added to the maintainers.
+> 
+> If you're willing to keep up with the updates from now on as well, I have no objections.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576246`
-Commit: `b07676d8c7d19cffa0135313c6e73cdbe1462c9e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- cemu
+Yes, I use it regularly, and I've contributed to it by translating it into Russian 🙏
