@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: 15.6.0 -> 15.6.2
-Date: Tue, 20 Oct 2026 17:56:18 +0000
-Message-ID: <575535.c6297533531@nixpkgs.nixlore.dev>
-In-Reply-To: <575535@nixpkgs.nixlore.dev>
-References: <575535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: test bcachefsEncrypted against more kernels
+Date: Tue, 20 Oct 2026 17:58:08 +0000
+Message-ID: <575290.c6297568457@nixpkgs.nixlore.dev>
+In-Reply-To: <575290@nixpkgs.nixlore.dev>
+References: <575290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575535#issuecomment-6297533531
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575290#issuecomment-6297568457
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/NixOS/nixpkgs/pull/576490
+I think this is ready for taking a look, @K900. I chose bcachefsEncrypted specifically, because it currently tests the most code paths.
