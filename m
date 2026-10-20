@@ -1,49 +1,63 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openshadinglanguage: 1.15.6.0 -> 1.15.8.0, fix LLVM 23 compatibility
-Date: Tue, 20 Oct 2026 03:47:01 +0000
-Message-ID: <576221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openshadinglanguage: 1.15.6.0 -> 1.15.8.0
+Date: Tue, 20 Oct 2026 03:47:02 +0000
+Message-ID: <576221.patch.e8699b1d75ed@nixpkgs.nixlore.dev>
+In-Reply-To: <576221@nixpkgs.nixlore.dev>
+References: <576221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576221/commits/e8699b1d75eddf94b4305994bf0eea1086cff5fb
 X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new version now includes support for LLVM 23. I also refreshed the existing patch
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576221
-base-commit: f1866235f965ddc8a84c7871e35e5cfb5bed2878
+ .../op/openshadinglanguage/libclang-no-shared.patch      | 9 ++++-----
+ pkgs/by-name/op/openshadinglanguage/package.nix          | 4 ++--
+ 2 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/op/openshadinglanguage/libclang-no-shared.patch b/pkgs/by-name/op/openshadinglanguage/libclang-no-shared.patch
+index 25eb8619fb3b..dbe242c9a5ee 100644
+--- a/pkgs/by-name/op/openshadinglanguage/libclang-no-shared.patch
++++ b/pkgs/by-name/op/openshadinglanguage/libclang-no-shared.patch
+@@ -1,8 +1,7 @@
+ diff --git a/src/cmake/modules/FindLLVM.cmake b/src/cmake/modules/FindLLVM.cmake
+-index 56809dc3..b1a1ec1e 100644
+ --- a/src/cmake/modules/FindLLVM.cmake
+ +++ b/src/cmake/modules/FindLLVM.cmake
+-@@ -103,19 +103,6 @@ if (NOT LLVM_LIBRARY)
++@@ -103,19 +103,6 @@
+      set (LLVM_LIBRARY "${LLVM_LIBRARIES}")
+  endif ()
+  
+@@ -19,6 +18,6 @@ index 56809dc3..b1a1ec1e 100644
+ -    endif ()
+ -endif ()
+ -
+- foreach (COMPONENT clangFrontend clangDriver clangSerialization
+-                    clangParse clangSema clangAnalysis clangAST
+-                    clangASTMatchers clangEdit clangLex
++ # libclang-cpp contains all the clang components we need, so the separate
++ # static archives are only a fallback for when it isn't present (such as an
++ # LLVM built with LLVM_LINK_LLVM_DYLIB=OFF). Linking both is redundant, and
+diff --git a/pkgs/by-name/op/openshadinglanguage/package.nix b/pkgs/by-name/op/openshadinglanguage/package.nix
+index a6d762694ae7..713d05a6eccc 100644
+--- a/pkgs/by-name/op/openshadinglanguage/package.nix
++++ b/pkgs/by-name/op/openshadinglanguage/package.nix
+@@ -22,13 +22,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openshadinglanguage";
+-  version = "1.15.6.0";
++  version = "1.15.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "AcademySoftwareFoundation";
+     repo = "OpenShadingLanguage";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UOto23uF2WabTraR+pkLkg0zEPUUnDVmgnctZYzhqWk=";
++    hash = "sha256-+SJjrqcbtAlYbZQ4f0FnJ1rNlzRzmtWjJPzKxvx4g2c=";
+   };
+ 
+   patches = [ ./libclang-no-shared.patch ];
