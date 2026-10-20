@@ -1,27 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server-library: fix src.tag
-Date: Tue, 20 Oct 2026 19:39:11 +0000
-Message-ID: <576490.c6299720316@nixpkgs.nixlore.dev>
-In-Reply-To: <576490@nixpkgs.nixlore.dev>
-References: <576490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencommit: 3.3.10 -> 3.3.11
+Date: Tue, 20 Oct 2026 19:39:39 +0000
+Message-ID: <576223.r5590677349@nixpkgs.nixlore.dev>
+In-Reply-To: <576223@nixpkgs.nixlore.dev>
+References: <576223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576490#issuecomment-6299720316
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576223#pullrequestreview-5590677349
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576490 --package technitium-dns-server-library`
-Commit: `bad73281f816cad3642eef8bf919251974cabd99`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- technitium-dns-server-library
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
