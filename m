@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] technitium-dns-server-library: fix src.tag
-Date: Tue, 20 Oct 2026 20:00:19 +0000
-Message-ID: <576527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] technitium-dns-server-library: fix src.tag
+Date: Tue, 20 Oct 2026 20:00:20 +0000
+Message-ID: <576527.patch.960d8f5663c1@nixpkgs.nixlore.dev>
+In-Reply-To: <576527@nixpkgs.nixlore.dev>
+References: <576527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576527/commits/960d8f5663c16178758e353652b88726e4be9639
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #576490.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bad73281f816cad3642eef8bf919251974cabd99)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576527
-base-commit: 824a638402280f0e067f727da0f3a2949b26e2d1
+ pkgs/by-name/te/technitium-dns-server-library/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/te/technitium-dns-server-library/package.nix b/pkgs/by-name/te/technitium-dns-server-library/package.nix
+index 509dd0af6058..3512e54a41b1 100644
+--- a/pkgs/by-name/te/technitium-dns-server-library/package.nix
++++ b/pkgs/by-name/te/technitium-dns-server-library/package.nix
+@@ -14,7 +14,7 @@ buildDotnetModule (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "TechnitiumSoftware";
+     repo = "TechnitiumLibrary";
+-    tag = "dns-server-${finalAttrs.version}";
++    tag = "dns-server-v${finalAttrs.version}";
+     hash = "sha256-fb5o4AlKFU/oPypD7T3sNoUdY7nHS4skGovDSLNzpI0=";
+   };
+ 
