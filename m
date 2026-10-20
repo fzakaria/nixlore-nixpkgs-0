@@ -1,15 +1,42 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywikibot: 11.7.0 -> 11.8.0
-Date: Mon, 19 Oct 2026 21:30:50 +0000
-Message-ID: <569384.merged.1792445450@nixpkgs.nixlore.dev>
-In-Reply-To: <569384@nixpkgs.nixlore.dev>
-References: <569384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cf: init at 1.0.0-beta.18
+Date: Tue, 20 Oct 2026 00:40:21 +0000
+Message-ID: <569193.c6280568760@nixpkgs.nixlore.dev>
+In-Reply-To: <569193@nixpkgs.nixlore.dev>
+References: <569193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569384
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569193#issuecomment-6280568760
+X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15639c7e9fe0fd8e5e405dcd2c005a53b502b5f8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569193 --tests`
+Commit: `dd23b92c6c388148317754600554f86eb83417c4`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- cf.tests.functional
+
+  ✅ 1 package built:
+
+- cf
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 test built:
+
+- cf.tests.functional
+
+  ✅ 1 package built:
+
+- cf
