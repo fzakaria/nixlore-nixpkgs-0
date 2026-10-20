@@ -1,15 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "justkrysteq" <justkrysteq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] muffet: 2.11.5 -> 2.11.6
-Date: Tue, 20 Oct 2026 13:16:26 +0000
-Message-ID: <575894.c6291745258@nixpkgs.nixlore.dev>
-In-Reply-To: <575894@nixpkgs.nixlore.dev>
-References: <575894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zennotes-desktop: 2.70.0 -> 2.76.0
+Date: Tue, 20 Oct 2026 13:22:42 +0000
+Message-ID: <575797.r5585614319@nixpkgs.nixlore.dev>
+In-Reply-To: <575797@nixpkgs.nixlore.dev>
+References: <575797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575894#issuecomment-6291745258
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575797#pullrequestreview-5585614319
+X-GitHub-Login: justkrysteq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: justkrysteq <justkrysteq@users.noreply.github.com>
