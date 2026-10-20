@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioipp: init at 0.20.0
-Date: Tue, 20 Oct 2026 19:06:07 +0000
-Message-ID: <573004.merged.1792523167@nixpkgs.nixlore.dev>
-In-Reply-To: <573004@nixpkgs.nixlore.dev>
-References: <573004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: preserve executability for unpacked files in asar (Resolves #573021)
+Date: Tue, 20 Oct 2026 20:27:30 +0000
+Message-ID: <573022.closed.1792528050@nixpkgs.nixlore.dev>
+In-Reply-To: <573022@nixpkgs.nixlore.dev>
+References: <573022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573004
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573022
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c630f36d1eb4f979880006abd3e70a31f5ee861.
+Closed without merging.
