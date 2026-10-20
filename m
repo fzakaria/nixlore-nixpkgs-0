@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-nvidia-gpu-exporter: use addDriverRunpath to allow nvml collection
-Date: Tue, 20 Oct 2026 14:15:19 +0000
-Message-ID: <571798.merged.1792505719@nixpkgs.nixlore.dev>
-In-Reply-To: <571798@nixpkgs.nixlore.dev>
-References: <571798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.25.0 -> 3.27.1
+Date: Tue, 20 Oct 2026 14:43:24 +0000
+Message-ID: <571770.merged.1792507404@nixpkgs.nixlore.dev>
+In-Reply-To: <571770@nixpkgs.nixlore.dev>
+References: <571770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571798
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571770
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c5e942f303b4c3adf5ee660fba2bb5aaaff9a55.
+Merged into master as 91110d298087e4cbc15b0f5a659416a5c57ea63a.
