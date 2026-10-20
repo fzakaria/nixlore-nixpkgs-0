@@ -1,50 +1,33 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] net-cpp: Disable -Werror
-Date: Tue, 20 Oct 2026 14:07:06 +0000
-Message-ID: <576421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] net-cpp: Disable -Werror
+Date: Tue, 20 Oct 2026 14:07:07 +0000
+Message-ID: <576421.patch.c7cb37abe86a@nixpkgs.nixlore.dev>
+In-Reply-To: <576421@nixpkgs.nixlore.dev>
+References: <576421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576421/commits/c7cb37abe86a9e2b526591378d5d34d0c5c80d7c
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 New deprecations in Boost 1.90, needs adjustment upstream.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human Slop :green_heart:
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576421
-base-commit: fa5ba0dc33921c0a07339f3ad33f677d10bbc8b7
+ pkgs/by-name/ne/net-cpp/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ne/net-cpp/package.nix b/pkgs/by-name/ne/net-cpp/package.nix
+index 0befac7ca6c2..ed512636724d 100644
+--- a/pkgs/by-name/ne/net-cpp/package.nix
++++ b/pkgs/by-name/ne/net-cpp/package.nix
+@@ -74,7 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
+-    (lib.cmakeBool "ENABLE_WERROR" true)
++    # https://gitlab.com/ubports/development/core/lib-cpp/net-cpp/-/work_items/7
++    (lib.cmakeBool "ENABLE_WERROR" false)
+   ];
+ 
+   env.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
