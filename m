@@ -1,10 +1,12 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolphin-emu-primehack: 1.0.8 -> 1.0.9
-Date: Tue, 20 Oct 2026 06:47:06 +0000
-Message-ID: <576258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphin-emu-primehack: 1.0.8 -> 1.0.9
+Date: Tue, 20 Oct 2026 06:47:07 +0000
+Message-ID: <576258.patch.4c1e2ecab37d@nixpkgs.nixlore.dev>
+In-Reply-To: <576258@nixpkgs.nixlore.dev>
+References: <576258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576258/commits/4c1e2ecab37d7ca6f716fa0ef29b9c6ce581b7a7
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,259 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/shiiion/dolphin/releases/tag/1.0.9
 
-Reworked the package as an override of dolphin-emu so it shares its dependencies and build logic instead of duplicating them. Pin `fmt` to `fmt_11`, since PrimeHack is based on an older Dolphin release that doesn't build with `fmt >= 12.2`
+Rework the package as an override of dolphin-emu so it shares its dependencies and build logic instead of duplicating them. Pin fmt to fmt_11, since PrimeHack is based on an older Dolphin release that doesn't build with fmt >= 12.2
 
 Also rename dolphin-tool, man pages and the scalable icon so the package no longer collides with dolphin-emu
-
-Also added the NixOS gaming team and myself as the maintainer as the package was unmaintained
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576258
-base-commit: a311c1ad9374873053967de2a6b0c0f6bfddfcf4
+ .../do/dolphin-emu-primehack/package.nix      | 228 +++++-------------
+ 1 file changed, 62 insertions(+), 166 deletions(-)
+
+diff --git a/pkgs/by-name/do/dolphin-emu-primehack/package.nix b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
+index 53d0363ffe9a..4437b58c5b26 100644
+--- a/pkgs/by-name/do/dolphin-emu-primehack/package.nix
++++ b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
+@@ -1,182 +1,78 @@
+ {
+   lib,
+   stdenv,
++  dolphin-emu,
+   fetchFromGitHub,
+-  fetchpatch2,
+-  # nativeBuildInputs
+-  pkg-config,
+-  cmake,
+-  qt6,
+-
+-  # buildInputs
+-  curl,
+-  enet,
+-  ffmpeg,
+-  fmt_9,
+-  gettext,
+-  libGL,
+-  libGLU,
+-  libsm,
+-  libxdmcp,
+-  libxext,
+-  libxinerama,
+-  libxrandr,
+-  libxxf86vm,
+-  libao,
+-  libpthread-stubs,
+-  libpulseaudio,
+-  libusb1,
+-  mbedtls,
+-  miniupnpc,
+-  openal,
+-  portaudio,
+-  readline,
+-  SDL2,
+-  sfml,
+-  soundtouch,
+-  xz,
+-  # linux-only
+-  alsa-lib,
+-  bluez,
+-  libevdev,
+-  udev,
+-  vulkan-loader,
+-  # darwin-only
+-  hidapi,
+-  libpng,
++  fmt_11,
+ 
+   # passthru
+   testers,
+   nix-update-script,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "dolphin-emu-primehack";
+-  version = "1.0.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "shiiion";
+-    repo = "dolphin";
+-    tag = finalAttrs.version;
+-    fetchSubmodules = true;
+-    hash = "sha256-/9AabEJ2ZOvHeSGXWRuOucmjleBMRcJfhX+VDeldbgo=";
+-  };
+-
+-  patches = [
+-    (fetchpatch2 {
+-      url = "https://github.com/dolphin-emu/dolphin/commit/8edef722ce1aae65d5a39faf58753044de48b6e0.patch?full_index=1";
+-      hash = "sha256-QEG0p+AzrExWrOxL0qRPa+60GlL0DlLyVBrbG6pGuog=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    cmake
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    qt6.wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    curl
+-    enet
+-    ffmpeg
+-    fmt_9
+-    gettext
+-    libGL
+-    libGLU
+-    libsm
+-    libxdmcp
+-    libxext
+-    libxinerama
+-    libxrandr
+-    libxxf86vm
+-    libao
+-    libpthread-stubs
+-    libpulseaudio
+-    libusb1
+-    mbedtls
+-    miniupnpc
+-    openal
+-    portaudio
+-    qt6.qtbase
+-    qt6.qtsvg
+-    readline
+-    SDL2
+-    sfml
+-    soundtouch
+-    xz
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    alsa-lib
+-    bluez
+-    libevdev
+-    udev
+-    vulkan-loader
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    hidapi
+-    libpng
+-  ];
+-
+-  cmakeFlags = [
+-    (lib.cmakeBool "USE_SHARED_ENET" true)
+-    (lib.cmakeBool "ENABLE_LTO" true)
+-    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    (lib.cmakeBool "OSX_USE_DEFAULT_SEARCH_PATH" true)
+-  ];
++# PrimeHack is based on an older Dolphin that fails to build with fmt >= 12.2
++(dolphin-emu.override { fmt = fmt_11; }).overrideAttrs (
++  finalAttrs: prevAttrs: {
++    pname = "dolphin-emu-primehack";
++    version = "1.0.9";
+ 
+-  qtWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
+-    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
+-    # https://bugs.dolphin-emu.org/issues/11807
+-    # The .desktop file should already set this, but Dolphin may be launched in other ways
+-    "--set QT_QPA_PLATFORM xcb"
+-  ];
+-
+-  # - Allow Dolphin to use nix-provided libraries instead of building them
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail 'DISTRIBUTOR "None"' 'DISTRIBUTOR "NixOS"'
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail 'if(NOT APPLE)' 'if(true)' \
+-      --replace-fail 'if(LIBUSB_FOUND AND NOT APPLE)' 'if(LIBUSB_FOUND)'
+-  '';
+-
+-  doInstallCheck = true;
++    src = fetchFromGitHub {
++      owner = "shiiion";
++      repo = "dolphin";
++      tag = finalAttrs.version;
++      hash = "sha256-SLTsDHDhBa1d5XOxQRNKBiBpIIntir9D4rhQtQz4w44=";
++      fetchSubmodules = true;
++      leaveDotGit = true;
++      postFetch = ''
++        pushd $out
++        git rev-parse HEAD 2>/dev/null >$out/COMMIT
++        find $out -name .git -print0 | xargs -0 rm -rf
++        popd
++      '';
++    };
+ 
+-  postInstall = ''
+-    mv $out/bin/dolphin-emu $out/bin/dolphin-emu-primehack
+-    mv $out/bin/dolphin-emu-nogui $out/bin/dolphin-emu-primehack-nogui
+-    mv $out/share/applications/dolphin-emu.desktop $out/share/applications/dolphin-emu-primehack.desktop
+-    mv $out/share/icons/hicolor/256x256/apps/dolphin-emu.png $out/share/icons/hicolor/256x256/apps/dolphin-emu-primehack.png
+-    substituteInPlace $out/share/applications/dolphin-emu-primehack.desktop \
+-      --replace-fail 'dolphin-emu' 'dolphin-emu-primehack' \
+-      --replace-fail 'Dolphin Emulator' 'PrimeHack'
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isLinux ''
+-    install -D $src/Data/51-usb-device.rules $out/etc/udev/rules.d/51-usb-device.rules
+-  '';
++    postInstall =
++      prevAttrs.postInstall
++      + lib.optionalString stdenv.hostPlatform.isLinux ''
++        # Rename everything that would collide with dolphin-emu
++        mv $out/bin/dolphin-emu $out/bin/dolphin-emu-primehack
++        mv $out/bin/dolphin-emu-nogui $out/bin/dolphin-emu-primehack-nogui
++        mv $out/bin/dolphin-tool $out/bin/dolphin-tool-primehack
++        mv $out/share/man/man6/dolphin-emu.6 $out/share/man/man6/dolphin-emu-primehack.6
++        mv $out/share/man/man6/dolphin-emu-nogui.6 $out/share/man/man6/dolphin-emu-primehack-nogui.6
++        mv $out/share/icons/hicolor/256x256/apps/dolphin-emu.png $out/share/icons/hicolor/256x256/apps/dolphin-emu-primehack.png
++        mv $out/share/icons/hicolor/scalable/apps/dolphin-emu.svg $out/share/icons/hicolor/scalable/apps/dolphin-emu-primehack.svg
++        mv $out/share/applications/dolphin-emu.desktop $out/share/applications/dolphin-emu-primehack.desktop
++        substituteInPlace $out/share/applications/dolphin-emu-primehack.desktop \
++          --replace-fail 'dolphin-emu' 'dolphin-emu-primehack' \
++          --replace-fail 'Dolphin Emulator' 'PrimeHack'
++      '';
+ 
+-  passthru = {
+-    tests = {
+-      version = testers.testVersion {
+-        package = finalAttrs.finalPackage;
+-        command = "dolphin-emu-primehack-nogui --version";
+-        version = "v${finalAttrs.version}";
++    passthru = prevAttrs.passthru // {
++      tests = {
++        # Upstream hardcodes the version to PrimeHack
++        version = testers.testVersion {
++          package = finalAttrs.finalPackage;
++          command = "dolphin-emu-primehack-nogui --version";
++          version = "PrimeHack";
++        };
++      };
++      # Skip pre-release tags
++      updateScript = nix-update-script {
++        extraArgs = [
++          "--version-regex"
++          "^([0-9.]+)$"
++        ];
+       };
+     };
+-    updateScript = nix-update-script { };
+-  };
+ 
+-  meta = {
+-    homepage = "https://github.com/shiiion/dolphin";
+-    description = "Gamecube/Wii/Triforce emulator for x86_64 and ARMv8";
+-    license = lib.licenses.gpl2Plus;
+-    broken = stdenv.hostPlatform.isDarwin;
+-    platforms = lib.platforms.unix;
+-  };
+-})
++    meta = prevAttrs.meta // {
++      homepage = "https://github.com/shiiion/dolphin";
++      changelog = "https://github.com/shiiion/dolphin/releases/tag/${finalAttrs.version}";
++      description = "Dolphin fork with Metroid Prime Trilogy mouse and keyboard controls";
++      mainProgram = if stdenv.hostPlatform.isDarwin then "Primehack" else "dolphin-emu-primehack";
++      maintainers = with lib.maintainers; [ mistyttm ];
++      teams = with lib.teams; [ gaming ];
++    };
++  }
++)
