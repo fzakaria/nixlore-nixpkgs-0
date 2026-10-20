@@ -1,46 +1,54 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/26] rPackages.{qio,rgph,rmoriebricklayer}: fix build
-Date: Tue, 20 Oct 2026 12:02:50 +0000
-Message-ID: <576371.patch.dfaad86ca836@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/26] rPackages.{mRpostman,marcxmlr,misha}: fix build
+Date: Tue, 20 Oct 2026 12:02:51 +0000
+Message-ID: <576371.patch.958ade548cb4@nixpkgs.nixlore.dev>
 In-Reply-To: <576371@nixpkgs.nixlore.dev>
 References: <576371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576371/commits/dfaad86ca83696a17fbd8298cc70fb144e2e907c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576371/commits/958ade548cb4a7f6433f3a0bc4f0e14ba6fcb6be
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/r-modules/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index d0d0a2604acb..bd4ff06a2fef 100644
+index bd4ff06a2fef..5bf5a94311d4 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -896,6 +896,7 @@ let
-     resultant = [ pkgs.pkg-config ];
-     rgdal = [ pkgs.gdal ]; # for gdal-config
-     rgeos = [ pkgs.geos ]; # for geos-config
-+    rgph = [ pkgs.jdk ]; # remove after https://github.com/tdaverse/rgph/issues/3 is addressed and a new version is released
-     ridge = [ pkgs.gsl ]; # for gsl-config
-     rip_opencv = [ pkgs.pkg-config ];
-     rjags = [ pkgs.pkg-config ];
-@@ -1611,6 +1612,7 @@ let
-     protolite = [ pkgs.protobuf ];
-     psbcGroup = [ pkgs.gsl ];
-     qckitfastq = [ pkgs.zlib ];
-+    qio = [ pkgs.zlib ];
-     qpdf = with pkgs; [
-       libjpeg
-       zlib
-@@ -1688,6 +1690,7 @@ let
-       sqlite
+@@ -811,6 +811,7 @@ let
+       geos # for geos-config
      ];
-     rmatio = [ pkgs.zlib ];
-+    rmoriebricklayer = [ pkgs.curl ];
-     rmumps = with pkgs; [ zlib ];
-     rrd = [ pkgs.rrdtool ];
-     rsbml = [ pkgs.libsbml ];
+     magick = [ pkgs.pkg-config ];
++    marcxmlr = [ pkgs.pkg-config ];
+     markets = [ pkgs.gsl ]; # for gsl-config
+     mashr = [ pkgs.gsl ]; # for gsl-config via RcppGSL
+     mcrPioda = [ pkgs.gsl ]; # for gsl-config
+@@ -1540,6 +1541,7 @@ let
+     lstar = [ pkgs.zlib ];
+     lwgeom = [ pkgs.proj ];
+     mBvs = [ pkgs.gsl ];
++    mRpostman = [ pkgs.curl ];
+     maftools = with pkgs; [
+       zlib
+       bzip2
+@@ -1547,6 +1549,7 @@ let
+     ];
+     magick = [ pkgs.imagemagick ];
+     mappoly = [ pkgs.zlib ];
++    marcxmlr = [ pkgs.libxml2 ];
+     markets = [ pkgs.gsl ];
+     matchingMarkets = [ pkgs.zlib ];
+     methylKit = with pkgs; [
+@@ -1556,6 +1559,7 @@ let
+     ];
+     milorGWAS = [ pkgs.zlib ];
+     minimaxALT = [ pkgs.gsl ];
++    misha = [ pkgs.zlib ];
+     mitoClone2 = with pkgs; [
+       xz
+       bzip2
