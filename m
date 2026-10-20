@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfrog-cli: 2.124.0 -> 2.131.0
-Date: Tue, 20 Oct 2026 05:13:28 +0000
-Message-ID: <574832.c6283920383@nixpkgs.nixlore.dev>
-In-Reply-To: <574832@nixpkgs.nixlore.dev>
-References: <574832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 7.8.3 -> 7.8.12
+Date: Tue, 20 Oct 2026 05:13:29 +0000
+Message-ID: <574811.c6283920617@nixpkgs.nixlore.dev>
+In-Reply-To: <574811@nixpkgs.nixlore.dev>
+References: <574811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574832#issuecomment-6283920383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574811#issuecomment-6283920617
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
 
-Command: `nixpkgs-review pr 574832`
-Commit: [`d7839b100f2b2ddc3d75524b1999dd3f869779ca`](https://github.com/NixOS/nixpkgs/commit/d7839b100f2b2ddc3d75524b1999dd3f869779ca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d7839b100f2b2ddc3d75524b1999dd3f869779ca..pull/574832/head))
-Merge: [`cfcad39236cc9590892c25566b7d2a12aada39e7`](https://github.com/NixOS/nixpkgs/commit/cfcad39236cc9590892c25566b7d2a12aada39e7)
+Command: `nixpkgs-review pr 574811`
+Commit: [`c2084854cca2ba6a9efe0021961b183fdb104795`](https://github.com/NixOS/nixpkgs/commit/c2084854cca2ba6a9efe0021961b183fdb104795) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2084854cca2ba6a9efe0021961b183fdb104795..pull/574811/head))
+Merge: [`a0d4fb741fe730bc36f46c7f457c3189cd618fb1`](https://github.com/NixOS/nixpkgs/commit/a0d4fb741fe730bc36f46c7f457c3189cd618fb1)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39371677414/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39373126282/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/0bskyv29q2rgpzq53xqidrrhfjgm7nz3-jfrog-cli-2.127.0
+  /nix/store/lisk71hgiad9h380nm59w0i3qlcghdyn-vscode-extension-kilocode-Kilo-Code-7.8.12
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/9c0h6q168f1kiwcpx0m18m83y3nfpfrc-jfrog-cli-2.127.0
+  /nix/store/wp8z2wfjf009gkh6grxdw2qswlyr9dqj-vscode-extension-kilocode-Kilo-Code-7.8.12
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/l9x6nc35jx710ldlbkhxzkmn67v1wslz-jfrog-cli-2.127.0
+  /nix/store/ns3yv858c1mw76p8yd658m1ih592q8b6-vscode-extension-kilocode-Kilo-Code-7.8.12
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- jfrog-cli
+- vscode-extensions.kilocode.kilo-code
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- jfrog-cli
+- vscode-extensions.kilocode.kilo-code
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- jfrog-cli
+- vscode-extensions.kilocode.kilo-code
