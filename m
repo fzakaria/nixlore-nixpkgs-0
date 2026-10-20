@@ -1,46 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitte: 0.10.1 -> 0.11.0
-Date: Tue, 20 Oct 2026 06:53:49 +0000
-Message-ID: <576260.patch.ccfc893d0828@nixpkgs.nixlore.dev>
-In-Reply-To: <576260@nixpkgs.nixlore.dev>
-References: <576260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbird: drop nazarewk from maintainers
+Date: Tue, 20 Oct 2026 06:54:48 +0000
+Message-ID: <576261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576260/commits/ccfc893d0828a8c76ceacc2e12cab26f025e83ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576261
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitte/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm unable to continue maintaining the netbird suite.
 
-diff --git a/pkgs/by-name/gi/gitte/package.nix b/pkgs/by-name/gi/gitte/package.nix
-index e2d22903232d..bb3494d742a0 100644
---- a/pkgs/by-name/gi/gitte/package.nix
-+++ b/pkgs/by-name/gi/gitte/package.nix
-@@ -22,7 +22,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gitte";
--  version = "0.10.1";
-+  version = "0.11.0";
- 
-   __structuredAttrs = true;
- 
-@@ -30,12 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ckruse";
-     repo = "Gitte";
-     tag = finalAttrs.version;
--    hash = "sha256-f2Vn2q/VJQbBJj4WwvLbjhQWZdZqx3lBhUMJnzvOIII=";
-+    hash = "sha256-I7COxSahUhXNCNhJ1/EC6D7Xk1BjoHLOHjEKaiFriGQ=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-xOuBp+gs7ffcqCEYGRkWQJ8aCwNsSJn9FquHKfmR4GI=";
-+    hash = "sha256-rdcJ87a53lYjP7/CMrSzseoge3/9kDSm71hQ+JfKaok=";
-   };
- 
-   strictDeps = true;
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576261
+base-commit: c748c722674bfd3ef3afd2163c2fb809556fff8b
