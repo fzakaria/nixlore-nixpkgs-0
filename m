@@ -1,36 +1,1285 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger-live-desktop: 4.23.0 -> 4.24.0
-Date: Tue, 20 Oct 2026 23:27:21 +0000
-Message-ID: <576594.patch.b3bfd6383169@nixpkgs.nixlore.dev>
-In-Reply-To: <576594@nixpkgs.nixlore.dev>
-References: <576594@nixpkgs.nixlore.dev>
+Subject: Tracking: Maintainers inactive for over a year
+Date: Tue, 20 Oct 2026 23:34:21 +0000
+Message-ID: <576595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576594/commits/b3bfd6383169981411c459be4e2717e62c3c6f23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576595
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/ledger-live-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+# Inactive maintainers (as of 2026-10-20)
 
-diff --git a/pkgs/by-name/le/ledger-live-desktop/package.nix b/pkgs/by-name/le/ledger-live-desktop/package.nix
-index 3fe9c92c43ad..9121852fda3c 100644
---- a/pkgs/by-name/le/ledger-live-desktop/package.nix
-+++ b/pkgs/by-name/le/ledger-live-desktop/package.nix
-@@ -8,11 +8,11 @@
- 
- let
-   pname = "ledger-live-desktop";
--  version = "4.23.0";
-+  version = "4.24.0";
- 
-   src = fetchurl {
-     url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
--    hash = "sha256-B54b+N7986/FumYiaLwEN7a3wTF5aeXFsX4JuhbynK4=";
-+    hash = "sha256-2zSCBi5//DcMFTsCsoMsG5vDEpnfeKGm47mhC8k9rwE=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Determined by querying Github for the latest:
+  - Issues filed
+  - Pull requests filed
+  - Issues and pull request comments
+
+A note to new participants:
+- Please look at one of the linked PRs to see the format for removals (1 week notice so the subject can cancel)
+- Please put a reference to this PR in your PR
+
+## 2014
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @bodil | 2014-09-24 | 2 | #576959 |
+| @exlevan | 2014-11-07 | 1 | #576963 |
+| @sztupi | 2014-11-18 | 0 | #576965 |
+
+## 2015
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @froozen | 2015-06-08 | 0 | #576966 |
+| @javaguirre | 2015-10-12 | 6 | #576968 |
+| @olcai | 2015-05-09 | 20 | #576972 |
+| @Zert | 2015-10-18 | 0 |  | |
+
+## 2016
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @ashalkhakov | 2016-07-19 | 9 | #576973 |
+| @brandonedens | 2016-04-20 | 0 |  | |
+| @cgonyeo | 2016-10-18 | 0 | #576974 |
+| @ellis | 2016-09-28 | 1 | #576975 |
+
+## 2017
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @akatrevorjay | 2017-06-26 | 1 |  |
+| @akc | 2017-10-29 | 0 | #576999 |
+| @bobakker | 2017-05-09 | 2 | #577002 |
+| @chrisrosset | 2017-09-23 | 2 | #577005 |
+| @HeeL | 2017-03-21 | 1 |
+| @rvlander | 2017-11-02 | 1 |
+
+## 2018
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @aaronschif | 2018-02-24 | 1 |  |
+| @bcarrell | 2018-05-30 | 0 |  |
+| @dzabraev | 2018-01-19 | 8 |  |
+| @ericevenchick | 2018-08-29 | 16 |  |
+| @giogadi | 2018-11-20 | 1 |  |
+| @lufia | 2018-10-14 | 1 |  |
+| @msiedlarek | 2018-03-29 | 1 |  |
+| @rbasso | 2018-09-22 | 1 |  |
+| @sleexyz | 2018-10-26 | 0 |  |
+| @svsdep | 2018-03-21 | 0 |  |
+
+## 2019
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @0mbi | 2019-05-07 | 1 |  |
+| @derchrisuk | 2019-10-03 | 1 |  |
+| @fuerbringer | 2019-09-21 | 1 |  |
+| @mbode | 2019-04-17 | 14 |  |
+| @otwieracz | 2019-11-09 | 1 |  |
+| @relrod | 2019-05-14 | 16 |  |
+| @robertseaton | 2019-12-15 | 3 |  |
+| @severen | 2019-02-23 | 0 |  |
+| @sterfield | 2019-08-19 | 0 |  |
+| @treemo | 2019-11-04 | 1 |  |
+| @vmchale | 2019-03-23 | 0 |  |
+| @wscott | 2019-03-21 | 0 |  |
+| @yuriaisaka | 2019-02-14 | 32 |  |
+
+## 2020
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @alirezameskin | 2020-10-23 | 1 |  |
+| @baldo | 2020-12-05 | 6 |  |
+| @btlvr | 2020-05-03 | 0 |  |
+| @davidrusu | 2020-08-10 | 1 |  |
+| @hakuch | 2020-09-22 | 1 |  |
+| @hansjoergschurr | 2020-11-30 | 1 |  |
+| @jitwit | 2020-09-21 | 4 |  |
+| @JoeLancaster | 2020-11-28 | 1 |  |
+| @kthielen | 2020-05-20 | 0 |  |
+| @plumps | 2020-06-11 | 0 |  |
+| @rtburns-jpl | 2020-12-28 | 3 |  |
+| @takikawa | 2020-04-16 | 2 |  |
+| @vinymeuh | 2020-10-08 | 2 |  |
+
+## 2021
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @0xKDI | 2021-03-31 | 2 |  |
+| @a1mac | 2021-10-28 | 4 |  |
+| @akshgpt7 | 2021-05-16 | 2 |  |
+| @barrucadu | 2021-05-29 | 1 |  |
+| @canndrew | 2021-12-05 | 4 |  |
+| @chisui | 2021-12-03 | 1 |  |
+| @dawidsowa | 2021-07-12 | 8 |  |
+| @elliottvillars | 2021-06-18 | 0 |  |
+| @hagl | 2021-07-05 | 1 |  |
+| @HenkKalkwater | 2021-11-09 | 0 |  |
+| @jobojeha | 2021-11-03 | 1 |  |
+| @joelburget | 2021-08-01 | 1 |  |
+| @kidd | 2021-04-05 | 1 |  |
+| @melsigl | 2021-06-05 | 3 |  |
+| @mirdhyn | 2021-01-28 | 1 |  |
+| @nasirhm | 2021-01-21 | 2 |  |
+| @nicbk | 2021-06-09 | 17 |  |
+| @pblkt | 2021-03-08 | 0 |  |
+| @plchldr | 2021-08-14 | 16 |  |
+| @pulsation | 2021-08-09 | 2 |  |
+| @RonanMacF | 2021-06-06 | 3 |  |
+| @samalws | 2021-09-10 | 1 |  |
+| @svend | 2021-12-03 | 1 |  |
+| @xurei | 2021-10-14 | 1 |  |
+
+## 2022
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @0xperp | 2022-09-05 | 0 |  |
+| @aadibajpai | 2022-12-25 | 5 |  |
+| @bosu | 2022-04-18 | 4 |  |
+| @CompEng0001 | 2022-09-06 | 1 |  |
+| @fdns | 2022-07-30 | 4 |  |
+| @grnnja | 2022-07-15 | 1 |  |
+| @jo1gi | 2022-10-23 | 1 |  |
+| @jtobin | 2022-03-05 | 1 |  |
+| @lebastr | 2022-04-27 | 7 |  |
+| @maxux | 2022-11-18 | 0 |  |
+| @mh182 | 2022-03-02 | 1 |  |
+| @mihnea-s | 2022-07-13 | 1 |  |
+| @MtP76 | 2022-12-25 | 0 |  |
+| @naphta | 2022-10-04 | 1 |  |
+| @nocoolnametom | 2022-05-20 | 1 |  |
+| @ryanartecona | 2022-05-22 | 1 |  |
+| @therealansh | 2022-08-21 | 2 |  |
+
+## 2023
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @0xC45 | 2023-06-12 | 1 |  |
+| @0xnetfox | 2023-06-13 | 1 |  |
+| @0xnook | 2023-06-12 | 1 |  |
+| @13r0ck | 2023-06-12 | 1 |  |
+| @21eleven | 2023-09-03 | 1 |  |
+| @2chilled | 2023-06-12 | 3 |  |
+| @aboseley | 2023-06-12 | 1 |  |
+| @aeblyve | 2023-06-13 | 1 |  |
+| @AerialX | 2023-06-12 | 4 |  |
+| @ahrzb | 2023-06-12 | 1 |  |
+| @airwoodix | 2023-06-12 | 2 |  |
+| @akaWolf | 2023-06-12 | 1 |  |
+| @alias-dev | 2023-10-10 | 1 |  |
+| @alicerum | 2023-06-12 | 2 |  |
+| @alternateved | 2023-01-30 | 0 |  |
+| @Amar1729 | 2023-06-12 | 2 |  |
+| @amfl | 2023-03-19 | 1 |  |
+| @andrestylianos | 2023-06-12 | 1 |  |
+| @andys8 | 2023-10-31 | 1 |  |
+| @antonxy | 2023-09-01 | 1 |  |
+| @aplund | 2023-06-13 | 1 |  |
+| @ArnoutKroeze | 2023-01-06 | 1 |  |
+| @arthurteisseire | 2023-06-12 | 2 |  |
+| @auchter | 2023-07-13 | 3 |  |
+| @avakhrenev | 2023-11-30 | 1 |  |
+| @bandali | 2023-06-12 | 3 |  |
+| @BattleCh1cken | 2023-08-29 | 1 |  |
+| @bdimcheff | 2023-06-12 | 6 |  |
+| @benlemasurier | 2023-12-08 | 1 |  |
+| @bhougland18 | 2023-06-12 | 4 |  |
+| @bloveless | 2023-12-07 | 1 |  |
+| @bmilanov | 2023-06-12 | 2 |  |
+| @bmwalters | 2023-06-12 | 1 |  |
+| @boj | 2023-06-12 | 0 |  |
+| @booklearner | 2023-06-16 | 2 |  |
+| @bpaulin | 2023-06-12 | 1 |  |
+| @braaandon | 2023-06-12 | 4 |  |
+| @bradediger | 2023-06-12 | 1 |  |
+| @braydenjw | 2023-06-12 | 1 |  |
+| @brechtcs | 2023-10-19 | 2 |  |
+| @brendan-hall | 2023-06-16 | 0 |  |
+| @brendanreis | 2023-06-12 | 1 |  |
+| @brian-dawn | 2023-06-12 | 10 |  |
+| @BrianHicks | 2023-06-12 | 1 |  |
+| @c-h-johnson | 2023-07-13 | 1 |  |
+| @caugner | 2023-06-12 | 1 |  |
+| @charlieshanley | 2023-06-12 | 6 |  |
+| @ChengCat | 2023-06-12 | 2 |  |
+| @choochootrain | 2023-06-12 | 1 |  |
+| @ChrisJefferson | 2023-01-26 | 0 |  |
+| @christophcharles | 2023-07-30 | 1 |  |
+| @christopherpoole | 2023-06-12 | 3 |  |
+| @cigrainger | 2023-04-03 | 0 |  |
+| @cko | 2023-06-12 | 0 |  |
+| @clacke | 2023-06-12 | 2 |  |
+| @cobbal | 2023-06-12 | 1 |  |
+| @codec | 2023-08-23 | 1 |  |
+| @CodeLongAndProsper90 | 2023-05-31 | 1 |  |
+| @Cogitri | 2023-06-12 | 1 |  |
+| @colescott | 2023-06-12 | 0 |  |
+| @cript0nauta | 2023-06-03 | 9 |  |
+| @CrystalGamma | 2023-06-12 | 1 |  |
+| @cswank | 2023-06-12 | 0 |  |
+| @cust0dian | 2023-03-03 | 1 |  |
+| @cwoac | 2023-06-12 | 1 |  |
+| @dalance | 2023-10-20 | 0 |  |
+| @dancek | 2023-06-12 | 1 |  |
+| @daniyalsuri6 | 2023-09-04 | 1 |  |
+| @dbrock | 2023-06-12 | 3 |  |
+| @DeltaEvo | 2023-10-04 | 2 |  |
+| @divi255 | 2023-06-12 | 1 |  |
+| @djwf | 2023-06-12 | 1 |  |
+| @dlesl | 2023-08-07 | 22 |  |
+| @dmalikov | 2023-06-22 | 0 |  |
+| @DMills27 | 2023-08-23 | 3 |  |
+| @DmitryTsygankov | 2023-06-12 | 0 |  |
+| @dochang | 2023-06-12 | 5 |  |
+| @dpercy | 2023-06-12 | 1 |  |
+| @drperceptron | 2023-06-12 | 0 |  |
+| @DrSensor | 2023-07-29 | 1 |  |
+| @dsymbol | 2023-06-13 | 1 |  |
+| @ebbertd | 2023-07-05 | 1 |  |
+| @edbentley | 2023-06-12 | 1 |  |
+| @eddsteel | 2023-06-21 | 0 |  |
+| @ehegnes | 2023-06-12 | 0 |  |
+| @elkowar | 2023-06-12 | 2 |  |
+| @ericnorris | 2023-06-12 | 2 |  |
+| @erikryb | 2023-06-12 | 4 |  |
+| @Etjean | 2023-06-12 | 11 |  |
+| @evax | 2023-07-19 | 10 |  |
+| @Flameslice | 2023-06-12 | 1 |  |
+| @fmhoeger | 2023-12-01 | 2 |  |
+| @ForNeVeR | 2023-06-12 | 0 |  |
+| @fragamus | 2023-06-12 | 1 |  |
+| @fuzzdk | 2023-08-09 | 1 |  |
+| @fwc | 2023-07-23 | 3 |  |
+| @fxfactorial | 2023-06-12 | 1 |  |
+| @gabesoft | 2023-06-12 | 1 |  |
+| @Galagora | 2023-06-12 | 1 |  |
+| @gfrascadorio | 2023-06-12 | 4 |  |
+| @gila | 2023-06-12 | 0 |  |
+| @gin66 | 2023-06-12 | 1 |  |
+| @GKasparov | 2023-06-12 | 0 |  |
+| @gnxlxnxx | 2023-06-12 | 1 |  |
+| @goodrone | 2023-06-12 | 1 |  |
+| @gp2112 | 2023-10-29 | 2 |  |
+| @guillaumekoenig | 2023-06-12 | 0 |  |
+| @guserav | 2023-06-12 | 3 |  |
+| @HamelinDavid | 2023-06-13 | 2 |  |
+| @HarryMakes | 2023-06-12 | 0 |  |
+| @hbunke | 2023-06-12 | 4 |  |
+| @hectorj | 2023-12-26 | 2 |  |
+| @helium18 | 2023-06-12 | 1 |  |
+| @hhm0 | 2023-06-12 | 4 |  |
+| @hkjn | 2023-06-12 | 5 |  |
+| @hloeffler | 2023-06-12 | 1 |  |
+| @HolgerPeters | 2023-06-12 | 3 |  |
+| @hongchangwu | 2023-06-12 | 3 |  |
+| @hoppla20 | 2023-12-21 | 1 |  |
+| @hschaeidt | 2023-12-03 | 1 |  |
+| @htr | 2023-06-12 | 1 |  |
+| @Hyzual | 2023-09-05 | 2 |  |
+| @ianliu | 2023-09-17 | 1 |  |
+| @illiusdope | 2023-02-02 | 1 |  |
+| @ImExtends | 2023-06-12 | 1 |  |
+| @iquerejeta | 2023-07-03 | 1 |  |
+| @ironpinguin | 2023-07-19 | 0 |  |
+| @ivanmoreau | 2023-04-08 | 0 |  |
+| @j-keck | 2023-12-26 | 1 |  |
+| @jacbart | 2023-08-17 | 0 |  |
+| @jackgerrits | 2023-06-12 | 1 |  |
+| @jaduff | 2023-08-16 | 1 |  |
+| @jakelogemann | 2023-06-12 | 0 |  |
+| @jcspeegs | 2023-03-30 | 2 |  |
+| @jdagilliland | 2023-11-12 | 1 |  |
+| @jdahm | 2023-06-12 | 2 |  |
+| @jdbaldry | 2023-10-18 | 0 |  |
+| @jduan | 2023-12-06 | 1 |  |
+| @jefdaj | 2023-06-12 | 0 |  |
+| @jesseDMoore1994 | 2023-06-12 | 2 |  |
+| @jglukasik | 2023-06-12 | 6 |  |
+| @jhh | 2023-06-12 | 1 |  |
+| @jirkamarsik | 2023-06-12 | 15 |  |
+| @JohnMH | 2023-06-12 | 1 |  |
+| @JonaEnz | 2023-03-28 | 0 |  |
+| @jonnynightingale | 2023-06-12 | 1 |  |
+| @JosephSalisbury | 2023-06-12 | 1 |  |
+| @joshniemela | 2023-02-18 | 6 |  |
+| @jpierre03 | 2023-06-12 | 0 |  |
+| @jqueiroz | 2023-06-12 | 8 |  |
+| @jrpotter | 2023-06-12 | 1 |  |
+| @KaiHa | 2023-12-28 | 2 |  |
+| @kalebpace | 2023-08-31 | 3 |  |
+| @kazcw | 2023-06-12 | 5 |  |
+| @KentJames | 2023-06-12 | 2 |  |
+| @KibaFox | 2023-06-12 | 1 |  |
+| @kira64xyz | 2023-06-12 | 1 |  |
+| @klntsky | 2023-06-12 | 6 |  |
+| @kmcopper | 2023-06-12 | 0 |  |
+| @KnairdA | 2023-06-12 | 0 |  |
+| @kolbycrouch | 2023-06-12 | 4 |  |
+| @konimex | 2023-06-12 | 1 |  |
+| @koslambrou | 2023-06-12 | 3 |  |
+| @krzaczek | 2023-09-11 | 12 |  |
+| @ktrsoft | 2023-06-12 | 2 |  |
+| @L3afMe | 2023-07-10 | 1 |  |
+| @lambda-11235 | 2023-06-12 | 2 |  |
+| @lbpdt | 2023-04-03 | 4 |  |
+| @lde | 2023-06-12 | 2 |  |
+| @ldelelis | 2023-06-12 | 2 |  |
+| @ledif | 2023-06-12 | 1 |  |
+| @leemeichin | 2023-06-12 | 0 |  |
+| @leolavaur | 2023-06-12 | 1 |  |
+| @LeshaInc | 2023-06-12 | 1 |  |
+| @linc01n | 2023-06-12 | 0 |  |
+| @lowfatcomputing | 2023-06-12 | 0 |  |
+| @ltavard | 2023-06-12 | 1 |  |
+| @LucaGuerra | 2023-06-08 | 1 |  |
+| @lugarun | 2023-03-11 | 2 |  |
+| @lxea | 2023-06-12 | 0 |  |
+| @Lynty | 2023-06-12 | 1 |  |
+| @m-rey | 2023-10-12 | 1 |  |
+| @mac-chaffee | 2023-07-11 | 0 |  |
+| @MaddieM4 | 2023-06-12 | 1 |  |
+| @MadelineBaggins | 2023-10-12 | 1 |  |
+| @magnusjonsson | 2023-06-12 | 2 |  |
+| @maolonglong | 2023-11-22 | 1 |  |
+| @marler8997 | 2023-06-12 | 1 |  |
+| @MaskedBelgian | 2023-12-01 | 4 |  |
+| @mateodd25 | 2023-06-12 | 1 |  |
+| @matilde-ametrine | 2023-06-12 | 2 |  |
+| @MatthiasBenaets | 2023-08-04 | 16 |  |
+| @maurer | 2023-09-01 | 19 |  |
+| @Maxdamantus | 2023-06-12 | 1 |  |
+| @mbprtpmnr | 2023-06-12 | 1 |  |
+| @meisternu | 2023-06-12 | 5 |  |
+| @melchips | 2023-12-23 | 1 |  |
+| @mgdm | 2023-07-20 | 1 |  |
+| @mgregson | 2023-07-10 | 2 |  |
+| @mhaselsteiner | 2023-06-12 | 2 |  |
+| @michaeldonovan | 2023-08-19 | 1 |  |
+| @mikoim | 2023-06-12 | 7 |  |
+| @MilesBreslin | 2023-10-23 | 1 |  |
+| @mir06 | 2023-06-12 | 1 |  |
+| @mislavzanic | 2023-07-10 | 2 |  |
+| @monsieurp | 2023-06-12 | 2 |  |
+| @montag451 | 2023-08-05 | 13 |  |
+| @moosingin3space | 2023-06-12 | 0 |  |
+| @moredhel | 2023-06-12 | 0 |  |
+| @mostlyobvious | 2023-06-12 | 1 |  |
+| @mschristiansen | 2023-06-12 | 0 |  |
+| @mtesseract | 2023-06-12 | 1 |  |
+| @mwdomino | 2023-04-06 | 1 |  |
+| @mwilsoncoding | 2023-06-12 | 155 |  |
+| @Myrl | 2023-03-24 | 2 |  |
+| @nalbyuites | 2023-06-12 | 2 |  |
+| @namore | 2023-06-12 | 1 |  |
+| @nathanielbaxter | 2023-07-21 | 0 |  |
+| @nathyong | 2023-06-12 | 3 |  |
+| @nbsp | 2023-11-29 | 1 |  |
+| @ndl | 2023-06-12 | 28 |  |
+| @neeasade | 2023-07-26 | 2 |  |
+| @nikivdev | 2023-06-12 | 1 |  |
+| @nils-degroot | 2023-06-12 | 1 |  |
+| @nitsky | 2023-12-16 | 0 |  |
+| @nloomans | 2023-06-12 | 1 |  |
+| @novoxd | 2023-07-28 | 1 |  |
+| @nphilou | 2023-06-12 | 3 |  |
+| @NRHelmi | 2023-01-30 | 1 |  |
+| @oaksoaj | 2023-06-03 | 1 |  |
+| @odi | 2023-01-30 | 0 |  |
+| @oliverbunting | 2023-06-12 | 0 |  |
+| @onthestairs | 2023-12-09 | 2 |  |
+| @onur-ozkan | 2023-09-05 | 1 |  |
+| @ooliver1 | 2023-12-22 | 1 |  |
+| @ORichterSec | 2023-10-10 | 4 |  |
+| @Oro | 2023-06-12 | 6 |  |
+| @ovlach | 2023-12-31 | 2 |  |
+| @pakhfn | 2023-06-12 | 3 |  |
+| @paluh | 2023-04-14 | 1 |  |
+| @pashashocky | 2023-06-12 | 9 |  |
+| @pb- | 2023-12-17 | 1 |  |
+| @pbar1 | 2023-08-21 | 1 |  |
+| @philclifford | 2023-05-04 | 0 |  |
+| @pho | 2023-10-02 | 1 |  |
+| @photex | 2023-06-12 | 1 |  |
+| @PhotonQuantum | 2023-12-14 | 1 |  |
+| @pierrechevalier83 | 2023-06-12 | 0 |  |
+| @PlushBeaver | 2023-09-25 | 4 |  |
+| @polendri | 2023-06-12 | 0 |  |
+| @polyrod | 2023-06-12 | 1 |  |
+| @pop | 2023-06-12 | 1 |  |
+| @ProofOfKeags | 2023-06-12 | 3 |  |
+| @protoben | 2023-06-12 | 1 |  |
+| @PsyanticY | 2023-06-12 | 63 |  |
+| @QuentinI | 2023-06-12 | 1 |  |
+| @rafaelgg | 2023-06-12 | 0 |  |
+| @raquelgb | 2023-06-12 | 0 |  |
+| @refnil | 2023-07-24 | 0 |  |
+| @rgnns | 2023-06-12 | 1 |  |
+| @rgrinberg | 2023-06-12 | 1 |  |
+| @richardipsum | 2023-06-12 | 6 |  |
+| @ricochet | 2023-06-12 | 1 |  |
+| @rixed | 2023-06-12 | 3 |  |
+| @rkrzr | 2023-06-12 | 0 |  |
+| @rlupton20 | 2023-06-12 | 4 |  |
+| @rogarb | 2023-07-05 | 2 |  |
+| @rople380 | 2023-06-12 | 2 |  |
+| @rushmorem | 2023-06-12 | 13 |  |
+| @russell | 2023-06-12 | 1 |  |
+| @rvarago | 2023-06-12 | 4 |  |
+| @ryansydnor | 2023-06-12 | 8 |  |
+| @rybern | 2023-06-12 | 6 |  |
+| @samb96 | 2023-06-12 | 2 |  |
+| @saulecabrera | 2023-06-12 | 0 |  |
+| @ScarletHg | 2023-06-12 | 1 |  |
+| @scode | 2023-06-12 | 1 |  |
+| @SeanZicari | 2023-06-12 | 0 |  |
+| @sebbel | 2023-07-11 | 1 |  |
+| @sepi | 2023-06-12 | 2 |  |
+| @servalcatty | 2023-06-12 | 1 |  |
+| @shahrukh330 | 2023-06-12 | 2 |  |
+| @Shou | 2023-06-12 | 2 |  |
+| @Simarra | 2023-06-12 | 1 |  |
+| @SirSeruju | 2023-10-27 | 2 |  |
+| @slwst | 2023-10-27 | 1 |  |
+| @snapdgn | 2023-06-12 | 0 |  |
+| @snglth | 2023-06-12 | 1 |  |
+| @snyh | 2023-06-12 | 0 |  |
+| @spectre256 | 2023-06-13 | 1 |  |
+| @sputn1ck | 2023-07-19 | 1 |  |
+| @stackshadow | 2023-06-12 | 0 |  |
+| @Steell | 2023-06-12 | 1 |  |
+| @stefan-mihaila | 2023-06-12 | 1 |  |
+| @stephenmw | 2023-06-12 | 2 |  |
+| @strikerlulu | 2023-02-19 | 1 |  |
+| @stteague | 2023-06-13 | 1 |  |
+| @stumoss | 2023-06-12 | 1 |  |
+| @SuprDewd | 2023-06-12 | 1 |  |
+| @suvash | 2023-11-12 | 2 |  |
+| @swesterfeld | 2023-08-14 | 1 |  |
+| @swistak35 | 2023-06-12 | 1 |  |
+| @Szczyp | 2023-06-12 | 0 |  |
+| @t-chab | 2023-06-12 | 1 |  |
+| @tailhook | 2023-07-22 | 0 |  |
+| @takagiy | 2023-06-12 | 3 |  |
+| @tari | 2023-06-12 | 0 |  |
+| @tc-kaluza | 2023-12-04 | 1 |  |
+| @tejasag | 2023-06-12 | 1 |  |
+| @tesq0 | 2023-06-13 | 2 |  |
+| @thbkrshw | 2023-06-12 | 1 |  |
+| @TheKostins | 2023-06-14 | 0 |  |
+| @thelegy | 2023-10-18 | 4 |  |
+| @thmzlt | 2023-06-12 | 1 |  |
+| @thomasdesr | 2023-06-12 | 5 |  |
+| @tmarkovski | 2023-06-12 | 2 |  |
+| @tournemire | 2023-09-24 | 2 |  |
+| @travisbhartwell | 2023-06-12 | 0 |  |
+| @trobert | 2023-06-12 | 0 |  |
+| @tscholak | 2023-06-12 | 14 |  |
+| @TvoroG | 2023-06-12 | 16 |  |
+| @tylervick | 2023-12-27 | 0 |  |
+| @udono | 2023-06-12 | 6 |  |
+| @umazalakain | 2023-04-05 | 8 |  |
+| @uskudnik | 2023-06-12 | 5 |  |
+| @usrfriendly | 2023-06-12 | 1 |  |
+| @valeriangalliat | 2023-06-12 | 1 |  |
+| @varunpatro | 2023-06-12 | 1 |  |
+| @vcanadi | 2023-06-12 | 4 |  |
+| @velovix | 2023-11-21 | 0 |  |
+| @viktornordling | 2023-11-24 | 2 |  |
+| @VShell | 2023-06-12 | 6 |  |
+| @wandersoncferreira | 2023-06-12 | 0 |  |
+| @waynr | 2023-06-12 | 1 |  |
+| @wentam | 2023-11-27 | 3 |  |
+| @winpat | 2023-06-12 | 12 |  |
+| @wladmis | 2023-11-04 | 1 |  |
+| @wnklmnn | 2023-05-16 | 1 |  |
+| @wunderbrick | 2023-06-12 | 0 |  |
+| @xiorcale | 2023-06-12 | 6 |  |
+| @xnaveira | 2023-06-12 | 6 |  |
+| @xNWDD | 2023-06-12 | 0 |  |
+| @zagy | 2023-06-12 | 2 |  |
+| @zakkor | 2023-06-12 | 1 |  |
+| @zekestephens | 2023-06-12 | 4 |  |
+| @zfnmxt | 2023-11-22 | 1 |  |
+| @zohl | 2023-06-12 | 3 |  |
+| @zuzuleinen | 2023-06-12 | 0 |  |
+
+## 2024
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @0b11stan | 2024-11-27 | 2 |  |
+| @0x120581f | 2024-10-23 | 1 |  |
+| @0x3fiona | 2024-09-01 | 1 |  |
+| @a-camarillo | 2024-05-02 | 7 |  |
+| @Abdiramen | 2024-02-07 | 0 |  |
+| @abhi18av | 2024-09-27 | 0 |  |
+| @AbigailBuccaneer | 2024-02-25 | 4 |  |
+| @adnelson | 2024-11-04 | 0 |  |
+| @adriandole | 2024-12-14 | 1 |  |
+| @ajaxbits | 2024-09-25 | 2 |  |
+| @akshayka | 2024-03-20 | 3 |  |
+| @albertodvp | 2024-10-09 | 0 |  |
+| @alexanderjkslfj | 2024-10-29 | 1 |  |
+| @AlexSKaye | 2024-08-19 | 1 |  |
+| @alexymantha | 2024-11-01 | 1 |  |
+| @allusive-dev | 2024-02-16 | 0 |  |
+| @alx | 2024-09-02 | 1 |  |
+| @Aman9das | 2024-06-19 | 1 |  |
+| @andreisergiu98 | 2024-08-05 | 1 |  |
+| @andres-nav | 2024-12-13 | 1 |  |
+| @anugrahn1 | 2024-12-18 | 1 |  |
+| @ar1a | 2024-07-04 | 4 |  |
+| @arthurl | 2024-09-10 | 1 |  |
+| @aske | 2024-09-15 | 6 |  |
+| @auntieNeo | 2024-11-05 | 18 |  |
+| @austin-artificial | 2024-11-12 | 1 |  |
+| @aveltras | 2024-07-23 | 1 |  |
+| @Banh-Canh | 2024-09-04 | 1 |  |
+| @benxiao | 2024-10-31 | 12 |  |
+| @berryp | 2024-07-23 | 0 |  |
+| @bhootd | 2024-12-29 | 5 |  |
+| @billewanick | 2024-07-04 | 2 |  |
+| @Bloeckchengrafik | 2024-09-30 | 1 |  |
+| @bluskript | 2024-04-19 | 2 |  |
+| @bolasblack | 2024-01-30 | 2 |  |
+| @buurro | 2024-05-02 | 1 |  |
+| @CaitlinDavitt | 2024-09-16 | 1 |  |
+| @CarlosCraveiro | 2024-02-01 | 5 |  |
+| @casaca24 | 2024-09-27 | 1 |  |
+| @catouc | 2024-04-01 | 1 |  |
+| @CharlesHD | 2024-08-20 | 2 |  |
+| @cheeseecake | 2024-10-19 | 0 |  |
+| @Chickensoupwithrice | 2024-11-01 | 3 |  |
+| @ChrisPWill | 2024-11-13 | 1 |  |
+| @coolavery | 2024-11-22 | 1 |  |
+| @couchemar | 2024-03-15 | 3 |  |
+| @cwyc | 2024-07-04 | 1 |  |
+| @d4rkstar | 2024-06-20 | 1 |  |
+| @danbulant | 2024-11-11 | 1 |  |
+| @davorb | 2024-09-03 | 0 |  |
+| @Dawoox | 2024-04-06 | 1 |  |
+| @Demine0 | 2024-11-10 | 2 |  |
+| @dev-nis | 2024-03-03 | 1 |  |
+| @devplayer0 | 2024-07-06 | 3 |  |
+| @dingxiangfei2009 | 2024-10-29 | 0 |  |
+| @dipinhora | 2024-07-28 | 2 |  |
+| @dotmobo | 2024-11-20 | 2 |  |
+| @dragonginger10 | 2024-09-10 | 1 |  |
+| @ealasu | 2024-02-04 | 1 |  |
+| @eamsden | 2024-05-27 | 0 |  |
+| @EdenEast | 2024-09-17 | 1 |  |
+| @ederoyd46 | 2024-09-17 | 2 |  |
+| @edlimerkaj | 2024-06-09 | 2 |  |
+| @Eken-beep | 2024-04-07 | 1 |  |
+| @eklairs | 2024-12-18 | 1 |  |
+| @Eternity-Yarr | 2024-05-27 | 1 |  |
+| @eugenezastrogin | 2024-03-06 | 2 |  |
+| @f--t | 2024-10-13 | 3 |  |
+| @felix-andreas | 2024-04-10 | 3 |  |
+| @ffinkdevs | 2024-11-06 | 1 |  |
+| @figboy9 | 2024-10-02 | 0 |  |
+| @fitzgibbon | 2024-08-14 | 1 |  |
+| @fmarl | 2024-10-06 | 0 |  |
+| @Forden | 2024-05-17 | 1 |  |
+| @Forkk | 2024-07-04 | 2 |  |
+| @franciscod | 2024-06-05 | 0 |  |
+| @franzmondlichtmann | 2024-09-19 | 0 |  |
+| @fvckgrimm | 2024-07-22 | 1 |  |
+| @garaiza-93 | 2024-09-23 | 2 |  |
+| @gdinh | 2024-07-22 | 9 |  |
+| @goatchurchprime | 2024-12-23 | 1 |  |
+| @gpanders | 2024-09-21 | 0 |  |
+| @gpl | 2024-04-09 | 1 |  |
+| @gridaphobe | 2024-05-27 | 1 |  |
+| @gridbugs | 2024-01-23 | 1 |  |
+| @hcur | 2024-11-19 | 1 |  |
+| @HexSleeves | 2024-02-16 | 1 |  |
+| @Hornwall | 2024-07-08 | 1 |  |
+| @Huy-Ngo | 2024-09-13 | 4 |  |
+| @iAmMrinal0 | 2024-11-14 | 2 |  |
+| @if-loop69420 | 2024-11-15 | 1 |  |
+| @impl | 2024-12-14 | 4 |  |
+| @ineol | 2024-11-02 | 3 |  |
+| @ItsCrem | 2024-07-10 | 3 |  |
+| @j0xaf | 2024-06-09 | 1 |  |
+| @jakedevs | 2024-03-21 | 0 |  |
+| @jcmuller | 2024-02-17 | 1 |  |
+| @jdupak | 2024-10-05 | 1 |  |
+| @JetpackJackson | 2024-03-24 | 2 |  |
+| @jevy | 2024-08-15 | 1 |  |
+| @jigglycrumb | 2024-09-26 | 1 |  |
+| @jl178 | 2024-03-16 | 1 |  |
+| @jmgilman | 2024-03-21 | 4 |  |
+| @joamaki | 2024-01-24 | 2 |  |
+| @johnchildren | 2024-08-27 | 0 |  |
+| @johnjohnstone | 2024-05-22 | 1 |  |
+| @Johny-LPM | 2024-12-05 | 1 |  |
+| @joshua-cooper | 2024-04-28 | 1 |  |
+| @jpagex | 2024-07-06 | 1 |  |
+| @jrobinson-uk | 2024-06-07 | 1 |  |
+| @jtcoolen | 2024-03-07 | 4 |  |
+| @justinlime | 2024-07-24 | 3 |  |
+| @katanallama | 2024-09-04 | 1 |  |
+| @kevingriffin | 2024-06-24 | 1 |  |
+| @kf5grd | 2024-11-29 | 4 |  |
+| @kgtkr | 2024-03-26 | 1 |  |
+| @killercup | 2024-12-12 | 4 |  |
+| @kisonecat | 2024-02-26 | 1 |  |
+| @kranurag7 | 2024-10-28 | 3 |  |
+| @krloer | 2024-01-20 | 1 |  |
+| @krupkat | 2024-10-05 | 1 |  |
+| @KUD-00 | 2024-02-13 | 1 |  |
+| @kylelovestoad | 2024-07-27 | 1 |  |
+| @lachrymaLF | 2024-10-31 | 1 |  |
+| @leahneukirchen | 2024-06-09 | 2 |  |
+| @leo248 | 2024-01-25 | 1 |  |
+| @leonardoce | 2024-08-16 | 2 |  |
+| @lightbulbjim | 2024-12-20 | 1 |  |
+| @Ligthiago | 2024-08-19 | 4 |  |
+| @lizelive | 2024-04-23 | 0 |  |
+| @LouisDK1 | 2024-07-04 | 2 |  |
+| @lsf1re | 2024-12-11 | 1 |  |
+| @lucas-deangelis | 2024-07-07 | 2 |  |
+| @lukas-heiligenbrunner | 2024-08-25 | 1 |  |
+| @luna-1024 | 2024-12-14 | 1 |  |
+| @MajesticMullet | 2024-12-04 | 0 |  |
+| @manojkarthick | 2024-06-15 | 3 |  |
+| @manyinsects | 2024-12-14 | 1 |  |
+| @martijnvermaat | 2024-05-29 | 1 |  |
+| @martinbaillie | 2024-10-29 | 3 |  |
+| @marzipankaiser | 2024-03-05 | 1 |  |
+| @MathisFederico | 2024-12-21 | 2 |  |
+| @matthias-Q | 2024-06-10 | 1 |  |
+| @maxstrid | 2024-07-14 | 0 |  |
+| @maxxk | 2024-01-31 | 8 |  |
+| @mdlayher | 2024-10-13 | 5 |  |
+| @mdr | 2024-03-26 | 1 |  |
+| @meithecatte | 2024-04-04 | 4 |  |
+| @mgdelacroix | 2024-04-24 | 7 |  |
+| @michojel | 2024-09-15 | 5 |  |
+| @milogert | 2024-01-22 | 2 |  |
+| @mktip | 2024-04-03 | 1 |  |
+| @mnacamura | 2024-03-20 | 8 |  |
+| @mredaelli | 2024-08-30 | 0 |  |
+| @mt-caret | 2024-05-20 | 10 |  |
+| @NamesCode | 2024-09-12 | 1 |  |
+| @NelsonJeppesen | 2024-09-08 | 0 |  |
+| @NinjaFB | 2024-01-24 | 0 |  |
+| @nitrocode | 2024-04-12 | 0 |  |
+| @nova-r | 2024-06-14 | 2 |  |
+| @npatsakula | 2024-07-04 | 13 |  |
+| @nzbr | 2024-05-17 | 1 |  |
+| @o0th | 2024-06-05 | 1 |  |
+| @oliver-koss | 2024-01-31 | 4 |  |
+| @oliver-ni | 2024-09-17 | 1 |  |
+| @omgbebebe | 2024-02-11 | 2 |  |
+| @ondt | 2024-10-27 | 0 |  |
+| @opeik | 2024-07-26 | 0 |  |
+| @orhun | 2024-05-28 | 1 |  |
+| @ottoblep | 2024-10-04 | 1 |  |
+| @oyren | 2024-07-17 | 5 |  |
+| @pandanz | 2024-12-20 | 1 |  |
+| @Parasrah | 2024-04-23 | 1 |  |
+| @pelme | 2024-12-12 | 2 |  |
+| @phrogg | 2024-08-20 | 2 |  |
+| @pjjw | 2024-10-28 | 5 |  |
+| @pladypus | 2024-06-22 | 1 |  |
+| @plcplc | 2024-06-08 | 1 |  |
+| @portothree | 2024-10-15 | 1 |  |
+| @postgnostic | 2024-10-10 | 1 |  |
+| @pouya-abbassi | 2024-12-29 | 1 |  |
+| @Prillan | 2024-10-22 | 2 |  |
+| @quodlibetor | 2024-07-10 | 1 |  |
+| @r3n3gad3p3arl | 2024-11-27 | 1 |  |
+| @ragnard | 2024-06-19 | 26 |  |
+| @rconybea | 2024-05-23 | 2 |  |
+| @rettetdemdativ | 2024-03-11 | 1 |  |
+| @rexxDigital | 2024-10-15 | 1 |  |
+| @rguevara84 | 2024-12-15 | 2 |  |
+| @rkitover | 2024-07-28 | 4 |  |
+| @robberer | 2024-11-04 | 8 |  |
+| @rongcuid | 2024-11-02 | 2 |  |
+| @rostan-t | 2024-02-20 | 2 |  |
+| @rster2002 | 2024-04-18 | 1 |  |
+| @rtimush | 2024-11-04 | 1 |  |
+| @rudolfvesely | 2024-05-11 | 0 |  |
+| @rvnstn | 2024-01-09 | 1 |  |
+| @samdroid-apps | 2024-09-08 | 3 |  |
+| @sbond75 | 2024-04-21 | 1 |  |
+| @sciabarracom | 2024-06-20 | 1 |  |
+| @sdier | 2024-05-26 | 1 |  |
+| @SEbbaDK | 2024-11-05 | 2 |  |
+| @sehqlr | 2024-12-31 | 0 |  |
+| @serge-belov | 2024-12-30 | 9 |  |
+| @shayne | 2024-10-16 | 1 |  |
+| @sheganinans | 2024-04-01 | 1 |  |
+| @siddharthdhakane | 2024-01-22 | 2 |  |
+| @simonhammes | 2024-05-21 | 1 |  |
+| @simonvandel | 2024-09-02 | 18 |  |
+| @sioodmy | 2024-08-08 | 1 |  |
+| @sixstring982 | 2024-02-23 | 18 |  |
+| @sofuture | 2024-02-13 | 0 |  |
+| @starzation | 2024-07-30 | 3 |  |
+| @StillToad | 2024-07-23 | 1 |  |
+| @t4sm5n | 2024-04-01 | 1 |  |
+| @talkara | 2024-07-04 | 2 |  |
+| @Taneb | 2024-12-18 | 2 |  |
+| @tanneberger | 2024-09-28 | 2 |  |
+| @thled | 2024-11-11 | 1 |  |
+| @tholoo | 2024-03-29 | 2 |  |
+| @thpham | 2024-12-14 | 2 |  |
+| @TimPut | 2024-03-24 | 1 |  |
+| @tljuniper | 2024-09-02 | 2 |  |
+| @Tomahna | 2024-11-14 | 5 |  |
+| @tomaskala | 2024-07-20 | 4 |  |
+| @tomhoule | 2024-12-10 | 0 |  |
+| @travgm | 2024-12-05 | 1 |  |
+| @tviti | 2024-10-22 | 3 |  |
+| @twitchy0 | 2024-08-25 | 4 |  |
+| @umlx5h | 2024-07-09 | 1 |  |
+| @unclamped | 2024-11-19 | 2 |  |
+| @uwap | 2024-02-17 | 0 |  |
+| @vglfr | 2024-07-22 | 2 |  |
+| @viniciusmuller | 2024-07-29 | 1 |  |
+| @vq | 2024-08-27 | 3 |  |
+| @vsharathchandra | 2024-12-05 | 1 |  |
+| @waiting-for-dev | 2024-10-04 | 1 |  |
+| @wildsebastian | 2024-07-28 | 2 |  |
+| @wilsonehusin | 2024-05-24 | 1 |  |
+| @ymeister | 2024-08-04 | 2 |  |
+| @yoav-lavi | 2024-08-27 | 1 |  |
+
+## 2025
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @0nyr | 2025-09-12 | 1 |  |
+| @13621 | 2025-09-27 | 2 |  |
+| @404Wolf | 2025-07-05 | 3 |  |
+| @6AA4FD | 2025-07-03 | 1 |  |
+| @8-bit-fox | 2025-02-27 | 1 |  |
+| @A-jay98 | 2025-04-14 | 658 |  |
+| @A1ca7raz | 2025-10-08 | 4 |  |
+| @abustany | 2025-02-24 | 2 |  |
+| @adelbertc | 2025-03-13 | 2 |  |
+| @adhityaravi | 2025-09-29 | 4 |  |
+| @aespinosa | 2025-10-04 | 1 |  |
+| @afranchuk | 2025-07-07 | 0 |  |
+| @agbrooks | 2025-07-19 | 13 |  |
+| @akavel | 2025-03-16 | 4 |  |
+| @akhilmhdh | 2025-03-13 | 0 |  |
+| @akkesm | 2025-05-19 | 0 |  |
+| @akru | 2025-09-07 | 3 |  |
+| @albakham | 2025-07-03 | 6 |  |
+| @ALEX11BR | 2025-02-23 | 1 |  |
+| @Amanse | 2025-05-18 | 1 |  |
+| @andehen | 2025-07-03 | 1 |  |
+| @andrewgigena | 2025-06-22 | 1 |  |
+| @angristan | 2025-09-15 | 1 |  |
+| @anirrudh | 2025-08-11 | 2 |  |
+| @Anton-Latukha | 2025-09-21 | 13 |  |
+| @ArchercatNEO | 2025-10-14 | 2 |  |
+| @ardubev16 | 2025-02-17 | 1 |  |
+| @ardumont | 2025-07-03 | 5 |  |
+| @areif-dev | 2025-01-29 | 1 |  |
+| @arkivm | 2025-04-15 | 9 |  |
+| @asappia | 2025-04-21 | 1 |  |
+| @asauzeau | 2025-09-14 | 2 |  |
+| @AsbjornOlling | 2025-10-08 | 1 |  |
+| @ashish0kumar | 2025-08-20 | 4 |  |
+| @atar13 | 2025-03-15 | 1 |  |
+| @AtaraxiaSjel | 2025-08-21 | 0 |  |
+| @atkrad | 2025-07-03 | 0 |  |
+| @avitex | 2025-07-03 | 0 |  |
+| @azazak123 | 2025-07-18 | 1 |  |
+| @Balssh | 2025-05-30 | 1 |  |
+| @BANanaD3V | 2025-07-04 | 1 |  |
+| @barab-i | 2025-07-06 | 1 |  |
+| @BarrOff | 2025-06-25 | 2 |  |
+| @bhansconnect | 2025-07-24 | 1 |  |
+| @BhasherBEL | 2025-09-20 | 1 |  |
+| @bjesus | 2025-09-13 | 2 |  |
+| @BlankParticle | 2025-06-19 | 1 |  |
+| @blghnks | 2025-06-19 | 1 |  |
+| @bootstrap-prime | 2025-07-03 | 0 |  |
+| @boozedog | 2025-01-20 | 1 |  |
+| @brahyerr | 2025-02-16 | 0 |  |
+| @bretek | 2025-08-19 | 1 |  |
+| @brpaz | 2025-09-27 | 1 |  |
+| @bwkam | 2025-07-03 | 4 |  |
+| @bwlang | 2025-07-04 | 1 |  |
+| @c00w | 2025-07-24 | 0 |  |
+| @callumio | 2025-09-02 | 17 |  |
+| @camcalaquian | 2025-03-26 | 1 |  |
+| @caperren | 2025-09-02 | 1 |  |
+| @carlosdagos | 2025-09-21 | 11 |  |
+| @casey | 2025-03-16 | 2 |  |
+| @cbleslie | 2025-09-18 | 1 |  |
+| @chai-yuan | 2025-09-08 | 1 |  |
+| @changlinli | 2025-09-14 | 3 |  |
+| @charB66 | 2025-04-19 | 2 |  |
+| @chekoopa | 2025-07-03 | 1 |  |
+| @chuahou | 2025-09-24 | 1 |  |
+| @clemjvdm | 2025-01-09 | 4 |  |
+| @coat | 2025-02-25 | 1 |  |
+| @cofob | 2025-04-13 | 1 |  |
+| @commandodev | 2025-07-03 | 2 |  |
+| @ConradMearns | 2025-09-18 | 1 |  |
+| @CorbanR | 2025-01-20 | 1 |  |
+| @cpages | 2025-07-03 | 2 |  |
+| @Creator54 | 2025-09-18 | 3 |  |
+| @cryptix | 2025-01-23 | 4 |  |
+| @ctron | 2025-02-12 | 2 |  |
+| @d4ilyrun | 2025-04-29 | 0 |  |
+| @dalpd | 2025-03-18 | 5 |  |
+| @DAlperin | 2025-09-18 | 1 |  |
+| @dan-kc | 2025-06-29 | 1 |  |
+| @dandedotdev | 2025-07-15 | 1 |  |
+| @danihek | 2025-09-04 | 1 |  |
+| @dariof4 | 2025-07-03 | 1 |  |
+| @davegallant | 2025-07-27 | 4 |  |
+| @david-sawatzke | 2025-09-02 | 2 |  |
+| @dbirks | 2025-04-08 | 8 |  |
+| @debling | 2025-08-16 | 2 |  |
+| @deeengan | 2025-05-24 | 0 |  |
+| @deemp | 2025-09-25 | 1 |  |
+| @delehef | 2025-01-29 | 2 |  |
+| @Denommus | 2025-08-18 | 11 |  |
+| @deudz | 2025-07-09 | 1 |  |
+| @developer-guy | 2025-06-25 | 18 |  |
+| @devins2518 | 2025-09-13 | 2 |  |
+| @dfithian | 2025-01-06 | 10 |  |
+| @dfoxfranke | 2025-07-04 | 4 |  |
+| @dgliwka | 2025-06-02 | 4 |  |
+| @DGollings | 2025-01-01 | 2 |  |
+| @dguenther | 2025-05-25 | 1 |  |
+| @diadatp | 2025-09-14 | 2 |  |
+| @diegs | 2025-03-11 | 0 |  |
+| @diogomdp | 2025-10-08 | 2 |  |
+| @ditsuke | 2025-07-03 | 1 |  |
+| @djanatyn | 2025-10-13 | 12 |  |
+| @dje4321 | 2025-09-15 | 0 |  |
+| @dlurak | 2025-06-21 | 1 |  |
+| @Dopplerian | 2025-01-02 | 1 |  |
+| @dottedmag | 2025-07-03 | 2 |  |
+| @dpaetzel | 2025-09-06 | 2 |  |
+| @dretyuiop | 2025-01-04 | 1 |  |
+| @dsalwasser | 2025-10-12 | 1 |  |
+| @dxwil | 2025-10-20 | 1 |  |
+| @dylan-gonzalez | 2025-09-18 | 2 |  |
+| @dysinger | 2025-07-03 | 4 |  |
+| @eikek | 2025-07-19 | 1 |  |
+| @einetuer | 2025-10-17 | 7 |  |
+| @elatov | 2025-03-07 | 1 |  |
+| @elizagamedev | 2025-09-12 | 1 |  |
+| @elliott-farrall | 2025-09-02 | 1 |  |
+| @elpdt852 | 2025-09-19 | 1 |  |
+| @emanueleperuffo | 2025-08-19 | 3 |  |
+| @Endle | 2025-10-09 | 1 |  |
+| @eopb | 2025-04-24 | 0 |  |
+| @eownerdead | 2025-03-17 | 1 |  |
+| @ericbmerritt | 2025-03-16 | 18 |  |
+| @erikbackman | 2025-04-09 | 1 |  |
+| @eshrh | 2025-01-13 | 1 |  |
+| @ethindp | 2025-07-03 | 8 |  |
+| @ethinx | 2025-07-25 | 0 |  |
+| @evris99 | 2025-03-13 | 1 |  |
+| @EwuUwe | 2025-04-12 | 1 |  |
+| @fatpat | 2025-07-03 | 1 |  |
+| @fd | 2025-08-11 | 4 |  |
+| @fehrenbach | 2025-01-19 | 1 |  |
+| @FGRCL | 2025-05-09 | 1 |  |
+| @fiq | 2025-05-25 | 1 |  |
+| @fkautz | 2025-07-03 | 4 |  |
+| @florentc | 2025-07-03 | 4 |  |
+| @fluffynukeit | 2025-07-03 | 0 |  |
+| @fmthoma | 2025-07-03 | 0 |  |
+| @fps | 2025-07-03 | 0 |  |
+| @ftsimas | 2025-04-07 | 2 |  |
+| @gauravghodinde | 2025-04-28 | 1 |  |
+| @gavinrogers | 2025-09-20 | 1 |  |
+| @Gobidev | 2025-01-23 | 1 |  |
+| @Gordon-BP | 2025-02-05 | 3 |  |
+| @greizgh | 2025-09-29 | 1 |  |
+| @guyonvarch | 2025-09-24 | 1 |  |
+| @h3cth0r | 2025-03-09 | 2 |  |
+| @HadziqM | 2025-10-03 | 1 |  |
+| @hamzaremmal | 2025-05-17 | 3 |  |
+| @hardselius | 2025-06-12 | 3 |  |
+| @harryposner | 2025-05-10 | 1 |  |
+| @HaskellHegemonie | 2025-10-20 | 1 |  |
+| @hawkw | 2025-09-13 | 2 |  |
+| @hazel-ocean | 2025-09-10 | 0 |  |
+| @hce | 2025-05-26 | 2 |  |
+| @hdhog | 2025-03-19 | 0 |  |
+| @heichro | 2025-09-10 | 1 |  |
+| @heyimnova | 2025-01-17 | 13 |  |
+| @Hoverbear | 2025-07-03 | 3 |  |
+| @i01011001 | 2025-03-05 | 1 |  |
+| @iand675 | 2025-05-01 | 4 |  |
+| @idabzo | 2025-06-29 | 0 |  |
+| @idontgetoutmuch | 2025-07-03 | 16 |  |
+| @ik-nz | 2025-05-08 | 0 |  |
+| @ilyist | 2025-08-01 | 0 |  |
+| @imalsogreg | 2025-07-04 | 1 |  |
+| @imrying | 2025-09-19 | 1 |  |
+| @imsuck | 2025-04-24 | 1 |  |
+| @IsotoxalDev | 2025-09-30 | 1 |  |
+| @ivan-timokhin | 2025-02-02 | 1 |  |
+| @ixhbinphoenix | 2025-06-21 | 1 |  |
+| @j-brn | 2025-05-04 | 17 |  |
+| @j-hui | 2025-07-03 | 2 |  |
+| @j-mendez | 2025-05-27 | 1 |  |
+| @j1nxie | 2025-07-01 | 1 |  |
+| @jab | 2025-09-18 | 2 |  |
+| @JachymPutta | 2025-04-21 | 1 |  |
+| @jali-clarke | 2025-07-03 | 0 |  |
+| @Jedsek | 2025-09-02 | 2 |  |
+| @JetHair | 2025-05-17 | 2 |  |
+| @jgarte | 2025-04-24 | 1 |  |
+| @Jiehong | 2025-08-23 | 1 |  |
+| @jirkadanek | 2025-07-20 | 1 |  |
+| @jljox | 2025-08-25 | 3 |  |
+| @jmc-figueira | 2025-02-10 | 41 |  |
+| @jmettes | 2025-07-03 | 1 |  |
+| @joealsubash | 2025-02-11 | 1 |  |
+| @johnpyp | 2025-07-14 | 1 |  |
+| @jokogr | 2025-10-19 | 9 |  |
+| @jooooscha | 2025-06-13 | 0 |  |
+| @josephsurin | 2025-08-16 | 1 |  |
+| @joshainglis | 2025-02-03 | 7 |  |
+| @jpts | 2025-01-26 | 2 |  |
+| @jshort | 2025-01-11 | 1 |  |
+| @jtszalay | 2025-09-22 | 1 |  |
+| @julian-hoch | 2025-08-22 | 1 |  |
+| @JulianFP | 2025-06-25 | 2 |  |
+| @k0001 | 2025-01-06 | 73 |  |
+| @kagehisa | 2025-04-25 | 1 |  |
+| @kayhide | 2025-06-09 | 1 |  |
+| @kaylorben | 2025-04-28 | 1 |  |
+| @kbudde | 2025-05-31 | 1 |  |
+| @kcalvinalvin | 2025-09-02 | 4 |  |
+| @keller00 | 2025-01-10 | 1 |  |
+| @khumba | 2025-07-03 | 1 |  |
+| @kidonng | 2025-07-03 | 4 |  |
+| @klchen0112 | 2025-09-10 | 3 |  |
+| @klDen | 2025-07-03 | 1 |  |
+| @koozz | 2025-10-10 | 3 |  |
+| @kototama | 2025-07-03 | 1 |  |
+| @KristianAN | 2025-08-19 | 1 |  |
+| @ktechmidas | 2025-09-05 | 3 |  |
+| @kvz | 2025-07-25 | 1 |  |
+| @KyleOndy | 2025-09-17 | 3 |  |
+| @kyrias | 2025-03-02 | 1 |  |
+| @l0go | 2025-01-13 | 3 |  |
+| @laikq | 2025-07-03 | 7 |  |
+| @lamarios | 2025-04-13 | 1 |  |
+| @lejonet | 2025-06-25 | 0 |  |
+| @LEXUGE | 2025-09-26 | 1 |  |
+| @lheintzmann1 | 2025-05-20 | 1 |  |
+| @liam-murphy14 | 2025-07-16 | 9 |  |
+| @Liam-Weitzel | 2025-09-18 | 1 |  |
+| @lihop | 2025-07-30 | 13 |  |
+| @LilleAila | 2025-05-09 | 1 |  |
+| @lillycham | 2025-07-03 | 1 |  |
+| @lo1tuma | 2025-07-30 | 2 |  |
+| @lodi | 2025-07-03 | 3 |  |
+| @loskutov | 2025-08-11 | 2 |  |
+| @lrewega | 2025-09-08 | 1 |  |
+| @lucastso10 | 2025-09-18 | 3 |  |
+| @lukaslihotzki | 2025-04-12 | 4 |  |
+| @lutzberger | 2025-06-25 | 2 |  |
+| @luxzeitlos | 2025-09-07 | 5 |  |
+| @lxwntr | 2025-06-25 | 4 |  |
+| @m04f | 2025-07-11 | 3 |  |
+| @mahtaran | 2025-07-11 | 2 |  |
+| @makeding | 2025-01-28 | 1 |  |
+| @malyn | 2025-09-12 | 6 |  |
+| @MarchCraft | 2025-03-29 | 1 |  |
+| @marcus7070 | 2025-06-25 | 2 |  |
+| @marenz2569 | 2025-09-28 | 3 |  |
+| @mariaa144 | 2025-07-03 | 4 |  |
+| @markbeep | 2025-04-15 | 1 |  |
+| @markus-heinrich | 2025-06-04 | 2 |  |
+| @markusscherer | 2025-08-20 | 1 |  |
+| @marnas | 2025-09-17 | 1 |  |
+| @marnym | 2025-07-04 | 1 |  |
+| @mart-mihkel | 2025-10-12 | 2 |  |
+| @MartinRamm | 2025-07-03 | 2 |  |
+| @masaeedu | 2025-07-03 | 0 |  |
+| @materusPL | 2025-09-18 | 1 |  |
+| @matrss | 2025-07-22 | 1 |  |
+| @mattdef | 2025-08-14 | 0 |  |
+| @matteobongio | 2025-09-18 | 1 |  |
+| @matthewdargan | 2025-04-04 | 2 |  |
+| @matthuszagh | 2025-09-18 | 26 |  |
+| @Mazurel | 2025-08-19 | 7 |  |
+| @mccartykim | 2025-05-18 | 3 |  |
+| @mcjocobe | 2025-09-05 | 1 |  |
+| @mdaiter | 2025-10-04 | 3 |  |
+| @melias122 | 2025-02-28 | 1 |  |
+| @mfossen | 2025-03-13 | 1 |  |
+| @mi-ael | 2025-03-07 | 1 |  |
+| @michzappa | 2025-09-24 | 1 |  |
+| @MikePlayle | 2025-06-25 | 1 |  |
+| @Mikutut | 2025-06-23 | 5 |  |
+| @mimvoid | 2025-08-23 | 4 |  |
+| @mirrorwitch | 2025-07-03 | 1 |  |
+| @mkgvt | 2025-07-03 | 3 |  |
+| @mlaradji | 2025-10-04 | 6 |  |
+| @mlvzk | 2025-04-11 | 1 |  |
+| @mmkamron | 2025-09-24 | 1 |  |
+| @mmusnjak | 2025-03-18 | 7 |  |
+| @moaxcp | 2025-07-03 | 8 |  |
+| @mofrim | 2025-10-10 | 1 |  |
+| @MonkieeBoi | 2025-08-14 | 1 |  |
+| @MortenSlingsby | 2025-09-10 | 10 |  |
+| @mpcsh | 2025-01-15 | 1 |  |
+| @mpoquet | 2025-03-17 | 5 |  |
+| @MrFreezeex | 2025-06-03 | 2 |  |
+| @mrkkrp | 2025-02-17 | 3 |  |
+| @MrTarantoga | 2025-07-03 | 2 |  |
+| @msoos | 2025-05-17 | 0 |  |
+| @msteen | 2025-01-19 | 29 |  |
+| @mstrangfeld | 2025-04-21 | 1 |  |
+| @MulliganSecurity | 2025-10-10 | 1 |  |
+| @mymindstorm | 2025-09-18 | 0 |  |
+| @n-hass | 2025-07-03 | 1 |  |
+| @n00b0ss | 2025-10-04 | 2 |  |
+| @naelstrof | 2025-03-12 | 1 |  |
+| @nbren12 | 2025-09-02 | 2 |  |
+| @nckx | 2025-09-27 | 0 |  |
+| @negatethis | 2025-05-21 | 1 |  |
+| @Net-Mist | 2025-09-12 | 3 |  |
+| @Neurofibromin | 2025-08-26 | 1 |  |
+| @nhooyr | 2025-07-03 | 0 |  |
+| @nixbitcoin | 2025-03-10 | 1 |  |
+| @nomis | 2025-08-26 | 1 |  |
+| @NomisIV | 2025-07-03 | 3 |  |
+| @Noodlesalat | 2025-06-09 | 1 |  |
+| @notpeelz | 2025-07-03 | 17 |  |
+| @NOTtheMessiah | 2025-01-26 | 0 |  |
+| @novmar | 2025-04-24 | 0 |  |
+| @nullishamy | 2025-09-10 | 1 |  |
+| @nwhirschfeld | 2025-02-15 | 1 |  |
+| @nxm | 2025-08-21 | 1 |  |
+| @nzhang-zh | 2025-06-28 | 1 |  |
+| @oberblastmeister | 2025-07-03 | 1 |  |
+| @ofek | 2025-08-13 | 2 |  |
+| @olynch | 2025-03-16 | 6 |  |
+| @onixie | 2025-07-03 | 1 |  |
+| @orbekk | 2025-07-03 | 1 |  |
+| @orthros | 2025-06-25 | 1 |  |
+| @p3psi-boo | 2025-09-24 | 1 |  |
+| @pabloaul | 2025-08-05 | 3 |  |
+| @paholg | 2025-09-24 | 0 |  |
+| @PapayaJackal | 2025-04-26 | 13 |  |
+| @paulsmith | 2025-07-03 | 1 |  |
+| @pcarrier | 2025-09-18 | 2 |  |
+| @pedropombeiro | 2025-07-04 | 1 |  |
+| @perstarkse | 2025-08-23 | 4 |  |
+| @petrosagg | 2025-07-03 | 1 |  |
+| @phryneas | 2025-09-30 | 3 |  |
+| @PierreBeucher | 2025-07-04 | 1 |  |
+| @PkmX | 2025-05-21 | 2 |  |
+| @plebhash | 2025-07-10 | 1 |  |
+| @pnelson | 2025-07-03 | 2 |  |
+| @podium868909 | 2025-09-18 | 2 |  |
+| @Pokeylooted | 2025-06-08 | 1 |  |
+| @prit342 | 2025-03-11 | 1 |  |
+| @proofconstruction | 2025-03-25 | 1 |  |
+| @psydvl | 2025-01-07 | 2 |  |
+| @Ptival | 2025-07-03 | 2 |  |
+| @puckipedia | 2025-06-13 | 1 |  |
+| @PuercoPop | 2025-05-01 | 16 |  |
+| @q60 | 2025-05-15 | 4 |  |
+| @QuiNzX | 2025-07-31 | 1 |  |
+| @Rampoina | 2025-09-18 | 2 |  |
+| @rastertail | 2025-07-03 | 2 |  |
+| @rbreslow | 2025-07-27 | 2 |  |
+| @rbvermaa | 2025-07-03 | 5 |  |
+| @rdnetto | 2025-07-03 | 1 |  |
+| @RealTirex | 2025-08-18 | 1 |  |
+| @regadas | 2025-06-18 | 1 |  |
+| @ret2pop | 2025-03-18 | 1 |  |
+| @ri-char | 2025-08-10 | 1 |  |
+| @rickynils | 2025-06-19 | 1 |  |
+| @rksm | 2025-04-19 | 2 |  |
+| @rlwrnc | 2025-01-16 | 1 |  |
+| @robaca | 2025-08-01 | 1 |  |
+| @robinkrahl | 2025-01-15 | 2 |  |
+| @rosehobgoblin | 2025-01-19 | 1 |  |
+| @rotaerk | 2025-03-11 | 10 |  |
+| @RoyDubnium | 2025-05-30 | 1 |  |
+| @royneary | 2025-03-16 | 1 |  |
+| @rraval | 2025-09-16 | 2 |  |
+| @rtreffer | 2025-06-25 | 2 |  |
+| @rubikcubed | 2025-07-18 | 1 |  |
+| @Samyak2 | 2025-04-19 | 1 |  |
+| @sauyon | 2025-02-10 | 4 |  |
+| @sbellem | 2025-04-15 | 0 |  |
+| @sboosali | 2025-07-03 | 0 |  |
+| @scaredmushroom | 2025-07-03 | 0 |  |
+| @scolobb | 2025-10-17 | 2 |  |
+| @screendriver | 2025-07-25 | 1 |  |
+| @seanrmurphy | 2025-09-18 | 4 |  |
+| @sebrut | 2025-08-02 | 1 |  |
+| @secona | 2025-08-16 | 1 |  |
+| @seirl | 2025-09-10 | 3 |  |
+| @sengaya | 2025-01-12 | 1 |  |
+| @sentientmonkey | 2025-10-14 | 1 |  |
+| @sents | 2025-01-14 | 1 |  |
+| @sepiabrown | 2025-08-19 | 1 |  |
+| @seppeljordan | 2025-09-14 | 7 |  |
+| @septem9er | 2025-07-11 | 2 |  |
+| @sequencer | 2025-09-08 | 1 |  |
+| @serge-sans-paille | 2025-03-31 | 1 |  |
+| @shadaj | 2025-06-25 | 2 |  |
+| @shenlebantongying | 2025-04-21 | 1 |  |
+| @shiryel | 2025-07-03 | 64 |  |
+| @shortcord | 2025-08-26 | 1 |  |
+| @sinrohit | 2025-03-29 | 1 |  |
+| @sir4ur0n | 2025-07-03 | 4 |  |
+| @sjmonson | 2025-04-22 | 1 |  |
+| @SnO2WMaN | 2025-10-15 | 0 |  |
+| @snpschaaf | 2025-09-17 | 7 |  |
+| @sontek | 2025-01-15 | 1 |  |
+| @sophrosyne97 | 2025-07-03 | 2 |  |
+| @stellessia | 2025-06-11 | 1 |  |
+| @steshaw | 2025-07-20 | 1 |  |
+| @storvik | 2025-05-16 | 3 |  |
+| @Stupremee | 2025-08-29 | 1 |  |
+| @sxmair | 2025-08-12 | 1 |  |
+| @syedmoizurrehman | 2025-03-10 | 2 |  |
+| @taikx4 | 2025-06-18 | 6 |  |
+| @taketwo | 2025-03-21 | 1 |  |
+| @TakWolf | 2025-06-18 | 12 |  |
+| @taylor1791 | 2025-09-08 | 1 |  |
+| @Technical27 | 2025-05-23 | 2 |  |
+| @TethysSvensson | 2025-07-03 | 4 |  |
+| @textshell | 2025-04-10 | 1 |  |
+| @tgharib | 2025-07-03 | 1 |  |
+| @Thao-Tran | 2025-09-13 | 5 |  |
+| @themaxhero | 2025-07-08 | 1 |  |
+| @TheRealKeto | 2025-08-22 | 2 |  |
+| @TheTaoOfSu | 2025-05-26 | 2 |  |
+| @thomaslepoix | 2025-03-15 | 2 |  |
+| @ThomasMader | 2025-07-03 | 0 |  |
+| @Thunderbottom | 2025-06-14 | 1 |  |
+| @tiramiseb | 2025-07-23 | 2 |  |
+| @tiredofit | 2025-09-02 | 1 |  |
+| @tomjnixon | 2025-05-06 | 2 |  |
+| @TomSmeets | 2025-07-03 | 3 |  |
+| @tphanir | 2025-09-07 | 1 |  |
+| @tri-ler | 2025-04-26 | 0 |  |
+| @troydm | 2025-05-13 | 16 |  |
+| @tshaynik | 2025-06-09 | 1 |  |
+| @TsubakiDev | 2025-05-16 | 1 |  |
+| @ttschnz | 2025-06-21 | 1 |  |
+| @twesterhout | 2025-06-25 | 3 |  |
+| @TyberiusPrime | 2025-09-11 | 22 |  |
+| @ufUNnxagpM | 2025-05-24 | 1 |  |
+| @Unkn0wnCat | 2025-06-25 | 0 |  |
+| @UnsolvedCypher | 2025-03-04 | 2 |  |
+| @valebes | 2025-03-26 | 1 |  |
+| @Vanadium5000 | 2025-10-20 | 1 |  |
+| @vasissualiyp | 2025-07-27 | 2 |  |
+| @versality | 2025-01-30 | 1 |  |
+| @volfyd | 2025-07-03 | 1 |  |
+| @vrinek | 2025-09-07 | 0 |  |
+| @wahtique | 2025-03-11 | 1 |  |
+| @wd15 | 2025-01-30 | 18 |  |
+| @welteki | 2025-07-24 | 3 |  |
+| @WhiteBlackGoose | 2025-07-27 | 1 |  |
+| @whtsht | 2025-01-11 | 1 |  |
+| @willbush | 2025-07-04 | 1 |  |
+| @wr7 | 2025-03-27 | 1 |  |
+| @x807x | 2025-04-25 | 1 |  |
+| @xavierzwirtz | 2025-06-25 | 3 |  |
+| @xosnrdev | 2025-07-16 | 0 |  |
+| @xvapx | 2025-03-03 | 6 |  |
+| @yanek | 2025-06-01 | 1 |  |
+| @YanniPapandreou | 2025-02-14 | 2 |  |
+| @yavko | 2025-09-29 | 1 |  |
+| @yboettcher | 2025-03-09 | 3 |  |
+| @yesbox | 2025-06-25 | 1 |  |
+| @ylwghst | 2025-07-03 | 2 |  |
+| @YoganshSharma | 2025-07-18 | 1 |  |
+| @yueneiqi | 2025-08-17 | 1 |  |
+| @yurkobb | 2025-07-03 | 2 |  |
+| @zedseven | 2025-06-24 | 1 |  |
+| @zestsystem | 2025-07-12 | 2 |  |
+| @ZMon3y | 2025-07-13 | 1 |  |
+| @zookatron | 2025-03-14 | 2 |  |
+| @zyansheep | 2025-06-25 | 0 |  |
+
+## Never (no contributions found when querying GitHub, need investigation)
+
+| Name | Last Active | Packages | PR |
+| --- | --- | --- | --- |
+| @0Supa | never | 2 |  |
+| @a-peirogon | never | 6 |  |
+| @adam-dakota | never | 1 |  |
+| @AristarhKenebas | never | 1 |  |
+| @AsterisMono | never | 2 |  |
+| @Axler1 | never | 2 |  |
+| @bizmythy | never | 2 |  |
+| @brckd | never | 1 |  |
+| @carlossless | never | 34 |  |
+| @conduktorbot | never | 1 |  |
+| @daneads | never | 2 |  |
+| @dottybot | never | 3 |  |
+| @Flameopathic | never | 2 |  |
+| @GreatNateDev | never | 1 |  |
+| @hafiz | never | 8 |  |
+| @Helkafen | never | 3 |  |
+| @hogcycle | never | 2 |  |
+| @ihatethefrench | never | 1 |  |
+| @ilyakooo0 | never | 5 |  |
+| @ImGabe | never | 5 |  |
+| @istof | never | 1 |  |
+| @jackoe | never | 1 |  |
+| @jefferyoo | never | 2 |  |
+| @kaeeraa | never | 1 |  |
+| @Kalitsune | never | 1 |  |
+| @kedry | never | 1 |  |
+| @kiranshila | never | 14 |  |
+| @lenivaya | never | 2 |  |
+| @lu1a | never | 1 |  |
+| @neural-blade | never | 2 |  |
+| @nidabdella | never | 2 |  |
+| @norpl | never | 5 |  |
+| @ozanmakes | never | 2 |  |
+| @pogobanane | never | 1 |  |
+| @preprocesor | never | 1 |  |
+| @ritascarlet | never | 1 |  |
+| @rubyowo | never | 1 |  |
+| @s1ls | never | 1 |  |
+| @shakhzodkudratov | never | 4 |  |
+| @Sironheart | never | 1 |  |
+| @skulldogged | never | 1 |  |
+| @smoothprogrammer | never | 1 |  |
+| @spaghetus | never | 1 |  |
+| @stevestreza | never | 1 |  |
+| @svelterust | never | 1 |  |
+| @SyedAhkam | never | 1 |  |
+| @thiloho | never | 0 |  |
+| @uakci | never | 3 |  |
+| @VarNapvius | never | 1 |  |
+| @vonixxx | never | 1 |  |
+| @waaamb | never | 0 |  |
+| @your-github-username | never | 1 |  |
+| @yureka-wdz | never | 4 |  |
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/576595
