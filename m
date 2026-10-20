@@ -1,66 +1,61 @@
 From: "blenderfreaky" <blenderfreaky@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] intel-oneapi-toolkit: make version a plain string
-Date: Tue, 20 Oct 2026 22:53:56 +0000
-Message-ID: <576585.patch.b35e38b10f56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] intel-oneapi-toolkit: 2026.0.1.27 -> 2026.2.0.667
+Date: Tue, 20 Oct 2026 22:53:57 +0000
+Message-ID: <576585.patch.1afb59c58bbe@nixpkgs.nixlore.dev>
 In-Reply-To: <576585@nixpkgs.nixlore.dev>
 References: <576585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576585/commits/b35e38b10f56a396ff4b080e18784a1947b0b81b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576585/commits/1afb59c58bbe26e504c896aefd889c0c1b0738ed
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous version was causing the update bot to trip, as it checks for the old version to be present as a string; see https://nixpkgs-update-logs.nixos.org/intel-oneapi-toolkit/2026-10-17.log
 ---
- .../in/intel-oneapi-toolkit/package.nix       | 21 ++++++-------------
- 1 file changed, 6 insertions(+), 15 deletions(-)
+ pkgs/by-name/in/intel-oneapi-toolkit/package.nix | 6 +++---
+ pkgs/by-name/in/intel-oneapi-toolkit/tests.nix   | 3 ++-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/in/intel-oneapi-toolkit/package.nix b/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
-index 5b019bc8221c..a890d3b7d481 100644
+index a890d3b7d481..5eb03d4b1621 100644
 --- a/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
 +++ b/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
-@@ -127,12 +127,9 @@ let
-             exit 1
-         fi
- 
--        regex="$pname-([0-9]+)[.]([0-9]+)[.]([0-9]+)[.]([0-9]+)_offline[.]sh"
-+        regex="$pname-([0-9]+[.][0-9]+[.][0-9]+[.][0-9]+)_offline[.]sh"
-         if [[ "$filename" =~ $regex ]]; then
--            versionYear="''${BASH_REMATCH[1]}"
--            versionMajor="''${BASH_REMATCH[2]}"
--            versionMinor="''${BASH_REMATCH[3]}"
--            versionRel="''${BASH_REMATCH[4]}"
-+            version="''${BASH_REMATCH[1]}"
-         else
-             echo "'$filename' does not match the expected format $regex" >&2
-             exit 1
-@@ -146,10 +143,7 @@ let
-         echo "The new download URL is $url, prefetching it to store" >&2
-         hash="$(nix hash convert --hash-algo sha256 "$(nix-prefetch-url --quiet "$url")")"
- 
--        sed -i "s|versionYear = \".*\";|versionYear = \"$versionYear\";|" "$file"
--        sed -i "s|versionMajor = \".*\";|versionMajor = \"$versionMajor\";|" "$file"
--        sed -i "s|versionMinor = \".*\";|versionMinor = \"$versionMinor\";|" "$file"
--        sed -i "s|versionRel = \".*\";|versionRel = \"$versionRel\";|" "$file"
-+        sed -i "s|^  version = \".*\";|  version = \"$version\";|" "$file"
-         sed -i "s|url = \".*\";|url = \"$url\";|" "$file"
-         sed -i "s|hash = \".*\";|hash = \"$hash\";|" "$file"
-       '';
-@@ -218,12 +212,9 @@ in
+@@ -212,7 +212,7 @@ in
  stdenv.mkDerivation (finalAttrs: {
    pname = "intel-oneapi-toolkit";
  
--  versionYear = "2026";
--  versionMajor = "0";
--  versionMinor = "1";
--  versionRel = "27";
--
--  version = "${finalAttrs.versionYear}.${finalAttrs.versionMajor}.${finalAttrs.versionMinor}.${finalAttrs.versionRel}";
-+  version = "2026.0.1.27";
-+  versionYear = lib.versions.major finalAttrs.version;
-+  versionMajor = lib.versions.minor finalAttrs.version;
+-  version = "2026.0.1.27";
++  version = "2026.2.0.667";
+   versionYear = lib.versions.major finalAttrs.version;
+   versionMajor = lib.versions.minor finalAttrs.version;
  
-   strictDeps = true;
+@@ -220,8 +220,8 @@ stdenv.mkDerivation (finalAttrs: {
    __structuredAttrs = true;
+ 
+   src = fetchurl {
+-    url = "https://registrationcenter-download.intel.com/akdlm/IRC_NAS/c9c3d3e3-ddb4-490e-bb41-6e9041ba32a7/intel-oneapi-toolkit-2026.0.1.27_offline.sh";
+-    hash = "sha256-MCMdAN4BCIkuptUOeFCRtAy4eQuwBryl5PXmRzWjPPo=";
++    url = "https://registrationcenter-download.intel.com/akdlm/IRC_NAS/902d3dfc-ece4-4282-9a4a-48020ca454e6/intel-oneapi-toolkit-2026.2.0.667_offline.sh";
++    hash = "sha256-WbZe6YkOFpMtLOvdWXZrbvlEBDRntO4e9v+iK1bMGJQ=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/in/intel-oneapi-toolkit/tests.nix b/pkgs/by-name/in/intel-oneapi-toolkit/tests.nix
+index 4fe3de40afbb..89c3cb4c348e 100644
+--- a/pkgs/by-name/in/intel-oneapi-toolkit/tests.nix
++++ b/pkgs/by-name/in/intel-oneapi-toolkit/tests.nix
+@@ -44,11 +44,12 @@
+     # .*-32: 32-bit executables can't be properly patched by patchelf
+     # IMB-.*: all fail with a weird "bad file descriptor" error
+     # fi_info, fi_pingpong: exits with 1 even if ran with `--help`
++    # fi_strerror: rejects `--help` and `-help`, only accepts an error code
+     # gdb-oneapi: Python not initialized
+     # hydra_bstrap_proxy, hydra_nameserver, hydra_pmi_proxy: doesn't respect --help
+     # mpirun: can't find mpiexec.hydra for some reason
+     # sycl-ls, sycl-trace: doesn't respect --help
+-    regex_skip="(.*-32)|(IMB-.*)|fi_info|fi_pingpong|gdb-oneapi|hydra_bstrap_proxy|hydra_nameserver|hydra_pmi_proxy|mpirun|sycl-ls|sycl-trace"
++    regex_skip="(.*-32)|(IMB-.*)|fi_info|fi_pingpong|fi_strerror|gdb-oneapi|hydra_bstrap_proxy|hydra_nameserver|hydra_pmi_proxy|mpirun|sycl-ls|sycl-trace"
+     export I_MPI_ROOT="${kit}/mpi/latest"
+     export PATH="${kit}/bin:$PATH"
+     for bin in "${kit}"/bin/*; do
