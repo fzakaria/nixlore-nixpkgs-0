@@ -1,48 +1,56 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polarity: 0-unstable-2026-05-20 -> 0-unstable-2026-08-10, add version-regex
-Date: Tue, 20 Oct 2026 04:02:17 +0000
-Message-ID: <576222.c6283079165@nixpkgs.nixlore.dev>
-In-Reply-To: <576222@nixpkgs.nixlore.dev>
-References: <576222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xtb: fix updateScript with version-regex
+Date: Tue, 20 Oct 2026 04:02:23 +0000
+Message-ID: <576226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576222#issuecomment-6283079165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576226
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+upstream have a `bleed` tag, so the update bot never updated the package with [correct versioning](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning):
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+- https://github.com/NixOS/nixpkgs/pull/550152
+- https://github.com/NixOS/nixpkgs/pull/537667 (version fixed by hand)
 
-Command: `nixpkgs-review pr 576222`
-Commit: [`cf07ced85ed4623959179a56c6d0ab68f2a38f8d`](https://github.com/NixOS/nixpkgs/commit/cf07ced85ed4623959179a56c6d0ab68f2a38f8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf07ced85ed4623959179a56c6d0ab68f2a38f8d..pull/576222/head))
-Merge: [`23a3907d1c5804ae8249ae05420bd3060cf9035f`](https://github.com/NixOS/nixpkgs/commit/23a3907d1c5804ae8249ae05420bd3060cf9035f)
+This pr adds a regex that keeps it under `x.x.x-unstable-xxxx-xx-xx`, this PR version was created by adding the regex and running:
+`nix-shell maintainers/scripts/update.nix --argstr package xtb`
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/39366341390/attempts/1
+closes #550152
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- polarity
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- polarity
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- polarity
+GitHub: https://github.com/NixOS/nixpkgs/pull/576226
+base-commit: d61ce5767d93d59aee27cb7dedada6a9cf6b2f8b
