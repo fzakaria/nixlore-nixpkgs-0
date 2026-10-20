@@ -1,17 +1,19 @@
-From: "comfysage" <comfysage@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zls_0_17: init at 0.17.0; zig, zls: default to 0.17
-Date: Tue, 20 Oct 2026 07:26:56 +0000
-Message-ID: <575750.c6285722083@nixpkgs.nixlore.dev>
-In-Reply-To: <575750@nixpkgs.nixlore.dev>
-References: <575750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] sope: 5.12.9 -> 5.12.11
+Date: Tue, 20 Oct 2026 07:29:49 +0000
+Message-ID: <575889.r5581989814@nixpkgs.nixlore.dev>
+In-Reply-To: <575889@nixpkgs.nixlore.dev>
+References: <575889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575750#issuecomment-6285722083
-X-GitHub-Login: comfysage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575889#pullrequestreview-5581989814
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this is fine, people signed up for breaking changes the moment they used zig
+Approved.
 
-on this case the "breaking" is about the nix packages that will need to be updated to refer to zig 0.16
+Looking good 👍
+
+Reviewed-by: jceb <jceb@users.noreply.github.com>
