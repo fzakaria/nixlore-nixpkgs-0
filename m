@@ -1,27 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu-primehack: 1.0.8 -> 1.0.9
-Date: Tue, 20 Oct 2026 11:53:46 +0000
-Message-ID: <576258.rc4324624993@nixpkgs.nixlore.dev>
-In-Reply-To: <576258.rc4324579122@nixpkgs.nixlore.dev>
-References: <576258@nixpkgs.nixlore.dev> <576258.rc4324579122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aiosonos: 0.1.14 -> 0.1.15
+Date: Tue, 20 Oct 2026 11:53:49 +0000
+Message-ID: <576318.c6290242678@nixpkgs.nixlore.dev>
+In-Reply-To: <576318@nixpkgs.nixlore.dev>
+References: <576318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576258#discussion_r4324624993
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576318#issuecomment-6290242678
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dolphin-emu-primehack/package.nix b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
-> @@ -1,182 +1,78 @@
-> [...]
-> +      tag = finalAttrs.version;
-> +      hash = "sha256-SLTsDHDhBa1d5XOxQRNKBiBpIIntir9D4rhQtQz4w44=";
-> +      fetchSubmodules = true;
-> +      leaveDotGit = true;
-> +      postFetch = ''
-> +        pushd $out
-> +        git rev-parse HEAD 2>/dev/null >$out/COMMIT
-> +        find $out -name .git -print0 | xargs -0 rm -rf
-
-copied over from the dolphin derivation again for consistency
+Music Assistant built fine on `x86_64-linux` locally, so the test failure in CI is unrelated.
