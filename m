@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] python3Packages.google-cloud-*: updates
-Date: Tue, 20 Oct 2026 00:39:28 +0000
-Message-ID: <575783.closed.1792456768@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 00:39:29 +0000
+Message-ID: <575783.reopened.1792456769@nixpkgs.nixlore.dev>
 In-Reply-To: <575783@nixpkgs.nixlore.dev>
 References: <575783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
