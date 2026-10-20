@@ -1,23 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: default withLdns to false
-Date: Tue, 20 Oct 2026 19:48:48 +0000
-Message-ID: <571725.rc4329554471@nixpkgs.nixlore.dev>
-In-Reply-To: <571725.patch.0e0e7648c15b@nixpkgs.nixlore.dev>
-References: <571725@nixpkgs.nixlore.dev> <571725.patch.0e0e7648c15b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mutmut: 3.2.0 -> 3.8.0
+Date: Tue, 20 Oct 2026 19:51:01 +0000
+Message-ID: <571695.rc4329576092@nixpkgs.nixlore.dev>
+In-Reply-To: <571695.patch.299762df7eca@nixpkgs.nixlore.dev>
+References: <571695@nixpkgs.nixlore.dev> <571695.patch.299762df7eca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571725#discussion_r4329554471
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571695#discussion_r4329576092
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-> @@ -30,7 +30,7 @@
->    libredirect,
->    etcDir ? null,
->    withKerberos ? false,
-> -  withLdns ? true,
-> +  withLdns ? false,
+> diff --git a/pkgs/by-name/mu/mutmut/package.nix b/pkgs/by-name/mu/mutmut/package.nix
+> @@ -1,47 +1,52 @@
+> [...]
+> +    python3Packages.coverage
+> +    python3Packages.libcst
+> +    python3Packages.pytest
+>    ];
+> 
+>    pythonImportsCheck = [ "mutmut" ];
+> 
+> +  passthru.updateScript = nix-update-script { };
 
-A very short comment here would be good, also mentioning what none standard line is required
+```suggestion
+```
+That's the default for Python packages.
