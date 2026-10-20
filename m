@@ -1,37 +1,62 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] doc: note stellar-core 30.0.0 backport on 26.05
+Subject: [PATCH 1/1] boohu: 0.14.0 -> 0.14.1
 Date: Tue, 20 Oct 2026 18:42:01 +0000
-Message-ID: <576501.patch.8d9cc3f52bbc@nixpkgs.nixlore.dev>
-In-Reply-To: <576501@nixpkgs.nixlore.dev>
-References: <576501@nixpkgs.nixlore.dev>
+Message-ID: <576502.patch.c95edcdf5f67@nixpkgs.nixlore.dev>
+In-Reply-To: <576502@nixpkgs.nixlore.dev>
+References: <576502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576501/commits/8d9cc3f52bbcb649173e1b83ac69af3f857ce495
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576502/commits/c95edcdf5f67679ff0be1792e9735239020dea97
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Document the protocol and peer compatibility changes for the backport of #575115. Version 30.0.0 no longer accepts connections from nodes older than 29.0.0, so stable users need the update to remain compatible with newer peers.
+Upstream moved from tuxfamily to Codeberg and no longer publishes
+release tarballs, so fetch the tagged source from Codeberg instead.
+0.14.1 only updates the README for the move.
 
-Assisted-by: Codex (GPT-6 Astra)
+Changelog: https://codeberg.org/anaseto/boohu/compare/v0.14.0...v0.14.1
+
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- doc/release-notes/rl-2605.section.md | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/bo/boohu/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-index f32ffdad3585..bb3f03a48dfd 100644
---- a/doc/release-notes/rl-2605.section.md
-+++ b/doc/release-notes/rl-2605.section.md
-@@ -137,6 +137,11 @@
+diff --git a/pkgs/by-name/bo/boohu/package.nix b/pkgs/by-name/bo/boohu/package.nix
+index 2d0c98ce05b4..501e1c465efc 100644
+--- a/pkgs/by-name/bo/boohu/package.nix
++++ b/pkgs/by-name/bo/boohu/package.nix
+@@ -1,16 +1,18 @@
+ {
+   lib,
+-  fetchurl,
++  fetchFromCodeberg,
+   buildGoModule,
+ }:
  
- - `sing-box` has been updated to 1.13.0, which has removed some deprecated options.  See [upstream documentation](https://sing-box.sagernet.org/configuration/) for details and migration options.
+ buildGoModule (finalAttrs: {
+   pname = "boohu";
+-  version = "0.14.0";
++  version = "0.14.1";
  
-+- `stellar-core` has been updated from 27.0.0 to 30.0.0 to support Stellar protocol 30 and maintain compatibility with newer network peers.
-+  Nodes running 30.0.0 can no longer connect to nodes older than 29.0.0.
-+  Account banning no longer has any effect: this includes `banaccounts`, `unbanaccounts`, `FILTERED_G_ADDRESSES`, and `tx?force=true`.
-+  See the upstream release notes for [28.0.0](https://github.com/stellar/stellar-core/releases/tag/v28.0.0), [29.0.0](https://github.com/stellar/stellar-core/releases/tag/v29.0.0), and [30.0.0](https://github.com/stellar/stellar-core/releases/tag/v30.0.0) for the protocol changes.
-+
- - `cargo-codspeed` has been updated from `3.0.5` to `4.2.0`. Version `4.0.0` includes breaking changes. For more information read the [changelog for 4.0.0](https://github.com/CodSpeedHQ/codspeed-rust/releases/tag/v4.0.0).
+-  src = fetchurl {
+-    url = "https://download.tuxfamily.org/boohu/downloads/boohu-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-IB59C5/uuHP6LtKLypjpgHOo0MR9bFdCbudaRa+h7lI=";
++  src = fetchFromCodeberg {
++    owner = "anaseto";
++    repo = "boohu";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Yt5B5VjZJO64pmuYR8jSIMdCMK01gwNhFKltIR1ZCHY=";
+   };
  
- - `commafeed` has been updated to version 7.0.0, which includes changes impacting its security. Please see [upstream's release notes](https://github.com/Athou/commafeed/releases/tag/7.0.0) for details.
+   vendorHash = "sha256-AVK4zE/Hs9SN8Qj2WYj/am2B0R74QKYoMNf3sRRjnU4=";
+@@ -29,7 +31,7 @@ buildGoModule (finalAttrs: {
+       aiming for very short games, almost no character building, and a
+       simplified inventory.
+     '';
+-    homepage = "https://download.tuxfamily.org/boohu/index.html";
++    homepage = "https://codeberg.org/anaseto/boohu";
+     license = lib.licenses.isc;
+     platforms = lib.platforms.unix;
+     maintainers = [ ];
