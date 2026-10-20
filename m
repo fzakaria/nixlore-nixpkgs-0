@@ -1,45 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.hermes-nvim: 0.14.0 -> 0.17.0
-Date: Tue, 20 Oct 2026 12:45:17 +0000
-Message-ID: <576385.patch.0b9fa3d80987@nixpkgs.nixlore.dev>
-In-Reply-To: <576385@nixpkgs.nixlore.dev>
-References: <576385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hugo: 0.167.0 -> 0.168.0
+Date: Tue, 20 Oct 2026 12:46:34 +0000
+Message-ID: <576383.c6291170565@nixpkgs.nixlore.dev>
+In-Reply-To: <576383@nixpkgs.nixlore.dev>
+References: <576383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576385/commits/0b9fa3d8098733eca82baa31263a7f72ba44405f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576383#issuecomment-6291170565
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/non-generated/hermes-nvim/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@MiniHarinn wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/hermes-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/hermes-nvim/default.nix
-index b153557b6500..95717451eefa 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/hermes-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/hermes-nvim/default.nix
-@@ -17,11 +17,11 @@
- }:
- 
- let
--  version = "0.14.0";
-+  version = "0.17.0";
- 
-   src = fetchzip {
-     url = "https://github.com/Ruddickmg/hermes.nvim/archive/refs/tags/v${version}.tar.gz";
--    hash = "sha256-YUe+Mg1StwcxpcIcWr9T/32nkH921UranMM0bE+7lu8=";
-+    hash = "sha256-QFrf8xe9beUznRCnClVLGTdMw9buFQk0QOAWED2+PQE=";
-   };
- 
-   dejavuFont = fetchzip {
-@@ -61,7 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   inherit version src;
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-X1YI0iT3/5hncU0M5qJY+12nO6Et4B/xqwvjaq8AV1Q=";
-+  cargoHash = "sha256-5dd/Z8GyXgR50LydWKz+8y4BWpR6bOoYu+5K9lRF4yc=";
- 
-   cargoBuildFeatures = [ "with-icons" ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
