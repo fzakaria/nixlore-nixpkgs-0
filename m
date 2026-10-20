@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pmbootstrap: 3.11.1 -> 3.12.1
-Date: Tue, 20 Oct 2026 06:08:26 +0000
-Message-ID: <576257.patch.802d2bfd0b9b@nixpkgs.nixlore.dev>
-In-Reply-To: <576257@nixpkgs.nixlore.dev>
-References: <576257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sprite: 0.0.1-rc48 -> 2026-10-20-hotfix.1
+Date: Tue, 20 Oct 2026 06:08:55 +0000
+Message-ID: <576253.c6284618526@nixpkgs.nixlore.dev>
+In-Reply-To: <576253@nixpkgs.nixlore.dev>
+References: <576253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576257/commits/802d2bfd0b9ba3348ccfe1dd8b5215916e148213
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576253#issuecomment-6284618526
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pm/pmbootstrap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pm/pmbootstrap/package.nix b/pkgs/by-name/pm/pmbootstrap/package.nix
-index f5b2f5acccaa..33810214d7c2 100644
---- a/pkgs/by-name/pm/pmbootstrap/package.nix
-+++ b/pkgs/by-name/pm/pmbootstrap/package.nix
-@@ -15,14 +15,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pmbootstrap";
--  version = "3.11.1";
-+  version = "3.12.1";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "postmarketOS";
-     repo = "pmbootstrap";
-     tag = version;
--    hash = "sha256-8i2CUJL/FALS3B/q39OlpQbhrY4ar2qdn0gnbFuJjUk=";
-+    hash = "sha256-1esDcRY9CbdvgvAyy/X4HI2F4GG0P/ddbhuNtC3etcM=";
-     domain = "gitlab.postmarketos.org";
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 576253`
+Commit: [`56d423dd2460b81eab17e204518dd4e82a02ebe6`](https://github.com/NixOS/nixpkgs/commit/56d423dd2460b81eab17e204518dd4e82a02ebe6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56d423dd2460b81eab17e204518dd4e82a02ebe6..pull/576253/head))
+Merge: [`fc2063ec2c6a3bce38df2ab0ab656dd6813f6fde`](https://github.com/NixOS/nixpkgs/commit/fc2063ec2c6a3bce38df2ab0ab656dd6813f6fde)
+
+Triggered by @jonstacks (6900888)
+Logs: https://github.com/jonstacks/nixpkgs-review-gha/actions/runs/39378323592/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- sprite
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sprite
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- sprite
