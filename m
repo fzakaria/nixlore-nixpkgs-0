@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/applications/*: convert all sha256 to hash in all fetchers
-Date: Tue, 20 Oct 2026 14:20:29 +0000
-Message-ID: <576309.r5586391071@nixpkgs.nixlore.dev>
-In-Reply-To: <576309@nixpkgs.nixlore.dev>
-References: <576309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cemu: build against curl without HTTP/2
+Date: Tue, 20 Oct 2026 14:21:54 +0000
+Message-ID: <576246.merged.1792506114@nixpkgs.nixlore.dev>
+In-Reply-To: <576246@nixpkgs.nixlore.dev>
+References: <576246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576309#pullrequestreview-5586391071
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576246
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 19ff66374a3d4cce99ff9431ff69b11a5281ed2e.
