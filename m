@@ -1,57 +1,59 @@
-From: "Nikita Rudenko" <rudenkornk@gmail.com>
+From: "Muddyblack" <Muddyblack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/ibus: check that custom XKB engines are registered
-Date: Wed, 09 Dec 2026 22:45:02 +0000
-Message-ID: <600069.patch.f24fde2e6f69@nixpkgs.nixlore.dev>
-In-Reply-To: <600069@nixpkgs.nixlore.dev>
-References: <600069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tidesi, tidesi-app, tidesi-cli: init at 4.0.0
+Date: Tue, 20 Oct 2026 11:43:25 +0000
+Message-ID: <576364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600069/commits/f24fde2e6f696464c7a45c2564ed870650ae27de
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576364
+X-GitHub-Login: Muddyblack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/installed-tests/ibus.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+Adds [Tidesi](https://github.com/Muddyblack/tidesi), a monitor for SI/AI provider usage limits and quotas (Claude, Codex, Copilot, Gemini/Antigravity, Cursor, ...). I am the upstream author and add myself as maintainer. The `maintainers: add muddyblack` commit is the same one as in #574161; whichever PR merges second drops it when rebased.
 
-diff --git a/nixos/tests/installed-tests/ibus.nix b/nixos/tests/installed-tests/ibus.nix
-index 8cae29112f98..5669f3cb64cb 100644
---- a/nixos/tests/installed-tests/ibus.nix
-+++ b/nixos/tests/installed-tests/ibus.nix
-@@ -3,18 +3,32 @@
- makeInstalledTest {
-   tested = pkgs.ibus;
- 
--  testConfig = {
-+  testConfig = { config, ... }: {
-     i18n.supportedLocales = [ "all" ];
-     i18n.inputMethod = {
-       enable = true;
-       type = "ibus";
-     };
-+    services.xserver.xkb.extraLayouts.test-layout = {
-+      description = "IBus test layout";
-+      languages = [ "eng" ];
-+      symbolsFile = pkgs.writeText "test-layout" ''
-+        xkb_symbols "basic" { include "us(basic)" };
-+      '';
-+    };
-     systemd.user.services.ibus-daemon = {
--      serviceConfig.ExecStart = "${pkgs.ibus}/bin/ibus-daemon --xim --verbose";
-+      serviceConfig.ExecStart = "${config.i18n.inputMethod.package}/bin/ibus-daemon --xim --verbose";
-       wantedBy = [ "graphical-session.target" ];
-       partOf = [ "graphical-session.target" ];
-     };
-   };
- 
-+  preTestScript = ''
-+    with subtest("IBus registers custom and stock XKB engines"):
-+        engines = machine.wait_until_succeeds("ibus list-engine --name-only").splitlines()
-+        assert "xkb:test-layout::eng" in engines
-+        assert "xkb:us::eng" in engines
-+  '';
-+
-   withX11 = true;
- }
+- `tidesi`: the KDE Plasma 6 panel widget (`share/plasma/plasmoids/org.muddyblack.tidesi`).
+- `tidesi-app`: the tray app with a floating pill, for any desktop with a tray (`bin/tidesi`), with an app-menu entry.
+- `tidesi-cli`: the command line frontend (`tidesi-cli`, `get-ai-usage`), without Qt.
+
+All three build from the `v4.0.0` tag, run no network access in the sandbox and have an install check. Python and `secret-tool` are pinned to store paths, since plasmashell's `PATH` has no Python on NixOS. `strictDeps` and `__structuredAttrs` are set; `bash` is a runtime input so the scripts' `#!/usr/bin/env bash` lines get patched. `passthru.updateScript` is `nix-update-script`.
+
+The Quickshell/Hyprland panel, the Windows app and the macOS app are not part of these packages; the upstream flake builds the panel.
+
+Disclosure per the automation/AI policy: the package files, commits and this description were written with Claude Code (claude-opus-5-5 and claude-sonnet-5-5); the commits carry `Assisted-by:` trailers. Opened as a draft until I have reviewed it myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/` (install checks: `tidesi-cli --help`, `tidesi --selftest`, plasmoid files and translations present).
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576364
+base-commit: 80565cd4831dfcfaeebbdae4b6c5a2d11e4ec93d
