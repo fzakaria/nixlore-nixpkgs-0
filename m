@@ -1,15 +1,15 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: preserve executability for unpacked files in asar (Resolves #573021)
-Date: Tue, 20 Oct 2026 20:27:30 +0000
-Message-ID: <573022.closed.1792528050@nixpkgs.nixlore.dev>
-In-Reply-To: <573022@nixpkgs.nixlore.dev>
-References: <573022@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: audacity
+Date: Tue, 20 Oct 2026 23:49:13 +0000
+Message-ID: <572942.c6304397647@nixpkgs.nixlore.dev>
+In-Reply-To: <572942@nixpkgs.nixlore.dev>
+References: <572942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573022
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572942#issuecomment-6304397647
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is now in nixos-unstable: https://hydra.nixos.org/build/349636004
