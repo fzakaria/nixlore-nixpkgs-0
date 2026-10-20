@@ -1,13 +1,13 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "jgopel" <jgopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grafanaPlugins: generate source metadata from the Grafana API
-Date: Tue, 20 Oct 2026 12:54:17 +0000
-Message-ID: <575835.rc4325149112@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 13:04:18 +0000
+Message-ID: <575835.rc4325247069@nixpkgs.nixlore.dev>
 In-Reply-To: <575835.rc4310527550@nixpkgs.nixlore.dev>
 References: <575835@nixpkgs.nixlore.dev> <575835.rc4310527550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575835#discussion_r4325149112
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575835#discussion_r4325247069
+X-GitHub-Login: jgopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  if [[ -n "$platforms" ]]; then
 
-Yeah, IMO we should always reflect all of the available options returned by the API in the toml file and any logic for which one to use can live inside `grafanaPlugin`.
+Thanks for the feedback here guys - give me a little bit to put some polish on the local changes and I'll get this updated.
