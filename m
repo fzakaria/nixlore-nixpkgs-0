@@ -1,17 +1,55 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinxHook: prevent sphinxBuilders duplication
+Subject: [PATCH 3/4] gokrazy: use generateShellCompletions
 Date: Tue, 20 Oct 2026 17:51:33 +0000
-Message-ID: <576194.r5589271557@nixpkgs.nixlore.dev>
-In-Reply-To: <576194@nixpkgs.nixlore.dev>
-References: <576194@nixpkgs.nixlore.dev>
+Message-ID: <576489.patch.614f061e8ef2@nixpkgs.nixlore.dev>
+In-Reply-To: <576489@nixpkgs.nixlore.dev>
+References: <576489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576194#pullrequestreview-5589271557
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576489/commits/614f061e8ef224575abd8fb05d1dd2e8ae019f83
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Assisted-by: Claude Code (Claude Opus 5.5)
+---
+ pkgs/by-name/go/gokrazy/package.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+diff --git a/pkgs/by-name/go/gokrazy/package.nix b/pkgs/by-name/go/gokrazy/package.nix
+index dcb4a7c83fc3..d5a5891e235d 100644
+--- a/pkgs/by-name/go/gokrazy/package.nix
++++ b/pkgs/by-name/go/gokrazy/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  installShellFiles,
++  generateShellCompletions,
+   nix-update-script,
+ }:
+ buildGoModule (finalAttrs: {
+@@ -26,17 +26,14 @@ buildGoModule (finalAttrs: {
+ 
+   subPackages = [ "cmd/gok" ];
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [ generateShellCompletions ];
++  generateShellCompletionsArgs = [
++    "completion"
++    "{shell}"
++  ];
+ 
+   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+ 
+-  postInstall = ''
+-    installShellCompletion --cmd gok \
+-      --bash <($out/bin/gok completion bash) \
+-      --fish <($out/bin/gok completion fish) \
+-      --zsh <($out/bin/gok completion zsh)
+-  '';
+-
+   meta = {
+     description = "Turn your Go program(s) into an appliance running on the Raspberry Pi 3, Pi 4, Pi 5, Pi Zero 2 W, or amd64 PCs";
+     homepage = "https://github.com/gokrazy/gokrazy";
