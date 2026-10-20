@@ -1,59 +1,53 @@
-From: "merrkry" <merrkry@users.noreply.github.com>
+From: "Merrkry" <merrkry@tsubasa.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] materialgram: 7.0.5.1 -> 7.3.1.1
-Date: Tue, 20 Oct 2026 23:51:53 +0000
-Message-ID: <576599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] materialgram: 7.0.5.1 -> 7.3.1.1
+Date: Tue, 20 Oct 2026 23:51:54 +0000
+Message-ID: <576599.patch.42bcac17024c@nixpkgs.nixlore.dev>
+In-Reply-To: <576599@nixpkgs.nixlore.dev>
+References: <576599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576599/commits/42bcac17024c7d2d02d99056eaef130963c84e52
 X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update materialgram to [7.3.1.1](https://github.com/kukuruzka165/materialgram/releases/tag/v7.3.1.1).
+https://github.com/kukuruzka165/materialgram/releases/tag/v7.3.1.1
 
-Remove the CVE-2026-107181 vulnerability marker added in #572228. This release includes the [upstream IPC fix](https://github.com/telegramdesktop/tdesktop/commit/db3405699f8fc3ae28a58d2348b7d13a43c0590a), including record separator escaping and removal of the legacy `interpret:` handler.
+Remove the CVE-2026-107181 vulnerability marker because this release
+includes the IPC record injection fix.
 
-Built and used on x86_64-linux for several days. Additional checks:
-
-- Evaluated the wrapped and unwrapped derivations on x86_64-linux, aarch64-linux, and aarch64-darwin, with WebKit enabled and disabled, using `nix-instantiate --eval --strict` with `allow-import-from-derivation = false`.
-- Verified the source hash with `nix hash path`.
-- Passed `nixfmt --check` and `git diff --check`.
-
-AI assistance: Codex (gpt-6.1-sol) assisted with source inspection, evaluation checks, and preparation of this PR and its description.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (gpt-6.1-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576599
-base-commit: fb3afcc9a0d2b6c1463582d2e6b7d0c348b71f61
+ pkgs/by-name/ma/materialgram/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
+index 03ffde0a42ab..0da07fbc7ff4 100644
+--- a/pkgs/by-name/ma/materialgram/package.nix
++++ b/pkgs/by-name/ma/materialgram/package.nix
+@@ -11,12 +11,12 @@ telegram-desktop.override {
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
+     finalAttrs: previousAttrs: {
+       pname = "materialgram-unwrapped";
+-      version = "7.0.5.1";
++      version = "7.3.1.1";
+ 
+       src = fetchFromGitHub {
+         owner = "kukuruzka165";
+         repo = "materialgram";
+-        hash = "sha256-OE7TbxFEYzTM2IB7HMokR3a+tsrg4n4cbHmRXPITykI=";
++        hash = "sha256-7ov8GtHTS8nUADwah8KEg9j88ksZ8Eb6SlZc3z83UaM=";
+         tag = "v${finalAttrs.version}";
+         fetchSubmodules = true;
+       };
+@@ -35,9 +35,6 @@ telegram-desktop.override {
+           stellessia
+         ];
+         mainProgram = "materialgram";
+-        knownVulnerabilities = [
+-          "CVE-2026-107181: Telegram Desktop before 7.2.9 IPC Record Injection File Exfiltration via interpret: Scheme"
+-        ];
+       };
+     }
+   );
