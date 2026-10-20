@@ -1,27 +1,23 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mutmut: 3.2.0 -> 3.8.0
-Date: Tue, 20 Oct 2026 19:54:46 +0000
-Message-ID: <571695.rc4329613357@nixpkgs.nixlore.dev>
-In-Reply-To: <571695.rc4329578201@nixpkgs.nixlore.dev>
-References: <571695@nixpkgs.nixlore.dev> <571695.rc4329578201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: default withLdns to false
+Date: Tue, 20 Oct 2026 20:07:55 +0000
+Message-ID: <571725.rc4329740015@nixpkgs.nixlore.dev>
+In-Reply-To: <571725.rc4329554471@nixpkgs.nixlore.dev>
+References: <571725@nixpkgs.nixlore.dev> <571725.rc4329554471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571695#discussion_r4329613357
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571725#discussion_r4329740015
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mutmut/package.nix b/pkgs/by-name/mu/mutmut/package.nix
-> @@ -1,47 +1,52 @@
-> [...]
-> +      'uv_build>=0.12.3,<1' 'uv_build'
->    '';
-> 
-> -  doCheck = false;
-> -
-> -  build-system = with python3Packages; [ setuptools ];
-> -
-> -  dependencies = with python3Packages; [
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -30,7 +30,7 @@
+>    libredirect,
+>    etcDir ? null,
+>    withKerberos ? false,
+> -  withLdns ? true,
+> +  withLdns ? false,
 
-I prefer being explicit.
+You'd need to add `anchor /path/to/file/containing/one/DS` to `/etc/resolv.conf`. NixOS doesn't have any sort of config option for that, and can't work with systemd-resolved.
