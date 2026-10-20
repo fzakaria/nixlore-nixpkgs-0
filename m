@@ -1,31 +1,48 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] font-util: enable structuredAttrs
-Date: Tue, 20 Oct 2026 10:50:20 +0000
-Message-ID: <576336.patch.ea3d5c435c56@nixpkgs.nixlore.dev>
-In-Reply-To: <576336@nixpkgs.nixlore.dev>
-References: <576336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsStatic.triggerhappy: fix build
+Date: Tue, 20 Oct 2026 10:51:10 +0000
+Message-ID: <576337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576336/commits/ea3d5c435c56a4b61c1de4e25b196dab69308a1c
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576337
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/font-util/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/fo/font-util/package.nix b/pkgs/by-name/fo/font-util/package.nix
-index 6e27bc59bb14..64db19e4ddbd 100644
---- a/pkgs/by-name/fo/font-util/package.nix
-+++ b/pkgs/by-name/fo/font-util/package.nix
-@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "X.Org font package creation/installation utilities";
-     homepage = "https://gitlab.freedesktop.org/xorg/font/util";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576337
+base-commit: 6985c7faacefecd0028fea142334d14377fa61d3
