@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffle: init at 0.5.5
-Date: Mon, 19 Oct 2026 22:24:55 +0000
-Message-ID: <563908.rc4319491243@nixpkgs.nixlore.dev>
-In-Reply-To: <563908.patch.d22a173d49eb@nixpkgs.nixlore.dev>
-References: <563908@nixpkgs.nixlore.dev> <563908.patch.d22a173d49eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] zeek: 7.2.2 -> 8.0.10
+Date: Tue, 20 Oct 2026 03:58:11 +0000
+Message-ID: <563636.c6283031700@nixpkgs.nixlore.dev>
+In-Reply-To: <563636@nixpkgs.nixlore.dev>
+References: <563636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563908#discussion_r4319491243
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563636#issuecomment-6283031700
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/diffle/package.nix b/pkgs/by-name/di/diffle/package.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +  withWebLanguageServers ? false,
-> +  withRustLanguageServer ? false,
-> +  withPythonLanguageServer ? false,
-> +  withCSharpLanguageServer ? false,
-> +
-> +  # Extra language servers or other tools to make available to `diffle` on
-> +  # `PATH`, e.g. `diffle.override { extraRuntimePackages = [ gopls ]; }`.
-> +  extraRuntimePackages ? [ ],
-
-Do we really need those options if they just influence the wrapper?
+No reactions from .meta.maintainers?  @pSub @tobim
