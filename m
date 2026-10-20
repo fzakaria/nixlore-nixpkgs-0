@@ -1,17 +1,15 @@
-From: "Username404-59" <Username404-59@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epic-games-launcher: init at 0.98.1+gd6c4f03
-Date: Tue, 20 Oct 2026 12:28:16 +0000
-Message-ID: <576374.c6290838036@nixpkgs.nixlore.dev>
-In-Reply-To: <576374@nixpkgs.nixlore.dev>
-References: <576374@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_ovhcloud-cli:_upstream_supply-chain_compromise_of_v0.11.0?= =?utf-8?q?=E2=80=93v0.15.0,_update_to_0.16.0?=
+Date: Tue, 20 Oct 2026 12:30:34 +0000
+Message-ID: <576096.closed.1792499434@nixpkgs.nixlore.dev>
+In-Reply-To: <576096@nixpkgs.nixlore.dev>
+References: <576096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576374#issuecomment-6290838036
-X-GitHub-Login: Username404-59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576096
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Kindly format the file with `nixfmt`
-
-done 👍
+Closed.
