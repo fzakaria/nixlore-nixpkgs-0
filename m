@@ -1,21 +1,26 @@
-From: "RustyNova016" <RustyNova016@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] multi-scrobbler: 0.16.5 -> 0.20.3, new maintainer
-Date: Tue, 20 Oct 2026 17:46:04 +0000
-Message-ID: <574753.c6297336970@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 17:46:43 +0000
+Message-ID: <574753.r5589214679@nixpkgs.nixlore.dev>
 In-Reply-To: <574753@nixpkgs.nixlore.dev>
 References: <574753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574753#issuecomment-6297336970
-X-GitHub-Login: RustyNova016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574753#pullrequestreview-5589214679
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I see why it wasn't getting merged now! I don't mind also testing/merging the new versions as I'm actively using the package, and thus actually want it as the latest version.
+Thanks for contributing to the documentation.
 
-> I also forgot that I have this PR! I'm going to close it so you can get merged, but ensure it fixes the same issues, if you can?
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-I saw that one (Was only to fix the docs) but didn't want to add too much in one PR. I couldn't get it to rebase onto this branch but copy-pasted the changes.
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Sorry for the late response, I was busy, and my IDE formated the entire nixpkgs using something else than `nix fmt`, and I accidentally committed it on master... Was fun to fix...
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
