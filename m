@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cuda-bindings: fix build
-Date: Tue, 20 Oct 2026 20:03:08 +0000
-Message-ID: <576123.merged.1792526588@nixpkgs.nixlore.dev>
-In-Reply-To: <576123@nixpkgs.nixlore.dev>
-References: <576123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harbor-cli: 0.0.26 -> 0.0.27
+Date: Tue, 20 Oct 2026 20:04:10 +0000
+Message-ID: <576437.r5590986884@nixpkgs.nixlore.dev>
+In-Reply-To: <576437@nixpkgs.nixlore.dev>
+References: <576437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576123
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576437#pullrequestreview-5590986884
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00623600f151c86f6eb17e385e3d11010a0b456a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
