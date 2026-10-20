@@ -1,17 +1,17 @@
-From: "scottstephens" <scottstephens@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: fix static builds
-Date: Tue, 20 Oct 2026 19:55:26 +0000
-Message-ID: <576043.r5590878569@nixpkgs.nixlore.dev>
-In-Reply-To: <576043@nixpkgs.nixlore.dev>
-References: <576043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] t3code: provide Linux headless browser libraries
+Date: Tue, 20 Oct 2026 19:56:13 +0000
+Message-ID: <575675.r5590887864@nixpkgs.nixlore.dev>
+In-Reply-To: <575675@nixpkgs.nixlore.dev>
+References: <575675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576043#pullrequestreview-5590878569
-X-GitHub-Login: scottstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575675#pullrequestreview-5590887864
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: scottstephens <scottstephens@users.noreply.github.com>
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
