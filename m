@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Summanis" <Summanis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: 1.50.0 -> 1.53.0
-Date: Tue, 20 Oct 2026 17:47:56 +0000
-Message-ID: <576287.c6297373915@nixpkgs.nixlore.dev>
-In-Reply-To: <576287@nixpkgs.nixlore.dev>
-References: <576287@nixpkgs.nixlore.dev>
+Subject: Re: coolercontrol-gui: could not find QtWebEngineProcess/QtWebEngine Resources
+Date: Tue, 20 Oct 2026 17:48:31 +0000
+Message-ID: <576460.c6297385090@nixpkgs.nixlore.dev>
+In-Reply-To: <576460@nixpkgs.nixlore.dev>
+References: <576460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576287#issuecomment-6297373915
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576460#issuecomment-6297385090
+X-GitHub-Login: Summanis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Updated to the latest unstable-small to test #575947 and can confirm the issue is resolved
