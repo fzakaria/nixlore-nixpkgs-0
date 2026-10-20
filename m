@@ -1,35 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] memgraph: init at 3.14.0
-Date: Mon, 19 Oct 2026 22:23:47 +0000
-Message-ID: <548777.rc4319483251@nixpkgs.nixlore.dev>
-In-Reply-To: <548777.patch.b321231e0d0e@nixpkgs.nixlore.dev>
-References: <548777@nixpkgs.nixlore.dev> <548777.patch.b321231e0d0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] services.chrony: new option `keyFile`
+Date: Tue, 20 Oct 2026 19:34:55 +0000
+Message-ID: <548902.r5590611959@nixpkgs.nixlore.dev>
+In-Reply-To: <548902@nixpkgs.nixlore.dev>
+References: <548902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548777#discussion_r4319483251
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548902#pullrequestreview-5590611959
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/memgraph.nix b/nixos/modules/services/databases/memgraph.nix
-> @@ -0,0 +1,170 @@
-> [...]
-> +      type = lib.types.submodule {
-> +        freeformType = lib.types.attrsOf (
-> +          lib.types.oneOf [
-> +            lib.types.str
-> +            lib.types.int
-> +            lib.types.path
-> +            lib.types.bool
-> +          ]
+Thanks for contributing to the documentation.
 
-```suggestion
-        freeformType = with lib.types; attrsOf (
-          oneOf [
-            str
-            int
-            path
-            bool
-          ]
-```
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
