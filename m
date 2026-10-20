@@ -1,44 +1,61 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "Supercolbat" <Supercolbat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openclaw: 2026.10.3 -> 2026.10.5
-Date: Tue, 20 Oct 2026 23:12:38 +0000
-Message-ID: <576574.c6303871474@nixpkgs.nixlore.dev>
-In-Reply-To: <576574@nixpkgs.nixlore.dev>
-References: <576574@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_dms-shell_1.6.2_=E2=86=92_2.0.0?=
+Date: Tue, 20 Oct 2026 23:14:39 +0000
+Message-ID: <576590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576574#issuecomment-6303871474
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576590
+X-GitHub-Login: Supercolbat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`caa4adb`](https://github.com/Defelo/nixpkgs-review-gha/commit/caa4adbf595287bb6c988fa2a56fc8eab550ded5))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 576574`
-Commit: [`8db5f0f6e82c4f92fadb2d92632467b954d6d757`](https://github.com/NixOS/nixpkgs/commit/8db5f0f6e82c4f92fadb2d92632467b954d6d757) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8db5f0f6e82c4f92fadb2d92632467b954d6d757..pull/576574/head))
-Merge: [`5465fa7a2d474d6cd55a922ace8b503fe8e34446`](https://github.com/NixOS/nixpkgs/commit/5465fa7a2d474d6cd55a922ace8b503fe8e34446)
+### Package name
 
-Logs: https://github.com/0xaio/nixpkgs-review-gha/actions/runs/39508323538/attempts/1
+dms-shell
+
+### Upstream version
+
+2.0.0
+
+### Nixpkgs version
+
+1.6.2
+
+### Changelog
+
+https://github.com/duxlabs-dev/dux-shell/releases/tag/v2.0.0
+
+### Additional context
+
+Besides being a new major release, DankMaterialShell also underwent a rebrand to Dux Labs, changing the names of many packages.
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- openclaw
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openclaw
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- openclaw
+GitHub: https://github.com/NixOS/nixpkgs/issues/576590
