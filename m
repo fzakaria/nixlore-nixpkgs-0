@@ -1,107 +1,102 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-fast-build: fix makeWrapperArgs for __structuredAttrs
-Date: Tue, 20 Oct 2026 03:14:48 +0000
-Message-ID: <576207.c6282487881@nixpkgs.nixlore.dev>
-In-Reply-To: <576207@nixpkgs.nixlore.dev>
-References: <576207@nixpkgs.nixlore.dev>
+Subject: Build failure: toml-sort
+Date: Tue, 20 Oct 2026 03:16:17 +0000
+Message-ID: <576211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576207#issuecomment-6282487881
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576211
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 576207`
-Commit: [`40233445120e487e0ba673cb0739c394b4df64e1`](https://github.com/NixOS/nixpkgs/commit/40233445120e487e0ba673cb0739c394b4df64e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40233445120e487e0ba673cb0739c394b4df64e1..pull/576207/head))
-Merge: [`d3342c1429201020cf74071152fadc55f8586d5e`](https://github.com/NixOS/nixpkgs/commit/d3342c1429201020cf74071152fadc55f8586d5e)
+### Steps to reproduce
 
-Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/39361329958/attempts/1
+nix-build -A toml-sort
 
-Download packages from cache:
+### Can Hydra reproduce this build failure?
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/d5da0zf900h00s2abag0v6fji2lyzdlj-nix-fast-build-2.0.4-dist \
-  /nix/store/4wqfxwlbpfc86xsfyx84x2mxcvl5w7zv-nix-fast-build-2.0.4-dist \
-  /nix/store/727dvasfc7qj1barn3j3mawcfwmjydia-nix-fast-build-2.0.4 \
-  /nix/store/xvd9iihs77yqq35wz1264f9pka0zbhnv-nix-fast-build-2.0.4-dist \
-  /nix/store/lmikb9jnf1jablmzz8dmxzfs7wppa7jb-nix-fast-build-2.0.4 \
-  /nix/store/10xcyhc86x78kp6qkvf7l8w962dyqy8m-nix-fast-build-2.0.4
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/349617012
+
+### Relevant log output
+
+```console
+tests/test_toml_sort.py:177: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+toml_sort/tomlsort.py:782: in sorted
+    sorted_toml = self.toml_doc_sorted(toml_doc)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+toml_sort/tomlsort.py:768: in toml_doc_sorted
+    self.toml_elements_sorted(item, sorted_document),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+toml_sort/tomlsort.py:576: in toml_elements_sorted
+    for item in self.sorted_children_table(original.keys, original.children):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+toml_sort/tomlsort.py:526: in sorted_children_table
+    non_tables = self.sort_items(
+toml_sort/tomlsort.py:493: in sort_items
+    item.value = self.sort_item(item.keys, item.value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+toml_sort/tomlsort.py:419: in sort_item
+    return self.sort_inline_table(keys, item, indent_depth=indent_depth)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+toml_sort/tomlsort.py:460: in sort_inline_table
+    new_table.append(
+/nix/store/35palqa1r7yr932z50f5wpharq7izml7-python3.14-tomlkit-0.15.1/lib/python3.14/site-packages/tomlkit/items.py:2033: in append
+    self._validate_child(_item)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'module': 'com.example:foo'}, _item = {'ref': 'fooVersion'}
+
+    def _validate_child(self, _item: Item) -> None:
+        if isinstance(_item, Table):
+>           raise ValueError("Inline tables cannot contain a table")
+E           ValueError: Inline tables cannot contain a table
+
+/nix/store/35palqa1r7yr932z50f5wpharq7izml7-python3.14-tomlkit-0.15.1/lib/python3.14/site-packages/tomlkit/items.py:2053: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_toml_sort.py::test_tomlsort[gradle-version-catalog-gradle-version-catalog-args0] - ValueError: Inline tables cannot contain a table
+=================== 1 failed, 47 passed, 2 xfailed in 2.83s ====================
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/4la3cn47x3a4ig7xcfzkrgxa3cpi1lv6-nix-fast-build-2.0.4 \
-  /nix/store/mji2zzi6y4fcch49hkzdph0yfma7mh7f-nix-fast-build-2.0.4 \
-  /nix/store/sqmabk6y00ndzsk5cwsw7nslym5h0xqq-nix-fast-build-2.0.4-dist \
-  /nix/store/p1jcmllv35zga27min2mxkyb5z1m3zxs-nix-fast-build-2.0.4-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/g1zskjnadkzbz69vnvmdcff1a4fil5rw-nix-fast-build-2.0.4-dist \
-  /nix/store/293l2qifsq9q6ngd5z5mz5hahlqsny9p-nix-fast-build-2.0.4 \
-  /nix/store/8n5n3rmw34nzig5s693py18cxl320c2b-nix-fast-build-2.0.4-dist \
-  /nix/store/klzf9d8j97dfnichx2gy8qk3j10n6cv0-nix-fast-build-2.0.4-dist \
-  /nix/store/r6g8r3kvdxbhph6xpiz9x7cch7vwbva0-nix-fast-build-2.0.4 \
-  /nix/store/nijvc6div2c47cw5jzrb38gb59kv4hyd-nix-fast-build-2.0.4
-```
----
-### `x86_64-linux`
 
-  :x: 1 package failed to build:
+### Additional context
 
-- lixPackageSets.git.nix-fast-build
+_No response_
 
-  :white_check_mark: 3 packages built:
+### System metadata
 
-- lixPackageSets.latest.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.stable.nix-fast-build)
-- lixPackageSets.lix_2_96.nix-fast-build
-- nix-fast-build
+N/A
 
----
-### `aarch64-linux`
+### Notify maintainers
 
-  :x: 2 packages failed to build:
-
-- lixPackageSets.git.nix-fast-build
-- lixPackageSets.lix_2_96.nix-fast-build
-
-  :white_check_mark: 2 packages built:
-
-- lixPackageSets.latest.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.stable.nix-fast-build)
-- nix-fast-build
+@isabelroses
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- lixPackageSets.git.nix-fast-build
 
-  :white_check_mark: 3 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- lixPackageSets.latest.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.stable.nix-fast-build)
-- lixPackageSets.lix_2_96.nix-fast-build
-- nix-fast-build
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/576211
