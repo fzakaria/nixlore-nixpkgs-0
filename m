@@ -1,19 +1,29 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2026-09-25 -> 0-unstable-2026-10-24
-Date: Tue, 20 Oct 2026 13:46:54 +0000
-Message-ID: <573458.r5585934201@nixpkgs.nixlore.dev>
-In-Reply-To: <573458@nixpkgs.nixlore.dev>
-References: <573458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
+Date: Tue, 20 Oct 2026 13:54:27 +0000
+Message-ID: <573087.rc4325775279@nixpkgs.nixlore.dev>
+In-Reply-To: <573087.rc4323653580@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev> <573087.rc4323653580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573458#pullrequestreview-5585934201
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#discussion_r4325775279
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sa/sable-desktop/package.nix b/pkgs/by-name/sa/sable-desktop/package.nix
+> @@ -0,0 +1,250 @@
+> [...]
+> +    version = "152.0.6";
+> +    gitRevision = "708dc14";
+> +    chromiumVersion = "152.0.7977.83";
+> +    srcHashes = {
+> +      x86_64-linux = "sha256-2vjCtuY3h9apHWZiBaikUhQZk36rr0dyNzjIaupxNb0=";
+> +      aarch64-linux = "sha256-aiRI7MzgGrJJUTH3VKHHWkkzOqFnipXLeU3+FmzEd9I=";
+> +    };
+> +  };
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Thanks, makes sense. I dropped the pin: it now uses `cef-binary` from nixpkgs and removes the version check in cef-dll-sys's `build.rs`, the same way graphite does. `update.sh` is now just nix-update.
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Tested against CEF 154.0.34 (`cef-binary` with #571896 applied): login, encrypted messages, voice messages and calls all work, with GPU acceleration.
