@@ -1,46 +1,43 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] electron-chromedriver_43: 43.7.11 -> 43.8.1
-Date: Tue, 20 Oct 2026 17:22:14 +0000
-Message-ID: <576479.patch.a60d02688de2@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] electron_44-bin: 44.7.2 -> 44.9.1
+Date: Tue, 20 Oct 2026 17:22:15 +0000
+Message-ID: <576479.patch.98bc8bb2bcd3@nixpkgs.nixlore.dev>
 In-Reply-To: <576479@nixpkgs.nixlore.dev>
 References: <576479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576479/commits/a60d02688de20f3a5194d0e60a8ea432c0b5bf6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576479/commits/98bc8bb2bcd3f75b88993d31a73949d4d34eaee0
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v43.8.1
-- Diff: https://github.com/electron/electron/compare/refs/tags/v43.7.11...v43.8.1
+- Changelog: https://github.com/electron/electron/releases/tag/v44.9.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v44.7.2...v44.9.1
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/electron/binary/info.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index b5d62d5e40fe..2f7e946d6759 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -56,14 +56,14 @@
-     },
-     "43": {
-         "hashes": {
--            "aarch64-darwin": "0f4e43230f281c9518938f884dca652dfcd850b5c0950faccba83df46ec5c7bf",
--            "aarch64-linux": "c69df6e8fbb8fd545d96a33d47aec4087c01b57553cf9b08f42deac2abbd12e6",
--            "armv7l-linux": "6f05b0693ba85ecd7910bbdc9e912dbdb6c4b4b060cf0ad0ecd8b7abd560f168",
--            "headers": "1dfdkm72jbxylql74i8z5lznw3zlhq2kc1qizlwvjhx16l9v46kk",
--            "x86_64-darwin": "b9f1023e45702e75681cdeff77af88f0c738ae8fe70bdeea2eecdb5a294ed091",
--            "x86_64-linux": "2155508082d3749e924d83b649f46630c26268da0a87ed24996728d63c6646f5"
-+            "aarch64-darwin": "dea2daea9e514a0680698d5288d7daac0e4764b2c65c87ea6a9722aedb9732b7",
-+            "aarch64-linux": "c8cdc3586c831bc8f5aeefae3090038081612d4e70fd726f4af8c56d850cf3c8",
-+            "armv7l-linux": "85a5fe769f08264a83d07165b169752b20194028a73706da78988713b563b0d7",
-+            "headers": "1ccbjqf42rlicz3r706mwrkpjcrzcsdzn1xyd81n80fg7khsah4f",
-+            "x86_64-darwin": "c2342bf75957699846e3c64297d92089c338e2bd2b83587dc06fddb1fa14b3d6",
-+            "x86_64-linux": "db0e18ecf429a7098ef294031062b8449889811f52cf6fcfc1aed87c41ac7326"
-         },
--        "version": "43.7.11"
-+        "version": "43.8.1"
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index 73f6728fb929..d41c74b32a22 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -67,12 +67,12 @@
      },
      "44": {
          "hashes": {
+-            "aarch64-darwin": "07d73d3d6dd0b8679c2f1849e30df179ea50c1d6b17630fcc398ae05221f0bd2",
+-            "aarch64-linux": "f8ecb0702b6a0b10274d2c3043dddaa22da77addcab98e7e0b1e0d4f6c2d93e9",
+-            "headers": "1qjfzgx602dpidlw8bwasi83nhq95dbyh664l5xrzikhvibc9jxx",
+-            "x86_64-darwin": "915cb638692e3595926fa64903ee0562c3c0c5a1febb84724175756ca2f0f3b7",
+-            "x86_64-linux": "777b26a64aee3d185acb9f93c04782bb51eae7c2c61c793963ef24374e5a1539"
++            "aarch64-darwin": "ff597552c9c7b0b16c39a7fb93a346ee7148afbd372ebcf0c18415482c49fbea",
++            "aarch64-linux": "16e1f8f7993ca45bc3c2594d75da9d0f3bbd66d691f8cc408747e135c49cb1ad",
++            "headers": "0q32b3nnz6m4a58fbgrqb5riqz9kg1d58hkhfhq5nfs2fs2y9x13",
++            "x86_64-darwin": "27afc06d37b32b637d27fb20730a4ae7c2ce5a4d9351d84b9faf42f1f9dd6017",
++            "x86_64-linux": "994bc3664cc3ac55b50c21a58d345cf8322003d37f5439a81801e3267e6145e2"
+         },
+-        "version": "44.7.2"
++        "version": "44.9.1"
+     }
+ }
