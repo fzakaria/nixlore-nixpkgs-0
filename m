@@ -1,88 +1,49 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.loops-server: fix build
-Date: Tue, 20 Oct 2026 11:11:58 +0000
-Message-ID: <576345.patch.a477bbd7260c@nixpkgs.nixlore.dev>
-In-Reply-To: <576345@nixpkgs.nixlore.dev>
-References: <576345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] libxcb*: enable structuredAttrs
+Date: Tue, 20 Oct 2026 11:12:03 +0000
+Message-ID: <576346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576345/commits/a477bbd7260c053522d101b886b6ce59d85ee385
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576346
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`curl` with `libpsl` drops file-loaded cookies for single-label domains
-like 'server' which are treated as PSL domains, but it allows
-'localhost'.
+No change in any of the CA hashes of the outputs of any of these packages when compared to each previous commit.
 
-Assisted-by: Antigravity (Gemini 3.8 Flash high)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/loops-server.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/tests/loops-server.nix b/nixos/tests/loops-server.nix
-index 9315fd4c2f86..0f17e5ef526d 100644
---- a/nixos/tests/loops-server.nix
-+++ b/nixos/tests/loops-server.nix
-@@ -15,6 +15,7 @@
-     server = {
- 
-       virtualisation.memorySize = 4096;
-+      virtualisation.cores = 4;
- 
-       environment.systemPackages = [ pkgs.jq ];
- 
-@@ -34,7 +35,7 @@
-           FORCE_HTTPS_URLS = false;
-           FORCE_HTTPS = false;
-           AWS_DRIVER = "local";
--          APP_URL = "http://server";
-+          APP_URL = "http://localhost";
-         };
-       };
-     };
-@@ -51,7 +52,7 @@
-     server.wait_for_unit("loops-horizon.service")
-     server.wait_for_open_port(80)
-     server.wait_for_file("/run/phpfpm/loops-server.sock")
--    server.succeed("curl -sSfL http://server/login | grep '<title>Loops</title>'")
-+    server.succeed("curl -sSfL http://localhost/login | grep '<title>Loops</title>'")
- 
-     server.succeed(
-         "loops-manage create-admin-account "
-@@ -62,7 +63,7 @@
-     # grab session + CSRF cookies
-     server.succeed(
-         "curl -sSf -c /tmp/cookies.txt "
--        "http://server/sanctum/csrf-cookie -o /dev/null"
-+        "http://localhost/sanctum/csrf-cookie -o /dev/null"
-     )
- 
-     # Extract XSRF-TOKEN from the cookie jar
-@@ -83,7 +84,7 @@
-     login_result = server.succeed(
-         "curl -sSf "
-         "-c /tmp/cookies.txt -b /tmp/cookies.txt "
--        "-X POST http://server/login "
-+        "-X POST http://localhost/login "
-         "-H 'Content-Type: application/json' "
-         "-H 'Accept: application/json' "
-         "-H 'X-Requested-With: XMLHttpRequest' "
-@@ -98,14 +99,14 @@
-         "loops-manage db:seed --class=AdminSettingsSeeder --force"
-     )
-     server.succeed(
--        "loops-manage tinker --execute=\"App\Models\AdminSetting::where('key', 'federation.enableFederation')->update(['value' => true]);\""
-+        "loops-manage tinker --execute=\"App\\Models\\AdminSetting::where('key', 'federation.enableFederation')->update(['value' => true]);\""
-     )
-     server.succeed(
-         "loops-manage optimize:clear"
-     )
- 
-     # Test federation
--    server.wait_until_succeeds("curl -sS -f http://server/nodeinfo/2.0 | jq '.usage.users.total' | grep -q '^1$'")
-+    server.wait_until_succeeds("curl -sS -f http://localhost/nodeinfo/2.0 | jq '.usage.users.total' | grep -q '^1$'")
-   '';
- 
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/576346
+base-commit: 3d3a1329ce570381f9e47dd3f6a1de0e7619ece7
