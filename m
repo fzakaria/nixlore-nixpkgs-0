@@ -1,53 +1,37 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boohu: 0.14.0 -> 0.14.1
-Date: Tue, 20 Oct 2026 18:42:00 +0000
-Message-ID: <576502@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] doc: note stellar-core 30.0.0 backport on 26.05
+Date: Tue, 20 Oct 2026 18:42:01 +0000
+Message-ID: <576501.patch.8d9cc3f52bbc@nixpkgs.nixlore.dev>
+In-Reply-To: <576501@nixpkgs.nixlore.dev>
+References: <576501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576502
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576501/commits/8d9cc3f52bbcb649173e1b83ac69af3f857ce495
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://codeberg.org/anaseto/boohu/compare/v0.14.0...v0.14.1
+Document the protocol and peer compatibility changes for the backport of #575115. Version 30.0.0 no longer accepts connections from nodes older than 29.0.0, so stable users need the update to remain compatible with newer peers.
 
-Upstream moved from tuxfamily to Codeberg and no longer publishes release tarballs, which is why the r-ryantm update attempts fail with a 404. This switches `src` to `fetchFromCodeberg` and updates `meta.homepage`. 0.14.1 itself only updates the README for the move; `vendorHash` is unchanged.
-
-This change was prepared with the help of Claude Code (Claude Opus 5.5) and reviewed by me before submission; the commit carries an `Assisted-by:` trailer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (GPT-6 Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576502
-base-commit: a01048b5566ea3e451318bc5b3025fd204097a6e
+ doc/release-notes/rl-2605.section.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index f32ffdad3585..bb3f03a48dfd 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -137,6 +137,11 @@
+ 
+ - `sing-box` has been updated to 1.13.0, which has removed some deprecated options.  See [upstream documentation](https://sing-box.sagernet.org/configuration/) for details and migration options.
+ 
++- `stellar-core` has been updated from 27.0.0 to 30.0.0 to support Stellar protocol 30 and maintain compatibility with newer network peers.
++  Nodes running 30.0.0 can no longer connect to nodes older than 29.0.0.
++  Account banning no longer has any effect: this includes `banaccounts`, `unbanaccounts`, `FILTERED_G_ADDRESSES`, and `tx?force=true`.
++  See the upstream release notes for [28.0.0](https://github.com/stellar/stellar-core/releases/tag/v28.0.0), [29.0.0](https://github.com/stellar/stellar-core/releases/tag/v29.0.0), and [30.0.0](https://github.com/stellar/stellar-core/releases/tag/v30.0.0) for the protocol changes.
++
+ - `cargo-codspeed` has been updated from `3.0.5` to `4.2.0`. Version `4.0.0` includes breaking changes. For more information read the [changelog for 4.0.0](https://github.com/CodSpeedHQ/codspeed-rust/releases/tag/v4.0.0).
+ 
+ - `commafeed` has been updated to version 7.0.0, which includes changes impacting its security. Please see [upstream's release notes](https://github.com/Athou/commafeed/releases/tag/7.0.0) for details.
