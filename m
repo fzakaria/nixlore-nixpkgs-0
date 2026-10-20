@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RustyNova016" <RustyNova016@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshwifty: 0.4.11-beta-release -> 0.4.12-beta-release
-Date: Tue, 20 Oct 2026 17:44:12 +0000
-Message-ID: <574918.c6297300939@nixpkgs.nixlore.dev>
-In-Reply-To: <574918@nixpkgs.nixlore.dev>
-References: <574918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] multi-scrobbler: 0.16.5 -> 0.20.3, new maintainer
+Date: Tue, 20 Oct 2026 17:46:04 +0000
+Message-ID: <574753.c6297336970@nixpkgs.nixlore.dev>
+In-Reply-To: <574753@nixpkgs.nixlore.dev>
+References: <574753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574918#issuecomment-6297300939
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574753#issuecomment-6297336970
+X-GitHub-Login: RustyNova016
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ungeskriptet wants to merge this PR.
+Ah I see why it wasn't getting merged now! I don't mind also testing/merging the new versions as I'm actively using the package, and thus actually want it as the latest version.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ungeskriptet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: ungeskriptet is a maintainer of all touched packages on the master branch.
+> I also forgot that I have this PR! I'm going to close it so you can get merged, but ensure it fixes the same issues, if you can?
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I saw that one (Was only to fix the docs) but didn't want to add too much in one PR. I couldn't get it to rebase onto this branch but copy-pasted the changes.
+
+Sorry for the late response, I was busy, and my IDE formated the entire nixpkgs using something else than `nix fmt`, and I accidentally committed it on master... Was fun to fix...
