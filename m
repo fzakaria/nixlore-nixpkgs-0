@@ -1,56 +1,78 @@
-From: "RTUnreal" <RTUnreal@users.noreply.github.com>
+From: "RTUnreal" <unreal@rtinf.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treesitter.*: add (most of the) missing licenses
-Date: Tue, 20 Oct 2026 15:19:32 +0000
-Message-ID: <576444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treesitter.*: add (most of the) missing licenses
+Date: Tue, 20 Oct 2026 15:19:33 +0000
+Message-ID: <576444.patch.dc6f8923300c@nixpkgs.nixlore.dev>
+In-Reply-To: <576444@nixpkgs.nixlore.dev>
+References: <576444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576444/commits/dc6f8923300c19170983746f54dfe76aa6d75021
 X-GitHub-Login: RTUnreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the missing licenses of some of the `treesitter` packages.
-
-Some note:
-
-- `tree-sitter-move` has been archived and now points to https://github.com/MystenLabs/sui/tree/main/external-crates/move/tooling/tree-sitter as an alternative
-- `tree-sitter-adl` has a missing license/has conflicting information about the license of the package https://github.com/adl-lang/tree-sitter-adl/issues/1#issuecomment-6294113111
-
-Fixes some items in https://github.com/NixOS/nixpkgs/issues/43716
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576444
-base-commit: 1b46e2f12f0ce838acb06710e41e35cade474226
+ .../tr/tree-sitter/grammars/grammar-sources.nix    | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+index 7ef479bba8d7..37f4f789a28d 100644
+--- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
++++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+@@ -11,6 +11,9 @@
+     version = "0.9.0";
+     url = "github:briot/tree-sitter-ada/0a4c27dc1308a9d2742de22e5fcfc0c137b3d3f3";
+     hash = "sha256-K5JJjDQwHuHZ6oQaLwJHYJxmFpR+4ENEeiZO2Q0gsk4=";
++    meta = {
++      license = lib.licenses.mit;
++    };
+   };
+ 
+   adl = {
+@@ -202,6 +205,9 @@
+     version = "0.24.2";
+     url = "github:tree-sitter/tree-sitter-c";
+     hash = "sha256-Juuf57GQI7OAP6O03KtSzyKJAoXtGKjyYJ+sTM1A4mU=";
++    meta = {
++      license = lib.licenses.mit;
++    };
+   };
+ 
+   c-sharp = {
+@@ -1922,6 +1928,7 @@
+     rev = "640ee15e4a7b0d09a4bc95dcc71336c28d97999b";
+     hash = "sha256-rLIyJZEjMRo8am+ivKCwAESvv6jFtTPYJuuebN3T5Es=";
+     meta = {
++      license = lib.licenses.mit;
+       maintainers = with lib.maintainers; [
+         aciceri
+       ];
+@@ -2021,6 +2028,9 @@
+     version = "0.1.0";
+     url = "github:nvim-neorg/tree-sitter-norg-meta";
+     hash = "sha256-8qSdwHlfnjFuQF4zNdLtU2/tzDRhDZbo9K54Xxgn5+8=";
++    meta = {
++      license = lib.licenses.mit;
++    };
+   };
+ 
+   nu = {
+@@ -2497,6 +2507,9 @@
+     version = "0.23.1";
+     url = "github:tree-sitter/tree-sitter-ql-dbscheme";
+     hash = "sha256-lXHm+I3zzCUOR/HjnhQM3Ga+yZr2F2WN28SmpT9Q6nE=";
++    meta = {
++      license = lib.licenses.mit;
++    };
+   };
+ 
+   qmljs = rec {
+@@ -3042,6 +3055,7 @@
+     url = "github:xasc/tree-sitter-t32";
+     hash = "sha256-tM0xN+boHCJzK16jRZKQYk/KkwEBut7KGZxj8KDHMMg=";
+     meta = {
++      license = lib.licenses.mit;
+       maintainers = with lib.maintainers; [
+         aciceri
+       ];
