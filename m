@@ -1,31 +1,26 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxkbfile: enable structuredAttrs
-Date: Tue, 20 Oct 2026 11:18:51 +0000
-Message-ID: <576353.patch.35e1bf4625c2@nixpkgs.nixlore.dev>
-In-Reply-To: <576353@nixpkgs.nixlore.dev>
-References: <576353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/picoshare: init
+Date: Tue, 20 Oct 2026 11:19:49 +0000
+Message-ID: <576351.r5584292991@nixpkgs.nixlore.dev>
+In-Reply-To: <576351@nixpkgs.nixlore.dev>
+References: <576351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576353/commits/35e1bf4625c2a6bdcf583ef9ae199fe195586976
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576351#pullrequestreview-5584292991
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libxkbfile/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/li/libxkbfile/package.nix b/pkgs/by-name/li/libxkbfile/package.nix
-index 4dd6270b4793..63b22e733bda 100644
---- a/pkgs/by-name/li/libxkbfile/package.nix
-+++ b/pkgs/by-name/li/libxkbfile/package.nix
-@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "XKB file handling routines";
-     longDescription = ''
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
