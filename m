@@ -1,17 +1,15 @@
 From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/38] fluxer-server: init at 0-unstable-2026-10-25
-Date: Tue, 20 Oct 2026 14:45:02 +0000
-Message-ID: <569846.rc4326337695@nixpkgs.nixlore.dev>
-In-Reply-To: <569846.patch.b92b763bf365@nixpkgs.nixlore.dev>
-References: <569846@nixpkgs.nixlore.dev> <569846.patch.b92b763bf365@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 14:46:33 +0000
+Message-ID: <569846.r5586142879@nixpkgs.nixlore.dev>
+In-Reply-To: <569846@nixpkgs.nixlore.dev>
+References: <569846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569846#discussion_r4326337695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569846#pullrequestreview-5586142879
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/fluxer/gateway.nix b/pkgs/servers/web-apps/fluxer/gateway.nix
-
-(not just here: ) Use `wrapProgram` instead of `mv` + `makeWrapper`
+Nice, thanks for taking the time to do this! I have a couple of comments below + please, squash the fixup commits into their relevant parent commits.
