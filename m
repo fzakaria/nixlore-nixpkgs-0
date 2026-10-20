@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdecl: 18.5 -> 18.7.2
-Date: Mon, 19 Oct 2026 20:16:41 +0000
-Message-ID: <526104.closed.1792441001@nixpkgs.nixlore.dev>
-In-Reply-To: <526104@nixpkgs.nixlore.dev>
-References: <526104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update nixos/hardware.fw-fanctrl + package fw-fanctrl
+Date: Tue, 20 Oct 2026 08:19:54 +0000
+Message-ID: <526318.c6286654490@nixpkgs.nixlore.dev>
+In-Reply-To: <526318@nixpkgs.nixlore.dev>
+References: <526318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526104
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526318#issuecomment-6286654490
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+there are merge conflicts
