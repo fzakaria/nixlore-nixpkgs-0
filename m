@@ -1,49 +1,70 @@
-From: "ssalggnikool" <ssalggnikool@users.noreply.github.com>
+From: "paige" <paigely@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xrpc: init at 1.0.6
-Date: Tue, 20 Oct 2026 05:13:55 +0000
-Message-ID: <576243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xrpc: init at 1.0.6
+Date: Tue, 20 Oct 2026 05:13:56 +0000
+Message-ID: <576243.patch.4fedf9c621a7@nixpkgs.nixlore.dev>
+In-Reply-To: <576243@nixpkgs.nixlore.dev>
+References: <576243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576243/commits/4fedf9c621a70ed3ad3cc4e7c571bc722e98ff16
 X-GitHub-Login: ssalggnikool
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adds [XRPC](https://github.com/llsc12/xrpc/), an app that provides discord rich presence for Xcode
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576243
-base-commit: ba3765f29bc2454a7d393207d4fe9211d3b722e2
+ pkgs/by-name/xr/xrpc/package.nix | 45 ++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/xr/xrpc/package.nix
+
+diff --git a/pkgs/by-name/xr/xrpc/package.nix b/pkgs/by-name/xr/xrpc/package.nix
+new file mode 100644
+index 000000000000..da9000a6b74b
+--- /dev/null
++++ b/pkgs/by-name/xr/xrpc/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  fetchzip,
++  unzip,
++  stdenvNoCC,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  pname = "xrpc";
++  version = "1.0.6";
++
++  src = fetchzip {
++    url = "https://github.com/llsc12/XRPC/releases/download/v${finalAttrs.version}/XRPC.zip";
++    hash = "sha256-S1MDVYP6sNRRZf5qrx+BK6OWCu13w15syfbD8duPkNE=";
++  };
++
++  nativeBuildInputs = [ unzip ];
++
++  dontPatch = true;
++  dontConfigure = true;
++  dontBuild = true;
++  dontFixup = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications/XRPC.app
++    cp -R . $out/Applications/XRPC.app/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Xcode Discord Rich Presence utility";
++    downloadPage = "https://github.com/llsc12/XRPC/releases/";
++    homepage = "https://github.com/llsc12/XRPC";
++    donationPage = "https://github.com/sponsors/llsc12";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.darwin;
++    maintainers = with lib.maintainers; [ paige ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})
