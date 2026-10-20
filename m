@@ -1,27 +1,27 @@
 From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
-Date: Tue, 20 Oct 2026 08:39:57 +0000
-Message-ID: <571418.rc4323068807@nixpkgs.nixlore.dev>
-In-Reply-To: <571418.rc4319519691@nixpkgs.nixlore.dev>
-References: <571418@nixpkgs.nixlore.dev> <571418.rc4319519691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorcraft: init at 0.17.0
+Date: Tue, 20 Oct 2026 08:47:51 +0000
+Message-ID: <571429.rc4323133795@nixpkgs.nixlore.dev>
+In-Reply-To: <571429.rc4320273221@nixpkgs.nixlore.dev>
+References: <571429@nixpkgs.nixlore.dev> <571429.rc4320273221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#discussion_r4323068807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571429#discussion_r4323133795
 X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/photocraft/package.nix b/pkgs/by-name/ph/photocraft/package.nix
-> @@ -0,0 +1,172 @@
+> diff --git a/pkgs/by-name/ve/vectorcraft/package.nix b/pkgs/by-name/ve/vectorcraft/package.nix
+> @@ -0,0 +1,139 @@
 > [...]
-> +  fetchFromGitHub,
-> +  pkg-config,
-> +  patchelf,
-> +  makeWrapper,
-> +  copyDesktopItems,
-> +  makeDesktopItem,
-> +  versionCheckHook,
-> +  craft-fonts,
+> +    "--package=vectorcraft"
+> +    "--package=vectorcraft-cli"
+> +  ];
+> +
+> +  # The `vectorcraft` crate runs live GPU tests; software rendering in CI is too slow.
+> +  cargoTestFlags = [
+> +    "--package=vectorcraft-cli"
+> +  ];
 
-Would it be ok to keep using the shared craft-fonts package and bump it when needed? The release.yml pin might only be for upstream’s AppImage/Flatpak builds.
+I don’t think cuda hydra fits here. Vectorcraft uses wgpu/vulkan, not cuda. The cuda jobset is for packages with requiredSystemFeatures = [ "cuda" ]. I’ll keep cli-only tests for now unless we find a better way to run wgpu tests in CI.
