@@ -1,51 +1,27 @@
-From: "whoomee" <git@miglix.eu>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] libx11: 1.8.13 -> 1.8.14
-Date: Tue, 20 Oct 2026 17:24:15 +0000
-Message-ID: <576481.patch.31b9129ece3b@nixpkgs.nixlore.dev>
-In-Reply-To: <576481@nixpkgs.nixlore.dev>
-References: <576481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.git: 2.36pre20261013_a9f38ea0 -> 2.36pre20261020_f3f18483
+Date: Tue, 20 Oct 2026 17:26:59 +0000
+Message-ID: <576476.rc4328074850@nixpkgs.nixlore.dev>
+In-Reply-To: <576476.patch.5bf62b7c5ce6@nixpkgs.nixlore.dev>
+References: <576476@nixpkgs.nixlore.dev> <576476.patch.5bf62b7c5ce6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576481/commits/31b9129ece3bb07311d449e64e3d9280fd79e7fa
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576476#discussion_r4328074850
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e7fb77e13dcfd9196c6bc944972e6ab1bda33339)
----
- pkgs/by-name/li/libx11/package.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+> diff --git a/pkgs/tools/package-management/nix/modular/src/libutil-tests/package.nix b/pkgs/tools/package-management/nix/modular/src/libutil-tests/package.nix
+> @@ -37,9 +37,13 @@ mkMesonExecutable (finalAttrs: {
+> [...]
+> -  ];
+> +  excludedTestPatterns =
+> +    lib.optionals (lib.versions.majorMinor version == "2.34") [
+> +      "fchmodatTryNoFollow.fallbackWithoutProc"
+> +    ]
+> +    ++ lib.optionals (lib.versionAtLeast version "2.36pre") [
+> +      "Root*"
+> +    ];
 
-diff --git a/pkgs/by-name/li/libx11/package.nix b/pkgs/by-name/li/libx11/package.nix
-index aaf77bf3a701..08e2b297af61 100644
---- a/pkgs/by-name/li/libx11/package.nix
-+++ b/pkgs/by-name/li/libx11/package.nix
-@@ -14,7 +14,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libx11";
--  version = "1.8.13";
-+  version = "1.8.14";
- 
-   outputs = [
-     "out"
-@@ -24,17 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/lib/libX11-${finalAttrs.version}.tar.xz";
--    hash = "sha256-aWBvSFwsB8FO9k91t7sybUhYevM3ldmrPmB8C1+U8Rw=";
-+    hash = "sha256-u8eMRiFxdGVcKzKxOK0RnzrBX1CAi00LOiZ3pLGvyVA=";
-   };
- 
--  patches = [
--    # fixes CVE-2026-88806
--    (fetchpatch {
--      url = "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/6d4432b13c0b3b6a644c13de9c793a14db48d545.patch";
--      hash = "sha256-ahsf/DYeaOjkd9TcH9ZkfzB9qAaj4jRNi1AGyjoIycY=";
--    })
--  ];
--
-   strictDeps = true;
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+@booxter :) That's what I was afraid of with the not skipping but seems painless enough.
