@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "365tuwe" <365tuwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apps2samsung: 2.8.2 -> 2.8.3, add darwin
-Date: Tue, 20 Oct 2026 07:10:20 +0000
-Message-ID: <575399.c6285461682@nixpkgs.nixlore.dev>
-In-Reply-To: <575399@nixpkgs.nixlore.dev>
-References: <575399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stashcat: 6.55.0 -> 6.56.0
+Date: Tue, 20 Oct 2026 07:20:28 +0000
+Message-ID: <575141.r5581902916@nixpkgs.nixlore.dev>
+In-Reply-To: <575141@nixpkgs.nixlore.dev>
+References: <575141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575399#issuecomment-6285461682
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575141#pullrequestreview-5581902916
+X-GitHub-Login: 365tuwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7808
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: 365tuwe <365tuwe@users.noreply.github.com>
