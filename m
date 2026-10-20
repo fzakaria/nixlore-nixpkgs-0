@@ -1,66 +1,53 @@
-From: "kleinbem" <martin.kleinberger@gmail.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pywizlight: 0.6.6 -> 0.6.3
-Date: Tue, 20 Oct 2026 00:57:35 +0000
-Message-ID: <576178.patch.9a2daed1c984@nixpkgs.nixlore.dev>
-In-Reply-To: <576178@nixpkgs.nixlore.dev>
-References: <576178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclip: 4.0.1 -> 4.0.4
+Date: Tue, 20 Oct 2026 00:57:37 +0000
+Message-ID: <576179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576178/commits/9a2daed1c98418bac93f82900daca5e5e93bc907
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576179
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pywizlight 0.6.4 turned `wizlight.state` into a list of PilotParser
-objects for multi-zone bulbs. The wiz component in Home Assistant, the
-only user in nixpkgs, still expects a single PilotParser, so with 0.6.6
-every WiZ entity fails to set up:
+Diff: https://github.com/yurijmikhalevich/rclip/compare/v4.0.1...v4.0.4
 
-  Error while setting up wiz platform for light: 'list' object has no
-  attribute 'get_brightness'
+Changelog: https://github.com/yurijmikhalevich/rclip/releases/tag/v4.0.4
 
-Home Assistant pins pywizlight==0.6.3 and closed its bump PRs until
-dual-zone support lands (home-assistant/core#177502). Go back to 0.6.3
-and keep the bot from bumping it again until then.
+Added a patch to be able to build with uv_build 0.12.5.
 
-Assisted-by: Claude Code (claude-opus-5-5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../development/python-modules/pywizlight/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pywizlight/default.nix b/pkgs/development/python-modules/pywizlight/default.nix
-index 10fc39a86cdf..5b5307a02ca8 100644
---- a/pkgs/development/python-modules/pywizlight/default.nix
-+++ b/pkgs/development/python-modules/pywizlight/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pywizlight";
--  version = "0.6.6";
-+  version = "0.6.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sbidy";
-     repo = "pywizlight";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rfrmsfotCHqwKUiqC0NO7kvv/oKODwxZi4AjvJQCXlM=";
-+    hash = "sha256-rCoWdqvFLSLNBAHeFJ6f9kZpIg4WyE8VJLpmsYl+gJM=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -42,6 +42,13 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "pywizlight" ];
- 
-+  passthru = {
-+    # 0.6.4 made `wizlight.state` a list (multi-zone bulbs), which the wiz
-+    # component of Home Assistant, the only user, can't handle yet; update
-+    # once its manifest requires >= 0.6.4 (home-assistant/core#177502)
-+    skipBulkUpdate = true; # nixpkgs-update: no auto update
-+  };
-+
-   meta = {
-     description = "Python connector for WiZ light bulbs";
-     homepage = "https://github.com/sbidy/pywizlight";
+GitHub: https://github.com/NixOS/nixpkgs/pull/576179
+base-commit: 44996b093797fa764400fb618fb076c841d6842a
