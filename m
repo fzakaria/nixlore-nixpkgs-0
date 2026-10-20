@@ -1,27 +1,22 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
-Date: Tue, 20 Oct 2026 16:54:23 +0000
-Message-ID: <573087.rc4327741093@nixpkgs.nixlore.dev>
-In-Reply-To: <573087.rc4323653580@nixpkgs.nixlore.dev>
-References: <573087@nixpkgs.nixlore.dev> <573087.rc4323653580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mupdf, python3Packages.pymupdf: update to 1.28.x
+Date: Tue, 20 Oct 2026 17:09:45 +0000
+Message-ID: <573327.rc4327904484@nixpkgs.nixlore.dev>
+In-Reply-To: <573327.rc4324557181@nixpkgs.nixlore.dev>
+References: <573327@nixpkgs.nixlore.dev> <573327.rc4324557181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#discussion_r4327741093
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573327#discussion_r4327904484
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/sable-desktop/package.nix b/pkgs/by-name/sa/sable-desktop/package.nix
-> @@ -0,0 +1,250 @@
-> [...]
-> +    version = "152.0.6";
-> +    gitRevision = "708dc14";
-> +    chromiumVersion = "152.0.7977.83";
-> +    srcHashes = {
-> +      x86_64-linux = "sha256-2vjCtuY3h9apHWZiBaikUhQZk36rr0dyNzjIaupxNb0=";
-> +      aarch64-linux = "sha256-aiRI7MzgGrJJUTH3VKHHWkkzOqFnipXLeU3+FmzEd9I=";
-> +    };
-> +  };
+> diff --git a/pkgs/by-name/mu/mupdf/package.nix b/pkgs/by-name/mu/mupdf/package.nix
+> @@ -116,6 +116,7 @@ stdenv.mkDerivation rec {
+>      (python3.pythonOnBuildForHost.withPackages (ps: [
+>        ps.setuptools
+>        ps.clang
+> +      ps.pipcl
 
-Well problem with this PR and that PR you mentioned is that CEF is at 151. It needs to be updated.
+Good idea. Merged this into the version bump.
