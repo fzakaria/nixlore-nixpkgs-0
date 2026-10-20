@@ -1,17 +1,17 @@
-From: "AkosSeres" <AkosSeres@users.noreply.github.com>
+From: "comfysage" <comfysage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] middleclick: 3.2.0 -> 3.3.0
-Date: Tue, 20 Oct 2026 07:09:07 +0000
-Message-ID: <575994.r5581803960@nixpkgs.nixlore.dev>
-In-Reply-To: <575994@nixpkgs.nixlore.dev>
-References: <575994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zls_0_17: init at 0.17.0; zig, zls: default to 0.17
+Date: Tue, 20 Oct 2026 07:26:56 +0000
+Message-ID: <575750.c6285722083@nixpkgs.nixlore.dev>
+In-Reply-To: <575750@nixpkgs.nixlore.dev>
+References: <575750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575994#pullrequestreview-5581803960
-X-GitHub-Login: AkosSeres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575750#issuecomment-6285722083
+X-GitHub-Login: comfysage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> this is fine, people signed up for breaking changes the moment they used zig
 
-Reviewed-by: AkosSeres <AkosSeres@users.noreply.github.com>
+on this case the "breaking" is about the nix packages that will need to be updated to refer to zig 0.16
