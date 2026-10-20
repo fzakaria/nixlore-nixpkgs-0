@@ -1,21 +1,27 @@
-From: "Kahnix" <Kahnix@users.noreply.github.com>
+From: "potoo0" <potoo0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jagex-launcher: init at 0.1.8
-Date: Tue, 20 Oct 2026 10:58:08 +0000
-Message-ID: <547255.c6289327207@nixpkgs.nixlore.dev>
-In-Reply-To: <547255@nixpkgs.nixlore.dev>
-References: <547255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mihomo-tui: init at 0.6.0
+Date: Tue, 20 Oct 2026 13:44:30 +0000
+Message-ID: <547113.rc4325668443@nixpkgs.nixlore.dev>
+In-Reply-To: <547113.rc4319636707@nixpkgs.nixlore.dev>
+References: <547113@nixpkgs.nixlore.dev> <547113.rc4319636707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547255#issuecomment-6289327207
-X-GitHub-Login: Kahnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547113#discussion_r4325668443
+X-GitHub-Login: potoo0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested a similar package (uses the same approach as this submission) at 0.1.8 on NixOS unstable (Hyprland, Firefox):
+> diff --git a/pkgs/by-name/mi/mihomo-tui/package.nix b/pkgs/by-name/mi/mihomo-tui/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    # the build.rustflags in the upstream .cargo/config.toml.
+> +    RUSTFLAGS = "--cfg tokio_unstable";
+> +
+> +    # build.rs requires Git describe metadata to generate the --version information.
+> +    VERGEN_GIT_DESCRIBE = "v${finalAttrs.version}";
+> +    VERGEN_BUILD_DATE = "2026-10-08";
+> +    VERGEN_DEFAULT_ON_ERROR = "1";
+> +  };
 
-- Web login works. The `rshub://` handoff to the running instance works and I didn't need to refresh the MIME database. My first attempt hung because Firefox's one-time "open with Jagex Launcher" prompt wasn't approved. After allowing it, login completed.
-- RuneLite launches and gets in game via the nested AppImage with `APPIMAGE_EXTRACT_AND_RUN=1`.
-- Starts with `programs.appimage.binfmt = true`: the nested AppImage is routed to appimage-run inside the FHS env and RuneLite starts.
-
-Happy to test further changes.
+Applied
