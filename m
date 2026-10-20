@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_yaziPlugins.time-travel:_0-unstable-2026-01-16_?= =?utf-8?q?=E2=86=92_0-unstable-2026-10-15?=
-Date: Tue, 20 Oct 2026 13:10:27 +0000
-Message-ID: <575921.merged.1792501827@nixpkgs.nixlore.dev>
-In-Reply-To: <575921@nixpkgs.nixlore.dev>
-References: <575921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] muffet: 2.11.5 -> 2.11.6
+Date: Tue, 20 Oct 2026 13:16:26 +0000
+Message-ID: <575894.c6291745258@nixpkgs.nixlore.dev>
+In-Reply-To: <575894@nixpkgs.nixlore.dev>
+References: <575894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575921
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575894#issuecomment-6291745258
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9c41166e3a55507b5732e9b69a894b3548639ab.
+@NixOS/nixpkgs-merge-bot merge
