@@ -1,84 +1,44 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wp-cli: patch embedded ca bundle with cacert package
-Date: Tue, 20 Oct 2026 23:09:27 +0000
-Message-ID: <576589.patch.7932c4b70f46@nixpkgs.nixlore.dev>
-In-Reply-To: <576589@nixpkgs.nixlore.dev>
-References: <576589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openclaw: 2026.10.3 -> 2026.10.5
+Date: Tue, 20 Oct 2026 23:12:38 +0000
+Message-ID: <576574.c6303871474@nixpkgs.nixlore.dev>
+In-Reply-To: <576574@nixpkgs.nixlore.dev>
+References: <576574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576589/commits/7932c4b70f46c5dd66c0fdf050f941575088f51a
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576574#issuecomment-6303871474
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a small script that is theoretically reusable for other PHP archives that replaces the archive entry with the contents of pkgs.cacert
+## :white_check_mark: `nixpkgs-review` result
 
-Part of: #576541
-Similar to: #576572
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`caa4adb`](https://github.com/Defelo/nixpkgs-review-gha/commit/caa4adbf595287bb6c988fa2a56fc8eab550ded5))
+
+Command: `nixpkgs-review pr 576574`
+Commit: [`8db5f0f6e82c4f92fadb2d92632467b954d6d757`](https://github.com/NixOS/nixpkgs/commit/8db5f0f6e82c4f92fadb2d92632467b954d6d757) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8db5f0f6e82c4f92fadb2d92632467b954d6d757..pull/576574/head))
+Merge: [`5465fa7a2d474d6cd55a922ace8b503fe8e34446`](https://github.com/NixOS/nixpkgs/commit/5465fa7a2d474d6cd55a922ace8b503fe8e34446)
+
+Logs: https://github.com/0xaio/nixpkgs-review-gha/actions/runs/39508323538/attempts/1
+
 ---
- pkgs/by-name/wp/wp-cli/package.nix |  9 ++++++++-
- pkgs/by-name/wp/wp-cli/patch.php   | 27 +++++++++++++++++++++++++++
- 2 files changed, 35 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/wp/wp-cli/patch.php
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/wp/wp-cli/package.nix b/pkgs/by-name/wp/wp-cli/package.nix
-index a5858c44d159..3a6e98ab9d17 100644
---- a/pkgs/by-name/wp/wp-cli/package.nix
-+++ b/pkgs/by-name/wp/wp-cli/package.nix
-@@ -10,6 +10,7 @@
-   writeScript,
-   nix-update,
-   common-updater-scripts,
-+  cacert,
-   phpIniFile ? null,
- }:
- 
-@@ -55,7 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm444 ${finalAttrs.src} $out/share/wp-cli/wp-cli.phar
-+    cp --no-preserve=all ${finalAttrs.src} wp-cli.phar
-+    ${lib.getExe php} -d phar.readonly=0 ${./patch.php} \
-+      wp-cli.phar \
-+      vendor/wp-cli/wp-cli/bundle/rmccue/requests/certificates/cacert.pem \
-+      ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt
-+
-+    install -Dm444 wp-cli.phar       $out/share/wp-cli/wp-cli.phar
-     install -Dm444 ${ini}            $out/etc/${ini.name}
-     installShellCompletion --bash --name wp ${completion}
- 
-diff --git a/pkgs/by-name/wp/wp-cli/patch.php b/pkgs/by-name/wp/wp-cli/patch.php
-new file mode 100644
-index 000000000000..2e8c3dd19a37
---- /dev/null
-+++ b/pkgs/by-name/wp/wp-cli/patch.php
-@@ -0,0 +1,27 @@
-+<?php
-+
-+# Usage: php -d phar.readonly=0 patch.php /path/to/input.phar <entry> /path/to/ca-bundle.crt
-+
-+$input = realpath($argv[1]);
-+$entry = $argv[2];
-+$replacement = realpath($argv[3]);
-+
-+echo "Patching PHAR archive:\n";
-+echo "    Input: {$input}\n";
-+echo "    Entry: {$entry}\n";
-+echo "    Replacement: {$replacement}\n";
-+
-+$data = file_get_contents($replacement);
-+
-+if ($data === false || trim($data) === '') {
-+    fwrite(STDERR, "cannot read ca bundle\n");
-+    exit(1);
-+}
-+
-+$phar = new Phar($input);
-+if (!isset($phar[$entry])) {
-+    throw new RuntimeException("cannot find entry {$entry} in phar");
-+}
-+$phar[$entry] = $data;
-+
-+echo "Patch finished\n";
+  :white_check_mark: 1 package built:
+
+- openclaw
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openclaw
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- openclaw
