@@ -1,15 +1,15 @@
-From: "orzklv" <orzklv@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitte: 0.10.1 -> 0.11.0
-Date: Tue, 20 Oct 2026 11:43:57 +0000
-Message-ID: <576260.c6290078427@nixpkgs.nixlore.dev>
-In-Reply-To: <576260@nixpkgs.nixlore.dev>
-References: <576260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bumps: fix build
+Date: Tue, 20 Oct 2026 11:45:33 +0000
+Message-ID: <576155.merged.1792496733@nixpkgs.nixlore.dev>
+In-Reply-To: <576155@nixpkgs.nixlore.dev>
+References: <576155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576260#issuecomment-6290078427
-X-GitHub-Login: orzklv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576155
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as fb2349c8cf77f10fd1b55880221ab854759497c3.
