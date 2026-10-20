@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] net-cpp: Disable -Werror
-Date: Tue, 20 Oct 2026 20:23:47 +0000
-Message-ID: <576421.merged.1792527827@nixpkgs.nixlore.dev>
-In-Reply-To: <576421@nixpkgs.nixlore.dev>
-References: <576421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: 1.30.1 -> 1.30.2
+Date: Tue, 20 Oct 2026 20:26:44 +0000
+Message-ID: <576187.r5591271410@nixpkgs.nixlore.dev>
+In-Reply-To: <576187@nixpkgs.nixlore.dev>
+References: <576187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576421
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576187#pullrequestreview-5591271410
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfde04462e073fe79b8d071db38be154958cf4d1.
+Approved.
+
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
