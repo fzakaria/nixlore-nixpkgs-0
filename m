@@ -1,17 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/82] swift: 6.3.3 -> 6.4.0
-Date: Tue, 20 Oct 2026 02:09:32 +0000
-Message-ID: <574002.rc4320774456@nixpkgs.nixlore.dev>
-In-Reply-To: <574002.rc4319999148@nixpkgs.nixlore.dev>
-References: <574002@nixpkgs.nixlore.dev> <574002.rc4319999148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] factor-lang: 0.101 -> 0.102; Switch to pcre2; mark old versions for removal
+Date: Tue, 20 Oct 2026 02:22:21 +0000
+Message-ID: <573955.c6281844436@nixpkgs.nixlore.dev>
+In-Reply-To: <573955@nixpkgs.nixlore.dev>
+References: <573955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002#discussion_r4320774456
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573955#issuecomment-6281844436
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
+> Nix XDG spec compat
 
-It looks like we should build both on Darwin in that case. I’ll adjust and split things up. Rebuilds are going to take a while to get to testing.
+Environment variables such as $XDG_DATA_HOME that are read at runtime
+generally work fine in my 5 or so years on with Nix. More it’s avoiding:
+1) $HOME clutter 2) a non-moveable, non-configurable, hardcoded spot :)
