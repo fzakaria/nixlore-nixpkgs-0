@@ -1,50 +1,77 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minimal-bootstrap.tinycc-{mes,musl*}: Fix broken fetches
-Date: Tue, 20 Oct 2026 19:58:22 +0000
-Message-ID: <576526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minimal-bootstrap.tinycc-{mes,musl*}: fetch from mirror
+Date: Tue, 20 Oct 2026 19:58:23 +0000
+Message-ID: <576526.patch.b8e79fcb57a9@nixpkgs.nixlore.dev>
+In-Reply-To: <576526@nixpkgs.nixlore.dev>
+References: <576526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576526/commits/b8e79fcb57a9428e505a37369a8357b2d85c72ec
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anubis can break the fetch of a GCC patch and tinycc source. We can vendor the GCC patch and fetch the tinycc source from a GitHub mirror.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] i686-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The upstream repository has Anubis in front of tarball fetches.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576526
-base-commit: 4a388df9076b1b43b250eda1de4f252a28959a5c
+ pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix  | 8 ++++----
+ pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix | 6 +++---
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
+index 6cfe73252671..b7d66ca5a62f 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
+@@ -18,8 +18,8 @@ let
+   rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
+ 
+   tarball = fetchurl {
+-    url = "https://repo.or.cz/tinycc.git/snapshot/${rev}.tar.gz";
+-    hash = "sha256-MRuqq3TKcfIahtUWdhAcYhqDiGPkAjS8UTMsDE+/jGU=";
++    url = "https://github.com/tinycc/tinycc/archive/${rev}.tar.gz";
++    hash = "sha256-c4H5RKqSVc1WDoGSxbAkEkbSyD7qVLjrMXECmS/h4rs=";
+   };
+   src =
+     (kaem.runCommand "tinycc-${version}-source" { } ''
+@@ -29,7 +29,7 @@ let
+       untar --file ''${NIX_BUILD_TOP}/tinycc.tar
+ 
+       # Patch
+-      cd tinycc-${builtins.substring 0 7 rev}
++      cd tinycc-${rev}
+       # Static link by default
+       replace --file libtcc.c --output libtcc.c --match-on "s->ms_extensions = 1;" --replace-with "s->ms_extensions = 1; s->static_link = 1;"
+       replace --file i386-asm.c --output i386-asm.c --match-on "switch(size)" --replace-with "if (reg >= 8) { cstr_printf(add_str, \"%%r%d%c\", reg, (size == 1) ? 'b' : ((size == 2) ? 'w' : ((size == 4) ? 'd' : ' '))); return; } switch(size)"
+@@ -37,7 +37,7 @@ let
+       # If performing ptr + (-1) for example, the offset should be ptrdiff_t and not size_t
+       replace --file tccgen.c --output tccgen.c --match-on "vpush_type_size(pointed_type(&vtop[-1].type), &align);" --replace-with "vpush_type_size(pointed_type(&vtop[-1].type), &align); if (!(vtop[-1].type.t & VT_UNSIGNED)) gen_cast_s(VT_PTRDIFF_T);"
+     '')
+-    + "/tinycc-${builtins.substring 0 7 rev}";
++    + "/tinycc-${rev}";
+ 
+   meta = {
+     description = "Small, fast, and embeddable C compiler and interpreter";
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
+index 4fceaf33471d..f84b067972b7 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
+@@ -15,8 +15,8 @@ let
+   rev = "cb41cbfe717e4c00d7bb70035cda5ee5f0ff9341";
+ 
+   src = fetchurl {
+-    url = "https://repo.or.cz/tinycc.git/snapshot/${rev}.tar.gz";
+-    hash = "sha256-MRuqq3TKcfIahtUWdhAcYhqDiGPkAjS8UTMsDE+/jGU=";
++    url = "https://github.com/tinycc/tinycc/archive/${rev}.tar.gz";
++    hash = "sha256-c4H5RKqSVc1WDoGSxbAkEkbSyD7qVLjrMXECmS/h4rs=";
+   };
+ 
+   tccTarget =
+@@ -56,7 +56,7 @@ let
+       ''
+         # Unpack
+         tar xzf ${src}
+-        cd tinycc-${builtins.substring 0 7 rev}
++        cd tinycc-${rev}
+ 
+         # Patch
+         ${lib.concatMapStringsSep "\n" (f: "patch -Np0 -i ${f}") patches}
