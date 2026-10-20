@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whirlpool-sixth-sense: 2.1.0 -> 2.1.1
-Date: Tue, 20 Oct 2026 03:51:45 +0000
-Message-ID: <575045.c6282951643@nixpkgs.nixlore.dev>
-In-Reply-To: <575045@nixpkgs.nixlore.dev>
-References: <575045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-ui-server: 2.55.0 -> 2.56.0
+Date: Tue, 20 Oct 2026 03:58:20 +0000
+Message-ID: <574992.c6283033339@nixpkgs.nixlore.dev>
+In-Reply-To: <574992@nixpkgs.nixlore.dev>
+References: <574992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575045#issuecomment-6282951643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574992#issuecomment-6283033339
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
 
-Command: `nixpkgs-review pr 575045`
-Commit: [`3f7e19fccbab23f6f91ef5692a9bc5356b66bdac`](https://github.com/NixOS/nixpkgs/commit/3f7e19fccbab23f6f91ef5692a9bc5356b66bdac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f7e19fccbab23f6f91ef5692a9bc5356b66bdac..pull/575045/head))
-Merge: [`23f27c686da724458797a7a9348d7075202a26de`](https://github.com/NixOS/nixpkgs/commit/23f27c686da724458797a7a9348d7075202a26de)
+Command: `nixpkgs-review pr 574992`
+Commit: [`b2a8369e3f2b9a9d2c7a70cd29180418f2bf72ad`](https://github.com/NixOS/nixpkgs/commit/b2a8369e3f2b9a9d2c7a70cd29180418f2bf72ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b2a8369e3f2b9a9d2c7a70cd29180418f2bf72ad..pull/574992/head))
+Merge: [`8ea8931e7af8dce51a7b25ab2839a1ac7f51990c`](https://github.com/NixOS/nixpkgs/commit/8ea8931e7af8dce51a7b25ab2839a1ac7f51990c)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39365788836/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39366040727/attempts/1
 
 Download packages from cache:
 
@@ -32,9 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/pmcpnbdnydc7li2aq3na31zv0v50aycq-python3.14-whirlpool-sixth-sense-2.1.1-dist \
-  /nix/store/dpc6r0b1ml61gbzx57ils2kgmr45gl9w-python3.14-whirlpool-sixth-sense-2.1.1 \
-  /nix/store/dj9s3kj1sbysks45dr6h9wra890xls5w-homeassistant-test-whirlpool-2026.10.2
+  /nix/store/bchijlna6kvzfbcj0ffwnb3s9yrx3zls-temporal-ui-server-2.56.0
 ```
 - `aarch64-linux`
 ```shell
@@ -44,38 +42,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/wpy8d5s70363xl64b526zd8dq7i8j8gp-python3.14-whirlpool-sixth-sense-2.1.1 \
-  /nix/store/0sfjaxnwfczsb2sypk1aagn29rdxrhm0-homeassistant-test-whirlpool-2026.10.2 \
-  /nix/store/fzhbi5a62hxdqprndc25fzm16rzb59bf-python3.14-whirlpool-sixth-sense-2.1.1-dist
+  /nix/store/2zcylbnl098qmh9yx5pyhw965vykxd3i-temporal-ui-server-2.56.0
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- python313Packages.whirlpool-sixth-sense
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.whirlpool-sixth-sense
-- tests.home-assistant-components.whirlpool
+- temporal-ui-server
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- python313Packages.whirlpool-sixth-sense
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.whirlpool-sixth-sense
-- tests.home-assistant-components.whirlpool
+- temporal-ui-server
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 2 packages failed to build:
+  :x: 1 package failed to build:
 
-- python313Packages.whirlpool-sixth-sense
-- python314Packages.whirlpool-sixth-sense
+- temporal-ui-server
