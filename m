@@ -1,15 +1,17 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epic-games-launcher: init at 0.98.1+gd6c4f03
-Date: Tue, 20 Oct 2026 12:21:58 +0000
-Message-ID: <576374.c6290726086@nixpkgs.nixlore.dev>
-In-Reply-To: <576374@nixpkgs.nixlore.dev>
-References: <576374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.167.0 -> 0.168.0
+Date: Tue, 20 Oct 2026 12:22:40 +0000
+Message-ID: <576190.r5584905597@nixpkgs.nixlore.dev>
+In-Reply-To: <576190@nixpkgs.nixlore.dev>
+References: <576190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576374#issuecomment-6290726086
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576190#pullrequestreview-5584905597
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kindly format the file with `nixfmt`
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
