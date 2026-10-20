@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pudb: 2025.1.5 -> 2026.1
-Date: Tue, 20 Oct 2026 01:41:06 +0000
-Message-ID: <575202.c6281329014@nixpkgs.nixlore.dev>
-In-Reply-To: <575202@nixpkgs.nixlore.dev>
-References: <575202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.peewee_3: 3.19.0 -> 4.5.3
+Date: Tue, 20 Oct 2026 01:47:05 +0000
+Message-ID: <575238.c6281405140@nixpkgs.nixlore.dev>
+In-Reply-To: <575238@nixpkgs.nixlore.dev>
+References: <575238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575202#issuecomment-6281329014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575238#issuecomment-6281405140
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
 
-Command: `nixpkgs-review pr 575202`
-Commit: [`d79f4ed5a424505ca0326464a872ac10bc1f1098`](https://github.com/NixOS/nixpkgs/commit/d79f4ed5a424505ca0326464a872ac10bc1f1098) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d79f4ed5a424505ca0326464a872ac10bc1f1098..pull/575202/head))
-Merge: [`617dba0ffc0b477b1ea73b4597f8a556567a5211`](https://github.com/NixOS/nixpkgs/commit/617dba0ffc0b477b1ea73b4597f8a556567a5211)
+Command: `nixpkgs-review pr 575238`
+Commit: [`a4162282ca27a4d34e69b8d9f737566e5800f9a4`](https://github.com/NixOS/nixpkgs/commit/a4162282ca27a4d34e69b8d9f737566e5800f9a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a4162282ca27a4d34e69b8d9f737566e5800f9a4..pull/575238/head))
+Merge: [`3bc0d9c951a943001468e16d85e6d08b2c674e52`](https://github.com/NixOS/nixpkgs/commit/3bc0d9c951a943001468e16d85e6d08b2c674e52)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39354264727/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39347606866/attempts/1
 
 Download packages from cache:
 
@@ -32,12 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/lhjdsyncg5vzvnqpccfnq5kby2qg1shy-scriv-1.7.0-dist \
-  /nix/store/l0glk9drlphw3m0f6szg4smpy6k7y1b0-python3.13-pudb-2026.1-dist \
-  /nix/store/y4dc5phka0mmw4p7x3v7pqq9yfb930ga-python3.14-pudb-2026.1 \
-  /nix/store/x2115a33gds02a2yb4wlca1dyyx3ly15-scriv-1.7.0 \
-  /nix/store/20v8z6qgik6d1h2jngg68zddhjvjfjkm-python3.14-pudb-2026.1-dist \
-  /nix/store/z7c9jhlygxjfw1sqh35ifb17qpx7p55j-python3.13-pudb-2026.1
+  /nix/store/xznsdl6c0f0vqi7j6ki43nv7q2py02xy-python3.14-peewee-4.5.3-dist \
+  /nix/store/70i8hwmf9lqc54ail512cvayi9ygcm5k-python3.13-peewee-4.5.3-dist \
+  /nix/store/1bgx8551ccabnvjvxlqni59f4sm5awnr-python3.14-peewee-4.5.3 \
+  /nix/store/2l22s3mq6ic6avr93jpxw6blxds0wigq-python3.13-peewee-4.5.3
 ```
 - `aarch64-linux`
 ```shell
@@ -47,12 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/dyghmi7m3rsandqwh999j1wjphfnf0yr-python3.14-pudb-2026.1 \
-  /nix/store/mbnqp9vi6bcx9dnp7jnkzrmr8jfyamd3-python3.13-pudb-2026.1-dist \
-  /nix/store/sgda20y67sicblaza9f1pdk8rg86mj5b-python3.14-pudb-2026.1-dist \
-  /nix/store/kxl3xw1xkzbcxj7ga3aigxn1cb3nryjc-python3.13-pudb-2026.1 \
-  /nix/store/b4jilg3v1r9kaf64il06nyl1n0zgmx45-scriv-1.7.0 \
-  /nix/store/6nvjf56xf790mjbm7rjydzsgracmgbwp-scriv-1.7.0-dist
+  /nix/store/pwqm939rmbz5x7xmh81x72hbiwpiy6vf-python3.13-peewee-4.5.3-dist \
+  /nix/store/7aqlqc6xxbmhhb24k0hl5ajr8zbiwjw4-python3.14-peewee-4.5.3-dist \
+  /nix/store/j5zkv8v0hnmxjr8q2ip5dri4fx1sm082-python3.14-peewee-4.5.3 \
+  /nix/store/lzsilmxbn5jbr403sc3vi8rvib5ksc4c-python3.13-peewee-4.5.3
 ```
 - `aarch64-darwin`
 ```shell
@@ -62,51 +58,39 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/bwjlg9kgsmv5sgc7qlih5g4m50ls6fgz-python3.13-pudb-2026.1 \
-  /nix/store/hr0r798csnmw6yw2wz65i2wbkmx4ggdq-scriv-1.7.0-dist \
-  /nix/store/x136zps5ba98fy8mira7bq86fcm3mnjd-python3.13-pudb-2026.1-dist \
-  /nix/store/acfqj416c4f94v8pdbm0pf7bmgrh61sp-python3.14-pudb-2026.1 \
-  /nix/store/3dbdm5g29pqqhk9v2s8x30ylpvs3shx5-python3.14-pudb-2026.1-dist \
-  /nix/store/nsck4iggh09ccwmj314ir55j2xg049mr-scriv-1.7.0
+  /nix/store/pwdhpmysilisjg2dragx7qa23hr2ww59-python3.14-peewee-4.5.3-dist \
+  /nix/store/4lgjw18ikcvi53pdhbbwb8jixksnnb5r-python3.13-peewee-4.5.3-dist \
+  /nix/store/mqn0gjm279xmmsc1mqahp4ljgpvcmfsg-python3.13-peewee-4.5.3 \
+  /nix/store/vf2wdw15278acnbd49pn6i1nywiihcqn-python3.14-peewee-4.5.3
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 1 package failed to build:
 
-- python314Packages.recline
-- python313Packages.recline
+- frigate
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- python314Packages.pudb
-- python313Packages.pudb
-- scriv
+- python314Packages.peewee_3
+- python313Packages.peewee_3
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 1 package failed to build:
 
-- python313Packages.recline
-- python314Packages.recline
+- frigate
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.pudb
-- python314Packages.pudb
-- scriv
+- python314Packages.peewee_3
+- python313Packages.peewee_3
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.recline
-- python314Packages.recline
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.pudb
-- python314Packages.pudb
-- scriv
+- python313Packages.peewee_3
+- python314Packages.peewee_3
