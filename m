@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: 0.59.0 -> 0.60.0
-Date: Tue, 20 Oct 2026 20:15:23 +0000
-Message-ID: <576203.c6300515833@nixpkgs.nixlore.dev>
-In-Reply-To: <576203@nixpkgs.nixlore.dev>
-References: <576203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] net-cpp: Disable -Werror
+Date: Tue, 20 Oct 2026 20:15:45 +0000
+Message-ID: <576421.c6300522902@nixpkgs.nixlore.dev>
+In-Reply-To: <576421@nixpkgs.nixlore.dev>
+References: <576421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576203#issuecomment-6300515833
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576421#issuecomment-6300522902
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All good, this can be done later, no stress.
+> Thanks for the review! 💚
+
+Do we have a good reason to enable Werror though? I think it's generally not recommended for downstream packaging.
