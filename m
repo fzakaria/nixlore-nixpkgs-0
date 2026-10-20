@@ -1,55 +1,24 @@
-From: "fe2-Nyxar" <nyxar49@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.jupynvim: 0.4.5 -> 0.4.6
-Date: Tue, 20 Oct 2026 22:31:17 +0000
-Message-ID: <576577.patch.4d7789848e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <576577@nixpkgs.nixlore.dev>
-References: <576577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] claude-code: use only the system CA store
+Date: Tue, 20 Oct 2026 22:33:25 +0000
+Message-ID: <576578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576577/commits/4d7789848e2adda76ba43f8813b4d67000d92e25
-X-GitHub-Login: nyxar77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/non-generated/jupynvim/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #576509.
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/jupynvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/jupynvim/default.nix
-index bc528d160b39..8469d37d2a54 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/jupynvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/jupynvim/default.nix
-@@ -6,12 +6,12 @@
-   vimUtils,
- }:
- let
--  version = "0.4.5";
-+  version = "0.4.6";
-   src = fetchFromGitHub {
-     owner = "sheng-tse";
-     repo = "jupynvim";
-     tag = "v${version}";
--    hash = "sha256-G8vyhsTfHtbE7foqj1HNJNMg3TYeO/Nd4ofRS+SVPUo=";
-+    hash = "sha256-EQMjMlYd6x6E59JQ1EUFSXK5CYv8I87TqMWsNKanE/c=";
-   };
-   jupynvim-core = rustPlatform.buildRustPackage {
-     pname = "jupynvim-core";
-@@ -19,7 +19,7 @@ let
- 
-     sourceRoot = "${src.name}/core";
- 
--    cargoHash = "sha256-7zMuo7evZrer8CXAwbrZtLv/LdOuoZK95sMgyqs5P0I=";
-+    cargoHash = "sha256-oYUd62xmJ/MwRwGpfRmsnRgW6ggllOHzoczeVXV5hNE=";
- 
-     meta.mainProgram = "jupynvim-core";
-   };
-@@ -33,7 +33,7 @@ vimUtils.buildVimPlugin {
-   postInstall = ''
-     rm -rf $out/core
-     substituteInPlace $out/lua/jupynvim/backend/connect.lua \
--      --replace-fail 'M._plugin_root() .. "/core/target/release/jupynvim-core"' \
-+      --replace-fail 'root .. "/core/target/release/jupynvim-core"' \
-                      '"${lib.getExe jupynvim-core}"'
-   '';
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576578
+base-commit: 43bb437a437bd7423710113cc706a36f5b6a8567
