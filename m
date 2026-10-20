@@ -1,25 +1,34 @@
-From: "yannhodiesne" <yannhodiesne@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cider-2: add aarch64 support
-Date: Tue, 20 Oct 2026 16:53:47 +0000
-Message-ID: <576121.rc4327734267@nixpkgs.nixlore.dev>
-In-Reply-To: <576121.rc4319200086@nixpkgs.nixlore.dev>
-References: <576121@nixpkgs.nixlore.dev> <576121.rc4319200086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 3.3.3 -> 3.3.4
+Date: Tue, 20 Oct 2026 16:56:04 +0000
+Message-ID: <576443.c6296360444@nixpkgs.nixlore.dev>
+In-Reply-To: <576443@nixpkgs.nixlore.dev>
+References: <576443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576121#discussion_r4327734267
-X-GitHub-Login: yannhodiesne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576443#issuecomment-6296360444
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/cider-2/package.nix b/pkgs/by-name/ci/cider-2/package.nix
-> @@ -21,8 +21,14 @@ stdenv.mkDerivation (finalAttrs: {
->    version = "4.0.17";
->  
->    src = fetchurl {
-> -    url = "https://repo.cider.sh/apt/pool/main/cider-v${finalAttrs.version}-linux-x64.deb";
-> -    hash = "sha256-CanpS0yydWOkGKp/8SIVSJ7EavFUs9xBxUgmL9AUXJU=";
-> +    url = "https://repo.cider.sh/apt/pool/main/cider-v${finalAttrs.version}-linux-${
-> +      if stdenv.hostPlatform.isAarch64 then "arm64" else "x64"
+## `nixpkgs-review` result
 
-way cleaner than my previous attempt, just pushed it, thank you!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576443 --additional-package immich.tests`
+Commit: `552556555c25810eecfb6ada8887d931fe58c02a`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- immich.tests.immich
+- immich.tests.immich-vectorchord-reindex
+
+  ✅ 3 packages built:
+
+- immich-cli
+- immich-machine-learning
+- immich
