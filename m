@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/coredump: add kernel coredump socket protocol support
-Date: Tue, 20 Oct 2026 10:51:34 +0000
-Message-ID: <576331.closed.1792493494@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 10:51:36 +0000
+Message-ID: <576331.reopened.1792493496@nixpkgs.nixlore.dev>
 In-Reply-To: <576331@nixpkgs.nixlore.dev>
 References: <576331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
