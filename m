@@ -1,89 +1,42 @@
-From: "Hleb Shauchenka" <me@marleb.org>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pfw: init at 0.0.9
-Date: Tue, 20 Oct 2026 09:57:44 +0000
-Message-ID: <576320.patch.7d99044f7635@nixpkgs.nixlore.dev>
-In-Reply-To: <576320@nixpkgs.nixlore.dev>
-References: <576320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages.nccl: Fix src hash
+Date: Tue, 20 Oct 2026 09:58:42 +0000
+Message-ID: <576321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576320/commits/7d99044f7635390896b6892f060208a369a53af1
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576321
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: oh-my-pi (Claude Opus 5.5)
----
- pkgs/by-name/pf/pfw/package.nix | 63 +++++++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/pf/pfw/package.nix
+Another victim of export-subst on GitHub. Patch affected file in postFetch when it's present.
 
-diff --git a/pkgs/by-name/pf/pfw/package.nix b/pkgs/by-name/pf/pfw/package.nix
-new file mode 100644
-index 000000000000..588ac6e91970
---- /dev/null
-+++ b/pkgs/by-name/pf/pfw/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  swift,
-+  swiftpm,
-+  fetchSwiftPMDeps,
-+  apple-sdk_15,
-+  darwinMinVersionHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pfw";
-+  version = "0.0.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "pointfreeco";
-+    repo = "pfw";
-+    tag = finalAttrs.version;
-+    hash = "sha256-BVgWLK1K9g9sQlZGkDkDVFNDsSlW6Ab8DCQCXSAGpzY=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    swift
-+    swiftpm
-+  ];
-+
-+  buildInputs = [
-+    apple-sdk_15
-+    (darwinMinVersionHook "15.0")
-+  ];
-+
-+  swiftpmDeps = fetchSwiftPMDeps {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-89BAnL+CTZtVEYqk6EXTgtpsF/LwunnY4wOkbAjwmhs=";
-+  };
-+
-+  swiftpmFlags = [
-+    "--product"
-+    "pfw"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D "$(swiftpmBinPath)/pfw" "$out/bin/pfw"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "CLI for managing Point-Free Way skills";
-+    homepage = "https://github.com/pointfreeco/pfw";
-+    changelog = "https://github.com/pointfreeco/pfw/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ shgew ];
-+    platforms = lib.platforms.darwin;
-+    mainProgram = "pfw";
-+  };
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576321
+base-commit: 41f4812b199962ac752ec9212dbc8050a485bd07
