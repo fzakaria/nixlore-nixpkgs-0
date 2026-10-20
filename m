@@ -1,55 +1,44 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.scipp: pin pybind11 dependency
-Date: Tue, 20 Oct 2026 11:56:30 +0000
-Message-ID: <576369.patch.9bba07bc4c8d@nixpkgs.nixlore.dev>
-In-Reply-To: <576369@nixpkgs.nixlore.dev>
-References: <576369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder: 6.1.3 -> 6.1.4
+Date: Tue, 20 Oct 2026 11:57:32 +0000
+Message-ID: <576183.c6290303637@nixpkgs.nixlore.dev>
+In-Reply-To: <576183@nixpkgs.nixlore.dev>
+References: <576183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576369/commits/9bba07bc4c8d9b7bfebf8889df9c75fffadd553c
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576183#issuecomment-6290303637
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scipp/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/scipp/default.nix b/pkgs/development/python-modules/scipp/default.nix
-index 59398c8c3a30..fa58c706cf59 100644
---- a/pkgs/development/python-modules/scipp/default.nix
-+++ b/pkgs/development/python-modules/scipp/default.nix
-@@ -36,6 +36,15 @@
-   hypothesis,
- }:
- 
-+let
-+  # https://github.com/scipp/scipp/blob/v26.9.0/pyproject.toml#L7-L10
-+  pybind11' = pybind11.overridePythonAttrs (old: {
-+    version = "3.0.4";
-+    src = old.src.override {
-+      hash = "sha256-QZKnIOopEDsiRFkc1qQ+DaDHoTNuEEgQVeiAL0sQqak=";
-+    };
-+  });
-+in
- buildPythonPackage (finalAttrs: {
-   pname = "scipp";
-   version = "26.9.0";
-@@ -73,7 +82,7 @@ buildPythonPackage (finalAttrs: {
-     boost
-     eigen
-     gtest
--    pybind11
-+    pybind11'
-     units-llnl.passthru.top-level
-     onetbb
-   ];
-@@ -102,6 +111,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Multi-dimensional data arrays with labeled dimensions";
-     homepage = "https://scipp.github.io";
-+    changelog = "https://github.com/scipp/scipp/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ doronbehar ];
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 576183`
+Commit: [`c73c4d39b3327716844e0e529c1051b5f1fb4ef1`](https://github.com/NixOS/nixpkgs/commit/c73c4d39b3327716844e0e529c1051b5f1fb4ef1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c73c4d39b3327716844e0e529c1051b5f1fb4ef1..pull/576183/head))
+Merge: [`f6afde15967d5d10c635babedf823b1d55310552`](https://github.com/NixOS/nixpkgs/commit/f6afde15967d5d10c635babedf823b1d55310552)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/39418308485/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- gpu-screen-recorder-ui
+- caelestia-cli
+- caelestia-shell
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- gpu-screen-recorder-ui
+- caelestia-shell
+- caelestia-cli
