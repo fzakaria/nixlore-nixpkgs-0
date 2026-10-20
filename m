@@ -1,17 +1,41 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/security/pki: distrust various roots with compromised intermediates
-Date: Tue, 20 Oct 2026 13:34:02 +0000
-Message-ID: <576401.r5585765533@nixpkgs.nixlore.dev>
-In-Reply-To: <576401@nixpkgs.nixlore.dev>
-References: <576401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.hermes-nvim: 0.14.0 -> 0.17.0
+Date: Tue, 20 Oct 2026 13:34:20 +0000
+Message-ID: <576385.c6292105908@nixpkgs.nixlore.dev>
+In-Reply-To: <576385@nixpkgs.nixlore.dev>
+References: <576385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576401#pullrequestreview-5585765533
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576385#issuecomment-6292105908
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `release-26.05`, but this PR rebuilds all NixOS tests.
+## `nixpkgs-review` result
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos-26.05`).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576385`
+Commit: `0b9fa3d8098733eca82baa31263a7f72ba44405f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.hermes-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.hermes-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.hermes-nvim
