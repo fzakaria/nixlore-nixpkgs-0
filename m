@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qt6.wrapQtAppsHook: add GTK3 GSettings schemas
-Date: Tue, 20 Oct 2026 17:08:14 +0000
-Message-ID: <563250.closed.1792516094@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 17:08:17 +0000
+Message-ID: <563250.reopened.1792516097@nixpkgs.nixlore.dev>
 In-Reply-To: <563250@nixpkgs.nixlore.dev>
 References: <563250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
