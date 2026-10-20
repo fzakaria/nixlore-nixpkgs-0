@@ -1,19 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secp256k1-jdk: disable Kotlin compiler daemon
-Date: Tue, 20 Oct 2026 21:59:32 +0000
-Message-ID: <576556.r5592319238@nixpkgs.nixlore.dev>
-In-Reply-To: <576556@nixpkgs.nixlore.dev>
-References: <576556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: use only the system CA store
+Date: Tue, 20 Oct 2026 22:01:01 +0000
+Message-ID: <576558.c6302690835@nixpkgs.nixlore.dev>
+In-Reply-To: <576558@nixpkgs.nixlore.dev>
+References: <576558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576556#pullrequestreview-5592319238
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576558#issuecomment-6302690835
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks like a reasonable change to me, maybe this is something we should consider doing for any package that depends on kotlin(though finding that automatically may be difficult)
-
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+I'm a little iffy on doing this. 
+I understand the motivation, and that we (in nixpkgs) primarily package uv for usage on nixos, but fact is that many people simple consume this package from a dev shell.
+Are we sure that we want to change the default behaviour of THE package manager for Python for all systems, without so much as a changelog note?
