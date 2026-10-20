@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "blokyk" <blokyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waypaper-engine: 3.1.1 -> 3.3.0
-Date: Tue, 20 Oct 2026 17:13:26 +0000
-Message-ID: <575821.c6296694497@nixpkgs.nixlore.dev>
-In-Reply-To: <575821@nixpkgs.nixlore.dev>
-References: <575821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fluffychat: 2.9.4 -> 2.11.1
+Date: Tue, 20 Oct 2026 17:20:49 +0000
+Message-ID: <575985.c6296840496@nixpkgs.nixlore.dev>
+In-Reply-To: <575985@nixpkgs.nixlore.dev>
+References: <575985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575821#issuecomment-6296694497
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575985#issuecomment-6296840496
+X-GitHub-Login: blokyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-opened to re-trigger ci, it [failed](https://github.com/NixOS/nixpkgs/actions/runs/39437150944/job/118677059364?pr=575821) spuriously.
+fwiw, `flet-client-flutter` also [fails to build on aarch64-darwin](https://hydra.nixos.org/build/349906700) on latest unstable
