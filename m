@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zls_0_17: init at 0.17.0; zig, zls: default to 0.17
-Date: Tue, 20 Oct 2026 10:57:21 +0000
-Message-ID: <575750.r5584085100@nixpkgs.nixlore.dev>
-In-Reply-To: <575750@nixpkgs.nixlore.dev>
-References: <575750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: enable strictDeps, __structuredAttrs
+Date: Tue, 20 Oct 2026 10:58:53 +0000
+Message-ID: <575697.merged.1792493933@nixpkgs.nixlore.dev>
+In-Reply-To: <575697@nixpkgs.nixlore.dev>
+References: <575697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575750#pullrequestreview-5584085100
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575697
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Merged into staging as 3d3a1329ce570381f9e47dd3f6a1de0e7619ece7.
