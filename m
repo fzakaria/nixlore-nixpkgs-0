@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] electron_{42,43,44}: updates
-Date: Tue, 20 Oct 2026 10:09:12 +0000
-Message-ID: <576022.c6288539167@nixpkgs.nixlore.dev>
-In-Reply-To: <576022@nixpkgs.nixlore.dev>
-References: <576022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.7.14 -> 3.7.15
+Date: Tue, 20 Oct 2026 10:12:30 +0000
+Message-ID: <576021.merged.1792491150@nixpkgs.nixlore.dev>
+In-Reply-To: <576021@nixpkgs.nixlore.dev>
+References: <576021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576022#issuecomment-6288539167
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576021
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building on x86_64-linux
+Merged into master as 5c152e1ea79e359462c656fb98feaa75ec51fdeb.
