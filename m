@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/25] ocamlPackages.magic: migrate to finalAttrs
-Date: Tue, 20 Oct 2026 11:52:15 +0000
-Message-ID: <576368.patch.4c4e5820f406@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/25] ocamlPackages.note: migrate to finalAttrs
+Date: Tue, 20 Oct 2026 11:52:16 +0000
+Message-ID: <576368.patch.83fc6bfe99e4@nixpkgs.nixlore.dev>
 In-Reply-To: <576368@nixpkgs.nixlore.dev>
 References: <576368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576368/commits/4c4e5820f406a1b9a2f5b1ac2ae790e5da889d90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576368/commits/83fc6bfe99e46f178a02fcfe6d159cf3772852db
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: claude-opus-4-8
 ---
- pkgs/development/ocaml-modules/magic/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/note/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/magic/default.nix b/pkgs/development/ocaml-modules/magic/default.nix
-index bcaf9c846ee0..68121ef2ee5e 100644
---- a/pkgs/development/ocaml-modules/magic/default.nix
-+++ b/pkgs/development/ocaml-modules/magic/default.nix
-@@ -8,14 +8,14 @@
-   file,
+diff --git a/pkgs/development/ocaml-modules/note/default.nix b/pkgs/development/ocaml-modules/note/default.nix
+index 176d6581e82d..deb123302077 100644
+--- a/pkgs/development/ocaml-modules/note/default.nix
++++ b/pkgs/development/ocaml-modules/note/default.nix
+@@ -9,11 +9,11 @@
+   brr,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "magic";
-   version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "Chris00";
-     repo = "ocaml-magic";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-rsBMx68UDqmVVsyeZCxIS97A/0JCBM/JOgh60ly1uSs=";
+   pname = "ocaml${ocaml.version}-note";
+   version = "0.0.3";
+   src = fetchurl {
+-    url = "https://erratique.ch/software/note/releases/note-${version}.tbz";
++    url = "https://erratique.ch/software/note/releases/note-${finalAttrs.version}.tbz";
+     hash = "sha256-ZZOvCnyz7UWzFtGFI1uC0ZApzyylgZYM/HYIXGVXY2k=";
    };
- 
+   buildInputs = [
 @@ -34,4 +34,4 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.lgpl21Plus;
-     maintainers = [ ];
+     inherit (ocaml.meta) platforms;
+     broken = !(lib.versionAtLeast ocaml.version "4.08");
    };
 -}
 +})
