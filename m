@@ -1,26 +1,21 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sure: init nixos module
-Date: Tue, 20 Oct 2026 12:20:35 +0000
-Message-ID: <532586.c6290702124@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 12:30:08 +0000
+Message-ID: <532586.c6290871718@nixpkgs.nixlore.dev>
 In-Reply-To: <532586@nixpkgs.nixlore.dev>
 References: <532586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532586#issuecomment-6290702124
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532586#issuecomment-6290871718
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we create one commit for each logical unit?
+hi @sheeeng sure! ;)
 
-Use the most recent available tag and git commit hashes from https://github.com/we-promise/sure/releases.
+I opted to update the package in a separate PR at https://github.com/NixOS/nixpkgs/pull/576301 since it already _is_ in nixpkgs. But I suppose we can merge those together if that's preferred.
 
-For example:
+This PR here is simply for the nixos module itself. @pjrm will hopefully accommodate for the commit changes requested.
 
-- `maintainers: add 74k1`
-- `sure: init at v0.7.6-alpha.7`
-
-Could you also rename the PR to something like `sure: init at v0.7.6-alpha.7`? See other examples in https://github.com/NixOS/nixpkgs/pulls list.
-
-See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions for more details.
+Regarding "most recent available tag": I was under the impression that nixpkgs didn't want pre-releases. Hence why I took the [latest](https://github.com/we-promise/sure/releases/latest) (in this case `v0.7.5-hotfix.2`) release instead.
