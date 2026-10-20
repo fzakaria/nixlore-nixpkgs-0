@@ -1,41 +1,41 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] libxrender: 0.9.12 -> 0.9.13
-Date: Tue, 20 Oct 2026 17:24:12 +0000
-Message-ID: <576481.patch.a1e16bb717bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] libxi: 1.8.3 -> 1.8.4
+Date: Tue, 20 Oct 2026 17:24:13 +0000
+Message-ID: <576481.patch.f31e37a4a96e@nixpkgs.nixlore.dev>
 In-Reply-To: <576481@nixpkgs.nixlore.dev>
 References: <576481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576481/commits/a1e16bb717bfdbaaf7262f33b44be9a3a165ef10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576481/commits/f31e37a4a96ef9db1af57979ed279c9f1403d6cc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d6842b5b3e68eeb36ce187efd7074d4129b1716d)
+(cherry picked from commit e5a6d98bf0d97b39bf6cbef466b2762f69c8ef36)
 ---
- pkgs/by-name/li/libxrender/package.nix | 4 ++--
+ pkgs/by-name/li/libxi/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libxrender/package.nix b/pkgs/by-name/li/libxrender/package.nix
-index c60e5ddc6e30..a58bc442cf75 100644
---- a/pkgs/by-name/li/libxrender/package.nix
-+++ b/pkgs/by-name/li/libxrender/package.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/li/libxi/package.nix b/pkgs/by-name/li/libxi/package.nix
+index 0475ba395175..cbde12862a42 100644
+--- a/pkgs/by-name/li/libxi/package.nix
++++ b/pkgs/by-name/li/libxi/package.nix
+@@ -12,7 +12,7 @@
  }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libxrender";
--  version = "0.9.12";
-+  version = "0.9.13";
+   pname = "libxi";
+-  version = "1.8.3";
++  version = "1.8.4";
  
    outputs = [
      "out"
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://xorg/individual/lib/libXrender-${finalAttrs.version}.tar.xz";
--    hash = "sha256-uDISjaSLOcjWCCJEgXQ0A60Wkb9OVU5L6cF03xcdG5c=";
-+    hash = "sha256-P+iMYJ32eC4eevLk3jayVj1wzXD/fcsc2lYa1kkSu2Q=";
+     url = "mirror://xorg/individual/lib/libXi-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-etYAVvAa9PeGz+k7OncHRHcRYm/I2iY3vscakECbq+U=";
++    hash = "sha256-3dYFe4mpGQO8L4hNVchGdECQaUXkgsNlRyYN/yhmGvw=";
    };
  
    strictDeps = true;
