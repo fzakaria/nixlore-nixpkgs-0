@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] sope: 5.12.11 -> 5.12.12
-Date: Tue, 20 Oct 2026 08:37:26 +0000
-Message-ID: <576277.merged.1792485446@nixpkgs.nixlore.dev>
-In-Reply-To: <576277@nixpkgs.nixlore.dev>
-References: <576277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] technitium-dns-server: 15.6.0 -> 15.6.2
+Date: Tue, 20 Oct 2026 08:38:35 +0000
+Message-ID: <576292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576292
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d2c34912cadefea2d6753cffd4e90680d27229bc.
+Bot-based backport to `release-26.05`, triggered by a label in #575535.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576292
+base-commit: d2c34912cadefea2d6753cffd4e90680d27229bc
