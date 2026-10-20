@@ -1,13 +1,13 @@
-From: "dvcorreia" <dvcorreia@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-mcp: init at 2.3.3
-Date: Sun, 18 Oct 2026 23:25:05 +0000
-Message-ID: <538954.c6256472622@nixpkgs.nixlore.dev>
-In-Reply-To: <538954@nixpkgs.nixlore.dev>
-References: <538954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turbo-unwrapped: 2.9.18 -> 2.11.7
+Date: Tue, 20 Oct 2026 19:45:07 +0000
+Message-ID: <538655.c6299877714@nixpkgs.nixlore.dev>
+In-Reply-To: <538655@nixpkgs.nixlore.dev>
+References: <538655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538954#issuecomment-6256472622
-X-GitHub-Login: dvcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538655#issuecomment-6299877714
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 538954`
-Commit: `9d24ee987e95f449491f3bb6fb0246d100a6bb42`
+Command: `nixpkgs-review pr 538655`
+Commit: `b9e896cce48f2b0ac0ec54549b3b3fd530cf94d3`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 6 packages built:
 
-- gitlab-mcp
+- turbo
+- turbo-unwrapped
+- perses
+- modrinth-app-unwrapped
+- modrinth-app
+- gitbutler
