@@ -1,17 +1,32 @@
-From: "oliverpool" <oliverpool@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hiprompt-gtk: init at 0.10
-Date: Mon, 19 Oct 2026 19:40:46 +0000
-Message-ID: <572532.rc4318050648@nixpkgs.nixlore.dev>
-In-Reply-To: <572532.patch.f06493b77afb@nixpkgs.nixlore.dev>
-References: <572532@nixpkgs.nixlore.dev> <572532.patch.f06493b77afb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {python3Packages.,}aocd: rename to advent-of-code-data, clean up
+Date: Tue, 20 Oct 2026 15:02:51 +0000
+Message-ID: <572496.c6293982123@nixpkgs.nixlore.dev>
+In-Reply-To: <572496@nixpkgs.nixlore.dev>
+References: <572496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572532#discussion_r4318050648
-X-GitHub-Login: oliverpool
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572496#issuecomment-6293982123
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/hare-third-party/hare-gi/default.nix b/pkgs/development/hare-third-party/hare-gi/default.nix
+## `nixpkgs-review` result
 
-Full disclosure: I [proposed this patch](https://lists.sr.ht/~yerinalexey/public-inbox/patches/72004) to remove the need for constructing a derivation gathering the `share/gir-1.0/` files and patching the scripts.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572496`
+Commit: `6c2d4f6229dee30e8f21093a3dd878540d1b58a0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- advent-of-code-data
+- advent-of-code-data.dist
+- python313Packages.advent-of-code-data
+- python313Packages.advent-of-code-data.dist
+- python314Packages.advent-of-code-data
+- python314Packages.advent-of-code-data.dist
