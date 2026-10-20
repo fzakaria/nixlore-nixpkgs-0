@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapzap: 7.4.5 -> 7.5.1
-Date: Tue, 20 Oct 2026 06:37:20 +0000
-Message-ID: <576145.c6284993715@nixpkgs.nixlore.dev>
-In-Reply-To: <576145@nixpkgs.nixlore.dev>
-References: <576145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] demucs-rs: 0.3.4 -> 0.3.5
+Date: Tue, 20 Oct 2026 06:37:22 +0000
+Message-ID: <576251.c6284994042@nixpkgs.nixlore.dev>
+In-Reply-To: <576251@nixpkgs.nixlore.dev>
+References: <576251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576145#issuecomment-6284993715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576251#issuecomment-6284994042
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
