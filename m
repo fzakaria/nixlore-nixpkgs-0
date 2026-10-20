@@ -1,45 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyfaup-rs: 0.4.24 -> 0.4.25
-Date: Tue, 20 Oct 2026 16:07:48 +0000
-Message-ID: <576464.patch.205316d851ad@nixpkgs.nixlore.dev>
-In-Reply-To: <576464@nixpkgs.nixlore.dev>
-References: <576464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-periphery: 2.5.0 -> 2.5.1
+Date: Tue, 20 Oct 2026 16:08:57 +0000
+Message-ID: <576455.c6295409416@nixpkgs.nixlore.dev>
+In-Reply-To: <576455@nixpkgs.nixlore.dev>
+References: <576455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576464/commits/205316d851ad8548997ba54e27253cd6bee13b68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576455#issuecomment-6295409416
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyfaup-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyfaup-rs/default.nix b/pkgs/development/python-modules/pyfaup-rs/default.nix
-index 7673decb43f3..75d8e05c426e 100644
---- a/pkgs/development/python-modules/pyfaup-rs/default.nix
-+++ b/pkgs/development/python-modules/pyfaup-rs/default.nix
-@@ -8,19 +8,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyfaup-rs";
--  version = "0.4.24";
-+  version = "0.4.25";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ail-project";
-     repo = "faup-rs";
-     tag = "pyfaup-rs-v${finalAttrs.version}";
--    hash = "sha256-V1ye7Pupos5LFgeik6Dkaznijr01zA01FvcH8MYHQmo=";
-+    hash = "sha256-s1XeDs1GID/Ka9y9VoX4v0QLhzFb/Y0FqlPKpupu+eM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-yFE1BAFUVq9QuiJdBIJo+9JePCuqM0/3aq4Yv4+67IM=";
-+    hash = "sha256-6d0kvBubMr/c0NG0FY7OBzuGfefCBJahGAyb0XR4dK4=";
-   };
- 
-   buildAndTestSubdir = "python";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 576455`
+Commit: [`b924c31fae03da60df5198200f835e5658d16c72`](https://github.com/NixOS/nixpkgs/commit/b924c31fae03da60df5198200f835e5658d16c72) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b924c31fae03da60df5198200f835e5658d16c72..pull/576455/head))
+Merge: [`a83700d4a4191120435dd15c76fb28f77382ba61`](https://github.com/NixOS/nixpkgs/commit/a83700d4a4191120435dd15c76fb28f77382ba61)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/39452690009/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- c-periphery
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- c-periphery
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
