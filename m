@@ -1,19 +1,95 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seconlay: 0-unstable-2026-09-01 -> 0-unstable-2026-10-08
-Date: Tue, 20 Oct 2026 11:23:45 +0000
-Message-ID: <573769.r5584330412@nixpkgs.nixlore.dev>
-In-Reply-To: <573769@nixpkgs.nixlore.dev>
-References: <573769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuma: 2.14.5 -> 3.0.1
+Date: Tue, 20 Oct 2026 11:26:50 +0000
+Message-ID: <573754.c6289797952@nixpkgs.nixlore.dev>
+In-Reply-To: <573754@nixpkgs.nixlore.dev>
+References: <573754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573769#pullrequestreview-5584330412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573754#issuecomment-6289797952
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :x: `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Command: `nixpkgs-review pr 573754`
+Commit: [`b80640f3879db9e9213458fe9367401f4cae5609`](https://github.com/NixOS/nixpkgs/commit/b80640f3879db9e9213458fe9367401f4cae5609) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b80640f3879db9e9213458fe9367401f4cae5609..pull/573754/head))
+Merge: [`2ba4dac9d36befa49f9f4937ea7e2de0b632be3a`](https://github.com/NixOS/nixpkgs/commit/2ba4dac9d36befa49f9f4937ea7e2de0b632be3a)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39413481684/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/y6kw8ivgmm08fhxb3c439qzz1w69ds7b-kuma-2.14.6 \
+  /nix/store/w4izbkibp2r56mc27djxhisz1psjrqd7-kumactl-2.14.6 \
+  /nix/store/wj9da950jb34l6bw9kf5amgnqck8mqwp-kuma-experimental-2.14.6 \
+  /nix/store/scw4ccnj9vq8gw0y2ld2lrrsbx40smmk-kuma-dp-2.14.6
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/0zxv2n8xw52jzvg9x5rp0lq3gn7450di-kumactl-2.14.6 \
+  /nix/store/n4yk6l9xvh1vbb92g4d82d97znnn9i12-kuma-experimental-2.14.6 \
+  /nix/store/rjvqdw8ahmfncq9b6zdz1255gpyjz4k9-kuma-dp-2.14.6 \
+  /nix/store/0h1mcy0vqs49p1p19m3l4307yg36rjrd-kuma-2.14.6
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/x45ds56mcbkfmiqad2k0kj0jd6vzp33h-kuma-dp-2.14.6 \
+  /nix/store/8y84l906vbwjpq2v1jr8wn3mxmcy8nxs-kumactl-2.14.6
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kuma-dp
+- kuma
+- kumactl (kuma-cp)
+- kuma-experimental
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kuma
+- kuma-experimental
+- kuma-dp
+- kuma-cp (kumactl)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- kuma
+- kuma-experimental
+
+  :white_check_mark: 2 packages built:
+
+- kuma-cp (kumactl)
+- kuma-dp
