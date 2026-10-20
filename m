@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-borgmatic-exporter: 0.5.0 -> 0.6.1
-Date: Tue, 20 Oct 2026 20:45:05 +0000
-Message-ID: <576341.c6301084978@nixpkgs.nixlore.dev>
-In-Reply-To: <576341@nixpkgs.nixlore.dev>
-References: <576341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb: 1.56.2 -> 1.57.0
+Date: Tue, 20 Oct 2026 20:45:06 +0000
+Message-ID: <576532.c6301085278@nixpkgs.nixlore.dev>
+In-Reply-To: <576532@nixpkgs.nixlore.dev>
+References: <576532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576341#issuecomment-6301084978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576532#issuecomment-6301085278
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flandweber wants to merge this PR.
+@squat wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: flandweber is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: flandweber is a maintainer of all touched packages on the master branch.
+- :white_check_mark: squat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: squat is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
