@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.arktypeio.arkdark: 6.6.0 -> 6.6.1
-Date: Tue, 20 Oct 2026 20:14:53 +0000
-Message-ID: <576470.merged.1792527293@nixpkgs.nixlore.dev>
-In-Reply-To: <576470@nixpkgs.nixlore.dev>
-References: <576470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: 0.59.0 -> 0.60.0
+Date: Tue, 20 Oct 2026 20:15:23 +0000
+Message-ID: <576203.c6300515833@nixpkgs.nixlore.dev>
+In-Reply-To: <576203@nixpkgs.nixlore.dev>
+References: <576203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576470
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576203#issuecomment-6300515833
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5109f695346c40128226cc6d1ac83863d7ac9d1.
+All good, this can be done later, no stress.
