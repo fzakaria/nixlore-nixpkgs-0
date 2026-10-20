@@ -1,27 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cassandra-cpp-driver: add riscv64-linux support
-Date: Tue, 20 Oct 2026 13:32:57 +0000
-Message-ID: <576403.c6292078212@nixpkgs.nixlore.dev>
-In-Reply-To: <576403@nixpkgs.nixlore.dev>
-References: <576403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/security/pki: distrust various roots with compromised intermediates
+Date: Tue, 20 Oct 2026 13:34:02 +0000
+Message-ID: <576401.r5585765533@nixpkgs.nixlore.dev>
+In-Reply-To: <576401@nixpkgs.nixlore.dev>
+References: <576401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576403#issuecomment-6292078212
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576401#pullrequestreview-5585765533
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The PR's base branch is set to `release-26.05`, but this PR rebuilds all NixOS tests.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576403 --package cassandra-cpp-driver`
-Commit: `0d325c726d707c04fe4646a3892d7952df35f207`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cassandra-cpp-driver
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos-26.05`).
