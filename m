@@ -1,13 +1,13 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rogitproxy: init at 0-unstable-2026-11-21
-Date: Tue, 20 Oct 2026 12:33:54 +0000
-Message-ID: <563144.rc4324959283@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 12:38:04 +0000
+Message-ID: <563144.rc4324998279@nixpkgs.nixlore.dev>
 In-Reply-To: <563144.rc4319738720@nixpkgs.nixlore.dev>
 References: <563144@nixpkgs.nixlore.dev> <563144.rc4319738720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563144#discussion_r4324959283
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563144#discussion_r4324998279
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [
 > +    git
 
-Good point, nativeCheckInputs with gitMinimal is enough. Thanks for catching that.
+Yes, indeed, it's only needed for testing. I'll update!
