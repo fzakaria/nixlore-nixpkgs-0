@@ -1,48 +1,53 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taplo: use native-tls to trust the system CA store
-Date: Tue, 20 Oct 2026 22:14:49 +0000
-Message-ID: <576569.patch.05df0b283b49@nixpkgs.nixlore.dev>
-In-Reply-To: <576569@nixpkgs.nixlore.dev>
-References: <576569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: arver: init at 1.5.0
+Date: Tue, 20 Oct 2026 22:16:45 +0000
+Message-ID: <576570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576569/commits/05df0b283b4941b630b613a06891596ed96a45bc
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576570
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-taplo built with the default rustls-tls feature. reqwest then embeds the
-webpki-roots trust store, which still contains emSign ECC Root CA - G3.
-A cacert update did not change the roots that taplo trusts.
+Add [ARver](https://github.com/arcctgx/ARver), a CLI tool to verify CD rips via AccurateRip.
 
-Build with native-tls instead. reqwest then uses OpenSSL on Linux and
-Security.framework on Darwin, which read the system CA store.
+Some unit tests currently fail because the import of a C module fails (`from arver.audio import _audio`)
+```
+ImportError: cannot import name '_audio' from 'arver.audio'
+```
+## Things done
 
-See #576544.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Assisted-by: Claude Code (claude-opus-5)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ta/taplo/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ta/taplo/package.nix b/pkgs/by-name/ta/taplo/package.nix
-index 105b0140ea67..946e9fae6ce0 100644
---- a/pkgs/by-name/ta/taplo/package.nix
-+++ b/pkgs/by-name/ta/taplo/package.nix
-@@ -46,7 +46,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [ openssl ];
- 
--  buildFeatures = lib.optional withLsp "lsp";
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [
-+    "completions"
-+    "lint"
-+    "native-tls"
-+    "toml-test"
-+  ]
-+  ++ lib.optional withLsp "lsp";
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd taplo \
+GitHub: https://github.com/NixOS/nixpkgs/pull/576570
+base-commit: c6a8a005c3360879b902edaf464336827ab0f566
