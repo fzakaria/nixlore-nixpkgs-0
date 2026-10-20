@@ -1,21 +1,888 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factor-lang: 0.101 -> 0.102; Switch to pcre2; mark old versions for removal
-Date: Tue, 20 Oct 2026 12:29:30 +0000
-Message-ID: <573955.c6290860236@nixpkgs.nixlore.dev>
-In-Reply-To: <573955@nixpkgs.nixlore.dev>
-References: <573955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-core: 1.6.6 -> 1.6.10
+Date: Tue, 20 Oct 2026 12:47:11 +0000
+Message-ID: <573937.c6291182083@nixpkgs.nixlore.dev>
+In-Reply-To: <573937@nixpkgs.nixlore.dev>
+References: <573937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573955#issuecomment-6290860236
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573937#issuecomment-6291182083
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could the builder not just set `FACTOR_ROOTS` to e.g. `src` by default? Does `FACTOR_ROOTS` break if any of the paths listed don't exist (you could, by default, set it to `$src:$src/extra:$src/work`)?
+## :x: `nixpkgs-review` result
 
-`src` is not a writable location after packaging. The only reason for `resources:work` to exist is to provide a default writable location for new/temporary Factor vocabularies.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
 
-> I have a dev shell (no flakes) that sets it to `toString ./.`. I don't want to have to create any config files, and I've had no issues with `buildFactorApplication` other than the fact that it bootstraps the compiler whenever anything changes (I haven't yet tried using multiple vocabs in a single project, not sure if `buildFactorVocab` is needed for everything).
+Command: `nixpkgs-review pr 573937`
+Commit: [`cee943ed67ad5b35b404cf1be612334d56079f8e`](https://github.com/NixOS/nixpkgs/commit/cee943ed67ad5b35b404cf1be612334d56079f8e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cee943ed67ad5b35b404cf1be612334d56079f8e..pull/573937/head))
+Merge: [`58b4f3eeee4cf6ff424dcef8151cac7ef03976a9`](https://github.com/NixOS/nixpkgs/commit/58b4f3eeee4cf6ff424dcef8151cac7ef03976a9)
 
-Are you sure it rebuilds the compiler? What you are likely seeing is the deployment of your Factor application. There are some unfortunate circumstances when packaging Factor in Nixpkgs that make it hard to re-use certain caches. This increases compile times during deployment that you don't see when running `deploy` interactively on your Factor installation.
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39399435936/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/xl5lsc6xa8rkc5r92yhfkkjqxgs60gkk-python3.13-langgraph-prebuilt-1.1.0-dist \
+  /nix/store/nfxyafglj7swnqjh2z2ss0hdblyd6avk-python3.13-langgraph-1.2.11-dist \
+  /nix/store/7p1f4gsdyvgi7mphfcgy7wccl8drhvq9-python3.13-langchain-anthropic-1.7.2-dist \
+  /nix/store/1r9zikqhk328m0cs9bx0lf38dcmp4gmc-python3.13-langchain-perplexity-1.4.1 \
+  /nix/store/wl9y9xnj58zhmhv60pda8vy070z5fsi0-python3.14-langgraph-checkpoint-4.2.0-dist \
+  /nix/store/vaf5b2r2pz70bxsr7z8axfv4qas22ysk-python3.14-langgraph-runtime-inmem-0.34.1 \
+  /nix/store/qq696ys3knrnm772fp3vl1nyyfy27j6w-python3.13-langchain-groq-1.1.3 \
+  /nix/store/ihsdv2cfm7vjzpmik6fd7a1khkqj2jlk-python3.14-daft-0.7.25-dist \
+  /nix/store/agw8rg3243f1d1gd710y5sa85hy0ajkj-python3.14-langgraph-checkpoint-postgres-3.1.2-dist \
+  /nix/store/59syam7hn14qgdzq5ag3f3wm6n1zdsvs-python3.13-langgraph-1.2.11 \
+  /nix/store/4kmnxahn9kivndwbnhgnf3qlijask76h-python3.13-langchain-groq-1.1.3-dist \
+  /nix/store/g33ikwc9grzdx2glmvxmxgkig65li9zl-python3.13-langchain-openai-1.6.2-dist \
+  /nix/store/fl9rbz5002iqap630d162hn324yfifsj-python3.13-great-tables-0.21.0-dist \
+  /nix/store/5r50nq30c5dzxdj0ia0bm51rm5mipprw-python3.13-daft-0.7.25-dist \
+  /nix/store/1hkqcaw5zg928c3cs73p6zqh8kr37ky1-python3.13-langchain-mongodb-0.12.1-dist \
+  /nix/store/22g0hhgshrq3i4l3gynk2pq287kwzhqk-python3.14-langgraph-store-mongodb-0.4.0-dist \
+  /nix/store/skhsn55ab7cffcrjmhzm9dd453mcb0km-python3.14-langgraph-checkpoint-postgres-3.1.2 \
+  /nix/store/79kxr4qalq7f6gw3xplghapbsi3c30z0-python3.14-langgraph-cli-0.4.35-dist \
+  /nix/store/xfv413m4f38f10fvzgflrfsapgjvvbws-python3.13-langchain-deepseek-1.1.0-dist \
+  /nix/store/4z9kids6zw8whiqh1653vwfk7wrxn5zi-python3.14-mmcv-2.2.0 \
+  /nix/store/3r36lgcqhcrzswnygyxpsqjnn1pdw67d-python3.14-mlflow-3.17.1-dist \
+  /nix/store/jia43izichdhj05iivm28g71n35ghffk-python3.14-langchain-google-genai-4.3.4-dist \
+  /nix/store/ln8a89w952vway13vi92vmfpq82by827-python3.14-mmengine-0.10.7-dist \
+  /nix/store/47yrh6kas969b3nrl17x868bpdv8ai3b-python3.14-sagemaker-mlflow-0.5.0 \
+  /nix/store/n3r22xci6vhk4mn15hkh0z4bmmv6w4qr-python3.13-mmengine-0.10.7-dist \
+  /nix/store/88jw5vscfi6dq827ibw6fscq9g95vjvm-python3.13-langchain-mistralai-1.1.6-dist \
+  /nix/store/77flj1vpmvr74happhr9wjg9mlafgb6d-python3.14-langgraph-cli-0.4.35 \
+  /nix/store/4xy4v7km4k97m79q2qjzmj1wqjk6fzhq-python3.13-langchain-tests-1.1.9-dist \
+  /nix/store/mvmbdvm070l2l841fg09if7ghxwrh746-python3.13-langchain-text-splitters-1.1.3 \
+  /nix/store/2jd0qg8x9bmb7p4nxa8n71zh9gg342hb-python3.13-langgraph-runtime-inmem-0.34.1-dist \
+  /nix/store/bajsjkk7ckr4ywpgy0q2vbl0ajvr2g0z-python3.13-langgraph-prebuilt-1.1.0 \
+  /nix/store/cgf482l4hyw5afz4a7gjmfd7nbn8kfdd-python3.13-langchain-xai-1.3.0-dist \
+  /nix/store/7yzfrka5ifhvbwi71mr892bnkszpqrp3-python3.13-langchain-sail-0.2.1-dist \
+  /nix/store/9rpc445gwmn9z19qa98nmmn81cf82dxd-python3.13-langchain-openai-1.6.2 \
+  /nix/store/hfrh9dswknq58r9q3i1k06zip1cc3h2a-python3.14-langchain-deepseek-1.1.0-dist \
+  /nix/store/admasqar4z7rgdm5sl4cr20bxcyibhwj-python3.13-langchain-tests-1.1.9 \
+  /nix/store/iynww8gw245pm0d04iq3asx7998rldy5-python3.13-langgraph-checkpoint-sqlite-3.1.1-dist \
+  /nix/store/8i48zndx3pg4ajviz7n62fy69kx65gy8-python3.13-langchain-google-genai-4.3.4 \
+  /nix/store/qggdv057jf5562ldypbfhvbzzdp671nq-python3.13-sphinx-llm-0.4.1-dist \
+  /nix/store/102siijm318hdli0kbns9ji1snshhvqx-python3.13-langchain-perplexity-1.4.1-dist \
+  /nix/store/h6snmlb8k2m9873z2jvz5b9jx4kprc10-python3.13-nemo-relay-0.7.3 \
+  /nix/store/rh56m7bc2j33kdn6z7yy0ypj5711h7x7-python3.14-langchain-tests-1.1.9 \
+  /nix/store/vi8zdzvsjnlxyfk781kmm1kypnx95chg-python3.13-sphinx-llm-0.4.1 \
+  /nix/store/b8yz71nb9qpnbgwc4ikz106s56vqsy3y-python3.13-mmcv-2.2.0-dist \
+  /nix/store/jxgjmarjl4nm95i457rdgins4l5vmp2b-python3.13-mlflow-3.17.1 \
+  /nix/store/hjmdvxbpl0wadym1frai43rr2xh7n23i-python3.13-langchain-sail-0.2.1 \
+  /nix/store/1qhmq6b6swiqc4vcy64lba0jr8sbyly9-python3.14-mlflow-3.17.1-dist \
+  /nix/store/b9piqqin263bzg6lqk46yx48x65nz0vk-python3.13-databricks-sdk-0.140.0-dist \
+  /nix/store/hia8lx7y857k49lcsz7fr87p6prwaw66-python3.13-langgraph-checkpoint-4.2.0 \
+  /nix/store/98hgsq66a6pqaz3x173jziaaikv31vak-python3.13-langgraph-store-mongodb-0.4.0 \
+  /nix/store/f97q47k0n67m5b4n92jjzx55qhznc4ag-python3.13-langchain-mongodb-0.12.1 \
+  /nix/store/7i3jk4iwrs5ykpm53a762s1y6mypj89m-python3.13-langchain-fireworks-1.6.1-dist \
+  /nix/store/kh9x3136xy6fr9mrxxyhnrvjgnmb96sd-python3.14-langchain-1.4.0-dist \
+  /nix/store/46465v7kcq1g4k0sb1g6kns2x45919i8-python3.14-nemo-relay-0.7.3-dist \
+  /nix/store/lv0cgwsj95b9qqidbdj62dw9cmsmg8r6-python3.14-langchain-community-0.4.2 \
+  /nix/store/kpblrgi5kffd8l00laar7r460f0163vx-python3.14-nemo-relay-0.7.3 \
+  /nix/store/5ir76l2rbl896sr9yj49hy22gy9vk4iz-python3.14-langchain-anthropic-1.7.2 \
+  /nix/store/rpj58giqsppa5p9cw6isxagv51145z12-python3.13-langchain-ollama-1.1.0 \
+  /nix/store/xjj5pdpz92sqzh709kan3cdqsnpjdc1a-python3.14-langchain-xai-1.3.0 \
+  /nix/store/a9apwb593fsg5r5yywl6xwgj4yqgk6g6-python3.13-langchain-1.4.0 \
+  /nix/store/l7jck7lc0bkl154fp5acahwm3xzwd48s-python3.13-langchain-core-1.6.10-dist \
+  /nix/store/yv7vqpxzgd3vfshy2gnwm991ypfgmzgr-python3.13-langchain-huggingface-1.2.3 \
+  /nix/store/nr6zni2wncnilffsbaw646732fmlnzqz-python3.14-langchain-openai-1.6.2 \
+  /nix/store/aijggjlvsh72fn6rh5dbgjp731f11g2k-python3.13-langchain-1.4.0-dist \
+  /nix/store/b2q5vz7qzynlysx88hrjzny8sjrqr0r1-python3.14-langchain-mongodb-0.12.1-dist \
+  /nix/store/s93bsf71qsn4c8dicp1s2128xpnx6a06-python3.14-langchain-text-splitters-1.1.3 \
+  /nix/store/3znrvj4j7f2slj9f9hd8ckfhia11y6aa-python3.14-mlflow-tracing-3.17.1-dist \
+  /nix/store/8n21skjdxiz0rjgyjj0akp2rin9s07wk-python3.14-langchain-ollama-1.1.0-dist \
+  /nix/store/bjgpc49zjmmgfzbi9rw7b1r0k1nr63gd-python3.14-langchain-fireworks-1.6.1-dist \
+  /nix/store/klzh77n9rpk04zw2hsbzvwpyi65yisxs-python3.13-langgraph-checkpoint-sqlite-3.1.1 \
+  /nix/store/pk2b83x4w4x82acv7mq9hfgqkyj3zmph-python3.14-sphinx-llm-0.4.1-dist \
+  /nix/store/5c159wvi3bdvhd4sam94cq60kcfwvbaw-python3.14-langchain-tests-1.1.9-dist \
+  /nix/store/rnq4amjzdzd9s5j91sqag17zlk1zibxd-python3.13-mlflow-tracing-3.17.1 \
+  /nix/store/s62dx40qlj0gma90h1yqxgb4l71yrkz0-python3.14-langchain-chroma-1.1.0 \
+  /nix/store/k7szwx86szg3sqqpz5nmbb8s37gscm1q-python3.14-langchain-classic-1.0.8-dist \
+  /nix/store/hgn5gd0rm4flvsi5bs1j6bh2j2zqdn48-python3.13-langchain-core-1.6.10 \
+  /nix/store/k65w2phl03hqw1fbbg8vrg1rwd1s0l84-python3.14-langgraph-1.2.11 \
+  /nix/store/mm538pszzwcda6b09c4agfa6afvbzf0w-python3.14-langgraph-prebuilt-1.1.0 \
+  /nix/store/zia54kwgx189wi2f1jx9yq9si5nxm765-python3.14-langgraph-checkpoint-mongodb-0.5.0-dist \
+  /nix/store/g116vhmnlngks1wv3rqj84y9qbpw3dp7-python3.14-langchain-azure-dynamic-sessions-0.2.0-dist \
+  /nix/store/x3rsash3yfa0xfcvajgnjr8hvjmlvf1b-python3.14-langchain-groq-1.1.3-dist \
+  /nix/store/wmgk5mihiw1q30gdphq1misf14dkf9x5-python3.14-langchain-perplexity-1.4.1-dist \
+  /nix/store/wcwv1gzv5r3aqkl0w4g9c8d5m4dgb8sv-python3.13-shiny-1.7.0-dist \
+  /nix/store/ril2mv8ranxga3c7avhn1syz70wc69yz-python3.13-langgraph-cli-0.4.35-dist \
+  /nix/store/1rvsfpxc5fsm61kh2m6r36yav8lz0yp8-python3.13-langgraph-cli-0.4.35 \
+  /nix/store/7107a95dbm5fyd6dbpdhhg0n274gry8r-python3.14-mlflow-3.17.1 \
+  /nix/store/gkwwayrrm5zfc4wbdpj58a43bsgwv19a-python3.14-langchain-openai-1.6.2-dist \
+  /nix/store/iykf7nnvw65q5gjryrrszm7kd884sqc0-python3.13-langgraph-checkpoint-4.2.0-dist \
+  /nix/store/hi3zv8xbqjnk6db0nlrs9j8ig9d4k532-python3.13-langchain-ollama-1.1.0-dist \
+  /nix/store/b8xg34wnkmv4lbskg7dzi2l4x0jd6ldn-python3.13-mlflow-skinny-3.17.1-dist \
+  /nix/store/iw6ydxh6sf2fsikpnk1v12j78671902n-python3.14-langgraph-sdk-0.4.4-dist \
+  /nix/store/25sw96nbfp3687w0x7p50fgwczcxdrr8-python3.14-langchain-huggingface-1.2.3 \
+  /nix/store/6yldhylmwkv31j6g2ispcvyjxwxfbp9d-python3.13-langchain-chroma-1.1.0-dist \
+  /nix/store/rvczaf9m76piqyjfwwc7n68gkpcjnjqg-python3.14-langgraph-cli-0.4.35 \
+  /nix/store/f5zq1yq0qlybb4za8cs954234asccbkr-python3.13-langgraph-sdk-0.4.4-dist \
+  /nix/store/zr4qiradwf6wazmd6zs3lwfyq9j3gkb3-python3.13-langgraph-checkpoint-postgres-3.1.2-dist \
+  /nix/store/1h7z1gycqypgigfbiv4ssqb626jkiag7-python3.14-daft-0.7.25 \
+  /nix/store/psrgb0wfw06zm0q8nzc2zg7c4785nj1f-python3.13-mmcv-2.2.0 \
+  /nix/store/73gi68271n6267gq9l528im2fzrddl3q-python3.13-langchain-chroma-1.1.0 \
+  /nix/store/ckqy3c449jzbp965zk3sdsfbr40x6n4b-python3.13-langchain-community-0.4.2 \
+  /nix/store/3x5qgk0yci5jalg26kg47pigwn3cxrc6-python3.14-langgraph-checkpoint-4.2.0 \
+  /nix/store/7n682qcccbxs1w77ycwl5850bb7a58p1-python3.14-langchain-azure-dynamic-sessions-0.2.0 \
+  /nix/store/kdjkhckcf1m5x44fi1nw8ga7i2j5q9v6-python3.14-langchain-ollama-1.1.0 \
+  /nix/store/k4yjm95l1j38j527sh8ppmbhc4pn1a03-python3.13-langchain-aws-1.7.8 \
+  /nix/store/f5jh81v7as36g0w1lhkihpp3i3sax7fc-python3.13-great-tables-0.21.0 \
+  /nix/store/v8vhkrzpwdpds2l6mgisn4mq41vn69mz-python3.14-mlflow-tracing-3.17.1 \
+  /nix/store/9ralv38vzj4wqx4spqjfzpqkv4b687rp-python3.14-langchain-aws-1.7.8-dist \
+  /nix/store/hg0w7mnckgaw97jrajhdn4295mx3zyzg-python3.13-langchain-google-genai-4.3.4-dist \
+  /nix/store/r43ywvjsm3j3xzn18rfkyiqdivg66pbg-python3.14-langchain-deepseek-1.1.0 \
+  /nix/store/j3yvlisnkaqr7k2i6chjmxb9d88lbws7-python3.13-langchain-text-splitters-1.1.3-dist \
+  /nix/store/76bbkf3i6n5jpnrzy44r9m5ah0fzh3rm-python3.14-shiny-1.7.0-dist \
+  /nix/store/3lwzibisyn4gsdgl2pqyvc28k5kmim91-python3.14-databricks-sdk-0.140.0-dist \
+  /nix/store/1frnap9phbjvb3byl3q9pg4rjbh8n3gy-python3.14-langgraph-1.2.11-dist \
+  /nix/store/vylrampb8m4l70vxg1y3rkdx4imm4cva-python3.14-langchain-fireworks-1.6.1 \
+  /nix/store/5rfadwwjfr1blqaj0mm7fid7xm2wwwlf-python3.14-langchain-huggingface-1.2.3-dist \
+  /nix/store/8f308k1njjyz90q47y5zf3drzibsl2ml-python3.13-shiny-1.7.0 \
+  /nix/store/wnmb1rxdypdwflf15hlnbb91pn4g9vbp-python3.13-langgraph-store-mongodb-0.4.0-dist \
+  /nix/store/szqhdvcns5fb8y54nd7rl0i8s1xpzvx8-python3.14-great-tables-0.21.0-dist \
+  /nix/store/57m52d27hr3jaxndv8npc36sh6ac5555-python3.13-langchain-azure-dynamic-sessions-0.2.0-dist \
+  /nix/store/4px3hdhykw3gni7dj76zmhfzf3946d0y-python3.14-langgraph-checkpoint-sqlite-3.1.1-dist \
+  /nix/store/9p1xzml309qv3c4yv0qk8brsq1bz573s-python3.13-langgraph-checkpoint-mongodb-0.5.0 \
+  /nix/store/4n5kgxl5pasy17vn8za8a599qf0fl799-python3.14-langchain-google-genai-4.3.4 \
+  /nix/store/9207qgaghyhv2zya57z0d6fgf2rjhj48-python3.13-nemo-relay-0.7.3-dist \
+  /nix/store/qvmxwvdzz9hill15nq7xr5y2jn9asrwv-python3.13-mmengine-0.10.7 \
+  /nix/store/90bvx8pfj999660s7kn8j5fc2xixnn9q-python3.13-langchain-fireworks-1.6.1 \
+  /nix/store/003ppzvqsgrpki9f83dm0yncsm8m6wir-python3.13-langchain-community-0.4.2-dist \
+  /nix/store/arq550zkfiyf6zqp954wn61s29y35laz-python3.13-daft-0.7.25 \
+  /nix/store/cc5dn7cfp4vh24n6wyb5091cgfvx90bl-python3.13-langchain-xai-1.3.0 \
+  /nix/store/kpyp2kli3jmngh1mi7a7zh254lqjxnyg-python3.14-langchain-perplexity-1.4.1 \
+  /nix/store/31g7j8rfxqjpb5r3bqwbl72frvhlf3cv-python3.13-langchain-aws-1.7.8-dist \
+  /nix/store/jh5pdrv7llgxbxxz68aa7ibpj2bd3vq0-python3.13-databricks-sdk-0.140.0 \
+  /nix/store/l0flw9sadqk2yw94k3c4x9pj8p5kmcmr-python3.14-langchain-classic-1.0.8 \
+  /nix/store/c9j680b6cx5zjfy4qrljhqrq2gkrxyyi-python3.13-mlflow-3.17.1-dist \
+  /nix/store/chq5cd0dq2f4p9azcf6sv4r3s9wkqcbb-python3.13-langgraph-sdk-0.4.4 \
+  /nix/store/3mrkrwidgawrzzz9j46v0bq6mb959fhl-python3.13-langgraph-runtime-inmem-0.34.1 \
+  /nix/store/6qi2s8k2synavkm8zskrs2rkb8b118r4-python3.14-langchain-community-0.4.2-dist \
+  /nix/store/c9fiwdfn1jsvfwhm6k78a7zr2ym33wg8-python3.13-langchain-huggingface-1.2.3-dist \
+  /nix/store/ckxz3k9g8pc39r0y0m21529fp4w21l49-python3.14-langchain-mongodb-0.12.1 \
+  /nix/store/qfc5mymcx5mx6c4wllhspc4sviqrgpw6-python3.14-langgraph-checkpoint-sqlite-3.1.1 \
+  /nix/store/s7bcqwy5ksar0y3jg7yknx789h7x6w0m-python3.14-langchain-mistralai-1.1.6 \
+  /nix/store/gams6d23i7a7fmqdxdqrizfks590has0-python3.14-mlflow-skinny-3.17.1 \
+  /nix/store/55bm25zrk7984b9i3lgyfj1kyszzw19i-python3.13-sagemaker-mlflow-0.5.0-dist \
+  /nix/store/cf17k99kpadky4lr9vmxsvfax7crd3sx-python3.14-mmengine-0.10.7 \
+  /nix/store/2c7z9c4idn4iaq0jw5wsp86g7dzsixkp-python3.14-langchain-sail-0.2.1-dist \
+  /nix/store/zhr3dnwjgalwbbzbxlpmbgcdp9c39akc-python3.13-langchain-anthropic-1.7.2 \
+  /nix/store/88jdc3lhlc2pv9amfk8fw3vc2yp6p12a-python3.13-langchain-deepseek-1.1.0 \
+  /nix/store/dyri7115v09130gb1c4v55n6vp1xhmz4-python3.14-langchain-text-splitters-1.1.3-dist \
+  /nix/store/2sl2r3p0a44k4ck50n6dx3kxy63fa9ca-python3.14-langgraph-runtime-inmem-0.34.1-dist \
+  /nix/store/p1wvk9cj5w9167z5mig1qb9ycgwb25n9-python3.14-great-tables-0.21.0 \
+  /nix/store/gaxg3vq2sw8jfxkxj8bn9096y0bdva8v-python3.14-langgraph-store-mongodb-0.4.0 \
+  /nix/store/g1mnya38nrgv9hsm0klj34d692sc5w1i-python3.13-sagemaker-mlflow-0.5.0 \
+  /nix/store/lzb2fndmvmwlw45nd3ii4ns53hmc8v9l-python3.14-langchain-core-1.6.10 \
+  /nix/store/9jwvlm6ql6za2vvbd11fv8l9qcngm9my-python3.14-langgraph-prebuilt-1.1.0-dist \
+  /nix/store/wi38gv1rmfigf6z5y16haw3h8dgbrdnz-python3.14-langchain-xai-1.3.0-dist \
+  /nix/store/bin27nnx5rrs11gn0ch9f253p4bzbl07-python3.13-langchain-mistralai-1.1.6 \
+  /nix/store/7xmqmc4bzqlz29h5a7s25y4w16zashg2-python3.13-langgraph-checkpoint-mongodb-0.5.0-dist \
+  /nix/store/iqkr8v1ka1dq9fiv2495hcq2jcr6yawi-python3.14-langchain-sail-0.2.1 \
+  /nix/store/igylwxv69bm34sx9zz9vnijsdfwr8zph-python3.14-langchain-anthropic-1.7.2-dist \
+  /nix/store/pgl06ycp55hq3hjrs9azb7kmi3fb2bsw-python3.14-langchain-groq-1.1.3 \
+  /nix/store/6c6xb2arhb78li1ah59fdj4a02phac5j-python3.14-langchain-mistralai-1.1.6-dist \
+  /nix/store/vq5f0xgmv0p9l3yf0y19wj1vp1364f4r-python3.14-mlflow-3.17.1 \
+  /nix/store/jz10f51pydk83m2hi8xgva1hn6gjlj7c-python3.13-langchain-azure-dynamic-sessions-0.2.0 \
+  /nix/store/j6x2f4nj39vshaniwjh5dkjq6wlyp303-python3.13-langchain-classic-1.0.8 \
+  /nix/store/c4dbylx03lhi9zipi2xh9fhn0lqm5xca-python3.14-langgraph-sdk-0.4.4 \
+  /nix/store/0xpi9xc0cla6h2z98cbrz6r30vxilqwr-python3.14-langchain-core-1.6.10-dist \
+  /nix/store/7zh8j2hr0fgml1yrz8hsal7bdq7m956b-python3.14-mmcv-2.2.0-dist \
+  /nix/store/7qqcndi9yi4n728929h1fkpfh27say6r-python3.14-langgraph-checkpoint-mongodb-0.5.0 \
+  /nix/store/zby9ai0y7gcsd1i1khy0x83q8ipdac2m-python3.13-langchain-classic-1.0.8-dist \
+  /nix/store/wwc8qaykqsy2zzms3ic21nc18sj2ri07-python3.14-langgraph-cli-0.4.35-dist \
+  /nix/store/wg2qpsw8zlvw082dd7qh0y7xy2q0xdzd-python3.14-sagemaker-mlflow-0.5.0-dist \
+  /nix/store/hbpiw93qiyiad6bzczcpvq8vca6gapii-python3.13-langgraph-checkpoint-postgres-3.1.2 \
+  /nix/store/wv8ga84xp3dzvcxbnviv327z03br8abh-python3.14-langchain-1.4.0 \
+  /nix/store/mkad4v1ifa875s2pzwh0j8gs1mcxhy03-python3.13-mlflow-skinny-3.17.1 \
+  /nix/store/0k8pg7v7gs3r99rccg9dms2bw5qrly4q-python3.14-shiny-1.7.0 \
+  /nix/store/6r789ng2wx7aywhq718afjkkdbc12zs7-python3.14-databricks-sdk-0.140.0 \
+  /nix/store/84fw69vkq1h0b5h0xiz7nzwrhq0mfh99-python3.14-langchain-aws-1.7.8 \
+  /nix/store/lr7big59lxzdlkxg10p34zlqfilrnms4-python3.14-langchain-chroma-1.1.0-dist \
+  /nix/store/hdv97q3a9vb0cnx0y4an98b68ap146hc-python3.13-mlflow-tracing-3.17.1-dist \
+  /nix/store/9hjxnwp66xwk8icj8fkzgmb9yb7h7xkf-python3.14-sphinx-llm-0.4.1 \
+  /nix/store/1483ac2ipn85x8lv4qdhb8yy00ih9h3b-python3.14-mlflow-skinny-3.17.1-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/zkxz4cj3isjl0w9zj2ahbi9bfssp0xmw-python3.14-langgraph-checkpoint-postgres-3.1.2-dist \
+  /nix/store/5w7jl5q1vvbnd38zv9l5101b9zdzn4gx-python3.14-langchain-groq-1.1.3 \
+  /nix/store/mdz25ki1mpfalmac06mj3479i561wvfn-python3.14-langchain-text-splitters-1.1.3 \
+  /nix/store/mnwxx4fhswdzp5g3pf1y9x7qzdbaj3fv-python3.13-langchain-core-1.6.10 \
+  /nix/store/a27wh3wzacc4q7d81lnfqmqrsyskxg1k-python3.14-sphinx-llm-0.4.1-dist \
+  /nix/store/agr747fs6gigx1js6lid7jm7rsjdi4ws-python3.14-langchain-xai-1.3.0 \
+  /nix/store/im783nw864swh9ymnri1qzcyrgsdr5qw-python3.13-nemo-relay-0.7.3 \
+  /nix/store/jyjvfmpn7y4br0k8f0glqg09q4p9z9ba-python3.14-langchain-chroma-1.1.0-dist \
+  /nix/store/7nx74n47vnnl7mcl0a57k01rwcai4gm4-python3.14-langchain-azure-dynamic-sessions-0.2.0-dist \
+  /nix/store/kdbfb28vhc16finwhb4qx1fvp6i57ign-python3.13-langchain-chroma-1.1.0-dist \
+  /nix/store/smrnnp7md7m7r071la4g2myc9p71i184-python3.14-langchain-tests-1.1.9 \
+  /nix/store/chwbhk7akzbdhbacm80wsn2h7zgwp4mk-python3.13-langchain-google-genai-4.3.4 \
+  /nix/store/gxaq91m7zg9x9ing1vkpw5gkczqiwfnv-python3.14-langchain-text-splitters-1.1.3-dist \
+  /nix/store/6hzffplbj4jhkgjxnv0k9whk5rb4g8mk-python3.13-langchain-deepseek-1.1.0 \
+  /nix/store/mr9zipp1hixv6j0544r979lxs5apkypm-python3.13-langgraph-checkpoint-sqlite-3.1.1 \
+  /nix/store/s5c5jdbaji2qdj4gdm1s6nvwnb3l9v0d-python3.14-langchain-xai-1.3.0-dist \
+  /nix/store/68r5bb4fhv2bniydlhbwr1w54siamk4y-python3.13-langchain-chroma-1.1.0 \
+  /nix/store/37ydiqbc1xbyiz8dpgzhpv1pzin8w34b-python3.14-mlflow-3.17.1-dist \
+  /nix/store/0ijprl4fyrlhlx82rdv31xiv14x62p2k-python3.14-mlflow-tracing-3.17.1 \
+  /nix/store/0w22gj6wi7133wz8qf3fn96gc0ga6khf-python3.14-shiny-1.7.0 \
+  /nix/store/py0fzyf6jpmfl0y038ndgpqkx4qd64kz-python3.14-langgraph-checkpoint-4.2.0 \
+  /nix/store/5rl97nkfh57wk60qz4nb013lg8zk15kx-python3.14-langchain-huggingface-1.2.3 \
+  /nix/store/3if6yfxmkc3v1wcvrwvig8ybv4k2xrpq-python3.13-langchain-azure-dynamic-sessions-0.2.0 \
+  /nix/store/5p58dgzdn31mim8z24rl055r1pawr5s1-python3.14-langchain-anthropic-1.7.2-dist \
+  /nix/store/71apaidfjq35dmwcwv777fn6813j6ckv-python3.13-langchain-xai-1.3.0-dist \
+  /nix/store/l8gpiwggib6qav82ydzfcqrdg3wsv08w-python3.14-langchain-ollama-1.1.0-dist \
+  /nix/store/zzdg4i7kj25h5434faxqvlhzwa9bw3wj-python3.14-langgraph-prebuilt-1.1.0 \
+  /nix/store/7j51hjvfiib51p82ymn0g377jqqyblvi-python3.14-daft-0.7.25 \
+  /nix/store/zbpbskc816wf1g6izninv6mzjrjs8mly-python3.13-shiny-1.7.0-dist \
+  /nix/store/b2vhj349imjcdb3vci3q6n2zlrl0797p-python3.13-langgraph-prebuilt-1.1.0-dist \
+  /nix/store/dx2w75wssrmcdk5p0c8nkvkmghfmm82z-python3.13-langchain-community-0.4.2-dist \
+  /nix/store/1gvnwn4za97z36cx4277mrm7z9zafp72-python3.13-langchain-groq-1.1.3-dist \
+  /nix/store/c62hrzbgw40ms0h7dp85jcmvjbwwkrg8-python3.13-langgraph-cli-0.4.35-dist \
+  /nix/store/hg0xypaq5bm6cyr5p1zzmw4ah79p82cf-python3.14-langchain-google-genai-4.3.4-dist \
+  /nix/store/aciw1r6hmplcscbspc16jzwnysc9xavi-python3.14-langchain-anthropic-1.7.2 \
+  /nix/store/c53ppmicjqk0lsgh5a0qz46vjyyzglwc-python3.13-great-tables-0.21.0-dist \
+  /nix/store/mrvbfbs8d4fp9issps2sr4509ivbbb1g-python3.13-langchain-classic-1.0.8 \
+  /nix/store/pk8ddc7is32jp7prpxsk7dncpr2wf351-python3.14-langchain-1.4.0-dist \
+  /nix/store/fdr30wrjvcphj6d8l6z126v6wkijwjq6-python3.14-langchain-mongodb-0.12.1 \
+  /nix/store/wyxijspdxbd8y9byxqvpivrmgxpb34ar-python3.14-langchain-sail-0.2.1 \
+  /nix/store/2i0r8rmjiqrb5xdjxw5ilb15fws5s2zs-python3.14-langchain-core-1.6.10-dist \
+  /nix/store/81ldwcqnny7dcndvm1waz0yggbh0w7hx-python3.13-langchain-mongodb-0.12.1-dist \
+  /nix/store/x5qacs708p7nq7gd4gf1waw01p0dkbml-python3.14-mlflow-skinny-3.17.1-dist \
+  /nix/store/sk32kn1r4jcwqzmahz57bzlw46wghvhq-python3.13-shiny-1.7.0 \
+  /nix/store/ky8cjbdv853rsdb73701n5g6bd54xkfd-python3.13-mlflow-3.17.1-dist \
+  /nix/store/fbsjfxlhhk0f4cq847x9wn6vab6g6vd1-python3.13-langchain-text-splitters-1.1.3 \
+  /nix/store/3l6a6n43xi3fvwyql0bal05ws1gq7vki-python3.13-sphinx-llm-0.4.1-dist \
+  /nix/store/agch5my79ndq3a07x5j26bbqhynncsbz-python3.13-langchain-fireworks-1.6.1-dist \
+  /nix/store/034ghs3dxlr8s28bll8dwzg5qr28qhjs-python3.14-mlflow-tracing-3.17.1-dist \
+  /nix/store/s0x3hnvwi0fzdzlwibgkvgcdj8bfdnid-python3.13-langgraph-runtime-inmem-0.34.1-dist \
+  /nix/store/7b4194w17mznwhqpyfwh313iy6hic327-python3.14-langchain-openai-1.6.2 \
+  /nix/store/x0cz59hd26ghc81qzfz3bf472m0pgwhg-python3.14-langchain-perplexity-1.4.1-dist \
+  /nix/store/l4xqclw54n65alvhaysyhdb5zy6ifcp7-python3.13-great-tables-0.21.0 \
+  /nix/store/a4r3x47349kqp9lsxxxpbrp02v6kb202-python3.14-langchain-fireworks-1.6.1 \
+  /nix/store/qv63xkgm6bvwcbqq2883rajfr57aqhi1-python3.14-mmcv-2.2.0-dist \
+  /nix/store/03lzlr19l0338rfzqlpda4i2md41vlip-python3.13-langchain-perplexity-1.4.1-dist \
+  /nix/store/5pps7pcpzzwsrf8kb8g5fi6qp1xmb096-python3.13-langchain-sail-0.2.1 \
+  /nix/store/xniwdrvkfv9479cdshi1jbkp1fp4gf99-python3.14-databricks-sdk-0.140.0 \
+  /nix/store/h69s1jwb0l3hr6041m2s7g05ln3yx2vm-python3.14-sagemaker-mlflow-0.5.0-dist \
+  /nix/store/nlisbaxjfxkgvkksv6k44ywvd6ylc5m3-python3.13-langchain-1.4.0 \
+  /nix/store/7g36wgfd3bzzjq2qq24xaly5p1mbwpps-python3.14-langchain-groq-1.1.3-dist \
+  /nix/store/sxinxdja7cy28h6lj2389jxgn4wagabx-python3.13-langchain-fireworks-1.6.1 \
+  /nix/store/a4a4qsa5ghrhzcmgx659z883xjg8g4sw-python3.14-langchain-openai-1.6.2-dist \
+  /nix/store/8dc5xqm99cjia9bw33a153fqdqrlglyy-python3.13-daft-0.7.25 \
+  /nix/store/ci56qdgmjiv3qmsl9s4rvp2cr8z2f59p-python3.13-databricks-sdk-0.140.0 \
+  /nix/store/hkwn7j8l1fcg56pw4q64j6hdf5w7bryd-python3.14-langgraph-cli-0.4.35-dist \
+  /nix/store/nx43hb0k6717zrl2nmkgp40nz7jbphdi-python3.14-langgraph-sdk-0.4.4-dist \
+  /nix/store/kh9i9yyps5csbqp78043iw1samzgi1dd-python3.14-langchain-aws-1.7.8 \
+  /nix/store/riydxafmq9dp1gpq1pj1hlkzx74byv01-python3.14-langchain-classic-1.0.8-dist \
+  /nix/store/26nd2dgp634g6dd8a60czswdja4kpmcz-python3.14-langchain-classic-1.0.8 \
+  /nix/store/rz84c44nczh0prvm42n5xazj49ds7f9r-python3.14-mmcv-2.2.0 \
+  /nix/store/nv7dkjfj80vlxgrkbwadbmpmxbcnvfhp-python3.13-mmengine-0.10.7 \
+  /nix/store/x175hyrcnzgnpvh4i45r27zvc6bpcfra-python3.14-langchain-mistralai-1.1.6-dist \
+  /nix/store/15w2gj6ggkxsxk489chww1p26mfd90kr-python3.13-langchain-classic-1.0.8-dist \
+  /nix/store/j3jf5xd4rpy1hn232yhas3pq5c16vlzv-python3.13-langgraph-1.2.11-dist \
+  /nix/store/a9i2x1fbghrgqmbasha97idf39zwax2y-python3.13-langgraph-sdk-0.4.4-dist \
+  /nix/store/vkg7wwnyg6i6cjj8mmsjfr47syc0prcn-python3.13-langgraph-1.2.11 \
+  /nix/store/kd8df3hhgf9xdx56wc0xyvfi6rxgfb6v-python3.13-mlflow-tracing-3.17.1 \
+  /nix/store/r1ymxbmb34yqg2v8pgmi71vcb9mkhzrq-python3.14-mmengine-0.10.7 \
+  /nix/store/bw872gzlmrv3h77r83hh46i10kgdg6cx-python3.13-mlflow-tracing-3.17.1-dist \
+  /nix/store/41sigca6wqpm4ry80raqalg8rfg69ppx-python3.14-langchain-chroma-1.1.0 \
+  /nix/store/xdsy9dqzdj1f7sf9c5lzgms2s01rka9r-python3.13-langchain-text-splitters-1.1.3-dist \
+  /nix/store/vm87qikscyxg9iv4nmdm25fw2hm0l4zd-python3.14-langgraph-sdk-0.4.4 \
+  /nix/store/4cpdradbdb4girbj0vvyqg7v5dsamq6f-python3.13-langgraph-checkpoint-4.2.0-dist \
+  /nix/store/vl8sny0i10xjy4vzrhqy8z9c19kxwh5p-python3.14-langchain-perplexity-1.4.1 \
+  /nix/store/19n5i0wjalxgrzhhg8mvsrz61hyhpg75-python3.14-sagemaker-mlflow-0.5.0 \
+  /nix/store/rbdbv8gjfk2q14cx3hny5w79dr664hhi-python3.13-langgraph-sdk-0.4.4 \
+  /nix/store/889kdnp7z02i365j1pnp919fwrxaj3vd-python3.14-great-tables-0.21.0 \
+  /nix/store/3rpxjdfjbl4z5mk7nybix7n0sgb0cdf6-python3.13-langchain-aws-1.7.8 \
+  /nix/store/lzwhnr3brg3z3yqjs76qk3xra79liy8x-python3.13-langgraph-prebuilt-1.1.0 \
+  /nix/store/zd598prmv543723gp7py7n8727sfv68z-python3.14-nemo-relay-0.7.3-dist \
+  /nix/store/693332qh24fpfhdzpmqcizrckq6balh5-python3.14-langchain-sail-0.2.1-dist \
+  /nix/store/2qpvj3ljm9dhnc7n3lcvfn0yw9wx46ql-python3.13-langchain-groq-1.1.3 \
+  /nix/store/x20ahp3ddqbm7q43xbw3j41as94s190g-python3.14-langgraph-1.2.11-dist \
+  /nix/store/ridq4jnb35maimsxf9xxbibxxradajrm-python3.13-langgraph-checkpoint-sqlite-3.1.1-dist \
+  /nix/store/nnjxkcp4aamy80lvzahkx5cd38bs0cml-python3.13-langchain-community-0.4.2 \
+  /nix/store/4kdz6glqxxkyaasnwf37jyyyviqn4hvr-python3.14-langgraph-prebuilt-1.1.0-dist \
+  /nix/store/4ykjmvi14pc0s1lgc4vlapp6nn14l9s6-python3.13-langgraph-checkpoint-mongodb-0.5.0 \
+  /nix/store/5p41xivy56qdapc5jxxrgwq0nccvzmhy-python3.14-langchain-mistralai-1.1.6 \
+  /nix/store/pvrwmi8fvlc4z8fx0hdbd2lw4jwrflvv-python3.13-langchain-core-1.6.10-dist \
+  /nix/store/mpfn0hlvd2cb01nb1z21xsm20p7kd7qp-python3.14-langgraph-checkpoint-postgres-3.1.2 \
+  /nix/store/c7lw6m0bsrxvwrfmlwibpic57ni2x9hg-python3.13-langchain-xai-1.3.0 \
+  /nix/store/lr1jx5nlmwnzv7xd4wzq3syxd6zn4ig4-python3.14-langgraph-runtime-inmem-0.34.1-dist \
+  /nix/store/i4a6k9rwrly5yxv4gz90d0bx08jjdavc-python3.13-daft-0.7.25-dist \
+  /nix/store/17mvcygcq00sqcdkvrjkk9b3xh73p2lz-python3.13-langchain-huggingface-1.2.3-dist \
+  /nix/store/fq7klpji5n08gs6v7n8jrrm1lz3r2jig-python3.13-sphinx-llm-0.4.1 \
+  /nix/store/6disckga8d6a6njdcfwv720c93wq8m1b-python3.14-mlflow-3.17.1 \
+  /nix/store/n9h3f5righcfm04hhdynxxjiqsirhp6s-python3.13-langchain-mongodb-0.12.1 \
+  /nix/store/g79qlzg8x7d5gnppdb89hgp4win91mb1-python3.14-langchain-tests-1.1.9-dist \
+  /nix/store/qj1yfyzjm1crr9kfqxxiwnk6rvk6q9c9-python3.14-langgraph-cli-0.4.35 \
+  /nix/store/s01w1laxmi2vn1rhj1paaga0l86cw8v8-python3.13-langchain-azure-dynamic-sessions-0.2.0-dist \
+  /nix/store/1qhsd413j2zwylz0n8iqfv066yf3y0ji-python3.13-langgraph-checkpoint-postgres-3.1.2 \
+  /nix/store/ilcc7bqvdafvs188b8a27zbg7ff8ff6g-python3.14-langchain-ollama-1.1.0 \
+  /nix/store/rzyfc7hlkqdl7bmnzimdwigvcdcqd8zq-python3.14-langchain-huggingface-1.2.3-dist \
+  /nix/store/hh2xb7ackiks47vxd1hy6sp7vfw1bypd-python3.13-langchain-google-genai-4.3.4-dist \
+  /nix/store/6pz35yybbr4vj4vnryi1b3qnjm2pqg2c-python3.13-mlflow-skinny-3.17.1-dist \
+  /nix/store/r5hp699sxs8jkk6ghwzmgjv60cvfk5vk-python3.13-langchain-anthropic-1.7.2 \
+  /nix/store/gq3dcbg0qk20zw1gjj89qm4s7zxkm5rj-python3.14-langgraph-store-mongodb-0.4.0 \
+  /nix/store/qhidiya41q42y02k7s35040wwgrfdkjf-python3.13-langchain-mistralai-1.1.6 \
+  /nix/store/8bzfbxrm69crqyr1rwv42lkvk4dznq75-python3.13-mmcv-2.2.0 \
+  /nix/store/881b0dh23kd71zvgpsls801v0myq46dz-python3.14-langgraph-checkpoint-sqlite-3.1.1-dist \
+  /nix/store/kciax3cqlz5lvqmlm3lqmdmz5wjmsgn5-python3.13-mlflow-3.17.1 \
+  /nix/store/b0ciyy99yfd1sl61h5j3iwnfmd769ljx-python3.13-sagemaker-mlflow-0.5.0-dist \
+  /nix/store/md0adpw37dqhk14d582sn0fza8lhhhnw-python3.13-mmcv-2.2.0-dist \
+  /nix/store/z8dxnr7w1jccdy7f44nv7c6myx9yzj04-python3.14-langgraph-checkpoint-sqlite-3.1.1 \
+  /nix/store/d592rsj8175sac0lhn8hsklffw7zmv01-python3.14-shiny-1.7.0-dist \
+  /nix/store/lhsw5hw1qna26xf7bxban2k7hirpqldn-python3.13-langchain-tests-1.1.9-dist \
+  /nix/store/rmvmhw704s4qag2kzgdikwgjfphwbphk-python3.13-langchain-huggingface-1.2.3 \
+  /nix/store/hk2cpvk0n4hz1a4bk2dm4km1kjm9rf2m-python3.14-mmengine-0.10.7-dist \
+  /nix/store/ikjac5dqak36xnmys249p87a28ybncbi-python3.13-langchain-mistralai-1.1.6-dist \
+  /nix/store/asmkjc614vb75byng7ivd10kwiwl21cq-python3.14-langchain-deepseek-1.1.0 \
+  /nix/store/zkm4dxkzm6yhc2vq1q6pmdqiddif6l45-python3.13-langchain-ollama-1.1.0 \
+  /nix/store/bmzgc4ywia48lw8xhqd4xyxa2wqlmibn-python3.13-mlflow-skinny-3.17.1 \
+  /nix/store/5d74b44qcd2q0cwnfzrhjhxw73rdlncx-python3.14-daft-0.7.25-dist \
+  /nix/store/v7qj90h664fzq3qd2lh3j8xpz7jqxns3-python3.14-langgraph-checkpoint-mongodb-0.5.0-dist \
+  /nix/store/wgx18033ki8lsfzbwsi3qbcf7al929qz-python3.14-mlflow-3.17.1 \
+  /nix/store/wyayz85q0ik8i7sc4ksn3l8giq56jqs1-python3.14-mlflow-3.17.1-dist \
+  /nix/store/w4vjkhk5g5rc304vczbw6zbkdb6crc26-python3.13-langchain-anthropic-1.7.2-dist \
+  /nix/store/5ki3l83x2px5nylm6c6g7jv8znfgjb8j-python3.13-nemo-relay-0.7.3-dist \
+  /nix/store/3x7zprg85kqhzgc8yzi0gp795svqhbak-python3.14-langgraph-1.2.11 \
+  /nix/store/h66nygv7svxn6396nwda5bxqs3in4y9v-python3.13-langgraph-store-mongodb-0.4.0 \
+  /nix/store/nzm48xlgwyblrkrd4rwg026gvk5vchlf-python3.13-langchain-tests-1.1.9 \
+  /nix/store/bh9yqyprqa2bf6hmlca7pbch5xbkmhcc-python3.13-langchain-deepseek-1.1.0-dist \
+  /nix/store/pxfycnzz5zlgf6m2mps2gp68f5balacd-python3.13-langgraph-cli-0.4.35 \
+  /nix/store/k1k9xvic9pkdvalxmkvqppypdp2xhnck-python3.14-langchain-community-0.4.2-dist \
+  /nix/store/d2acsbfrgqdznzznjwn4pb216w83w554-python3.14-sphinx-llm-0.4.1 \
+  /nix/store/141ir3brqkdvcj8i35y8nxian3z3m0n0-python3.14-langgraph-runtime-inmem-0.34.1 \
+  /nix/store/8a2wh8nagfpjsg6fz4wcs6hwis75a90m-python3.14-databricks-sdk-0.140.0-dist \
+  /nix/store/wmssdbqvxbsr5hs90a81zq8mrpicic9p-python3.14-langchain-1.4.0 \
+  /nix/store/2ig93gqrcyknzqwpzrmcn974py26ynjx-python3.13-langchain-aws-1.7.8-dist \
+  /nix/store/hrnpmvx4q7mdizb9hjccfbj6cj7apza1-python3.13-langgraph-checkpoint-postgres-3.1.2-dist \
+  /nix/store/b8alsaw9sgczs3mfhsxm5knzx0f2fbhd-python3.14-langchain-aws-1.7.8-dist \
+  /nix/store/wmaljwcrd3s53rfb4yimhmv03lfyjvsq-python3.14-great-tables-0.21.0-dist \
+  /nix/store/93vh57wws6lcm8axrf9yafkwpihaqlab-python3.13-langchain-perplexity-1.4.1 \
+  /nix/store/3xn3bx2x3qa8aw1cvrvwc746s97dknaj-python3.13-langgraph-checkpoint-mongodb-0.5.0-dist \
+  /nix/store/cvwxw9v8qfcl4960912nh51642bmv4xv-python3.13-langchain-sail-0.2.1-dist \
+  /nix/store/fdpnk9ja44wka4plrv00xh3jkwn0xw5z-python3.14-langchain-fireworks-1.6.1-dist \
+  /nix/store/p6izbirgimv7x21wf97vn943svcykm3f-python3.13-mmengine-0.10.7-dist \
+  /nix/store/ss2aaiazcn3qcaxrqskx1jdwj9nmgnzc-python3.14-mlflow-skinny-3.17.1 \
+  /nix/store/dkhvrjhy2ymlq8rfr0c6jjcmgpgk0rjj-python3.13-langgraph-store-mongodb-0.4.0-dist \
+  /nix/store/nsl97324z5rdpmkqchfdyavds2qm29lm-python3.13-langchain-openai-1.6.2 \
+  /nix/store/jmzpghilfvb3yvwdk233hhv8rmbmq25b-python3.14-langchain-mongodb-0.12.1-dist \
+  /nix/store/lfwiga8zmhnfk85g2mc8gqsz3dj2yy1g-python3.14-langchain-core-1.6.10 \
+  /nix/store/8vlhv8gsd04qaprlxfcb6bgvqll7laj7-python3.14-langchain-community-0.4.2 \
+  /nix/store/j2xkxm9gb1ggxcadi2v5srzm6gl8k3iv-python3.14-langgraph-checkpoint-mongodb-0.5.0 \
+  /nix/store/hl049knsha1dmlaaz8s40v7gb7lyv775-python3.13-langgraph-checkpoint-4.2.0 \
+  /nix/store/kkqgpr9r76pgcflxibgx4i04kxfavyc9-python3.13-databricks-sdk-0.140.0-dist \
+  /nix/store/1jnypfwzp66ibaq3xsw9a2nf5ysn1xqf-python3.14-langgraph-checkpoint-4.2.0-dist \
+  /nix/store/vdql73lvr9pq9icxqfsz6r5chwammxv0-python3.14-langgraph-cli-0.4.35 \
+  /nix/store/yzvbpci2kd0jqkbsjgh669w3zrkkx9ml-python3.13-langchain-1.4.0-dist \
+  /nix/store/vx8jmj2kgvjddb2zmv2zc8z0cyg6lsps-python3.14-nemo-relay-0.7.3 \
+  /nix/store/kg96nxczzr1agxdxg0vmvjyb8lwlzq8n-python3.13-langchain-openai-1.6.2-dist \
+  /nix/store/4cx8y2hy5mzdzfyyh9gqc8z1wi78v2cd-python3.14-langgraph-store-mongodb-0.4.0-dist \
+  /nix/store/40w6vjzbgra6yalhk0mywxbby6syd9qi-python3.14-langchain-deepseek-1.1.0-dist \
+  /nix/store/6gm1mh7czymbcb7v4ahzv7jimqkf4biv-python3.14-langgraph-cli-0.4.35-dist \
+  /nix/store/m8w6b74a0091xf5a13amkk2dh9psngcc-python3.13-langgraph-runtime-inmem-0.34.1 \
+  /nix/store/hi6k9l47v00kgmm88z909flmpzy0jh4c-python3.14-langchain-google-genai-4.3.4 \
+  /nix/store/18f4r3vjqkibggc48lv0j5bq47pwvbbc-python3.13-langchain-ollama-1.1.0-dist \
+  /nix/store/9zi580p70w6cfcsc4qs5gwkr42dw4ixg-python3.14-langchain-azure-dynamic-sessions-0.2.0 \
+  /nix/store/yc0mx4bjlj6fhs8lnyn7l7dmcv92y4d9-python3.13-sagemaker-mlflow-0.5.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/a7avkmxa5xr52ddq2bgmgqgxai95wz7r-python3.14-langchain-1.4.0 \
+  /nix/store/6fs3lff6b1lal8di1qh8a9hcwkn6sf94-python3.13-langchain-sail-0.2.1-dist \
+  /nix/store/l8xwnqdvcc74a8hdiqx2ii0jkqq91dpf-python3.14-langgraph-runtime-inmem-0.34.1-dist \
+  /nix/store/k733pv62q6ad94fx5alqm2h9adnzn1ky-python3.14-langchain-text-splitters-1.1.3-dist \
+  /nix/store/jyrv1z1iw6lwbcj91ikx80q5pnhsxjr3-python3.14-langgraph-1.2.11 \
+  /nix/store/nw2alssih08xcgpwhl4bai6rzs3c4lbg-python3.13-mlflow-tracing-3.17.1 \
+  /nix/store/gn5k9z9krbplzgv9nn95ndzhsyrk6xdp-python3.14-mlflow-skinny-3.17.1-dist \
+  /nix/store/5ancwk99jswlici39yrvc1g1i0gz283f-python3.13-shiny-1.7.0-dist \
+  /nix/store/k1558rxfzgs7z192kzx985q3yd3scrcb-python3.14-langgraph-checkpoint-4.2.0-dist \
+  /nix/store/5ry3i6fxqp7ihvfpls6rl82rw78h91kz-python3.13-databricks-sdk-0.140.0-dist \
+  /nix/store/i2h1iwdnwj8s2yzmw3ga5hmvhz6pm16m-python3.14-langchain-community-0.4.2-dist \
+  /nix/store/snah0hbxn0l1pbq3awjmn64wfw4g10vh-python3.13-langgraph-store-mongodb-0.4.0-dist \
+  /nix/store/p8dcksnnq2iz6avhwar9fld31j8ici6m-python3.14-sphinx-llm-0.4.1 \
+  /nix/store/jlycgxz8ib71r1sgc7ld1048rkyax4bw-python3.13-langchain-perplexity-1.4.1 \
+  /nix/store/80bc1iv6b1imc6d2mr4zzrjpw8xyz92p-python3.13-langchain-anthropic-1.7.2 \
+  /nix/store/ap2nqxdnk6sj6932flxbrj8y8900bm4l-python3.14-mmengine-0.10.7-dist \
+  /nix/store/3zc9qkzqq5q469isj7220l2vyv3vd007-python3.14-mlflow-tracing-3.17.1 \
+  /nix/store/9nk80s93zfayfya2rsnx0m655ja4pa82-python3.13-sphinx-llm-0.4.1-dist \
+  /nix/store/y5z1vivn2cqx470np35jbmp8zngiav7k-python3.13-mmcv-2.2.0-dist \
+  /nix/store/2n97bgal11hvl6s6q6y5wc307dkijvm6-python3.13-langgraph-checkpoint-postgres-3.1.2 \
+  /nix/store/83vqzdlsqn58z84aysbgs96mfb93x8vy-python3.13-langchain-groq-1.1.3-dist \
+  /nix/store/yxnwfhwa4b55427c51arshpzmh5h4af9-python3.13-langchain-azure-dynamic-sessions-0.2.0 \
+  /nix/store/w1nqr4q77fd94g3jy7rswmgx04qi2wni-python3.13-mmengine-0.10.7-dist \
+  /nix/store/kq5ksahb0lcsawswlf4wb1iv5m31xgfh-python3.14-langchain-deepseek-1.1.0-dist \
+  /nix/store/f6bjgnz0akg27i11sn0i8y3gv1kxr1mc-python3.13-langgraph-runtime-inmem-0.34.1-dist \
+  /nix/store/0hqrsc326pxk1ady06pmwl6hp3m0201p-python3.13-langchain-google-genai-4.3.4 \
+  /nix/store/ljv8ymvcnm4w2zp6f4xsv75hg7xdvqci-python3.13-mmengine-0.10.7 \
+  /nix/store/ghdbdmpglx4ph0iddyg3nsxjbbmfmmh6-python3.14-langgraph-store-mongodb-0.4.0-dist \
+  /nix/store/m64pp1blnz40fqy7lc3c0qgx5gv0brs1-python3.13-langchain-deepseek-1.1.0 \
+  /nix/store/fz0xsr000l1x3f21lm7jams4dai6gfaa-python3.13-langchain-fireworks-1.6.1-dist \
+  /nix/store/v463pa12aszihmbi0h8lqh4xynij0npj-python3.13-mlflow-skinny-3.17.1-dist \
+  /nix/store/4arlywabi5fmshkcyvs7hhdd8275xdi5-python3.14-langgraph-checkpoint-postgres-3.1.2-dist \
+  /nix/store/q9c3gz9f166s152mdw4wnbicl3s0lvfm-python3.13-langchain-chroma-1.1.0 \
+  /nix/store/8nal96ccdq0z3gm4y4y1nm63spgszwpj-python3.14-langchain-tests-1.1.9 \
+  /nix/store/h1qqjv7ac2kk7lza9sdn1hnjsvm3dxgz-python3.14-langgraph-runtime-inmem-0.34.1 \
+  /nix/store/8q8hxn0nkqhba6h849r68ss0d8h27mns-python3.14-langgraph-cli-0.4.35 \
+  /nix/store/bkl2jkz9xq4qzxxdgc2df3kr0nzbk8vx-python3.14-langchain-tests-1.1.9-dist \
+  /nix/store/0nqinwamfx6w9r8cfvhsk4n9r8wi03aj-python3.14-langchain-community-0.4.2 \
+  /nix/store/s1g3h4ln63rca0kq8bbcwgm51mj5spsb-python3.14-langgraph-checkpoint-4.2.0 \
+  /nix/store/m79wyzflfbifjxcli9m2ib89aw02rw7d-python3.13-langchain-anthropic-1.7.2-dist \
+  /nix/store/zj70165cz3my3ad7drxasswlidcb53js-python3.13-langgraph-cli-0.4.35 \
+  /nix/store/l2crjksdh2i95xn5f3mswg7aakhawnx1-python3.14-langgraph-cli-0.4.35 \
+  /nix/store/ygdx5gynqjjf6qip2zbq06lbmvc06ggw-python3.14-langchain-deepseek-1.1.0 \
+  /nix/store/0vsibq6z2b994l51hbhl6vblkjlyl49s-python3.13-langchain-azure-dynamic-sessions-0.2.0-dist \
+  /nix/store/6n2q8jcyz8ifmn12qzrlkgc4a0h2s22i-python3.14-langgraph-cli-0.4.35-dist \
+  /nix/store/01bnwm59nh1qspdasy745hx6vhr65pl4-python3.13-langchain-ollama-1.1.0-dist \
+  /nix/store/wkdgy1l6rxx7i5n5sqqq0hryfh75vs2x-python3.14-langchain-google-genai-4.3.4-dist \
+  /nix/store/dvxh53xa6d3ly74f32cxih0ms190danj-python3.13-mlflow-3.17.1-dist \
+  /nix/store/jg5wlshpdn3yx94z2ix32q3lxfxwxvcm-python3.13-langchain-mongodb-0.12.1-dist \
+  /nix/store/bilsdzx2micbxqz73r4dgcgv73l7nbxv-python3.14-langchain-core-1.6.10-dist \
+  /nix/store/flj65m7lmmxp68psj1749sljcfd7y4ys-python3.14-shiny-1.7.0 \
+  /nix/store/a62qxs8jqh7239s0jds2jm9dkg5by1m0-python3.13-mlflow-tracing-3.17.1-dist \
+  /nix/store/1arazrqk8cbq437dh5r8jjbd9jaicfdv-python3.14-langgraph-checkpoint-mongodb-0.5.0 \
+  /nix/store/0isplchb6ag72z2a2y7s88fayb8hwj06-python3.14-databricks-sdk-0.140.0 \
+  /nix/store/lvwmw7hp9v91k5mwfrf3wili5haw5as5-python3.14-mlflow-3.17.1-dist \
+  /nix/store/nkjfj8v0zh8pha3wf22gryj2s1p8w3y6-python3.14-great-tables-0.21.0 \
+  /nix/store/zffj69z9pxli8cxa1npbf64wm2z7avbl-python3.14-langchain-sail-0.2.1 \
+  /nix/store/ynlp8s4fcyrai422xza1qxlwx554qfq6-python3.14-langchain-anthropic-1.7.2-dist \
+  /nix/store/7dradkvrrcizlclcc147fs0m69q9s479-python3.14-langgraph-sdk-0.4.4-dist \
+  /nix/store/k48yfzhim15ydaq7rm0y5cmmjh9hwdxl-python3.14-mlflow-3.17.1 \
+  /nix/store/60na4g6cyjpawpr7v9khqmspz7pjdj5w-python3.13-langchain-deepseek-1.1.0-dist \
+  /nix/store/6yjyd9yh3nlk49xc3a5advd8s9wz7wx7-python3.13-langchain-sail-0.2.1 \
+  /nix/store/irwkx6zlclzz7wz83kfyhdns4vf0y994-python3.14-nemo-relay-0.7.3 \
+  /nix/store/0fiypjyh88imgfla3c3654h50i9sfv5n-python3.13-langgraph-checkpoint-mongodb-0.5.0 \
+  /nix/store/27zrwar5jbgxqmf1g9wp9fdq00zm1j3i-python3.13-langchain-xai-1.3.0-dist \
+  /nix/store/ziyxafszixg62mdmm79plkkf3j17grk0-python3.13-langgraph-cli-0.4.35-dist \
+  /nix/store/0nw1nbc5gysgq9jxbcqnrhki4rvqv1jv-python3.14-langchain-huggingface-1.2.3-dist \
+  /nix/store/7sdiydiglbz7gjrdzrrc104vxpn4g212-python3.14-langgraph-sdk-0.4.4 \
+  /nix/store/2nc31djjzvxv9sy1pmh3mfcr35slsgn0-python3.13-langchain-google-genai-4.3.4-dist \
+  /nix/store/bk3gwizaghc5i8sz2gm94vpx49jh6agh-python3.13-mmcv-2.2.0 \
+  /nix/store/fvlqrgzif560y6naarzxgybap1vxksl4-python3.13-langchain-perplexity-1.4.1-dist \
+  /nix/store/cw4hq9jlg7ljhzssw53h5q3vfw0vxbp8-python3.13-langgraph-sdk-0.4.4 \
+  /nix/store/sn8w2dr9fid0yw0v51pjqyyk8q6r5gji-python3.13-databricks-sdk-0.140.0 \
+  /nix/store/kj3f1y3i3qxhw49ivjw2dmhn2vb6swry-python3.13-langgraph-runtime-inmem-0.34.1 \
+  /nix/store/1y9gc8c2h226zl7x8ac3l3pa9kq81wbx-python3.13-langgraph-sdk-0.4.4-dist \
+  /nix/store/ksijhd785jl687s8pzn7pcp49wahm8kd-python3.14-langchain-azure-dynamic-sessions-0.2.0-dist \
+  /nix/store/0gzdldgjnp4w9p3q4k5w4wkabqbb4cfa-python3.14-langchain-fireworks-1.6.1-dist \
+  /nix/store/pcqvsbwl11njp37w1mybb780j8yqy8hf-python3.14-langchain-xai-1.3.0 \
+  /nix/store/m84zx8gb039da14ldg8sbvsgfq2z9xal-python3.13-mlflow-3.17.1 \
+  /nix/store/x6spi9jk03basaawnphg5c2bjvqy34pl-python3.14-mmcv-2.2.0-dist \
+  /nix/store/d72iq3pr04iz477hhbn8diwa54chxky7-python3.13-langchain-xai-1.3.0 \
+  /nix/store/fv5q5lnp5sbw9zxv4kxhhaqfa72xsivv-python3.14-langchain-classic-1.0.8-dist \
+  /nix/store/ga1va1ibz339sxw9i5gyiniz51z7j2kf-python3.13-langgraph-1.2.11 \
+  /nix/store/jc2dqiyvq4bq385y4cz1r74k0r4pylx3-python3.14-langchain-ollama-1.1.0-dist \
+  /nix/store/zi9n69n3cxiawk56qiqw4jm9zkk9hy2a-python3.13-langchain-community-0.4.2-dist \
+  /nix/store/v2av137wy8lnmff0d1g5l0p6cdc08dwh-python3.13-langchain-1.4.0 \
+  /nix/store/05fhf1ykdid100mk546r3zv5x1mcr8g5-python3.13-langgraph-checkpoint-sqlite-3.1.1-dist \
+  /nix/store/m1wdg21lf35pqrk7sgqhyj0khr92hdlr-python3.13-langchain-mistralai-1.1.6 \
+  /nix/store/9pf6c15fj8rkq2419wvzpy3k47nhdr75-python3.14-langchain-chroma-1.1.0 \
+  /nix/store/3hvnd4n2jpvc78lf20jlzpfv99cf9gsz-python3.14-langchain-fireworks-1.6.1 \
+  /nix/store/lpyl0phs83ycin8yrs31ahqcdplanhx1-python3.14-langgraph-cli-0.4.35-dist \
+  /nix/store/kv8agcln3pjz41anmk690ayl7jkddisn-python3.13-nemo-relay-0.7.3-dist \
+  /nix/store/729455s1wllriyp61053k4fapxsmilzi-python3.14-langchain-xai-1.3.0-dist \
+  /nix/store/mc8dmm5w6vajl9yq3ry5dqxk1grgxyis-python3.14-great-tables-0.21.0-dist \
+  /nix/store/0syfgfl3gs4v8yxd0zjdh55ba6zjkzap-python3.13-great-tables-0.21.0 \
+  /nix/store/s4bzhnfbqi29azmzanql3pfrygpp5zmd-python3.13-langchain-community-0.4.2 \
+  /nix/store/8j4vs5il4pkd4qg7rky123ld02ih4mx3-python3.13-langchain-aws-1.7.8-dist \
+  /nix/store/w95jfq4v6m2hyvr9r229a4bxwbk9hx97-python3.13-langgraph-store-mongodb-0.4.0 \
+  /nix/store/c4cm8qjx5cd8xjp7qf4c5g42d09yghjz-python3.13-langchain-openai-1.6.2 \
+  /nix/store/f58h46ywy8v06x6m9s0v60jfi23frxqa-python3.13-langchain-classic-1.0.8 \
+  /nix/store/jcvbgw578ha1z5b6jgaa02vivlibz7vp-python3.14-langchain-chroma-1.1.0-dist \
+  /nix/store/pm5il39y326jhimava9hsizyl0qwxd9p-python3.13-langchain-openai-1.6.2-dist \
+  /nix/store/qmkr6mg2lh0qvjy292kr4sq9b9ap3qf7-python3.13-langchain-classic-1.0.8-dist \
+  /nix/store/hc8xi4kx5gndrmgpfyyfpqxd9251bzca-python3.13-langchain-core-1.6.10-dist \
+  /nix/store/0k4y8qrv1hzhnmpcw3hf4mgkjm6i4mdf-python3.14-langchain-text-splitters-1.1.3 \
+  /nix/store/6q1hwhn2j56myb1q0shiv74b87nxxbvk-python3.13-langchain-ollama-1.1.0 \
+  /nix/store/944ylwxarp9qrpwn4xkmx8ah5kbi71i7-python3.14-langgraph-prebuilt-1.1.0 \
+  /nix/store/k1fgcxgij2pw16ykmg6mi71haa762mni-python3.14-mlflow-3.17.1-dist \
+  /nix/store/5ijkp4hvyldrbx9jl4hhn94p9aha9dyr-python3.13-langchain-huggingface-1.2.3-dist \
+  /nix/store/6d3mlwv5m73grw1hc5h2lpy2z8km6ma2-python3.14-langchain-groq-1.1.3 \
+  /nix/store/qk8dkb1n7f7g4fd5846n83zjczazz656-python3.14-langchain-azure-dynamic-sessions-0.2.0 \
+  /nix/store/w367ir8ic0jzlqw1nxi1ahp0cbq8rzli-python3.13-langgraph-checkpoint-sqlite-3.1.1 \
+  /nix/store/gyhc41hz9fh48gq3sga0743k84947gig-python3.14-databricks-sdk-0.140.0-dist \
+  /nix/store/7p5bmlq0zzl19l7c8qgndz93zrxv1sq5-python3.13-langgraph-checkpoint-postgres-3.1.2-dist \
+  /nix/store/h5xjfwl6gy0855nsl5n9rq63r8zinn8b-python3.13-sagemaker-mlflow-0.5.0-dist \
+  /nix/store/l8995n0b13zv9srmlw7j0ymmn9pd1kwf-python3.14-langchain-aws-1.7.8-dist \
+  /nix/store/bjwsg1n3ihswf3x523sgv05mjvx4wa2x-python3.13-langgraph-prebuilt-1.1.0-dist \
+  /nix/store/ijb1slf66vz46hdj69ffdl8m7i5c8x2x-python3.13-sagemaker-mlflow-0.5.0 \
+  /nix/store/3zdx5j4pm6p8yvn3h42iwyd10plr0qca-python3.14-langchain-sail-0.2.1-dist \
+  /nix/store/s282dsyj90kqy8ky0b5i3gk50lml83vq-python3.14-langchain-aws-1.7.8 \
+  /nix/store/95xxvl8nr5b4iwx0811gci9bayiafxa4-python3.13-langchain-aws-1.7.8 \
+  /nix/store/9py3ig2w0hhkwh1gxw2mpcvw74nxdadn-python3.14-langchain-mistralai-1.1.6-dist \
+  /nix/store/f7hmxydqgcnx1kyqxcifxrngpqf85jl5-python3.14-mmengine-0.10.7 \
+  /nix/store/j3acz2gvvkxrxh50v4x8v3fkzxadq1xb-python3.13-langgraph-prebuilt-1.1.0 \
+  /nix/store/gprrkxiw0hz2flz2w42pz807i7dm8zhf-python3.14-langchain-anthropic-1.7.2 \
+  /nix/store/f3fika9vjxz05azb20kyabbikxq8660n-python3.13-langchain-mongodb-0.12.1 \
+  /nix/store/bhljwy141fxjqajp2c03ybg3gfpypang-python3.13-mlflow-skinny-3.17.1 \
+  /nix/store/13821cb35fjv4knhas37krkacfz3rfwc-python3.13-langchain-groq-1.1.3 \
+  /nix/store/wphvi7asa3ipv8mp61nghw3jwwaj2isc-python3.14-mlflow-3.17.1 \
+  /nix/store/llxr84vp7x8ny8g00f4rys06c3mnf3vz-python3.14-shiny-1.7.0-dist \
+  /nix/store/705wjfwmzglwqrs4hi381399gmx2gwgk-python3.14-langchain-groq-1.1.3-dist \
+  /nix/store/88ix1xdl77jp4zmkc3n9l2gal72dx8ch-python3.14-nemo-relay-0.7.3-dist \
+  /nix/store/vvaccj6bfnnr30pqk86rwvif52fqkljd-python3.13-langgraph-checkpoint-4.2.0-dist \
+  /nix/store/7bwzxidqsn58hj5kys8ss5il3k77z9az-python3.13-langchain-huggingface-1.2.3 \
+  /nix/store/x996wb35dlx122i94xf6wg6ydzq8fyhy-python3.13-sphinx-llm-0.4.1 \
+  /nix/store/c1nrr39kmdnwhhzzqvrzj183gacq4bbb-python3.14-mlflow-skinny-3.17.1 \
+  /nix/store/pmpdzdx56q2dwx08wkb8vikgdzfglkkd-python3.14-langchain-mongodb-0.12.1-dist \
+  /nix/store/0qdw1kffxc8zd5dli8c70xv58kr9l02r-python3.13-shiny-1.7.0 \
+  /nix/store/q2508q7jawasdaj8dw22j5jb4r3w4nfq-python3.14-langchain-mongodb-0.12.1 \
+  /nix/store/0wcb55gvarxc1srikzz0bgxvarpim2d0-python3.14-langgraph-checkpoint-sqlite-3.1.1 \
+  /nix/store/dski7s5qwgzn5xmgzhh844zml3b54n8w-python3.14-langchain-perplexity-1.4.1 \
+  /nix/store/r0wk9ac1a9l05przff4z4z21a7f87a7h-python3.14-langchain-ollama-1.1.0 \
+  /nix/store/cfq5ps5hfrvc3yngyxjfphy9c4y1d3ad-python3.14-langchain-core-1.6.10 \
+  /nix/store/3bywllwwlv3g3n3qwgr6nvgir8yki4ap-python3.14-langgraph-checkpoint-mongodb-0.5.0-dist \
+  /nix/store/3gl5v25l1sra5cxcajmfsabn45z1jjf8-python3.13-langchain-mistralai-1.1.6-dist \
+  /nix/store/gc0by849kj9idkf5l1whjvbm4h8hqflr-python3.14-langgraph-checkpoint-sqlite-3.1.1-dist \
+  /nix/store/l5kd3f9am8dqi31b2vs78vmk9pvnmxap-python3.14-langgraph-store-mongodb-0.4.0 \
+  /nix/store/qs2w5n1hij8xqal2jdrsfl6aqq16jfrx-python3.14-sphinx-llm-0.4.1-dist \
+  /nix/store/i6hmanjvqqyf3z7lqy10bwzzn444n2y2-python3.13-langchain-chroma-1.1.0-dist \
+  /nix/store/7h93m27236hqd6r2q0y2whbg1lfz9f1a-python3.14-langchain-mistralai-1.1.6 \
+  /nix/store/pbh48fk45chglccawjwxadna083c7md5-python3.14-langchain-openai-1.6.2-dist \
+  /nix/store/g63g9vpirjmrc19sd5f2gp79ajsbjd6n-python3.13-langchain-fireworks-1.6.1 \
+  /nix/store/rrfyggyifzp69a50z5ja7246lm6aph2k-python3.14-langchain-openai-1.6.2 \
+  /nix/store/vy9cmva3ks4vni5q6l694v7zpkb2hbvs-python3.13-langchain-core-1.6.10 \
+  /nix/store/07v2814c0gyvam8axgrrc63bpclw60f1-python3.13-langgraph-checkpoint-mongodb-0.5.0-dist \
+  /nix/store/w742w6p6cki8qy49g3sn6lwlrr7jgxyn-python3.13-langchain-tests-1.1.9 \
+  /nix/store/s6yxcmm87cdlfknsfwi9g5fk4jlxg9dz-python3.13-langchain-1.4.0-dist \
+  /nix/store/wk0amrqsqm8sqlkg5x8jkwxvmc4fw3hp-python3.13-langchain-tests-1.1.9-dist \
+  /nix/store/vqjzp56wwjnz7ivzxp5a3bgjdhwz8djy-python3.13-nemo-relay-0.7.3 \
+  /nix/store/w2c5bcddzf8yihii1wfa0lxas1h74vb6-python3.13-langchain-text-splitters-1.1.3 \
+  /nix/store/skr0wmwqqnr5dwgnmaypiw5vix8h9bhw-python3.13-langgraph-checkpoint-4.2.0 \
+  /nix/store/7dpsnj1swzjvjn5q1bwc3nwn2n21vdc2-python3.14-sagemaker-mlflow-0.5.0-dist \
+  /nix/store/byi58pxx5ffcnww0zhnv2i9fvcb6spwg-python3.14-langgraph-1.2.11-dist \
+  /nix/store/na6ylaysfvix6cl1djq7lywjhkawf39c-python3.14-mlflow-tracing-3.17.1-dist \
+  /nix/store/42m0l2liaq5s9njd8j92av2zgba8w6x4-python3.13-langchain-text-splitters-1.1.3-dist \
+  /nix/store/4c9mmrz25kkyrgwx0s7ngwyd7wqhm4s3-python3.14-langchain-perplexity-1.4.1-dist \
+  /nix/store/gshp4rfhbyjrif80r78jafkvh1qq9hbh-python3.14-langchain-google-genai-4.3.4 \
+  /nix/store/jzpn31qq8nm31zx9wmq6d6d762wgl5g1-python3.14-mmcv-2.2.0 \
+  /nix/store/2f4hyy1sv63hvl1bkxvdag9kjm23kacx-python3.14-langgraph-prebuilt-1.1.0-dist \
+  /nix/store/f1r4zypbdbncg63zwlidxqzh69n409x1-python3.13-langgraph-1.2.11-dist \
+  /nix/store/l05n1r2rjpl8nwgf3xrm9v0qs45g9kzv-python3.14-sagemaker-mlflow-0.5.0 \
+  /nix/store/xf61v9c0d9v67n711yna9cqck4dc9ccq-python3.14-langchain-classic-1.0.8 \
+  /nix/store/pffvwkdaf38ssps5j208865rk0ff44rn-python3.14-langgraph-checkpoint-postgres-3.1.2 \
+  /nix/store/yn764f6225d8jbqqp42xr1kz1y3rzzdm-python3.13-great-tables-0.21.0-dist \
+  /nix/store/h341f0vx3y4pw1p6xywcc863gfl16z7k-python3.14-langchain-1.4.0-dist \
+  /nix/store/fqjmwvm4j8prr4jmm234qx2p0nnbkm3l-python3.14-langchain-huggingface-1.2.3
+```
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- open-webui
+
+  :white_check_mark: 90 packages built:
+
+- langgraph-cli
+- mlflow-server
+- python313Packages.databricks-sdk
+- python313Packages.great-tables
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-chroma
+- python313Packages.langchain-classic
+- python313Packages.langchain-community
+- python313Packages.langchain-core
+- python313Packages.langchain-deepseek
+- python313Packages.daft
+- python313Packages.langchain-google-genai
+- python313Packages.langchain-groq
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-ollama
+- python313Packages.langchain-openai
+- python313Packages.langchain-perplexity
+- python313Packages.langchain-sail
+- python313Packages.langchain-tests
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-cli
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-sdk
+- python313Packages.langchain-fireworks
+- python313Packages.langgraph-store-mongodb
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-tracing
+- python313Packages.mlflow
+- python313Packages.mmengine
+- python313Packages.nemo-relay
+- python313Packages.sagemaker-mlflow
+- python313Packages.shiny
+- python313Packages.sphinx-llm
+- python313Packages.mmcv
+- python314Packages.databricks-sdk
+- python314Packages.great-tables
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-chroma
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-core
+- python314Packages.langchain-deepseek
+- python314Packages.daft
+- python314Packages.langchain-google-genai
+- python314Packages.langchain-groq
+- python314Packages.langchain-huggingface
+- python314Packages.langchain-mistralai
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-ollama
+- python314Packages.langchain-openai
+- python314Packages.langchain-fireworks
+- python314Packages.langchain-sail
+- python314Packages.langchain-tests
+- python314Packages.langchain-text-splitters
+- python314Packages.langchain-xai
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langgraph-checkpoint-sqlite
+- python314Packages.langchain-perplexity
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-sdk
+- python314Packages.langgraph-store-mongodb
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.langgraph-cli
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.nemo-relay
+- python314Packages.shiny
+- python314Packages.sphinx-llm
+- python314Packages.sagemaker-mlflow
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- open-webui
+
+  :white_check_mark: 90 packages built:
+
+- langgraph-cli
+- mlflow-server
+- python313Packages.databricks-sdk
+- python313Packages.great-tables
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-chroma
+- python313Packages.langchain-classic
+- python313Packages.langchain-community
+- python313Packages.langchain-core
+- python313Packages.langchain-deepseek
+- python313Packages.daft
+- python313Packages.langchain-google-genai
+- python313Packages.langchain-groq
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-ollama
+- python313Packages.langchain-openai
+- python313Packages.langchain-perplexity
+- python313Packages.langchain-tests
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-cli
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-store-mongodb
+- python313Packages.mlflow
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-tracing
+- python313Packages.langchain-fireworks
+- python313Packages.mmcv
+- python313Packages.nemo-relay
+- python313Packages.sagemaker-mlflow
+- python313Packages.mmengine
+- python313Packages.langchain-sail
+- python313Packages.shiny
+- python313Packages.sphinx-llm
+- python314Packages.databricks-sdk
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-chroma
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-core
+- python314Packages.langchain-deepseek
+- python314Packages.great-tables
+- python314Packages.langchain-google-genai
+- python314Packages.langchain-groq
+- python314Packages.daft
+- python314Packages.langchain-mistralai
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-ollama
+- python314Packages.langchain-openai
+- python314Packages.langchain-perplexity
+- python314Packages.langchain-sail
+- python314Packages.langchain-tests
+- python314Packages.langchain-text-splitters
+- python314Packages.langchain-xai
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langgraph-checkpoint-sqlite
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-sdk
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langchain-huggingface
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.mlflow
+- python314Packages.langchain-fireworks
+- python314Packages.nemo-relay
+- python314Packages.sagemaker-mlflow
+- python314Packages.shiny
+- python314Packages.sphinx-llm
+- python314Packages.mmengine
+- python314Packages.mmcv
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 3 packages failed to build:
+
+- open-webui
+- python313Packages.daft
+- python314Packages.daft
+
+  :white_check_mark: 88 packages built:
+
+- langgraph-cli
+- mlflow-server
+- python313Packages.databricks-sdk
+- python313Packages.great-tables
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-chroma
+- python313Packages.langchain-classic
+- python313Packages.langchain-community
+- python313Packages.langchain-core
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-google-genai
+- python313Packages.langchain-groq
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-ollama
+- python313Packages.langchain-openai
+- python313Packages.langchain-perplexity
+- python313Packages.langchain-sail
+- python313Packages.langchain-tests
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-cli
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-store-mongodb
+- python313Packages.mlflow
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-tracing
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.nemo-relay
+- python313Packages.sagemaker-mlflow
+- python313Packages.shiny
+- python313Packages.sphinx-llm
+- python314Packages.databricks-sdk
+- python314Packages.great-tables
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-chroma
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-core
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-fireworks
+- python314Packages.langchain-google-genai
+- python314Packages.langchain-groq
+- python314Packages.langchain-huggingface
+- python314Packages.langchain-mistralai
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-ollama
+- python314Packages.langchain-openai
+- python314Packages.langchain-perplexity
+- python314Packages.langchain-sail
+- python314Packages.langchain-tests
+- python314Packages.langchain-text-splitters
+- python314Packages.langchain-xai
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langgraph-checkpoint-sqlite
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-sdk
+- python314Packages.langgraph-store-mongodb
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.nemo-relay
+- python314Packages.sagemaker-mlflow
+- python314Packages.shiny
+- python314Packages.sphinx-llm
