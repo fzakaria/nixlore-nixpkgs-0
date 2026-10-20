@@ -1,51 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pocket-tts: 3.3.0 -> 4.0.0
-Date: Tue, 20 Oct 2026 13:27:48 +0000
-Message-ID: <576400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pocket-tts: 3.3.0 -> 4.0.0
+Date: Tue, 20 Oct 2026 13:27:49 +0000
+Message-ID: <576400.patch.74809e1b469d@nixpkgs.nixlore.dev>
+In-Reply-To: <576400@nixpkgs.nixlore.dev>
+References: <576400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576400/commits/74809e1b469d4fc4d40bc2140a4b07326107fcd9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 Diff: https://github.com/kyutai-labs/pocket-tts/compare/v3.3.0...v4.0.0
+
 Changelog: https://github.com/kyutai-labs/pocket-tts/releases/tag/v4.0.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576400
-base-commit: 2e01c09af23334c8deec5708bcc1b439ca483759
+ pkgs/development/python-modules/pocket-tts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pocket-tts/default.nix b/pkgs/development/python-modules/pocket-tts/default.nix
+index 4ed6ba1b572f..3286b3762c2e 100644
+--- a/pkgs/development/python-modules/pocket-tts/default.nix
++++ b/pkgs/development/python-modules/pocket-tts/default.nix
+@@ -30,7 +30,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pocket-tts";
+-  version = "3.3.0";
++  version = "4.0.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "kyutai-labs";
+     repo = "pocket-tts";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5ymwdjYUcRbC8Qfscvg/8ebg3zyRrEbgiCLO0KyYBl4=";
++    hash = "sha256-Qob5nhbwvepGijEJeS5k2z8t4sMFNz4qufyMhNkii1Q=";
+   };
+ 
+   build-system = [
