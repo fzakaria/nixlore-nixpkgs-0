@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/22] python3Packages.mypy-boto3-emr-containers: 1.43.57 -> 1.43.115
-Date: Tue, 20 Oct 2026 17:27:32 +0000
-Message-ID: <576482.patch.a47413f318c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/22] python3Packages.mypy-boto3-grafana: 1.43.11 -> 1.43.115
+Date: Tue, 20 Oct 2026 17:27:33 +0000
+Message-ID: <576482.patch.65961d8d93ec@nixpkgs.nixlore.dev>
 In-Reply-To: <576482@nixpkgs.nixlore.dev>
 References: <576482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576482/commits/a47413f318c9b7746a24b0bdf613092e6afa3d37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576482/commits/65961d8d93ec57c9a810a445b9a0ecfd7de0ef2a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 85d0ed7e05ca..8db8d8c4b9b4 100644
+index 8db8d8c4b9b4..e5de202ce73d 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -499,8 +499,8 @@ in
-       "sha256-D66oOKwsYwhgg9w7o4i9H1SIodq10uf+qif9kjKBfi8=";
+@@ -574,8 +574,8 @@ in
+     buildMypyBoto3Package "glue" "1.43.113"
+       "sha256-9TW+VKbyHkJLTIuNuAHPjHFR4pxhQLf+nwA776DsziI=";
+   mypy-boto3-grafana =
+-    buildMypyBoto3Package "grafana" "1.43.11"
+-      "sha256-XJOSLyL1+uEweZ9zER7IhH3DFLaLtpJKvuRIn8Ri+P4=";
++    buildMypyBoto3Package "grafana" "1.43.115"
++      "sha256-n7khY8t0w6f8zs1e2TYOGzi+Xn+l6mqA0LusWljvTDU=";
  
-   mypy-boto3-emr-containers =
--    buildMypyBoto3Package "emr-containers" "1.43.57"
--      "sha256-oLO6EZ4hWQSuYlQ0dML8FsTMKtxTCtGehXI1NkmLO34=";
-+    buildMypyBoto3Package "emr-containers" "1.43.115"
-+      "sha256-A1XGf9B1rVSwxc8L82jWHhgz69LSix24quB7CgFWvXQ=";
- 
-   mypy-boto3-emr-serverless =
-     buildMypyBoto3Package "emr-serverless" "1.43.110"
+   mypy-boto3-greengrass =
+     buildMypyBoto3Package "greengrass" "1.43.0"
