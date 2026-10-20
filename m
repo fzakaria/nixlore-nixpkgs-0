@@ -1,17 +1,15 @@
-From: "digitalrane" <digitalrane@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.05] xen: patch with XSAs 515-520
-Date: Tue, 20 Oct 2026 06:12:11 +0000
-Message-ID: <575769.r5581377306@nixpkgs.nixlore.dev>
-In-Reply-To: <575769@nixpkgs.nixlore.dev>
-References: <575769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Draft: nginx: build dynamic modules outside of pkgs.nginx
+Date: Tue, 20 Oct 2026 06:44:02 +0000
+Message-ID: <576042.c6285084065@nixpkgs.nixlore.dev>
+In-Reply-To: <576042@nixpkgs.nixlore.dev>
+References: <576042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575769#pullrequestreview-5581377306
-X-GitHub-Login: digitalrane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576042#issuecomment-6285084065
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: digitalrane <digitalrane@users.noreply.github.com>
+I haven't yet reviewed this in depth, but this is the direction I think makes sense for nginx dynamic modules. With the current way, dynamic modules don't really have a benefit IMHO :)
