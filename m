@@ -1,27 +1,30 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu-primehack: 1.0.8 -> 1.0.9
-Date: Tue, 20 Oct 2026 11:47:02 +0000
-Message-ID: <576258.rc4324571151@nixpkgs.nixlore.dev>
-In-Reply-To: <576258.patch.4c1e2ecab37d@nixpkgs.nixlore.dev>
-References: <576258@nixpkgs.nixlore.dev> <576258.patch.4c1e2ecab37d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitte: 0.10.1 -> 0.11.0
+Date: Tue, 20 Oct 2026 11:47:57 +0000
+Message-ID: <576260.c6290146023@nixpkgs.nixlore.dev>
+In-Reply-To: <576260@nixpkgs.nixlore.dev>
+References: <576260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576258#discussion_r4324571151
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576260#issuecomment-6290146023
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dolphin-emu-primehack/package.nix b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
-> @@ -1,182 +1,78 @@
-> [...]
-> +      hash = "sha256-SLTsDHDhBa1d5XOxQRNKBiBpIIntir9D4rhQtQz4w44=";
-> +      fetchSubmodules = true;
-> +      leaveDotGit = true;
-> +      postFetch = ''
-> +        pushd $out
-> +        git rev-parse HEAD 2>/dev/null >$out/COMMIT
-> +        find $out -name .git -print0 | xargs -0 rm -rf
-> +        popd
+@orzklv wants to merge this PR.
 
-I _think_ popping is unnecessary; don't these steps all start in the root build directory?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: orzklv is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: orzklv is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
