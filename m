@@ -1,15 +1,17 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] fluxer-server: init at 0-unstable-2026-10-25
-Date: Tue, 20 Oct 2026 14:46:33 +0000
-Message-ID: <569846.r5586142879@nixpkgs.nixlore.dev>
-In-Reply-To: <569846@nixpkgs.nixlore.dev>
-References: <569846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode, opencode-desktop: 1.19.0 -> 2.0.32
+Date: Tue, 20 Oct 2026 15:35:52 +0000
+Message-ID: <569770.c6294698293@nixpkgs.nixlore.dev>
+In-Reply-To: <569770@nixpkgs.nixlore.dev>
+References: <569770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569846#pullrequestreview-5586142879
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569770#issuecomment-6294698293
+X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, thanks for taking the time to do this! I have a couple of comments below + please, squash the fixup commits into their relevant parent commits.
+opencode v2 launches a background service when it spins up.
+
+Maybe defining a systemd service here would be nice
