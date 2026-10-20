@@ -1,27 +1,17 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secp256k1-jdk: disable Kotlin compiler daemon
-Date: Tue, 20 Oct 2026 22:58:18 +0000
-Message-ID: <576556.c6303660754@nixpkgs.nixlore.dev>
-In-Reply-To: <576556@nixpkgs.nixlore.dev>
-References: <576556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.jupynvim: 0.4.5 -> 0.4.6
+Date: Tue, 20 Oct 2026 22:58:51 +0000
+Message-ID: <576577.r5592840269@nixpkgs.nixlore.dev>
+In-Reply-To: <576577@nixpkgs.nixlore.dev>
+References: <576577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576556#issuecomment-6303660754
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576577#pullrequestreview-5592840269
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576556`
-Commit: `4eb5256ea22c723ddfef76fabc59930aed4f195a`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- secp256k1-jdk
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
