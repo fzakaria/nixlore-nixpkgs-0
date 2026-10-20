@@ -1,72 +1,63 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/26] rPackages.{arity,churon,cidian,coinclp,datasetjson}: fix build
-Date: Tue, 20 Oct 2026 12:02:55 +0000
-Message-ID: <576371.patch.17b719231378@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/26] rPackages.{GeneralizedUmatrixGPU,ICESat2VegR,neuroim2}: fix build
+Date: Tue, 20 Oct 2026 12:02:56 +0000
+Message-ID: <576371.patch.6f73e10bbb30@nixpkgs.nixlore.dev>
 In-Reply-To: <576371@nixpkgs.nixlore.dev>
 References: <576371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576371/commits/17b7192313789421074d71bc8ebbfcd1add67688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576371/commits/6f73e10bbb307d8e01b8c2ee6e517e5793d17daa
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/development/r-modules/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 6faaf3328a4c..62735436ac30 100644
+index 62735436ac30..27db9bd84141 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -611,6 +611,10 @@ let
-       cargo
-       rustc
-     ];
-+    arity = with pkgs; [
-+      cargo
-+      rustc
+@@ -488,6 +488,10 @@ let
+     DirichletMultinomial = [ pkgs.gsl ]; # for gsl-config
+     GLAD = [ pkgs.gsl ]; # for gsl-config
+     GPBayes = [ pkgs.gsl ]; # for gsl-config
++    ICESat2VegR = with pkgs; [
++      gdal # for gdal-config
++      pkg-config
 +    ];
-     arrow =
-       with pkgs;
-       [
-@@ -659,6 +663,14 @@ let
-       rustc
-     ];
-     chebpol = [ pkgs.pkg-config ];
-+    churon = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-+    cidian = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     ciflyr = with pkgs; [
-       cargo
-       rustc
-@@ -668,6 +680,7 @@ let
-     cld3 = [ pkgs.protobuf ];
-     clustermq = [ pkgs.pkg-config ];
-     coga = [ pkgs.gsl ]; # for gsl-config
-+    coinclp = [ pkgs.pkg-config ];
-     cpp11bigwig = [ pkgs.curl ]; # for curl-config
-     crc32c = [
-       pkgs.which
-@@ -1412,6 +1425,7 @@ let
-     cld3 = [ pkgs.protobuf ];
-     clustermq = [ pkgs.zeromq ];
-     cmtkr = [ pkgs.zlib ];
-+    coinclp = [ pkgs.clp ];
-     cpp11bigwig = [ pkgs.zlib ];
-     cpp11qpdf = with pkgs; [
-       libjpeg
-@@ -1432,6 +1446,7 @@ let
-       ]
-       ++ lib.optional stdenv.hostPlatform.isDarwin pkgs.llvmPackages.openmp
-     );
-+    datasetjson = [ pkgs.zlib ];
-     deepSNV = with pkgs; [
-       xz
+     JMcmprsk = [ pkgs.gsl ]; # for gsl-config
+     KSgeneral = with pkgs; [ pkg-config ];
+     LCMCR = [ pkgs.gsl ]; # for gsl-config
+@@ -1195,6 +1199,10 @@ let
        bzip2
+     ];
+     GRAB = [ pkgs.zlib ];
++    GeneralizedUmatrixGPU = with pkgs; [
++      ocl-icd
++      opencl-headers
++    ];
+     GeneralizedWendland = [ pkgs.gsl ];
+     GeoFIS = with pkgs; [
+       mpfr
+@@ -1206,6 +1214,10 @@ let
+     HiCParser = [ pkgs.zlib ];
+     HiCseg = [ pkgs.gsl ];
+     HiSpaR = [ pkgs.armadillo ];
++    ICESat2VegR = with pkgs; [
++      gdal
++      proj
++    ];
+     KFKSDS = [ pkgs.gsl ];
+     KSgeneral = [ pkgs.fftw ];
+     LOMAR = [ pkgs.gmp ];
+@@ -1647,6 +1659,7 @@ let
+     ncdfFlow = [ pkgs.zlib ];
+     ndjson = [ pkgs.zlib ];
+     neojags = [ pkgs.jags ];
++    neuroim2 = [ pkgs.zlib ];
+     nloptr = [ pkgs.nlopt ];
+     npRmpi = [ pkgs.mpi ];
+     odbc = [ pkgs.unixodbc ];
