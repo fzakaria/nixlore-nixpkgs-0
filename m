@@ -1,45 +1,48 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cataclysm-dda: fix build with GCC 16
-Date: Tue, 20 Oct 2026 20:44:37 +0000
-Message-ID: <576540.patch.3279d5b4bee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cataclysm-dda: 0.I-2026-06-11-1250 -> 0.I-1
+Date: Tue, 20 Oct 2026 20:44:38 +0000
+Message-ID: <576540.patch.038c7babe9f9@nixpkgs.nixlore.dev>
 In-Reply-To: <576540@nixpkgs.nixlore.dev>
 References: <576540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576540/commits/3279d5b4bee64bbeff3503169c0630f130000906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576540/commits/038c7babe9f9d29a0b681ae9de956851e155bdf7
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 16's new -Wsfinae-incomplete fires on forward-declared types used in
-SFINAE traits (e.g. std::reference_wrapper<vehicle>), and upstream's
--Werror turns it into a build failure. Demote it to a warning like
-upstream does since https://github.com/CleverRaven/Cataclysm-DDA/pull/86841,
-which is not in any 0.I release and doesn't apply cleanly as a patch.
+Switch from the dated cdda-0.I-* branch tags to upstream's 0.I-1 release
+tag (same commit as cdda-0.I-2026-09-19-2324). This also makes
+meta.changelog resolve again, as the dated tags are prefixed with cdda-.
 
-Fixes both cataclysm-dda and cataclysm-dda-git.
+Changelog: https://github.com/CleverRaven/Cataclysm-DDA/blob/0.I-1/data/changelog.txt
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/games/cataclysm-dda/common.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/games/cataclysm-dda/stable.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/cataclysm-dda/common.nix b/pkgs/games/cataclysm-dda/common.nix
-index df6a40b8afc0..f22c3645f7af 100644
---- a/pkgs/games/cataclysm-dda/common.nix
-+++ b/pkgs/games/cataclysm-dda/common.nix
-@@ -44,7 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail 'data/font/' 'font/'
-   '';
+diff --git a/pkgs/games/cataclysm-dda/stable.nix b/pkgs/games/cataclysm-dda/stable.nix
+index 4e7aba8b518b..959ad7c37194 100644
+--- a/pkgs/games/cataclysm-dda/stable.nix
++++ b/pkgs/games/cataclysm-dda/stable.nix
+@@ -14,14 +14,14 @@ let
+   };
  
--  env.NIX_CFLAGS_COMPILE = optionalString stdenv.hostPlatform.isDarwin "-Wno-missing-noreturn";
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    optionals stdenv.hostPlatform.isDarwin [ "-Wno-missing-noreturn" ]
-+    # GCC 16's -Wsfinae-incomplete fires on forward-declared types used in SFINAE traits;
-+    # upstream demotes it to a warning in https://github.com/CleverRaven/Cataclysm-DDA/pull/86841
-+    ++ optionals stdenv.cc.isGNU [ "-Wno-error=sfinae-incomplete" ]
-+  );
+   self = common.overrideAttrs (common: rec {
+-    # 0.I is the latest stable release tag (https://github.com/CleverRaven/Cataclysm-DDA/releases/tag/0.I)
+-    version = "0.I-2026-06-11-1250";
++    # 0.I-1 is the latest stable release (https://github.com/CleverRaven/Cataclysm-DDA/releases/tag/0.I-1)
++    version = "0.I-1";
  
-   makeFlags = [
-     "PREFIX=$(out)"
+     src = fetchFromGitHub {
+       owner = "CleverRaven";
+       repo = "Cataclysm-DDA";
+-      tag = "cdda-${version}";
+-      hash = "sha256-DpB9OlSpg0t4L1JdMMPeQC+cLd0zs/ZkCdXSFGWgRhA=";
++      tag = version;
++      hash = "sha256-FO9Gn6fbmz1jGAKIbpATnnu6C1zRFJbTlkJ5IytVpIA=";
+     };
+ 
+     patches = [
