@@ -1,23 +1,17 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sure: init nixos module
-Date: Tue, 20 Oct 2026 12:40:07 +0000
-Message-ID: <532586.c6291053455@nixpkgs.nixlore.dev>
-In-Reply-To: <532586@nixpkgs.nixlore.dev>
-References: <532586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncro: init at 2.4.0; init module
+Date: Tue, 20 Oct 2026 13:24:55 +0000
+Message-ID: <533027.c6291911924@nixpkgs.nixlore.dev>
+In-Reply-To: <533027@nixpkgs.nixlore.dev>
+References: <533027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532586#issuecomment-6291053455
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533027#issuecomment-6291911924
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I opted to update the package in a separate PR at #576301 since it already _is_ in nixpkgs. But I suppose we can merge those together if that's preferred.
-> 
-> This PR here is simply for the nixos module itself. @pjrm will hopefully accommodate for the commit changes requested.
-> 
-> Regarding "most recent available tag": I was under the impression that nixpkgs didn't want pre-releases. Hence why I took the [latest](https://github.com/we-promise/sure/releases/latest) (in this case `v0.7.5-hotfix.2`) release instead.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Sorry that I was not aware about the separate PR. Thanks for the contribution.
-
-I will let Nixpkgs committers decide about it.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3421
