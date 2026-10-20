@@ -1,12 +1,12 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] nixos/tests: implement X11 for nspawn; nixos/tests/firefox*: migrate to nspawn
-Date: Mon, 19 Oct 2026 01:43:46 +0000
-Message-ID: <543078.rc4309688841@nixpkgs.nixlore.dev>
-In-Reply-To: <543078.rc4243393236@nixpkgs.nixlore.dev>
-References: <543078@nixpkgs.nixlore.dev> <543078.rc4243393236@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 00:13:47 +0000
+Message-ID: <543078.rc4320175594@nixpkgs.nixlore.dev>
+In-Reply-To: <543078.rc4243365974@nixpkgs.nixlore.dev>
+References: <543078@nixpkgs.nixlore.dev> <543078.rc4243365974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#discussion_r4309688841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#discussion_r4320175594
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/nixos-test-driver/nspawn-interactive.nix b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
 > @@ -0,0 +1,104 @@
 > [...]
-> +        focus_terminal_in_viewer(window)
-> +        xdotool("type", "--delay", "50", command)
-> +        xdotool("key", "Return")
+> +        machine.wait_for_window("input-test", timeout=dt.timedelta(seconds=30))
 > +
-> +    with subprocess.Popen([
-> +        "${lib.getExe' hostPkgs.xorg-server "Xvfb"}", ":99", "-screen", "0", "1280x1024x24", "-ac",
-> +    ]) as display:
-> +        os.environ["DISPLAY"] = ":99"
+> +    def focus_terminal_in_viewer(window: str) -> None:
+> +        xdotool("windowraise", window)
+> +        xdotool("windowfocus", "--sync", window)
+> +        xdotool("mousemove", "--window", window, "150", "200")
+> +        xdotool("click", "1")
+> +        time.sleep(1)
 
-We can reuse the existing display if interactive. I'll do it.
+We need some time for the click in the VNC viewer to reach the terminal window.
+
+But yes, sleep is not ideal. I am replacing it with a wait over the expected result from `xdotool getwindowfocus getwindowname`.
