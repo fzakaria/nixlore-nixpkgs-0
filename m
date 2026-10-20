@@ -1,49 +1,38 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "lennart" <lennart@cope.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] et: 0.1.2 -> 0.1.4
-Date: Tue, 20 Oct 2026 15:13:53 +0000
-Message-ID: <576441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] et: 0.1.2 -> 0.1.4
+Date: Tue, 20 Oct 2026 15:13:54 +0000
+Message-ID: <576441.patch.fefee5ddf9fe@nixpkgs.nixlore.dev>
+In-Reply-To: <576441@nixpkgs.nixlore.dev>
+References: <576441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576441/commits/fefee5ddf9fe8cc05a006870469905523aab7625
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates [et](https://github.com/oxzi/et) and adds myself as maintainer, since @oxzi moved on in 6d7364a370e48723d95a3c560d887629a275736b.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576441
-base-commit: be695082954c7978f22693dd840466c1f9061a92
+ pkgs/by-name/et/et/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/et/et/package.nix b/pkgs/by-name/et/et/package.nix
+index e4478f3e3d68..0680d3bb213e 100644
+--- a/pkgs/by-name/et/et/package.nix
++++ b/pkgs/by-name/et/et/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "et";
+-  version = "0.1.2";
++  version = "0.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "oxzi";
+     repo = "et";
+     rev = finalAttrs.version;
+-    sha256 = "0i0lgmnly8n7y4y6pb10pxgxyz8s5zk26k8z1g1578v1wan01lnq";
++    sha256 = "sha256-mJDRhi7osW4hsNVx3soLYqN9crwU7+kQUolCjqehQT4=";
+   };
+ 
+   buildInputs = [
