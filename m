@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclip: 4.0.1 -> 4.0.4
-Date: Tue, 20 Oct 2026 13:48:25 +0000
-Message-ID: <576179.merged.1792504105@nixpkgs.nixlore.dev>
-In-Reply-To: <576179@nixpkgs.nixlore.dev>
-References: <576179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opn2bankeditor: 1.3-unstable-2026-09-28 -> 1.3-unstable-2026-10-11
+Date: Tue, 20 Oct 2026 13:48:32 +0000
+Message-ID: <576328.r5585956081@nixpkgs.nixlore.dev>
+In-Reply-To: <576328@nixpkgs.nixlore.dev>
+References: <576328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576179
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576328#pullrequestreview-5585956081
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e07bcd9df350d832988490414ab375010ea8057e.
+Approved.
+
+Upstream just changed some txt files & fixed some code style issues.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
