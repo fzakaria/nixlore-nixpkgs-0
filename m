@@ -1,17 +1,15 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "aDotInTheVoid" <aDotInTheVoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 8.4.0 -> 9.0.0
-Date: Tue, 20 Oct 2026 21:38:24 +0000
-Message-ID: <576426.r5592083124@nixpkgs.nixlore.dev>
-In-Reply-To: <576426@nixpkgs.nixlore.dev>
-References: <576426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.13.1 -> 0.13.4
+Date: Tue, 20 Oct 2026 21:43:18 +0000
+Message-ID: <576471.c6302235181@nixpkgs.nixlore.dev>
+In-Reply-To: <576471@nixpkgs.nixlore.dev>
+References: <576471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576426#pullrequestreview-5592083124
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576471#issuecomment-6302235181
+X-GitHub-Login: aDotInTheVoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
+Does this need backporting to 26.05?
