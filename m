@@ -1,41 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TPi-Home" <TPi-Home@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upower: 1.91.4 -> 1.91.5
-Date: Tue, 20 Oct 2026 13:22:50 +0000
-Message-ID: <576396.patch.c42e15f12421@nixpkgs.nixlore.dev>
-In-Reply-To: <576396@nixpkgs.nixlore.dev>
-References: <576396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia: split patchelf invocations
+Date: Tue, 20 Oct 2026 13:24:15 +0000
+Message-ID: <576397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576396/commits/c42e15f124216d3088b996e1ca7256bfc3af05e6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576397
+X-GitHub-Login: TPi-Home
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5dfad0bf384d66356ec641cf8e0127e0093cc593)
----
- pkgs/by-name/up/upower/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In local testing, applying `--set-rpath` and `--interpreter` together in a single `patchelf` invocation consistently produced an `nvidia-smi` binary that segfaulted. Applying the same changes in separate invocations, with the RPATH set first and the interpreter second, produced a working binary. Applying either change individually also worked.
 
-diff --git a/pkgs/by-name/up/upower/package.nix b/pkgs/by-name/up/upower/package.nix
-index b07dec539ee2..539a19db7d50 100644
---- a/pkgs/by-name/up/upower/package.nix
-+++ b/pkgs/by-name/up/upower/package.nix
-@@ -38,7 +38,7 @@ assert withDocs -> withIntrospection;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "upower";
--  version = "1.91.4";
-+  version = "1.91.5";
- 
-   outputs = [
-     "out"
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "upower";
-     repo = "upower";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-B/gfrXPLYwOGyheTLP/sEH5RakLUm4OiRAV+U2wL9V0=";
-+    hash = "sha256-1ccMs+iA3H0xt9pYKsXV/0zBYjWsvmfqMoJ+/ZJvwDI=";
-   };
- 
-   patches =
+These results strongly suggest an interaction between the two operations when performed in a single invocation. The underlying cause within `patchelf` has not yet been identified.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576397
+base-commit: af9839e576da1d1d549f70e00304274acbaa6d29
