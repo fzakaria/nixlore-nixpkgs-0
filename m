@@ -1,61 +1,85 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caddy: use only the system CA store
-Date: Tue, 20 Oct 2026 20:22:28 +0000
-Message-ID: <576534.patch.43a7ae3f9e37@nixpkgs.nixlore.dev>
-In-Reply-To: <576534@nixpkgs.nixlore.dev>
-References: <576534@nixpkgs.nixlore.dev>
+Subject: Build failure: qbittorrent
+Date: Tue, 20 Oct 2026 20:22:30 +0000
+Message-ID: <576535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576534/commits/43a7ae3f9e374f1fde09022c81d4fb1326a67f60
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576535
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caddy imports golang.org/x/crypto/x509roots/fallback in
-cmd/x509rootsfallback.go. That bundle contains the eMudhra emSign roots,
-including emSign ECC Root CA - G3. Go uses it when no system roots load,
-for example in a container without /etc/ssl. It does not get cacert
-updates.
+### Nixpkgs version
 
-Remove the import, so that TLS uses only the system CA store. Also do
-this for caddy.withPlugins, where caddy is in the vendor directory.
+- Unstable (26.11)
 
-Assisted-by: Claude Code (claude-opus-5)
+### Steps to reproduce
+
+-
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/349593177
+
+### Relevant log output
+
+```console
+/nix/var/nix/builds/nix-16557-3223784596/source/src/gui/log/loglistview.cpp:143:8: error: macro 'Q_OS_MAC' has been marked as deprecated: use Q_OS_MACOS for macOS or Q_OS_APPLE for all Apple platforms instead [-Werror,-Wdeprecated-pragma]
+  143 | #ifdef Q_OS_MAC
+      |        ^
+/nix/store/m577z83p6w5l16q3rq8mnykwa02ii5lg-qtbase-6.12.0/lib/QtCore.framework/Headers/qsystemdetection.h:161:110: note: macro marked 'deprecated' here
+  161 | #  pragma clang deprecated(Q_OS_MAC, "use Q_OS_MACOS for macOS or Q_OS_APPLE for all Apple platforms instead")
+      |                                                                                                              ^
+1 error generated.
+make[2]: *** [src/gui/CMakeFiles/qbt_gui.dir/build.make:568: src/gui/CMakeFiles/qbt_gui.dir/log/loglistview.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+/nix/var/nix/builds/nix-16557-3223784596/source/src/gui/optionsdialog.cpp:448:8: error: macro 'Q_OS_MAC' has been marked as deprecated: use Q_OS_MACOS for macOS or Q_OS_APPLE for all Apple platforms instead [-Werror,-Wdeprecated-pragma]
+  448 | #ifdef Q_OS_MAC
+      |        ^
+/nix/store/m577z83p6w5l16q3rq8mnykwa02ii5lg-qtbase-6.12.0/lib/QtCore.framework/Headers/qsystemdetection.h:161:110: note: macro marked 'deprecated' here
+  161 | #  pragma clang deprecated(Q_OS_MAC, "use Q_OS_MACOS for macOS or Q_OS_APPLE for all Apple platforms instead")
+      |                                                                                                              ^
+1 error generated.
+make[2]: *** [src/gui/CMakeFiles/qbt_gui.dir/build.make:610: src/gui/CMakeFiles/qbt_gui.dir/optionsdialog.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:478: src/gui/CMakeFiles/qbt_gui.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+darwin
+
+### Notify maintainers
+
+@Anton-Latukha @kashw2
+
 ---
- pkgs/by-name/ca/caddy/package.nix | 6 ++++++
- pkgs/by-name/ca/caddy/plugins.nix | 4 ++++
- 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
-index 23e44398b09f..a85c81b2cede 100644
---- a/pkgs/by-name/ca/caddy/package.nix
-+++ b/pkgs/by-name/ca/caddy/package.nix
-@@ -49,6 +49,12 @@ buildGoModule (finalAttrs: {
- 
-   checkFlags = [ "-skip=^TestReverseProxySNIPlaceHolder$" ];
- 
-+  # Use only the system CA store. The embedded fallback bundle does not get cacert updates.
-+  # goModules does not run postConfigure, so vendorHash stays the same.
-+  postConfigure = ''
-+    rm cmd/x509rootsfallback.go
-+  '';
-+
-   postInstall = ''
-     install -Dm644 ${finalAttrs.passthru.dist}/init/caddy.service ${finalAttrs.passthru.dist}/init/caddy-api.service -t $out/lib/systemd/system
- 
-diff --git a/pkgs/by-name/ca/caddy/plugins.nix b/pkgs/by-name/ca/caddy/plugins.nix
-index 2dfb72c98028..9813bd6b48e0 100644
---- a/pkgs/by-name/ca/caddy/plugins.nix
-+++ b/pkgs/by-name/ca/caddy/plugins.nix
-@@ -52,6 +52,10 @@ caddy.overrideAttrs (
-     vendorHash = null;
-     subPackages = [ "." ];
- 
-+    postConfigure = ''
-+      rm vendor/github.com/caddyserver/caddy/v2/cmd/x509rootsfallback.go
-+    '';
-+
-     src = stdenv.mkDerivation {
-       pname = "caddy-src-with-plugins-${pluginsHash}";
-       version = finalAttrs.version;
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/576535
