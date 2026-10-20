@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "boogiewoogit" <boogiewoogit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lens: 2026.10.51501 -> 2026.10.121159
-Date: Tue, 20 Oct 2026 11:16:02 +0000
-Message-ID: <576350.patch.aee3276bb255@nixpkgs.nixlore.dev>
-In-Reply-To: <576350@nixpkgs.nixlore.dev>
-References: <576350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/picoshare: init
+Date: Tue, 20 Oct 2026 11:16:11 +0000
+Message-ID: <576351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576350/commits/aee3276bb255f7b061b076faddcbb01ffc8d2698
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576351
+X-GitHub-Login: boogiewoogit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lens/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Just a little module for [picoshare](https://github.com/mtlynch/picoshare).
 
-diff --git a/pkgs/by-name/le/lens/package.nix b/pkgs/by-name/le/lens/package.nix
-index 98e16a022dfe..ecc493114c28 100644
---- a/pkgs/by-name/le/lens/package.nix
-+++ b/pkgs/by-name/le/lens/package.nix
-@@ -8,16 +8,16 @@
- let
- 
-   pname = "lens-desktop";
--  version = "2026.10.51501";
-+  version = "2026.10.121159";
- 
-   sources = {
-     x86_64-linux = {
-       url = "https://api.k8slens.dev/binaries/Lens-${version}-latest.x86_64.AppImage";
--      hash = "sha512-NSCV9zkwhhpy3P1QB//OqFmZO7cfIMotosSwQyKacQUrOo6hcjPKetbXN1Nr5rIPdbeKdQGphArO5T/vY7NaCg==";
-+      hash = "sha512-gfyeMP0Zzum+XvvmRpE3SLCp4LJp65YmTdSJRauY9g8aWG7R/3LGH/3a1CmfEgz86GksZzADIY6EuQZctzG9Yw==";
-     };
-     aarch64-darwin = {
-       url = "https://api.k8slens.dev/binaries/Lens-${version}-latest-arm64.dmg";
--      hash = "sha512-Rl+rlJXUlgo84MWxBj6p4J/6se/5z9elU+g4iszAqgeJAqb5Onm7ASHUoCqSYdCJLFuttt7gBiVpOWqROCbW5w==";
-+      hash = "sha512-ZO0CX1QVQ9jtLQtFbQ6qU8fa+eLSCUdWDgK3B8cqr2R5a9QeczJ0Cm/rc5a3RFbkd1EVdAXw/6gP6aN68+xWoA==";
-     };
-   };
- 
+Listens on port `4001` by default. Minimal usage example:
+```
+services.picoshare = {
+  enable = true;
+  secretFile = ./myPicoshareSecret.txt;
+};
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576351
+base-commit: e090ef1a1495ca2921b2b39fc52278ea512e032c
