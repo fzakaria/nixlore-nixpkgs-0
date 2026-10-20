@@ -1,15 +1,30 @@
-From: "ozturkkl" <ozturkkl@users.noreply.github.com>
+From: "WaffleLapkin" <WaffleLapkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-control: 0.5.4 -> 0.5.6
-Date: Tue, 20 Oct 2026 21:25:49 +0000
-Message-ID: <575687.closed.1792531549@nixpkgs.nixlore.dev>
-In-Reply-To: <575687@nixpkgs.nixlore.dev>
-References: <575687@nixpkgs.nixlore.dev>
+Subject: Re: niri: doesn't start after updating to `26.11.20261001`
+Date: Tue, 20 Oct 2026 21:29:41 +0000
+Message-ID: <575803.c6301899692@nixpkgs.nixlore.dev>
+In-Reply-To: <575803@nixpkgs.nixlore.dev>
+References: <575803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575687
-X-GitHub-Login: ozturkkl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575803#issuecomment-6301899692
+X-GitHub-Login: WaffleLapkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I was trying to downgrade nvidia drivers, but the problem is actually with the amd gpu...
+
+Downgrading `mesa` with the following did actually fix the problem!
+
+```nix
+oldpkgs.url = "github:NixOS/nixpkgs/20b1ddd1aa5ace70c9468305030aa4f9ef79671b";
+# ...
+```
+```nix
+hardware.graphics.package = oldpkgs.mesa;
+hardware.graphics.package32 = oldpkgs.pkgsi686Linux.mesa;
+```
+
+Although looking at the logs again, I feel like there are two problems -- one that makes niri not start on amdgpu, and another that makes the fallback to nvidia not work either.
+
+I can try bisecting the issue later, although it sounds incredibly annoying given that the testing cycle is "nixos rebuild, reboot, disk decrypt, login".
