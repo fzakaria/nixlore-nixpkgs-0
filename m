@@ -1,31 +1,32 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxfixes: enable structuredAttrs
-Date: Tue, 20 Oct 2026 11:16:21 +0000
-Message-ID: <576352.patch.07d98aec5c8c@nixpkgs.nixlore.dev>
-In-Reply-To: <576352@nixpkgs.nixlore.dev>
-References: <576352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.loops-server: fix build
+Date: Tue, 20 Oct 2026 11:17:51 +0000
+Message-ID: <576345.c6289651793@nixpkgs.nixlore.dev>
+In-Reply-To: <576345@nixpkgs.nixlore.dev>
+References: <576345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576352/commits/07d98aec5c8c178137dbfa96078a463df26faee7
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576345#issuecomment-6289651793
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libxfixes/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libxfixes/package.nix b/pkgs/by-name/li/libxfixes/package.nix
-index 995e1632509c..8e3e987cadbe 100644
---- a/pkgs/by-name/li/libxfixes/package.nix
-+++ b/pkgs/by-name/li/libxfixes/package.nix
-@@ -43,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Xlib-based library for the XFIXES Extension";
-     homepage = "https://gitlab.freedesktop.org/xorg/lib/libxfixes";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 576345 -a loops-server.passthru.tests`
+Commit: [`cc5bc790617b46e9d7c6a5b3223351722b4418c6`](https://github.com/NixOS/nixpkgs/commit/cc5bc790617b46e9d7c6a5b3223351722b4418c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc5bc790617b46e9d7c6a5b3223351722b4418c6..pull/576345/head))
+Merge: [`066340d3ee95391a981291ce71dd0006c0f6683c`](https://github.com/NixOS/nixpkgs/commit/066340d3ee95391a981291ce71dd0006c0f6683c)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/39413294078/attempts/1
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
