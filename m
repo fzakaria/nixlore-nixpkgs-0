@@ -1,21 +1,22 @@
-From: "iskanred" <iskanred@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubridge: mark as Linux-only
-Date: Tue, 20 Oct 2026 10:41:46 +0000
-Message-ID: <573346.c6289069910@nixpkgs.nixlore.dev>
-In-Reply-To: <573346@nixpkgs.nixlore.dev>
-References: <573346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mupdf, python3Packages.pymupdf: update to 1.28.x
+Date: Tue, 20 Oct 2026 11:45:17 +0000
+Message-ID: <573327.rc4324557181@nixpkgs.nixlore.dev>
+In-Reply-To: <573327.patch.53821f805766@nixpkgs.nixlore.dev>
+References: <573327@nixpkgs.nixlore.dev> <573327.patch.53821f805766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573346#issuecomment-6289069910
-X-GitHub-Login: iskanred
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573327#discussion_r4324557181
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, we don't usually add an outdated version just to support a platform that upstream no longer supports. Is it easy to restore support for Darwin by introducing a simple, upstreamable patch? If not, it would be better to limit the platforms to Linux.
+> diff --git a/pkgs/by-name/mu/mupdf/package.nix b/pkgs/by-name/mu/mupdf/package.nix
+> @@ -116,6 +116,7 @@ stdenv.mkDerivation rec {
+>      (python3.pythonOnBuildForHost.withPackages (ps: [
+>        ps.setuptools
+>        ps.clang
+> +      ps.pipcl
 
-Thanks for the guidance. Restoring Darwin support appears to require more than a small patch: upstream removed the macOS-specific `nio_fusion_vmnet` backend and made Linux-specific components unconditional 😢 
-
-I've updated the PR to restrict `meta.platforms` to Linux. The final diff is now a one-line metadata change, keeping version 1.2.3 and the existing update script unchanged.
-
-AI disclosure: OpenAI Codex (GPT-6) assisted with the revision.
+Maybe it'd be slightly more accurate to include this as part of the version bump?
