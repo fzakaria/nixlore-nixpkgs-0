@@ -1,36 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: 1.50.0 -> 1.53.0
-Date: Tue, 20 Oct 2026 17:57:52 +0000
-Message-ID: <576287.c6297563375@nixpkgs.nixlore.dev>
-In-Reply-To: <576287@nixpkgs.nixlore.dev>
-References: <576287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.deal: skip missing docstring-parser tests
+Date: Tue, 20 Oct 2026 17:59:18 +0000
+Message-ID: <576491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576287#issuecomment-6297563375
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576491
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Fixes https://hydra.nixos.org/build/349742269.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+docstring-parser 0.18 no longer ships its tests in built wheels, so deal's test suite fails during collection when it tries to read docstring_parser/tests. Skip generating the cross-check cases when the directory is absent.
 
-Command: `nixpkgs-review pr 576287`
-Commit: [`a980af29a24a3915a6074fc60aafdc2e1b6054c2`](https://github.com/NixOS/nixpkgs/commit/a980af29a24a3915a6074fc60aafdc2e1b6054c2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a980af29a24a3915a6074fc60aafdc2e1b6054c2..pull/576287/head))
-Merge: [`2b7f28c41f6adc185ae01c4d418d8b9be3b28c40`](https://github.com/NixOS/nixpkgs/commit/2b7f28c41f6adc185ae01c4d418d8b9be3b28c40)
+Assisted-by: OpenCode 2 (DeepSeek V4.1 Flash Free)
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/39466763142/attempts/2
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- mongodb-compass
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- mongodb-compass
+GitHub: https://github.com/NixOS/nixpkgs/pull/576491
+base-commit: baa82799b627d760265eae9965b54c180462de23
