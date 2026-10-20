@@ -1,47 +1,42 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] envoy-bin: 1.39.3 -> 1.40.0
-Date: Tue, 20 Oct 2026 08:58:40 +0000
-Message-ID: <576299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] envoy-bin: 1.39.3 -> 1.40.0
+Date: Tue, 20 Oct 2026 08:58:41 +0000
+Message-ID: <576299.patch.8b8b0966f989@nixpkgs.nixlore.dev>
+In-Reply-To: <576299@nixpkgs.nixlore.dev>
+References: <576299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576299/commits/8b8b0966f9890a1e78c30eb88ae9288f1724272c
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576299
-base-commit: 29343798e518949635ac4f12afa2d8423b1d9301
+ pkgs/by-name/en/envoy-bin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/en/envoy-bin/package.nix b/pkgs/by-name/en/envoy-bin/package.nix
+index 31fe3149042d..61cb1fa43270 100644
+--- a/pkgs/by-name/en/envoy-bin/package.nix
++++ b/pkgs/by-name/en/envoy-bin/package.nix
+@@ -7,7 +7,7 @@
+   versionCheckHook,
+ }:
+ let
+-  version = "1.39.3";
++  version = "1.40.0";
+   inherit (stdenvNoCC.hostPlatform) system;
+   throwSystem = throw "envoy-bin is not available for ${system}.";
+ 
+@@ -20,8 +20,8 @@ let
+ 
+   hash =
+     {
+-      aarch64-linux = "sha256-ArqViCg753HJdDyubQE+RXFM2iypcL6WilqfTbJepEY=";
+-      x86_64-linux = "sha256-9hZT+192RRKdMJKoLyHOPm9w0Kdf4uhhsOdBd5DywgA=";
++      aarch64-linux = "sha256-A8rMlSVhY1wLfSqCkpHzQdrb68MgUEde++cyGxu+GMI=";
++      x86_64-linux = "sha256-iqE3p9AJlM5D9hNVb1oSBwkin2O+24bu3eXMvEAsK4A=";
+     }
+     .${system} or throwSystem;
+ in
