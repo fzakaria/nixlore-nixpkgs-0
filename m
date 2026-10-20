@@ -1,17 +1,19 @@
-From: "reo101" <reo101@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raylib: 6.0 -> 6.2; raylib-games: 2026-05-07 -> 0-unstable-2026-08-13
-Date: Tue, 20 Oct 2026 09:23:48 +0000
-Message-ID: <574886.r5583181559@nixpkgs.nixlore.dev>
-In-Reply-To: <574886@nixpkgs.nixlore.dev>
-References: <574886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-native: 27.0.4.0 -> 29.0.1.1
+Date: Tue, 20 Oct 2026 09:24:27 +0000
+Message-ID: <575046.r5583188541@nixpkgs.nixlore.dev>
+In-Reply-To: <575046@nixpkgs.nixlore.dev>
+References: <575046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574886#pullrequestreview-5583181559
-X-GitHub-Login: reo101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575046#pullrequestreview-5583188541
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: reo101 <reo101@users.noreply.github.com>
+All passing on darwin without sandbox (with sandbox the Python tests fail because the GPU device could not be acquired)
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
