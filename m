@@ -1,15 +1,17 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmbootstrap: 3.11.1 -> 3.12.1
-Date: Tue, 20 Oct 2026 17:39:50 +0000
-Message-ID: <576257.c6297217825@nixpkgs.nixlore.dev>
-In-Reply-To: <576257@nixpkgs.nixlore.dev>
-References: <576257@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2026-111943 | eMudhra Intermediate CA Compromise tracking issue
+Date: Tue, 20 Oct 2026 17:39:56 +0000
+Message-ID: <576485.c6297219813@nixpkgs.nixlore.dev>
+In-Reply-To: <576485@nixpkgs.nixlore.dev>
+References: <576485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576257#issuecomment-6297217825
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576485#issuecomment-6297219813
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+More related PRs:
+- #576347
+- #576481
