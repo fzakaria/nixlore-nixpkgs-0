@@ -1,47 +1,75 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nhl-api-py: init at 3.7.1
-Date: Tue, 20 Oct 2026 05:32:34 +0000
-Message-ID: <576245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nhl-api-py: init at 3.7.1
+Date: Tue, 20 Oct 2026 05:32:35 +0000
+Message-ID: <576245.patch.4a37a30891d1@nixpkgs.nixlore.dev>
+In-Reply-To: <576245@nixpkgs.nixlore.dev>
+References: <576245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576245/commits/4a37a30891d1e39dae6dd846afc7510274cc3640
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ryan Omasta <git@ryand.ca>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576245
-base-commit: cd02df3544acd2439dce86defcac7187fef367f2
+ .../python-modules/nhl-api-py/default.nix     | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nhl-api-py/default.nix
+
+diff --git a/pkgs/development/python-modules/nhl-api-py/default.nix b/pkgs/development/python-modules/nhl-api-py/default.nix
+new file mode 100644
+index 000000000000..f4a1b435f1ba
+--- /dev/null
++++ b/pkgs/development/python-modules/nhl-api-py/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  poetry-core,
++  httpx,
++
++  pytestCheckHook,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "nhl-api-py";
++  version = "3.7.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "coreyjs";
++    repo = "nhl-api-py";
++    tag = finalAttrs.version;
++    hash = "sha256-P2AQWPMuuzaE3k/xKnyR33kyLUaW8+h6lm1M8Wm8lyA=";
++  };
++
++  build-system = [ poetry-core ];
++  dependencies = [ httpx ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = {
++    description = "Wrapper for NHL API: EDGE statistics, scores, schedules and more";
++    homepage = "https://github.com/coreyjs/nhl-api-py";
++    changelog = "https://github.com/coreyjs/nhl-api-py/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.ryand56 ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 42a99e50f7e2..b9b4c0d6f051 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12168,6 +12168,8 @@ self: super: with self; {
+ 
+   nhc = callPackage ../development/python-modules/nhc { };
+ 
++  nhl-api-py = callPackage ../development/python-modules/nhl-api-py { };
++
+   niaaml = callPackage ../development/python-modules/niaaml { };
+ 
+   niaarm = callPackage ../development/python-modules/niaarm { };
