@@ -1,29 +1,17 @@
-From: "wawwior" <wawwior@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-sans-flex: init
-Date: Mon, 05 Oct 2026 01:33:14 +0000
-Message-ID: <471699.rc4180128018@nixpkgs.nixlore.dev>
-In-Reply-To: <471699.rc4164342292@nixpkgs.nixlore.dev>
-References: <471699@nixpkgs.nixlore.dev> <471699.rc4164342292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkdns-vanity: init at 1.1.0
+Date: Tue, 20 Oct 2026 17:29:38 +0000
+Message-ID: <471617.c6297013203@nixpkgs.nixlore.dev>
+In-Reply-To: <471617@nixpkgs.nixlore.dev>
+References: <471617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471699#discussion_r4180128018
-X-GitHub-Login: wawwior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471617#issuecomment-6297013203
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-sans-flex/package.nix b/pkgs/by-name/go/google-sans-flex/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  version = "1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "he1zu";
-> +    repo = "google-sans-flex";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-r0OpOnxuYnC0ttYuzuFDobfpnkSb0dlFqvFrqKXdHTM=";
-> +  };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> Cant we download from [this repo](https://github.com/googlefonts/googlesans-flex)?
-
-Yes, it compiles just fine using `fontc` 0.6.0, which means this PR needs to be rebased to include #504304 .
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3423
