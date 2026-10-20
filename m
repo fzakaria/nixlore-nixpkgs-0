@@ -1,55 +1,115 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "lennart" <lennart@cope.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apostrophe: 3.4 -> 3.5
-Date: Tue, 20 Oct 2026 07:44:43 +0000
-Message-ID: <576276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apostrophe: 3.4 -> 3.5
+Date: Tue, 20 Oct 2026 07:44:44 +0000
+Message-ID: <576276.patch.2373049a061f@nixpkgs.nixlore.dev>
+In-Reply-To: <576276@nixpkgs.nixlore.dev>
+References: <576276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576276/commits/2373049a061f3d309789f29953d0a9bab7fe91be
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://gitlab.gnome.org/World/apostrophe/-/compare/v3.4...v3.5
-
-Resolves #576235 
-
-Upstream changed the mathjax flag in https://gitlab.gnome.org/World/apostrophe/-/commit/71205f634dc35e5a4fae7e7a3d3480472e475b37
-
-@sternenseemann 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude (claude-fable-5-2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576276
-base-commit: 9d9104e3ee01790fd7b4deb881efe009ba9802e4
+ pkgs/by-name/ap/apostrophe/package.nix | 32 ++++++++++++++++++--------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apostrophe/package.nix b/pkgs/by-name/ap/apostrophe/package.nix
+index c554d5ceaf4a..92dfefbf3f0c 100644
+--- a/pkgs/by-name/ap/apostrophe/package.nix
++++ b/pkgs/by-name/ap/apostrophe/package.nix
+@@ -4,7 +4,7 @@
+   gtksourceview5,
+   libspelling,
+   fetchFromGitHub,
+-  python312Packages,
++  python314Packages,
+   mathjax,
+   meson,
+   ninja,
+@@ -15,19 +15,20 @@
+   libadwaita,
+   webkitgtk_6_0,
+   texliveMedium,
++  typst,
+   shared-mime-info,
+   nix-update-script,
+ }:
+ 
+ let
+-  version = "3.4";
++  version = "3.5";
+ 
+   src = fetchFromGitLab {
+     owner = "World";
+     repo = "apostrophe";
+     domain = "gitlab.gnome.org";
+     tag = "v${version}";
+-    hash = "sha256-Sj5Y4QPMYavdXbU+iVv76qOFNhgBjAeX9+/TvQHZzeI=";
++    hash = "sha256-fCAYtKN3O5lOKavhQRWARnGtMScvrsDAazn6NtERhDw=";
+   };
+ 
+   reveal-js = fetchFromGitHub {
+@@ -36,14 +37,14 @@ let
+ 
+     # keep in sync with upstream shipped version
+     # in build-aux/flatpak/org.gnome.gitlab.somas.Apostrophe.json
+-    tag = "5.1.0";
+-    hash = "sha256-L6KVBw20K67lHT07Ws+ZC2DwdURahqyuyjAaK0kTgN0=";
++    tag = "6.0.2";
++    hash = "sha256-yh9Fwp8PT6fFrbSsih7cD9EzH2wbfd3idjyemOQTqF8=";
+   };
+ in
+ 
+ # Requires telnetlib, and possibly others
+ # Try to remove in subsequent updates
+-python312Packages.buildPythonApplication {
++python314Packages.buildPythonApplication {
+   inherit version src;
+   pname = "apostrophe";
+   pyproject = false;
+@@ -56,8 +57,13 @@ python312Packages.buildPythonApplication {
+   ''
+   # Use mathjax from nixpkgs to avoid loading from CDN
+   + ''
+-    substituteInPlace apostrophe/preview_converter.py \
+-      --replace-fail "--mathjax" "--mathjax=file://${mathjax}/lib/node_modules/mathjax/tex-chtml-full.js"
++    substituteInPlace apostrophe/preview_converter.py apostrophe/export_dialog.py \
++      --replace-fail "--math-method=mathjax" "--mathjax=file://${mathjax}/lib/node_modules/mathjax/tex-chtml.js"
++  ''
++  # pandoc's PDF writer needs a writable working directory
++  + ''
++    substituteInPlace apostrophe/main_window.py \
++      --replace-fail 'os.chdir("/")' 'os.chdir("/tmp")'
+   '';
+ 
+   # Should be done in postInstall, but meson checks this eagerly before build
+@@ -82,7 +88,7 @@ python312Packages.buildPythonApplication {
+     webkitgtk_6_0
+   ];
+ 
+-  dependencies = with python312Packages; [
++  dependencies = with python314Packages; [
+     pygobject3
+     pypandoc
+     chardet
+@@ -95,8 +101,14 @@ python312Packages.buildPythonApplication {
+   preFixup = ''
+     makeWrapperArgs+=(
+       ''${gappsWrapperArgs[@]}
+-      --prefix PATH : "${texliveMedium}/bin"
++      --prefix PATH : "${
++        lib.makeBinPath [
++          texliveMedium
++          typst
++        ]
++      }"
+       --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
++      --set-default TYPST_ROOT /
+     )
+   '';
+ 
