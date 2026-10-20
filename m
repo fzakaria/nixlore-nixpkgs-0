@@ -1,36 +1,49 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] electron: add gn flag "v8_version_hash_salt_files"
-Date: Tue, 20 Oct 2026 17:22:35 +0000
-Message-ID: <576479.patch.08cc5115aeac@nixpkgs.nixlore.dev>
-In-Reply-To: <576479@nixpkgs.nixlore.dev>
-References: <576479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ty: 0.0.89 -> 0.0.90
+Date: Tue, 20 Oct 2026 17:22:57 +0000
+Message-ID: <576480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576479/commits/08cc5115aeac856fa751aa8bdeb4be9c7ae3c3f3
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576480
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 11937e51f6bd020d015778accdc57ed4b32c5094)
----
- pkgs/development/tools/electron/common.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.90
+Diff: https://github.com/astral-sh/ty/compare/0.0.89...0.0.90
 
-diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-index fada867d213a..79669209f692 100644
---- a/pkgs/development/tools/electron/common.nix
-+++ b/pkgs/development/tools/electron/common.nix
-@@ -190,6 +190,12 @@ in
-       cd third_party/node
-       grep patch update_npm_deps | sh
-     )
-+
-+    gnFlags+=' v8_version_hash_salt_files=["//electron/patches/v8/.patches"'
-+    for patch in $(cat electron/patches/v8/.patches); do
-+      gnFlags+=",\"//electron/patches/v8/$patch\""
-+    done
-+    gnFlags+=']'
-   ''
-   + (base.preConfigure or "");
- 
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576480
+base-commit: cdba21a076ab0ac8fea3486c2fc0537227d0ca1c
