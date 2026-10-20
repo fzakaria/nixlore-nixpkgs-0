@@ -1,19 +1,41 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawterm: 0-unstable-2026-10-01 -> 0-unstable-2026-10-12
-Date: Tue, 20 Oct 2026 03:35:41 +0000
-Message-ID: <575050.r5580465684@nixpkgs.nixlore.dev>
-In-Reply-To: <575050@nixpkgs.nixlore.dev>
-References: <575050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.bookmarks: patch to work with newer yazi
+Date: Tue, 20 Oct 2026 03:38:38 +0000
+Message-ID: <574998.c6282765163@nixpkgs.nixlore.dev>
+In-Reply-To: <574998@nixpkgs.nixlore.dev>
+References: <574998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575050#pullrequestreview-5580465684
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574998#issuecomment-6282765163
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Command: `nixpkgs-review pr 574998`
+Commit: `840f8583e2f3887d4a78cf71a15a02f04812abdf`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- yaziPlugins.bookmarks
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- yaziPlugins.bookmarks
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- yaziPlugins.bookmarks
