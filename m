@@ -1,49 +1,53 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {cp2k,umpire}: fix cuda builds
-Date: Tue, 20 Oct 2026 10:16:55 +0000
-Message-ID: <576324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cp2k: fix cuda runtime
+Date: Tue, 20 Oct 2026 10:16:56 +0000
+Message-ID: <576324.patch.2e20719ce05c@nixpkgs.nixlore.dev>
+In-Reply-To: <576324@nixpkgs.nixlore.dev>
+References: <576324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576324/commits/2e20719ce05ccce6bbf3b0be1d12d89c09876a6e
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes CUDA issues for CP2K and its dependency umpire. CP2K libs were missing the CUDA driver paths and umpire test suite can not be enabled with CUDA.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576324
-base-commit: 5c152e1ea79e359462c656fb98feaa75ec51fdeb
+ pkgs/by-name/cp/cp2k/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/cp/cp2k/package.nix b/pkgs/by-name/cp/cp2k/package.nix
+index 0f4533499cb4..2c9c2d1415ed 100644
+--- a/pkgs/by-name/cp/cp2k/package.nix
++++ b/pkgs/by-name/cp/cp2k/package.nix
+@@ -36,6 +36,7 @@
+   toml-f,
+   greenx,
+   gmp,
++  addDriverRunpath,
+   enableElpa ? false,
+   elpa,
+   cudaPackages,
+@@ -168,6 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals (gpuBackend == "cuda") [
+     cudaPackages.cuda_nvcc
++    addDriverRunpath
+   ];
+ 
+   buildInputs = [
+@@ -267,6 +269,14 @@ stdenv.mkDerivation (finalAttrs: {
+     mkdir -p $out/share/cp2k
+     cp -r ../data/* $out/share/cp2k
+ 
++    # Patch RPATH so libcuda.so.1 (NVIDIA driver) is found at runtime.
++    # Must run before wrapProgram, which renames the original ELF binary.
++    ${lib.optionalString (gpuBackend == "cuda") ''
++      for i in $out/bin/* $out/lib/*.so*; do
++        addDriverRunpath "$i" || true
++      done
++    ''}
++
+     for i in $out/bin/*; do
+       wrapProgram $i \
+         --set-default CP2K_DATA_DIR $out/share/cp2k \
