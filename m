@@ -1,92 +1,15 @@
-From: "bmrips" <bmrips@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kdePackages.kmail: launch fails due to missing qtwebengine dependency
-Date: Tue, 20 Oct 2026 21:24:26 +0000
-Message-ID: <576555@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.kmail: launch fails due to missing qtwebengine dependency
+Date: Tue, 20 Oct 2026 21:25:41 +0000
+Message-ID: <576555.c6301828497@nixpkgs.nixlore.dev>
+In-Reply-To: <576555@nixpkgs.nixlore.dev>
+References: <576555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576555
-X-GitHub-Login: bmrips
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576555#issuecomment-6301828497
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.11)
-
-### Describe the bug
-
-Starting KMail fails with the log indicating that it is caused by a missing dependency on `qtwebengine` (see log below). The error appeared when upgrading nixpkgs from 7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f to 09063bd1f2b36fd9fd793c36dfade7bd40a93dfc; this range includes the KDE Plasma 6.7 -> 6.8 upgrade.
-
-### Steps to reproduce
-
-`nix run 'github:NixOS/nixpkgs?rev=09063bd1f2b36fd9fd793c36dfade7bd40a93dfc#kdePackages.kmail'`
-
-### Minimal reproducer
-
-```nix
-
-```
-
-### Expected behaviour
-
-KMail starts.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-org.kde.pim.pimcommonactivities: Plasma activities is not running:  1
-The following paths were searched for Qt WebEngine Process:
-  /nix/store/rwsdqvvsjc25l5rx4jxin502wqfpllwa-qtbase-6.12.0/libexec/QtWebEngineProcess
-  /nix/store/rwsdqvvsjc25l5rx4jxin502wqfpllwa-qtbase-6.12.0/bin/QtWebEngineProcess
-  /nix/store/bjiw1glz4y2ap5q7s3h4m3gvpkf3d48j-kmail-26.08.2/bin/QtWebEngineProcess
-but could not find it.
-You may override the default search path by using QTWEBENGINEPROCESS_PATH environment variable.
-
-*** KMail got signal 6 (Exiting)
-*** Dead letters dumped.
-KCrash: Application '.kmail-wrapped' crashing... crashRecursionCounter = 2
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.11, NixOS, 26.11 (Zokor), 26.11.20261017.09063bd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.9`
- - nixpkgs: `/nix/store/fjr02205wq70r3vghhfbfzv5g97nr4ya-source`
-
-### Notify maintainers
-
-@NixOS/qt-kde 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/576555
+Fixed by https://github.com/NixOS/nixpkgs/pull/575947
