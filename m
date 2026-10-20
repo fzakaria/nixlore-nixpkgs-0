@@ -1,19 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glfw3-minecraft: switch to LWJGL-CI/glfw
-Date: Tue, 20 Oct 2026 11:02:06 +0000
-Message-ID: <509002.c6289389562@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 11:05:46 +0000
+Message-ID: <509002.c6289447552@nixpkgs.nixlore.dev>
 In-Reply-To: <509002@nixpkgs.nixlore.dev>
 References: <509002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509002#issuecomment-6289389562
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509002#issuecomment-6289447552
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vendoring will not solve the licensing issue. We should create an issue upstream to get this clarified.
+@Scrumplex But we didn't take anything from that repository, did we?
 
-Vendoring patches should always be the last resort, as it will always inflate the nixpkgs tarball while they are vendored and be in the Git history permanently. At the scale of nixpkgs it is therefore good to avoid this where possible.
+To clarify once again, these patches were developed based on [BoyOrigin/glfw-wayland](https://github.com/BoyOrigin/glfw-wayland), before [jdkeke142/glfw-wayland-minecraft](https://github.com/jdkeke142/glfw-wayland-minecraft) was created.
 
-Note that Hydra will also cache fetched patches "forever" so even if the upstream source disappeared, we would still be able to build this in the near future.
+Or would it be better to create a separate repo to host these patches and explicitly specify their license?
