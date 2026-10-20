@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcegit: 2026.21 -> 2026.25
-Date: Tue, 20 Oct 2026 06:56:07 +0000
-Message-ID: <574243.c6285252594@nixpkgs.nixlore.dev>
-In-Reply-To: <574243@nixpkgs.nixlore.dev>
-References: <574243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unionfs-fuse: 3.7 -> 3.8
+Date: Tue, 20 Oct 2026 07:22:36 +0000
+Message-ID: <574218.c6285650501@nixpkgs.nixlore.dev>
+In-Reply-To: <574218@nixpkgs.nixlore.dev>
+References: <574218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574243#issuecomment-6285252594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574218#issuecomment-6285650501
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
 
-Command: `nixpkgs-review pr 574243`
-Commit: [`8581a3e1907c56c0bca780a7281d01b31fd973b7`](https://github.com/NixOS/nixpkgs/commit/8581a3e1907c56c0bca780a7281d01b31fd973b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8581a3e1907c56c0bca780a7281d01b31fd973b7..pull/574243/head))
-Merge: [`f4825b9f6fd015c271a0aa09d6c7f0484c653462`](https://github.com/NixOS/nixpkgs/commit/f4825b9f6fd015c271a0aa09d6c7f0484c653462)
+Command: `nixpkgs-review pr 574218`
+Commit: [`540a251093090dd62756b879263ab7db02443e77`](https://github.com/NixOS/nixpkgs/commit/540a251093090dd62756b879263ab7db02443e77) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/540a251093090dd62756b879263ab7db02443e77..pull/574218/head))
+Merge: [`83cb9b5748a723ab2a22acbb9b52293fcb12c562`](https://github.com/NixOS/nixpkgs/commit/83cb9b5748a723ab2a22acbb9b52293fcb12c562)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39382110122/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39383299785/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/6xmppmjava772kz4xiblnnn29z46ihfd-sourcegit-2026.22
+  /nix/store/lahx1s0c1gb3p63xgb93pqh7k2m2wal9-unionfs-fuse-3.8
 ```
 - `aarch64-linux`
 ```shell
@@ -42,25 +42,22 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/i6mwiyzd64124kimif2rg2232n34d6nn-sourcegit-2026.22
+  /nix/store/g14xw6bxbf88302hh5r68vdb4l9xkxna-unionfs-fuse-3.8
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- sourcegit
+- unionfs-fuse
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- sourcegit
+- unionfs-fuse
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- sourcegit
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
