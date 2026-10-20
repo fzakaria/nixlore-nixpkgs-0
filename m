@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.v4l2loopback: fix modules.devname conflict
-Date: Tue, 20 Oct 2026 07:07:31 +0000
-Message-ID: <575861.c6285419939@nixpkgs.nixlore.dev>
-In-Reply-To: <575861@nixpkgs.nixlore.dev>
-References: <575861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton11-7 -> GE-Proton11-11
+Date: Tue, 20 Oct 2026 07:07:33 +0000
+Message-ID: <575986.c6285420410@nixpkgs.nixlore.dev>
+In-Reply-To: <575986@nixpkgs.nixlore.dev>
+References: <575986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575861#issuecomment-6285419939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575986#issuecomment-6285420410
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
