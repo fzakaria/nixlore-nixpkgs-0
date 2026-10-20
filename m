@@ -1,15 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitchat-tui: init at 0.1.0
-Date: Tue, 20 Oct 2026 20:51:44 +0000
-Message-ID: <429235.closed.1792529504@nixpkgs.nixlore.dev>
-In-Reply-To: <429235@nixpkgs.nixlore.dev>
-References: <429235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autograder: init at 0-unstable-2026-10-27
+Date: Tue, 20 Oct 2026 21:20:13 +0000
+Message-ID: <429520.r5591882093@nixpkgs.nixlore.dev>
+In-Reply-To: <429520@nixpkgs.nixlore.dev>
+References: <429520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429235
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429520#pullrequestreview-5591882093
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
