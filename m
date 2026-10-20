@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bdura" <bdura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plaid-python: 45.0.0 -> 46.0.0
-Date: Tue, 20 Oct 2026 20:26:55 +0000
-Message-ID: <576362.merged.1792528015@nixpkgs.nixlore.dev>
-In-Reply-To: <576362@nixpkgs.nixlore.dev>
-References: <576362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] orca-slicer: add darwin support
+Date: Tue, 20 Oct 2026 20:27:32 +0000
+Message-ID: <576533.c6300748560@nixpkgs.nixlore.dev>
+In-Reply-To: <576533@nixpkgs.nixlore.dev>
+References: <576533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576362
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576533#issuecomment-6300748560
+X-GitHub-Login: bdura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd63c514cb6e4a88d3a43e0fb3c201bdca1ae21a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576533`
+Commit: `55acb27cd768c5d5436cef81cd4de634bb1927df`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- orca-slicer
