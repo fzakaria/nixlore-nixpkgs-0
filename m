@@ -1,35 +1,15 @@
-From: "eveeifyeve" <open-source@eveeifyeve.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rift-wm: add KristijanZic as maintainer
-Date: Tue, 20 Oct 2026 08:53:00 +0000
-Message-ID: <576297.patch.e71960d4446f@nixpkgs.nixlore.dev>
-In-Reply-To: <576297@nixpkgs.nixlore.dev>
-References: <576297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymodbus: 3.15.0 -> 3.16.1
+Date: Tue, 20 Oct 2026 08:53:03 +0000
+Message-ID: <576242.merged.1792486383@nixpkgs.nixlore.dev>
+In-Reply-To: <576242@nixpkgs.nixlore.dev>
+References: <576242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576297/commits/e71960d4446f8c0f9cab01c84e97c6d13b7e2ff4
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576242
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Asked in discord vc, agreed to being a maintainer of this as they are "always testing stuff for rift".
----
- pkgs/by-name/ri/rift-wm/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ri/rift-wm/package.nix b/pkgs/by-name/ri/rift-wm/package.nix
-index 37719099484e..c08c97c5e3b5 100644
---- a/pkgs/by-name/ri/rift-wm/package.nix
-+++ b/pkgs/by-name/ri/rift-wm/package.nix
-@@ -32,7 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/acsandmann/rift";
-     changelog = "https://github.com/acsandmann/rift/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ eveeifyeve ];
-+    maintainers = with lib.maintainers; [
-+      KristijanZic
-+      eveeifyeve
-+    ];
-     mainProgram = "rift";
-     platforms = lib.platforms.darwin;
-   };
+Merged into master as 69b6eaf5f8cf81b2a6354a0d39a5e316f1ae1221.
