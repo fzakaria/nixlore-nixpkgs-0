@@ -1,544 +1,59 @@
 From: "Basile Dura" <basile@bdura.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] orca-slicer: rename package.nix to linux.nix
-Date: Tue, 20 Oct 2026 20:21:31 +0000
-Message-ID: <576533.patch.7e6ee0bfb75e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] orca-slicer: share pname, version and meta from package.nix
+Date: Tue, 20 Oct 2026 20:21:32 +0000
+Message-ID: <576533.patch.64a7c5435ce1@nixpkgs.nixlore.dev>
 In-Reply-To: <576533@nixpkgs.nixlore.dev>
 References: <576533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576533/commits/7e6ee0bfb75ea47641873dad9e098ee319c9b7d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576533/commits/64a7c5435ce14cf1767b55b8bd8385ece21b0a3b
 X-GitHub-Login: bdura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/orca-slicer/linux.nix   | 262 +++++++++++++++++++++++
- pkgs/by-name/or/orca-slicer/package.nix | 263 +-----------------------
- 2 files changed, 266 insertions(+), 259 deletions(-)
- create mode 100644 pkgs/by-name/or/orca-slicer/linux.nix
+ pkgs/by-name/or/orca-slicer/linux.nix   | 26 +++++----------------
+ pkgs/by-name/or/orca-slicer/package.nix | 31 ++++++++++++++++++++++++-
+ 2 files changed, 36 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/by-name/or/orca-slicer/linux.nix b/pkgs/by-name/or/orca-slicer/linux.nix
-new file mode 100644
-index 000000000000..44a3ceb94b70
---- /dev/null
+index 44a3ceb94b70..318902153609 100644
+--- a/pkgs/by-name/or/orca-slicer/linux.nix
 +++ b/pkgs/by-name/or/orca-slicer/linux.nix
-@@ -0,0 +1,262 @@
-+{
-+  clangStdenv,
-+  lib,
-+  binutils,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  cmake,
-+  pkg-config,
-+  wrapGAppsHook3,
-+  boost186,
-+  cereal,
-+  cgal_5,
-+  curl,
-+  dbus,
-+  draco,
-+  eigen_5,
-+  expat,
-+  ffmpeg,
-+  glew,
-+  glfw,
-+  glib,
-+  glib-networking,
-+  gmp,
-+  gst_all_1,
-+  gtest,
-+  gtk3,
-+  hicolor-icon-theme,
-+  libsecret,
-+  libpng,
-+  mpfr,
-+  nlopt,
-+  opencascade-occt_7_6,
-+  openvdb,
-+  opencv,
-+  systemdLibs,
-+  onetbb,
-+  webkitgtk_4_1,
-+  wxwidgets_3_3,
-+  libx11,
-+  libnoise,
-+  withSystemd ? clangStdenv.hostPlatform.isLinux,
-+  withNvidiaGLWorkaround ? false,
-+}:
-+let
-+  wxGTK' =
-+    (wxwidgets_3_3.override {
-+      withPrivateFonts = true;
-+      withWebKit = true;
-+      withEGL = true;
-+    }).overrideAttrs
-+      (old: {
-+        buildInputs = old.buildInputs ++ [ libsecret ];
-+        configureFlags = old.configureFlags ++ [
-+          # Disable noisy debug dialogs
-+          "--enable-debug=no"
-+          "--enable-secretstore"
-+        ];
-+      });
-+in
-+# Build with clang even on Linux, because GCC uses absolutely obscene amounts of memory
-+# on this particular code base (OOM with 32GB memory and --cores 16 on GCC, succeeds
-+# with --cores 32 on clang).
-+clangStdenv.mkDerivation (finalAttrs: {
-+  pname = "orca-slicer";
-+  version = "2.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "OrcaSlicer";
-+    repo = "OrcaSlicer";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-gUwLC0XkeohEdL0EScdOrA8MWXGuR8kUfezoQsk9i/A=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    wrapGAppsHook3
-+    wxGTK'
-+  ];
-+
-+  buildInputs = [
-+    binutils
-+    (boost186.override {
-+      enableShared = true;
-+      enableStatic = false;
-+      extraFeatures = [
-+        "log"
-+        "thread"
-+        "filesystem"
-+      ];
-+    })
-+    boost186.dev
-+    cereal
-+    cgal_5
-+    curl
-+    dbus
-+    draco
-+    eigen_5
-+    expat
-+    ffmpeg
-+    glew
-+    glfw
-+    glib
-+    glib-networking
-+    gmp
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-bad
-+    (gst_all_1.gst-plugins-good.override { gtkSupport = true; })
-+    gtk3
-+    hicolor-icon-theme
-+    libsecret
-+    libpng
-+    mpfr
-+    nlopt
-+    opencascade-occt_7_6
-+    openvdb
-+    onetbb
-+    webkitgtk_4_1
-+    wxGTK'
-+    libx11
-+    opencv.cxxdev
-+    libnoise
-+  ]
-+  ++ lib.optionals withSystemd [ systemdLibs ]
-+  ++ finalAttrs.checkInputs;
-+
-+  patches = [
-+    # Fix for webkitgtk linking
-+    ./patches/0001-not-for-upstream-CMakeLists-Link-against-webkit2gtk-.patch
-+    # Link opencv_core and opencv_imgproc instead of opencv_world
-+    ./patches/dont-link-opencv-world-orca.patch
-+    # The changeset from https://github.com/OrcaSlicer/OrcaSlicer/pull/7650, can be removed when that PR gets merged
-+    # Allows disabling the update nag screen
-+    (fetchpatch {
-+      name = "pr-7650-configurable-update-check.patch";
-+      url = "https://github.com/OrcaSlicer/OrcaSlicer/commit/300df7c99b0a2173f645c8bf40e8758eb5f2c486.patch";
-+      hash = "sha256-hgQeagPhS3aNQoFSq0S+Ch60ygm81uHMIvGopw/AZT8=";
-+    })
-+
-+    # some patches are required for linux kernel 7.2.9 / Mesa 26.2.4 or else some GL stuff crashes
-+    (fetchpatch {
-+      name = "pr-15873-fix-slice-crash.patch";
-+      url = "https://github.com/OrcaSlicer/OrcaSlicer/commit/42009cf385381216d86b724c2c8532a497463b61.patch";
-+      hash = "sha256-9GpG8S6PgaAylW/sI3mriRdZ+2sck381pVewN6xVNmE=";
-+    })
-+    (fetchpatch {
-+      name = "pr-16109-fix-toolpath-freeze.patch";
-+      url = "https://github.com/OrcaSlicer/OrcaSlicer/commit/36fb9905e5f99fc2bb1a1beef51c1acb9866c7dc.patch";
-+      hash = "sha256-zijJ47O1H8x37uz0oxSqvPwvpIKFjAPb3kjEtW0wp/Y=";
-+    })
-+
-+    # Pick https://github.com/prusa3d/PrusaSlicer/pull/14207 to remove unused and insecure ilmbase dependency
-+    ./patches/no-ilmbase.patch
-+  ];
-+
-+  doCheck = true;
-+  checkInputs = [ gtest ];
-+
-+  separateDebugInfo = true;
-+
-+  env = {
-+    NLOPT = nlopt;
-+
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-ignored-attributes"
-+      "-I${opencv.out}/include/opencv4"
-+      "-Wno-error=incompatible-pointer-types"
-+      "-Wno-error=format-security"
-+      "-Wno-uninitialized"
-+      "-Wno-unused-result"
-+      "-Wno-deprecated-declarations"
-+      "-Wno-format-overflow"
-+      "-DBOOST_ALLOW_DEPRECATED_HEADERS"
-+      "-DBOOST_MATH_DISABLE_STD_FPCLASSIFY"
-+      "-DBOOST_MATH_NO_LONG_DOUBLE_MATH_FUNCTIONS"
-+      "-DBOOST_MATH_DISABLE_FLOAT128"
-+      "-DBOOST_MATH_NO_QUAD_SUPPORT"
-+      "-DBOOST_MATH_MAX_FLOAT128_DIGITS=0"
-+      "-DBOOST_CSTDFLOAT_NO_LIBQUADMATH_SUPPORT"
-+      "-DBOOST_MATH_DISABLE_FLOAT128_BUILTIN_FPCLASSIFY"
-+    ];
-+
-+    NIX_LDFLAGS = toString [
-+      (lib.optionalString withSystemd "-ludev")
-+      "-L${boost186}/lib"
-+      "-lboost_log"
-+      "-lboost_log_setup"
-+    ];
-+  };
-+
-+  prePatch = ''
-+    sed -i 's|nlopt_cxx|nlopt|g' cmake/modules/FindNLopt.cmake
-+    sed -i 's|"libnoise/noise.h"|"noise/noise.h"|' src/libslic3r/PerimeterGenerator.cpp
-+    sed -i 's|"libnoise/noise.h"|"noise/noise.h"|' src/libslic3r/Feature/FuzzySkin/FuzzySkin.cpp
-+  ''
-+  # Fix build with wxWidgets 3.3.4
-+  # https://github.com/OrcaSlicer/OrcaSlicer/pull/16370
-+  + ''
-+    substituteInPlace src/slic3r/GUI/GUI_ObjectTable.cpp \
-+      --replace-fail "wxGridCellChoiceEditor::OnComboCloseUp(evt)" "wxGridCellChoiceEditor::DismissEditor()"
-+  '';
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "SLIC3R_STATIC" false)
-+    (lib.cmakeBool "SLIC3R_FHS" true)
-+    (lib.cmakeFeature "SLIC3R_GTK" "3")
-+    (lib.cmakeBool "BBL_RELEASE_TO_PUBLIC" true)
-+    (lib.cmakeBool "BBL_INTERNAL_TESTING" false)
-+    (lib.cmakeBool "SLIC3R_BUILD_TESTS" false)
-+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DGL_SILENCE_DEPRECATION")
-+    (lib.cmakeFeature "CMAKE_EXE_LINKER_FLAGS" "-Wl,--no-as-needed")
-+    (lib.cmakeBool "ORCA_VERSION_CHECK_DEFAULT" false)
-+    (lib.cmakeFeature "LIBNOISE_INCLUDE_DIR" "${libnoise}/include")
-+    (lib.cmakeFeature "LIBNOISE_LIBRARY_RELEASE" "${libnoise}/lib/libnoise-static.a")
-+    "-Wno-dev"
-+  ];
-+
-+  # Generate translation files
-+  postBuild = "( cd .. && ./scripts/run_gettext.sh )";
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix LD_LIBRARY_PATH : "$out/lib:${
-+        lib.makeLibraryPath [
-+          glew
-+        ]
-+      }"
-+      --set WEBKIT_DISABLE_COMPOSITING_MODE 1
-+      ${lib.optionalString withNvidiaGLWorkaround ''
-+        --set __GLX_VENDOR_LIBRARY_NAME mesa
-+        --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json
-+        --set MESA_LOADER_DRIVER_OVERRIDE zink
-+        --set GALLIUM_DRIVER zink
-+        --set WEBKIT_DISABLE_DMABUF_RENDERER 1
-+      ''}
-+    )
-+  '';
-+
-+  postInstall = ''
-+    rm $out/LICENSE.txt
-+  '';
-+
-+  meta = {
-+    description = "G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)";
-+    homepage = "https://github.com/OrcaSlicer/OrcaSlicer";
-+    changelog = "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      zhaofengli
-+      ovlach
-+      pinpox
-+      liberodark
-+      zraexy
-+    ];
-+    mainProgram = "orca-slicer";
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
-index 44a3ceb94b70..e4265cb113f9 100644
---- a/pkgs/by-name/or/orca-slicer/package.nix
-+++ b/pkgs/by-name/or/orca-slicer/package.nix
-@@ -1,262 +1,7 @@
+@@ -1,4 +1,7 @@
  {
--  clangStdenv,
--  lib,
--  binutils,
--  fetchFromGitHub,
--  fetchpatch,
--  cmake,
--  pkg-config,
--  wrapGAppsHook3,
--  boost186,
--  cereal,
--  cgal_5,
--  curl,
--  dbus,
--  draco,
--  eigen_5,
--  expat,
--  ffmpeg,
--  glew,
--  glfw,
--  glib,
--  glib-networking,
--  gmp,
--  gst_all_1,
--  gtest,
--  gtk3,
--  hicolor-icon-theme,
--  libsecret,
--  libpng,
--  mpfr,
--  nlopt,
--  opencascade-occt_7_6,
--  openvdb,
--  opencv,
--  systemdLibs,
--  onetbb,
--  webkitgtk_4_1,
--  wxwidgets_3_3,
--  libx11,
--  libnoise,
++  pname,
++  version,
++  meta,
+   clangStdenv,
+   lib,
+   binutils,
+@@ -38,8 +41,8 @@
+   wxwidgets_3_3,
+   libx11,
+   libnoise,
 -  withSystemd ? clangStdenv.hostPlatform.isLinux,
-+  stdenvNoCC,
-+  callPackage,
-+  withSystemd ? stdenvNoCC.hostPlatform.isLinux,
-   withNvidiaGLWorkaround ? false,
+-  withNvidiaGLWorkaround ? false,
++  withSystemd,
++  withNvidiaGLWorkaround,
  }:
--let
--  wxGTK' =
--    (wxwidgets_3_3.override {
--      withPrivateFonts = true;
--      withWebKit = true;
--      withEGL = true;
--    }).overrideAttrs
--      (old: {
--        buildInputs = old.buildInputs ++ [ libsecret ];
--        configureFlags = old.configureFlags ++ [
--          # Disable noisy debug dialogs
--          "--enable-debug=no"
--          "--enable-secretstore"
--        ];
--      });
--in
--# Build with clang even on Linux, because GCC uses absolutely obscene amounts of memory
--# on this particular code base (OOM with 32GB memory and --cores 16 on GCC, succeeds
--# with --cores 32 on clang).
--clangStdenv.mkDerivation (finalAttrs: {
+ let
+   wxGTK' =
+@@ -61,8 +64,7 @@ in
+ # on this particular code base (OOM with 32GB memory and --cores 16 on GCC, succeeds
+ # with --cores 32 on clang).
+ clangStdenv.mkDerivation (finalAttrs: {
 -  pname = "orca-slicer";
 -  version = "2.4.2";
--
--  src = fetchFromGitHub {
--    owner = "OrcaSlicer";
--    repo = "OrcaSlicer";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-gUwLC0XkeohEdL0EScdOrA8MWXGuR8kUfezoQsk9i/A=";
--  };
--
--  __structuredAttrs = true;
--  strictDeps = true;
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    wrapGAppsHook3
--    wxGTK'
--  ];
--
--  buildInputs = [
--    binutils
--    (boost186.override {
--      enableShared = true;
--      enableStatic = false;
--      extraFeatures = [
--        "log"
--        "thread"
--        "filesystem"
--      ];
--    })
--    boost186.dev
--    cereal
--    cgal_5
--    curl
--    dbus
--    draco
--    eigen_5
--    expat
--    ffmpeg
--    glew
--    glfw
--    glib
--    glib-networking
--    gmp
--    gst_all_1.gstreamer
--    gst_all_1.gst-plugins-base
--    gst_all_1.gst-plugins-bad
--    (gst_all_1.gst-plugins-good.override { gtkSupport = true; })
--    gtk3
--    hicolor-icon-theme
--    libsecret
--    libpng
--    mpfr
--    nlopt
--    opencascade-occt_7_6
--    openvdb
--    onetbb
--    webkitgtk_4_1
--    wxGTK'
--    libx11
--    opencv.cxxdev
--    libnoise
--  ]
--  ++ lib.optionals withSystemd [ systemdLibs ]
--  ++ finalAttrs.checkInputs;
--
--  patches = [
--    # Fix for webkitgtk linking
--    ./patches/0001-not-for-upstream-CMakeLists-Link-against-webkit2gtk-.patch
--    # Link opencv_core and opencv_imgproc instead of opencv_world
--    ./patches/dont-link-opencv-world-orca.patch
--    # The changeset from https://github.com/OrcaSlicer/OrcaSlicer/pull/7650, can be removed when that PR gets merged
--    # Allows disabling the update nag screen
--    (fetchpatch {
--      name = "pr-7650-configurable-update-check.patch";
--      url = "https://github.com/OrcaSlicer/OrcaSlicer/commit/300df7c99b0a2173f645c8bf40e8758eb5f2c486.patch";
--      hash = "sha256-hgQeagPhS3aNQoFSq0S+Ch60ygm81uHMIvGopw/AZT8=";
--    })
--
--    # some patches are required for linux kernel 7.2.9 / Mesa 26.2.4 or else some GL stuff crashes
--    (fetchpatch {
--      name = "pr-15873-fix-slice-crash.patch";
--      url = "https://github.com/OrcaSlicer/OrcaSlicer/commit/42009cf385381216d86b724c2c8532a497463b61.patch";
--      hash = "sha256-9GpG8S6PgaAylW/sI3mriRdZ+2sck381pVewN6xVNmE=";
--    })
--    (fetchpatch {
--      name = "pr-16109-fix-toolpath-freeze.patch";
--      url = "https://github.com/OrcaSlicer/OrcaSlicer/commit/36fb9905e5f99fc2bb1a1beef51c1acb9866c7dc.patch";
--      hash = "sha256-zijJ47O1H8x37uz0oxSqvPwvpIKFjAPb3kjEtW0wp/Y=";
--    })
--
--    # Pick https://github.com/prusa3d/PrusaSlicer/pull/14207 to remove unused and insecure ilmbase dependency
--    ./patches/no-ilmbase.patch
--  ];
--
--  doCheck = true;
--  checkInputs = [ gtest ];
--
--  separateDebugInfo = true;
--
--  env = {
--    NLOPT = nlopt;
--
--    NIX_CFLAGS_COMPILE = toString [
--      "-Wno-ignored-attributes"
--      "-I${opencv.out}/include/opencv4"
--      "-Wno-error=incompatible-pointer-types"
--      "-Wno-error=format-security"
--      "-Wno-uninitialized"
--      "-Wno-unused-result"
--      "-Wno-deprecated-declarations"
--      "-Wno-format-overflow"
--      "-DBOOST_ALLOW_DEPRECATED_HEADERS"
--      "-DBOOST_MATH_DISABLE_STD_FPCLASSIFY"
--      "-DBOOST_MATH_NO_LONG_DOUBLE_MATH_FUNCTIONS"
--      "-DBOOST_MATH_DISABLE_FLOAT128"
--      "-DBOOST_MATH_NO_QUAD_SUPPORT"
--      "-DBOOST_MATH_MAX_FLOAT128_DIGITS=0"
--      "-DBOOST_CSTDFLOAT_NO_LIBQUADMATH_SUPPORT"
--      "-DBOOST_MATH_DISABLE_FLOAT128_BUILTIN_FPCLASSIFY"
--    ];
--
--    NIX_LDFLAGS = toString [
--      (lib.optionalString withSystemd "-ludev")
--      "-L${boost186}/lib"
--      "-lboost_log"
--      "-lboost_log_setup"
--    ];
--  };
--
--  prePatch = ''
--    sed -i 's|nlopt_cxx|nlopt|g' cmake/modules/FindNLopt.cmake
--    sed -i 's|"libnoise/noise.h"|"noise/noise.h"|' src/libslic3r/PerimeterGenerator.cpp
--    sed -i 's|"libnoise/noise.h"|"noise/noise.h"|' src/libslic3r/Feature/FuzzySkin/FuzzySkin.cpp
--  ''
--  # Fix build with wxWidgets 3.3.4
--  # https://github.com/OrcaSlicer/OrcaSlicer/pull/16370
--  + ''
--    substituteInPlace src/slic3r/GUI/GUI_ObjectTable.cpp \
--      --replace-fail "wxGridCellChoiceEditor::OnComboCloseUp(evt)" "wxGridCellChoiceEditor::DismissEditor()"
--  '';
--
--  cmakeFlags = [
--    (lib.cmakeBool "SLIC3R_STATIC" false)
--    (lib.cmakeBool "SLIC3R_FHS" true)
--    (lib.cmakeFeature "SLIC3R_GTK" "3")
--    (lib.cmakeBool "BBL_RELEASE_TO_PUBLIC" true)
--    (lib.cmakeBool "BBL_INTERNAL_TESTING" false)
--    (lib.cmakeBool "SLIC3R_BUILD_TESTS" false)
--    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DGL_SILENCE_DEPRECATION")
--    (lib.cmakeFeature "CMAKE_EXE_LINKER_FLAGS" "-Wl,--no-as-needed")
--    (lib.cmakeBool "ORCA_VERSION_CHECK_DEFAULT" false)
--    (lib.cmakeFeature "LIBNOISE_INCLUDE_DIR" "${libnoise}/include")
--    (lib.cmakeFeature "LIBNOISE_LIBRARY_RELEASE" "${libnoise}/lib/libnoise-static.a")
--    "-Wno-dev"
--  ];
--
--  # Generate translation files
--  postBuild = "( cd .. && ./scripts/run_gettext.sh )";
--
--  preFixup = ''
--    gappsWrapperArgs+=(
--      --prefix LD_LIBRARY_PATH : "$out/lib:${
--        lib.makeLibraryPath [
--          glew
--        ]
--      }"
--      --set WEBKIT_DISABLE_COMPOSITING_MODE 1
--      ${lib.optionalString withNvidiaGLWorkaround ''
--        --set __GLX_VENDOR_LIBRARY_NAME mesa
--        --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json
--        --set MESA_LOADER_DRIVER_OVERRIDE zink
--        --set GALLIUM_DRIVER zink
--        --set WEBKIT_DISABLE_DMABUF_RENDERER 1
--      ''}
--    )
--  '';
--
--  postInstall = ''
--    rm $out/LICENSE.txt
--  '';
++  inherit pname version meta;
+ 
+   src = fetchFromGitHub {
+     owner = "OrcaSlicer";
+@@ -243,20 +245,4 @@ clangStdenv.mkDerivation (finalAttrs: {
+   postInstall = ''
+     rm $out/LICENSE.txt
+   '';
 -
 -  meta = {
 -    description = "G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)";
@@ -555,5 +70,46 @@ index 44a3ceb94b70..e4265cb113f9 100644
 -    mainProgram = "orca-slicer";
 -    platforms = lib.platforms.linux;
 -  };
--})
-+callPackage ./linux.nix { inherit withSystemd withNvidiaGLWorkaround; }
+ })
+diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
+index e4265cb113f9..fbabb04cc611 100644
+--- a/pkgs/by-name/or/orca-slicer/package.nix
++++ b/pkgs/by-name/or/orca-slicer/package.nix
+@@ -1,7 +1,36 @@
+ {
++  lib,
+   stdenvNoCC,
+   callPackage,
+   withSystemd ? stdenvNoCC.hostPlatform.isLinux,
+   withNvidiaGLWorkaround ? false,
+ }:
+-callPackage ./linux.nix { inherit withSystemd withNvidiaGLWorkaround; }
++let
++  pname = "orca-slicer";
++  version = "2.4.2";
++
++  meta = {
++    description = "G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)";
++    homepage = "https://github.com/OrcaSlicer/OrcaSlicer";
++    changelog = "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v${version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [
++      zhaofengli
++      ovlach
++      pinpox
++      liberodark
++      zraexy
++    ];
++    mainProgram = "orca-slicer";
++    platforms = lib.platforms.linux;
++  };
++in
++callPackage ./linux.nix {
++  inherit
++    pname
++    version
++    meta
++    withSystemd
++    withNvidiaGLWorkaround
++    ;
++}
