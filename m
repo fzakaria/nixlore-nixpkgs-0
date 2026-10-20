@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tarts: 0.1.26 -> 0.1.27
-Date: Tue, 20 Oct 2026 08:59:08 +0000
-Message-ID: <576300.patch.24cc41d18638@nixpkgs.nixlore.dev>
-In-Reply-To: <576300@nixpkgs.nixlore.dev>
-References: <576300@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sure:_0.7.2_=E2=86=92_v0.7.5-hotfix.2?=
+Date: Tue, 20 Oct 2026 09:03:58 +0000
+Message-ID: <576301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576300/commits/24cc41d18638aaf60e954ee5c9c03f3f99af0d66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576301
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tarts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- fix update script `nixfmt: command not found`
+- drop CVE patch, since that has been merged since v0.7.3
 
-diff --git a/pkgs/by-name/ta/tarts/package.nix b/pkgs/by-name/ta/tarts/package.nix
-index 10a39352f403..02fe4ad9ade4 100644
---- a/pkgs/by-name/ta/tarts/package.nix
-+++ b/pkgs/by-name/ta/tarts/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tarts";
--  version = "0.1.26";
-+  version = "0.1.27";
- 
-   src = fetchFromGitHub {
-     owner = "oiwn";
-     repo = "tarts";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-IhK74R43ylJqT7eESY/ko/0+PfvJeJav/lERrVM0ZOA=";
-+    hash = "sha256-usGipUUUIZUxTzNSiq0Dv/g5oFgRJMmLUzbaIAWojws=";
-   };
- 
--  cargoHash = "sha256-gMifRr9cTLIOz6jbjYDUS/JQJL/lOfYzt8w0PT9+Q+M=";
-+  cargoHash = "sha256-RR+mjmHotlVrBVUMoGKIrEchWwIDarqhSsjLp8NbOBQ=";
- 
-   meta = {
-     description = "Screen saves and visual effects for your terminal";
+https://github.com/we-promise/sure/compare/v0.7.2...v0.7.5-hotfix.2
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576301
+base-commit: cc5ccf9c45622a370db94174f49b736940c9b2d1
