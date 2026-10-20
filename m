@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcint: 6.1.3 -> 6.2.0
-Date: Tue, 20 Oct 2026 03:40:09 +0000
-Message-ID: <575112.c6282782308@nixpkgs.nixlore.dev>
-In-Reply-To: <575112@nixpkgs.nixlore.dev>
-References: <575112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gdown: 6.4.1 -> 6.5.2
+Date: Tue, 20 Oct 2026 03:45:10 +0000
+Message-ID: <575181.c6282845644@nixpkgs.nixlore.dev>
+In-Reply-To: <575181@nixpkgs.nixlore.dev>
+References: <575181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575112#issuecomment-6282782308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575181#issuecomment-6282845644
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
 
-Command: `nixpkgs-review pr 575112`
-Commit: [`144d91586e2a0deeca6479bf6dc72aee8d638d85`](https://github.com/NixOS/nixpkgs/commit/144d91586e2a0deeca6479bf6dc72aee8d638d85) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/144d91586e2a0deeca6479bf6dc72aee8d638d85..pull/575112/head))
-Merge: [`179396d1f99ff9e67323d7681626ab980f4b394f`](https://github.com/NixOS/nixpkgs/commit/179396d1f99ff9e67323d7681626ab980f4b394f)
+Command: `nixpkgs-review pr 575181`
+Commit: [`5df11142432f5f8a6f72e521eb490e39424a2adc`](https://github.com/NixOS/nixpkgs/commit/5df11142432f5f8a6f72e521eb490e39424a2adc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5df11142432f5f8a6f72e521eb490e39424a2adc..pull/575181/head))
+Merge: [`1518fb308f373279be8948639647934a3fdfbef7`](https://github.com/NixOS/nixpkgs/commit/1518fb308f373279be8948639647934a3fdfbef7)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39361159198/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39356876899/attempts/1
 
 Download packages from cache:
 
@@ -32,15 +32,16 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/j9vawmfl8y828f3i48qdjklphk18wiqa-python3.14-dftd3-1.6.0-dist \
-  /nix/store/29rfmp5vvw2kk24bbz4m269q4v2hykss-python3.14-pyscf-2.14.0-dist \
-  /nix/store/c3da3sf45schdbjw13j7627ikkhf1np9-python3.14-pyscf-2.14.0 \
-  /nix/store/3xhg7kf14x6fi8bn4lf77i1f2lwc9kwc-python3.13-dftd3-1.6.0 \
-  /nix/store/qc2fvqadhzxbb4cvw4lrp86lcps3gvip-python3.14-dftd3-1.6.0 \
-  /nix/store/2awr2ay5ibsq6vhi620kq1srqygx4pgn-python3.13-pyscf-2.14.0-dist \
-  /nix/store/ncfbsvhf3ym1sqihd1avxc7zs79fwm5y-python3.13-dftd3-1.6.0-dist \
-  /nix/store/jlnwz1zlr245xqzc0ymqv0p8yjbilh88-libcint-6.2.0 \
-  /nix/store/226zfmy3lkmg6af0ax3kmfr4y2zp8lim-python3.13-pyscf-2.14.0
+  /nix/store/9l3f2i5ilyrpn6j41a8hmgzcy8l3dks1-python3.13-gdown-6.4.2-dist \
+  /nix/store/7qv6dpn61b6ms43vagsbyvxliw5ylh8f-python3.13-deepface-0.0.100-dist \
+  /nix/store/bjcvlm3mmad3ad5821qgfdbr33w3kihk-python3.13-deepface-0.0.100 \
+  /nix/store/4gbc0lv80bbwf8wbyrxz5ciiy0sglv6i-python3.13-retina-face-0.0.17-dist \
+  /nix/store/hnk1f851iiyi7p22hdmhrfw76rli87n8-python3.13-retina-face-0.0.17 \
+  /nix/store/wmbj9rsd0vb09pb4lbccr47v9ixqjmwb-python3.14-gdown-6.4.2-dist \
+  /nix/store/sv725mi13hdymhwcci8xkjhjrbkicjgb-python3.14-gdown-6.4.2 \
+  /nix/store/rhkb0ic0lkmrpnbciwqfw3sk06fslncg-python3.14-gdown-6.4.2-dist \
+  /nix/store/f6i6a5m23sb07kj99siiad110m58hqgq-python3.14-gdown-6.4.2 \
+  /nix/store/ar9x6kx9irb8hny3rjm0h6cbh41c5azq-python3.13-gdown-6.4.2
 ```
 - `aarch64-linux`
 ```shell
@@ -50,52 +51,60 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ihm739m1p06jqcah895nik3y3gmj9rdd-libcint-6.2.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/rxablp20mc83cmkr4x72xkgk3sb2pmwd-python3.14-pyscf-2.14.0-dist \
-  /nix/store/khkrddrzpp2f1ifm68m29mgmxnyvsf7i-python3.13-pyscf-2.14.0 \
-  /nix/store/zwby6ayq4a6p51p2d7885w81dsdlmim5-libcint-6.2.0 \
-  /nix/store/4ga52dp813crid02svq4gjplnjzgs6cc-python3.13-pyscf-2.14.0-dist \
-  /nix/store/2vkpisycp57zax3wncy6skwlcg5dmlx1-python3.14-pyscf-2.14.0
+  /nix/store/6lmwf2ywnmkhlg8q9436yagki0sfrsw9-python3.14-gdown-6.4.2-dist \
+  /nix/store/w7jw9b77qy4p0a1v4gmhxc4yl6lw4nyn-python3.13-deepface-0.0.100 \
+  /nix/store/4djhfl6c27sjhf9sl5ksrqzz0imrs0kd-python3.13-retina-face-0.0.17 \
+  /nix/store/1yxhha557005l5iwjq2ggx2437k690dl-python3.14-gdown-6.4.2 \
+  /nix/store/jqqp5cj9qlcd0akzc4ngjqgfw73rncpq-python3.13-gdown-6.4.2-dist \
+  /nix/store/kgxrqsab5g3292nq1aabj1adm9ky3442-python3.13-deepface-0.0.100-dist \
+  /nix/store/4l552hryb6icfzi80bff40m96x5a891k-python3.13-gdown-6.4.2 \
+  /nix/store/fncivnvf20wn2pzwjr3whdh3bf453w77-python3.14-gdown-6.4.2-dist \
+  /nix/store/ag6frap85xdsixysrkv8cc9kalb6vmay-python3.14-gdown-6.4.2 \
+  /nix/store/cn39ln3mchv18m74sp7611saqn7wqvf5-python3.13-retina-face-0.0.17-dist
 ```
 ---
 ### `x86_64-linux`
 
+  :x: 4 packages failed to build:
+
+- python313Packages.mjviser
+- python313Packages.viser
+- python314Packages.viser
+- python314Packages.mjviser
+
   :white_check_mark: 5 packages built:
 
-- libcint
-- python313Packages.pyscf
-- python314Packages.pyscf
-- python314Packages.simple-dftd3
-- python313Packages.simple-dftd3
+- gdown
+- python313Packages.gdown
+- python314Packages.gdown
+- python313Packages.retina-face
+- python313Packages.deepface
 
 ---
 ### `aarch64-linux`
 
   :x: 4 packages failed to build:
 
-- python313Packages.pyscf
-- python314Packages.pyscf
-- python314Packages.simple-dftd3
-- python313Packages.simple-dftd3
+- python313Packages.mjviser
+- python313Packages.viser
+- python314Packages.viser
+- python314Packages.mjviser
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- libcint
+- gdown
+- python313Packages.gdown
+- python313Packages.retina-face
+- python313Packages.deepface
+- python314Packages.gdown
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+  :x: 5 packages failed to build:
 
-- libcint
-- python313Packages.pyscf
-- python314Packages.pyscf
+- gdown
+- python313Packages.gdown
+- python313Packages.viser
+- python314Packages.gdown
+- python314Packages.viser
