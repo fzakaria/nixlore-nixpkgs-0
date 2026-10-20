@@ -1,25 +1,27 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: run pre/post hooks automatically
-Date: Tue, 20 Oct 2026 10:37:30 +0000
-Message-ID: <570194.rc4324030079@nixpkgs.nixlore.dev>
-In-Reply-To: <570194.rc4308848859@nixpkgs.nixlore.dev>
-References: <570194@nixpkgs.nixlore.dev> <570194.rc4308848859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitritter: init at 2026-10
+Date: Tue, 20 Oct 2026 10:39:43 +0000
+Message-ID: <570483.c6289036571@nixpkgs.nixlore.dev>
+In-Reply-To: <570483@nixpkgs.nixlore.dev>
+References: <570483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570194#discussion_r4324030079
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570483#issuecomment-6289036571
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
-> @@ -112,9 +112,13 @@ buildPythonPackage rec {
->      # overridePythonAttrs is not available in finalAttrs.finalPackage
->      pytest = granian.overridePythonAttrs {
->        pname = "granian-with-check-phase";
-> +
-> +      preHook = ''
-> +        runHookDone[preBuild]=1
-> +      '';
+## `nixpkgs-review` result
 
-I don't understand what is the purpose of this override (`preBuild` is no-op by default, and I don't really see reason to prevent customization), but let's keep exact semantics as before, and maybe clean it up later.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570483`
+Commit: `15a9d4dd082f4e084ddec4877613279acdb92c6b`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bitritter
