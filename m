@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux-7.2.11-modules (with netatop in boot.extraModulePackages)
-Date: Tue, 20 Oct 2026 10:40:48 +0000
-Message-ID: <576271.c6289054809@nixpkgs.nixlore.dev>
-In-Reply-To: <576271@nixpkgs.nixlore.dev>
-References: <576271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tensordict: 0.14.3 -> 0.15.2
+Date: Tue, 20 Oct 2026 10:41:47 +0000
+Message-ID: <576101.merged.1792492907@nixpkgs.nixlore.dev>
+In-Reply-To: <576101@nixpkgs.nixlore.dev>
+References: <576101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576271#issuecomment-6289054809
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576101
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I have never touched `netatop`, but close enough to review a pre-tested one-line change for being generally reasonable!
+Merged into master as 808c292b074c78a97f720c17ece3a77a7d9a4281.
