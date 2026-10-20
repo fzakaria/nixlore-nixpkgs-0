@@ -1,15 +1,17 @@
-From: "AWildLeon" <AWildLeon@users.noreply.github.com>
+From: "benhaskins" <benhaskins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] technitium-dns-server-library: fix src.tag
-Date: Tue, 20 Oct 2026 20:01:05 +0000
-Message-ID: <576527.c6300232635@nixpkgs.nixlore.dev>
-In-Reply-To: <576527@nixpkgs.nixlore.dev>
-References: <576527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 18.23.0 -> 18.24.1
+Date: Tue, 20 Oct 2026 20:01:48 +0000
+Message-ID: <576384.c6300248892@nixpkgs.nixlore.dev>
+In-Reply-To: <576384@nixpkgs.nixlore.dev>
+References: <576384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576527#issuecomment-6300232635
-X-GitHub-Login: AWildLeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576384#issuecomment-6300248892
+X-GitHub-Login: benhaskins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Did you have any issue with test `capture_starts_when_the_config_turns_it_on` failing?
+
+I was making my own overlay and had to disable that one as well as `postgres_authenticates_with_the_password_file`
