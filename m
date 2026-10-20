@@ -1,81 +1,50 @@
-From: "Dan Lock" <codenil@proton.me>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.powercalc: 1.26.0 -> 1.26.1
-Date: Tue, 20 Oct 2026 14:07:04 +0000
-Message-ID: <576420.patch.eaec6d2b045a@nixpkgs.nixlore.dev>
-In-Reply-To: <576420@nixpkgs.nixlore.dev>
-References: <576420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] net-cpp: Disable -Werror
+Date: Tue, 20 Oct 2026 14:07:06 +0000
+Message-ID: <576421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576420/commits/eaec6d2b045a364d578e9c95dbfc2075cfda90be
-X-GitHub-Login: CodedNil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576421
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/powercalc/package.nix   | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+New deprecations in Boost 1.90, needs adjustment upstream.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/powercalc/package.nix b/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-index 563063c4fcfd..1153b8a7262e 100644
---- a/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-@@ -8,37 +8,37 @@
- 
-   # tests
-   aioresponses,
-+  gitMinimal,
-   gitpython,
--  home-assistant,
-   jsonschema,
-   pytest-freezegun,
-   pytest-homeassistant-custom-component,
-   pytestCheckHook,
- }:
- 
--buildHomeAssistantComponent rec {
-+buildHomeAssistantComponent (finalAttrs: {
-   owner = "bramstroker";
-   domain = "powercalc";
--  version = "1.26.0";
-+  version = "1.26.1";
- 
-   src = fetchFromGitHub {
--    inherit owner;
-+    owner = "bramstroker";
-     repo = "homeassistant-powercalc";
--    tag = "v${version}";
--    hash = "sha256-XUHQYHZ4PMkxobENb3xo2W7MGju/vN+iJfI6NVaP+RM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-oeOQ4h+sCSqHn+li9R5q26LGE+FOFzoD4iKQ+ZGIKjw=";
-   };
- 
-   dependencies = [ numpy ];
- 
-   nativeCheckInputs = [
-     aioresponses
-+    gitMinimal
-     gitpython
-     jsonschema
-     pytest-freezegun
-     pytest-homeassistant-custom-component
-     pytestCheckHook
--  ]
--  ++ home-assistant.getPackages "camera" home-assistant.python3Packages;
-+  ];
- 
-   preCheck = ''
-     patchShebangs --build tests/setup.sh
-@@ -46,10 +46,10 @@ buildHomeAssistantComponent rec {
-   '';
- 
-   meta = {
--    changelog = "https://github.com/bramstroker/homeassistant-powercalc/releases/tag/${src.tag}";
-+    changelog = "https://github.com/bramstroker/homeassistant-powercalc/releases/tag/${finalAttrs.src.tag}";
-     description = "Custom Home Assistant component for virtual power sensors";
-     homepage = "https://github.com/bramstroker/homeassistant-powercalc";
-     maintainers = with lib.maintainers; [ CodedNil ];
-     license = lib.licenses.mit;
-   };
--}
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+  Everything I do is 100% Human Slop :green_heart:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576421
+base-commit: fa5ba0dc33921c0a07339f3ad33f677d10bbc8b7
