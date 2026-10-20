@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencommit: 3.3.10 -> 3.3.11
-Date: Tue, 20 Oct 2026 19:39:39 +0000
-Message-ID: <576223.r5590677349@nixpkgs.nixlore.dev>
-In-Reply-To: <576223@nixpkgs.nixlore.dev>
-References: <576223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toml-sort: 0.24.4 -> 0.25.0
+Date: Tue, 20 Oct 2026 19:40:14 +0000
+Message-ID: <576228.r5590684746@nixpkgs.nixlore.dev>
+In-Reply-To: <576228@nixpkgs.nixlore.dev>
+References: <576228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576223#pullrequestreview-5590677349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576228#pullrequestreview-5590684746
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
