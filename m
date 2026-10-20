@@ -1,19 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.48 -> 0.3.49
-Date: Tue, 20 Oct 2026 08:48:35 +0000
-Message-ID: <576180.r5582800549@nixpkgs.nixlore.dev>
-In-Reply-To: <576180@nixpkgs.nixlore.dev>
-References: <576180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libperseus-sdr: init at 0.8.2
+Date: Tue, 20 Oct 2026 08:48:38 +0000
+Message-ID: <576256.rc4323140209@nixpkgs.nixlore.dev>
+In-Reply-To: <576256.rc4323127295@nixpkgs.nixlore.dev>
+References: <576256@nixpkgs.nixlore.dev> <576256.rc4323127295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576180#pullrequestreview-5582800549
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576256#discussion_r4323140209
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sd/sdrpp/package.nix b/pkgs/by-name/sd/sdrpp/package.nix
+> @@ -28,8 +28,8 @@
+>    limesdr_source ? true,
+>    limesuite,
+>    network_source ? true,
+> -  # needs libperseus-sdr, not yet available in nixpks
+> -  perseus_source ? false,
+> +  perseus_source ? true,
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+:thinking:
