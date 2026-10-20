@@ -1,53 +1,53 @@
-From: "Merrkry" <merrkry@tsubasa.moe>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] materialgram: 7.0.5.1 -> 7.3.1.1
-Date: Tue, 20 Oct 2026 23:51:54 +0000
-Message-ID: <576599.patch.42bcac17024c@nixpkgs.nixlore.dev>
-In-Reply-To: <576599@nixpkgs.nixlore.dev>
-References: <576599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud{33,34,35}: use symlink to cacerts instead of vendored bundle
+Date: Tue, 20 Oct 2026 23:56:45 +0000
+Message-ID: <576600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576599/commits/42bcac17024c7d2d02d99056eaef130963c84e52
-X-GitHub-Login: merrkry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576600
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kukuruzka165/materialgram/releases/tag/v7.3.1.1
+Opted to use `ca-no-trust-rules-bundle.crt` as there are do not seem to be trust rules in Nextcloud (most PHP applications don't anyway)
 
-Remove the CVE-2026-107181 vulnerability marker because this release
-includes the IPC record injection fix.
+Related to: https://github.com/NixOS/nixpkgs/issues/576541
 
-Assisted-by: Codex (gpt-6.1-sol)
+This was annoying to test, I cherry-picked it for my two instances and the version check seemed to be able to contact Nextcloud, therefore it's pretty safe to say the application is able to load the bundle. I have never touched Nextcloud packaging though, so not entirely sure, just did the work as I have multiple instances to test on anyway :)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ma/materialgram/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
-index 03ffde0a42ab..0da07fbc7ff4 100644
---- a/pkgs/by-name/ma/materialgram/package.nix
-+++ b/pkgs/by-name/ma/materialgram/package.nix
-@@ -11,12 +11,12 @@ telegram-desktop.override {
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
-     finalAttrs: previousAttrs: {
-       pname = "materialgram-unwrapped";
--      version = "7.0.5.1";
-+      version = "7.3.1.1";
- 
-       src = fetchFromGitHub {
-         owner = "kukuruzka165";
-         repo = "materialgram";
--        hash = "sha256-OE7TbxFEYzTM2IB7HMokR3a+tsrg4n4cbHmRXPITykI=";
-+        hash = "sha256-7ov8GtHTS8nUADwah8KEg9j88ksZ8Eb6SlZc3z83UaM=";
-         tag = "v${finalAttrs.version}";
-         fetchSubmodules = true;
-       };
-@@ -35,9 +35,6 @@ telegram-desktop.override {
-           stellessia
-         ];
-         mainProgram = "materialgram";
--        knownVulnerabilities = [
--          "CVE-2026-107181: Telegram Desktop before 7.2.9 IPC Record Injection File Exfiltration via interpret: Scheme"
--        ];
-       };
-     }
-   );
+GitHub: https://github.com/NixOS/nixpkgs/pull/576600
+base-commit: 8fe4700e7ed586e0725176c7d97f461ee81c19ef
