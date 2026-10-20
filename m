@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cron-descriptor: 2.1.1 -> 2.2.1
-Date: Tue, 20 Oct 2026 01:43:30 +0000
-Message-ID: <576193.patch.df4688cf3e26@nixpkgs.nixlore.dev>
-In-Reply-To: <576193@nixpkgs.nixlore.dev>
-References: <576193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclip: 4.0.1 -> 4.0.4
+Date: Tue, 20 Oct 2026 01:44:34 +0000
+Message-ID: <576179.c6281372699@nixpkgs.nixlore.dev>
+In-Reply-To: <576179@nixpkgs.nixlore.dev>
+References: <576179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576193/commits/df4688cf3e268ac5af877402d2fa620892a80bde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576179#issuecomment-6281372699
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cron-descriptor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
-index e00adee724e1..314bd04c12fc 100644
---- a/pkgs/development/python-modules/cron-descriptor/default.nix
-+++ b/pkgs/development/python-modules/cron-descriptor/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "cron-descriptor";
--  version = "2.1.1";
-+  version = "2.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Salamek";
-     repo = "cron-descriptor";
-     tag = version;
--    hash = "sha256-OWafUSXupK5lrZzYquyBGGWuhn1e1Bxw1Z+YI9Fkqkw=";
-+    hash = "sha256-V+NzYUg+8umSgUZmxIa4N2gJ0ojm3kyanJJx5JdV7e4=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576179`
+Commit: `6288fe6eafef879d0b5817146d66ca9a6bda704c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- rclip
