@@ -1,15 +1,46 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: fix mingw build target
-Date: Tue, 20 Oct 2026 12:16:57 +0000
-Message-ID: <571545.merged.1792498617@nixpkgs.nixlore.dev>
-In-Reply-To: <571545@nixpkgs.nixlore.dev>
-References: <571545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: keep enough to rebuild images from `vmlinux`
+Date: Tue, 20 Oct 2026 14:31:35 +0000
+Message-ID: <571170.c6293296924@nixpkgs.nixlore.dev>
+In-Reply-To: <571170@nixpkgs.nixlore.dev>
+References: <571170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571545
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571170#issuecomment-6293296924
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1af2d89b848f83a19c5add8ead6e37ce71b05961.
+Commit a43236f0859d073bf65388fd89c1a9cad6eeb8cf breaks building the modules on my NixOS config:
+```nix
+structuredAttrs is enabled
+pkgs.buildEnv error: two given paths contain a conflicting subpath:
+  `/nix/store/93n5879v79ljfdhaglr8p4kxndrgmq0d-v4l2loopback-0.15.4/lib/modules/7.2.11/modules.dep' and
+  `/nix/store/36c6ybh6gv1mbnfq5n5sbqy2ghbdcgsa-linux-7.2.11-modules/lib/modules/7.2.11/modules.dep'
+hint: this may be caused by two different versions of the same package in buildEnv's `paths` parameter
+hint: `pkgs.nix-diff` can be used to compare derivations
+```
+
+Confirmed this by reverting.
+
+kernel/boot config:
+```nix
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.initrd.availableKernelModules = [
+    "xhci_pci"
+    "thunderbolt"
+    "nvme"
+    "usbhid"
+    "usb_storage"
+    "sd_mod"
+  ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-intel" "usblp" ];
+  boot.extraModulePackages = [ ];
+
+  hardware.enableRedistributableFirmware = true;
+  boot.initrd.systemd.enable = true;
+  boot.supportedFilesystems.ntfs = true;
+  boot.loader.systemd-boot.enable = true;
+```
