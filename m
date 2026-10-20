@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kruemmelspalter" <Kruemmelspalter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: linux: aggregateModules fails when external kernel modules lack .ko.cer files
-Date: Tue, 20 Oct 2026 17:28:31 +0000
-Message-ID: <575192.c6296991710@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 20:14:46 +0000
+Message-ID: <575192.c6300503908@nixpkgs.nixlore.dev>
 In-Reply-To: <575192@nixpkgs.nixlore.dev>
 References: <575192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575192#issuecomment-6296991710
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575192#issuecomment-6300503908
+X-GitHub-Login: Kruemmelspalter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openrazer PR #576293
+the same problem show up with `framework-laptop-kmod`
