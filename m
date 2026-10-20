@@ -1,54 +1,52 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osquery: use cacert for the default TLS server certs
-Date: Tue, 20 Oct 2026 19:21:06 +0000
-Message-ID: <576516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osquery: use cacert for the default TLS server certs
+Date: Tue, 20 Oct 2026 19:21:07 +0000
+Message-ID: <576516.patch.68f44528a12e@nixpkgs.nixlore.dev>
+In-Reply-To: <576516@nixpkgs.nixlore.dev>
+References: <576516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576516/commits/68f44528a12e9abd46d9cd87d2e5dcc03bc5f0fb
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-osquery shipped a vendored certs.pem bundle. It trusted AAA Certificate Services and emSign ECC Root CA - G3, so cacert updates did not apply. Replace it with a symlink to the cacert bundle. Point the default --tls_server_certs to that file instead of /opt/osquery.
-
-Related to: https://github.com/NixOS/nixpkgs/issues/576485
-Related to: https://github.com/NixOS/nixpkgs/issues/576541
+osquery shipped a vendored certs.pem bundle. It trusted AAA Certificate
+Services and emSign ECC Root CA - G3, so cacert updates did not apply.
+Replace it with a symlink to the cacert bundle. Point the default
+--tls_server_certs to that file instead of /opt/osquery.
 
 Assisted-by: Claude Code (claude-opus-5)
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576516
-base-commit: 82139be77c4868460084cc6d78a8412590ede8d4
+ pkgs/by-name/os/osquery/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/os/osquery/package.nix b/pkgs/by-name/os/osquery/package.nix
+index 2fbbcf44b880..80164fc7210c 100644
+--- a/pkgs/by-name/os/osquery/package.nix
++++ b/pkgs/by-name/os/osquery/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  cacert,
+   cmake,
+   fetchFromGitHub,
+   fetchzip,
+@@ -60,6 +61,8 @@ stdenvNoCC.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace cmake/install_directives.cmake --replace "/control" "control"
++    substituteInPlace osquery/utils/config/default_paths.h \
++      --replace-fail '"/opt/osquery/share/osquery/certs/"' "\"$out/share/osquery/certs/\""
+   '';
+ 
+   configurePhase = ''
+@@ -79,6 +82,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   postInstall = ''
+     rm -rf $out/control
++    ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/osquery/certs/certs.pem
+     remove-references-to -t ${toolchain} $out/bin/osqueryd
+   '';
+ 
