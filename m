@@ -1,15 +1,17 @@
-From: "svistoi" <svistoi@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.framework-laptop-kmod: install module through modules_install
-Date: Tue, 20 Oct 2026 12:36:56 +0000
-Message-ID: <575818.c6290995976@nixpkgs.nixlore.dev>
-In-Reply-To: <575818@nixpkgs.nixlore.dev>
-References: <575818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-googlesheets-datasource: 2.7.0 -> 2.7.4
+Date: Tue, 20 Oct 2026 12:46:07 +0000
+Message-ID: <575695.r5585161722@nixpkgs.nixlore.dev>
+In-Reply-To: <575695@nixpkgs.nixlore.dev>
+References: <575695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575818#issuecomment-6290995976
-X-GitHub-Login: svistoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575695#pullrequestreview-5585161722
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I installed and tested this on my framework laptop prior to putting up the PR
+Approved.
+
+Reviewed-by: nagisa <nagisa@users.noreply.github.com>
