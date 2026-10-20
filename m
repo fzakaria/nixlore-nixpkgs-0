@@ -1,25 +1,21 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-desktop: 2.0.0 -> 2.0.0-unstable-2026-08-31
-Date: Tue, 20 Oct 2026 21:43:07 +0000
-Message-ID: <575247.rc4330655973@nixpkgs.nixlore.dev>
-In-Reply-To: <575247.patch.58a4a60f940f@nixpkgs.nixlore.dev>
-References: <575247@nixpkgs.nixlore.dev> <575247.patch.58a4a60f940f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-oneapi-toolkit: drop fortify from device code
+Date: Tue, 20 Oct 2026 21:49:32 +0000
+Message-ID: <575156.r5592211549@nixpkgs.nixlore.dev>
+In-Reply-To: <575156@nixpkgs.nixlore.dev>
+References: <575156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575247#discussion_r4330655973
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575156#pullrequestreview-5592211549
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jellyfin-desktop/package.nix b/pkgs/by-name/je/jellyfin-desktop/package.nix
-> @@ -15,13 +15,13 @@
->  }:
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "jellyfin-desktop";
-> -  version = "2.0.0";
-> +  version = "2.0.0-unstable-2026-08-31";
+Approved.
 
-Upstream calls this `2.0.0-dev`: https://github.com/jellyfin/jellyfin-desktop/blob/master/VERSION
+Oh nice! I remember just dropping the whole fortify hardening on another package, this is much more elegant though :>
 
-Thus maybe it would make sense to call the version "2.0.0-dev-2026-08-31"?
+Non-blocking, but it may be good to have a test for this that trips if `cc-wrapper` ever changes their logic regarding this
+
+Reviewed-by: kilyanni <kilyanni@users.noreply.github.com>
