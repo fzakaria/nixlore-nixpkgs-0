@@ -1,17 +1,17 @@
-From: "silentpager-rocks" <silentpager-rocks@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioipp: init at 0.20.0
-Date: Tue, 20 Oct 2026 06:54:55 +0000
-Message-ID: <573004.c6285235476@nixpkgs.nixlore.dev>
-In-Reply-To: <573004@nixpkgs.nixlore.dev>
-References: <573004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nest-asyncio2: 1.7.2 -> 1.7.4
+Date: Tue, 20 Oct 2026 08:57:36 +0000
+Message-ID: <572858.r5582902295@nixpkgs.nixlore.dev>
+In-Reply-To: <572858@nixpkgs.nixlore.dev>
+References: <572858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573004#issuecomment-6285235476
-X-GitHub-Login: silentpager-rocks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572858#pullrequestreview-5582902295
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, this would be a great addition to fix the ipp integration for Home Assistant.
+Approved.
 
-The code looks simple enough, could the be merged please @mweinelt?
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
