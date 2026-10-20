@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsda-doom: 0.30.0 -> 0.30.1
-Date: Tue, 20 Oct 2026 14:24:28 +0000
-Message-ID: <576314.c6293142346@nixpkgs.nixlore.dev>
-In-Reply-To: <576314@nixpkgs.nixlore.dev>
-References: <576314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gqlgen: 0.17.95 -> 0.17.97
+Date: Tue, 20 Oct 2026 14:24:34 +0000
+Message-ID: <576188.c6293143961@nixpkgs.nixlore.dev>
+In-Reply-To: <576188@nixpkgs.nixlore.dev>
+References: <576188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576314#issuecomment-6293142346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576188#issuecomment-6293143961
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gliczy wants to merge this PR.
+@skowalak wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Gliczy is a maintainer of all touched packages on the master branch.
+- :white_check_mark: skowalak is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: skowalak is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
