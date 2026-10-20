@@ -1,17 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: factorPackages.buildFactorApplication: does not appear to cache the compiler
-Date: Tue, 20 Oct 2026 17:29:23 +0000
-Message-ID: <576467.c6297008646@nixpkgs.nixlore.dev>
-In-Reply-To: <576467@nixpkgs.nixlore.dev>
-References: <576467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] more big security rebuilds to pull with cacert update
+Date: Tue, 20 Oct 2026 17:29:52 +0000
+Message-ID: <576481.r5589006521@nixpkgs.nixlore.dev>
+In-Reply-To: <576481@nixpkgs.nixlore.dev>
+References: <576481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576467#issuecomment-6297008646
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576481#pullrequestreview-5589006521
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, it’s just the way these comments came out seemed awfully suspicious.
-
-Either way, when you build a Factor application, largely you work in the listener & don’t build it with Nix often so hopefully caching isn’t a huge issue.
+The PR's base branch is set to `master`, but this PR causes 27467 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
