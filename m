@@ -1,57 +1,47 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.r8125: install modules through modules_install
-Date: Tue, 20 Oct 2026 22:05:29 +0000
-Message-ID: <576564.patch.c8f59668fb51@nixpkgs.nixlore.dev>
-In-Reply-To: <576564@nixpkgs.nixlore.dev>
-References: <576564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.zenpower: install modules through modules_install
+Date: Tue, 20 Oct 2026 22:06:39 +0000
+Message-ID: <576565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576564/commits/c8f59668fb51be4b824bf2041db93fcdd52e4928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576565
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/r8125/default.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/os-specific/linux/r8125/default.nix b/pkgs/os-specific/linux/r8125/default.nix
-index 3dfdeb25c814..d5b7ceabeb43 100644
---- a/pkgs/os-specific/linux/r8125/default.nix
-+++ b/pkgs/os-specific/linux/r8125/default.nix
-@@ -22,21 +22,28 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
- 
--  preBuild = ''
-+  # Allow changing BASEDIR with -C
-+  postPatch = ''
-     substituteInPlace src/Makefile --replace-fail "BASEDIR :=" "BASEDIR ?="
--    substituteInPlace src/Makefile --replace-fail "modules_install" "INSTALL_MOD_PATH=$out modules_install"
-   '';
- 
-   makeFlags = kernelModuleMakeFlags ++ [
-     "BASEDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+    "INSTALL_MOD_DIR=kernel/drivers/net/ethernet/realtek"
-+    "INSTALL_MOD_STRIP=1"
-+    "DEPMOD=true"
-   ];
- 
-   buildFlags = [ "modules" ];
- 
--  installPhase = ''
--    mkdir -p $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/realtek
--    cp src/r8125.ko $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/realtek/
--  '';
-+  installTargets = [ "modules_install" ];
-+
-+  installFlags = [
-+    "-C"
-+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "M=$(PWD)/src"
-+  ];
- 
-   meta = {
-     homepage = "https://salsa.debian.org/debian/r8125";
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576565
+base-commit: 0144a72aa1f781aee4660a06c8c21e6487c74ac6
