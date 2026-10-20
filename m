@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Periodic merge failure reporting
-Date: Tue, 20 Oct 2026 12:13:50 +0000
-Message-ID: <562905.c6290583946@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 18:11:35 +0000
+Message-ID: <562905.c6297829764@nixpkgs.nixlore.dev>
 In-Reply-To: <562905@nixpkgs.nixlore.dev>
 References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6290583946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6297829764
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/39420543407).
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/39472433706).
