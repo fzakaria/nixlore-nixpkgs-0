@@ -1,15 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.system76{,-io}: install modules through modules_install
-Date: Tue, 20 Oct 2026 20:32:11 +0000
-Message-ID: <575724.c6300839153@nixpkgs.nixlore.dev>
-In-Reply-To: <575724@nixpkgs.nixlore.dev>
-References: <575724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upki: 1.0.0-beta.3 -> 1.0.1
+Date: Tue, 20 Oct 2026 20:33:23 +0000
+Message-ID: <575646.r5591356417@nixpkgs.nixlore.dev>
+In-Reply-To: <575646@nixpkgs.nixlore.dev>
+References: <575646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575724#issuecomment-6300839153
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575646#pullrequestreview-5591356417
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 please don't spam with review requests, Sandro (a commiter) already reviewed and approved the PR, be patient
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
