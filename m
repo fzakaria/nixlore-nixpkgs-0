@@ -1,50 +1,52 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/26] rPackages.{tantivyr,telegramR,uqsa}: fix build
-Date: Tue, 20 Oct 2026 12:02:48 +0000
-Message-ID: <576371.patch.f994cbb318be@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/26] rPackages.{rpic,scanr,sezgi}: fix build
+Date: Tue, 20 Oct 2026 12:02:49 +0000
+Message-ID: <576371.patch.f0e73e45cd14@nixpkgs.nixlore.dev>
 In-Reply-To: <576371@nixpkgs.nixlore.dev>
 References: <576371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576371/commits/f994cbb318be3b04c964057329bd5294e1608d66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576371/commits/f0e73e45cd1496959c0b1ea8c1fa80109cb85945
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/r-modules/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 05b7498ec376..2fe695f62caa 100644
+index 2fe695f62caa..d0d0a2604acb 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -991,6 +991,11 @@ let
-     sysfonts = [ pkgs.pkg-config ];
-     systemfonts = [ pkgs.pkg-config ];
-     talib = [ pkgs.pkg-config ];
-+    tantivyr = with pkgs; [
+@@ -911,6 +911,10 @@ let
+       cargo
+       rustc
+     ];
++    rpic = with pkgs; [
 +      cargo
 +      rustc
 +    ];
-+    telegramR = [ pkgs.pkg-config ];
-     tergo = with pkgs; [
+     rrd = [ pkgs.pkg-config ];
+     rsamplr = with pkgs; [
        cargo
-       rustc
-@@ -1021,6 +1026,7 @@ let
-       cargo
+@@ -943,6 +947,10 @@ let
        rustc
      ];
-+    uqsa = [ pkgs.pkg-config ];
-     uuidx = with pkgs; [
+     sbrl = [ pkgs.gsl ]; # for gsl-config
++    scanr = with pkgs; [
++      cargo
++      rustc
++    ];
+     sceua = with pkgs; [
        cargo
        rustc
-@@ -1834,6 +1840,7 @@ let
-       zlib
-       zstd
+@@ -952,6 +960,7 @@ let
+       which
      ];
-+    uqsa = [ pkgs.gsl ];
-     vapour = [ pkgs.proj ];
-     vcfR = with pkgs; [ zlib ];
-     vcfppR = with pkgs; [
+     scorematchingad = [ pkgs.cmake ];
++    sezgi = [ pkgs.cargo ];
+     sf = with pkgs; [
+       pkg-config
+       gdal # for gdal-config
