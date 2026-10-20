@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrpc: init at 1.0.6
+Subject: Re: [PATCH 0/1] gitte: 0.10.1 -> 0.11.0
 Date: Tue, 20 Oct 2026 11:54:07 +0000
-Message-ID: <576243.merged.1792497247@nixpkgs.nixlore.dev>
-In-Reply-To: <576243@nixpkgs.nixlore.dev>
-References: <576243@nixpkgs.nixlore.dev>
+Message-ID: <576260.merged.1792497247@nixpkgs.nixlore.dev>
+In-Reply-To: <576260@nixpkgs.nixlore.dev>
+References: <576260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576243
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576260
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a40e73657e1e29d740a487eeb71969038489ee50.
+Merged into master as e2d3cbc1c77049c87cff1a68a68d033e7714817e.
