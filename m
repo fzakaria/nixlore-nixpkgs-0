@@ -1,45 +1,48 @@
-From: "afresquet" <29437693+afresquet@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] insomnia: 13.0.0 -> 13.3.1
-Date: Tue, 20 Oct 2026 13:54:21 +0000
-Message-ID: <576416.patch.bf3bba8c2361@nixpkgs.nixlore.dev>
-In-Reply-To: <576416@nixpkgs.nixlore.dev>
-References: <576416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wiredtiger: add riscv64-linux support
+Date: Tue, 20 Oct 2026 13:55:36 +0000
+Message-ID: <576417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576416/commits/bf3bba8c236169e9b7c9d21c7375b1c132495d6c
-X-GitHub-Login: afresquet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576417
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Kong/insomnia/releases/tag/core@13.3.1
----
- pkgs/by-name/in/insomnia/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/in/insomnia/package.nix b/pkgs/by-name/in/insomnia/package.nix
-index 1292d46639cc..cf6600dce61c 100644
---- a/pkgs/by-name/in/insomnia/package.nix
-+++ b/pkgs/by-name/in/insomnia/package.nix
-@@ -7,18 +7,18 @@
- }:
- let
-   pname = "insomnia";
--  version = "13.0.0";
-+  version = "13.3.1";
- 
-   src =
-     fetchurl
-       {
-         aarch64-darwin = {
-           url = "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.dmg";
--          hash = "sha256-sPl7KXC8Z13LFZvxuKg02iDbtrCxn//Yrr8AOOf3VD4=";
-+          hash = "sha256-rW5iYPCDFi5h6Hm5nyfWm5NK482/aBfdsoSs2KQwJlA=";
-         };
-         x86_64-linux = {
-           url = "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.AppImage";
--          hash = "sha256-PlcKBQnkmgU/SsLRKX7ohrGHm7B4hK9FMkplwlbFolI=";
-+          hash = "sha256-zKrbI9XAvi3euBeGXaGn+8NC2epm76m5RD+BCARBJdY=";
-         };
-       }
-       .${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] riscv64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576417
+base-commit: b86926a566e00e76cad1b4a0bb8417bfba11a1f4
