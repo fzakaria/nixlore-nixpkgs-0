@@ -1,41 +1,32 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] libdvdnav: add gst-plugins-bad to passthru.tests
-Date: Tue, 20 Oct 2026 00:52:51 +0000
-Message-ID: <576174.patch.b68a099b75f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] libdvdnav: modernize
+Date: Tue, 20 Oct 2026 00:52:52 +0000
+Message-ID: <576174.patch.e0faf755332b@nixpkgs.nixlore.dev>
 In-Reply-To: <576174@nixpkgs.nixlore.dev>
 References: <576174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576174/commits/b68a099b75f0247ed489e44499f86df1c2a772d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576174/commits/e0faf755332b334959a8b6cc49a1a0a29bb4b6f9
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Enable __structuredAttrs/strictDeps.
 ---
- pkgs/by-name/li/libdvdnav/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/li/libdvdnav/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/li/libdvdnav/package.nix b/pkgs/by-name/li/libdvdnav/package.nix
-index 9be7f2b94670..12a5597b7afb 100644
+index 12a5597b7afb..b549ea973cb3 100644
 --- a/pkgs/by-name/li/libdvdnav/package.nix
 +++ b/pkgs/by-name/li/libdvdnav/package.nix
-@@ -9,6 +9,10 @@
-   meson,
-   ninja,
-   libdvdread,
-+
-+  # for passthru.tests
-+  gst_all_1,
-+  vlc,
- }:
+@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "libdvdnav";
+   version = "7.0.0";
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -39,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++  strictDeps = true;
  
-     tests = {
-       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+      inherit (gst_all_1) gst-plugins-bad;
-     };
-   };
- 
+   src = fetchFromGitLab {
+     domain = "code.videolan.org";
