@@ -1,15 +1,17 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: make $ZIG_GLOBAL_CACHE_DIR fixed
-Date: Tue, 20 Oct 2026 04:12:38 +0000
-Message-ID: <576160.c6283200389@nixpkgs.nixlore.dev>
-In-Reply-To: <576160@nixpkgs.nixlore.dev>
-References: <576160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 11.5.4 -> 11.5.5
+Date: Tue, 20 Oct 2026 04:12:53 +0000
+Message-ID: <576131.r5580678095@nixpkgs.nixlore.dev>
+In-Reply-To: <576131@nixpkgs.nixlore.dev>
+References: <576131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576160#issuecomment-6283200389
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576131#pullrequestreview-5580678095
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The three failures above also fail on master
+Approved.
+
+Reviewed-by: kaynetik <kaynetik@users.noreply.github.com>
