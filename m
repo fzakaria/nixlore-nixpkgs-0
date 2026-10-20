@@ -1,49 +1,65 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.{ryzen-smu,sheep-net}: install module through modules_install
-Date: Tue, 20 Oct 2026 18:51:28 +0000
-Message-ID: <576504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.ryzen-smu: install module through modules_install
+Date: Tue, 20 Oct 2026 18:51:29 +0000
+Message-ID: <576504.patch.ce387ef971b2@nixpkgs.nixlore.dev>
+In-Reply-To: <576504@nixpkgs.nixlore.dev>
+References: <576504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576504/commits/ce387ef971b29a7c83bc89d6c157ba41f08ef041
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Related to https://github.com/NixOS/nixpkgs/issues/575192
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576504
-base-commit: eeed9cc97b8dc0d420171769df911b79ca97d1d8
+ pkgs/os-specific/linux/ryzen-smu/default.nix | 21 +++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/ryzen-smu/default.nix b/pkgs/os-specific/linux/ryzen-smu/default.nix
+index 3e7e25bc3f34..55c7ce472857 100644
+--- a/pkgs/os-specific/linux/ryzen-smu/default.nix
++++ b/pkgs/os-specific/linux/ryzen-smu/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   kernel,
++  kernelModuleMakeFlags,
+ }:
+ let
+   version = "0.1.7-unstable-2026-08-15";
+@@ -44,21 +45,27 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+-  makeFlags = [
++  makeFlags = kernelModuleMakeFlags ++ [
+     "TARGET=${kernel.modDirVersion}"
+     "KERNEL_BUILD=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     "CC=${stdenv.cc.targetPrefix}cc"
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++    "INSTALL_MOD_DIR=kernel/drivers/ryzen_smu"
++    "DEPMOD=true"
+   ];
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install ryzen_smu.ko -Dm444 -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/ryzen_smu
++  postInstall = ''
+     install ${monitor-cpu}/bin/monitor_cpu -Dm755 -t $out/bin
+-
+-    runHook postInstall
+   '';
+ 
++  installTargets = [ "modules_install" ];
++
++  installFlags = [
++    "-C"
++    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "M=$(PWD)"
++  ];
++
+   meta = {
+     description = "Linux kernel driver that exposes access to the SMU (System Management Unit) for certain AMD Ryzen Processors";
+     homepage = "https://github.com/amkillam/ryzen_smu";
