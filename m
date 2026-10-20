@@ -1,15 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "reo101" <reo101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlpage: add `updateScript`
-Date: Tue, 20 Oct 2026 09:13:46 +0000
-Message-ID: <574594.c6287596534@nixpkgs.nixlore.dev>
-In-Reply-To: <574594@nixpkgs.nixlore.dev>
-References: <574594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raylib: 6.0 -> 6.2; raylib-games: 2026-05-07 -> 0-unstable-2026-08-13
+Date: Tue, 20 Oct 2026 09:23:48 +0000
+Message-ID: <574886.r5583181559@nixpkgs.nixlore.dev>
+In-Reply-To: <574886@nixpkgs.nixlore.dev>
+References: <574886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574594#issuecomment-6287596534
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574886#pullrequestreview-5583181559
+X-GitHub-Login: reo101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello there, thanks for you interest in sqlpage. However, this seems like a duplicate of #570500. You might want to add yourself to `meta.maintainers` if you are interested, so we don't duplicate work in the future.
+Approved.
+
+Reviewed-by: reo101 <reo101@users.noreply.github.com>
