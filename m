@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Username404-59" <Username404-59@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlsrouter: 0-unstable-2026-09-22 -> 0-unstable-2026-05-15
-Date: Tue, 20 Oct 2026 12:53:12 +0000
-Message-ID: <576388.patch.08238afde966@nixpkgs.nixlore.dev>
-In-Reply-To: <576388@nixpkgs.nixlore.dev>
-References: <576388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epic-games-launcher: init at 0.98.1+gd6c4f03
+Date: Tue, 20 Oct 2026 12:54:05 +0000
+Message-ID: <576374.c6291310326@nixpkgs.nixlore.dev>
+In-Reply-To: <576374@nixpkgs.nixlore.dev>
+References: <576374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576388/commits/08238afde966cdac0a80c65298519e9ea5f780ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576374#issuecomment-6291310326
+X-GitHub-Login: Username404-59
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tl/tlsrouter/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Looks like another older PR exists #574139
 
-diff --git a/pkgs/by-name/tl/tlsrouter/package.nix b/pkgs/by-name/tl/tlsrouter/package.nix
-index 72bde606d21b..351d2db1b271 100644
---- a/pkgs/by-name/tl/tlsrouter/package.nix
-+++ b/pkgs/by-name/tl/tlsrouter/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule {
-   pname = "tlsrouter";
--  version = "0-unstable-2026-09-22";
-+  version = "0-unstable-2026-05-15";
- 
-   src = fetchFromGitHub {
-     owner = "inetaf";
+oh sorry I should've checked for older ones
