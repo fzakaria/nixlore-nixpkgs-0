@@ -1,41 +1,51 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] libxpm: 3.5.19 -> 3.5.20
-Date: Tue, 20 Oct 2026 17:24:14 +0000
-Message-ID: <576481.patch.5f1fa410f05b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] libx11: 1.8.13 -> 1.8.14
+Date: Tue, 20 Oct 2026 17:24:15 +0000
+Message-ID: <576481.patch.31b9129ece3b@nixpkgs.nixlore.dev>
 In-Reply-To: <576481@nixpkgs.nixlore.dev>
 References: <576481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576481/commits/5f1fa410f05bc749e4eb18889275892acb447ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576481/commits/31b9129ece3bb07311d449e64e3d9280fd79e7fa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5d2c65599e7dfce43ec7a5763bddc49d5a75d57a)
+(cherry picked from commit e7fb77e13dcfd9196c6bc944972e6ab1bda33339)
 ---
- pkgs/by-name/li/libxpm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libx11/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/li/libxpm/package.nix b/pkgs/by-name/li/libxpm/package.nix
-index 09336f30f930..53449eb7aeea 100644
---- a/pkgs/by-name/li/libxpm/package.nix
-+++ b/pkgs/by-name/li/libxpm/package.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/by-name/li/libx11/package.nix b/pkgs/by-name/li/libx11/package.nix
+index aaf77bf3a701..08e2b297af61 100644
+--- a/pkgs/by-name/li/libx11/package.nix
++++ b/pkgs/by-name/li/libx11/package.nix
+@@ -14,7 +14,7 @@
  }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libxpm";
--  version = "3.5.19";
-+  version = "3.5.20";
+   pname = "libx11";
+-  version = "1.8.13";
++  version = "1.8.14";
  
    outputs = [
-     "bin"
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "out"
+@@ -24,17 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://xorg/individual/lib/libXpm-${finalAttrs.version}.tar.xz";
--    hash = "sha256-rTV21okiGjncco8ODcAsp7tqDXJMmnf9G/oemvg76QA=";
-+    hash = "sha256-wGTq0D5N3niv3rEh/gtkTSXFUERM+QP73FN/Gnjz73Q=";
+     url = "mirror://xorg/individual/lib/libX11-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-aWBvSFwsB8FO9k91t7sybUhYevM3ldmrPmB8C1+U8Rw=";
++    hash = "sha256-u8eMRiFxdGVcKzKxOK0RnzrBX1CAi00LOiZ3pLGvyVA=";
    };
  
+-  patches = [
+-    # fixes CVE-2026-88806
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/6d4432b13c0b3b6a644c13de9c793a14db48d545.patch";
+-      hash = "sha256-ahsf/DYeaOjkd9TcH9ZkfzB9qAaj4jRNi1AGyjoIycY=";
+-    })
+-  ];
+-
    strictDeps = true;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
