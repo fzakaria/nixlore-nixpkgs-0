@@ -1,19 +1,38 @@
-From: "IQubic" <IQubic@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored OpenSSL libraries
-Date: Tue, 20 Oct 2026 19:46:29 +0000
-Message-ID: <570550.c6299914570@nixpkgs.nixlore.dev>
-In-Reply-To: <570550@nixpkgs.nixlore.dev>
-References: <570550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: run pre/post hooks automatically
+Date: Tue, 20 Oct 2026 21:01:28 +0000
+Message-ID: <570194.c6301396775@nixpkgs.nixlore.dev>
+In-Reply-To: <570194@nixpkgs.nixlore.dev>
+References: <570194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-6299914570
-X-GitHub-Login: IQubic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570194#issuecomment-6301396775
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 30\. Is there somewhere I can go to review the changes to `archipelago`?
+> This broke at least `nixosTests.doas` in `staging` as:
 > 
-> There haven't been any changes made yet. Since you're a maintainer, if it gets updated, you'll get requested for review.
+> ```
+>        > /nix/store/bccff05djx1p77x1gldbcai31wdfdkcb-bootstrap-stage2-stdenv-linux/setup: line 281: ../localedata/SUPPORTED: No such file or directory
+>        For full logs, run:
+>          nix log /nix/store/b3iwcggw8y44a4wgs3r6zvkybfsjb01c-glibc-2.44-57-source-unsecvars.drv
+> ```
+> 
+> It happens because `nixos/modules/security/wrappers/default.nix` overrides `installPhase`, but on `postInstall`:
+> 
+> ```
+>       unsecvars = lib.overrideDerivation (pkgs.srcOnly pkgs.glibc) (
+>         { name, ... }:
+>         {
+>           name = "${name}-unsecvars";
+>           installPhase = ''
+>             mkdir $out
+>             cp sysdeps/generic/unsecvars.h $out
+>           '';
+>         }
+>       );
+> ```
 
-Thanks. I was noticing that the first post of this thread had a checked box next to `archipelag.out` so I was confused!
+So you are saying that it should add `postInstall = "";`, right?
