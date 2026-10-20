@@ -1,15 +1,33 @@
-From: "MegaManSec" <MegaManSec@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] gixy: 0.1.21 -> 0.13.0; RFC: switch to maintained fork
-Date: Fri, 16 Oct 2026 10:31:00 +0000
-Message-ID: <471466.c6213520902@nixpkgs.nixlore.dev>
-In-Reply-To: <471466@nixpkgs.nixlore.dev>
-References: <471466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkdns: init at 0.7.1
+Date: Tue, 20 Oct 2026 09:23:36 +0000
+Message-ID: <471386.rc4323438002@nixpkgs.nixlore.dev>
+In-Reply-To: <471386.patch.dcbf6a3bcf98@nixpkgs.nixlore.dev>
+References: <471386@nixpkgs.nixlore.dev> <471386.patch.dcbf6a3bcf98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466#issuecomment-6213520902
-X-GitHub-Login: MegaManSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471386#discussion_r4323438002
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Worth to bump to ~8.1.0~ 0.9.0 now. It fixes up the `Connection` issue but from the Gixy side, and also fixes some of the `proxy_pass_normalized` issues.
+> diff --git a/pkgs/by-name/pk/pkdns/package.nix b/pkgs/by-name/pk/pkdns/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  rustPlatform,
+> +  nix-update-script,
+> +  versionCheckHook,
+> +}:
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "pkdns";
+> +  version = "0.7.1";
+> +
+
+consider to enable strictDeps and __structuredAttrs, this does not change the output hash but adopts the current PR requirement
+
+```suggestion
+
+  strictDeps = true;
+  __structuredAttrs = true;
+```
