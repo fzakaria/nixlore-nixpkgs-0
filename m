@@ -1,19 +1,33 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton11-7 -> GE-Proton11-11
-Date: Tue, 20 Oct 2026 14:07:36 +0000
-Message-ID: <575986.r5586214081@nixpkgs.nixlore.dev>
-In-Reply-To: <575986@nixpkgs.nixlore.dev>
-References: <575986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] scx.rustcheds: 1.1.2 -> 1.1.4
+Date: Tue, 20 Oct 2026 14:13:58 +0000
+Message-ID: <575980.c6292921734@nixpkgs.nixlore.dev>
+In-Reply-To: <575980@nixpkgs.nixlore.dev>
+References: <575980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575986#pullrequestreview-5586214081
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575980#issuecomment-6292921734
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Re-verified with nixpkgs-review on x86_64-linux at 07e0ec92: builds clean, steamcompattool resolves to GE-Proton11-11, and the x86_64 hash matches the one I computed independently from the upstream release asset. Retargeting to the 11-11 hotfix over landing 11-10 alone is the right call.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: repparw <repparw@users.noreply.github.com>
+Command: `nixpkgs-review pr 575980`
+Commit: `3d6b33bd18eb47819858595ec9bd073ebf0676c5`
+
+---
+### `x86_64-linux`
+
+⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+✅ 2 packages built:
+
+- scx.full
+- scx.rustscheds
