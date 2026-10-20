@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/25] ocamlPackages.uchar: migrate to finalAttrs
-Date: Tue, 20 Oct 2026 11:52:17 +0000
-Message-ID: <576368.patch.392ec153e576@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/25] qt6Packages.futuresql: migrate to finalAttrs
+Date: Tue, 20 Oct 2026 11:52:18 +0000
+Message-ID: <576368.patch.2b394e39735d@nixpkgs.nixlore.dev>
 In-Reply-To: <576368@nixpkgs.nixlore.dev>
 References: <576368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576368/commits/392ec153e5765ccc62906e673eaad3875e94ecae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576368/commits/2b394e39735ddd1611f150fce6c8d0a4bb75564f
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: claude-opus-4-8
 ---
- pkgs/development/ocaml-modules/uchar/default.nix | 6 +++---
+ pkgs/development/libraries/futuresql/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/uchar/default.nix b/pkgs/development/ocaml-modules/uchar/default.nix
-index a482a7e0a75f..645532447de6 100644
---- a/pkgs/development/ocaml-modules/uchar/default.nix
-+++ b/pkgs/development/ocaml-modules/uchar/default.nix
-@@ -9,12 +9,12 @@
-   lib,
+diff --git a/pkgs/development/libraries/futuresql/default.nix b/pkgs/development/libraries/futuresql/default.nix
+index 05e3a86e519b..4f4044d1636b 100644
+--- a/pkgs/development/libraries/futuresql/default.nix
++++ b/pkgs/development/libraries/futuresql/default.nix
+@@ -5,12 +5,12 @@
+   kdePackages,
+   qtbase,
  }:
- 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-uchar";
-   version = "0.0.2";
+   pname = "futuresql";
+   version = "0.1.1";
  
    src = fetchurl {
--    url = "https://github.com/ocaml/uchar/releases/download/v${version}/uchar-${version}.tbz";
-+    url = "https://github.com/ocaml/uchar/releases/download/v${finalAttrs.version}/uchar-${finalAttrs.version}.tbz";
-     hash = "sha256-Rzl/MWy+diNK9Tx0oflFIVS6O9tU/O1cqslZ9Q9XWvA=";
+-    url = "mirror://kde/stable/futuresql/futuresql-${version}.tar.xz";
++    url = "mirror://kde/stable/futuresql/futuresql-${finalAttrs.version}.tar.xz";
+     hash = "sha256-5E7Y1alhizynuimD7ZxfdXLm4KWxmflIaINLccy+vUM=";
    };
  
-@@ -35,4 +35,4 @@ stdenv.mkDerivation rec {
-     inherit (ocaml.meta) platforms license;
-     maintainers = [ lib.maintainers.vbgl ];
-   };
+@@ -23,4 +23,4 @@ stdenv.mkDerivation rec {
+ 
+   # a library, nothing to wrap
+   dontWrapQtApps = true;
 -}
 +})
