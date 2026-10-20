@@ -1,81 +1,27 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] php.buildComposerProject2: use cacert for vendored composer/ca-bundle
-Date: Tue, 20 Oct 2026 21:46:01 +0000
-Message-ID: <576561.patch.9a579e429cbb@nixpkgs.nixlore.dev>
-In-Reply-To: <576561@nixpkgs.nixlore.dev>
-References: <576561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secp256k1-jdk: disable Kotlin compiler daemon
+Date: Tue, 20 Oct 2026 21:48:15 +0000
+Message-ID: <576556.c6302365194@nixpkgs.nixlore.dev>
+In-Reply-To: <576556@nixpkgs.nixlore.dev>
+References: <576556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576561/commits/9a579e429cbb0f202f246740753f7380041a5dc0
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576556#issuecomment-6302365194
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many PHP applications vendor composer/ca-bundle. It uses
-SSL_CERT_FILE, SSL_CERT_DIR, openssl.cafile and well-known system
-paths first. If none of them is usable (for example a container
-without /etc/ssl, or a sandbox without cacert), it uses its vendored
-res/cacert.pem. That copy does not get cacert updates.
+## `nixpkgs-review` result
 
-Replace every vendored copy with a symlink to the cacert bundle in the
-install hook. This also covers composer, so remove its own symlink.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Ref: #576541
+Command: `nixpkgs-review pr 576556`
+Commit: `4eb5256ea22c723ddfef76fabc59930aed4f195a`
 
-Assisted-by: Claude Code (claude-opus-5)
 ---
- .../php/builders/v2/hooks/composer-install-hook.sh            | 4 ++++
- pkgs/build-support/php/builders/v2/hooks/default.nix          | 1 +
- pkgs/development/php-packages/composer/default.nix            | 4 ----
- 3 files changed, 5 insertions(+), 4 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh b/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh
-index 1a4f32f63cc8..7750cf51cba4 100644
---- a/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh
-+++ b/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh
-@@ -101,6 +101,10 @@ composerInstallInstallHook() {
-   mkdir -p "$out"/share/php/"${pname}"
-   cp -r . "$out"/share/php/"${pname}"/
- 
-+  # composer/ca-bundle uses its vendored bundle when it finds no system CA store.
-+  find "$out"/share/php/"${pname}" -path "*/composer/ca-bundle/res/cacert.pem" \
-+    -exec ln -sf @caBundle@ {} \;
-+
-   # Create symlinks for the binaries.
-   mapfile -t BINS < <(jq -r -c 'try (.bin[] | select(test(".bat$")? | not) )' composer.json)
-   for bin in "${BINS[@]}"; do
-diff --git a/pkgs/build-support/php/builders/v2/hooks/default.nix b/pkgs/build-support/php/builders/v2/hooks/default.nix
-index 57d46c17e3f6..675a6980abd1 100644
---- a/pkgs/build-support/php/builders/v2/hooks/default.nix
-+++ b/pkgs/build-support/php/builders/v2/hooks/default.nix
-@@ -42,6 +42,7 @@ in
-       # inputs do not cause us to find the wrong `diff`.
-       cmp = "${lib.getBin buildPackages.diffutils}/bin/cmp";
-       phpScriptUtils = lib.getExe php-script-utils;
-+      caBundle = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-     };
-     meta.license = lib.licenses.mit;
-   } ./composer-install-hook.sh;
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index 9e3bce07dad9..4084934a6698 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -5,7 +5,6 @@
-   php,
-   makeBinaryWrapper,
-   _7zz,
--  cacert,
-   curl,
-   gitMinimal,
-   unzip,
-@@ -38,9 +37,6 @@ php.buildComposerProject2 (finalAttrs: {
-   vendorHash = "sha256-zyHcFkBTCy68hP9yt3clTE5WcOae9VTIPbdgeCArtag=";
- 
-   postInstall = ''
--    ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt \
--      $out/share/php/composer/vendor/composer/ca-bundle/res/cacert.pem
--
-     wrapProgram $out/bin/composer \
-       --prefix PATH : ${
-         lib.makeBinPath [
+  :white_check_mark: 1 package built:
+
+- secp256k1-jdk
