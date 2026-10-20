@@ -1,27 +1,15 @@
-From: "Kasifrasi" <Kasifrasi@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] readest: update to 0.12.20, switch Linux builds to CEF and fix URI handling
-Date: Mon, 19 Oct 2026 23:17:11 +0000
-Message-ID: <574874.rc4319845884@nixpkgs.nixlore.dev>
-In-Reply-To: <574874.rc4319273494@nixpkgs.nixlore.dev>
-References: <574874@nixpkgs.nixlore.dev> <574874.rc4319273494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rucio: 41.4.0 -> 41.5.0
+Date: Tue, 20 Oct 2026 00:48:01 +0000
+Message-ID: <575021.merged.1792457281@nixpkgs.nixlore.dev>
+In-Reply-To: <575021@nixpkgs.nixlore.dev>
+References: <575021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574874#discussion_r4319845884
-X-GitHub-Login: Kasifrasi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575021
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-> @@ -13,14 +13,27 @@
-> [...]
-> +  libxrandr,
-> +  libxkbcommon,
-> +  libxcursor,
-> +  libxi,
->  }:
-> +# The Rust CEF bindings in Cargo.cef.lock target CEF 151.
-> +assert lib.assertMsg (lib.versions.major cef-binary.version == "151")
-> +  "readest: check the Rust CEF bindings before using cef-binary ${cef-binary.version} (expected CEF 151)";
-
-Thanks! It's fixed.
+Merged into master as a11d4df69a0ea8229cf50e5f80b4953ac3c7e70e.
