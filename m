@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 4.148.0 -> 4.151.1
-Date: Tue, 20 Oct 2026 20:32:26 +0000
-Message-ID: <575527.c6300844287@nixpkgs.nixlore.dev>
-In-Reply-To: <575527@nixpkgs.nixlore.dev>
-References: <575527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] dislocker: 0.7.3-unstable-2025-09-07 -> 0.7.3-unstable-2026-08-31
+Date: Tue, 20 Oct 2026 20:32:27 +0000
+Message-ID: <575277.c6300844628@nixpkgs.nixlore.dev>
+In-Reply-To: <575277@nixpkgs.nixlore.dev>
+References: <575277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575527#issuecomment-6300844287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575277#issuecomment-6300844628
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,12 +19,12 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
 - :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
+  - :white_check_mark: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: yuannan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: yuannan is a maintainer of all touched packages on the master branch.
+- :white_check_mark: yuannan is a maintainer of all touched packages on the release-26.05 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
