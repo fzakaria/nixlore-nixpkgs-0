@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-snowflake-exporter: latest-unstable-2026-10-07 -> 0-unstable-2026-10-07, add version-regex
-Date: Tue, 20 Oct 2026 14:00:58 +0000
-Message-ID: <576210.merged.1792504858@nixpkgs.nixlore.dev>
-In-Reply-To: <576210@nixpkgs.nixlore.dev>
-References: <576210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] go_1_26: 1.26.9 -> 1.26.10
+Date: Tue, 20 Oct 2026 14:01:20 +0000
+Message-ID: <576399.r5586128948@nixpkgs.nixlore.dev>
+In-Reply-To: <576399@nixpkgs.nixlore.dev>
+References: <576399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576210
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576399#pullrequestreview-5586128948
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bea0a40f5fb7bfae1fcf83be42a5299c7671cc6d.
+Approved.
+
+cherry-picked onto staging-next-26.05, tests passed on all three major platforms. good enough for me, let's get this through.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
