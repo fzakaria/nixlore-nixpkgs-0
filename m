@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] hugo: 0.167.0 -> 0.168.0
-Date: Tue, 20 Oct 2026 12:40:30 +0000
-Message-ID: <576383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hugo: 0.167.0 -> 0.168.0
+Date: Tue, 20 Oct 2026 12:40:31 +0000
+Message-ID: <576383.patch.e7a3d19ae7e5@nixpkgs.nixlore.dev>
+In-Reply-To: <576383@nixpkgs.nixlore.dev>
+References: <576383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576383/commits/e7a3d19ae7e5a93c02c1996ded0521adb99e50ca
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #576190.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f95d9da0e8c49f430832000ca0f2ac7beb2c3237)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576383
-base-commit: f0cc8da47031ab45f3abf32e6b71cf21beb53eac
+ pkgs/by-name/hu/hugo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
+index b69be1b0a5c8..8b8339d4f2b6 100644
+--- a/pkgs/by-name/hu/hugo/package.nix
++++ b/pkgs/by-name/hu/hugo/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "hugo";
+-  version = "0.167.0";
++  version = "0.168.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gohugoio";
+     repo = "hugo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-T6dEgvY1Akt+GUWdNvVTjkmtM/MwW9HX/v4Ra+jmZKY=";
++    hash = "sha256-+uPsZSKwhZhefIid1ODUgPNgOKFg38KdawRfWslmkOg=";
+   };
+ 
+-  vendorHash = "sha256-67v7yJx2q/YrY5yvlDXmNzH1oFnM+9nN18QgjPhT3tg=";
++  vendorHash = "sha256-euQIrOw7xQpw9DXwn56veoa5ILUIjMGnRQoganvtCgI=";
+ 
+   checkFlags =
+     let
