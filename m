@@ -1,42 +1,52 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buildPythonPackage: move assertions to `meta.problems` to optimise and expand coverage
-Date: Tue, 20 Oct 2026 13:31:52 +0000
-Message-ID: <576379.rc4325536269@nixpkgs.nixlore.dev>
-In-Reply-To: <576379.patch.d11b0ac1c4c2@nixpkgs.nixlore.dev>
-References: <576379@nixpkgs.nixlore.dev> <576379.patch.d11b0ac1c4c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.evdi: install module through modules_install
+Date: Tue, 20 Oct 2026 13:32:32 +0000
+Message-ID: <576405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576379#discussion_r4325536269
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576405
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -475,6 +481,39 @@ lib.extendMkDerivation {
-> [...]
-> +                    (n: ''
-> +                      - ${n}${
-> +                        let
-> +                          pos = if attrs.${n} or null != [ ] then unsafeGetAttrPos n attrs else null;
-> +                        in
-> +                        if pos != null then " at ${pos.file}:${toString pos.line}" else ""
-> +                      }
-> +                    '')
+Use upstream’s module install target to generate the module certificate. This fixes module aggregation failing because `evdi.ko.cer` is missing, following the same approach as #575394.
 
-This is _fine_, but it feels very optimized for compactness rather than readability:
-- The indented string is hiding the (important) trailing `\n` after each list item
-- Logic & bindings within a `${}` interpolation makes things hard to follow
+Related to #575192.
 
-How about something like:
-```nix
-(
-  n:
-  let
-    pos = if attrs.${n} or null != [ ] then unsafeGetAttrPos n attrs else null;
-    posString = if pos == null then "" else " at ${pos.file}:${toString pos.line}";
-  in
-  "- ${n}${posString}\n"
-)
-```
-?
+Builds and loads successfully on my machine. I don’t have access to a DisplayLink hub right now, so I couldn’t test display output.
+
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576405
+base-commit: 02c087f3fe673c9e317f206a627cb6b910336dbe
