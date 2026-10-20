@@ -1,50 +1,49 @@
-From: "MJ Moriarity" <matt@mattmoriarity.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostunnel: 1.11.2 -> 1.11.4
-Date: Tue, 20 Oct 2026 02:50:49 +0000
-Message-ID: <576206.patch.9ac98440edd1@nixpkgs.nixlore.dev>
-In-Reply-To: <576206@nixpkgs.nixlore.dev>
-References: <576206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-fast-build: fix makeWrapperArgs for __structuredAttrs
+Date: Tue, 20 Oct 2026 02:52:34 +0000
+Message-ID: <576207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576206/commits/9ac98440edd12c52734c0826b75493cea4e65905
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576207
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostunnel/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The package sets `__structuredAttrs = true`, so the separator and value need to be separate array elements:
 
-diff --git a/pkgs/by-name/gh/ghostunnel/package.nix b/pkgs/by-name/gh/ghostunnel/package.nix
-index 839fd0911f8d..1799cec4773e 100644
---- a/pkgs/by-name/gh/ghostunnel/package.nix
-+++ b/pkgs/by-name/gh/ghostunnel/package.nix
-@@ -1,22 +1,22 @@
- {
--  buildGoModule,
-+  buildGo127Module,
-   fetchFromGitHub,
-   lib,
-   nixosTests,
- }:
- 
--buildGoModule (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "ghostunnel";
--  version = "1.11.2";
-+  version = "1.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "ghostunnel";
-     repo = "ghostunnel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FZwWyX4sfsbzjAOCf69WDsCbgqOgLfaSWpxK+1BUoMU=";
-+    hash = "sha256-ilfmFBvXDNQiynUOwI4+LUSsAnq7MvPv125rAdM+F8Y=";
-   };
- 
--  vendorHash = "sha256-POmVaRIKO11R0xbLIkxy4S+nCJZ1sHtAaRNlw54aeBg=";
-+  vendorHash = "sha256-jFOxwk03FOX+nDkcU8CTj13+z6pl+A/VFf1wirGVY1w=";
- 
-   deleteVendor = true;
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576207
+base-commit: 0976c8e4e6d489f375b25884dc7fd01dafdd94f5
