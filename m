@@ -1,23 +1,21 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.v4l2loopback: fix modules.devname conflict
-Date: Tue, 20 Oct 2026 21:03:08 +0000
-Message-ID: <575861.rc4330289012@nixpkgs.nixlore.dev>
-In-Reply-To: <575861.rc4330234404@nixpkgs.nixlore.dev>
-References: <575861@nixpkgs.nixlore.dev> <575861.rc4330234404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] treewide: install nushell completions
+Date: Tue, 20 Oct 2026 21:05:32 +0000
+Message-ID: <575942.c6301471152@nixpkgs.nixlore.dev>
+In-Reply-To: <575942@nixpkgs.nixlore.dev>
+References: <575942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575861#discussion_r4330289012
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575942#issuecomment-6301471152
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
-> @@ -25,7 +25,6 @@ stdenv.mkDerivation rec {
->    ];
->  
->    preBuild = ''
-> -    substituteInPlace Makefile --replace-fail "modules_install" "INSTALL_MOD_PATH=$out modules_install"
->      sed -i '/depmod/d' Makefile
+i think its fine to keep this as one pr, just source the corresponding shell completions in your config if you really need the completions now
 
-oh yeah
+not sure how nushell works but with fish you can just pipe stuff into `source`, e.g. for asdf
+```fish
+asdf completion fish | source
+```
+would do the thing
