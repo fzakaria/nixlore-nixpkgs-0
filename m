@@ -1,24 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: fix static builds
-Date: Tue, 20 Oct 2026 19:25:32 +0000
-Message-ID: <576043.rc4329303892@nixpkgs.nixlore.dev>
-In-Reply-To: <576043.rc4328634818@nixpkgs.nixlore.dev>
-References: <576043@nixpkgs.nixlore.dev> <576043.rc4328634818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] t3code: provide Linux headless browser libraries
+Date: Tue, 20 Oct 2026 19:35:53 +0000
+Message-ID: <575675.c6299635275@nixpkgs.nixlore.dev>
+In-Reply-To: <575675@nixpkgs.nixlore.dev>
+References: <575675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576043#discussion_r4329303892
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575675#issuecomment-6299635275
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-> @@ -126,6 +126,9 @@ stdenv.mkDerivation (finalAttrs: {
->        "--disable-policy"
->        # uses fallocate
->        "--disable-tcti-libtpms"
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isStatic [
-> +      "--enable-nodl"
-
-Yeah I think it's better to let stdenv handle this, it already does this automatically
+yeah, I just meant adding a comment that the libraries alone aren’t enough on NixOS without `nix-ld` or an interpreter fix. not implementing a fix here.
