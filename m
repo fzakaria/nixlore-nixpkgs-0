@@ -1,27 +1,27 @@
 From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/56] nixos/fluxer: init module
-Date: Tue, 20 Oct 2026 15:26:43 +0000
-Message-ID: <574069.rc4326800632@nixpkgs.nixlore.dev>
-In-Reply-To: <574069.patch.1eafd34c734e@nixpkgs.nixlore.dev>
-References: <574069@nixpkgs.nixlore.dev> <574069.patch.1eafd34c734e@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 15:27:26 +0000
+Message-ID: <574069.rc4326808480@nixpkgs.nixlore.dev>
+In-Reply-To: <574069.patch.537ca37b29cd@nixpkgs.nixlore.dev>
+References: <574069@nixpkgs.nixlore.dev> <574069.patch.537ca37b29cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069#discussion_r4326800632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069#discussion_r4326808480
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/fluxer/app-proxy.nix b/nixos/modules/services/web-apps/fluxer/app-proxy.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/nixos/modules/services/networking/fluxer/media-proxy.nix b/nixos/modules/services/networking/fluxer/media-proxy.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +        {
-> +          enable = true;
-> +          description = "Fluxer web app and edge proxy";
+> +            (lib.optional cfg.aux.nats.enable "nats.service")
+> +            ++ (lib.optional cfg.aux.seaweedfs.enable "seaweedfs.service");
 > +
-> +          wantedBy = [ "fluxer.target" ];
-> +          partOf = [ "fluxer.target" ];
-> +          after = [
-> +            "api.service"
+> +          environment = settingsToEnvVars cfg.media-proxy.settings;
+> +
+> +          script = ''
+> +            set -u
+> +            ${lib.getExe (pkgs.fluxer-server.media-proxy.overrideAttrs { doCheck = false; })}
 
-should be `fluxer-api.service`
+Why? Tests seem to pass.
