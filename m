@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.sidebar: 0.7.0-unstable-2018-11-30 -> 0.7.0
-Date: Tue, 20 Oct 2026 04:56:33 +0000
-Message-ID: <576237.patch.76da62d74b8c@nixpkgs.nixlore.dev>
-In-Reply-To: <576237@nixpkgs.nixlore.dev>
-References: <576237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melonloader-installer: 4.3.0 -> 4.4.0
+Date: Tue, 20 Oct 2026 04:57:34 +0000
+Message-ID: <576189.c6283731571@nixpkgs.nixlore.dev>
+In-Reply-To: <576189@nixpkgs.nixlore.dev>
+References: <576189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576237/commits/76da62d74b8c175d4e6f60e06014f1e97e31b10e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576189#issuecomment-6283731571
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+You can also do a sanity check by looking at other auto PRs that worked out with `nugetDeps` and `nix-update-script` for example: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+nugetDeps+nix-update-script&type=code the search and a successful PR: https://github.com/NixOS/nixpkgs/commit/2a400f1dc6194bbb5a00629dbc96e72ba1a27ede
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 401bd8688b95..86861befba55 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -928,7 +928,7 @@ in
- 
-   sidebar = mkTmuxPlugin {
-     pluginName = "sidebar";
--    version = "0.7.0-unstable-2018-11-30";
-+    version = "0.7.0";
-     src = fetchFromGitHub {
-       owner = "tmux-plugins";
-       repo = "tmux-sidebar";
+Also for other stuff too: https://github.com/Mic92/nix-update/#features
