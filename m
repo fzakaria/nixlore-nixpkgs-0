@@ -1,33 +1,30 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinxHook: prevent sphinxBuilders duplication
-Date: Tue, 20 Oct 2026 01:45:23 +0000
-Message-ID: <576194.patch.561cf47fc2a3@nixpkgs.nixlore.dev>
-In-Reply-To: <576194@nixpkgs.nixlore.dev>
-References: <576194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-health-probe: 0.4.58 -> 0.4.59
+Date: Tue, 20 Oct 2026 01:53:27 +0000
+Message-ID: <576148.c6281482977@nixpkgs.nixlore.dev>
+In-Reply-To: <576148@nixpkgs.nixlore.dev>
+References: <576148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576194/commits/561cf47fc2a3e0bc25666cd65f1236892ade280a
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576148#issuecomment-6281482977
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/573479#discussion_r4301285198
+@jpds wants to merge this PR.
 
-Co-authored-by: "Adam C. Stephens" <adam@valkor.net>
----
- pkgs/development/interpreters/python/hooks/sphinx-hook.sh | 1 +
- 1 file changed, 1 insertion(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jpds is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-index 2d72d3d96caf..37f48f72021b 100644
---- a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-@@ -30,6 +30,7 @@ buildSphinxPhase() {
-         exit 1
-     fi
- 
-+    __sphinxBuilders=()
-     concatTo __sphinxBuilders sphinxBuilders=html
- 
-     for __builder in "${__sphinxBuilders[@]}"; do
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
