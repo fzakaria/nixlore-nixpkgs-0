@@ -1,48 +1,56 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/nextcloud-whiteboard-server: add package option
-Date: Tue, 20 Oct 2026 21:09:17 +0000
-Message-ID: <576552.patch.fd17cdda4a94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nextcloud-whiteboard-server: switch to finalAttrs, add updateScript
+Date: Tue, 20 Oct 2026 21:09:18 +0000
+Message-ID: <576552.patch.4cdc67feb5da@nixpkgs.nixlore.dev>
 In-Reply-To: <576552@nixpkgs.nixlore.dev>
 References: <576552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576552/commits/fd17cdda4a9459f3d28e2eef483039b5fe75ccaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576552/commits/4cdc67feb5da79bf31471789016a14be37c2d1b6
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-apps/nextcloud-whiteboard-server.nix        | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud-whiteboard-server.nix b/nixos/modules/services/web-apps/nextcloud-whiteboard-server.nix
-index ff95f54506f5..c80946c0bb78 100644
---- a/nixos/modules/services/web-apps/nextcloud-whiteboard-server.nix
-+++ b/nixos/modules/services/web-apps/nextcloud-whiteboard-server.nix
-@@ -11,6 +11,7 @@ let
-     mkIf
-     mkEnableOption
-     mkOption
-+    mkPackageOption
-     types
-     literalExpression
-     ;
-@@ -22,6 +23,8 @@ in
+diff --git a/pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix b/pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix
+index ae2a1842615a..311f0db26a6f 100644
+--- a/pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix
++++ b/pkgs/by-name/ne/nextcloud-whiteboard-server/package.nix
+@@ -5,15 +5,16 @@
+   stdenv,
+   makeWrapper,
+   nodejs,
++  nix-update-script,
+ }:
+-buildNpmPackage rec {
++buildNpmPackage (finalAttrs: {
+   pname = "nextcloud-whiteboard-server";
+   version = "1.3.0";
  
-     enable = mkEnableOption "Nextcloud backend server for the Whiteboard app";
+   src = fetchFromGitHub {
+     owner = "nextcloud";
+     repo = "whiteboard";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-fk+BiQ6jM/SvBioz56WHIhWGErgroCvagQq6/vMWCyk=";
+   };
  
-+    package = mkPackageOption pkgs "nextcloud-whiteboard-server" { };
+@@ -26,6 +27,8 @@ buildNpmPackage rec {
+       --add-flags "$out/lib/node_modules/whiteboard/websocket_server/main.js"
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
 +
-     settings = mkOption {
-       type = types.attrsOf types.str;
-       default = { };
-@@ -57,7 +60,7 @@ in
-       wants = [ "network-online.target" ];
-       environment = cfg.settings;
-       serviceConfig = {
--        ExecStart = "${lib.getExe pkgs.nextcloud-whiteboard-server}";
-+        ExecStart = lib.getExe cfg.package;
-         WorkingDirectory = "%S/whiteboard";
-         StateDirectory = "whiteboard";
-         EnvironmentFile = [ cfg.secrets ];
+   meta = {
+     description = "Backend server for the Nextcloud Whiteboard app";
+     homepage = "https://apps.nextcloud.com/apps/whiteboard";
+@@ -33,4 +36,4 @@ buildNpmPackage rec {
+     maintainers = [ lib.maintainers.onny ];
+     mainProgram = "nextcloud-whiteboard-server";
+   };
+-}
++})
