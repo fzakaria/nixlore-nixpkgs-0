@@ -1,19 +1,16 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.altcha: 2.2.0 -> 2.3.0
-Date: Tue, 20 Oct 2026 07:32:13 +0000
-Message-ID: <574230.r5582012801@nixpkgs.nixlore.dev>
-In-Reply-To: <574230@nixpkgs.nixlore.dev>
-References: <574230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: more durable HIP patching
+Date: Tue, 20 Oct 2026 07:44:53 +0000
+Message-ID: <574457.c6286017776@nixpkgs.nixlore.dev>
+In-Reply-To: <574457@nixpkgs.nixlore.dev>
+References: <574457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574230#pullrequestreview-5582012801
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574457#issuecomment-6286017776
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Ah, I wasn’t aware it’s needed at build-time as well for some features.
+Either way, nothing that needs to block this PR. Thanks for looking into it!
