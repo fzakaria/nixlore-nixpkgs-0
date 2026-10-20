@@ -1,62 +1,42 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chuckya: 0-unstable-2026-09-25 -> 0-unstable-2026-10-10
-Date: Mon, 19 Oct 2026 23:52:10 +0000
-Message-ID: <576163.c6279929195@nixpkgs.nixlore.dev>
-In-Reply-To: <576163@nixpkgs.nixlore.dev>
-References: <576163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knope: 0.23.0 -> 0.23.1
+Date: Tue, 20 Oct 2026 00:04:09 +0000
+Message-ID: <576166.c6280082070@nixpkgs.nixlore.dev>
+In-Reply-To: <576166@nixpkgs.nixlore.dev>
+References: <576166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576163#issuecomment-6279929195
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576166#issuecomment-6280082070
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · 46d30ce4554a9332fbb8ffea6a1513a18b2510f6 → 40c9d9ac7ed419bdfc5ee0881cdfab8d771183fa
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6322252`](https://github.com/Defelo/nixpkgs-review-gha/commit/6322252741cf0fdf329f5aba959f38a402101a4c))
-
-Command: `nixpkgs-review pr 576163 --tests`
-Commit: [`434bdd2e88c6b56969575c48b12c6d30546f678c`](https://github.com/NixOS/nixpkgs/commit/434bdd2e88c6b56969575c48b12c6d30546f678c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/434bdd2e88c6b56969575c48b12c6d30546f678c..pull/576163/head))
-Merge: [`6221046267d207522afe33743bff33687eca41f9`](https://github.com/NixOS/nixpkgs/commit/6221046267d207522afe33743bff33687eca41f9)
-
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/39343083949/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/ajphyg1z1bvr6b198xb9akw50a34ac03-chuckya-0-unstable-2026-10-10
+Expand this for a reproducible command.
+```sh
+npb --base 46d30ce4554a9332fbb8ffea6a1513a18b2510f6 --head a1e1cb8c788ea09843917d73f26a4fc49085fc45 --patch a1e1cb8c788ea09843917d73f26a4fc49085fc45...40c9d9ac7ed419bdfc5ee0881cdfab8d771183fa -s x86_64-linux -s aarch64-linux -s aarch64-darwin
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/0g71fqdzgsgxlfyid5qfnqw8xxqy0rri-chuckya-0-unstable-2026-10-10
-```
----
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- chuckya
+✅ → ✅ · 1 package
+- `knope`
 
----
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- chuckya
+✅ → ✅ · 1 package
+- `knope`
 
----
 ### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+✅ → ✅ · 1 package
+- `knope`
