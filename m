@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.phan: 6.0.7 -> 6.0.11
-Date: Tue, 20 Oct 2026 04:03:15 +0000
-Message-ID: <576227.patch.6fe09ebd38cf@nixpkgs.nixlore.dev>
-In-Reply-To: <576227@nixpkgs.nixlore.dev>
-References: <576227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melonloader-installer: 4.3.0 -> 4.4.0
+Date: Tue, 20 Oct 2026 04:03:49 +0000
+Message-ID: <576189.c6283096873@nixpkgs.nixlore.dev>
+In-Reply-To: <576189@nixpkgs.nixlore.dev>
+References: <576189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576227/commits/6fe09ebd38cf33e6821253302b169c6aca560b42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576189#issuecomment-6283096873
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phan/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/php-packages/phan/default.nix b/pkgs/development/php-packages/phan/default.nix
-index 3f73a039480f..0dd7dbf917c9 100644
---- a/pkgs/development/php-packages/phan/default.nix
-+++ b/pkgs/development/php-packages/phan/default.nix
-@@ -8,16 +8,16 @@
- (php.withExtensions ({ enabled, all }: enabled ++ (with all; [ ast ]))).buildComposerProject2
-   (finalAttrs: {
-     pname = "phan";
--    version = "6.0.7";
-+    version = "6.0.11";
- 
-     src = fetchFromGitHub {
-       owner = "phan";
-       repo = "phan";
-       tag = finalAttrs.version;
--      hash = "sha256-etqvZM1YWBXUapL+OIxuB1iVoY6kbS0fgLWVNx5Nb2A=";
-+      hash = "sha256-d5tzO3N+47J2xwm2JRpEDOTrlYWyFHQc1jmS5ZiOr4A=";
-     };
- 
--    vendorHash = "sha256-4PJWNPIikfWwIbrHr1c3yPOP68+bNlwjT9GkJJZoOFc=";
-+    vendorHash = "sha256-+vOxTy889vLCflT1UyzMo0I7/1/OTUdphhSJTq2DfCk=";
- 
-     composerStrictValidation = false;
-     doInstallCheck = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 576189`
+Commit: [`bac51681e9538ed5f05634097ace68fcfbce6d08`](https://github.com/NixOS/nixpkgs/commit/bac51681e9538ed5f05634097ace68fcfbce6d08) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bac51681e9538ed5f05634097ace68fcfbce6d08..pull/576189/head))
+Merge: [`13bed53b5ba3784c1744d1f20ef5e60710ded9c9`](https://github.com/NixOS/nixpkgs/commit/13bed53b5ba3784c1744d1f20ef5e60710ded9c9)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/39367219720/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- melonloader-installer
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
