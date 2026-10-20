@@ -1,52 +1,52 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.evdi: install module through modules_install
-Date: Tue, 20 Oct 2026 13:32:32 +0000
-Message-ID: <576405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.evdi: install module through modules_install
+Date: Tue, 20 Oct 2026 13:32:33 +0000
+Message-ID: <576405.patch.39c4b70560b1@nixpkgs.nixlore.dev>
+In-Reply-To: <576405@nixpkgs.nixlore.dev>
+References: <576405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576405/commits/39c4b70560b1bbe71a36c43de1b1e535f3af1c84
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use upstream’s module install target to generate the module certificate. This fixes module aggregation failing because `evdi.ko.cer` is missing, following the same approach as #575394.
-
-Related to #575192.
-
-Builds and loads successfully on my machine. I don’t have access to a DisplayLink hub right now, so I couldn’t test display output.
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Use upstream's module install target so the module certificate is generated
+automatically. This fixes module aggregation failing due to the missing
+evdi.ko.cer.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576405
-base-commit: 02c087f3fe673c9e317f206a627cb6b910336dbe
+ pkgs/os-specific/linux/evdi/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+index 723a496581a8..57e7e069f77c 100644
+--- a/pkgs/os-specific/linux/evdi/default.nix
++++ b/pkgs/os-specific/linux/evdi/default.nix
+@@ -52,6 +52,13 @@ stdenv.mkDerivation (finalAttrs: {
+   makeFlags = kernelModuleMakeFlags ++ [
+     "KVER=${kernel.modDirVersion}"
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "DESTDIR=${placeholder "out"}"
++  ];
++
++  buildFlags = [ "module" ];
++
++  installFlags = [
++    "-C"
+     "module"
+   ];
+ 
+@@ -61,11 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "fortify"
+   ];
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 module/evdi.ko $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/gpu/drm/evdi/evdi.ko
++  postInstall = ''
+     install -Dm755 library/libevdi.so $out/lib/libevdi.so
+-    runHook postInstall
+   '';
+ 
+   enableParallelBuilding = true;
