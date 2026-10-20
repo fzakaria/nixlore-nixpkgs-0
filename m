@@ -1,59 +1,71 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/adguardhome: set non-null default values for deprecated options
-Date: Tue, 20 Oct 2026 10:38:05 +0000
-Message-ID: <576329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/adguardhome: set non-null default values for deprecated options
+Date: Tue, 20 Oct 2026 10:38:06 +0000
+Message-ID: <576329.patch.6556c4419a57@nixpkgs.nixlore.dev>
+In-Reply-To: <576329@nixpkgs.nixlore.dev>
+References: <576329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576329/commits/6556c4419a57dc9cc7fd5678a024ea3f04b9145d
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/pull/568438#issuecomment-6251931843 (if the commenter ran into the same issue as I described in the next comment)
-
-When reading the deprecated host or port options, with this PR they return the same default value as before the #568438 refactor instead of null.
-
-This sacrifices warning people who explcitily set the default options (e.g. `services.adguardhome.port = 3000`), that I wanted to achieve by setting these to null by default.
-
-I didn't test it with a real config, only ran NixOS test that returned the same deprecation warnings, as expected.
-
-Note: after manually setting `services.adguardhome.settings.http.address` and trying to read e.g. the deprecated `services.adguardhome.port` option, it will show the default, won't extract the port from the address.
-I believe this only one way "binding" is not a problem, since those are deprecated and shouldn't be used.
-To reference the port, the user needs to extract it from the address: `port = lib.last (lib.splitString ":" config.adguardhome.settings.http.address)`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576329
-base-commit: 29d820b35333f7a93aa631d0dc01a307798df44c
+ .../services/networking/adguardhome.nix       | 31 +++++++------------
+ 1 file changed, 12 insertions(+), 19 deletions(-)
+
+diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+index 01fa8b0226e7..6b728770ae5e 100644
+--- a/nixos/modules/services/networking/adguardhome.nix
++++ b/nixos/modules/services/networking/adguardhome.nix
+@@ -82,13 +82,13 @@ in
+ 
+     # deprecated in favor of `settings.http.address`
+     host = lib.mkOption {
+-      type = nullOr str;
+-      default = null;
++      type = str;
++      default = defaultHost;
+       visible = false;
+     };
+     port = lib.mkOption {
+-      type = nullOr port;
+-      default = null;
++      type = port;
++      default = defaultPort;
+       visible = false;
+     };
+ 
+@@ -144,22 +144,15 @@ in
+ 
+   config = lib.mkIf cfg.enable {
+     warnings =
+-      lib.concatMap
+-        (
+-          name:
+-          lib.optional (cfg.${name} != null) ''
+-            The option `services.adguardhome.${name}' defined in ${
+-              lib.showFiles opt.${name}.files
+-            } is deprecated, set `services.adguardhome.settings.http.address' instead.
+-          ''
+-        )
+-        [
+-          "host"
+-          "port"
+-        ];
++      (lib.optional (cfg.host != defaultHost) ''
++        The option `services.adguardhome.host' defined in ${lib.showFiles opt.host.files} is deprecated, set `services.adguardhome.settings.http.address' instead.
++      '')
++      ++ (lib.optional (cfg.port != defaultPort) ''
++        The option `services.adguardhome.port' defined in ${lib.showFiles opt.port.files} is deprecated, set `services.adguardhome.settings.http.address' instead.
++      '');
+ 
+-    services.adguardhome.settings = lib.mkIf (cfg.host != null || cfg.port != null) {
+-      http.address = "${lib.defaultTo defaultHost cfg.host}:${toString (lib.defaultTo defaultPort cfg.port)}";
++    services.adguardhome.settings = lib.mkIf (cfg.host != defaultHost || cfg.port != defaultPort) {
++      http.address = "${cfg.host}:${toString (cfg.port)}";
+     };
+ 
+     assertions = [
