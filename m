@@ -1,27 +1,76 @@
-From: "Kitiara" <Kitiara@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc: incorrect ABI on aarch64-darwin
-Date: Sat, 17 Oct 2026 23:35:03 +0000
-Message-ID: <481285.c6243144478@nixpkgs.nixlore.dev>
-In-Reply-To: <481285@nixpkgs.nixlore.dev>
-References: <481285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cupp: init at 0-unstable-2026-07-17
+Date: Tue, 20 Oct 2026 22:27:40 +0000
+Message-ID: <481453.c6303178931@nixpkgs.nixlore.dev>
+In-Reply-To: <481453@nixpkgs.nixlore.dev>
+References: <481453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481285#issuecomment-6243144478
-X-GitHub-Login: Kitiara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481453#issuecomment-6303178931
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also affects GCC 16. Checked on nixpkgs-unstable aa48d3470809 (2026-10-05), `gcc16` 16.2.0 for aarch64-darwin:
+## :white_check_mark: `nixpkgs-review` result
 
-- The derivation is configured with `--build=arm64-apple-darwin --host=arm64-apple-darwin --target=arm64-apple-darwin`. `config.sub` turns that into `aarch64-apple-darwin`, without a Darwin version.
-- The Darwin arm64 patch applied to it (Homebrew's `gcc-16.2.0.diff`) sets the defaults in `gcc/config.gcc` by triple:
-  - `aarch64*-*-darwin2*`: `STACK_USE_CUMULATIVE_ARGS_INIT=1` and `HEAP_TRAMPOLINES_INIT=1`
-  - anything else: both `0`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
 
-  `aarch64-apple-darwin` matches neither Darwin case, so `-fstack-use-cumulative-args` (darwinpcs packing of arguments passed on the stack) and heap trampolines are both off by default.
-- nixpkgs' `libgcc-darwin-detection.patch` already teaches `libgcc/config.host` the bare `*-*-darwin` triple, but nothing does the same for this `config.gcc` case.
+Command: `nixpkgs-review pr 481453`
+Commit: [`6b900bf3d8aca250681ff57f5704a53e9e027b7f`](https://github.com/NixOS/nixpkgs/commit/6b900bf3d8aca250681ff57f5704a53e9e027b7f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b900bf3d8aca250681ff57f5704a53e9e027b7f..pull/481453/head))
+Merge: [`814925baac71675d3d7711b1ea69bc1f7ec119a3`](https://github.com/NixOS/nixpkgs/commit/814925baac71675d3d7711b1ea69bc1f7ec119a3)
 
-The expected result is AAPCS64 stack layout for named arguments smaller than 8 bytes beyond the eighth integer or floating-point argument, which differs from Clang-built code and Apple's libraries. This is from reading the derivation and the patch; I have not run it on an arm64 Mac yet and will follow up with the output of `gcc -Q --help=common | grep stack-use-cumulative-args` and a GCC-to-Clang call test.
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39506387638/attempts/1
 
-A fix along the lines proposed above (passing a versioned triple such as `aarch64-apple-darwin20`, derived from `darwinMinVersion`), or extending the `config.gcc` case to `aarch64*-*-darwin*`, would make both defaults right.
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/6br40vq1pczfzb5jriz9gl2slcfpymd4-cupp-0-unstable-2026-07-17
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/3vg77hyamscjwngrjg03mxpjzvrmyxrf-cupp-0-unstable-2026-07-17
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/64qgrigbvcvm8kg4vr70xvq5sibp9jx4-cupp-0-unstable-2026-07-17
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cupp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cupp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cupp
