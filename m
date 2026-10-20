@@ -1,19 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-vb: 0-unstable-2026-08-23 -> 0-unstable-2026-10-12
-Date: Tue, 20 Oct 2026 15:50:36 +0000
-Message-ID: <573068.r5587724398@nixpkgs.nixlore.dev>
-In-Reply-To: <573068@nixpkgs.nixlore.dev>
-References: <573068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
+Date: Tue, 20 Oct 2026 16:54:23 +0000
+Message-ID: <573087.rc4327741093@nixpkgs.nixlore.dev>
+In-Reply-To: <573087.rc4323653580@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev> <573087.rc4323653580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573068#pullrequestreview-5587724398
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#discussion_r4327741093
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sa/sable-desktop/package.nix b/pkgs/by-name/sa/sable-desktop/package.nix
+> @@ -0,0 +1,250 @@
+> [...]
+> +    version = "152.0.6";
+> +    gitRevision = "708dc14";
+> +    chromiumVersion = "152.0.7977.83";
+> +    srcHashes = {
+> +      x86_64-linux = "sha256-2vjCtuY3h9apHWZiBaikUhQZk36rr0dyNzjIaupxNb0=";
+> +      aarch64-linux = "sha256-aiRI7MzgGrJJUTH3VKHHWkkzOqFnipXLeU3+FmzEd9I=";
+> +    };
+> +  };
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Well problem with this PR and that PR you mentioned is that CEF is at 151. It needs to be updated.
