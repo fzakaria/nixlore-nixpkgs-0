@@ -1,15 +1,20 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-oneapi-toolkit: drop fortify from device code
-Date: Tue, 20 Oct 2026 21:50:50 +0000
-Message-ID: <575156.c6302433443@nixpkgs.nixlore.dev>
-In-Reply-To: <575156@nixpkgs.nixlore.dev>
-References: <575156@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: godot_4_7
+Date: Tue, 20 Oct 2026 21:53:12 +0000
+Message-ID: <575473.c6302498049@nixpkgs.nixlore.dev>
+In-Reply-To: <575473@nixpkgs.nixlore.dev>
+References: <575473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575156#issuecomment-6302433443
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575473#issuecomment-6302498049
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tangential, but I wonder if we could get `cc-wrapper`'s hardening to become offload-aware globally. Right now all SYCL packages work around this I believe
+> 5\. i'm still getting this error when attempting to build today - what am i missing?
+
+You are missing building from `master` branch. (Which is the correct reference.)
+The package is fine, I've just built and confirmed it.
+
+Also, it has already reached unstable, see: https://nixpk.gs/pr-tracker.html?pr=575619
