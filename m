@@ -1,56 +1,99 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libressl: use the host CA bundle like openssl
-Date: Tue, 20 Oct 2026 19:18:28 +0000
-Message-ID: <576513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libressl: use the host CA bundle like openssl
+Date: Tue, 20 Oct 2026 19:18:29 +0000
+Message-ID: <576513.patch.f28e4b68bf17@nixpkgs.nixlore.dev>
+In-Reply-To: <576513@nixpkgs.nixlore.dev>
+References: <576513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576513/commits/f28e4b68bf174604ceda72d63bfdf2453e31396b
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OPENSSLDIR was the relative path "etc/ssl". Thus libcrypto (openssl CLI, SSL_CTX_set_default_verify_paths) looked for "etc/ssl/cert.pem" relative to the current directory, and the vendored $out/etc/ssl/cert.pem was not used.
+OPENSSLDIR was the relative path "etc/ssl". Thus libcrypto (openssl CLI,
+SSL_CTX_set_default_verify_paths) looked for "etc/ssl/cert.pem" relative to
+the current directory, and libtls used the cacert of the package set.
 
-Set OPENSSLDIR to $out/etc/ssl and replace the vendored cert.pem with a symlink to the cacert bundle, like TLS_DEFAULT_CA_FILE for libtls.
-
-Related to: https://github.com/NixOS/nixpkgs/issues/576485
-Related to: https://github.com/NixOS/nixpkgs/issues/576541
+Set OPENSSLDIR to $out/etc/ssl. Point the default CA file of libcrypto
+(X509_CERT_FILE) and libtls (TLS_DEFAULT_CA_FILE) to the path of openssl's
+use-etc-ssl-certs patches: /etc/ssl/certs/ca-certificates.crt, or the
+bundle of the default profile on Darwin. A CA update of the host now
+applies without a rebuild. Remove the vendored $out/etc/ssl/cert.pem.
 
 Assisted-by: Claude Code (claude-opus-5)
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576513
-base-commit: 5c48a8f1b0ccaaf3e3f0e27821319b0fbc2bb1ab
+ pkgs/by-name/li/libressl/default.nix | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/li/libressl/default.nix b/pkgs/by-name/li/libressl/default.nix
+index 1e654c76d2a1..921b2b39f524 100644
+--- a/pkgs/by-name/li/libressl/default.nix
++++ b/pkgs/by-name/li/libressl/default.nix
+@@ -3,7 +3,6 @@
+   fetchurl,
+   lib,
+   cmake,
+-  cacert,
+   fetchpatch,
+   buildShared ? !stdenv.hostPlatform.isStatic,
+ }:
+@@ -11,6 +10,13 @@
+ let
+   ldLibPathEnvName = if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
+ 
++  # Same paths as openssl's use-etc-ssl-certs patches.
++  hostCaFile =
++    if stdenv.hostPlatform.isDarwin then
++      "/nix/var/nix/profiles/default/etc/ssl/certs/ca-bundle.crt"
++    else
++      "/etc/ssl/certs/ca-certificates.crt";
++
+   generic =
+     {
+       version,
+@@ -40,7 +46,9 @@ let
+         # .note.GNU-stack section, and if that section is missing from any object,
+         # the linker will make the stack executable.
+         "-DCMAKE_C_FLAGS=-DHAVE_GNU_STACK"
+-        "-DTLS_DEFAULT_CA_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt"
++        "-DTLS_DEFAULT_CA_FILE=${hostCaFile}"
++        # The default is the relative path "etc/ssl", resolved against the current directory.
++        "-DOPENSSLDIR=${placeholder "out"}/etc/ssl"
+       ]
+       ++ lib.optional buildShared "-DBUILD_SHARED_LIBS=ON";
+ 
+@@ -56,6 +64,8 @@ let
+ 
+       postPatch = ''
+         patchShebangs tests/
++        substituteInPlace crypto/crypto_local.h \
++          --replace-fail 'OPENSSLDIR "/cert.pem"' '"${hostCaFile}"'
+       ''
+       + postPatch;
+ 
+@@ -93,6 +103,11 @@ let
+         "nc"
+       ];
+ 
++      # Unused vendored CA bundle.
++      postInstall = ''
++        rm $out/etc/ssl/cert.pem
++      '';
++
+       postFixup = ''
+         moveToOutput "bin/nc" "$nc"
+         moveToOutput "bin/openssl" "$bin"
+@@ -104,9 +119,9 @@ let
+       installCheckPhase = ''
+         runHook preInstallCheck
+ 
+-        # Check whether the build target actually contains our cacert.
+         # A simple binary match for the path is enough.
+-        grep "${cacert}/etc/ssl/certs/ca-bundle.crt" $out/lib/*libtls*
++        grep "${hostCaFile}" $out/lib/*libtls*
++        grep "${hostCaFile}" $out/lib/*libcrypto*
+ 
+         runHook postInstallCheck
+       '';
