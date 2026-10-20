@@ -1,27 +1,25 @@
-From: "bdura" <bdura@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] orca-slicer: add darwin support
-Date: Tue, 20 Oct 2026 20:27:32 +0000
-Message-ID: <576533.c6300748560@nixpkgs.nixlore.dev>
-In-Reply-To: <576533@nixpkgs.nixlore.dev>
-References: <576533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {cp2k,umpire}: fix cuda builds
+Date: Tue, 20 Oct 2026 20:28:58 +0000
+Message-ID: <576324.c6300776201@nixpkgs.nixlore.dev>
+In-Reply-To: <576324@nixpkgs.nixlore.dev>
+References: <576324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576533#issuecomment-6300748560
-X-GitHub-Login: bdura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576324#issuecomment-6300776201
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I tried checking, but now `sirius` now fails with:
+```     
+ > CMake Error at src/CMakeLists.txt:107 (set_target_properties):
+ >   set_target_properties called with incorrect number of arguments.
+ >
+ > 
+ > -- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE)
+ > -- Configuring incomplete, errors occurred!
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576533`
-Commit: `55acb27cd768c5d5436cef81cd4de634bb1927df`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- orca-slicer
+(nix-build -A sirius --arg config '{ cudaSupport = true; }')
