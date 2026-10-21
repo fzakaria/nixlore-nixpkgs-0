@@ -1,52 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] jaq: 3.1.1 -> 3.1.2
-Date: Wed, 21 Oct 2026 20:29:42 +0000
-Message-ID: <576982.c6325856052@nixpkgs.nixlore.dev>
-In-Reply-To: <576982@nixpkgs.nixlore.dev>
-References: <576982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polysh: 1.0.7 -> 1.0.8
+Date: Wed, 21 Oct 2026 20:29:57 +0000
+Message-ID: <576940.c6325860956@nixpkgs.nixlore.dev>
+In-Reply-To: <576940@nixpkgs.nixlore.dev>
+References: <576940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576982#issuecomment-6325856052
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576940#issuecomment-6325860956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@seqizz wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: seqizz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: seqizz is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 576982`
-Commit: `2d1eebae1c2b09d12c52ceb07a3f4df579f12f00`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- jaq
-- vscode-extensions.oxc.oxc-vscode
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- jaq
-- vscode-extensions.oxc.oxc-vscode
-
----
-### `x86_64-darwin`
-
-  ❌ 2 packages failed to build:
-
-- jaq
-- vscode-extensions.oxc.oxc-vscode
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- jaq
-- vscode-extensions.oxc.oxc-vscode
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
