@@ -1,48 +1,82 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muse-code: init at 1.4.10
-Date: Tue, 20 Oct 2026 12:07:18 +0000
-Message-ID: <559394.c6290469864@nixpkgs.nixlore.dev>
-In-Reply-To: <559394@nixpkgs.nixlore.dev>
-References: <559394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/selfoss: add support for configuring nginx, add nixos test
+Date: Wed, 21 Oct 2026 07:22:30 +0000
+Message-ID: <559239.c6310444584@nixpkgs.nixlore.dev>
+In-Reply-To: <559239@nixpkgs.nixlore.dev>
+References: <559239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559394#issuecomment-6290469864
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559239#issuecomment-6310444584
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+In my [own config](https://github.com/jtojnar/nixfiles/blob/1d72ce4d21359df5408a1e072878693646efefaa/hosts/azazel/ogion.cz/reader/default.nix#L98-L107), I noticed that `nixos-rebuild` switch will block until `selfoss-update.service` finishes, which may take a very long time.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+Do we perhaps need `restartIfChanged = false;`?
 
-Command: `nixpkgs-review pr 559394`
-Commit: [`cb87d15d518678b7f916dc1f55b0eacda093b726`](https://github.com/NixOS/nixpkgs/commit/cb87d15d518678b7f916dc1f55b0eacda093b726) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cb87d15d518678b7f916dc1f55b0eacda093b726..pull/559394/head))
-Merge: [`fb89eacf109f42e735f464d61ceb46c7e928e7a8`](https://github.com/NixOS/nixpkgs/commit/fb89eacf109f42e735f464d61ceb46c7e928e7a8)
+**Edit:** Looks like that might not be enough. I am getting 
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/39418964408/attempts/1
+```
+Oct 21 09:31:55 azazel systemd[1]: selfoss-update.service: bpf-firewall: Attaching egress BPF program to cgroup /sys/fs/cgroup/system.slice/selfoss-update.service failed: Invalid argument
+Oct 21 09:31:55 azazel systemd[1]: Starting selfoss-update.service...
+░░ Subject: A start job for unit selfoss-update.service has begun execution
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit selfoss-update.service has begun execution.
+░░ 
+░░ The job identifier is 13907.
+```
 
----
-### `x86_64-linux`
+even though the service is not detected as changed by the activation script.
 
-  :white_check_mark: 1 package built:
+And even when it does change, it says:
 
-- muse-code
+```
+NOT restarting the following changed units: selfoss-update.service
+```
 
----
-### `aarch64-linux`
+but still blocks until I run `systemctl stop selfoss-update.service`:
 
-  :white_check_mark: 1 package built:
+```
+Checking switch inhibitors... done
+[agenix] creating new generation in /run/agenix.d/4
+stopping the following units: postfix-setup.service
+activating the configuration...
+mount: /run/agenix.d: fsconfig() failed: tmpfs: Turning off swap in unprivileged tmpfs mounts unsupported.
+       dmesg(1) may have more information after failed mount system call.
+Activation script snippet 'agenixNewGeneration' failed (32)
+[agenix] decrypting secrets...
+[…]
+[agenix] symlinking new secrets to /run/agenix (generation 4)...
+[agenix] removing old secrets (generation 3)...
+[agenix] chowning...
+setting up /etc...
+Failed to run activate script
+reloading user units for root...
+restarting the following user units: nixos-activation.service
+restarting sysinit-reactivation.target
+reloading the following units: dbus-broker.service
+restarting the following units: nix-daemon.service
+starting the following units: postfix-setup.service
+warning: the following units failed: selfoss-update.service
 
-- muse-code
+× selfoss-update.service
+     Loaded: loaded (/etc/systemd/system/selfoss-update.service; enabled; preset: ignored)
+     Active: failed (Result: signal) since Wed 2026-10-21 09:31:16 CEST; 280ms ago
+ Invocation: fbd387025c27436eac264d28c1a36b82
+TriggeredBy: ● selfoss-update.timer
+    Process: 41339 ExecStart=/nix/store/dxl6b1jdjv9y8ljfv203jvjxxnyibrqc-php-with-extensions-8.4.26/bin/php /nix/store/07h50cs5ar6j9lw7qd6571kiz64ypybj-selfoss-2.20-6d69768/cliupdate.php (code=killed, signal=TERM)
+   Main PID: 41339 (code=killed, signal=TERM)
+         IP: 0B in, 0B out
+        CPU: 2.361s
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- muse-code
+[…]
+Oct 21 09:31:16 azazel systemd[1]: selfoss-update.service: Main process exited, code=killed, status=15/TERM
+Oct 21 09:31:16 azazel systemd[1]: selfoss-update.service: Failed to read pids.max for control group /system.slice/selfoss-update.service, ignoring: No data available
+Oct 21 09:31:16 azazel systemd[1]: selfoss-update.service: Failed with result 'signal'.
+Oct 21 09:31:16 azazel systemd[1]: Stopped selfoss-update.service.
+Oct 21 09:31:16 azazel systemd[1]: selfoss-update.service: Consumed 2.361s CPU time over 36.556s wall clock time.
+```
