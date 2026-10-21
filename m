@@ -1,47 +1,30 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ds4u: 0.1.1 -> 0.1.3
-Date: Wed, 21 Oct 2026 16:08:27 +0000
-Message-ID: <576902.patch.fab64789d241@nixpkgs.nixlore.dev>
-In-Reply-To: <576902@nixpkgs.nixlore.dev>
-References: <576902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 158.0-1 -> 158.0.1-1
+Date: Wed, 21 Oct 2026 16:09:05 +0000
+Message-ID: <576754.c6320613507@nixpkgs.nixlore.dev>
+In-Reply-To: <576754@nixpkgs.nixlore.dev>
+References: <576754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576902/commits/fab64789d241998cbd1198223318e66295e4568e
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576754#issuecomment-6320613507
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.yokai.digital/deadYokai/ds4u/compare/v0.1.1...v0.1.3
+@mBornand wants to merge this PR.
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/ds/ds4u/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mBornand is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: mBornand is a maintainer of all touched packages on the release-26.05 branch.
 
-diff --git a/pkgs/by-name/ds/ds4u/package.nix b/pkgs/by-name/ds/ds4u/package.nix
-index 62d998e51f25..c59c825701a5 100644
---- a/pkgs/by-name/ds/ds4u/package.nix
-+++ b/pkgs/by-name/ds/ds4u/package.nix
-@@ -23,7 +23,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ds4u";
--  version = "0.1.1";
-+  version = "0.1.3";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitea {
-@@ -31,10 +31,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "deadYokai";
-     repo = "ds4u";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-q8NbpFbrYMtE56CnnjScbMewHCTxaxMih8/I9dspb+o=";
-+    hash = "sha256-rft8aajPprTgktACKzIDrl4AIn7i010ymNuleDfhX7Y=";
-   };
- 
--  cargoHash = "sha256-KjNHX3S+XFUsngX8Od3HtI0IvpAyMp5TB6TVkCkl8Gc=";
-+  cargoHash = "sha256-rECEkUGpH3eK/P5oWwb7O1EfI5aZvmxgaZkQ86ut0Nc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
