@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] musl: add patch for CVE-2026-107891
-Date: Wed, 21 Oct 2026 18:08:26 +0000
-Message-ID: <576916.closed.1792606106@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 18:08:28 +0000
+Message-ID: <576916.reopened.1792606108@nixpkgs.nixlore.dev>
 In-Reply-To: <576916@nixpkgs.nixlore.dev>
 References: <576916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
