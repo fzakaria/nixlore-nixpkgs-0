@@ -1,42 +1,70 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] telegram-desktop: 7.3.1 -> 7.3.2
-Date: Wed, 21 Oct 2026 01:15:33 +0000
-Message-ID: <576625.patch.1375200db3a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] materialgram: 7.0.5.1 -> 7.3.1.1
+Date: Wed, 21 Oct 2026 01:15:34 +0000
+Message-ID: <576625.patch.81c866b857c5@nixpkgs.nixlore.dev>
 In-Reply-To: <576625@nixpkgs.nixlore.dev>
 References: <576625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576625/commits/1375200db3a1874d9b3445c14f2cc3c0fca01b61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576625/commits/81c866b857c578106621424b84ac0b4431103a51
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v7.3.1...v7.3.2
+Diff: https://github.com/kukuruzka165/materialgram/compare/v7.0.5.1...v7.3.1.1
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v7.3.2
+Changelog: https://github.com/kukuruzka165/materialgram/releases/tag/v7.3.1.1
 ---
- .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/materialgram/package.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index 524a24ffaa5f..0344468bc243 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -49,14 +49,14 @@
+diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
+index 03ffde0a42ab..0388376f4f20 100644
+--- a/pkgs/by-name/ma/materialgram/package.nix
++++ b/pkgs/by-name/ma/materialgram/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   telegram-desktop,
+   fetchFromGitHub,
++  fetchpatch2,
+   withWebkit ? true,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "7.3.1";
-+  version = "7.3.2";
+@@ -11,16 +12,24 @@ telegram-desktop.override {
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
+     finalAttrs: previousAttrs: {
+       pname = "materialgram-unwrapped";
+-      version = "7.0.5.1";
++      version = "7.3.1.1";
  
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-QoIfRLlNljoINAN28YgyP/6+E65bghNYD+H0U5lPQhs=";
-+    hash = "sha256-stC5zo3ofC7o5U+dwvRlWs0V6hYzRx9GppjOmN8ZqYg=";
-   };
+       src = fetchFromGitHub {
+         owner = "kukuruzka165";
+         repo = "materialgram";
+-        hash = "sha256-OE7TbxFEYzTM2IB7HMokR3a+tsrg4n4cbHmRXPITykI=";
++        hash = "sha256-7ov8GtHTS8nUADwah8KEg9j88ksZ8Eb6SlZc3z83UaM=";
+         tag = "v${finalAttrs.version}";
+         fetchSubmodules = true;
+       };
  
-   nativeBuildInputs = [
++      patches = [
++        # Fixed nixpkgs swift build missing runtime library paths
++        (fetchpatch2 {
++          url = "https://github.com/telegramdesktop/tdesktop/commit/e8a7ff26b34bc180c36a1a02b34a6c1d5878c3f5.patch?full_index=1";
++          hash = "sha256-3XPbKeSGqsRZcCNzxRt0weMPtycOQdiZ8yRhIU8lgA0=";
++        })
++      ];
++
+       meta = previousAttrs.meta // {
+         description = "Telegram Desktop fork with material icons and some improvements";
+         longDescription = ''
+@@ -35,9 +44,6 @@ telegram-desktop.override {
+           stellessia
+         ];
+         mainProgram = "materialgram";
+-        knownVulnerabilities = [
+-          "CVE-2026-107181: Telegram Desktop before 7.2.9 IPC Record Injection File Exfiltration via interpret: Scheme"
+-        ];
+       };
+     }
+   );
