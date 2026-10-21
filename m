@@ -1,80 +1,110 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] eureka-editor: modernize
-Date: Wed, 21 Oct 2026 00:12:01 +0000
-Message-ID: <576606.patch.f1dc20c1a8bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] eureka-editor: support darwin
+Date: Wed, 21 Oct 2026 00:12:02 +0000
+Message-ID: <576606.patch.316093952ae8@nixpkgs.nixlore.dev>
 In-Reply-To: <576606@nixpkgs.nixlore.dev>
 References: <576606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576606/commits/f1dc20c1a8bd1895bb491d793cda10a54732a108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576606/commits/316093952ae82f5c4c87da2957b897bfe09e30e7
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/eu/eureka-editor/package.nix | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+ pkgs/by-name/eu/eureka-editor/package.nix | 38 +++++++++++++++++------
+ 1 file changed, 29 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/eu/eureka-editor/package.nix b/pkgs/by-name/eu/eureka-editor/package.nix
-index f987d8b5c336..28bc757fc855 100644
+index 28bc757fc855..ad7bb0b50c40 100644
 --- a/pkgs/by-name/eu/eureka-editor/package.nix
 +++ b/pkgs/by-name/eu/eureka-editor/package.nix
-@@ -11,6 +11,8 @@
+@@ -11,6 +11,7 @@
    libpng,
    libx11,
    libxpm,
-+  nix-update-script,
-+  versionCheckHook,
++  makeWrapper,
+   nix-update-script,
+   versionCheckHook,
    wrapGAppsHook3,
-   xdg-utils,
-   zlib,
-@@ -20,6 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "eureka-editor";
-   version = "2.1.0";
+@@ -32,22 +33,32 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-MwFa/AKFj+jV3W9YUuao4gqQbBuuyeS9dkS1IoPb0+4=";
+   };
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace src/CMakeLists.txt \
++      --replace-fail "fltk_jpeg fltk_png fltk_z" "jpeg png z"
++  '';
 +
-   src = fetchFromGitHub {
-     owner = "ioan-chera";
-     repo = "eureka-editor";
-@@ -47,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     wrapGAppsHook3
+     xdg-utils
+-  ];
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ makeWrapper ];
+ 
+   buildInputs = [
+     cairo
+     fltk_1_4
+-    libGL
+-    libGLU
+     libjpeg
+     libpng
++    zlib
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libGL
++    libGLU
+     libx11
+     libxpm
+-    zlib
+   ];
  
    cmakeFlags = [
-     (lib.cmakeFeature "BIN_DIR" "bin")
-+    (lib.cmakeBool "FLTK_SKIP_FLUID" true)
-     (lib.cmakeBool "ENABLE_UNIT_TESTS" false)
-     (lib.cmakeBool "USE_SYSTEM_FLTK" true)
-   ];
-@@ -61,16 +67,28 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -59,18 +70,28 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   env.NIX_CFLAGS_COMPILE = "-I${lib.getDev cairo}/include/cairo";
+ 
+-  preInstall = ''
++  preInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+     export XDG_DATA_HOME=$out/share HOME=$TMPDIR
+   '';
+ 
++  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    cp -r "Eureka Doom Editor.app" $out/Applications/
++    makeWrapper "$out/Applications/Eureka Doom Editor.app/Contents/MacOS/Eureka Doom Editor" $out/bin/eureka
++
++    runHook postInstall
++  '';
++
+   postInstall = ''
      install -Dm644 ../misc/eureka.6 -t $out/share/man/man6
    '';
  
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   preFixup = ''
+-  doInstallCheck = true;
++  doInstallCheck = !stdenv.hostPlatform.isDarwin;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+-  preFixup = ''
++  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
      gappsWrapperArgs+=(--add-flags "--install $out/share/eureka")
    '';
  
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "eureka-(.*)"
-+    ];
-+  };
-+
-   meta = {
--    homepage = "https://eureka-editor.sourceforge.net";
-     description = "Map editor for the classic DOOM games, and a few related games such as Heretic and Hexen";
--    mainProgram = "eureka";
-+    homepage = "https://eureka-editor.sourceforge.net";
-+    changelog = "https://github.com/ioan-chera/eureka-editor/releases/tag/${finalAttrs.src.tag}";
+@@ -87,8 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/ioan-chera/eureka-editor/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ keenanweaver ];
-     platforms = lib.platforms.all;
-     badPlatforms = lib.platforms.darwin;
-+    mainProgram = "eureka";
+     maintainers = with lib.maintainers; [ keenanweaver ];
+-    platforms = lib.platforms.all;
+-    badPlatforms = lib.platforms.darwin;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     mainProgram = "eureka";
    };
  })
