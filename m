@@ -1,37 +1,15 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 7.2.11 -> 7.2.12
-Date: Wed, 21 Oct 2026 21:38:59 +0000
-Message-ID: <577032.patch.f939b790a1ea@nixpkgs.nixlore.dev>
-In-Reply-To: <577032@nixpkgs.nixlore.dev>
-References: <577032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: 1.13.1 -> 1.13.2
+Date: Wed, 21 Oct 2026 21:39:28 +0000
+Message-ID: <576981.merged.1792618768@nixpkgs.nixlore.dev>
+In-Reply-To: <576981@nixpkgs.nixlore.dev>
+References: <576981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577032/commits/f939b790a1ea4a79e3a8c0a14acfe64f88200a91
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576981
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/7.2/ChangeLog-7.2.12-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/7.2.11-xanmod1..7.2.12-xanmod1?from_project_id=51590166
-
-(cherry picked from commit 7eab8a761e80cc046b2737e0551f457fc642a7ff)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index d1d9ec9a3775..a848c14ce1e9 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -21,8 +21,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "7.2.11";
--      hash = "sha256-wMQ5vuSRLBInOn+97lfdCqCnJN0x4WTcQIWK6rYvEEY=";
-+      version = "7.2.12";
-+      hash = "sha256-Z+JTKbWyaD8TOfzcAnmPLRI1hIGeK/QscmnCK2GFS8s=";
-     };
-   };
- 
+Merged into master as 20723f195518b1ada0bee2fd969d41b65ccdc62a.
