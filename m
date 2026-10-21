@@ -1,46 +1,59 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "mtul0729" <mtul0729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hostapd: fix CVE-2025-24912
-Date: Wed, 21 Oct 2026 13:45:39 +0000
-Message-ID: <576843.patch.3dd37910df53@nixpkgs.nixlore.dev>
-In-Reply-To: <576843@nixpkgs.nixlore.dev>
-References: <576843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-vinput: init at 2.4.2
+Date: Wed, 21 Oct 2026 13:45:50 +0000
+Message-ID: <576811.c6317648838@nixpkgs.nixlore.dev>
+In-Reply-To: <576811@nixpkgs.nixlore.dev>
+References: <576811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576843/commits/3dd37910df5349ac70a131fa7dd0c0e63aa1ebd7
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576811#issuecomment-6317648838
+X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport the patch for this RADIUS issue. Upstream is already one
-version ahead and has the fix. The update was not backported, because
-there are subtle changes in the config file format.
+## :white_check_mark: `nixpkgs-review` result
 
-Not-cherry-picked-because: Unstable has hostapd 2.12 with the fix.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 576811`
+Commit: [`667214251565011aafa901070edcd1c348f70cad`](https://github.com/NixOS/nixpkgs/commit/667214251565011aafa901070edcd1c348f70cad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/667214251565011aafa901070edcd1c348f70cad..pull/576811/head))
+Merge: [`c63555bdc0ab6c2dfa4871eae38a0edb82c4b7b3`](https://github.com/NixOS/nixpkgs/commit/c63555bdc0ab6c2dfa4871eae38a0edb82c4b7b3)
+
+Logs: https://github.com/mtul0729/nixpkgs-review-gha/actions/runs/39606575619/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
+  ' \
+  /nix/store/qa889wscsr3zqi02w7jp0ksb7xsxapy8-fcitx5-vinput-2.4.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
+  ' \
+  /nix/store/rq52bfzsmnk6naz8y1v00r8h3p325ivs-fcitx5-vinput-2.4.2
+```
 ---
- pkgs/by-name/ho/hostapd/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ho/hostapd/package.nix b/pkgs/by-name/ho/hostapd/package.nix
-index 08dd0adfb6b8..7618eda4ecc1 100644
---- a/pkgs/by-name/ho/hostapd/package.nix
-+++ b/pkgs/by-name/ho/hostapd/package.nix
-@@ -45,6 +45,18 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://w1.fi/security/2026-1/0004-AP-MLD-Verify-AP-MLD-link-ID-validity-before-updatin.patch";
-       hash = "sha256-Kw1xJUpVrZofPlHRzjNm/sVqkEyww342nL1g/BncX1U=";
-     })
-+
-+    # CVE-2025-24912: https://jvn.jp/en/jp/JVN19358384/
-+    (fetchpatch {
-+      name = "CVE-2025-24912-1.patch";
-+      url = "https://w1.fi/cgit/hostap/patch/?id=726432d7622cc0088ac353d073b59628b590ea44";
-+      hash = "sha256-C1V+WiUnmQwAZcJdbZluOejv3fSu7wmS24OeBjply/o=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2025-24912-2.patch";
-+      url = "https://w1.fi/cgit/hostap/patch/?id=339a334551ca911187cc870f4f97ef08e11db109";
-+      hash = "sha256-8NtSLj5ASnNZ9A2MdiSYoa1Fv+t/vmTX1JinfA/bI9Y=";
-+    })
-   ];
- 
-   outputs = [
+  :white_check_mark: 1 package built:
+
+- fcitx5-vinput
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fcitx5-vinput
