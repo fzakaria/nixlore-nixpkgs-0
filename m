@@ -1,28 +1,56 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docs: Remove maintainer callouts for implementation from user facing docs
-Date: Wed, 21 Oct 2026 22:23:37 +0000
-Message-ID: <576904.c6327869043@nixpkgs.nixlore.dev>
-In-Reply-To: <576904@nixpkgs.nixlore.dev>
-References: <576904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [26.05] php: 8.2.34 -> 8.2.35, 8.3.35 -> 8.3.36, 8.4.26 -> 8.4.27, 8.5.11 -> 8.5.12
+Date: Wed, 21 Oct 2026 22:31:41 +0000
+Message-ID: <576865.c6327997957@nixpkgs.nixlore.dev>
+In-Reply-To: <576865@nixpkgs.nixlore.dev>
+References: <576865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576904#issuecomment-6327869043
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576865#issuecomment-6327997957
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes comments are not rendered.
+I seem to be hitting a test failure of the fileinfo extension:
 
-Looking at the todo-comments there most of them got introduced in some commits ~4 years ago. Instead of surfacing the incomplete work as issues and tagging the haskell team or the doc team, the whole backlog lives in comments, where nobody reading the rendered docs sees it.
+```
+error: Cannot build '/nix/store/7r4n0vfjskbmcfnpxcbfm2dcxkwj9v7b-php-fileinfo-8.5.12.drv'.
+       Reason: builder failed with exit code 2.
+       Output paths:
+         /nix/store/78y8xymnmj527m6ywrqv9ldhhxzq5lzy-php-fileinfo-8.5.12
+         /nix/store/bwvfn29di8brhy474p6nhr3f6fb0klvr-php-fileinfo-8.5.12-dev
+       Last 25 log lines:
+       > =====================================================================
+       > TIME END 2026-10-21 22:18:49
+       >
+       > =====================================================================
+       > TEST RESULT SUMMARY
+       > ---------------------------------------------------------------------
+       > Exts skipped    :     0
+       > Exts tested     :    15
+       > ---------------------------------------------------------------------
+       >
+       > Number of tests :    64                59
+       > Tests skipped   :     5 (  7.8%) --------
+       > Tests warned    :     0 (  0.0%) (  0.0%)
+       > Tests failed    :     1 (  1.6%) (  1.7%)
+       > Tests passed    :    58 ( 90.6%) ( 98.3%)
+       > ---------------------------------------------------------------------
+       > Time taken      : 2.522 seconds
+       > =====================================================================
+       >
+       > =====================================================================
+       > FAILED TEST SUMMARY
+       > ---------------------------------------------------------------------
+       > Bug #68996 (Invalid free of CG(interned_empty_string)) [tests/bug68996.phpt]
+       > =====================================================================
+       > make: *** [Makefile:133: test] Error 1
+       For full logs, run:
+         nix log /nix/store/7r4n0vfjskbmcfnpxcbfm2dcxkwj9v7b-php-fileinfo-8.5.12.drv
+```
 
-Issues would have a [project board](https://github.com/orgs/NixOS/projects/15) for those items. Code comments explain things about code. todo-comments should be issues - but I'm not trying to enforce a rule here. The haskell section just has an unusually high concentration of them.
+`x86_64-linux`
 
-> arguably a historical mistake in the history of computing
-
-Fair, it doesn't fit this issue. I'll remove it from the list.
-
-Still a better formulation would be to simply state facts without judgement
-For example:
-
-> Tools that require a fixed target platform at build time ... Nixpkgs avoids a target platform where it can, and supports it where these tools require it.
+It's only on php 8.5, the other versions build just fine.
+And only happens on my machine, it built fine on a GitHub Actions runner. Perhaps a flaky test?
