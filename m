@@ -1,19 +1,19 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ss14-launcher: rename from space-station-14-launcher; fix `__structuredAttrs` typo & `makeWrapperArgs`
-Date: Wed, 21 Oct 2026 12:03:24 +0000
-Message-ID: <576621.r5599339428@nixpkgs.nixlore.dev>
-In-Reply-To: <576621@nixpkgs.nixlore.dev>
-References: <576621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.57.0 -> 0.59.0
+Date: Wed, 21 Oct 2026 12:05:02 +0000
+Message-ID: <576630.r5599357823@nixpkgs.nixlore.dev>
+In-Reply-To: <576630@nixpkgs.nixlore.dev>
+References: <576630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576621#pullrequestreview-5599339428
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576630#pullrequestreview-5599357823
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Tested.
 
-Reviewed-by: Mistyttm <Mistyttm@users.noreply.github.com>
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
