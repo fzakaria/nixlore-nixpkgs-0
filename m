@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure for apps depending on microsoft.netcore.dotnetapphost (naps2, qbittorrent-cli, others?)
-Date: Wed, 21 Oct 2026 11:38:35 +0000
-Message-ID: <576678.c6314976409@nixpkgs.nixlore.dev>
-In-Reply-To: <576678@nixpkgs.nixlore.dev>
-References: <576678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_22,nodejs_26: fix build
+Date: Wed, 21 Oct 2026 11:41:58 +0000
+Message-ID: <576794.merged.1792582918@nixpkgs.nixlore.dev>
+In-Reply-To: <576794@nixpkgs.nixlore.dev>
+References: <576794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576678#issuecomment-6314976409
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576794
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we need a focused revert like #574271?
+Merged into master as 7172431e44aeb4ca24c8e06d58d5ebdf76f54d4d.
