@@ -1,48 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.viser: fix build, cleanup
-Date: Wed, 21 Oct 2026 14:09:17 +0000
-Message-ID: <576847.c6318146101@nixpkgs.nixlore.dev>
-In-Reply-To: <576847@nixpkgs.nixlore.dev>
-References: <576847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: use uppercase size unit suffix
+Date: Wed, 21 Oct 2026 14:09:42 +0000
+Message-ID: <576833.c6318154970@nixpkgs.nixlore.dev>
+In-Reply-To: <576833@nixpkgs.nixlore.dev>
+References: <576833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576847#issuecomment-6318146101
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576833#issuecomment-6318154970
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576847`
-Commit: `017bb1245a680c089a05fda961eb7e67d2fa4880`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python313Packages.mjviser
-- python313Packages.viser
-- python314Packages.mjviser
-- python314Packages.viser
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- python313Packages.mjviser
-- python313Packages.viser
-- python314Packages.mjviser
-- python314Packages.viser
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python313Packages.viser
-- python314Packages.viser
+d02c4679d7ceac38f7dfb633efb09e25987bac59 fixes merge conflict with [`87d2854` (#572861)](https://github.com/NixOS/nixpkgs/pull/572861/changes/87d28544e0cdb52f4d3353037baf9615a3a8da36)
