@@ -1,30 +1,63 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riptide: init at 0.6.0
-Date: Wed, 21 Oct 2026 19:31:17 +0000
-Message-ID: <576938.rc4341080004@nixpkgs.nixlore.dev>
-In-Reply-To: <576938@nixpkgs.nixlore.dev>
-References: <576938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop fro_ozen
+Date: Wed, 21 Oct 2026 19:32:43 +0000
+Message-ID: <576966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576938#discussion_r4341080004
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576966
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/riptide/package.nix b/pkgs/by-name/ri/riptide/package.nix
-> @@ -0,0 +1,153 @@
-> [...]
-> +  cefSha1 = "9794ecf85ccd4dfcca42bfaac7a7666004f051e8";
-> +  cef =
-> +    (cef-binary.override {
-> +      version = cefVersion;
-> +      gitRevision = cefGitRevision;
-> +      chromiumVersion = cefChromiumVersion;
-> +      srcHashes.x86_64-linux = "sha256-zYnjZgVdRBKUL6JTNKn8mKW2n/Wwq/YgnJTi2eOABaI=";
-> +    }).overrideAttrs
+Part of #576595.
 
-I am always suspicious of adding new chromium builds to nixpkgs as they are a security burden. 
-https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:google:chrome:154.0.8037.94:*:*:*:*:*:*:*&resultType=records
+@froozen was last active in nixpkgs in [June 2015](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Afroozen). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
 
-Will you upgrade the chromium binary without the package (in this case, riptide) having an upgrade?
+@froozen, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
+```
+rg "fro_ozen"
+maintainers/maintainer-list.nix
+10032:  fro_ozen = {
+10033:    email = "fro_ozen@gmx.de";
+10036:    name = "fro_ozen";
+```
+They don't maintain any packages, so this only touches `maintainer-list.nix`.
+
+Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576966
+base-commit: d0ddb216ef2798ff260f8207d6cf769cc630b11a
