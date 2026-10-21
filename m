@@ -1,16 +1,15 @@
-From: "proski" <proski@users.noreply.github.com>
+From: "youvegotmoxie" <youvegotmoxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tiddlywiki: use `mkPackageOption`
-Date: Tue, 20 Oct 2026 23:59:30 +0000
-Message-ID: <575497.c6304531897@nixpkgs.nixlore.dev>
-In-Reply-To: <575497@nixpkgs.nixlore.dev>
-References: <575497@nixpkgs.nixlore.dev>
+Subject: Re: Atuin: Cargo tests failing
+Date: Wed, 21 Oct 2026 01:17:11 +0000
+Message-ID: <575388.c6305585761@nixpkgs.nixlore.dev>
+In-Reply-To: <575388@nixpkgs.nixlore.dev>
+References: <575388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575497#issuecomment-6304531897
-X-GitHub-Login: proski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575388#issuecomment-6305585761
+X-GitHub-Login: youvegotmoxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message has been fixed.
-I'm not ready to be a tiddlywiki maintainer at this time, sorry.
+This is working now. Thanks all
