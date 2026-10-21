@@ -1,10 +1,12 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] changelogen: prune deps before installing
-Date: Wed, 21 Oct 2026 18:27:59 +0000
-Message-ID: <576943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] changelogen: prune deps before installing
+Date: Wed, 21 Oct 2026 18:28:00 +0000
+Message-ID: <576943.patch.cf99e6f1cc8c@nixpkgs.nixlore.dev>
+In-Reply-To: <576943@nixpkgs.nixlore.dev>
+References: <576943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576943/commits/cf99e6f1cc8cf8508011a026d7a18debf78c2ab1
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Saves ~100mb of install size
 Have to patch package.json since this fails during `npmInstallHook` otherwise
-
-Diff:
-https://github.com/user-attachments/assets/4eb7a60e-cef3-4360-b584-2ae2327bd996
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576943
-base-commit: 38cb528a0eddf71ca05ada1f64c7ef4cabb8decd
+ pkgs/by-name/ch/changelogen/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/ch/changelogen/package.nix b/pkgs/by-name/ch/changelogen/package.nix
+index 4b55fa64c3ed..cdd7287e4922 100644
+--- a/pkgs/by-name/ch/changelogen/package.nix
++++ b/pkgs/by-name/ch/changelogen/package.nix
+@@ -23,6 +23,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-N6X9Wffl9WumCXvAt4y+vs3ZJY7NheK+O8BObmuIa/g=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace package.json \
++      --replace-fail "prepack" "dont-prepack"
++  '';
++
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+@@ -45,6 +50,13 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
+ 
++  preInstall = ''
++    CI=true pnpm prune --prod --ignore-scripts
++    # Clean up broken symlinks left behind by `pnpm prune`
++    # https://github.com/pnpm/pnpm/issues/3645
++    find node_modules -xtype l -delete
++  '';
++
+   dontNpmPrune = true;
+ 
+   passthru.updateScript = nix-update-script { };
