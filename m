@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] oterm: 0.14.7 -> 0.26.0 + shell completions
-Date: Wed, 21 Oct 2026 21:13:46 +0000
-Message-ID: <567684.rc4342031585@nixpkgs.nixlore.dev>
-In-Reply-To: <567684.patch.48d874f86878@nixpkgs.nixlore.dev>
-References: <567684@nixpkgs.nixlore.dev> <567684.patch.48d874f86878@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 21:14:22 +0000
+Message-ID: <567684.c6326701461@nixpkgs.nixlore.dev>
+In-Reply-To: <567684@nixpkgs.nixlore.dev>
+References: <567684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567684#discussion_r4342031585
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567684#issuecomment-6326701461
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-> @@ -51,6 +82,103 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +    logfire = [
-> +      logfire
-> +      opentelemetry-instrumentation-httpx
-> +    ]
-> +    ++ logfire.optional-dependencies.httpx;
-> +    mcp = [ fastmcp-slim ] ++ fastmcp-slim.optional-dependencies.client;
-> +    mcp-tasks = [
-> +      # fastmcp-tasks is not packaged yet (requires FastMCP 4)fastmcp-slim
-
-```suggestion
-      # fastmcp-tasks is not packaged yet (requires FastMCP 4)
-      fastmcp-slim
-```
+I forgot an import :/ I'll fix it tomorrow
