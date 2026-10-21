@@ -1,75 +1,70 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop abaldeau
-Date: Wed, 21 Oct 2026 22:55:00 +0000
-Message-ID: <577089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop abaldeau
+Date: Wed, 21 Oct 2026 22:55:01 +0000
+Message-ID: <577089.patch.3c811bfa01d2@nixpkgs.nixlore.dev>
+In-Reply-To: <577089@nixpkgs.nixlore.dev>
+References: <577089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577089/commits/3c811bfa01d29ae1bfb6c068350079a71bcc1c89
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: #576595
-
-@baldo was last active in nixpkgs in [December 2020](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+author%3Abaldo+). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers?rgh-link-date=2026-10-21T22%3A35%3A23Z#losing-maintainer-status), so they can be removed as a maintainer.
-
-@baldo, you have a week (***until Oct 28, 2026***) to object to this. Even if this goes through, you're welcome back anytime.
-```
-❯ rg -C 2 abaldeau
-maintainers/maintainer-list.nix
-517-    name = "Ashik Salahudeen";
-518-  };
-519:  abaldeau = {
-520-    email = "andreas@baldeau.net";
-521-    github = "baldo";
-
-pkgs/data/fonts/font-awesome/default.nix
-37-        platforms = lib.platforms.all;
-38-        maintainers = with lib.maintainers; [
-39:          abaldeau
-40-          johnazoidberg
-41-        ];
-
-pkgs/by-name/we/webstorm/package.nix
-42-    longDescription = "WebStorm provides an editor for HTML, JavaScript (incl. Node.js), and CSS with on-the-fly code analysis, error prevention and automated refactorings for JavaScript code.";
-43-    maintainers = with lib.maintainers; [
-44:      abaldeau
-45-      tymscar
-46-    ];
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Inactive since December 2020, see #576595.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577089
-base-commit: d5b46673d3f8ab46a92b607e8bc6f68411a5a0d4
+ maintainers/maintainer-list.nix          | 6 ------
+ pkgs/by-name/we/webstorm/package.nix     | 5 +----
+ pkgs/data/fonts/font-awesome/default.nix | 5 +----
+ 3 files changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index edbb456f1e08..864a0da389b4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -516,12 +516,6 @@
+     githubId = 202316;
+     name = "Ashik Salahudeen";
+   };
+-  abaldeau = {
+-    email = "andreas@baldeau.net";
+-    github = "baldo";
+-    githubId = 178750;
+-    name = "Andreas Baldeau";
+-  };
+   abathur = {
+     email = "travis.a.everett+nixpkgs@gmail.com";
+     github = "abathur";
+diff --git a/pkgs/by-name/we/webstorm/package.nix b/pkgs/by-name/we/webstorm/package.nix
+index 9a19bb0fc69c..43b55fd0f13f 100644
+--- a/pkgs/by-name/we/webstorm/package.nix
++++ b/pkgs/by-name/we/webstorm/package.nix
+@@ -40,10 +40,7 @@ jetbrains.mkJetBrainsProduct {
+     homepage = "https://www.jetbrains.com/webstorm/";
+     description = "Web IDE from JetBrains";
+     longDescription = "WebStorm provides an editor for HTML, JavaScript (incl. Node.js), and CSS with on-the-fly code analysis, error prevention and automated refactorings for JavaScript code.";
+-    maintainers = with lib.maintainers; [
+-      abaldeau
+-      tymscar
+-    ];
++    maintainers = with lib.maintainers; [ tymscar ];
+     teams = [ lib.teams.jetbrains ];
+     license = lib.licenses.unfree;
+     sourceProvenance =
+diff --git a/pkgs/data/fonts/font-awesome/default.nix b/pkgs/data/fonts/font-awesome/default.nix
+index eae5c5b8fe24..b91d02c985ec 100644
+--- a/pkgs/data/fonts/font-awesome/default.nix
++++ b/pkgs/data/fonts/font-awesome/default.nix
+@@ -35,10 +35,7 @@ let
+         homepage = "https://fontawesome.com/";
+         license = lib.licenses.ofl;
+         platforms = lib.platforms.all;
+-        maintainers = with lib.maintainers; [
+-          abaldeau
+-          johnazoidberg
+-        ];
++        maintainers = with lib.maintainers; [ johnazoidberg ];
+       };
+     });
+ in
