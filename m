@@ -1,31 +1,31 @@
 From: "LuckShiba" <luckshiba@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] dsearch: rename to dux-search, 1.6.0 -> 2.0.0
-Date: Wed, 21 Oct 2026 14:49:14 +0000
-Message-ID: <576876.patch.868c33837eb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] dgop: rename to dux-gop, 1.6.2 -> 2.0.0
+Date: Wed, 21 Oct 2026 14:49:15 +0000
+Message-ID: <576876.patch.08a33dd74dfc@nixpkgs.nixlore.dev>
 In-Reply-To: <576876@nixpkgs.nixlore.dev>
 References: <576876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576876/commits/868c33837eb4f6b9522a0cb6f673286972f43d56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576876/commits/08a33dd74dfc139253cc633e1425ea380fb868ac
 X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ds/dsearch/package.nix    | 54 -------------------------
- pkgs/by-name/du/dux-search/package.nix | 56 ++++++++++++++++++++++++++
- pkgs/top-level/aliases.nix             |  1 +
- 3 files changed, 57 insertions(+), 54 deletions(-)
- delete mode 100644 pkgs/by-name/ds/dsearch/package.nix
- create mode 100644 pkgs/by-name/du/dux-search/package.nix
+ pkgs/by-name/dg/dgop/package.nix    | 50 ---------------------------
+ pkgs/by-name/du/dux-gop/package.nix | 52 +++++++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix          |  1 +
+ 3 files changed, 53 insertions(+), 50 deletions(-)
+ delete mode 100644 pkgs/by-name/dg/dgop/package.nix
+ create mode 100644 pkgs/by-name/du/dux-gop/package.nix
 
-diff --git a/pkgs/by-name/ds/dsearch/package.nix b/pkgs/by-name/ds/dsearch/package.nix
+diff --git a/pkgs/by-name/dg/dgop/package.nix b/pkgs/by-name/dg/dgop/package.nix
 deleted file mode 100644
-index 7342d48e79d5..000000000000
---- a/pkgs/by-name/ds/dsearch/package.nix
+index 3686f2ce579a..000000000000
+--- a/pkgs/by-name/dg/dgop/package.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
+@@ -1,50 +0,0 @@
 -{
 -  lib,
 -  buildGoModule,
@@ -35,17 +35,17 @@ index 7342d48e79d5..000000000000
 -}:
 -
 -buildGoModule (finalAttrs: {
--  pname = "dsearch";
--  version = "1.6.0";
+-  pname = "dgop";
+-  version = "1.6.2";
 -
 -  src = fetchFromGitHub {
 -    owner = "AvengeMedia";
--    repo = "danksearch";
+-    repo = "dgop";
 -    tag = "v${finalAttrs.version}";
--    hash = "sha256-C9mVxnPCaA6mtz8H5GwMfBjOdhLRmXrpzcDc7z99iOo=";
+-    hash = "sha256-0zWMFcxLZEVPzCRe5yDgPlPHBNgw3MMq78MAUvGNu/4=";
 -  };
 -
--  vendorHash = "sha256-MkRBJPsHHgH2z/hTt8Z6SM/+KNQ8PuipBALW8qbJldE=";
+-  vendorHash = "sha256-agVGh6togqHNCU7/3xDnmfF6bNlm2TAnXw5JhhUivgs=";
 -
 -  ldflags = [
 -    "-w"
@@ -56,14 +56,10 @@ index 7342d48e79d5..000000000000
 -  nativeBuildInputs = [ installShellFiles ];
 -
 -  postInstall = ''
--    install -Dm744 ./assets/dsearch.service $out/lib/systemd/user/dsearch.service
--    substituteInPlace $out/lib/systemd/user/dsearch.service \
--      --replace-fail /usr/local/bin/dsearch $out/bin/dsearch
--
--    installShellCompletion --cmd dsearch \
--      --bash <($out/bin/dsearch completion bash) \
--      --fish <($out/bin/dsearch completion fish) \
--      --zsh <($out/bin/dsearch completion zsh)
+-    installShellCompletion --cmd dgop \
+-      --bash <($out/bin/dgop completion bash) \
+-      --fish <($out/bin/dgop completion fish) \
+-      --zsh <($out/bin/dgop completion zsh)
 -  '';
 -
 -  passthru = {
@@ -71,43 +67,43 @@ index 7342d48e79d5..000000000000
 -  };
 -
 -  meta = {
--    description = "Fast, configurable filesystem search with fuzzy matching";
--    homepage = "https://github.com/AvengeMedia/danksearch";
--    changelog = "https://github.com/AvengeMedia/danksearch/releases/tag/v${finalAttrs.version}";
+-    description = "API & CLI for System & Process Monitoring";
+-    homepage = "https://github.com/AvengeMedia/dgop";
+-    changelog = "https://github.com/AvengeMedia/dgop/releases/tag/v${finalAttrs.version}";
 -    license = lib.licenses.mit;
 -    teams = [ lib.teams.duxlabs ];
--    mainProgram = "dsearch";
+-    mainProgram = "dgop";
 -    platforms = lib.platforms.unix;
 -  };
 -})
-diff --git a/pkgs/by-name/du/dux-search/package.nix b/pkgs/by-name/du/dux-search/package.nix
+diff --git a/pkgs/by-name/du/dux-gop/package.nix b/pkgs/by-name/du/dux-gop/package.nix
 new file mode 100644
-index 000000000000..49cc7c233584
+index 000000000000..ebaa56d5b4a6
 --- /dev/null
-+++ b/pkgs/by-name/du/dux-search/package.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/du/dux-gop/package.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
-+  buildGoModule,
++  buildGo127Module,
 +  fetchFromGitHub,
 +  installShellFiles,
 +  nix-update-script,
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "dux-search";
++buildGo127Module (finalAttrs: {
++  pname = "dux-gop";
 +  version = "2.0.0";
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "duxlabs-dev";
-+    repo = "dux-search";
++    repo = "dux-gop";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GOnNob/tex//NBchfVXAjzk9Gw4K+GxyVmZBZqx0nLA=";
++    hash = "sha256-GTDomQTBU132DVjqX/o3cZBo9ylUWLvUJ74PSlahgTo=";
 +  };
 +
-+  vendorHash = "sha256-MkRBJPsHHgH2z/hTt8Z6SM/+KNQ8PuipBALW8qbJldE=";
++  vendorHash = "sha256-bVrNwxylrKkmDWdrw+G/yi3DgVdRZtOVn53HfmpXjJk=";
 +
 +  ldflags = [
 +    "-w"
@@ -118,14 +114,10 @@ index 000000000000..49cc7c233584
 +  nativeBuildInputs = [ installShellFiles ];
 +
 +  postInstall = ''
-+    install -Dm744 ./assets/dsearch.service $out/lib/systemd/user/dsearch.service
-+    substituteInPlace $out/lib/systemd/user/dsearch.service \
-+      --replace-fail /usr/local/bin/dsearch $out/bin/dsearch
-+
-+    installShellCompletion --cmd dsearch \
-+      --bash <($out/bin/dsearch completion bash) \
-+      --fish <($out/bin/dsearch completion fish) \
-+      --zsh <($out/bin/dsearch completion zsh)
++    installShellCompletion --cmd dgop \
++      --bash <($out/bin/dgop completion bash) \
++      --fish <($out/bin/dgop completion fish) \
++      --zsh <($out/bin/dgop completion zsh)
 +  '';
 +
 +  passthru = {
@@ -133,24 +125,24 @@ index 000000000000..49cc7c233584
 +  };
 +
 +  meta = {
-+    description = "Fast, configurable filesystem search with fuzzy matching";
-+    homepage = "https://github.com/duxlabs-dev/dux-search";
-+    changelog = "https://github.com/duxlabs-dev/dux-search/releases/tag/v${finalAttrs.version}";
++    description = "API & CLI for System & Process Monitoring";
++    homepage = "https://github.com/duxlabs-dev/dux-gop";
++    changelog = "https://github.com/duxlabs-dev/dux-gop/releases/tag/v${finalAttrs.version}";
 +    license = lib.licenses.mit;
 +    teams = [ lib.teams.duxlabs ];
-+    mainProgram = "dsearch";
++    mainProgram = "dgop";
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d2ce11205f2f..c1332380810d 100644
+index c1332380810d..eca87cf908c0 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -759,6 +759,7 @@ mapAliases {
-   dragmap = throw "'dragmap' doesn't build with latest glibc anymore and upstream repo is archived"; # Added 2026-09-03
-   drone-runner-exec = throw "'drone-runner-exec' has been removed as it was deprecated and archived upstream."; # Added 2026-07-20
-   dsd = throw "dsd has been removed, as it was broken and lack of upstream maintenance"; # Added 2025-08-25
-+  dsearch = warnAlias "'dsearch' has been renamed to 'dux-search'" dux-search; # Added 2026-10-20
-   dtv-scan-tables_linuxtv = throw "'dtv-scan-tables_linuxtv' has been renamed to/replaced by 'dtv-scan-tables'"; # Converted to throw 2025-10-27
-   dtv-scan-tables_tvheadend = throw "'dtv-scan-tables_tvheadend' has been renamed to/replaced by 'dtv-scan-tables'"; # Converted to throw 2025-10-27
-   du-dust = throw "'du-dust' has been renamed to/replaced by 'dust'"; # Converted to throw 2025-10-27
+@@ -722,6 +722,7 @@ mapAliases {
+   devdocs-desktop = throw "'devdocs-desktop' has been removed as it is unmaintained upstream and vendors insecure dependencies"; # Added 2025-06-11
+   devmem2 = throw "'devmem2' has been removed due to being broken and lack of maintenance. Consider using the devmem command from 'busybox' or 'toybox'."; # Added 2026-07-24
+   dfilemanager = throw "'dfilemanager' has been dropped as it was unmaintained"; # Added 2025-06-03
++  dgop = warnAlias "'dgop' has been renamed to 'dux-gop'" dux-gop; # Added 2026-10-20
+   diopser = throw "'diopser' has been removed because upstream archived the project in May 2022. Use 'nih-plug' instead."; # Added 2026-09-02
+   discord-screenaudio = throw "discord-screenaudio has been removed because it was archived upstream. Use vesktop instead."; # added 2025-11-29
+   disk-inventory-x = throw "disk-inventory-x has been removed as it only supported x86_64-darwin"; # Added 2026-07-12
