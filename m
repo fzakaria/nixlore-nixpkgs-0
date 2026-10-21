@@ -1,45 +1,51 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.happy-eyeballs:_2.0.2_=E2=86=92_2.1.0?=
-Date: Wed, 21 Oct 2026 20:34:08 +0000
-Message-ID: <576992.patch.2783e1806895@nixpkgs.nixlore.dev>
-In-Reply-To: <576992@nixpkgs.nixlore.dev>
-References: <576992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.uv-build: 0.12.5 -> 0.13.4
+Date: Wed, 21 Oct 2026 20:34:27 +0000
+Message-ID: <576993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576992/commits/2783e18068950f50e4b797920e7ab7d290c86761
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576993
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/happy-eyeballs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/astral-sh/uv/compare/0.12.5...0.13.4
 
-diff --git a/pkgs/development/ocaml-modules/happy-eyeballs/default.nix b/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
-index 01f3aeeb486b..8f7c5a605072 100644
---- a/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
-+++ b/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
-@@ -11,11 +11,11 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "happy-eyeballs";
--  version = "2.0.2";
-+  version = "2.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/roburio/happy-eyeballs/releases/download/v${finalAttrs.version}/happy-eyeballs-${finalAttrs.version}.tbz";
--    hash = "sha256-C9yLKA8FtciilZgjgvCX1MtxP/BV9pPP1/5kqN5t3Yw=";
-+    hash = "sha256-Ct4Vt44VZW0X/qk9CG5D9s7r5INjDGDM6sIIYn298ao=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -29,7 +29,7 @@ buildDunePackage (finalAttrs: {
-   meta = {
-     description = "Connecting to a remote host via IP version 4 or 6";
-     homepage = "https://github.com/roburio/happy-eyeballs";
--    license = lib.licenses.isc;
-+    license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [
-       vbgl
-       ulrikstrid
+Changelog: https://github.com/astral-sh/uv/blob/0.13.4/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576993
+base-commit: d028cdf84d65808470ff4d2e1863f393443d32e8
