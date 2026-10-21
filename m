@@ -1,64 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop exlevan
-Date: Wed, 21 Oct 2026 19:28:01 +0000
-Message-ID: <576963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop exlevan
+Date: Wed, 21 Oct 2026 19:28:02 +0000
+Message-ID: <576963.patch.88a7c5d2b165@nixpkgs.nixlore.dev>
+In-Reply-To: <576963@nixpkgs.nixlore.dev>
+References: <576963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576963/commits/88a7c5d2b1654d806f9fdcb4578b788c4b485867
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576595.
+Inactive since 2014, see https://github.com/NixOS/nixpkgs/issues/576595
 
-@exlevan was last active in nixpkgs in [November 2014](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Aexlevan). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
-
-@exlevan, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
-```
-rg "exlevan"
-maintainers/maintainer-list.nix
-9159:  exlevan = {
-
-pkgs/by-name/pa/pasystray/package.nix
-70:      exlevan
-```
-`pasystray` keeps @kamilchm as a maintainer, so nothing is orphaned.
-
-Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576963
-base-commit: d0ddb216ef2798ff260f8207d6cf769cc630b11a
+ maintainers/maintainer-list.nix       | 6 ------
+ pkgs/by-name/pa/pasystray/package.nix | 5 +----
+ 2 files changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b53c3f251ec..171bf420de0d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9156,12 +9156,6 @@
+     githubId = 449463;
+     name = "Reno Reckling";
+   };
+-  exlevan = {
+-    email = "exlevan@gmail.com";
+-    github = "exlevan";
+-    githubId = 873530;
+-    name = "Alexey Levan";
+-  };
+   exploitoverload = {
+     email = "nix@exploitoverload.com";
+     github = "exploitoverload";
+diff --git a/pkgs/by-name/pa/pasystray/package.nix b/pkgs/by-name/pa/pasystray/package.nix
+index 80f45284003c..49fefdebb3cf 100644
+--- a/pkgs/by-name/pa/pasystray/package.nix
++++ b/pkgs/by-name/pa/pasystray/package.nix
+@@ -66,10 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "PulseAudio system tray";
+     homepage = "https://github.com/christophgysin/pasystray";
+     license = lib.licenses.lgpl21Plus;
+-    maintainers = with lib.maintainers; [
+-      exlevan
+-      kamilchm
+-    ];
++    maintainers = with lib.maintainers; [ kamilchm ];
+     platforms = lib.platforms.linux;
+     mainProgram = "pasystray";
+   };
