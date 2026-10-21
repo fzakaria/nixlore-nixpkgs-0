@@ -1,26 +1,21 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chipass: Fix Qt 6.12 build failure
-Date: Wed, 21 Oct 2026 11:24:31 +0000
-Message-ID: <576531.rc4336196512@nixpkgs.nixlore.dev>
-In-Reply-To: <576531.rc4334035379@nixpkgs.nixlore.dev>
-References: <576531@nixpkgs.nixlore.dev> <576531.rc4334035379@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: programs embedding CA certificates
+Date: Wed, 21 Oct 2026 11:35:13 +0000
+Message-ID: <576475.c6314917898@nixpkgs.nixlore.dev>
+In-Reply-To: <576475@nixpkgs.nixlore.dev>
+References: <576475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576531#discussion_r4336196512
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576475#issuecomment-6314917898
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chipass/package.nix b/pkgs/by-name/ch/chipass/package.nix
-> @@ -55,6 +55,13 @@ stdenv.mkDerivation (finalAttrs: {
->      ];
->    };
->  
-> +  # Fixes removal of 'QTEST_DISABLE_KEYPAD_NAVIGATION' in Qt 6.12.
-> +  # Fixed upstream in https://codeberg.org/ChiPass/ChiPass/pulls/247
-> +  # Remove on next version bump.
-> +  patches = [
-> +    ./0001-fix_qt6_keypad_removal.patch
+> Does https://github.com/advisories/GHSA-vxcg-jvmf-23hg related to this? https://issues.chromium.org/issues/503719488 seems just a Chromium bug.
 
-Oh I didn't notice that, then I'm fine with it!
+It seems unrelated.
+
+> CVE-2026-111943 and https://bugzilla.mozilla.org/show_bug.cgi?id=2083449 should be linked instead.
+
+Updated the top ticket, also with a ref back to the meta ticket.
