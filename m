@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nolight132" <nolight132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espup: 0.17.1 -> 0.18.0
-Date: Wed, 21 Oct 2026 08:36:03 +0000
-Message-ID: <571854.merged.1792571763@nixpkgs.nixlore.dev>
-In-Reply-To: <571854@nixpkgs.nixlore.dev>
-References: <571854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numen: 0.6.1 -> 0.7.0
+Date: Wed, 21 Oct 2026 08:51:09 +0000
+Message-ID: <571686.c6311972970@nixpkgs.nixlore.dev>
+In-Reply-To: <571686@nixpkgs.nixlore.dev>
+References: <571686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571854
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571686#issuecomment-6311972970
+X-GitHub-Login: nolight132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95344a7947a22e55873bdd60d931297715ddd40b.
+@NixOS/nixpkgs-merge-bot merge
