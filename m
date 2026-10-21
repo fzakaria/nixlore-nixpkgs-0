@@ -1,19 +1,17 @@
-From: "BrockoliniMorgan" <BrockoliniMorgan@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxpm: enable structuredAttrs
-Date: Wed, 21 Oct 2026 13:21:45 +0000
-Message-ID: <575029.r5600354795@nixpkgs.nixlore.dev>
-In-Reply-To: <575029@nixpkgs.nixlore.dev>
-References: <575029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.56.2 -> 0.57.0
+Date: Wed, 21 Oct 2026 13:57:57 +0000
+Message-ID: <574958.r5600891892@nixpkgs.nixlore.dev>
+In-Reply-To: <574958@nixpkgs.nixlore.dev>
+References: <574958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575029#pullrequestreview-5600354795
-X-GitHub-Login: BrockoliniMorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574958#pullrequestreview-5600891892
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: BrockoliniMorgan <BrockoliniMorgan@users.noreply.github.com>
+Reviewed-by: devusb <devusb@users.noreply.github.com>
