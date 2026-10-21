@@ -1,27 +1,15 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
-Date: Wed, 21 Oct 2026 09:30:06 +0000
-Message-ID: <576743.c6312686662@nixpkgs.nixlore.dev>
-In-Reply-To: <576743@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tencentcloud-sdk-python: 3.1.190 -> 3.1.191
+Date: Wed, 21 Oct 2026 09:30:35 +0000
+Message-ID: <576709.merged.1792575035@nixpkgs.nixlore.dev>
+In-Reply-To: <576709@nixpkgs.nixlore.dev>
+References: <576709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-6312686662
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576709
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576743`
-Commit: `cba3ef5e7c1460a34b98035dd6d03363d415fb6d`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- mitos
+Merged into master as f2a74184525f85814dd82b198bad982d2fab57ef.
