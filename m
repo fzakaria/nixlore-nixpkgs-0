@@ -1,24 +1,28 @@
-From: "mserajnik" <mserajnik@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_latest.tuxedo-drivers: build failure
-Date: Wed, 21 Oct 2026 09:01:51 +0000
-Message-ID: <576266.c6312164868@nixpkgs.nixlore.dev>
-In-Reply-To: <576266@nixpkgs.nixlore.dev>
-References: <576266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snes9x{,-gtk}: apply patch for CVE-2026-39199
+Date: Wed, 21 Oct 2026 09:03:28 +0000
+Message-ID: <576477.c6312194536@nixpkgs.nixlore.dev>
+In-Reply-To: <576477@nixpkgs.nixlore.dev>
+References: <576477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576266#issuecomment-6312164868
-X-GitHub-Login: mserajnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576477#issuecomment-6312194536
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`tuxedo-drivers` also fails before reaching the 7.3 compile errors on nixos-unstable (02c087f), and not only for 7.3; `linuxPackages_7_2.tuxedo-drivers` (7.2.11) fails as well.
+## `nixpkgs-review` result
 
-This seems to be caused by the module signing flags from #571181. The make flags now include `cmd_sign=/nix/store/...-kmodigest-0.1.0/bin/kmodigest$$(space)$$@`, and the `all` target in `tuxedo-drivers`' own Makefile passes them through the shell again (`make -C $(KDIR) M=$(PWD) $(MAKEFLAGS) modules`), where the parenthesis breaks:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-bash: -c: line 1: syntax error near unexpected token `('
-make: *** [Makefile:29: all] Error 2
-```
+Command: `nixpkgs-review pr 576477`
+Commit: `be918db2df0f93994772cf349ea8c2e4427755ce`
 
-Calling the kernel's build directly (`make -C $KDIR M=$PWD modules`) instead of the package's `all` target would presumably avoid this. Of course, the 7.3 errors still need a newer `tuxedo-drivers` release.
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- snes9x
+- snes9x-gtk
