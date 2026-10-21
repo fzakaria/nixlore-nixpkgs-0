@@ -1,15 +1,16 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Atuin_18.19.0_=E2=86=92_18.20.1?=
-Date: Sun, 18 Oct 2026 22:53:00 +0000
-Message-ID: <558566.closed.1792363980@nixpkgs.nixlore.dev>
-In-Reply-To: <558566@nixpkgs.nixlore.dev>
-References: <558566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: 1.29.0 -> 1.29.1
+Date: Wed, 21 Oct 2026 13:29:24 +0000
+Message-ID: <558835.c6317301684@nixpkgs.nixlore.dev>
+In-Reply-To: <558835@nixpkgs.nixlore.dev>
+References: <558835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558566
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558835#issuecomment-6317301684
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #576836
