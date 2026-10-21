@@ -1,53 +1,39 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] spike: 1.1.0-unstable-2024-09-21 -> 1.1.0-unstable-2026-10-20, riscv-pk: 1.0.0-unstable-2024-10-09 -> 1.0.0-unstable-2025-09-18
-Date: Wed, 21 Oct 2026 02:20:20 +0000
-Message-ID: <576649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] riscv-pk: 1.0.0-unstable-2024-10-09 -> 1.0.0-unstable-2025-09-18
+Date: Wed, 21 Oct 2026 02:20:21 +0000
+Message-ID: <576649.patch.911dabc20bcb@nixpkgs.nixlore.dev>
+In-Reply-To: <576649@nixpkgs.nixlore.dev>
+References: <576649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576649/commits/911dabc20bcb59bf1bd3954af3fc43e97ed40cf5
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Too many changes to count:
-
-https://github.com/riscv-software-src/riscv-isa-sim/commits/master/?since=2024-09-21&until=2026-10-20
-
-The bump in riscv-pk, was because spike was failing to build otherwise
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576649
-base-commit: af9839e576da1d1d549f70e00304274acbaa6d29
+ pkgs/by-name/ri/riscv-pk/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ri/riscv-pk/package.nix b/pkgs/by-name/ri/riscv-pk/package.nix
+index 595c16a7f379..a28ca04a9a2a 100644
+--- a/pkgs/by-name/ri/riscv-pk/package.nix
++++ b/pkgs/by-name/ri/riscv-pk/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "riscv-pk";
+-  version = "1.0.0-unstable-2024-10-09";
++  version = "1.0.0-unstable-2025-09-18";
+ 
+   src = fetchFromGitHub {
+     owner = "riscv-software-src";
+     repo = "riscv-pk";
+-    rev = "abadfdc507d5a75b6272dc360e70a80a510c758a";
+-    sha256 = "sha256-02qcj0TAs7g4CSorWWbUzouS6mNthUOSdeocibw5g2A=";
++    rev = "9c61d29846d8521d9487a57739330f9682d5b542";
++    sha256 = "sha256-jYva0aIom809y02WgEYEdeqMMjh5DcvoFVzF3nyHqkw=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
