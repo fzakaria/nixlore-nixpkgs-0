@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioaxlevpp: init at 0.2.0
-Date: Wed, 21 Oct 2026 21:03:56 +0000
-Message-ID: <572983.merged.1792616636@nixpkgs.nixlore.dev>
-In-Reply-To: <572983@nixpkgs.nixlore.dev>
-References: <572983@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: audacity
+Date: Wed, 21 Oct 2026 21:22:08 +0000
+Message-ID: <572942.c6326843032@nixpkgs.nixlore.dev>
+In-Reply-To: <572942@nixpkgs.nixlore.dev>
+References: <572942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572983
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572942#issuecomment-6326843032
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 102233525c9e8e78d95f3eb1c3c10e6ffbec0cd8.
+found a fix https://github.com/NixOS/nixpkgs/pull/577022
