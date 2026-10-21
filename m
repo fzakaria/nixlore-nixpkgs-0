@@ -1,12 +1,12 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] dankcalendar: rename to dux-calendar, 1.6.1 -> 2.0.0
-Date: Wed, 21 Oct 2026 06:48:43 +0000
-Message-ID: <576705.patch.06bd1d72346e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] dgop: rename to dux-gop, 1.6.2 -> 2.0.0
+Date: Wed, 21 Oct 2026 06:48:44 +0000
+Message-ID: <576705.patch.3933387f474c@nixpkgs.nixlore.dev>
 In-Reply-To: <576705@nixpkgs.nixlore.dev>
 References: <576705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576705/commits/06bd1d72346e28b2fa6520c741be67cf9796197a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576705/commits/3933387f474cd974118aca07c89560389b026765
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,93 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../manual/release-notes/rl-2611.section.md   |  2 +
- pkgs/by-name/da/dankcalendar/package.nix      | 78 -------------------
- pkgs/by-name/du/dux-calendar/package.nix      | 78 +++++++++++++++++++
+ pkgs/by-name/dg/dgop/package.nix              | 50 ------------------
+ pkgs/by-name/du/dux-gop/package.nix           | 52 +++++++++++++++++++
  pkgs/top-level/aliases.nix                    |  1 +
- 4 files changed, 81 insertions(+), 78 deletions(-)
- delete mode 100644 pkgs/by-name/da/dankcalendar/package.nix
- create mode 100644 pkgs/by-name/du/dux-calendar/package.nix
+ 4 files changed, 55 insertions(+), 50 deletions(-)
+ delete mode 100644 pkgs/by-name/dg/dgop/package.nix
+ create mode 100644 pkgs/by-name/du/dux-gop/package.nix
 
 diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 486df0b55b87..0edd3fc5c5e8 100644
+index 0edd3fc5c5e8..db96cac53eee 100644
 --- a/nixos/doc/manual/release-notes/rl-2611.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2611.section.md
 @@ -417,6 +417,8 @@
  
  - The COSMIC desktop module now enables by default `system76-power` and `system76-scheduler` following upstream recommended packages. The previous power managment service can be enabled back by setting `services.power-profiles-daemon.enable = true`.
  
-+- Use `pkgs.dux-calendar` instead of `pkgs.dankcalendar`. Version 2.0.0 keeps `pkgs.dankcalendar` as a compatibility alias. The command remains `dcal`, and the systemd user service remains `dcal.service`.
++- Use `pkgs.dux-gop` instead of `pkgs.dgop`. Version 2.0.0 keeps `pkgs.dgop` as a compatibility alias. The command remains `dgop`.
 +
- - Use `pkgs.dux-greeter` instead of `pkgs.dms-greeter`. Replace `services.displayManager.dms-greeter` with `services.displayManager.dux-greeter` in your configuration. Version 2.0.0 keeps compatibility aliases for the old names. The command remains `dms-greeter`. The greeter retains its `dms-greeter` system user and `/var/lib/dms-greeter` data directory.
+ - Use `pkgs.dux-calendar` instead of `pkgs.dankcalendar`. Version 2.0.0 keeps `pkgs.dankcalendar` as a compatibility alias. The command remains `dcal`, and the systemd user service remains `dcal.service`.
  
- - Use `pkgs.dux-shell` instead of `pkgs.dms-shell`. Replace `programs.dms-shell` with `programs.dux-shell` in your configuration. Dux Shell 2.0.0 replaces DankMaterialShell and keeps compatibility aliases for the old names. The command remains `dms`, and the systemd user service remains `dms.service`. The greeter's `configHome` option reads configuration from `~/.config/dms`, `~/.local/state/dms`, and `~/.cache/dms`.
-diff --git a/pkgs/by-name/da/dankcalendar/package.nix b/pkgs/by-name/da/dankcalendar/package.nix
+ - Use `pkgs.dux-greeter` instead of `pkgs.dms-greeter`. Replace `services.displayManager.dms-greeter` with `services.displayManager.dux-greeter` in your configuration. Version 2.0.0 keeps compatibility aliases for the old names. The command remains `dms-greeter`. The greeter retains its `dms-greeter` system user and `/var/lib/dms-greeter` data directory.
+diff --git a/pkgs/by-name/dg/dgop/package.nix b/pkgs/by-name/dg/dgop/package.nix
 deleted file mode 100644
-index 7b8a8562787e..000000000000
---- a/pkgs/by-name/da/dankcalendar/package.nix
+index 7a9c6e5f5fd0..000000000000
+--- a/pkgs/by-name/dg/dgop/package.nix
 +++ /dev/null
-@@ -1,78 +0,0 @@
+@@ -1,50 +0,0 @@
 -{
 -  lib,
 -  buildGoModule,
 -  fetchFromGitHub,
 -  installShellFiles,
 -  nix-update-script,
--  stdenv,
 -}:
 -
 -buildGoModule (finalAttrs: {
--  pname = "dankcalendar";
--  version = "1.6.1";
--
--  __structuredAttrs = true;
+-  pname = "dgop";
+-  version = "1.6.2";
 -
 -  src = fetchFromGitHub {
 -    owner = "AvengeMedia";
--    repo = "dankcalendar";
+-    repo = "dgop";
 -    tag = "v${finalAttrs.version}";
--    fetchSubmodules = true;
--    hash = "sha256-Gaa6FkFLuX4g2oivHypbs6f8zf9wRWny5sAIndNDj7A=";
+-    hash = "sha256-0zWMFcxLZEVPzCRe5yDgPlPHBNgw3MMq78MAUvGNu/4=";
 -  };
 -
--  modRoot = "core";
--
--  vendorHash = "sha256-sCGKtWWOzARUz+whX6tDfWTYb8jIGO3o4fhndMGCm9c=";
--
--  subPackages = [ "cmd/dcal" ];
--
--  # Embeds the quickshell UI into the binary, as upstream's Makefile does for
--  # releases. Untagged builds carry no UI and require an external shell dir.
--  tags = [ "withshell" ];
--
--  postPatch = ''
--    make -C core sync-shell
--  '';
+-  vendorHash = "sha256-agVGh6togqHNCU7/3xDnmfF6bNlm2TAnXw5JhhUivgs=";
 -
 -  ldflags = [
--    "-s"
 -    "-w"
+-    "-s"
 -    "-X main.Version=${finalAttrs.version}"
 -  ];
 -
 -  nativeBuildInputs = [ installShellFiles ];
 -
 -  postInstall = ''
--    install -Dm644 $src/assets/com.danklinux.dankcalendar.desktop \
--      $out/share/applications/com.danklinux.dankcalendar.desktop
--    install -Dm644 $src/assets/com.danklinux.dankcalendar.svg \
--      $out/share/icons/hicolor/scalable/apps/com.danklinux.dankcalendar.svg
--
--    install -Dm644 $src/assets/systemd/dcal.service \
--      $out/lib/systemd/user/dcal.service
--    substituteInPlace $out/lib/systemd/user/dcal.service \
--      --replace-fail /usr/bin/dcal $out/bin/dcal
--  ''
--  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd dcal \
--      --bash <($out/bin/dcal completion bash) \
--      --fish <($out/bin/dcal completion fish) \
--      --zsh <($out/bin/dcal completion zsh)
+-    installShellCompletion --cmd dgop \
+-      --bash <($out/bin/dgop completion bash) \
+-      --fish <($out/bin/dgop completion fish) \
+-      --zsh <($out/bin/dgop completion zsh)
 -  '';
 -
 -  passthru = {
@@ -108,83 +81,57 @@ index 7b8a8562787e..000000000000
 -  };
 -
 -  meta = {
--    description = "Local, Google, Microsoft, and CalDAV calendars for the dank desktop";
--    homepage = "https://github.com/AvengeMedia/dankcalendar";
--    changelog = "https://github.com/AvengeMedia/dankcalendar/releases/tag/v${finalAttrs.version}";
+-    description = "API & CLI for System & Process Monitoring";
+-    homepage = "https://github.com/AvengeMedia/dgop";
+-    changelog = "https://github.com/AvengeMedia/dgop/releases/tag/v${finalAttrs.version}";
 -    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.th1nkk1d ];
 -    teams = [ lib.teams.danklinux ];
--    mainProgram = "dcal";
--    platforms = lib.platforms.linux;
+-    mainProgram = "dgop";
+-    platforms = lib.platforms.unix;
 -  };
 -})
-diff --git a/pkgs/by-name/du/dux-calendar/package.nix b/pkgs/by-name/du/dux-calendar/package.nix
+diff --git a/pkgs/by-name/du/dux-gop/package.nix b/pkgs/by-name/du/dux-gop/package.nix
 new file mode 100644
-index 000000000000..23ef435779a1
+index 000000000000..124639fbb756
 --- /dev/null
-+++ b/pkgs/by-name/du/dux-calendar/package.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/by-name/du/dux-gop/package.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  buildGo127Module,
 +  fetchFromGitHub,
 +  installShellFiles,
 +  nix-update-script,
-+  stdenv,
 +}:
 +
 +buildGo127Module (finalAttrs: {
-+  pname = "dux-calendar";
++  pname = "dux-gop";
 +  version = "2.0.0";
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "duxlabs-dev";
-+    repo = "dux-calendar";
++    repo = "dux-gop";
 +    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-a+9wcGGdyTfffUXO/bHfxll8uQfTQ97LeNZuz9kXFNk=";
++    hash = "sha256-GTDomQTBU132DVjqX/o3cZBo9ylUWLvUJ74PSlahgTo=";
 +  };
 +
-+  modRoot = "core";
-+
-+  vendorHash = "sha256-fsrxRMdOG+XfAHBnnhtOsP/8tRl7vyHhT9mPUiozqQ8=";
-+
-+  subPackages = [ "cmd/dcal" ];
-+
-+  # Embeds the quickshell UI into the binary, as upstream's Makefile does for
-+  # releases. Untagged builds carry no UI and require an external shell dir.
-+  tags = [ "withshell" ];
-+
-+  postPatch = ''
-+    make -C core sync-shell
-+  '';
++  vendorHash = "sha256-bVrNwxylrKkmDWdrw+G/yi3DgVdRZtOVn53HfmpXjJk=";
 +
 +  ldflags = [
-+    "-s"
 +    "-w"
++    "-s"
 +    "-X main.Version=${finalAttrs.version}"
 +  ];
 +
 +  nativeBuildInputs = [ installShellFiles ];
 +
 +  postInstall = ''
-+    install -Dm644 $src/assets/dev.duxlabs.calendar.desktop \
-+      $out/share/applications/dev.duxlabs.calendar.desktop
-+    install -Dm644 $src/assets/dev.duxlabs.calendar.svg \
-+      $out/share/icons/hicolor/scalable/apps/dev.duxlabs.calendar.svg
-+
-+    install -Dm644 $src/assets/systemd/dcal.service \
-+      $out/lib/systemd/user/dcal.service
-+    substituteInPlace $out/lib/systemd/user/dcal.service \
-+      --replace-fail /usr/bin/dcal $out/bin/dcal
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd dcal \
-+      --bash <($out/bin/dcal completion bash) \
-+      --fish <($out/bin/dcal completion fish) \
-+      --zsh <($out/bin/dcal completion zsh)
++    installShellCompletion --cmd dgop \
++      --bash <($out/bin/dgop completion bash) \
++      --fish <($out/bin/dgop completion fish) \
++      --zsh <($out/bin/dgop completion zsh)
 +  '';
 +
 +  passthru = {
@@ -192,25 +139,24 @@ index 000000000000..23ef435779a1
 +  };
 +
 +  meta = {
-+    description = "Local, Google, Microsoft, and CalDAV calendars for the Dux desktop";
-+    homepage = "https://github.com/duxlabs-dev/dux-calendar";
-+    changelog = "https://github.com/duxlabs-dev/dux-calendar/releases/tag/v${finalAttrs.version}";
++    description = "API & CLI for System & Process Monitoring";
++    homepage = "https://github.com/duxlabs-dev/dux-gop";
++    changelog = "https://github.com/duxlabs-dev/dux-gop/releases/tag/v${finalAttrs.version}";
 +    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.th1nkk1d ];
 +    teams = [ lib.teams.danklinux ];
-+    mainProgram = "dcal";
-+    platforms = lib.platforms.linux;
++    mainProgram = "dgop";
++    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 65d2acccc8b0..3415c059db82 100644
+index 3415c059db82..e22cf4a95f85 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -698,6 +698,7 @@ mapAliases {
-   cyber = throw "cyber has been removed, as it does not build with supported Zig versions"; # Added 2025-08-09
-   daed = throw "daed has been removed, as it has been unmaintained and archived upstream"; # Added 2026-09-24
-   dale = throw "dale has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
-+  dankcalendar = warnAlias "'dankcalendar' has been renamed to 'dux-calendar'" dux-calendar; # Added 2026-10-21
-   daq = throw "'daq' has been removed as it is unmaintained and broken. Snort2 has also been removed, which depended on this"; # Added 2025-05-21
-   darkly-qt5 = throw "'darkly-qt' has been removed due to outdated KF5 dependencies"; # Added 2026-05-01
-   daytona-bin = throw "'daytona-bin' has been removed, as it was unmaintained in nixpkgs"; # Added 2025-07-21
+@@ -722,6 +722,7 @@ mapAliases {
+   devdocs-desktop = throw "'devdocs-desktop' has been removed as it is unmaintained upstream and vendors insecure dependencies"; # Added 2025-06-11
+   devmem2 = throw "'devmem2' has been removed due to being broken and lack of maintenance. Consider using the devmem command from 'busybox' or 'toybox'."; # Added 2026-07-24
+   dfilemanager = throw "'dfilemanager' has been dropped as it was unmaintained"; # Added 2025-06-03
++  dgop = warnAlias "'dgop' has been renamed to 'dux-gop'" dux-gop; # Added 2026-10-21
+   diopser = throw "'diopser' has been removed because upstream archived the project in May 2022. Use 'nih-plug' instead."; # Added 2026-09-02
+   discord-screenaudio = throw "discord-screenaudio has been removed because it was archived upstream. Use vesktop instead."; # added 2025-11-29
+   disk-inventory-x = throw "disk-inventory-x has been removed as it only supported x86_64-darwin"; # Added 2026-07-12
