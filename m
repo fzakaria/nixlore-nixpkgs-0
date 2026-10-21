@@ -1,15 +1,21 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stamp: 0-unstable-2026-09-12 -> 0-unstable-2026-10-16
-Date: Wed, 21 Oct 2026 09:18:24 +0000
-Message-ID: <572280.merged.1792574304@nixpkgs.nixlore.dev>
-In-Reply-To: <572280@nixpkgs.nixlore.dev>
-References: <572280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Refactor/readme and stylesheet
+Date: Wed, 21 Oct 2026 14:30:52 +0000
+Message-ID: <572065.r5601361047@nixpkgs.nixlore.dev>
+In-Reply-To: <572065@nixpkgs.nixlore.dev>
+References: <572065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572280
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065#pullrequestreview-5601361047
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00965ae73c92cb8e14581ed7ad73bfb0b40ed62d.
+Approved.
+
+lgtm
+
+I've rebased this PR and squashed the commits for "fix newlines". Those kinds of commits should be avoided as per contributing guide.
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
