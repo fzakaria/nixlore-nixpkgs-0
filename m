@@ -1,54 +1,61 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cypari: switch to finalAttrs
-Date: Wed, 21 Oct 2026 03:49:31 +0000
-Message-ID: <576667.patch.92612c25c932@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cypari: 2.5.6 -> 2.5.7
+Date: Wed, 21 Oct 2026 03:49:32 +0000
+Message-ID: <576667.patch.2b65cfceaecf@nixpkgs.nixlore.dev>
 In-Reply-To: <576667@nixpkgs.nixlore.dev>
 References: <576667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576667/commits/92612c25c9323db66871faf6ec15670122fef754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576667/commits/2b65cfceaecf2418a27b5b30314e75602ab4c85d
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cypari/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/cypari/default.nix           | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cypari/default.nix b/pkgs/development/python-modules/cypari/default.nix
-index e71204f09963..9e04fcceb87e 100644
+index 9e04fcceb87e..04eaeade3a74 100644
 --- a/pkgs/development/python-modules/cypari/default.nix
 +++ b/pkgs/development/python-modules/cypari/default.nix
-@@ -31,7 +31,7 @@
-   ),
- }:
+@@ -5,7 +5,6 @@
+   buildPythonPackage,
+   nix-update-script,
+   fetchurl,
+-  fetchpatch,
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
+   # build-time dependencies
+   setuptools,
+@@ -33,23 +32,21 @@
+ 
+ buildPythonPackage (finalAttrs: {
    pname = "cypari";
-   version = "2.5.6";
+-  version = "2.5.6";
++  version = "2.5.7";
    pyproject = true;
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "3-manifolds";
      repo = "CyPari";
--    tag = "${version}_as_released";
-+    tag = "${finalAttrs.version}_as_released";
-     hash = "sha256-pzxnrWkoPW7fpxLbUQ+drIrdrjqaAiNnDfe9ky2IxaA=";
+     tag = "${finalAttrs.version}_as_released";
+-    hash = "sha256-pzxnrWkoPW7fpxLbUQ+drIrdrjqaAiNnDfe9ky2IxaA=";
++    hash = "sha256-t8nuov7BZNSEd5ReIKsArtLvwh7BWs7rfaTswdypKgg=";
    };
  
-@@ -84,11 +84,11 @@ buildPythonPackage rec {
-   meta = {
-     description = "Sage's PARI extension, modified to stand alone";
-     homepage = "https://github.com/3-manifolds/CyPari";
--    changelog = "https://github.com/3-manifolds/CyPari/releases/tag/${src.tag}";
-+    changelog = "https://github.com/3-manifolds/CyPari/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [
-       noiioiu
-       alejo7797
-     ];
-   };
--}
-+})
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-build-with-cython-3_1.patch";
+-      url = "https://github.com/3-manifolds/CyPari/compare/17bf39dc4508f2e46de75b95c65982c627652b60...d6cb914d2bdc74a51cc2a9136204ebf47b3e7369.diff";
+-      hash = "sha256-c8sq80mYSMMvgFh7RXYwKcqwI7iVRQsm/8yaIL0+PHQ=";
+-    })
+-  ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'requires = ["setuptools", "wheel", "cython==3.2.3"]' \
++                     'requires = ["setuptools", "wheel", "cython"]'
++  '';
+ 
+   preBuild = ''
+     mkdir libcache
