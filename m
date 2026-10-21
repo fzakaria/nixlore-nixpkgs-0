@@ -1,41 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regctl: 0.11.6 -> 0.11.7
-Date: Wed, 21 Oct 2026 09:08:18 +0000
-Message-ID: <576747.patch.9af77ade029e@nixpkgs.nixlore.dev>
-In-Reply-To: <576747@nixpkgs.nixlore.dev>
-References: <576747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-{,{demo,headless,space-age}-}experimental: 2.1.22 -> 2.1.23
+Date: Wed, 21 Oct 2026 09:09:13 +0000
+Message-ID: <576679.c6312302720@nixpkgs.nixlore.dev>
+In-Reply-To: <576679@nixpkgs.nixlore.dev>
+References: <576679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576747/commits/9af77ade029e79a3dbe609fdc4691511e1d6c208
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576679#issuecomment-6312302720
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regclient/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
-index 6a3603abe6e8..15e4dbdf50d7 100644
---- a/pkgs/by-name/re/regclient/package.nix
-+++ b/pkgs/by-name/re/regclient/package.nix
-@@ -19,15 +19,15 @@ in
- 
- buildGoModule (finalAttrs: {
-   pname = "regclient";
--  version = "0.11.6";
-+  version = "0.11.7";
- 
-   src = fetchFromGitHub {
-     owner = "regclient";
-     repo = "regclient";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-GBRqblUXSUVbpI/sQ8UIc/XaRQHZE+S43i/S3zc3vgo=";
-+    sha256 = "sha256-LYcaNj8Q7//KwM7/1ZBPbeqIKYWJKX26B2ZbMl67Q/0=";
-   };
--  vendorHash = "sha256-XU6y15/6VEbV323jKWw2534huQjTxn/qmsyN+qszQxA=";
-+  vendorHash = "sha256-GwxnXYCIunp8RS1H55mbYZ/WnsDSFCEUWUowEHFedMM=";
- 
-   outputs = [ "out" ] ++ bins;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576679`
+Commit: `0267168c6d6faf830e33de8b823cbf7f8aadf81a`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- factorio-headless-experimental
+- factorio-experimental
+- factorio-space-age-experimental
+- factorio-demo-experimental
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- factorio-headless-experimental
+- factorio-experimental
+- factorio-demo-experimental
+- factorio-space-age-experimental
