@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iscsi-root-initiator: support systemd stage 1
-Date: Mon, 19 Oct 2026 17:56:37 +0000
-Message-ID: <545932.closed.1792432597@nixpkgs.nixlore.dev>
-In-Reply-To: <545932@nixpkgs.nixlore.dev>
-References: <545932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exegol: refactor
+Date: Wed, 21 Oct 2026 21:51:38 +0000
+Message-ID: <545934.closed.1792619498@nixpkgs.nixlore.dev>
+In-Reply-To: <545934@nixpkgs.nixlore.dev>
+References: <545934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545932
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545934
+X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
