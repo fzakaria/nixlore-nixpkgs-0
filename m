@@ -1,60 +1,64 @@
-From: "cereal" <cereal.aur@proton.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sprout: init at 0.4.0
-Date: Wed, 21 Oct 2026 19:27:09 +0000
-Message-ID: <576962.patch.cd53aac67bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <576962@nixpkgs.nixlore.dev>
-References: <576962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop exlevan
+Date: Wed, 21 Oct 2026 19:28:01 +0000
+Message-ID: <576963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576962/commits/cd53aac67bf5cb0dad3d22acc5353c042d5b1b37
-X-GitHub-Login: cerealdevv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576963
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/sprout/package.nix | 35 ++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/sp/sprout/package.nix
+Part of #576595.
 
-diff --git a/pkgs/by-name/sp/sprout/package.nix b/pkgs/by-name/sp/sprout/package.nix
-new file mode 100644
-index 000000000000..a8a82b4240ab
---- /dev/null
-+++ b/pkgs/by-name/sp/sprout/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromCodeberg,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "sprout";
-+  version = "0.4";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromCodeberg {
-+    owner = "cerealdevv";
-+    repo = "sprout";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-thrh9ai1o9hT/QWea8SlxHq+O6Wvl6w8hTRaJHSp6bM=";
-+  };
-+
-+  cargoHash = "sha256-lQKlKei7sREG/4BbpPojqznOMyVKvvZSPivd2mZ+TVU=";
-+
-+  env.SPROUT_SOURCE = "nix";
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "SPROUT - System Probing Output diagnostic tool for debugging";
-+    homepage = "https://codeberg.org/cerealdevv/sprout";
-+    changelog = "https://codeberg.org/cerealdevv/sprout/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "sprout";
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ cereal ];
-+  };
-+})
+@exlevan was last active in nixpkgs in [November 2014](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Aexlevan). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
+
+@exlevan, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
+```
+rg "exlevan"
+maintainers/maintainer-list.nix
+9159:  exlevan = {
+
+pkgs/by-name/pa/pasystray/package.nix
+70:      exlevan
+```
+`pasystray` keeps @kamilchm as a maintainer, so nothing is orphaned.
+
+Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576963
+base-commit: d0ddb216ef2798ff260f8207d6cf769cc630b11a
