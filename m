@@ -1,15 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [26.05] php: 8.2.34 -> 8.2.35, 8.3.35 -> 8.3.36, 8.4.26 -> 8.4.27, 8.5.11 -> 8.5.12
-Date: Wed, 21 Oct 2026 14:43:05 +0000
-Message-ID: <576865.merged.1792593785@nixpkgs.nixlore.dev>
-In-Reply-To: <576865@nixpkgs.nixlore.dev>
-References: <576865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perses: 0.54.0 -> 0.55.0
+Date: Wed, 21 Oct 2026 14:43:07 +0000
+Message-ID: <576872.r5601511410@nixpkgs.nixlore.dev>
+In-Reply-To: <576872@nixpkgs.nixlore.dev>
+References: <576872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576865
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576872#pullrequestreview-5601511410
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8c259fc0dd1f3ccc1aaf4f9156ab16b7328b5a4f.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
