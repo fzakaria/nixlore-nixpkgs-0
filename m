@@ -1,19 +1,27 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "mhutter" <mhutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.57.0 -> 0.59.0
-Date: Wed, 21 Oct 2026 12:05:02 +0000
-Message-ID: <576630.r5599357823@nixpkgs.nixlore.dev>
-In-Reply-To: <576630@nixpkgs.nixlore.dev>
-References: <576630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] instawow: 7.0.0.post1 -> 7.2.4
+Date: Wed, 21 Oct 2026 12:06:53 +0000
+Message-ID: <576804.c6315494159@nixpkgs.nixlore.dev>
+In-Reply-To: <576804@nixpkgs.nixlore.dev>
+References: <576804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576630#pullrequestreview-5599357823
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576804#issuecomment-6315494159
+X-GitHub-Login: mhutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
+Command: `nixpkgs-review pr 576804`
+Commit: `6c90fba760f78c79ba5bbf1c6f437816c003c810`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- instawow
