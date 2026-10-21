@@ -1,41 +1,26 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hath-rust: 1.17.0 -> 1.18.0
-Date: Wed, 21 Oct 2026 12:12:51 +0000
-Message-ID: <576785.c6315610131@nixpkgs.nixlore.dev>
-In-Reply-To: <576785@nixpkgs.nixlore.dev>
-References: <576785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] oxidns: init at 1.6.1
+Date: Wed, 21 Oct 2026 12:13:25 +0000
+Message-ID: <576717.r5599456612@nixpkgs.nixlore.dev>
+In-Reply-To: <576717@nixpkgs.nixlore.dev>
+References: <576717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576785#issuecomment-6315610131
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576717#pullrequestreview-5599456612
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 576785`
-Commit: [`514860a4378c8d101ff7b8d36187f639e2bc8023`](https://github.com/NixOS/nixpkgs/commit/514860a4378c8d101ff7b8d36187f639e2bc8023) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/514860a4378c8d101ff7b8d36187f639e2bc8023..pull/576785/head))
-Merge: [`0ef7b2649b3ad5768e56976d0206f646dbc8c3fa`](https://github.com/NixOS/nixpkgs/commit/0ef7b2649b3ad5768e56976d0206f646dbc8c3fa)
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/39596512558/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- hath-rust
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- hath-rust
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- hath-rust
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
