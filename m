@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] php: 8.3.35 -> 8.3.36, 8.4.26 -> 8.4.27, 8.5.11 -> 8.5.12
-Date: Wed, 21 Oct 2026 14:35:56 +0000
-Message-ID: <576853.c6318682588@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 14:37:39 +0000
+Message-ID: <576853.r5601445644@nixpkgs.nixlore.dev>
 In-Reply-To: <576853@nixpkgs.nixlore.dev>
 References: <576853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576853#issuecomment-6318682588
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576853#pullrequestreview-5601445644
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, we're good to go.
+Approved.
 
-Shoutout to @eyJhb for helping me debug the test-failure! <3
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
