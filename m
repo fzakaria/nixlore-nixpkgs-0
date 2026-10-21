@@ -1,49 +1,49 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pleroma: use system cacerts for both certifi and castore dependency
-Date: Wed, 21 Oct 2026 11:09:14 +0000
-Message-ID: <576791.patch.1c052bb42f2a@nixpkgs.nixlore.dev>
-In-Reply-To: <576791@nixpkgs.nixlore.dev>
-References: <576791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brotli: fix out-of-bound write
+Date: Wed, 21 Oct 2026 11:10:05 +0000
+Message-ID: <576792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576791/commits/1c052bb42f2aa807e3da0f47b1d3a3aff3d630a2
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576792
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses https://github.com/NixOS/nixpkgs/issues/576541 for pleroma
----
- pkgs/by-name/pl/pleroma/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Required for latest Node.js security releases
 
-diff --git a/pkgs/by-name/pl/pleroma/package.nix b/pkgs/by-name/pl/pleroma/package.nix
-index 9872b6d1f24b..d1a3f140ed99 100644
---- a/pkgs/by-name/pl/pleroma/package.nix
-+++ b/pkgs/by-name/pl/pleroma/package.nix
-@@ -6,6 +6,7 @@
-   fetchHex,
-   file,
-   cmake,
-+  cacert,
-   nixosTests,
-   writeText,
-   vips,
-@@ -66,6 +67,17 @@ beamPackages.mixRelease rec {
-           jason
-         ];
-       };
-+      certifi = prev.certifi.overrideAttrs (old: {
-+        postInstall = old.postInstall or "" + ''
-+          find . -type f -name cacerts.pem -exec ln -sfn '${cacert}/etc/ssl/certs/ca-bundle.crt' {} \;
-+        '';
-+      });
-+      castore = prev.castore.overrideAttrs (old: {
-+        postInstall = old.postInstall or "" + ''
-+          find . -type f -name cacerts.pem -exec ln -sfn '${cacert}/etc/ssl/certs/ca-bundle.crt' {} \;
-+        '';
-+      });
-+
-       # mix2nix does not support git dependencies yet,
-       # so we need to add them manually
-       captcha = beamPackages.buildMix {
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576792
+base-commit: 0709c1a82a1d53b8fcbfcde0ac0c7cb31e430973
