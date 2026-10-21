@@ -1,36 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-lotus: 5.0.4 -> 6.0.0
-Date: Wed, 21 Oct 2026 18:27:03 +0000
-Message-ID: <576810.c6323453399@nixpkgs.nixlore.dev>
-In-Reply-To: <576810@nixpkgs.nixlore.dev>
-References: <576810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jaq: 3.1.0 -> 3.1.1
+Date: Wed, 21 Oct 2026 18:27:13 +0000
+Message-ID: <576921.c6323456435@nixpkgs.nixlore.dev>
+In-Reply-To: <576921@nixpkgs.nixlore.dev>
+References: <576921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576810#issuecomment-6323453399
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576921#issuecomment-6323456435
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@phanirithvij wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 576810`
-Commit: [`033d202cea4e32d5591ae06d51cdd7a8a982dd60`](https://github.com/NixOS/nixpkgs/commit/033d202cea4e32d5591ae06d51cdd7a8a982dd60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/033d202cea4e32d5591ae06d51cdd7a8a982dd60..pull/576810/head))
-Merge: [`ddbaa4eeafb37eaca047c1f3fb576c37348b1936`](https://github.com/NixOS/nixpkgs/commit/ddbaa4eeafb37eaca047c1f3fb576c37348b1936)
-
-Triggered by @justanoobcoder (57614330)
-Logs: https://github.com/justanoobcoder/nixpkgs-review-gha/actions/runs/39599879822/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- fcitx5-lotus
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- fcitx5-lotus
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
