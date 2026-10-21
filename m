@@ -1,103 +1,51 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sameboy: add darwin support
-Date: Wed, 21 Oct 2026 22:52:33 +0000
-Message-ID: <577087.patch.e636df35188c@nixpkgs.nixlore.dev>
-In-Reply-To: <577087@nixpkgs.nixlore.dev>
-References: <577087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vrcx: bump electron to 44
+Date: Wed, 21 Oct 2026 22:54:49 +0000
+Message-ID: <577088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577087/commits/e636df35188c5bd8834224a9635376cf29f40702
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577088
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Opus 5.5 (claude-opus-5-5)
----
- pkgs/by-name/sa/sameboy/package.nix | 38 ++++++++++++++++++++++++++---
- 1 file changed, 34 insertions(+), 4 deletions(-)
+See #576496
 
-diff --git a/pkgs/by-name/sa/sameboy/package.nix b/pkgs/by-name/sa/sameboy/package.nix
-index 832dc4ddbe16..bac1bed330e4 100644
---- a/pkgs/by-name/sa/sameboy/package.nix
-+++ b/pkgs/by-name/sa/sameboy/package.nix
-@@ -30,20 +30,29 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Yz/rNoviuM8uFI53TABf+RqGk0M47GMN9MkhIpwajE8=";
-   };
- 
--  postPatch = ''
-+  postPatch = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-     substituteInPlace SDL/open_dialog/gtk.c \
-       --replace-fail '"libgtk-3.so"' '"${lib.getLib gtk3}/lib/libgtk-3.so"'
-   '';
- 
-   nativeBuildInputs = [
-+    rgbds
-+  ]
-+  # glib and wrapGAppsHook3 are needed to make the Open ROM menu work.
-+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     glib
-     pkg-config
--    rgbds
-     wrapGAppsHook3
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # The Makefile doesn't use pkg-config on macOS; it asks sdl2-config instead.
-+    SDL2
-   ];
- 
-   buildInputs = [
-     SDL2
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     libGL
-     libpng
-     gdk-pixbuf
-@@ -52,16 +61,37 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   makeFlags = [
-     "CONF=release"
-+    # Also sets DATA_DIR, where Sameboy finds shaders/palettes/boot roms
-     "FREEDESKTOP=true"
-     "PREFIX=${placeholder "out"}"
-     "DESTDIR=/"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # The Makefile looks for the SDK through xcodebuild or the Command Line Tools.
-+    "SYSROOT=$(SDKROOT)"
-+    # Leave stripping and ad-hoc signing to stdenv.
-+    "STRIP=true"
-+    "CODESIGN=true"
-   ];
- 
-+  # The default macOS target is the Xcode-only Cocoa app, and the install
-+  # target needs the Linux-only thumbnailer, so build the SDL frontend only.
-+  buildFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "sdl" ];
-+
-   doCheck = true;
-   nativeCheckInputs = [ perl ];
-   postCheck = "sh .github/actions/sanity_tests.sh";
- 
--  postInstall = ''
-+  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    runHook preInstall
-+
-+    install -Dm755 build/bin/SDL/sameboy $out/bin/sameboy
-+    (cd build/bin/SDL && find . ! -name sameboy -type f -exec install -Dm644 {} $out/share/sameboy/{} \;)
-+
-+    runHook postInstall
-+  '';
-+
-+  postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-     substituteInPlace $out/share/thumbnailers/sameboy.thumbnailer \
-       --replace-fail "TryExec=sameboy-thumbnailer" "TryExec=$out/bin/sameboy-thumbnailer" \
-       --replace-fail "Exec=sameboy-thumbnailer" "Exec=$out/bin/sameboy-thumbnailer"
-@@ -96,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/LIJI32/SameBoy/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ NieDzejkob ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.unix;
-     mainProgram = "sameboy";
-   };
- })
+Haven't been able to test yet, since electron_44 isn't cached.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577088
+base-commit: d5b46673d3f8ab46a92b607e8bc6f68411a5a0d4
