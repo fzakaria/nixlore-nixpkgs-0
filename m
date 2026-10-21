@@ -1,55 +1,30 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop aaronschif
-Date: Wed, 21 Oct 2026 22:08:19 +0000
-Message-ID: <577055.patch.f77562f1b937@nixpkgs.nixlore.dev>
-In-Reply-To: <577055@nixpkgs.nixlore.dev>
-References: <577055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] terracotta: update lockfile
+Date: Wed, 21 Oct 2026 22:10:29 +0000
+Message-ID: <577021.c6327660842@nixpkgs.nixlore.dev>
+In-Reply-To: <577021@nixpkgs.nixlore.dev>
+References: <577021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577055/commits/f77562f1b937e9b12ece2ebb9b134ed0432b97bb
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577021#issuecomment-6327660842
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2018, see https://github.com/NixOS/nixpkgs/issues/576595
+@Moraxyc wants to merge this PR.
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- maintainers/maintainer-list.nix      | 6 ------
- pkgs/by-name/ho/homesick/package.nix | 5 +----
- 2 files changed, 1 insertion(+), 10 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b53c3f251ec..db0abc5a6475 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -498,12 +498,6 @@
-     githubId = 806876;
-     name = "Aaron Jheng";
-   };
--  aaronschif = {
--    email = "aaronschif@gmail.com";
--    github = "aaronschif";
--    githubId = 2258953;
--    name = "Aaron Schif";
--  };
-   aaschmid = {
-     email = "service@aaschmid.de";
-     github = "aaschmid";
-diff --git a/pkgs/by-name/ho/homesick/package.nix b/pkgs/by-name/ho/homesick/package.nix
-index 2af627ba9b20..5a4499a3c3b3 100644
---- a/pkgs/by-name/ho/homesick/package.nix
-+++ b/pkgs/by-name/ho/homesick/package.nix
-@@ -26,10 +26,7 @@ bundlerEnv {
-     '';
-     homepage = "https://github.com/technicalpickles/homesick";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      aaronschif
--      nicknovitski
--    ];
-+    maintainers = with lib.maintainers; [ nicknovitski ];
-     platforms = lib.platforms.unix;
-     mainProgram = "homesick";
-   };
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
