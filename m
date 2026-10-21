@@ -1,44 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mboxshell: 1.0.0 -> 1.2.0
-Date: Wed, 21 Oct 2026 14:14:57 +0000
-Message-ID: <576858.patch.42c8c7e487dc@nixpkgs.nixlore.dev>
-In-Reply-To: <576858@nixpkgs.nixlore.dev>
-References: <576858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tola: 0.8.0 -> 0.8.1
+Date: Wed, 21 Oct 2026 14:15:34 +0000
+Message-ID: <576712.c6318286238@nixpkgs.nixlore.dev>
+In-Reply-To: <576712@nixpkgs.nixlore.dev>
+References: <576712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576858/commits/42c8c7e487dcc1237c3e16bdc998b296d7d6efd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576712#issuecomment-6318286238
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mb/mboxshell/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mb/mboxshell/package.nix b/pkgs/by-name/mb/mboxshell/package.nix
-index af650414d82d..38e671ddd3b5 100644
---- a/pkgs/by-name/mb/mboxshell/package.nix
-+++ b/pkgs/by-name/mb/mboxshell/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mboxshell";
--  version = "1.0.0";
-+  version = "1.2.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dcarrero";
-     repo = "mboxshell";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/LqV4AEVD1NtR+GzNvArIblt/v/YhAb3mtrSEhNyEqQ=";
-+    hash = "sha256-bwLVL7GoNS789fH1OdglOyZGSHf0W9L/9VRylFM9S34=";
-   };
- 
--  cargoHash = "sha256-b2YlBK1CjCQLhlLBvVP5EnN40/493tPxwX0kcZ4FqTU=";
-+  cargoHash = "sha256-Rp0LlCg7/o6Qoq5xuMkoJYF2v0qsA8uw9mfm5tzwukc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 576712`
+Commit: [`6e00676f73ac8db572810b9c5d6c14394eec9438`](https://github.com/NixOS/nixpkgs/commit/6e00676f73ac8db572810b9c5d6c14394eec9438) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e00676f73ac8db572810b9c5d6c14394eec9438..pull/576712/head))
+Merge: [`f42fe125b97f87c4babaf806138c0b4a6e222b14`](https://github.com/NixOS/nixpkgs/commit/f42fe125b97f87c4babaf806138c0b4a6e222b14)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/39608436709/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tola
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tola
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tola
