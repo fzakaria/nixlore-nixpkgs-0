@@ -1,49 +1,114 @@
-From: "1nv0k32" <1nv0k32@users.noreply.github.com>
+From: "Armin Mahdilou" <Armin.Mahdilou@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agent-marketplace: init at 5.1.1
-Date: Wed, 21 Oct 2026 18:40:50 +0000
-Message-ID: <576947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agent-marketplace: init at 5.1.1
+Date: Wed, 21 Oct 2026 18:40:51 +0000
+Message-ID: <576947.patch.07f787e66d95@nixpkgs.nixlore.dev>
+In-Reply-To: <576947@nixpkgs.nixlore.dev>
+References: <576947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576947/commits/07f787e66d95f9912266e0958e939e8c372144ff
 X-GitHub-Login: 1nv0k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/Adyen/agent-marketplace
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576947
-base-commit: e1f7c6a33c1ec34612d58d21504770ce3608ed4f
+ pkgs/by-name/ag/agent-marketplace/package.nix | 88 +++++++++++++++++++
+ 1 file changed, 88 insertions(+)
+ create mode 100644 pkgs/by-name/ag/agent-marketplace/package.nix
+
+diff --git a/pkgs/by-name/ag/agent-marketplace/package.nix b/pkgs/by-name/ag/agent-marketplace/package.nix
+new file mode 100644
+index 000000000000..abdc0ccb5acd
+--- /dev/null
++++ b/pkgs/by-name/ag/agent-marketplace/package.nix
+@@ -0,0 +1,88 @@
++{
++  lib,
++  buildGo127Module,
++  coreutils,
++  fetchFromGitHub,
++  gitMinimal,
++  installShellFiles,
++  makeWrapper,
++  nix-update-script,
++  stdenv,
++  versionCheckHook,
++}:
++
++buildGo127Module (finalAttrs: {
++  pname = "agent-marketplace";
++  version = "5.1.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Adyen";
++    repo = "agent-marketplace";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ccwB/sYZEoZPk/2hpbna/YDQBHV+gSK0c7sv0mWP1xI=";
++  };
++
++  vendorHash = "sha256-CUqEU7TOw7Zisu1OUyzNOvkbh89VU+Iya3Bd4oprO7Y=";
++
++  env = {
++    CGO_ENABLED = 0;
++    GOWORK = "off";
++  };
++
++  subPackages = [ "cmd/agent-marketplace" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
++
++  nativeCheckInputs = [ gitMinimal ];
++  checkFlags = [ "-short" ];
++
++  preCheck = ''
++    # Tests inspect .gitignore using Git and run shell helpers in an isolated PATH.
++    git init --quiet
++    substituteInPlace cmd/agent-marketplace/process_isolated_test.go \
++      --replace-fail '":/usr/bin:/bin"' '":${lib.makeBinPath [ coreutils ]}"'
++
++    # Match the command resource, not the sandbox's /build path in status output.
++    substituteInPlace cmd/agent-marketplace/status_v4_excludes_test.go \
++      --replace-fail 'strings.Contains(synced, "build")' 'strings.Contains(synced, "command")'
++  '';
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd agent-marketplace \
++      --bash <($out/bin/agent-marketplace completion bash) \
++      --fish <($out/bin/agent-marketplace completion fish) \
++      --zsh <($out/bin/agent-marketplace completion zsh)
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/agent-marketplace \
++      --suffix PATH : ${lib.makeBinPath [ gitMinimal ]}
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Sync shared AI agent resources into AI coding tools";
++    homepage = "https://github.com/Adyen/agent-marketplace";
++    changelog = "https://github.com/Adyen/agent-marketplace/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ _1nv0k32 ];
++    mainProgram = "agent-marketplace";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
