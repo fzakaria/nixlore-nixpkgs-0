@@ -1,51 +1,26 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop javaguirre
-Date: Wed, 21 Oct 2026 19:34:21 +0000
-Message-ID: <576968.patch.ddd1637bec60@nixpkgs.nixlore.dev>
-In-Reply-To: <576968@nixpkgs.nixlore.dev>
-References: <576968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: mark as deprecated
+Date: Wed, 21 Oct 2026 19:34:58 +0000
+Message-ID: <576967.r5605182917@nixpkgs.nixlore.dev>
+In-Reply-To: <576967@nixpkgs.nixlore.dev>
+References: <576967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576968/commits/ddd1637bec608e4f040220eb52b4650927e1219b
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576967#pullrequestreview-5605182917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2015, see https://github.com/NixOS/nixpkgs/issues/576595
+Thanks for contributing to the documentation.
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- maintainers/maintainer-list.nix                           | 6 ------
- pkgs/development/php-packages/php-codesniffer/default.nix | 1 -
- 2 files changed, 7 deletions(-)
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b53c3f251ec..2b1bacec566a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13182,12 +13182,6 @@
-     githubId = 1131529;
-     name = "Jan van Esdonk";
-   };
--  javaguirre = {
--    email = "contacto@javaguirre.net";
--    github = "javaguirre";
--    githubId = 488556;
--    name = "Javier Aguirre";
--  };
-   javimerino = {
-     email = "merino.jav@gmail.com";
-     name = "Javi Merino";
-diff --git a/pkgs/development/php-packages/php-codesniffer/default.nix b/pkgs/development/php-packages/php-codesniffer/default.nix
-index 102b17afd5fd..956f5c77cd3f 100644
---- a/pkgs/development/php-packages/php-codesniffer/default.nix
-+++ b/pkgs/development/php-packages/php-codesniffer/default.nix
-@@ -22,7 +22,6 @@ php.buildComposerProject2 (finalAttrs: {
-     description = "PHP coding standard tool";
-     license = lib.licenses.bsd3;
-     homepage = "https://github.com/PHPCSStandards/PHP_CodeSniffer/";
--    maintainers = with lib.maintainers; [ javaguirre ];
-     teams = [ lib.teams.php ];
-   };
- })
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
