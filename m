@@ -1,15 +1,16 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ss14-launcher: rename from space-station-14-launcher; fix `__structuredAttrs` typo & `makeWrapperArgs`
-Date: Wed, 21 Oct 2026 21:58:08 +0000
-Message-ID: <576621.merged.1792619888@nixpkgs.nixlore.dev>
-In-Reply-To: <576621@nixpkgs.nixlore.dev>
-References: <576621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxglove-studio: remove hydraPlatforms to fix the merge bot
+Date: Wed, 21 Oct 2026 22:02:51 +0000
+Message-ID: <576723.c6327535989@nixpkgs.nixlore.dev>
+In-Reply-To: <576723@nixpkgs.nixlore.dev>
+References: <576723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576723#issuecomment-6327535989
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec4199d95c53a76b96da0f5fe4018ea6e1bd6a5b.
+* why was it added to begin with?
+* will this actually make a difference? It seems to me to be unrelated to the merge-bot issue
