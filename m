@@ -1,15 +1,15 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlpage: add `updateScript`
-Date: Wed, 21 Oct 2026 12:19:26 +0000
-Message-ID: <574594.c6315732572@nixpkgs.nixlore.dev>
-In-Reply-To: <574594@nixpkgs.nixlore.dev>
-References: <574594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickwit: disable LTO, fix license
+Date: Wed, 21 Oct 2026 12:52:25 +0000
+Message-ID: <574858.c6316465789@nixpkgs.nixlore.dev>
+In-Reply-To: <574858@nixpkgs.nixlore.dev>
+References: <574858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574594#issuecomment-6315732572
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574858#issuecomment-6316465789
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if the issue is attibution I'm more than happy to add you as a co-author on the first commit :)
+I guess we tried what we could, we should just mark broken again then ?
