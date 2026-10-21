@@ -1,16 +1,27 @@
-From: "kawayww" <kawayww@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tola: 0.8.0 -> 0.8.1
-Date: Wed, 21 Oct 2026 16:30:26 +0000
-Message-ID: <576712.c6321064105@nixpkgs.nixlore.dev>
-In-Reply-To: <576712@nixpkgs.nixlore.dev>
-References: <576712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: 0.10.3 -> 0.10.4
+Date: Wed, 21 Oct 2026 16:30:41 +0000
+Message-ID: <576911.c6321069488@nixpkgs.nixlore.dev>
+In-Reply-To: <576911@nixpkgs.nixlore.dev>
+References: <576911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576712#issuecomment-6321064105
-X-GitHub-Login: kawayww
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576911#issuecomment-6321069488
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, let me try that.
-Let's merge with the explicit names for now. I'd rather add a feature gate upstream later (e.g. `fsevents-tests`) than keep growing this list.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576911`
+Commit: `e95e0c77ba3d3a7c1aaead676441cd556ad22b27`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sandhole
