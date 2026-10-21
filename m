@@ -1,24 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kiran Rubin" <xor@vavakado.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] hinoirisetr: 1.6.3 -> 1.6.5
-Date: Wed, 21 Oct 2026 21:41:40 +0000
-Message-ID: <577034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hinoirisetr: 1.6.3 -> 1.6.5
+Date: Wed, 21 Oct 2026 21:41:41 +0000
+Message-ID: <577034.patch.fe5b28dc20b3@nixpkgs.nixlore.dev>
+In-Reply-To: <577034@nixpkgs.nixlore.dev>
+References: <577034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577034/commits/fe5b28dc20b3cc1b2a80f041b7040a86f5d05c44
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #572898.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit eab4a832d4907e05d22a3380feab834cdab3ead5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577034
-base-commit: 1c6e336f3c4b8cad155afb71148444f55e14a92e
+ pkgs/by-name/hi/hinoirisetr/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/hi/hinoirisetr/package.nix b/pkgs/by-name/hi/hinoirisetr/package.nix
+index f81630e23e47..9f0edd91294a 100644
+--- a/pkgs/by-name/hi/hinoirisetr/package.nix
++++ b/pkgs/by-name/hi/hinoirisetr/package.nix
+@@ -3,14 +3,14 @@
+   installShellFiles,
+   lib,
+   libnotify,
+-  pandoc,
+   patchelf,
+   rustPlatform,
++  scdoc,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hinoirisetr";
+-  version = "1.6.3";
++  version = "1.6.5";
+ 
+   __structuredAttrs = true;
+ 
+@@ -19,15 +19,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "me";
+     repo = "hinoirisetr";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XgIeeVCnlntf2RopA6SMuFCgbqTlTEZv6V5ezjEHVKA=";
++    hash = "sha256-/76APHYDswc1rKIk9aiQcOOax+L0+2iuayqjqEMCBSU=";
+   };
+ 
+-  cargoHash = "sha256-lydS9TWb+Y1PPC7C3Mn6KNVX1fsooAcDKJeKMnXWZY0=";
++  cargoHash = "sha256-UX2Js2rrT6xBGe9CbgtqYF9F0tJdBYyiqjX5NpB09zc=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+-    pandoc
+     patchelf
++    scdoc
+   ];
+ 
+   buildInputs = [
+@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   postBuild = ''
+-    pandoc manpages/hinoirisetr.1.md -s -t man -o hinoirisetr.1
++    scdoc < manpages/hinoirisetr.1.sc > hinoirisetr.1
+   '';
+ 
+   postInstall = ''
