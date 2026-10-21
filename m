@@ -1,53 +1,43 @@
-From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
+From: "ThePhoenix" <ThePhoenix@output.zone>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miniflux: 2.3.3 -> 2.3.4
-Date: Wed, 21 Oct 2026 23:59:09 +0000
-Message-ID: <577121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miniflux: 2.3.3 -> 2.3.4
+Date: Wed, 21 Oct 2026 23:59:10 +0000
+Message-ID: <577121.patch.3998ad96bf66@nixpkgs.nixlore.dev>
+In-Reply-To: <577121@nixpkgs.nixlore.dev>
+References: <577121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577121/commits/3998ad96bf66505c2e077f1f8c57fdd761cca837
 X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update miniflux to v2.3.3 
-
-Changelog: https://github.com/miniflux/v2/releases/tag/2.3.4
-
-
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/miniflux/v2/releases/tag/2.3.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577121
-base-commit: 24ef39abb78b9071e924cfd40fa74f569bd915b2
+ pkgs/by-name/mi/miniflux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
+index cbf5e4e868e0..df8ae5055e24 100644
+--- a/pkgs/by-name/mi/miniflux/package.nix
++++ b/pkgs/by-name/mi/miniflux/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "miniflux";
+-  version = "2.3.3";
++  version = "2.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "miniflux";
+     repo = "v2";
+     tag = finalAttrs.version;
+-    hash = "sha256-zJ8ir6t3J65RTNi7XtTsbuG3VQId3xvEhLP6Cgn0+xg=";
++    hash = "sha256-IUgl9SlzFus6mdmkzRk8I/teZlv1pZAOENCMLeAZdKY=";
+   };
+ 
+-  vendorHash = "sha256-+5vpLTpShQegLzFzAl7H86i71G+PXP66w9mIr440+oA=";
++  vendorHash = "sha256-u/BWeI0kby5yIPKJnYP/E1xC/ILhd50Pr+jriOFq2qU=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
