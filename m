@@ -1,45 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pnpm_12: bump webpki-root-certs to 1.0.10 and rustls-webpki to 0.103.16
-Date: Wed, 21 Oct 2026 09:14:00 +0000
-Message-ID: <576740.r5597457127@nixpkgs.nixlore.dev>
-In-Reply-To: <576740@nixpkgs.nixlore.dev>
-References: <576740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] snes9x{,-gtk}: apply patch for CVE-2026-39199
+Date: Wed, 21 Oct 2026 09:15:22 +0000
+Message-ID: <576749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576740#pullrequestreview-5597457127
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576749
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #576477.
 
-## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 576740 --tests`
-Commit: `71726ace0759c0030a4322ad9324eb043dd76669`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 8 tests built:
-
-- pnpm_12.tests.pnpm.pnpm-empty-lockfile
-- pnpm_12.tests.pnpm.pnpm-fixup-state-db
-- pnpm_12.tests.version
-- pnpm_12.tests.pnpm.pnpm-workspaces.legacy
-- pnpm_12.tests.pnpm.pnpm-workspaces.structured
-- pnpm_12.tests.pnpm.pnpm_11_v4
-- pnpm_12.tests.pnpm.pnpm_11_v3
-- umami.tests.umami
-
-  ✅ 4 packages built:
-
-- pnpm_12
-- tests.pnpm.pnpm_12_v4 (pnpm_12.tests.pnpm.pnpm_12_v4)
-- umami
-- zulip
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/576749
+base-commit: 493351941801608a6b2757e9d0ca37e283ab3725
