@@ -1,19 +1,15 @@
-From: "xu-cheng" <xu-cheng@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2026-111943 | eMudhra Intermediate CA Compromise tracking issue
-Date: Wed, 21 Oct 2026 17:52:39 +0000
-Message-ID: <576485.c6322770127@nixpkgs.nixlore.dev>
-In-Reply-To: <576485@nixpkgs.nixlore.dev>
-References: <576485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-aresMinimal: 1.34.8 -> 1.34.9
+Date: Wed, 21 Oct 2026 17:56:02 +0000
+Message-ID: <576214.c6322837080@nixpkgs.nixlore.dev>
+In-Reply-To: <576214@nixpkgs.nixlore.dev>
+References: <576214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576485#issuecomment-6322770127
-X-GitHub-Login: xu-cheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576214#issuecomment-6322837080
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, it seems that the latest official docker images still remain unpatched for this vulnerability. You can reproduce the problem using the following command:
-
-```
-podman run --rm  docker.io/nixos/nix:latest nix-shell -p curl --run "curl https://dv-g3b-emudhra.we-have-a-problem.com/"
-```
+Closed through #576217.
