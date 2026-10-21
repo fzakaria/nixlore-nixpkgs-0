@@ -1,34 +1,41 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] php85: 8.5.11 -> 8.5.12, fixes CVE-2026-109618, CVE-2026-109619
-Date: Wed, 21 Oct 2026 14:29:02 +0000
-Message-ID: <576865.patch.f257622487a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] php: fix `filter` tests
+Date: Wed, 21 Oct 2026 14:29:03 +0000
+Message-ID: <576865.patch.7bbcbc9d8cdf@nixpkgs.nixlore.dev>
 In-Reply-To: <576865@nixpkgs.nixlore.dev>
 References: <576865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576865/commits/f257622487a5fc0a8e6d617acca8231ba9e8d49b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576865/commits/7bbcbc9d8cdf74d257354bc3e9511588f2178081
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://www.php.net/ChangeLog-8.php#8.5.12
-(cherry picked from commit 81513f364091c759812f716cef3c175109d07342)
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The `php` that ends up used for the test is the unwrapped one without
+any extensions. Add `-d` to work around this problem.
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index c1285c7b9685..aab4c516cc89 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -81,7 +81,7 @@ in
-     hash = "sha256-slMKh3xyL0sIyeF0owywi6wrfhkD7m6eMV8KqfX4LCQ=";
-   };
-   php85 = mkPhp {
--    version = "8.5.11";
--    hash = "sha256-3JQHFqjHPlMcAHjuy5VdWV0yHsLMnUcUnPAInqbhj2Q=";
-+    version = "8.5.12";
-+    hash = "sha256-/7YO3EN87WO1E35JhNs3moERxQBJxxFRDYuVgnfvwag=";
-   };
- }
+Co-authored-by: eyjhb <eyjhbb@gmail.com>
+(cherry picked from commit a5fc1be5b6c2d0c934143b57363aef9a15cce508)
+---
+ pkgs/top-level/php-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 4862bee32275..2cfef0206938 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -473,6 +473,13 @@ lib.makeScope pkgs.newScope (
+             {
+               name = "filter";
+               buildInputs = [ pcre2 ];
++              postConfigure = ''
++                substituteInPlace \
++                  tests/oom_filter_input.phpt \
++                  tests/oom_filter_input_array.phpt \
++                  tests/oom_filter_default_encoded.phpt \
++                  --replace-fail "'-n'," "'-n', '-d', 'extension=$PWD/modules/filter.so',"
++              '';
+             }
+             {
+               name = "ftp";
