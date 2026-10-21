@@ -1,59 +1,161 @@
-From: "LuckShiba" <LuckShiba@users.noreply.github.com>
+From: "LuckShiba" <luckshiba@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Dux Labs suite: rename from Dank Linux, update packages to 2.0.0, rename packages
-Date: Wed, 21 Oct 2026 14:49:09 +0000
-Message-ID: <576876@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] maintainers: rename danklinux team to duxlabs
+Date: Wed, 21 Oct 2026 14:49:10 +0000
+Message-ID: <576876.patch.df3b03947458@nixpkgs.nixlore.dev>
+In-Reply-To: <576876@nixpkgs.nixlore.dev>
+References: <576876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576876/commits/df3b03947458de1f8eaa89c040a84f6464822f32
 X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #576705
-
-Follows the rebranding of DankLinux and its packages to Dux Labs.
-See: https://duxlabs.dev/blog/v2-0-release
-
-- Renamed Dank Linux team to Dux Labs;
-- Updated `dms-shell`, `dms-greeter`, `dank-calendar`, `dsearch` and `dgop` to 2.0.0 and renamed, respectively, to `dux-shell`, `dux-greeter`, `dux-calendar`, `dux-search` and `dux-gop`, following upstream conventions;
-- Renamed modules to match the package names;
-- Documented these changes in NixOS and Nixpkgs release notes.
-
-`dux-greeter` module also been updated to support the new `.config/dms` directories, keeping compability with the old `.config/DankMaterialShell`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Rename the team and update all package and module references.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576876
-base-commit: da1ef16540bf77ec8363d06856c67c56ef4d20d0
+ maintainers/team-list.nix                      | 18 +++++++++---------
+ nixos/modules/programs/dsearch.nix             |  2 +-
+ nixos/modules/programs/wayland/dms-shell.nix   |  2 +-
+ .../services/display-managers/dms-greeter.nix  |  2 +-
+ pkgs/by-name/da/dankcalendar/package.nix       |  2 +-
+ pkgs/by-name/dg/dgop/package.nix               |  2 +-
+ pkgs/by-name/dm/dms-greeter/package.nix        |  2 +-
+ pkgs/by-name/dm/dms-shell/package.nix          |  2 +-
+ pkgs/by-name/ds/dsearch/package.nix            |  2 +-
+ 9 files changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index ead4aae501f7..40736b795582 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -183,15 +183,6 @@ with lib.maintainers;
+     github = "cuda-maintainers";
+   };
+ 
+-  danklinux = {
+-    members = [
+-      luckshiba
+-      marcusramberg
+-    ];
+-    scope = "Maintain DankMaterialShell and related packages and modules from Dank Linux.";
+-    shortName = "Dank Linux";
+-  };
+-
+   darwin = {
+     github = "darwin-core";
+     enableFeatureFreezePing = true;
+@@ -233,6 +224,15 @@ with lib.maintainers;
+     shortName = "dotnet";
+   };
+ 
++  duxlabs = {
++    members = [
++      luckshiba
++      marcusramberg
++    ];
++    scope = "Maintain Dux Shell and related packages and modules from Dux Labs.";
++    shortName = "Dux Labs";
++  };
++
+   electron = {
+     members = [
+       tomasajt
+diff --git a/nixos/modules/programs/dsearch.nix b/nixos/modules/programs/dsearch.nix
+index 5e99478054d3..f6e90a088c8c 100644
+--- a/nixos/modules/programs/dsearch.nix
++++ b/nixos/modules/programs/dsearch.nix
+@@ -49,5 +49,5 @@ in
+     systemd.user.services.dsearch.wantedBy = mkIf cfg.systemd.enable [ cfg.systemd.target ];
+   };
+ 
+-  meta.teams = [ lib.teams.danklinux ];
++  meta.teams = [ lib.teams.duxlabs ];
+ }
+diff --git a/nixos/modules/programs/wayland/dms-shell.nix b/nixos/modules/programs/wayland/dms-shell.nix
+index ab65d81c1020..0db8a0f7896c 100644
+--- a/nixos/modules/programs/wayland/dms-shell.nix
++++ b/nixos/modules/programs/wayland/dms-shell.nix
+@@ -168,5 +168,5 @@ in
+     hardware.graphics.enable = lib.mkDefault true;
+   };
+ 
+-  meta.teams = [ lib.teams.danklinux ];
++  meta.teams = [ lib.teams.duxlabs ];
+ }
+diff --git a/nixos/modules/services/display-managers/dms-greeter.nix b/nixos/modules/services/display-managers/dms-greeter.nix
+index 53996b3f064f..dbf27f14a112 100644
+--- a/nixos/modules/services/display-managers/dms-greeter.nix
++++ b/nixos/modules/services/display-managers/dms-greeter.nix
+@@ -371,5 +371,5 @@ in
+     services.libinput.enable = mkDefault true;
+   };
+ 
+-  meta.teams = [ lib.teams.danklinux ];
++  meta.teams = [ lib.teams.duxlabs ];
+ }
+diff --git a/pkgs/by-name/da/dankcalendar/package.nix b/pkgs/by-name/da/dankcalendar/package.nix
+index 7b8a8562787e..fb56d4b51461 100644
+--- a/pkgs/by-name/da/dankcalendar/package.nix
++++ b/pkgs/by-name/da/dankcalendar/package.nix
+@@ -71,7 +71,7 @@ buildGoModule (finalAttrs: {
+     changelog = "https://github.com/AvengeMedia/dankcalendar/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.th1nkk1d ];
+-    teams = [ lib.teams.danklinux ];
++    teams = [ lib.teams.duxlabs ];
+     mainProgram = "dcal";
+     platforms = lib.platforms.linux;
+   };
+diff --git a/pkgs/by-name/dg/dgop/package.nix b/pkgs/by-name/dg/dgop/package.nix
+index 7a9c6e5f5fd0..3686f2ce579a 100644
+--- a/pkgs/by-name/dg/dgop/package.nix
++++ b/pkgs/by-name/dg/dgop/package.nix
+@@ -43,7 +43,7 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/AvengeMedia/dgop";
+     changelog = "https://github.com/AvengeMedia/dgop/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    teams = [ lib.teams.danklinux ];
++    teams = [ lib.teams.duxlabs ];
+     mainProgram = "dgop";
+     platforms = lib.platforms.unix;
+   };
+diff --git a/pkgs/by-name/dm/dms-greeter/package.nix b/pkgs/by-name/dm/dms-greeter/package.nix
+index 3e51e2a995a4..0476165616f1 100644
+--- a/pkgs/by-name/dm/dms-greeter/package.nix
++++ b/pkgs/by-name/dm/dms-greeter/package.nix
+@@ -57,7 +57,7 @@ buildGoModule (finalAttrs: {
+     platforms = lib.platforms.linux;
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ johnrtitor ];
+-    teams = [ lib.teams.danklinux ];
++    teams = [ lib.teams.duxlabs ];
+     mainProgram = "dms-greeter";
+   };
+ })
+diff --git a/pkgs/by-name/dm/dms-shell/package.nix b/pkgs/by-name/dm/dms-shell/package.nix
+index 91e268881f79..a9ea4ce12a0c 100644
+--- a/pkgs/by-name/dm/dms-shell/package.nix
++++ b/pkgs/by-name/dm/dms-shell/package.nix
+@@ -115,7 +115,7 @@ buildGoModule (
+       homepage = "https://danklinux.com";
+       changelog = "https://github.com/AvengeMedia/DankMaterialShell/releases/tag/v${finalAttrs.version}";
+       license = lib.licenses.mit;
+-      teams = [ lib.teams.danklinux ];
++      teams = [ lib.teams.duxlabs ];
+       mainProgram = "dms";
+       platforms = lib.platforms.linux;
+     };
+diff --git a/pkgs/by-name/ds/dsearch/package.nix b/pkgs/by-name/ds/dsearch/package.nix
+index 163218b0512b..7342d48e79d5 100644
+--- a/pkgs/by-name/ds/dsearch/package.nix
++++ b/pkgs/by-name/ds/dsearch/package.nix
+@@ -47,7 +47,7 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/AvengeMedia/danksearch";
+     changelog = "https://github.com/AvengeMedia/danksearch/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    teams = [ lib.teams.danklinux ];
++    teams = [ lib.teams.duxlabs ];
+     mainProgram = "dsearch";
+     platforms = lib.platforms.unix;
+   };
