@@ -1,34 +1,35 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] linux_6_6: 6.6.159 -> 6.6.160
-Date: Wed, 21 Oct 2026 10:54:41 +0000
-Message-ID: <576783.patch.2133bb7c68a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] linux/common-config: update NTFS_FS
+Date: Wed, 21 Oct 2026 10:54:42 +0000
+Message-ID: <576783.patch.6092e961e26e@nixpkgs.nixlore.dev>
 In-Reply-To: <576783@nixpkgs.nixlore.dev>
 References: <576783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576783/commits/2133bb7c68a1278c17b4edfa284b005138f43ba1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576783/commits/6092e961e26e1cfb5c4ab8e5933f0398406e7299
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9e5e838ffd112e9df674ad9faac1b0101bd77be6)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+removed in 6.6
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 9a635b375d23..a5a539bc453e 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "lts": true
-     },
-     "6.6": {
--        "version": "6.6.159",
--        "hash": "sha256:19cgdg23hdhg9i4kyybp33qg4wq63jgd4n1pl3s8apfs8ir741kj",
-+        "version": "6.6.160",
-+        "hash": "sha256:09f29v25lpm4zjz7v994chbq0h0wlpfpwmjq6f09b1hqwall0k5j",
-         "lts": true
-     },
-     "6.12": {
+https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=6626fb859f4c4772f2f59751d23937716e03f98f
+(cherry picked from commit 13deebc976cc25ad73afcd48357f87c7b80c1a2b)
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 94d9f55743a1..33f562d066e9 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -710,7 +710,7 @@ let
+       EXT4_FS_POSIX_ACL = yes;
+       EXT4_FS_SECURITY = yes;
+ 
+-      NTFS_FS = whenBetween "5.15" "6.9" no;
++      NTFS_FS = whenBetween "5.15" "6.5" no;
+       NTFS_FS_POSIX_ACL = whenAtLeast "7.1" yes;
+       NTFS_FS_WOF_COMPRESSION = whenAtLeast "7.3" yes;
+       NTFS3_LZX_XPRESS = whenAtLeast "5.15" yes;
