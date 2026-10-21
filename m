@@ -1,36 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "meenzen" <meenzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plus42: 1.3.15 -> 1.4
-Date: Wed, 21 Oct 2026 10:11:20 +0000
-Message-ID: <576764.patch.0203a2797120@nixpkgs.nixlore.dev>
-In-Reply-To: <576764@nixpkgs.nixlore.dev>
-References: <576764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zammad: fix PGP integration
+Date: Wed, 21 Oct 2026 10:12:20 +0000
+Message-ID: <576760.c6313473059@nixpkgs.nixlore.dev>
+In-Reply-To: <576760@nixpkgs.nixlore.dev>
+References: <576760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576764/commits/0203a279712057ab47de27e48cc1d23d758b5df3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576760#issuecomment-6313473059
+X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plus42/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/plus42/package.nix b/pkgs/by-name/pl/plus42/package.nix
-index 5e3cd044260b..0e47ff18dc00 100644
---- a/pkgs/by-name/pl/plus42/package.nix
-+++ b/pkgs/by-name/pl/plus42/package.nix
-@@ -11,11 +11,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "plus42";
--  version = "1.3.15";
-+  version = "1.4";
- 
-   src = fetchurl {
-     url = "https://thomasokken.com/plus42/upstream/plus42-upstream-${finalAttrs.version}.tgz";
--    hash = "sha256-qJteqxEDVdqgPdIQCOsNvdPS7S7pq/nVfavfXdOrnAQ=";
-+    hash = "sha256-U45Gf8boqbJ+MMUbKaaosFBhETAxZR6bQCyvKuAri60=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576760 --tests`
+Commit: `a3448ce798b3e5ba7f900dbde40ea59513188314`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages marked as broken and skipped:
+
+- nixos-install-tools.tests.nixos-tests.switchToByAttr
+- nixos-install-tools.tests.nixos-tests.switchFromByAttrToFlake
+
+  ⏩ 39 packages blacklisted:
+
+- nixos-install-tools
+- nixos-install-tools.tests.nixos-install-help
+- nixos-install-tools.tests.nixos-tests.bcachefsSimple
+- nixos-install-tools.tests.nixos-tests.bcachefsEncrypted
+- nixos-install-tools.tests.nixos-tests.bcache
+- nixos-install-tools.tests.nixos-tests.bcachefsMulti
+- nixos-install-tools.tests.nixos-tests.btrfsSimple
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolDefault
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolEscape
+- nixos-install-tools.tests.nixos-tests.clevisBcachefs
+- nixos-install-tools.tests.nixos-tests.btrfsSubvols
+- nixos-install-tools.tests.nixos-tests.clevisLuks
+- nixos-install-tools.tests.nixos-tests.clevisBcachefsFallback
+- nixos-install-tools.tests.nixos-tests.clevisLuksFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfs
+- nixos-install-tools.tests.nixos-tests.clevisZfsFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDataset
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDatasetFallback
+- nixos-install-tools.tests.nixos-tests.encryptedFSWithKeyfile
+- nixos-install-tools.tests.nixos-tests.grubCryptodiskLegacyBios
+- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
+- nixos-install-tools.tests.nixos-tests.luksroot
+- nixos-install-tools.tests.nixos-tests.luksroot-format1
+- nixos-install-tools.tests.nixos-tests.lvm
+- nixos-install-tools.tests.nixos-tests.luksroot-format2
+- nixos-install-tools.tests.nixos-tests.separateBootFat
+- nixos-install-tools.tests.nixos-tests.separateBoot
+- nixos-install-tools.tests.nixos-tests.simple
+- nixos-install-tools.tests.nixos-tests.separateBootZfs
+- nixos-install-tools.tests.nixos-tests.simpleLabels
+- nixos-install-tools.tests.nixos-tests.simpleProvided
+- nixos-install-tools.tests.nixos-tests.simpleSpecialised
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
+- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
+- nixos-install-tools.tests.nixos-tests.switchToFlake
+- nixos-install-tools.tests.nixos-tests.swraid
+- tests.nixos-functions.nixos-test
+- nixos-install-tools.tests.nixos-tests.zfsroot
+
+  ✅ 1 test built:
+
+- zammad.tests.zammad
+
+  ✅ 1 package built:
+
+- zammad
