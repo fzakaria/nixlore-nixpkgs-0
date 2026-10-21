@@ -1,34 +1,71 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.12.40 -> 8.12.42
-Date: Wed, 21 Oct 2026 05:59:46 +0000
-Message-ID: <576689.c6309208749@nixpkgs.nixlore.dev>
-In-Reply-To: <576689@nixpkgs.nixlore.dev>
-References: <576689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] imgui: 1.91.4 -> 1.93.0
+Date: Wed, 21 Oct 2026 06:03:49 +0000
+Message-ID: <576692.c6309264064@nixpkgs.nixlore.dev>
+In-Reply-To: <576692@nixpkgs.nixlore.dev>
+References: <576692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576689#issuecomment-6309208749
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576692#issuecomment-6309264064
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
 
-Command: `nixpkgs-review pr 576689`
-Commit: `c12eb7ae8e58c2e285a31559b4a990d68776b290`
+Command: `nixpkgs-review pr 576692`
+Commit: [`909b5b0525fbd93fc79da038cc2c31fb6bc9b85f`](https://github.com/NixOS/nixpkgs/commit/909b5b0525fbd93fc79da038cc2c31fb6bc9b85f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/909b5b0525fbd93fc79da038cc2c31fb6bc9b85f..pull/576692/head))
+Merge: [`2645e47b6834e4e187ce7e2305574109fe79f7f3`](https://github.com/NixOS/nixpkgs/commit/2645e47b6834e4e187ce7e2305574109fe79f7f3)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/39548372093/attempts/1
 
 ---
 ### `x86_64-linux`
+:x: 10 packages failed to build:
 
-  :white_check_mark: 1 package built:
-
-- _1password-gui
+- imgui
+- imgui-file-dialog
+- imnodes
+- implot
+- imtui
+- python313Packages.dartsim
+- dartsim
+- python314Packages.dartsim
+- sony-headphones-client
+- comaps
 
 ---
 ### `aarch64-linux`
+:x: 10 packages failed to build:
 
-  :white_check_mark: 1 package built:
+- imgui
+- imgui-file-dialog
+- imnodes
+- implot
+- imtui
+- dartsim
+- python313Packages.dartsim
+- python314Packages.dartsim
+- sony-headphones-client
+- comaps
 
-- _1password-gui
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 8 packages failed to build:
+
+- dartsim
+- imgui
+- imgui-file-dialog
+- imnodes
+- implot
+- imtui
+- python313Packages.dartsim
+- python314Packages.dartsim
