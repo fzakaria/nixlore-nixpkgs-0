@@ -1,15 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastmcp-slim: use mcp_1
-Date: Wed, 21 Oct 2026 23:29:36 +0000
-Message-ID: <577109.c6328874070@nixpkgs.nixlore.dev>
-In-Reply-To: <577109@nixpkgs.nixlore.dev>
-References: <577109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.triton-bin: 3.7.1 -> 3.8.0; python3Packages.torch-bin: 2.13.0 -> 2.14.1
+Date: Wed, 21 Oct 2026 23:29:46 +0000
+Message-ID: <577098.r5607483011@nixpkgs.nixlore.dev>
+In-Reply-To: <577098@nixpkgs.nixlore.dev>
+References: <577098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577109#issuecomment-6328874070
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577098#pullrequestreview-5607483011
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I didn't understand why you set the package broken instead of using mcp_1. Likely I missed something obvious so feel free to close if this is a bad idea for [reasons].
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
