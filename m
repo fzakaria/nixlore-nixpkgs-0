@@ -1,42 +1,66 @@
 From: "Samuel Meenzen" <samuel@meenzen.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zammad: fix gpg-agent failing to start
-Date: Wed, 21 Oct 2026 09:55:26 +0000
-Message-ID: <576760.patch.87957e9eeaee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/zammad: add gnupg to service path
+Date: Wed, 21 Oct 2026 09:55:27 +0000
+Message-ID: <576760.patch.67fa5c6ee989@nixpkgs.nixlore.dev>
 In-Reply-To: <576760@nixpkgs.nixlore.dev>
 References: <576760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576760/commits/87957e9eeaeed8a08922b9f6894add1542f834f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576760/commits/67fa5c6ee98994a173d62082d14117aaf61b8271
 X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zammad creates temporary GnuPG homes below Rails.root/tmp, which is a
-symlink inside the nix store. The resulting gpg-agent socket path
-exceeds the 108 byte limit for unix sockets, so the agent fails to
-start and every operation involving a secret key fails. Resolve the
-symlink so the keyrings are created below the data directory instead.
+The PGP integration needs gpg in all Zammad services. Mail signing,
+encryption and decryption happen in the background worker, and without
+gpg there Zammad silently treats PGP as inactive, sending mails meant
+to be encrypted in plaintext.
+
+Closes #478032
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/za/zammad/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/development/zammad.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/za/zammad/package.nix b/pkgs/by-name/za/zammad/package.nix
-index 9cc3ca48a241..604af56be5b5 100644
---- a/pkgs/by-name/za/zammad/package.nix
-+++ b/pkgs/by-name/za/zammad/package.nix
-@@ -37,6 +37,12 @@ let
-       sed -i -e "s|ruby 3.4.[0-9]\+p[0-9]\+|ruby ${ruby.version}|" Gemfile.lock
-       sed -i -e "s|3.4.[0-9]\+|${ruby.version}|" .ruby-version
-       ${jq}/bin/jq '. += {name: "Zammad", version: "${version}"}' package.json | ${moreutils}/bin/sponge package.json
-+
-+      # tmp/ is a symlink into the data directory. Resolve it, otherwise the
-+      # gpg-agent socket path below the nix store exceeds the 108 byte limit
-+      # for unix sockets and the agent fails to start.
-+      substituteInPlace lib/secure_mailing/pgp/tool/exec.rb \
-+        --replace-fail "Rails.root.join('tmp')" "File.realpath(Rails.root.join('tmp'))"
-     '';
+diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
+index 256850056eb7..f404d5e532cf 100644
+--- a/nixos/modules/services/development/zammad.nix
++++ b/nixos/modules/services/development/zammad.nix
+@@ -26,6 +26,8 @@ let
+     RAILS_LOG_TO_STDOUT = "true";
+     REDIS_URL = "redis://${cfg.redis.host}:${toString cfg.redis.port}";
    };
++  # required for the PGP integration
++  path = [ pkgs.gnupg ];
+   databaseConfig = settingsFormat.generate "database.yml" cfg.database.settings;
+   package = cfg.package.override {
+     dataDir = cfg.dataDir;
+@@ -335,7 +337,7 @@ in
+     };
  
+     systemd.services.zammad-web = {
+-      inherit environment;
++      inherit environment path;
+       serviceConfig = serviceConfig // {
+         # loading all the gems takes time
+         TimeoutStartSec = 1200;
+@@ -414,7 +416,7 @@ in
+     ];
+ 
+     systemd.services.zammad-websocket = {
+-      inherit environment;
++      inherit environment path;
+       after = [ "zammad-web.service" ];
+       requires = [ "zammad-web.service" ];
+       description = "Zammad websocket";
+@@ -425,7 +427,7 @@ in
+     };
+ 
+     systemd.services.zammad-worker = {
+-      inherit environment;
++      inherit environment path;
+       after = [ "zammad-web.service" ];
+       requires = [ "zammad-web.service" ];
+       description = "Zammad background worker";
