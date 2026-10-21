@@ -1,57 +1,30 @@
-From: "sinavir" <sinavir@sinavir.fr>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grist-core: 1.7.20 -> 1.7.21
-Date: Wed, 21 Oct 2026 07:50:02 +0000
-Message-ID: <576730.patch.fe1eb06e26bc@nixpkgs.nixlore.dev>
-In-Reply-To: <576730@nixpkgs.nixlore.dev>
-References: <576730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jan: 0.8.6 -> 0.8.7
+Date: Wed, 21 Oct 2026 07:50:12 +0000
+Message-ID: <576665.c6310898638@nixpkgs.nixlore.dev>
+In-Reply-To: <576665@nixpkgs.nixlore.dev>
+References: <576665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576730/commits/fe1eb06e26bc9e10dff65b86d5bfdedf84a414c5
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576665#issuecomment-6310898638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grist-core/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@dfjay wants to merge this PR.
 
-diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
-index 5fb8c4553100..b24574d66380 100644
---- a/pkgs/by-name/gr/grist-core/package.nix
-+++ b/pkgs/by-name/gr/grist-core/package.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (
-     enterprise = fetchGristEnterprise {
-       gristSrc = finalAttrs.src;
-       inherit (finalAttrs) version;
--      hash = "sha256-fAi0qCfNPH+w51EmsaecS1y0aP4vx2kYK9hS5UQHIA8=";
-+      hash = "sha256-m/kYML0Mk8AmoLQeKQ0TA1vcYZ7lukjyf/yQ8toy2ng=";
-       offlineCacheHash = "sha256-oMLNZZolY9Wg4DwJyYPDL6K28aEyWcXS9ivnzCuYcS0=";
-     };
- 
-@@ -66,14 +66,14 @@ stdenv.mkDerivation (
-   in
-   {
-     pname = "grist-core";
--    version = "1.7.20";
-+    version = "1.7.21";
-     __structuredAttrs = true;
- 
-     src = fetchFromGitHub {
-       owner = "gristlabs";
-       repo = "grist-core";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-umLdlxC0YBhhb17XMDVOeSNVJqkO9+DFwaHP3Sq3rWw=";
-+      hash = "sha256-Hj96QRJx1O98UowuDw/iwViPnToUisWjx/m0ujIryAE=";
-     };
- 
-     offlineCache = fetchYarnDeps {
-@@ -189,7 +189,7 @@ stdenv.mkDerivation (
- 
-       mkdir -p "$out/grist-core"
- 
--      cp -r {_build,node_modules,plugins,sandbox,static,bower_components} "$out/grist-core"
-+      cp -r {_build,assets,node_modules,plugins,sandbox,static,bower_components} "$out/grist-core"
-       ${lib.optionalString enterpriseEdition ''
-         mkdir -p "$out/grist-core/ext"
-         cp -r ext/assets "$out/grist-core/ext/"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dfjay is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: dfjay is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
