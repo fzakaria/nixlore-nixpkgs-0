@@ -1,49 +1,80 @@
-From: "mhutter" <mhutter@users.noreply.github.com>
+From: "Manuel Hutter" <manuel@hutter.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] instawow: 7.0.0.post1 -> 7.2.4
-Date: Wed, 21 Oct 2026 11:58:27 +0000
-Message-ID: <576804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] instawow: 7.0.0.post1 -> 7.2.4
+Date: Wed, 21 Oct 2026 11:58:28 +0000
+Message-ID: <576804.patch.6c90fba760f7@nixpkgs.nixlore.dev>
+In-Reply-To: <576804@nixpkgs.nixlore.dev>
+References: <576804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576804/commits/6c90fba760f78c79ba5bbf1c6f437816c003c810
 X-GitHub-Login: mhutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Built & ran successfully on my machine.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Manuel Hutter <manuel@hutter.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576804
-base-commit: 0f706fb70bf69ed1ba5f4148d36a250303ee45c7
+ pkgs/by-name/in/instawow/package.nix | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/in/instawow/package.nix b/pkgs/by-name/in/instawow/package.nix
+index ad8daa18c329..ca60444cc053 100644
+--- a/pkgs/by-name/in/instawow/package.nix
++++ b/pkgs/by-name/in/instawow/package.nix
+@@ -7,21 +7,36 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "instawow";
+-  version = "7.0.0.post1";
++  version = "7.2.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "layday";
+     repo = "instawow";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-z7O3BHi0OECHSJF6v1ran5ALWe9PU4DxPijuN7yQJ+Q=";
++    hash = "sha256-nac3BWRvU0UKjNvwPAyklzRKkwtriony6cPns6tqyVk=";
+   };
+ 
++  # No .git dir available in nix build
++  postPatch = ''
++    cat >> pyproject.toml <<EOF
++
++    [tool.versioningit]
++    default-version = "${finalAttrs.version}"
++    EOF
++  '';
++
++  # The versions available in nixpkgs don't match the ones requested exactly.
++  pythonRelaxDeps = [
++    "aiohttp"
++    "rapidfuzz"
++  ];
++
+   extras = [ ]; # Disable GUI, most dependencies are not packaged.
+ 
+   nativeBuildInputs = with python3.pkgs; [
+     hatchling
+-    hatch-vcs
++    versioningit
+   ];
+   propagatedBuildInputs =
+     with python3.pkgs;
+@@ -32,15 +47,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+       cattrs
+       click
+       diskcache
+-      iso8601
+       loguru
+-      multidict
+       packaging
+       pluggy
+       prompt-toolkit
+       rapidfuzz
+       truststore
+       typing-extensions
++      wcwidth
+       yarl
+     ]
+     ++ plugins;
