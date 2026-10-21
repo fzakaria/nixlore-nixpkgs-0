@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "FknGoose" <FknGoose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdevelop: 5.6.283 -> 5.6.284
-Date: Wed, 21 Oct 2026 09:59:55 +0000
-Message-ID: <574814.merged.1792576795@nixpkgs.nixlore.dev>
-In-Reply-To: <574814@nixpkgs.nixlore.dev>
-References: <574814@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_muvm_0.6.0_=E2=86=92_0.7.0?=
+Date: Wed, 21 Oct 2026 10:11:38 +0000
+Message-ID: <574769.c6313460671@nixpkgs.nixlore.dev>
+In-Reply-To: <574769@nixpkgs.nixlore.dev>
+References: <574769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574814
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574769#issuecomment-6313460671
+X-GitHub-Login: FknGoose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cec5ef1131078ea76689e84c362b0ed6a1fb6a1.
+Mainteiners: @RossComputerGuy  @nrabulinski
