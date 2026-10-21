@@ -1,51 +1,49 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop giogadi
-Date: Wed, 21 Oct 2026 22:15:56 +0000
-Message-ID: <577063.patch.027f85416240@nixpkgs.nixlore.dev>
-In-Reply-To: <577063@nixpkgs.nixlore.dev>
-References: <577063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] game-music-emu: enable strictDeps, enable structuredAttrs
+Date: Wed, 21 Oct 2026 22:17:47 +0000
+Message-ID: <577064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577063/commits/027f854162404ecd314c35691b33bb9fbb18c0b8
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577064
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2018, see https://github.com/NixOS/nixpkgs/issues/576595
+No change in CA hash of the output (when cherry-picked onto master).
 
-Assisted-by: Claude Code (claude-opus-5-5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- maintainers/maintainer-list.nix          | 6 ------
- pkgs/by-name/ce/ceres-solver/package.nix | 1 -
- 2 files changed, 7 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b53c3f251ec..1a4da0001ded 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10661,12 +10661,6 @@
-     github = "giodamelio";
-     githubId = 441646;
-   };
--  giogadi = {
--    email = "lgtorres42@gmail.com";
--    github = "giogadi";
--    githubId = 1713676;
--    name = "Luis G. Torres";
--  };
-   giomf = {
-     name = "giomf";
-     github = "giomf";
-diff --git a/pkgs/by-name/ce/ceres-solver/package.nix b/pkgs/by-name/ce/ceres-solver/package.nix
-index 597f71db131a..7637ea83964e 100644
---- a/pkgs/by-name/ce/ceres-solver/package.nix
-+++ b/pkgs/by-name/ce/ceres-solver/package.nix
-@@ -131,7 +131,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     homepage = "http://ceres-solver.org";
-     downloadPage = "https://github.com/ceres-solver/ceres-solver";
-     teams = [ lib.teams.cuda ];
--    maintainers = with lib.maintainers; [ giogadi ];
-     platforms = lib.platforms.unix;
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/577064
+base-commit: 0f1c0d08019937f59fbb652900c51b4d219e0cf8
