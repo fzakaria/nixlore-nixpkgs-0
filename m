@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comrak: 0.56.0 -> 0.57.0
-Date: Wed, 21 Oct 2026 07:06:13 +0000
-Message-ID: <576714.patch.ce2b78968e51@nixpkgs.nixlore.dev>
-In-Reply-To: <576714@nixpkgs.nixlore.dev>
-References: <576714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] audiobookshelf: reduce closure size
+Date: Wed, 21 Oct 2026 07:06:19 +0000
+Message-ID: <576710.c6310183190@nixpkgs.nixlore.dev>
+In-Reply-To: <576710@nixpkgs.nixlore.dev>
+References: <576710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576714/commits/ce2b78968e515eb192bc8c4253e95377fa4dc8d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576710#issuecomment-6310183190
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/comrak/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/comrak/package.nix b/pkgs/by-name/co/comrak/package.nix
-index 78add3a77e2e..a5a6565c3fc4 100644
---- a/pkgs/by-name/co/comrak/package.nix
-+++ b/pkgs/by-name/co/comrak/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "comrak";
--  version = "0.56.0";
-+  version = "0.57.0";
- 
-   src = fetchFromGitHub {
-     owner = "kivikakk";
-     repo = "comrak";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-BCBnCwEJSHBQZ7Sa6nbn4USfI+L79a8LtkVb81W8rqw=";
-+    sha256 = "sha256-MU+RTbGhiNXZsWnFkVxOZP9zAyAoVz/nJFbFaGgcKAU=";
-   };
- 
--  cargoHash = "sha256-1yW3rGZujuVgNzm+mN9oig3YP89JXE2No70RW01per4=";
-+  cargoHash = "sha256-Vy3iXflDESq+LkaCW+vglOCsKEaxVgSjAMYIV0YnCYA=";
- 
-   meta = {
-     description = "CommonMark-compatible GitHub Flavored Markdown parser and formatter";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 576710`
+Commit: [`bc57631749c6996f323451bda0273ef74041a60d`](https://github.com/NixOS/nixpkgs/commit/bc57631749c6996f323451bda0273ef74041a60d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc57631749c6996f323451bda0273ef74041a60d..pull/576710/head))
+Merge: [`8ca2e7edca2046a84b5bc9f234081ea889150010`](https://github.com/NixOS/nixpkgs/commit/8ca2e7edca2046a84b5bc9f234081ea889150010)
+
+Triggered by @connor-grady (50903811)
+Logs: https://github.com/connor-grady/nixpkgs-review-gha/actions/runs/39558937702/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- audiobookshelf
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- audiobookshelf
