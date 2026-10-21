@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] undock: 0.14.0 -> 0.14.1
-Date: Wed, 21 Oct 2026 12:40:21 +0000
-Message-ID: <576819.patch.ee421f804769@nixpkgs.nixlore.dev>
-In-Reply-To: <576819@nixpkgs.nixlore.dev>
-References: <576819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns: 5.1.4 -> 5.1.5
+Date: Wed, 21 Oct 2026 12:41:18 +0000
+Message-ID: <576814.c6316156873@nixpkgs.nixlore.dev>
+In-Reply-To: <576814@nixpkgs.nixlore.dev>
+References: <576814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576819/commits/ee421f80476934e166c0ea036c6ed3a0c95c115c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576814#issuecomment-6316156873
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/undock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/un/undock/package.nix b/pkgs/by-name/un/undock/package.nix
-index 155308e81ddd..1d1a8f76463d 100644
---- a/pkgs/by-name/un/undock/package.nix
-+++ b/pkgs/by-name/un/undock/package.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "undock";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "crazy-max";
-     repo = "undock";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PA2v5k2EciNtcDhLNJCRstLWpuk1RfKOhc9oyYaNehc=";
-+    hash = "sha256-QL4HcC8Tkbp6UQ/UuShfV2LlYCAhj4UnL8BvdpeRH0U=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1fee65a`](https://github.com/Defelo/nixpkgs-review-gha/commit/1fee65ab981f0b431973999930a69d71bdadb31a))
+
+Command: `nixpkgs-review pr 576814`
+Commit: [`8e4834d94b3e78f031c44540d869ebd56c033159`](https://github.com/NixOS/nixpkgs/commit/8e4834d94b3e78f031c44540d869ebd56c033159) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e4834d94b3e78f031c44540d869ebd56c033159..pull/576814/head))
+Merge: [`72d14ea38b9498b5b38ae1d9d69fa1366336a91c`](https://github.com/NixOS/nixpkgs/commit/72d14ea38b9498b5b38ae1d9d69fa1366336a91c)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/39600192174/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdns
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdns
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
