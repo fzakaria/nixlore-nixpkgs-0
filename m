@@ -1,15 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] php: 8.3.35 -> 8.3.36, 8.4.26 -> 8.4.27, 8.5.11 -> 8.5.12
-Date: Wed, 21 Oct 2026 14:05:03 +0000
-Message-ID: <576853.c6318054298@nixpkgs.nixlore.dev>
-In-Reply-To: <576853@nixpkgs.nixlore.dev>
-References: <576853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] {tor,mullvad}-browser: 15.0.25 -> 15.0.26
+Date: Wed, 21 Oct 2026 14:05:13 +0000
+Message-ID: <576849.merged.1792591513@nixpkgs.nixlore.dev>
+In-Reply-To: <576849@nixpkgs.nixlore.dev>
+References: <576849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576853#issuecomment-6318054298
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576849
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you bump PHP 8.2 as well?
+Merged into release-26.05 as 11edc59dfef2f8bc513196237b9af52e46aef93b.
