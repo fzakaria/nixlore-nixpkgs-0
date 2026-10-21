@@ -1,45 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cloudcheck: 11.1.0 -> 11.2.0
-Date: Wed, 21 Oct 2026 13:24:32 +0000
-Message-ID: <576832.patch.3254b4361377@nixpkgs.nixlore.dev>
-In-Reply-To: <576832@nixpkgs.nixlore.dev>
-References: <576832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: use uppercase size unit suffix
+Date: Wed, 21 Oct 2026 13:25:32 +0000
+Message-ID: <576833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576832/commits/3254b436137796a8ccaaeada8e415c3f703def37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576833
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cloudcheck/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://nginx.org/en/docs/syntax.html
+> # Sizes and offsets
+> Sizes can be specified in bytes, kilobytes, or megabytes using the following suffixes:
+> - `k` and `K` for kilobytes
+> - `m` and `M` for megabytes
+>
+> For example, “`1024`”, “`8k`”, “`1m`”.
+> Offsets can be also specified in gigabytes using the `g` or `G` suffixes.
 
-diff --git a/pkgs/development/python-modules/cloudcheck/default.nix b/pkgs/development/python-modules/cloudcheck/default.nix
-index bbeb2eb5de8b..02897a8394e8 100644
---- a/pkgs/development/python-modules/cloudcheck/default.nix
-+++ b/pkgs/development/python-modules/cloudcheck/default.nix
-@@ -15,19 +15,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cloudcheck";
--  version = "11.1.0";
-+  version = "11.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "blacklanternsecurity";
-     repo = "cloudcheck";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rOMr7J6XZGjWq11Mlr3gkE7IpBlBeQ30gJ5uGXfbxTI=";
-+    hash = "sha256-85hjW1hcv8neMEj6BM6AumkUcFiko2jd1diR4qdUMfo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-OmWW3+nCx8a0X25kKQ97+MJlCb7mOh9WN4zI+3oOTd4=";
-+    hash = "sha256-tP46N1qoNiMFQYY2wJ1YeiNecOiJqW3ZeqFog5VBaVw=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+Using uppercase can discriminate `m` for mebibytes in size or minute in time. Some time interval units remains lowercase such as `services.nginx.proxyCachePath.<name>.inactive`: https://github.com/NixOS/nixpkgs/blob/1120af34f89cc115dd90d40c298bde5d7da1d82d/nixos/modules/services/web-servers/nginx/default.nix#L1204-L1211 https://github.com/NixOS/nixpkgs/blob/1120af34f89cc115dd90d40c298bde5d7da1d82d/nixos/modules/services/web-servers/nginx/default.nix#L122-L128 https://nginx.org/r/proxy_cache_path
+> Syntax: proxy_cache_path [...] [inactive=time] [...]
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576833
+base-commit: 7384bcb0cd45ff0cc6043915b7e167d4fe111043
