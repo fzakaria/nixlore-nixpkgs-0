@@ -1,49 +1,25 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cypari: 2.5.6 -> 2.5.7
-Date: Wed, 21 Oct 2026 03:49:30 +0000
-Message-ID: <576667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-oneapi-toolkit: 2026.0.1.27 -> 2026.2.0.667
+Date: Wed, 21 Oct 2026 03:49:31 +0000
+Message-ID: <576585.c6307571008@nixpkgs.nixlore.dev>
+In-Reply-To: <576585@nixpkgs.nixlore.dev>
+References: <576585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576667
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576585#issuecomment-6307571008
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build with Cython 3.3.0, seen failing here: https://hydra.nixos.org/build/349742443
+Built #575183 on top of this PR. It builds, all 48 tests pass, and llama-bench runs on 2x Arc Pro B70 with the environment variable below. With #575154, #575155 and #575156 also on top, it runs without any environment variables.
 
-## Things done
+```
+LD_LIBRARY_PATH=/run/opengl-driver/lib:/nix/store/ph0x2s1qvy263zjpq4ia98fp2vb8c0xy-intel-graphics-compiler-2.40.13/lib /nix/store/zw0d5rcz16jmlcj194j8ww79ypwk21wd-llama-cpp-0.6.0/bin/llama-bench -hf unsloth/Qwen3.5-0.8B-MTP-GGUF:Q8_0 -ngl 99 -sm layer -p 128 -n 32 -r 5 2>/dev/null
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| qwen35 0.8B Q8_0               | 784.52 MiB |   772.85 M | SYCL       |  99 |           pp128 |    7309.57 ± 1308.44 |
+| qwen35 0.8B Q8_0               | 784.52 MiB |   772.85 M | SYCL       |  99 |            tg32 |        316.74 ± 0.28 |
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/576667
-base-commit: 1b651be05e78c97d0b68a8f08f3cf1baed8ee6b3
+build: d812350 (11429)
+```
