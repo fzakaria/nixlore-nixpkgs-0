@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-panel: 0.12.1 -> 0.12.3
-Date: Wed, 21 Oct 2026 22:55:13 +0000
-Message-ID: <577090.patch.acfe315e47a1@nixpkgs.nixlore.dev>
-In-Reply-To: <577090@nixpkgs.nixlore.dev>
-References: <577090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-26.05] pdns: 5.0.6 -> 5.0.8
+Date: Wed, 21 Oct 2026 22:58:18 +0000
+Message-ID: <577091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577090/commits/acfe315e47a18cbbfb5802973fc8e169a2892eb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577091
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nw/nwg-panel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://doc.powerdns.com/authoritative/changelog/5.0.html#change-5.0.8
 
-diff --git a/pkgs/by-name/nw/nwg-panel/package.nix b/pkgs/by-name/nw/nwg-panel/package.nix
-index 9b18dd4480a7..0e1f2540047e 100644
---- a/pkgs/by-name/nw/nwg-panel/package.nix
-+++ b/pkgs/by-name/nw/nwg-panel/package.nix
-@@ -23,14 +23,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "nwg-panel";
--  version = "0.12.1";
-+  version = "0.12.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-panel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KGaBDb2CXK0zel2mPGhdSXC2j8nysV9ktWn6wn8a8eQ=";
-+    hash = "sha256-ZhNnhax3VPsDLtL8QW/iDlSvGpGjO2T99kcOZ6kb7IA=";
-   };
- 
-   # No tests
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577091
+base-commit: d544efa48c201dc307853464df7b9ded6cda2d30
