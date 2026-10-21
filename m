@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plus42: 1.3.15 -> 1.4
-Date: Wed, 21 Oct 2026 15:24:14 +0000
-Message-ID: <576764.c6319649031@nixpkgs.nixlore.dev>
-In-Reply-To: <576764@nixpkgs.nixlore.dev>
-References: <576764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret2: 1.0.5.2 -> 1.0.6
+Date: Wed, 21 Oct 2026 15:24:15 +0000
+Message-ID: <576841.c6319649373@nixpkgs.nixlore.dev>
+In-Reply-To: <576841@nixpkgs.nixlore.dev>
+References: <576841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576764#issuecomment-6319649031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576841#issuecomment-6319649373
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elfenermarcell wants to merge this PR.
+@andre4ik3 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: elfenermarcell is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: elfenermarcell is a maintainer of all touched packages on the master branch.
+- :white_check_mark: andre4ik3 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: andre4ik3 is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
