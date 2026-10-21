@@ -1,87 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.holidays: 0.106 -> 0.107
-Date: Wed, 21 Oct 2026 21:17:28 +0000
-Message-ID: <577018.c6326757381@nixpkgs.nixlore.dev>
-In-Reply-To: <577018@nixpkgs.nixlore.dev>
-References: <577018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] terracotta: update lockfile
+Date: Wed, 21 Oct 2026 21:17:38 +0000
+Message-ID: <577021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577018#issuecomment-6326757381
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577021
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #576906.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 577018`
-Commit: `025f8fbccdba039c30c6447d6350386b2537200e`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ❌ 4 packages failed to build:
-
-- python313Packages.arelle-headless
-- python313Packages.arelle
-- python314Packages.arelle
-- python314Packages.arelle-headless
-
-  ✅ 8 packages built:
-
-- python314Packages.holidays
-- calcure
-- python313Packages.holidays
-- tests.home-assistant-components.holiday
-- tests.home-assistant-components.workday
-- arelle
-- python314Packages.prophet
-- python313Packages.prophet
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-
-python313Packages.arelle-headless
-<pre>Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
-setting known thread variables to default: 1
- OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
-Running phase: pythonRemoveBinBytecodePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
-Running phase: pythonImportsCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
-Executing pythonImportsCheckPhase
-Running phase: pythonMetadataCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonMetadataCheckPhase&quot; }
-Executing pythonMetadataCheckPhase
-No package metadata was found for arelle-headless
-This usually means that the derivation&#x27;s pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
-Use the normalized name for the derivation&#x27;s pname and its attribute name in python3Packages.
-See https://packaging.python.org/en/latest/specifications/name-normalization/.</pre>
-
-python313Packages.arelle
-<pre>Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
-setting known thread variables to default: 1
- OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
-Running phase: pythonRemoveBinBytecodePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
-Running phase: pythonImportsCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
-Executing pythonImportsCheckPhase
-Running phase: pythonMetadataCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonMetadataCheckPhase&quot; }
-Executing pythonMetadataCheckPhase
-No package metadata was found for arelle
-This usually means that the derivation&#x27;s pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
-Use the normalized name for the derivation&#x27;s pname and its attribute name in python3Packages.
-See https://packaging.python.org/en/latest/specifications/name-normalization/.</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/577021
+base-commit: da6dc0e7b26060f2f71ce3ef7088fb56ee44fa36
