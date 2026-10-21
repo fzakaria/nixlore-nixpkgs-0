@@ -1,16 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_24: 24.22.0 -> 24.22.1
-Date: Wed, 21 Oct 2026 10:59:45 +0000
-Message-ID: <576777.c6314295456@nixpkgs.nixlore.dev>
-In-Reply-To: <576777@nixpkgs.nixlore.dev>
-References: <576777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] telegram-desktop: 7.3.1 -> 7.3.2
+Date: Wed, 21 Oct 2026 11:01:34 +0000
+Message-ID: <576625.c6314326802@nixpkgs.nixlore.dev>
+In-Reply-To: <576625@nixpkgs.nixlore.dev>
+References: <576625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576777#issuecomment-6314295456
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576625#issuecomment-6314326802
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-next-26.05`:
-- #576787
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576625`
+Commit: `1f45dce204f113ac96ecbf2bf9a04a2f84fe1e82`
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- _64gram
+- ayugram-desktop
+- kotatogram-desktop
+- materialgram
+- telegram-desktop
