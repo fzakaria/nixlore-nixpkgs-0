@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rattler-build: 0.76.1 -> 0.77.0
-Date: Wed, 21 Oct 2026 04:31:52 +0000
-Message-ID: <576012.merged.1792557112@nixpkgs.nixlore.dev>
-In-Reply-To: <576012@nixpkgs.nixlore.dev>
-References: <576012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-esr-bin-unwrapped: 153.4.0esr -> 153.5.0esr
+Date: Wed, 21 Oct 2026 04:34:16 +0000
+Message-ID: <576025.merged.1792557256@nixpkgs.nixlore.dev>
+In-Reply-To: <576025@nixpkgs.nixlore.dev>
+References: <576025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576012
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576025
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58ea3a46b769408825e08cc0c3e7becca2b9db3d.
+Merged into release-26.05 as 0f816951a2811044a852d9d172fc84b1b5c14b54.
