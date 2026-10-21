@@ -1,15 +1,15 @@
-From: "mtul0729" <mtul0729@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: audacious: GTK backend disabled (-Dgtk=false) drops 16 plugins; upstream GTK UI is still maintained
-Date: Wed, 21 Oct 2026 04:19:53 +0000
-Message-ID: <566392.closed.1792556393@nixpkgs.nixlore.dev>
-In-Reply-To: <566392@nixpkgs.nixlore.dev>
-References: <566392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] markpad: init at 2.7.6
+Date: Wed, 21 Oct 2026 06:13:55 +0000
+Message-ID: <566384.c6309406253@nixpkgs.nixlore.dev>
+In-Reply-To: <566384@nixpkgs.nixlore.dev>
+References: <566384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566392
-X-GitHub-Login: mtul0729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566384#issuecomment-6309406253
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+⚪ Koda) On second thought, the codebase is pretty much overrun by low quality GenAI contributions. I don't think I can properly maintain a package like this. Closing.
