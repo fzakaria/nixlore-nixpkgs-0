@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.triton-bin: 3.7.1 -> 3.8.0; python3Packages.torch-bin: 2.13.0 -> 2.14.1
-Date: Wed, 21 Oct 2026 23:36:12 +0000
-Message-ID: <577098.merged.1792625772@nixpkgs.nixlore.dev>
-In-Reply-To: <577098@nixpkgs.nixlore.dev>
-References: <577098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastmcp-slim: use mcp_1
+Date: Wed, 21 Oct 2026 23:39:54 +0000
+Message-ID: <577109.closed.1792625994@nixpkgs.nixlore.dev>
+In-Reply-To: <577109@nixpkgs.nixlore.dev>
+References: <577109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577098
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577109
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 509d050f25fa6c1e040c23272ccb4ac4a6441a95.
+Closed without merging.
