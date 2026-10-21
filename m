@@ -1,50 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eigenwallet: 4.13.3 -> 4.16.1
-Date: Wed, 21 Oct 2026 10:39:52 +0000
-Message-ID: <569674.c6313956819@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 10:39:54 +0000
+Message-ID: <569674.r5598437766@nixpkgs.nixlore.dev>
 In-Reply-To: <569674@nixpkgs.nixlore.dev>
 References: <569674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569674#issuecomment-6313956819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569674#pullrequestreview-5598437766
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`93f858e`](https://github.com/Defelo/nixpkgs-review-gha/commit/93f858e2278ab923d9f715ea7bca9cd2f5ec0cac))
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 569674`
-Commit: [`3767fd007543cd7e3af69b12910c3034fb6eec9e`](https://github.com/NixOS/nixpkgs/commit/3767fd007543cd7e3af69b12910c3034fb6eec9e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3767fd007543cd7e3af69b12910c3034fb6eec9e..pull/569674/head))
-Merge: [`a05ff961e63c381985be1b71997cdd4690655938`](https://github.com/NixOS/nixpkgs/commit/a05ff961e63c381985be1b71997cdd4690655938)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39585653335/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/xlzryy3h8frslss07w6ivgz6wgnkqm80-eigenwallet-4.16.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eigenwallet
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
