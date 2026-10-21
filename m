@@ -1,185 +1,49 @@
-From: "Moraxyc" <i@qaq.li>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-verge-rev: update webpki
-Date: Wed, 21 Oct 2026 21:21:50 +0000
-Message-ID: <577023.patch.64d96362a889@nixpkgs.nixlore.dev>
-In-Reply-To: <577023@nixpkgs.nixlore.dev>
-References: <577023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mesa-gl-headers: enable strictDeps, enable structuredAttrs, modernize
+Date: Wed, 21 Oct 2026 21:23:45 +0000
+Message-ID: <577024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577023/commits/64d96362a8893ab371e184366e20f16e53a434b5
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577024
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clash-verge-rev/package.nix   |  10 +-
- pkgs/by-name/cl/clash-verge-rev/unwrapped.nix |   8 +-
- .../cl/clash-verge-rev/update-webpki.patch    | 103 ++++++++++++++++++
- 3 files changed, 119 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/cl/clash-verge-rev/update-webpki.patch
+No change in CA hash of the output (when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
-index eb65597248ff..9878f4a1f8dc 100644
---- a/pkgs/by-name/cl/clash-verge-rev/package.nix
-+++ b/pkgs/by-name/cl/clash-verge-rev/package.nix
-@@ -22,8 +22,15 @@ let
-     hash = "sha256-5Txjuzq91D+FfBHaXenES4eprIdIKHUFMOKtrHSdbw4=";
-   };
- 
-+  cargoPatches = [
-+    # TODO: remove once upstream updates webpki
-+    #  rustls-webpki 0.103.15 -> 0.103.16
-+    #  webpki-root 1.0.9 -> 1.0.10
-+    ./update-webpki.patch
-+  ];
-+
-   pnpm-hash = "sha256-AS07hD3QqPJDLLUvNgArtXpH54ek14PmEjevP1WxTHs=";
--  vendor-hash = "sha256-GPqgzOLFPAb8SNgE3vI5Ypx+zJvk+5TgkttRVktxttU=";
-+  vendor-hash = "sha256-SrBrMcAJ9bboFytioXXSQmKYytyHo7qOl98NmsEn7VA=";
- 
-   service = callPackage ./service.nix {
-     inherit
-@@ -36,6 +43,7 @@ let
-       pname
-       version
-       src
-+      cargoPatches
-       pnpm-hash
-       vendor-hash
-       meta
-diff --git a/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix b/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix
-index 7cf47e1c6e4c..2d95bb672b77 100644
---- a/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix
-+++ b/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix
-@@ -2,6 +2,7 @@
-   pname,
-   version,
-   src,
-+  cargoPatches,
-   meta,
- 
-   pnpm-hash,
-@@ -26,7 +27,12 @@
-   webkitgtk_4_1,
- }:
- rustPlatform.buildRustPackage {
--  inherit version src meta;
-+  inherit
-+    version
-+    src
-+    meta
-+    cargoPatches
-+    ;
-   pname = "${pname}-unwrapped";
- 
-   cargoHash = vendor-hash;
-diff --git a/pkgs/by-name/cl/clash-verge-rev/update-webpki.patch b/pkgs/by-name/cl/clash-verge-rev/update-webpki.patch
-new file mode 100644
-index 000000000000..6b003fbb3673
---- /dev/null
-+++ b/pkgs/by-name/cl/clash-verge-rev/update-webpki.patch
-@@ -0,0 +1,103 @@
-+diff --git a/Cargo.lock b/Cargo.lock
-+index 4b817ca..5d73d46 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -382,9 +382,9 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-+ 
-+ [[package]]
-+ name = "aws-lc-rs"
-+-version = "1.17.1"
-++version = "1.18.2"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "4342d8937fc7e5dd9b1c60292261c0670c882a2cd1719cfc11b1af41731e32ad"
-++checksum = "faac5829c2b74c28f830747e7818ccfb684261b5f48a1118b1e2a13d36dfab13"
-+ dependencies = [
-+  "aws-lc-sys",
-+  "zeroize",
-+@@ -392,9 +392,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "aws-lc-sys"
-+-version = "0.42.0"
-++version = "0.46.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "6d9ceb1da931507a12f4fccea479dccd00da1943e1b4ae72d8e502d707361444"
-++checksum = "f1622d8446a2d4b2ce0c7eefc73dd43a99779028d5ee5c2dd8073a658ba8a2bc"
-+ dependencies = [
-+  "cc",
-+  "cmake",
-+@@ -2259,7 +2259,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
-+ checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
-+ dependencies = [
-+  "libc",
-+- "windows-sys 0.52.0",
-++ "windows-sys 0.59.0",
-+ ]
-+ 
-+ [[package]]
-+@@ -5987,7 +5987,7 @@ dependencies = [
-+  "errno",
-+  "libc",
-+  "linux-raw-sys 0.12.1",
-+- "windows-sys 0.52.0",
-++ "windows-sys 0.59.0",
-+ ]
-+ 
-+ [[package]]
-+@@ -6046,7 +6046,7 @@ dependencies = [
-+  "security-framework",
-+  "security-framework-sys",
-+  "webpki-root-certs",
-+- "windows-sys 0.52.0",
-++ "windows-sys 0.59.0",
-+ ]
-+ 
-+ [[package]]
-+@@ -6057,9 +6057,9 @@ checksum = "f87165f0995f63a9fbeea62b64d10b4d9d8e78ec6d7d51fb2125fda7bb36788f"
-+ 
-+ [[package]]
-+ name = "rustls-webpki"
-+-version = "0.103.13"
-++version = "0.103.16"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "61c429a8649f110dddef65e2a5ad240f747e85f7758a6bccc7e5777bd33f756e"
-++checksum = "4443b1b6d39d7c663139942cc4558262562d2c84123bb6282ef177009ca8b281"
-+ dependencies = [
-+  "aws-lc-rs",
-+  "ring",
-+@@ -7551,10 +7551,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
-+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
-+ dependencies = [
-+  "fastrand",
-+- "getrandom 0.3.4",
-++ "getrandom 0.4.3",
-+  "once_cell",
-+  "rustix 1.1.4",
-+- "windows-sys 0.52.0",
-++ "windows-sys 0.59.0",
-+ ]
-+ 
-+ [[package]]
-+@@ -8852,18 +8852,18 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "webpki-root-certs"
-+-version = "1.0.8"
-++version = "1.0.10"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "0d46a5a140e6f7afeccd8eae97eff335163939eac8b929834875168b29b3d267"
-++checksum = "58ec80e73fd8baf57bf0d9615554c75348bda990d6d5bbeab964dd068319fecb"
-+ dependencies = [
-+  "rustls-pki-types",
-+ ]
-+ 
-+ [[package]]
-+ name = "webpki-roots"
-+-version = "1.0.8"
-++version = "1.0.10"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "bf85cb06032201fa7c6f829d7db5a7e5aa45bcc0655327713065f6f0576731bf"
-++checksum = "1c1c8e20c8a38fc7d65abfe74eb7280e4aa667e8eec8bc84996d2874810748d9"
-+ dependencies = [
-+  "rustls-pki-types",
-+ ]
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577024
+base-commit: e244e0e83740a6734b31bd758acc1f1114a6b89f
