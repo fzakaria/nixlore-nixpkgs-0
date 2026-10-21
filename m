@@ -1,79 +1,61 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop rps
-Date: Wed, 21 Oct 2026 23:53:21 +0000
-Message-ID: <577118.patch.92e47e0a5e29@nixpkgs.nixlore.dev>
-In-Reply-To: <577118@nixpkgs.nixlore.dev>
-References: <577118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop SShrike
+Date: Wed, 21 Oct 2026 23:55:51 +0000
+Message-ID: <577119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577118/commits/92e47e0a5e29775083ccee73463159198d35888a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577119
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2019, see https://github.com/NixOS/nixpkgs/issues/576595
+Part of #576595.
 
-Assisted-by: Claude Code (claude-opus-5-5)
+@severen was last active in nixpkgs in [May 2017](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Aseveren). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
+
+@severen, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
+```
+rg "SShrike"
+maintainers/maintainer-list.nix
+28061:  SShrike = {
+```
+They don't maintain any packages, so this only touches `maintainer-list.nix`.
+
+Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- maintainers/maintainer-list.nix         | 6 ------
- pkgs/by-name/pd/pdfsandwich/package.nix | 2 +-
- pkgs/by-name/st/statserial/package.nix  | 2 +-
- pkgs/by-name/ta/tamsyn/package.nix      | 2 +-
- 4 files changed, 3 insertions(+), 9 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b53c3f251ec..dd033ed4a575 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25639,12 +25639,6 @@
-     githubId = 1728853;
-     name = "Adam Washington";
-   };
--  rps = {
--    email = "robbpseaton@gmail.com";
--    github = "robertseaton";
--    githubId = 221121;
--    name = "Robert P. Seaton";
--  };
-   rraval = {
-     email = "ronuk.raval@gmail.com";
-     github = "rraval";
-diff --git a/pkgs/by-name/pd/pdfsandwich/package.nix b/pkgs/by-name/pd/pdfsandwich/package.nix
-index be223a5dc20f..4a65954b87cc 100644
---- a/pkgs/by-name/pd/pdfsandwich/package.nix
-+++ b/pkgs/by-name/pd/pdfsandwich/package.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation {
-     description = "OCR tool for scanned PDFs";
-     homepage = "http://www.tobias-elze.de/pdfsandwich/";
-     license = lib.licenses.gpl2Plus;
--    maintainers = [ lib.maintainers.rps ];
-+    maintainers = [ ];
-     platforms = lib.platforms.linux;
-     mainProgram = "pdfsandwich";
-   };
-diff --git a/pkgs/by-name/st/statserial/package.nix b/pkgs/by-name/st/statserial/package.nix
-index b8899b58484c..670effd32324 100644
---- a/pkgs/by-name/st/statserial/package.nix
-+++ b/pkgs/by-name/st/statserial/package.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
- 
-     platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ rps ];
-+    maintainers = [ ];
-     mainProgram = "statserial";
-   };
- })
-diff --git a/pkgs/by-name/ta/tamsyn/package.nix b/pkgs/by-name/ta/tamsyn/package.nix
-index a857176ee1a8..8194f7806171 100644
---- a/pkgs/by-name/ta/tamsyn/package.nix
-+++ b/pkgs/by-name/ta/tamsyn/package.nix
-@@ -55,6 +55,6 @@ stdenv.mkDerivation {
-     homepage = "http://www.fial.com/~scott/tamsyn-font/";
-     downloadPage = "http://www.fial.com/~scott/tamsyn-font/download";
-     license = lib.licenses.free;
--    maintainers = [ lib.maintainers.rps ];
-+    maintainers = [ ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/577119
+base-commit: 24ef39abb78b9071e924cfd40fa74f569bd915b2
