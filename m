@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.vscode-dotnet-runtime: 3.1.0 -> 3.2.0
-Date: Wed, 21 Oct 2026 12:14:37 +0000
-Message-ID: <569424.r5599470496@nixpkgs.nixlore.dev>
-In-Reply-To: <569424@nixpkgs.nixlore.dev>
-References: <569424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven: 3.9.16 -> 3.10.0
+Date: Wed, 21 Oct 2026 12:15:15 +0000
+Message-ID: <569260.c6315654449@nixpkgs.nixlore.dev>
+In-Reply-To: <569260@nixpkgs.nixlore.dev>
+References: <569260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569424#pullrequestreview-5599470496
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569260#issuecomment-6315654449
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Replaced by https://github.com/NixOS/nixpkgs/pull/575970
