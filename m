@@ -1,27 +1,27 @@
 From: "strangeglyph" <strangeglyph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/56] nixos/fluxer: init module
-Date: Wed, 21 Oct 2026 12:06:37 +0000
-Message-ID: <574069.rc4336567201@nixpkgs.nixlore.dev>
-In-Reply-To: <574069.rc4326778271@nixpkgs.nixlore.dev>
-References: <574069@nixpkgs.nixlore.dev> <574069.rc4326778271@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 12:09:24 +0000
+Message-ID: <574069.rc4336592588@nixpkgs.nixlore.dev>
+In-Reply-To: <574069.rc4326808480@nixpkgs.nixlore.dev>
+References: <574069@nixpkgs.nixlore.dev> <574069.rc4326808480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069#discussion_r4336567201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574069#discussion_r4336592588
 X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/fluxer/default.nix b/nixos/modules/services/web-apps/fluxer/default.nix
-> @@ -0,0 +1,799 @@
+> diff --git a/nixos/modules/services/networking/fluxer/media-proxy.nix b/nixos/modules/services/networking/fluxer/media-proxy.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +      };
-> +      postgres = mkIf cfg.aux.pgsql.enable {
-> +        url = "host=/run/postgresql user=fluxer sslmode=disable";
-> +        ssl = "false";
-> +      };
-> +      s3 = {
-> +        # TODO change when switching out seaweedfs module
-> +        endpoint = mkIf cfg.aux.seaweedfs.enable "http://192.168.0.130:8333";
+> +            (lib.optional cfg.aux.nats.enable "nats.service")
+> +            ++ (lib.optional cfg.aux.seaweedfs.enable "seaweedfs.service");
+> +
+> +          environment = settingsToEnvVars cfg.media-proxy.settings;
+> +
+> +          script = ''
+> +            set -u
+> +            ${lib.getExe (pkgs.fluxer-server.media-proxy.overrideAttrs { doCheck = false; })}
 
-Yeah, the whole seaweedfs situation is a mess right now (I also didn't do any hardening on the seaweedfs systemd service or try and make it very configurable). I saw someone on Matrix mention working on a proper seaweedfs module, so I will likely defer this PR until that is merged.
+Yeah that slipped through from my local testing setup, which is on 26.05 and had problems passing the checks, but since the package itself builds just fine on unstable (safe for one test) I just disabled the checks in the module ^^'
