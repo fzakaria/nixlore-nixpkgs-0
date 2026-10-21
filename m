@@ -1,22 +1,22 @@
-From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foundationdb: fix build with GCC 16
+Subject: [PATCH 0/1] kvmfr: signed with .ko.cer
 Date: Wed, 21 Oct 2026 15:02:28 +0000
-Message-ID: <576882@nixpkgs.nixlore.dev>
+Message-ID: <576883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576882
-X-GitHub-Login: Mrmaxmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576883
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-the FoundationDB [builds have been broken](https://hydra.nixos.org/build/349649306) since the GCC 16 upgrade due to a C stdlib header change.
-This PR ships a trivial patch that adds a missing `#include`.
+## Things done
 
-I came across this while looking into where Hydra spends most build time: FoundationDB is one of the "multiple failing rebuilds of a big project" candidates. For some reason this include error only shows up hours into the build process :upside_down_face: 
+Updated this to use properly signed modules.
 
-Thanks!
+https://github.com/NixOS/nixpkgs/pull/571181
+
+Used claude and gpt to check some things.
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -30,6 +30,11 @@ Thanks!
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -44,5 +49,5 @@ Thanks!
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576882
+GitHub: https://github.com/NixOS/nixpkgs/pull/576883
 base-commit: 6fea7ad0fbe45f1d17f19cfced9dd0a843f0b148
