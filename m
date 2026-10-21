@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabularis: 0.22.0 -> 0.28.0
-Date: Wed, 21 Oct 2026 08:20:08 +0000
-Message-ID: <574195.c6311419775@nixpkgs.nixlore.dev>
-In-Reply-To: <574195@nixpkgs.nixlore.dev>
-References: <574195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epic-games-launcher: init at 0.121.0
+Date: Wed, 21 Oct 2026 10:04:49 +0000
+Message-ID: <574139.c6313332571@nixpkgs.nixlore.dev>
+In-Reply-To: <574139@nixpkgs.nixlore.dev>
+References: <574139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574195#issuecomment-6311419775
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574139#issuecomment-6313332571
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> Do you mean replacing the libraries bundled in the AppImage (WebKitGTK, libsoup, GTK, …) with the ones from nixpkgs, keeping only Epic's own binary and `libEOSSDK`?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-574195-to-release-26.05 origin/release-26.05
-cd .worktree/backport-574195-to-release-26.05
-git switch --create backport-574195-to-release-26.05
-git cherry-pick -x b67ec07c334c8377a8f58a2c6718997aef8e6531
-```
+Exactly, when creating Nix packages always try to use libraries which are provided by nixpkgs themselves, not the bundled ones with the app. For libEOSSDK if it can be downloaded separately you should probably create a package for itself, so that then if needed it can be used by other packages.
