@@ -1,169 +1,44 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] [26.05] electron_{42,43,44}: updates
-Date: Wed, 21 Oct 2026 12:00:08 +0000
-Message-ID: <576479.c6315369434@nixpkgs.nixlore.dev>
-In-Reply-To: <576479@nixpkgs.nixlore.dev>
-References: <576479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 18.23.0 -> 18.24.1
+Date: Wed, 21 Oct 2026 12:15:25 +0000
+Message-ID: <576384.c6315657695@nixpkgs.nixlore.dev>
+In-Reply-To: <576384@nixpkgs.nixlore.dev>
+References: <576384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576479#issuecomment-6315369434
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576384#issuecomment-6315657695
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
 
-Command: `nixpkgs-review pr 576479`
-Commit: `cfdd6292d111c8d0648f423203ca88b8d19a2267`
+Command: `nixpkgs-review pr 576384`
+Commit: [`f3e0a56c7a97af18def024ec6ef2dc988df4d835`](https://github.com/NixOS/nixpkgs/commit/f3e0a56c7a97af18def024ec6ef2dc988df4d835) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f3e0a56c7a97af18def024ec6ef2dc988df4d835..pull/576384/head))
+Merge: [`7fafdf305ed0f14506110cc57d05760af389c155`](https://github.com/NixOS/nixpkgs/commit/7fafdf305ed0f14506110cc57d05760af389c155)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/39590905095/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  ⏩ 3 packages marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- sparkle
-- slimevr
-- redisinsight
+- atuin
 
-  ❌ 114 packages failed to build:
+---
+### `aarch64-linux`
 
-- electron (electron_43)
-- awakened-poe-trade
-- camunda-modeler
-- cheating-daddy
-- electron_44
-- blockbench
-- deezer-desktop
-- drawio
-- drawio-headless
-- figma-linux
-- filen-desktop
-- equibop
-- flaci
-- gridtracker2
-- affine-bin
-- headset
-- fcast-receiver
-- headlamp
-- aonsoku
-- gitify
-- antimatter-dimensions
-- chatd
-- bilibili
-- caprine
-- appium-inspector
-- affine
-- expresslrs-configurator
-- kando
-- bruno
-- breitbandmessung
-- bitwarden-directory-connector
-- inav-configurator
-- fastmail-desktop
-- kuro
-- antares
-- morgen
-- folo
-- openfortivpn-webview
-- legcord
-- nix-tour
-- mattermost-desktop
-- google-chat-linux
-- electron-fiddle
-- picgo
-- proton-pass
-- kopia-ui
-- obsidian
-- pandoc-drawio-filter
-- ddm
-- goofcord
-- protonmail-desktop
-- joplin-desktop
-- pear-desktop
-- revolt-desktop
-- pvzge
-- silverfort-client
-- pritunl-client
-- mqtt-explorer
-- slacky
-- standardnotes
-- sieve-editor-gui
-- session-desktop
-- stretchly
-- ride
-- teams-for-linux
-- super-productivity
-- terra-station
-- tetrio-desktop
-- sylk
-- threema-desktop
-- github-desktop
-- marktext
-- thorium-reader
-- uhk-agent
-- uhk-udev-rules
-- uivonim
-- twinejs
-- graphest
-- unofficial-homestuck-collection
-- whatsapp-electron
-- webeep-sync
-- vacuum-tube
-- yandex-music
-- webtorrent_desktop
-- z-library-desktop
-- vesktop
-- ytmdesktop
-- ivpn-ui
-- wire-desktop
-- isabelle
-- isabelle-components.isabelle-linter
-- zulip
-- zepp-simulator
-- zap-chip-gui
-- tlaps
-- gdlauncher-carbon
-- repath-studio
-- signal-desktop
-- python313Packages.mkdocs-drawio-exporter
-- feishin
-- python314Packages.mkdocs-drawio-exporter
-- ivette
-- anytype
-- r2modman
-- bitwarden-desktop
-- vikunja-desktop
-- siyuan
-- voicevox
-- sharedown
-- ytdownloader
-- itch
-- heroic-unwrapped
-- heroic
-- bs-manager
+  :white_check_mark: 1 package built:
 
-  ✅ 20 packages built:
+- atuin
 
-- electron-chromedriver (electron-chromedriver_43)
-- electron-chromedriver_44
-- electron-chromedriver_42
-- electron_42-bin
-- electron_44-bin
-- electron-bin (electron_43-bin)
-- electron_42
-- freetube
-- penpot-desktop
-- lx-music-desktop
-- netron
-- httptoolkit
-- losslesscut
-- pocket-casts
-- shogihome
-- stoat-desktop
-- element-desktop
-- rocketchat-desktop
-- podman-desktop
-- vrcx
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- atuin
