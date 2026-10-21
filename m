@@ -1,50 +1,15 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] virtualbox: 7.2.20 -> 7.2.22
-Date: Wed, 21 Oct 2026 08:03:24 +0000
-Message-ID: <576700.c6311123855@nixpkgs.nixlore.dev>
-In-Reply-To: <576700@nixpkgs.nixlore.dev>
-References: <576700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] goupile: 3.12.8 -> 3.12.9
+Date: Wed, 21 Oct 2026 08:06:15 +0000
+Message-ID: <576644.merged.1792569975@nixpkgs.nixlore.dev>
+In-Reply-To: <576644@nixpkgs.nixlore.dev>
+References: <576644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576700#issuecomment-6311123855
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576644
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576700`
-Commit: `353497a79a1b50a6f88d77bc013647f73f09ec40`
-
----
-### `x86_64-linux`
-
-  ✅ 24 packages built:
-
-- linuxKernel.packages.linux_6_1.virtualboxGuestAdditions
-- linuxPackages.virtualboxGuestAdditions (linuxKernel.packages.linux_6_18.virtualboxGuestAdditions)
-- linuxKernel.packages.linux_6_6.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_12.virtualboxGuestAdditions
-- linuxKernel.packages.linux_7_2.virtualboxGuestAdditions
-- linuxPackages_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_7_3.virtualboxGuestAdditions)
-- linuxKernel.packages.linux_6_1.virtualbox
-- linuxKernel.packages.linux_6_12.virtualbox
-- linuxPackages_xanmod.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions)
-- linuxKernel.packages.linux_7_2.virtualbox
-- linuxPackages_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_latest.virtualbox, linuxPackages_xanmod_stable.virtualbox)
-- linuxPackages.virtualbox (linuxKernel.packages.linux_6_18.virtualbox)
-- linuxPackages_xanmod_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions, linuxPackages_xanmod_stable.virtualboxGuestAdditions)
-- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
-- linuxKernel.packages.linux_6_6.virtualbox
-- linuxPackages_zen.virtualboxGuestAdditions (linuxKernel.packages.linux_zen.virtualboxGuestAdditions)
-- linuxPackages_latest.virtualbox (linuxKernel.packages.linux_7_3.virtualbox)
-- virtualbox
-- virtualboxExtpack
-- virtualboxHardened
-- virtualboxHeadless
-- virtualboxKvm
-- virtualboxWithExtpack
-- linuxPackages_xanmod.virtualbox (linuxKernel.packages.linux_xanmod.virtualbox)
+Merged into release-26.05 as 9149046ee6ee11d8341faf29033c3ef017dcc1a1.
