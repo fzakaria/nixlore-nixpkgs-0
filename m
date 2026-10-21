@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jan: 0.8.6 -> 0.8.7
-Date: Wed, 21 Oct 2026 03:46:06 +0000
-Message-ID: <576665.patch.604e20113dc2@nixpkgs.nixlore.dev>
-In-Reply-To: <576665@nixpkgs.nixlore.dev>
-References: <576665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-next-26.05] libxtst: 1.2.5 -> 1.2.6
+Date: Wed, 21 Oct 2026 03:47:54 +0000
+Message-ID: <576666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576665/commits/604e20113dc2e5e2279c0d25ce1438a541eb1e56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576666
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jan/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-next-26.05`, triggered by a label in #574999.
 
-diff --git a/pkgs/by-name/ja/jan/package.nix b/pkgs/by-name/ja/jan/package.nix
-index 48a5bbc4cb4a..1f2d18f8be50 100644
---- a/pkgs/by-name/ja/jan/package.nix
-+++ b/pkgs/by-name/ja/jan/package.nix
-@@ -8,16 +8,16 @@
- }:
- 
- let
--  version = "0.8.6";
-+  version = "0.8.7";
- 
-   darwin-src = fetchzip {
-     url = "https://github.com/janhq/jan/releases/download/v${version}/jan-mac-universal-${version}.zip";
--    hash = "sha256-jQIY69PT+jMh3bUd2tgscKzvT/TBy8TqF6pFrsl7XAg=";
-+    hash = "sha256-PCUfCJ5f6xn8yAMff+8byuxmSsyk2EgjmpPbnFWWkrw=";
-   };
- 
-   linux-src = fetchurl {
-     url = "https://github.com/janhq/jan/releases/download/v${version}/Jan_${version}_amd64.AppImage";
--    hash = "sha256-L+cPsIhHOnvbSZ5c4HHVpXPFR1VpFIJduYnsHdEFIGY=";
-+    hash = "sha256-SzdQGgHNnS5K6qw7uWNS9vffKapWZqz8Mm478zZm9ho=";
-   };
- 
-   appimageContents = appimageTools.extract {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576666
+base-commit: b2148b2ea2197dbddb059270997ce0659e7855d2
