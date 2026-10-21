@@ -1,13 +1,13 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 158.0-1 -> 158.0.1-1
-Date: Wed, 21 Oct 2026 10:25:11 +0000
-Message-ID: <576713.c6313699812@nixpkgs.nixlore.dev>
-In-Reply-To: <576713@nixpkgs.nixlore.dev>
-References: <576713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfcpu: 0.16.1 -> 0.16.3
+Date: Wed, 21 Oct 2026 10:26:03 +0000
+Message-ID: <576767.c6313714238@nixpkgs.nixlore.dev>
+In-Reply-To: <576767@nixpkgs.nixlore.dev>
+References: <576767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576713#issuecomment-6313699812
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576767#issuecomment-6313714238
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 576713`
-Commit: `cb9804584705e1fa25cb22f6444c56f5390c2845`
+Command: `nixpkgs-review pr 576767 --package pdfcpu`
+Commit: `4196fffa719c67e9e22fcea34a9e2c2a8f641b54`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   ✅ 1 package built:
 
-- librewolf-unwrapped
+- pdfcpu
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- pdfcpu
