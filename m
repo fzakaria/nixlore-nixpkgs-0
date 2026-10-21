@@ -1,34 +1,65 @@
-From: "Felipe Duarte" <felipesdrs@hotmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] commit-mono: add maintainer MisterKartoffel
-Date: Wed, 21 Oct 2026 23:15:54 +0000
-Message-ID: <577102.patch.75bc3c3f07e8@nixpkgs.nixlore.dev>
-In-Reply-To: <577102@nixpkgs.nixlore.dev>
-References: <577102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop jeschli
+Date: Wed, 21 Oct 2026 23:16:31 +0000
+Message-ID: <577103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577102/commits/75bc3c3f07e87928728948a1b42f456a8bca5f42
-X-GitHub-Login: MisterKartoffel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577103
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/commit-mono/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Part of #576595.
 
-diff --git a/pkgs/by-name/co/commit-mono/package.nix b/pkgs/by-name/co/commit-mono/package.nix
-index c9855a095e4c..54c350336a73 100644
---- a/pkgs/by-name/co/commit-mono/package.nix
-+++ b/pkgs/by-name/co/commit-mono/package.nix
-@@ -26,7 +26,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Anonymous and neutral programming typeface focused on creating a better reading experience";
-     homepage = "https://commitmono.com/";
-     license = lib.licenses.ofl;
--    maintainers = with lib.maintainers; [ yoavlavi ];
-+    maintainers = with lib.maintainers; [
-+      MisterKartoffel
-+      yoavlavi
-+    ];
-     platforms = lib.platforms.all;
-   };
- })
+@0mbi was last active in nixpkgs in [May 2019](https://github.com/NixOS/nixpkgs/issues?q=commenter%3A0mbi). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
+
+@0mbi, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
+```
+rg "jeschli"
+maintainers/maintainer-list.nix
+13513:  jeschli = {
+13514:    email = "jeschli@gmail.com";
+
+pkgs/by-name/pe/pev/package.nix
+32:    maintainers = with lib.maintainers; [ jeschli ];
+```
+After this PR, `pev` has no maintainers. It is tracked in #576945.
+
+Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577103
+base-commit: ebea73f5de7dfe7f86eff96a44747476b5084a42
