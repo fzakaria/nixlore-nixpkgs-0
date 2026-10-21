@@ -1,8 +1,8 @@
 From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] waypaper-engine: 3.1.1 -> 3.3.0
-Date: Wed, 21 Oct 2026 00:04:24 +0000
-Message-ID: <575821.closed.1792541064@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 00:04:28 +0000
+Message-ID: <575821.reopened.1792541068@nixpkgs.nixlore.dev>
 In-Reply-To: <575821@nixpkgs.nixlore.dev>
 References: <575821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
