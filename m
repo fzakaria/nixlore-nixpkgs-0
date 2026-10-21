@@ -1,64 +1,51 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop evck
-Date: Wed, 21 Oct 2026 22:13:57 +0000
-Message-ID: <577061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop evck
+Date: Wed, 21 Oct 2026 22:13:58 +0000
+Message-ID: <577061.patch.d97e46fef560@nixpkgs.nixlore.dev>
+In-Reply-To: <577061@nixpkgs.nixlore.dev>
+References: <577061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577061/commits/d97e46fef560b690629a500631eeac6d842026cf
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576595.
+Inactive since 2018, see https://github.com/NixOS/nixpkgs/issues/576595
 
-@ericevenchick was last active in nixpkgs in [August 2018](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Aericevenchick). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
-
-@ericevenchick, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
-```
-rg -w "evck"
-maintainers/maintainer-list.nix
-9072:  evck = {
-
-pkgs/os-specific/linux/can-isotp/default.nix
-38:    maintainers = [ lib.maintainers.evck ];
-```
-After this PR, `linuxPackages.can-isotp` has no maintainers. It is tracked in #576945.
-
-Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577061
-base-commit: a25e9c4a89e945b656bf5b8853b6d1bf74ecfee4
+ maintainers/maintainer-list.nix              | 6 ------
+ pkgs/os-specific/linux/can-isotp/default.nix | 2 +-
+ 2 files changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b53c3f251ec..27961f84a814 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9069,12 +9069,6 @@
+     githubId = 599997;
+     name = "evax";
+   };
+-  evck = {
+-    email = "eric@evenchick.com";
+-    github = "ericevenchick";
+-    githubId = 195032;
+-    name = "Eric Evenchick";
+-  };
+   eveeifyeve = {
+     name = "Eveeifyeve";
+     github = "eveeifyeve";
+diff --git a/pkgs/os-specific/linux/can-isotp/default.nix b/pkgs/os-specific/linux/can-isotp/default.nix
+index d700de7a96d5..1fe1f66111c0 100644
+--- a/pkgs/os-specific/linux/can-isotp/default.nix
++++ b/pkgs/os-specific/linux/can-isotp/default.nix
+@@ -35,6 +35,6 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/hartkopp/can-isotp";
+     license = lib.licenses.gpl2Only;
+     platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.evck ];
++    maintainers = [ ];
+   };
+ }
