@@ -1,44 +1,79 @@
-From: "Salva HG" <salva.hg@proton.me>
+From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/31] cosmic-viewer: 1.10.0 -> 1.11.0
-Date: Wed, 21 Oct 2026 20:53:42 +0000
-Message-ID: <577012.patch.47f427edc2da@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/31] pop-launcher: 1.2.7 -> 1.11.0
+Date: Wed, 21 Oct 2026 20:53:43 +0000
+Message-ID: <577012.patch.5fc85c3268e1@nixpkgs.nixlore.dev>
 In-Reply-To: <577012@nixpkgs.nixlore.dev>
 References: <577012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577012/commits/47f427edc2dae6eae1c096a4e8a762f3e3598ff4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577012/commits/5fc85c3268e1d2b199ab9ca436d18db61ce5267c
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-viewer/compare/epoch-1.10.0...epoch-1.11.0
 ---
- pkgs/by-name/co/cosmic-viewer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/pop-launcher/package.nix | 28 ++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-viewer/package.nix b/pkgs/by-name/co/cosmic-viewer/package.nix
-index 556d31d8bee7..8916902ca368 100644
---- a/pkgs/by-name/co/cosmic-viewer/package.nix
-+++ b/pkgs/by-name/co/cosmic-viewer/package.nix
-@@ -10,17 +10,17 @@
+diff --git a/pkgs/by-name/po/pop-launcher/package.nix b/pkgs/by-name/po/pop-launcher/package.nix
+index 74d1c1d37501..e3e82e895538 100644
+--- a/pkgs/by-name/po/pop-launcher/package.nix
++++ b/pkgs/by-name/po/pop-launcher/package.nix
+@@ -8,17 +8,19 @@
+   fd,
+   libqalculate,
+   libxkbcommon,
++  nixosTests,
++  nix-update-script,
  }:
+ 
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-viewer";
--  version = "1.10.0";
+   pname = "pop-launcher";
+-  version = "1.2.7";
 +  version = "1.11.0";
  
-   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-viewer";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-k81AVE8KP6bRu4NBtFFmNELiM74bIAbOmAkAIHvfPyM=";
-+    hash = "sha256-HR/GQT8RbLBdT/jY1XgaUPaVeUJYx8SfhjuwLV+CSOo=";
+     repo = "launcher";
+-    tag = finalAttrs.version;
+-    hash = "sha256-Db3Lj1GuhoEP2iMwgEF8HnGAUkz0IIr3ZQWmNd1EaOY=";
++    tag = "epoch-${finalAttrs.version}";
++    hash = "sha256-K2g/aPkC3EK+ew33oqFdJm/pK7Wzzljrz78c5UC6+Qk=";
    };
  
--  cargoHash = "sha256-KQUfeVp8I20ie8Nl4izWlSLN26AJEbsgWSDITxAOxLg=";
-+  cargoHash = "sha256-fUtTCA5a3kn3O8O2aUoUA+23Yz3ynSIiDqxWPnDLi7o=";
- 
-   separateDebugInfo = true;
    __structuredAttrs = true;
+@@ -31,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     libxkbcommon
+   ];
+ 
+-  cargoHash = "sha256-9gYfQQQd/W3QQFavbLiJVFQDs0dkZtHDm3xNXZPzhLc=";
++  cargoHash = "sha256-k57ondlF1xu5/GU9QzKkT5F2caFNNPC6/Bj2HWwzzGI=";
+ 
+   cargoBuildFlags = [
+     "--package"
+@@ -68,6 +70,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         --replace-fail '/usr/bin/gnome-terminal' 'gnome-terminal'
+   '';
+ 
++  passthru = {
++    tests = {
++      inherit (nixosTests)
++        cosmic
++        cosmic-autologin
++        cosmic-noxwayland
++        cosmic-autologin-noxwayland
++        ;
++    };
++
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "epoch-(.*)"
++      ];
++    };
++  };
++
+   meta = {
+     description = "Modular IPC-based desktop launcher service";
+     homepage = "https://github.com/pop-os/launcher";
