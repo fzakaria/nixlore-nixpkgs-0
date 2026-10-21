@@ -1,15 +1,50 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 158.0-1 -> 158.0.1-1
-Date: Wed, 21 Oct 2026 07:11:44 +0000
-Message-ID: <576713.c6310269883@nixpkgs.nixlore.dev>
-In-Reply-To: <576713@nixpkgs.nixlore.dev>
-References: <576713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdxgen: Prune deps before installation
+Date: Wed, 21 Oct 2026 07:12:07 +0000
+Message-ID: <576671.c6310275950@nixpkgs.nixlore.dev>
+In-Reply-To: <576671@nixpkgs.nixlore.dev>
+References: <576671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576713#issuecomment-6310269883
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576671#issuecomment-6310275950
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-note: this does not fix #576544, it only uses the upstream fix through the update.
+## `nixpkgs-review` result for [#576671](https://github.com/NixOS/nixpkgs/pull/576671)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 576671`
+Commit: [`0bc2d35ee64984adc2510d8e7be257fa8d380d82`](https://github.com/NixOS/nixpkgs/commit/0bc2d35ee64984adc2510d8e7be257fa8d380d82) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0bc2d35ee64984adc2510d8e7be257fa8d380d82..pull/576671/head))
+Merge: [`4fcce77f1b8fb7786e0be02b970a2c38a346b68e`](https://github.com/NixOS/nixpkgs/commit/4fcce77f1b8fb7786e0be02b970a2c38a346b68e)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/39558871991
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cdxgen
+- dep-scan
+- dep-scan.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cdxgen
+- dep-scan
+- dep-scan.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- cdxgen
+- dep-scan
+- dep-scan.dist
