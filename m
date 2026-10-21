@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mendingwall: 0.3.9 -> 0.3.10
-Date: Wed, 21 Oct 2026 20:32:16 +0000
-Message-ID: <576990.patch.bf14981c4d8e@nixpkgs.nixlore.dev>
-In-Reply-To: <576990@nixpkgs.nixlore.dev>
-References: <576990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jaq: 3.1.1 -> 3.1.2
+Date: Wed, 21 Oct 2026 20:32:41 +0000
+Message-ID: <576982.c6325913152@nixpkgs.nixlore.dev>
+In-Reply-To: <576982@nixpkgs.nixlore.dev>
+References: <576982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576990/commits/bf14981c4d8ed2326f7861a50ab5b9d188d0aefc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576982#issuecomment-6325913152
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mendingwall/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/mendingwall/package.nix b/pkgs/by-name/me/mendingwall/package.nix
-index 58e634c0a50b..404c7d041786 100644
---- a/pkgs/by-name/me/mendingwall/package.nix
-+++ b/pkgs/by-name/me/mendingwall/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mendingwall";
--  version = "0.3.9";
-+  version = "0.3.10";
- 
-   src = fetchFromGitHub {
-     owner = "lawmurray";
-     repo = "mendingwall";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+p5fpop22zHmKZxoZBjTET2p+X/ulQyMMnZxiPLkZC0=";
-+    hash = "sha256-rf9JNtUBR3LZPzaZ52UegymOCCXDDlBrKnb2xOHNdC4=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 576982`
+Commit: [`2d1eebae1c2b09d12c52ceb07a3f4df579f12f00`](https://github.com/NixOS/nixpkgs/commit/2d1eebae1c2b09d12c52ceb07a3f4df579f12f00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d1eebae1c2b09d12c52ceb07a3f4df579f12f00..pull/576982/head))
+Merge: [`35c5f9caa1b6836d1e97d64a660a7a432f6e6430`](https://github.com/NixOS/nixpkgs/commit/35c5f9caa1b6836d1e97d64a660a7a432f6e6430)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/39670204560/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- jaq
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- jaq
+- vscode-extensions.oxc.oxc-vscode
