@@ -1,48 +1,21 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "EnovaMaker" <EnovaMaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solidcraft: init at 0.51.2
-Date: Wed, 21 Oct 2026 11:40:48 +0000
-Message-ID: <573809.c6315019710@nixpkgs.nixlore.dev>
-In-Reply-To: <573809@nixpkgs.nixlore.dev>
-References: <573809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxhash: 0.8.3 -> 0.8.4
+Date: Wed, 21 Oct 2026 12:22:36 +0000
+Message-ID: <573820.c6315791677@nixpkgs.nixlore.dev>
+In-Reply-To: <573820@nixpkgs.nixlore.dev>
+References: <573820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809#issuecomment-6315019710
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573820#issuecomment-6315791677
+X-GitHub-Login: EnovaMaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+I built this on x86_64-linux (Nix on Ubuntu/WSL) from the PR head `ad4ffcb8b`, on the PR's own base (staging). `nix-build -A xxhash` succeeds with the new hash and `xxhsum --version` prints `0.8.4`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfc8b68`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfc8b68b8d5385e0d2a5c41c2cb91a9a6cb08a5a))
+The list of installed files is the same as 0.8.3's (built from a separate nixpkgs checkout) except for the library file name (`libxxhash.so.0.8.3` -> `libxxhash.so.0.8.4`); the SONAME stays `libxxhash.so.0` in both. With `cmakeDir = "../build/cmake"` the CMake files (`xxHashConfig.cmake`, `xxHashConfigVersion.cmake`, `xxHashTargets.cmake`, `xxHashTargets-release.cmake`) and `libxxhash.pc` are still installed.
 
-Command: `nixpkgs-review pr 573809`
-Commit: [`365c73f720f31285bd37ddd8c437b45325dbc269`](https://github.com/NixOS/nixpkgs/commit/365c73f720f31285bd37ddd8c437b45325dbc269) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/365c73f720f31285bd37ddd8c437b45325dbc269..pull/573809/head))
-Merge: [`29bf823f9741bebb034abbc1d1adee5ed0e350c5`](https://github.com/NixOS/nixpkgs/commit/29bf823f9741bebb034abbc1d1adee5ed0e350c5)
+I also built seven packages that I picked as likely xxhash users, against the PR head, all exit 0: `rsync`, `ccache`, `erofs-utils` and `partclone` (their binaries link `libxxhash`, and their closure contains the new `xxhash-0.8.4`), plus `dwz`, `debugedit` and `duperemove` (their binaries do not link `libxxhash`, and `xxhash-0.8.4` is not in their runtime closure). I only built them; I did not run their test suites or run nixpkgs-review, and I tested only x86_64-linux.
 
-Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/39590078161/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- solidcraft
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- solidcraft
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- solidcraft
+Disclosure: this comment was drafted with LLM assistance (Claude, via Claude Code). The builds and the file comparison above were run locally by me and I'm accountable for the claims in it.
