@@ -1,15 +1,15 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron 42 EOL
-Date: Wed, 21 Oct 2026 21:50:23 +0000
-Message-ID: <576496.c6327330238@nixpkgs.nixlore.dev>
-In-Reply-To: <576496@nixpkgs.nixlore.dev>
-References: <576496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libressl: use the host CA bundle like openssl
+Date: Wed, 21 Oct 2026 21:51:42 +0000
+Message-ID: <576513.r5606679891@nixpkgs.nixlore.dev>
+In-Reply-To: <576513@nixpkgs.nixlore.dev>
+References: <576513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576496#issuecomment-6327330238
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576513#pullrequestreview-5606679891
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-element-desktop and element-web-unwrapped: #576521
+Changes requested.
