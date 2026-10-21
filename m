@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "inomish" <inomish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.acpi_call: install module through modules_install
-Date: Wed, 21 Oct 2026 17:27:32 +0000
-Message-ID: <575394.c6322268984@nixpkgs.nixlore.dev>
-In-Reply-To: <575394@nixpkgs.nixlore.dev>
-References: <575394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macfanctld: init at f958bb1860f598ba92f9dc2880cad8892124099e
+Date: Wed, 21 Oct 2026 18:31:01 +0000
+Message-ID: <575329.closed.1792607461@nixpkgs.nixlore.dev>
+In-Reply-To: <575329@nixpkgs.nixlore.dev>
+References: <575329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575394#issuecomment-6322268984
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575329
+X-GitHub-Login: inomish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, so after a reboot tpacpi-bat works fine with this.
+Closed without merging.
