@@ -1,39 +1,56 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] openbsd.getcap: add package
-Date: Wed, 21 Oct 2026 21:27:46 +0000
-Message-ID: <577026.patch.7f1eaeb4c720@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] openbsd.passwd: add package
+Date: Wed, 21 Oct 2026 21:27:47 +0000
+Message-ID: <577026.patch.3a09861dcd87@nixpkgs.nixlore.dev>
 In-Reply-To: <577026@nixpkgs.nixlore.dev>
 References: <577026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577026/commits/7f1eaeb4c720c565c19702f35f594b37b24d411c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577026/commits/3a09861dcd8785f8f0e2993242fc37f09fee6698
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package the capability database lookup utility used by rc.subr.
+Package OpenBSD passwd with its RPC and libutil dependencies.
+Leave setuid permissions to system wrappers and package pwd_mkdb separately.
 
 Assisted-by: Codex (gpt-6.1-sol)
 ---
- pkgs/os-specific/bsd/openbsd/pkgs/getcap/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/getcap/package.nix
+ .../bsd/openbsd/pkgs/passwd/package.nix       | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/passwd/package.nix
 
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/getcap/package.nix b/pkgs/os-specific/bsd/openbsd/pkgs/getcap/package.nix
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/passwd/package.nix b/pkgs/os-specific/bsd/openbsd/pkgs/passwd/package.nix
 new file mode 100644
-index 000000000000..6670d10262d8
+index 000000000000..2443cf65c75f
 --- /dev/null
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/getcap/package.nix
-@@ -0,0 +1,11 @@
-+{ lib, mkDerivation }:
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/passwd/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  mkDerivation,
++  librpcsvc,
++  libutil,
++}:
 +mkDerivation {
-+  path = "usr.bin/getcap";
++  path = "usr.bin/passwd";
++  extraPaths = [ "usr.bin/chpass" ];
++  buildInputs = [
++    librpcsvc
++    libutil
++  ];
++
++  # The system supplies setuid wrappers and pwd_mkdb is packaged separately.
++  postPatch = ''
++    sed -i -e '/^BINMODE=/d' -e '/^DPADD/d' $BSDSRCDIR/usr.bin/passwd/Makefile
++  '';
++
 +  meta = {
-+    description = "OpenBSD capability database lookup utility";
-+    license = lib.licenses.isc;
++    description = "OpenBSD password-changing utility";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ iamanaws ];
-+    mainProgram = "getcap";
++    mainProgram = "passwd";
 +    platforms = lib.platforms.openbsd;
 +  };
 +}
