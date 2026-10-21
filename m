@@ -1,15 +1,15 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "mbe" <mbe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitritter: 2026-10 -> 2026-10-pre
-Date: Wed, 21 Oct 2026 20:20:49 +0000
-Message-ID: <576616.closed.1792614049@nixpkgs.nixlore.dev>
-In-Reply-To: <576616@nixpkgs.nixlore.dev>
-References: <576616@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Maintainers inactive for over a year
+Date: Wed, 21 Oct 2026 20:24:15 +0000
+Message-ID: <576595.c6325750934@nixpkgs.nixlore.dev>
+In-Reply-To: <576595@nixpkgs.nixlore.dev>
+References: <576595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576616
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576595#issuecomment-6325750934
+X-GitHub-Login: mbe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+May I note you are at'ing a lot of people, and I at least have never been a maintainer of a nix package.
