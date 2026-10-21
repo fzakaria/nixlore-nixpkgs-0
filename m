@@ -1,41 +1,30 @@
-From: "Kazuhiko Sakaguchi" <pi8027@gmail.com>
+From: "tincotema" <tincotema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocqPackages.mathcomp-zify: fix dependencies
-Date: Wed, 21 Oct 2026 14:22:53 +0000
-Message-ID: <576863.patch.66a02051c914@nixpkgs.nixlore.dev>
-In-Reply-To: <576863@nixpkgs.nixlore.dev>
-References: <576863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{quango,pluto}: update, install desktop files and icons
+Date: Wed, 21 Oct 2026 14:23:01 +0000
+Message-ID: <576862.c6318450646@nixpkgs.nixlore.dev>
+In-Reply-To: <576862@nixpkgs.nixlore.dev>
+References: <576862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576863/commits/66a02051c91405ccf6861f04aff41b9b68c4a1bc
-X-GitHub-Login: pi8027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576862#issuecomment-6318450646
+X-GitHub-Login: tincotema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/mathcomp-zify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/rocq-modules/mathcomp-zify/default.nix b/pkgs/development/rocq-modules/mathcomp-zify/default.nix
-index 21789eefc971..6603b0f206f2 100644
---- a/pkgs/development/rocq-modules/mathcomp-zify/default.nix
-+++ b/pkgs/development/rocq-modules/mathcomp-zify/default.nix
-@@ -3,7 +3,7 @@
-   mkRocqDerivation,
-   rocq-core,
-   mathcomp-boot,
--  mathcomp-fingroup,
-+  mathcomp-order,
-   mathcomp-algebra,
-   stdlib,
-   version ? null,
-@@ -50,8 +50,8 @@ mkRocqDerivation {
- 
-   propagatedBuildInputs = [
-     mathcomp-boot
-+    mathcomp-order
-     mathcomp-algebra
--    mathcomp-fingroup
-     stdlib
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `3d14e2cb558ef1b92e2ed614805d27ba3594e2c3`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.quango
+- python314Packages.pluto
+- python313Packages.quango
+- python313Packages.pluto
