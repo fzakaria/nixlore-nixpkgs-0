@@ -1,19 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrogen: 1.2.6 -> 1.2.7
-Date: Wed, 21 Oct 2026 11:52:41 +0000
-Message-ID: <569571.r5599221115@nixpkgs.nixlore.dev>
-In-Reply-To: <569571@nixpkgs.nixlore.dev>
-References: <569571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akkoma-admin-fe: fix node-sass related build failure
+Date: Wed, 21 Oct 2026 13:15:59 +0000
+Message-ID: <569953.c6317010679@nixpkgs.nixlore.dev>
+In-Reply-To: <569953@nixpkgs.nixlore.dev>
+References: <569953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569571#pullrequestreview-5599221115
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569953#issuecomment-6317010679
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Command: `nixpkgs-review pr 569953`
+Commit: `7632faaa78602bc842ed702d0787f089a1733124`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- akkoma-admin-fe
