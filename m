@@ -1,64 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop ellis
-Date: Wed, 21 Oct 2026 19:48:56 +0000
-Message-ID: <576975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop ellis
+Date: Wed, 21 Oct 2026 19:48:57 +0000
+Message-ID: <576975.patch.bd48e7def222@nixpkgs.nixlore.dev>
+In-Reply-To: <576975@nixpkgs.nixlore.dev>
+References: <576975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576975/commits/bd48e7def222c8adc2ec52961cdb599167455f3b
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576595.
+Inactive since 2016, see https://github.com/NixOS/nixpkgs/issues/576595
 
-@ellis was last active in nixpkgs in [May 2015](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Aellis). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
-
-@ellis, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
-```
-rg "maintainers[^;]*\bellis\b|^\s+ellis\s*$"
-maintainers/maintainer-list.nix
-8507:  ellis = {
-
-pkgs/by-name/gi/git-remote-gcrypt/package.nix
-59:      ellis
-```
-`git-remote-gcrypt` keeps @montag451 as a maintainer, so nothing is orphaned.
-
-Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576975
-base-commit: d0ddb216ef2798ff260f8207d6cf769cc630b11a
+ maintainers/maintainer-list.nix               | 6 ------
+ pkgs/by-name/gi/git-remote-gcrypt/package.nix | 5 +----
+ 2 files changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b53c3f251ec..aede14e7c43e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8504,12 +8504,6 @@
+     githubId = 48104179;
+     name = "Elliott Villars";
+   };
+-  ellis = {
+-    email = "nixos@ellisw.net";
+-    github = "ellis";
+-    githubId = 97852;
+-    name = "Ellis Whitehead";
+-  };
+   elnudev = {
+     email = "elnu@elnu.com";
+     github = "ElnuDev";
+diff --git a/pkgs/by-name/gi/git-remote-gcrypt/package.nix b/pkgs/by-name/gi/git-remote-gcrypt/package.nix
+index c7401bf7c92e..36b51b705101 100644
+--- a/pkgs/by-name/gi/git-remote-gcrypt/package.nix
++++ b/pkgs/by-name/gi/git-remote-gcrypt/package.nix
+@@ -55,10 +55,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://spwhitton.name/tech/code/git-remote-gcrypt";
+     description = "Git remote helper for GPG-encrypted remotes";
+     license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [
+-      ellis
+-      montag451
+-    ];
++    maintainers = with lib.maintainers; [ montag451 ];
+     platforms = lib.platforms.unix;
+     mainProgram = "git-remote-gcrypt";
+   };
