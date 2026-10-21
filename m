@@ -1,15 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slskd: Debloat
-Date: Wed, 21 Oct 2026 18:24:48 +0000
-Message-ID: <575701.merged.1792607088@nixpkgs.nixlore.dev>
-In-Reply-To: <575701@nixpkgs.nixlore.dev>
-References: <575701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use writableTmpDirAsHomeHook
+Date: Wed, 21 Oct 2026 18:52:46 +0000
+Message-ID: <575735.r5604658887@nixpkgs.nixlore.dev>
+In-Reply-To: <575735@nixpkgs.nixlore.dev>
+References: <575735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575701
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575735#pullrequestreview-5604658887
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38cb528a0eddf71ca05ada1f64c7ef4cabb8decd.
+Approved.
+
+LGTM and like a mostly mechanical and, hopefully, boring cleanup. Thank you very much for caring about and doing this!
+
+Reviewed-by: phaer <phaer@users.noreply.github.com>
