@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [release-26.05] headscale: 0.28.0 -> 0.29.3, headplane: 0.6.2 -> 0.7.0
-Date: Wed, 21 Oct 2026 03:50:35 +0000
-Message-ID: <562569.merged.1792554635@nixpkgs.nixlore.dev>
-In-Reply-To: <562569@nixpkgs.nixlore.dev>
-References: <562569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot-mono: allow using dotnet from environment
+Date: Wed, 21 Oct 2026 07:46:51 +0000
+Message-ID: <563053.c6310842563@nixpkgs.nixlore.dev>
+In-Reply-To: <563053@nixpkgs.nixlore.dev>
+References: <563053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562569
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563053#issuecomment-6310842563
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 256d0aa660ceed22a4efe27fba7eab2951912991.
+repushed to add some info about this change to the release notes
