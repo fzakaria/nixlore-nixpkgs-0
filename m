@@ -1,49 +1,57 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "sinavir" <sinavir@sinavir.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grist-core: 1.7.20 -> 1.7.21
-Date: Wed, 21 Oct 2026 07:50:01 +0000
-Message-ID: <576730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grist-core: 1.7.20 -> 1.7.21
+Date: Wed, 21 Oct 2026 07:50:02 +0000
+Message-ID: <576730.patch.fe1eb06e26bc@nixpkgs.nixlore.dev>
+In-Reply-To: <576730@nixpkgs.nixlore.dev>
+References: <576730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576730/commits/fe1eb06e26bc9e10dff65b86d5bfdedf84a414c5
 X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseeds #575140
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576730
-base-commit: b86926a566e00e76cad1b4a0bb8417bfba11a1f4
+ pkgs/by-name/gr/grist-core/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
+index 5fb8c4553100..b24574d66380 100644
+--- a/pkgs/by-name/gr/grist-core/package.nix
++++ b/pkgs/by-name/gr/grist-core/package.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (
+     enterprise = fetchGristEnterprise {
+       gristSrc = finalAttrs.src;
+       inherit (finalAttrs) version;
+-      hash = "sha256-fAi0qCfNPH+w51EmsaecS1y0aP4vx2kYK9hS5UQHIA8=";
++      hash = "sha256-m/kYML0Mk8AmoLQeKQ0TA1vcYZ7lukjyf/yQ8toy2ng=";
+       offlineCacheHash = "sha256-oMLNZZolY9Wg4DwJyYPDL6K28aEyWcXS9ivnzCuYcS0=";
+     };
+ 
+@@ -66,14 +66,14 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "grist-core";
+-    version = "1.7.20";
++    version = "1.7.21";
+     __structuredAttrs = true;
+ 
+     src = fetchFromGitHub {
+       owner = "gristlabs";
+       repo = "grist-core";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-umLdlxC0YBhhb17XMDVOeSNVJqkO9+DFwaHP3Sq3rWw=";
++      hash = "sha256-Hj96QRJx1O98UowuDw/iwViPnToUisWjx/m0ujIryAE=";
+     };
+ 
+     offlineCache = fetchYarnDeps {
+@@ -189,7 +189,7 @@ stdenv.mkDerivation (
+ 
+       mkdir -p "$out/grist-core"
+ 
+-      cp -r {_build,node_modules,plugins,sandbox,static,bower_components} "$out/grist-core"
++      cp -r {_build,assets,node_modules,plugins,sandbox,static,bower_components} "$out/grist-core"
+       ${lib.optionalString enterpriseEdition ''
+         mkdir -p "$out/grist-core/ext"
+         cp -r ext/assets "$out/grist-core/ext/"
