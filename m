@@ -1,52 +1,53 @@
 From: "tincotema" <tincotema@tincotema.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.quango: 3.3.8 -> 3.4.2
-Date: Wed, 21 Oct 2026 14:22:01 +0000
-Message-ID: <576862.patch.9d4e3741d8d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pluto: 3.4.5 -> 3.4.6
+Date: Wed, 21 Oct 2026 14:22:02 +0000
+Message-ID: <576862.patch.60e7d7d22bdf@nixpkgs.nixlore.dev>
 In-Reply-To: <576862@nixpkgs.nixlore.dev>
 References: <576862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576862/commits/9d4e3741d8d3d81f0ac6e33ba70d024c3911fb85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576862/commits/60e7d7d22bdfa972928e0e102159a3aec7b91f47
 X-GitHub-Login: tincotema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Install the upstream desktop file and icon. 3.4.2 fixes the Icon= entry
-and sets the Qt desktop file name, so the Wayland app_id is "quango".
+Install the upstream desktop file and icons. 3.4.6 fixes the Icon= entry
+and sets the Qt desktop file name, so the Wayland app_id is "pluto".
 
 Assisted-by: Claude Code:claude-opus-5-5
 ---
- pkgs/development/python-modules/quango/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pluto/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/quango/default.nix b/pkgs/development/python-modules/quango/default.nix
-index eb64439d8821..6da560f893d7 100644
---- a/pkgs/development/python-modules/quango/default.nix
-+++ b/pkgs/development/python-modules/quango/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/development/python-modules/pluto/default.nix b/pkgs/development/python-modules/pluto/default.nix
+index f65d645017c6..ff16a910cf39 100644
+--- a/pkgs/development/python-modules/pluto/default.nix
++++ b/pkgs/development/python-modules/pluto/default.nix
+@@ -12,13 +12,13 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "quango";
--  version = "3.3.8";
-+  version = "3.4.2";
+   pname = "pluto";
+-  version = "3.4.5";
++  version = "3.4.6";
    pyproject = true;
  
    src = fetchgit {
-     url = "https://forge.frm2.tum.de/review/frm2/tango/apps/quango";
+     url = "https://forge.frm2.tum.de/review/mlz/pils/pluto";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-0txeDVX8ohtZFoIm/5rAmdCz3JyNFIXr0X3E/1GN0G4=";
-+    hash = "sha256-eMOc6fdWkAmGGpxq7mk8KmpcXOXXQ6H2nS8ldKkT2Uo=";
+-    hash = "sha256-+H9ubjLpepCVF/rgSTuZfm1pjWjHUvYBc9mKHgL3I1Y=";
++    hash = "sha256-wZDrgTp3PFbXTbbLMjZeaZeloF3Cni1kcufLiD+VzVk=";
    };
  
    build-system = [
-@@ -41,6 +41,11 @@ buildPythonPackage (finalAttrs: {
+@@ -42,6 +42,12 @@ buildPythonPackage (finalAttrs: {
      qt5.wrapQtAppsHook
    ];
  
 +  postInstall = ''
-+    install -Dm644 etc/quango.desktop -t $out/share/applications
-+    install -Dm644 res/appicon.svg $out/share/icons/hicolor/scalable/apps/quango.svg
++    install -Dm644 resources/pluto.desktop -t $out/share/applications
++    install -Dm644 resources/logo.png $out/share/icons/hicolor/128x128/apps/pluto.png
++    install -Dm644 resources/logo-small.png $out/share/icons/hicolor/48x48/apps/pluto.png
 +  '';
 +
    # wrapQTAppsHook seems to not find the python script.
