@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basicswap: 0.17.9 -> 0.19.0
-Date: Sun, 18 Oct 2026 12:13:28 +0000
-Message-ID: <557713.closed.1792325608@nixpkgs.nixlore.dev>
-In-Reply-To: <557713@nixpkgs.nixlore.dev>
-References: <557713@nixpkgs.nixlore.dev>
+Subject: Re: nixos/cosmic-greeterr: `XDG_SESSION_TYPE` set to `tty` if using autologin
+Date: Wed, 21 Oct 2026 14:20:47 +0000
+Message-ID: <557915.closed.1792592447@nixpkgs.nixlore.dev>
+In-Reply-To: <557915@nixpkgs.nixlore.dev>
+References: <557915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557713
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557915
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
