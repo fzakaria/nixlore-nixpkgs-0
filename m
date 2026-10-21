@@ -1,51 +1,30 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dprint: use system CA by default
-Date: Wed, 21 Oct 2026 17:45:08 +0000
-Message-ID: <576933.patch.3d587ef620d3@nixpkgs.nixlore.dev>
-In-Reply-To: <576933@nixpkgs.nixlore.dev>
-References: <576933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markuplinkchecker: 1.2.2 -> 1.3.0
+Date: Wed, 21 Oct 2026 17:46:33 +0000
+Message-ID: <576610.c6322650358@nixpkgs.nixlore.dev>
+In-Reply-To: <576610@nixpkgs.nixlore.dev>
+References: <576610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576933/commits/3d587ef620d38732dd16715e539dea903b0bed16
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576610#issuecomment-6322650358
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dprint/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+@0x61nas wants to merge this PR.
 
-diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index 6f0c0e5ecd2d..ae1dcdda3a4b 100644
---- a/pkgs/by-name/dp/dprint/package.nix
-+++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   rustPlatform,
-   buildPackages,
-+  makeBinaryWrapper,
-   installShellFiles,
-   pkg-config,
-   zstd,
-@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-Dha+M4WbGPx3WXSD9LLIjgL6HAxRFklafSgb9m7Fbow=";
- 
-   nativeBuildInputs = [
-+    makeBinaryWrapper
-     installShellFiles
-     pkg-config
-   ];
-@@ -71,8 +73,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         else
-           lib.getExe buildPackages.dprint;
-     in
-+    # dprint only supports a runtime switch (DPRINT_TLS_CA_STORE) to prefer system certs.
-+    # Avoid the upstream default `mozilla,system` to reduce risks like https://github.com/NixOS/nixpkgs/issues/576485
-     ''
-       rm "$out/bin/test-process-plugin"
-+      wrapProgram "$out/bin/dprint" \
-+        --set-default DPRINT_TLS_CA_STORE system
-       export DPRINT_CACHE_DIR="$(mktemp -d)"
-       installShellCompletion --cmd dprint \
-         --bash <(${dprint} completions bash) \
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: 0x61nas is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: 0x61nas is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
