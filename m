@@ -1,17 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chipass: Fix Qt 6.12 build failure
-Date: Wed, 21 Oct 2026 11:39:21 +0000
-Message-ID: <576531.r5599074085@nixpkgs.nixlore.dev>
-In-Reply-To: <576531@nixpkgs.nixlore.dev>
-References: <576531@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: vendored CA PEM bundles
+Date: Wed, 21 Oct 2026 11:39:54 +0000
+Message-ID: <576541.c6315000879@nixpkgs.nixlore.dev>
+In-Reply-To: <576541@nixpkgs.nixlore.dev>
+References: <576541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576531#pullrequestreview-5599074085
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576541#issuecomment-6315000879
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I wonder if we'd want to run this in CI once we're done to prohibit further occurrences when people add more packages.
 
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+I think so. Either by adding the scanner as a postInstall hook. Or by making the scan a regular campaign.
