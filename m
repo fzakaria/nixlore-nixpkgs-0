@@ -1,23 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "kawayww" <kawayww@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minia: add riscv64-linux support
-Date: Wed, 21 Oct 2026 15:56:25 +0000
-Message-ID: <576898.c6320339767@nixpkgs.nixlore.dev>
-In-Reply-To: <576898@nixpkgs.nixlore.dev>
-References: <576898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tola: 0.8.0 -> 0.8.1
+Date: Wed, 21 Oct 2026 15:58:25 +0000
+Message-ID: <576712.c6320383480@nixpkgs.nixlore.dev>
+In-Reply-To: <576712@nixpkgs.nixlore.dev>
+References: <576712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576898#issuecomment-6320339767
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576712#issuecomment-6320383480
+X-GitHub-Login: kawayww
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version : 
+## `nixpkgs-review` result
 
-```
-minia --version
-Minia version 3.2.0
-Using gatb-core version 1.4.1
-OS: Linux-7.3.0-rc7
-compiler: /nix/store/czwx92j88z8rffj7pn52923pzhn1172i-gcc-wrapper-16.2.0/bin/gcc  (16.2.0)
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576712`
+Commit: `23100bc7b7b860b7392e8b3eac582b3ddf3b1fa3`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- tola
