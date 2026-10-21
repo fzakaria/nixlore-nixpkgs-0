@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinysparql: 3.11.1 -> 3.12.0
-Date: Wed, 21 Oct 2026 20:16:57 +0000
-Message-ID: <576547.c6325609720@nixpkgs.nixlore.dev>
-In-Reply-To: <576547@nixpkgs.nixlore.dev>
-References: <576547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbfile: enable structuredAttrs
+Date: Wed, 21 Oct 2026 20:20:35 +0000
+Message-ID: <576353.r5605712560@nixpkgs.nixlore.dev>
+In-Reply-To: <576353@nixpkgs.nixlore.dev>
+References: <576353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576547#issuecomment-6325609720
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576353#pullrequestreview-5605712560
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(on `staging` now with #559510 merged)
+Approved.
+
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
