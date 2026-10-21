@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftPackages.swift-cmark: 0.8.0 -> 0.9.0
-Date: Wed, 21 Oct 2026 21:54:26 +0000
-Message-ID: <568157.r5606718022@nixpkgs.nixlore.dev>
-In-Reply-To: <568157@nixpkgs.nixlore.dev>
-References: <568157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftPackages.swift-certificates: 1.19.4 -> 1.21.0
+Date: Wed, 21 Oct 2026 21:54:42 +0000
+Message-ID: <568115.r5606720359@nixpkgs.nixlore.dev>
+In-Reply-To: <568115@nixpkgs.nixlore.dev>
+References: <568115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568157#pullrequestreview-5606718022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568115#pullrequestreview-5606720359
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
