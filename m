@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.auto-entities: 2.8.2 -> 2.8.3
-Date: Wed, 21 Oct 2026 01:10:15 +0000
-Message-ID: <576622.patch.6274e0b7e442@nixpkgs.nixlore.dev>
-In-Reply-To: <576622@nixpkgs.nixlore.dev>
-References: <576622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minimal-bootstrap.gcc: fix `fetchurl` hash
+Date: Wed, 21 Oct 2026 01:10:46 +0000
+Message-ID: <576623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576622/commits/6274e0b7e4425d2f36ef5f00fd5b7d3e9a6eacb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576623
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/auto-entities/package.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+the expression for this patch was originally borrowed from pkgs/development/compilers/gcc/ng/common/libgcc/default.nix which uses the same name/url/hash, but `fetchpatch` instead of `fetchurl`.
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-index 4bb1f3d8f2c9..9fd3d5684e4b 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "auto-entities";
--  version = "2.8.2";
-+  version = "2.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "Lint-Free-Technology";
-     repo = "lovelace-auto-entities";
-     tag = "v${version}";
--    hash = "sha256-uonykttWzmqV6TV5tyPvfICRjeEA5rqREhWbptR0WCU=";
-+    hash = "sha256-I6OzeV36TgpRWVBHfB4VIoPaUT4iI0vD+7CrDKVWs3k=";
-   };
- 
--  npmDepsHash = "sha256-i3rr4Ep2UiYWBZmXG+kNmlljZ+bup6QU2zYEPeQvO4A=";
-+  npmDepsHash = "sha256-Or9iohcOeAGQzwk8+qVxZOMQ1sLsptSRtlFqNn4u8NQ=";
- 
-   installPhase = ''
-     runHook preInstall
+unfortunately, while `fetchurl` does operate reasonably on this URL, it does not generate an identical output. this expression only ever worked because the machine(s) building this had already realized the `fetchpatch`-based FOD, and so never actually built the expression listed here.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576623
+base-commit: 9a1a2e818543f54eb33ffedad275a61d06247c6e
