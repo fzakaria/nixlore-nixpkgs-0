@@ -1,21 +1,55 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.uv-build: 0.12.5 -> 0.13.4
-Date: Wed, 21 Oct 2026 21:47:46 +0000
-Message-ID: <576993.c6327286349@nixpkgs.nixlore.dev>
-In-Reply-To: <576993@nixpkgs.nixlore.dev>
-References: <576993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] openbsd: add boot and login utilities
+Date: Wed, 21 Oct 2026 21:48:05 +0000
+Message-ID: <577039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576993#issuecomment-6327286349
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577039
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We might still want to go ahead with the change and deal with the fallout because of [astral-sh/uv#22760](https://github.com/astral-sh/uv/pull/22760).
+Add OpenBSD’s `init`, `stat`, `getcap` and `passwd` for system startup, file metadata, capability queries and password management.
 
-Thanks, I hate it.
+Include `netstart`, `protocols` and `services` in `openbsd.rc` to support network startup and protocol/service lookups.
 
-> Do you think upstream would be receptive to have a feature that doesn't vendor certs? Not a blocker or anything, just an observation.
+Cross-built all five packages on `x86_64-linux` for `x86_64-openbsd`
 
-Honestly, a good week to pose that question. Ideally we could make whoever validates the certificates in this case honor our system ca bundle. Is that rustls or does webpki have validation logic?
+_Assisted by Codex (gpt-6.1-sol)._
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577039
+base-commit: f08165cc7ec25ad452e67b109de747a606e9bfca
