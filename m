@@ -1,39 +1,46 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cronet-go: remove distrust certs
-Date: Wed, 21 Oct 2026 20:05:41 +0000
-Message-ID: <576980.patch.6304463cb0fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sing-box: remove distrust certs
+Date: Wed, 21 Oct 2026 20:05:42 +0000
+Message-ID: <576980.patch.f14e20d30b97@nixpkgs.nixlore.dev>
 In-Reply-To: <576980@nixpkgs.nixlore.dev>
 References: <576980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576980/commits/6304463cb0fc7fa1cd0bb95ea6e1210dded072f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576980/commits/f14e20d30b97916fb6bfb867778a3fad764776e4
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/cronet-go/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/si/sing-box/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/by-name/cr/cronet-go/package.nix b/pkgs/by-name/cr/cronet-go/package.nix
-index 7563a7bb2435..17478694f4d3 100644
---- a/pkgs/by-name/cr/cronet-go/package.nix
-+++ b/pkgs/by-name/cr/cronet-go/package.nix
-@@ -52,6 +52,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+index ac99fe8c9c3d..bd6de7c373b8 100644
+--- a/pkgs/by-name/si/sing-box/package.nix
++++ b/pkgs/by-name/si/sing-box/package.nix
+@@ -31,6 +31,23 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-Cy95gViVKmMYSXTKDbOxCOna7nBJ2b7/b8min1hZ2mM=";
+   };
  
-   postPatch = ''
-     patchShebangs --build naiveproxy/src/build/toolchain/apple/linker_driver.py
++  # Remove distrusted CA certificates from the embedded root stores.
++  # TODO: Remove once upstream updates its bundled CA certificates.
++  postPatch = ''
++    for cert in \
++      "AAA Certificate Services" \
++      "emSign ECC Root CA - G3" \
++      "emSign Root CA - C1" \
++      "emSign ECC Root CA - C3"; do
++      grep -Fxq "// $cert" common/certificate/mozilla.go
++    done
++    grep -Fq '// CN=emSign ECC Root CA - G3;' common/certificate/chrome.go
 +
-+    sslDir="naiveproxy/src/net/data/ssl/chrome_root_store"
-+    # Check existence
-+    grep -Fq '# CN=emSign ECC Root CA - G3,' "$sslDir/root_store.textproto"
-+    grep -Fxq '# 86a1ecba089c4a8d3bbe2734c612ba341d813e043cf9e8a862cd5c57a36bbe6b' "$sslDir/root_store.certs"
-+    # Remove emSign ECC Root CA - G3 from root store, which is compromised.
-+    sed -i '/^# CN=emSign ECC Root CA - G3,/,/^}/d' "$sslDir/root_store.textproto"
-+    sed -i \
-+      '/^# 86a1ecba089c4a8d3bbe2734c612ba341d813e043cf9e8a862cd5c57a36bbe6b$/,/^-----END CERTIFICATE-----$/d' \
-+      "$sslDir/root_store.certs"
-   '';
++    sed -i -E \
++      '/^\/\/ (CN=)?(AAA Certificate Services|emSign ECC Root CA - G3|emSign Root CA - C1|emSign ECC Root CA - C3)(;|$)/,/^-----END CERTIFICATE-----$/d' \
++      common/certificate/{mozilla,chrome}.go
++  '';
++
+   vendorHash = "sha256-wWe4aUpiCD+wgsj7YPJYVER7PxfgUbVTAhjarEzLtTc=";
  
-   nativeBuildInputs = [
+   tags = [
