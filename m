@@ -1,49 +1,33 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todoman: fix build
-Date: Wed, 21 Oct 2026 13:41:35 +0000
-Message-ID: <576839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todoman: fix build
+Date: Wed, 21 Oct 2026 13:41:36 +0000
+Message-ID: <576839.patch.2e3c2685339b@nixpkgs.nixlore.dev>
+In-Reply-To: <576839@nixpkgs.nixlore.dev>
+References: <576839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576839/commits/2e3c2685339b1e6ba0c5f860a292b769b61ed5e5
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #576770
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576839
-base-commit: f80eb6300df4a668fed1b4bcd0c3a72d09db57dc
+ pkgs/by-name/to/todoman/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/to/todoman/package.nix b/pkgs/by-name/to/todoman/package.nix
+index 0685938e884d..9ddacb728746 100644
+--- a/pkgs/by-name/to/todoman/package.nix
++++ b/pkgs/by-name/to/todoman/package.nix
+@@ -62,8 +62,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   ];
+ 
+   sphinxBuilders = [
+-    "singlehtml"
+-    "man"
++    # TODO: Split into separate strings again once #573479 arrives in master
++    "singlehtml man"
+   ];
+ 
+   preInstallSphinx = ''
