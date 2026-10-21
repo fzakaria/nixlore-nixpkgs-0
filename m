@@ -1,77 +1,65 @@
-From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rr: fix check dependencies and add some context on doCheck=false
-Date: Wed, 21 Oct 2026 22:23:35 +0000
-Message-ID: <577068.patch.e4d7ad5d56a7@nixpkgs.nixlore.dev>
-In-Reply-To: <577068@nixpkgs.nixlore.dev>
-References: <577068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop msiedlarek
+Date: Wed, 21 Oct 2026 22:23:59 +0000
+Message-ID: <577069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577068/commits/e4d7ad5d56a7b0e17a404aa65f9580f0e5b51f0f
-X-GitHub-Login: Mrmaxmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577069
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/rr/default.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+Part of #576595.
 
-diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
-index 10b80baad9e5..e4d1a232bd49 100644
---- a/pkgs/development/tools/analysis/rr/default.nix
-+++ b/pkgs/development/tools/analysis/rr/default.nix
-@@ -6,8 +6,11 @@
-   bash,
-   capnproto,
-   cmake,
-+  coreutils,
-   gdb,
-+  jq,
-   libpfm,
-+  lldb,
-   makeWrapper,
-   nix-update-script,
-   pkg-config,
-@@ -33,6 +36,8 @@ stdenv'.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace src/Command.cc --replace '_BSD_SOURCE' '_DEFAULT_SOURCE'
-+    substituteInPlace src/test/{checksum_sanity,mremap_after_coalesce,signal_frame}.c \
-+      --replace-fail '"/bin/ls"' '"${lib.getExe' coreutils "ls"}"'
-     patchShebangs src
-   '';
- 
-@@ -55,7 +60,7 @@ stdenv'.mkDerivation (finalAttrs: {
-     cmake
-     makeWrapper
-     pkg-config
--    python3.pythonOnBuildForHost
-+    (python3.pythonOnBuildForHost.withPackages (ps: [ ps.pexpect ]))
-     which
-   ];
- 
-@@ -70,6 +75,13 @@ stdenv'.mkDerivation (finalAttrs: {
-     zstd
-   ];
- 
-+  nativeCheckInputs = [
-+    gdb
-+    jq
-+    lldb
-+    procps
-+  ];
-+
-   cmakeFlags = [
-     (lib.cmakeBool "disable32bit" (!stdenv.hostPlatform.isx86_64))
-     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-@@ -80,7 +92,9 @@ stdenv'.mkDerivation (finalAttrs: {
- 
-   hardeningDisable = [ "fortify" ];
- 
--  # FIXME
-+  # FIXME: checks were disabled with rr-5.7.0 (2023-10) and are not expected to
-+  # pass since they require hardware support on some machines. The update to
-+  # rr-5.10.0 (2026-10) fixed test deps: 60/3316 tests fail on a Zen 4 machine.
-   doCheck = false;
- 
-   preCheck = "export HOME=$TMPDIR";
+@msiedlarek was last active in nixpkgs in [March 2018](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Amsiedlarek). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
+
+@msiedlarek, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
+```
+rg "msiedlarek"
+maintainers/maintainer-list.nix
+20170:  msiedlarek = {
+20172:    github = "msiedlarek";
+
+pkgs/by-name/gp/gpu-switch/package.nix
+26:    maintainers = [ lib.maintainers.msiedlarek ];
+```
+After this PR, `gpu-switch` has no maintainers. It is tracked in #576945.
+
+Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577069
+base-commit: 0f584e7c37a52b38bb201f5e7b8d66a74bf62d6a
