@@ -1,26 +1,18 @@
-From: "bohanubis" <bohanubis@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.acpi_call: install module through modules_install
-Date: Wed, 21 Oct 2026 15:59:04 +0000
-Message-ID: <575394.c6320395962@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 16:53:36 +0000
+Message-ID: <575394.c6321577463@nixpkgs.nixlore.dev>
 In-Reply-To: <575394@nixpkgs.nixlore.dev>
 References: <575394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575394#issuecomment-6320395962
-X-GitHub-Login: bohanubis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575394#issuecomment-6321577463
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so I got it to boot but I mean
-https://github.com/user-attachments/assets/ab0bf598-73b7-4e47-be84-1395a28434e7
+> so this didn't fix anything when I rebased it on nixos-unstable idk check it out https://github.com/bohanubis/bohnixpkgs/tree/nixos-unstable-bohnixpkgs maybe I am wrong I tried with 7_2 7_3 latest and testing
 
-I'll keep this updated
-
-so I'm using
-nix build github:bohanubis/bohnixpkgs/acpi-call-fix#linuxPackages_latest.acpi_call
-nix build github:B4dM4n/nixpkgs/acpi-call-module-signing\#linuxPackages_latest.acpi_call
-
-https://github.com/user-attachments/assets/4de695d9-8698-43b6-a535-9f40a2ed2faf
-
-anyway idk why this is happening but ill try figuring it out without changing the links
+So I built this old style by cherry picking the commit on top of nixos-unstable (02c087f3fe673c9e317f206a627cb6b910336dbe) in a local nixpkgs checkout and pointing my system at that.
+I can confirm that it builds. Will reboot my system soon to see if everything is fine.
