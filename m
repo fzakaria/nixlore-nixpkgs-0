@@ -1,19 +1,17 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "alexphanna" <alexphanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slskd: Debloat
-Date: Wed, 21 Oct 2026 15:00:14 +0000
-Message-ID: <575701.r5601738522@nixpkgs.nixlore.dev>
-In-Reply-To: <575701@nixpkgs.nixlore.dev>
-References: <575701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-symbols: 4.0.0-unstable-2026-10-02 -> 4.0.0-unstable-2026-10-23
+Date: Wed, 21 Oct 2026 17:18:49 +0000
+Message-ID: <575688.r5603518795@nixpkgs.nixlore.dev>
+In-Reply-To: <575688@nixpkgs.nixlore.dev>
+References: <575688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575701#pullrequestreview-5601738522
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575688#pullrequestreview-5603518795
+X-GitHub-Login: alexphanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-That's great, thanks for the contribution!
-
-Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
+Reviewed-by: alexphanna <alexphanna@users.noreply.github.com>
