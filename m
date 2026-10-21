@@ -1,27 +1,23 @@
-From: "wsipak" <wsipak@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kconfig-lsp: init at 0.4.0
-Date: Wed, 21 Oct 2026 19:34:24 +0000
-Message-ID: <567214.rc4341110223@nixpkgs.nixlore.dev>
-In-Reply-To: <567214.rc4331221943@nixpkgs.nixlore.dev>
-References: <567214@nixpkgs.nixlore.dev> <567214.rc4331221943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: 3.22.0 -> 3.29.0
+Date: Wed, 21 Oct 2026 20:23:51 +0000
+Message-ID: <567449.r5605750254@nixpkgs.nixlore.dev>
+In-Reply-To: <567449@nixpkgs.nixlore.dev>
+References: <567449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567214#discussion_r4341110223
-X-GitHub-Login: wsipak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567449#pullrequestreview-5605750254
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kc/kconfig-lsp/package.nix b/pkgs/by-name/kc/kconfig-lsp/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +  pkgs,
-> +}:
-> +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "kconfig-lsp";
-> +  version = "0.2.0";
+Approved.
 
-done! the version here, the hashes, and the version in the commit message as well.
+I reviewed the changes, but don't have the time currently to test this thoroughly, so I approve with a "LGTM", but trusting you guys did good testing on your end 😃 
+
+Also good thing we got rid of yarn, got me into a lot of trouble to make it work
+
+@xanderio maybe we should check the `disabledTestPaths` thing before merging this
+
+Reviewed-by: litchipi <litchipi@users.noreply.github.com>
