@@ -1,52 +1,49 @@
-From: "George Huebner" <george@feyor.sh>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] quartus-prime: fix crashes when run under rosetta-linux
-Date: Wed, 21 Oct 2026 07:49:31 +0000
-Message-ID: <576729.patch.ee59a9932e59@nixpkgs.nixlore.dev>
-In-Reply-To: <576729@nixpkgs.nixlore.dev>
-References: <576729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grist-core: 1.7.20 -> 1.7.21
+Date: Wed, 21 Oct 2026 07:50:01 +0000
+Message-ID: <576730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576729/commits/ee59a9932e5990cceeaf894e887920559ba527af
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576730
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quartus-prime-lite/quartus.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Superseeds #575140
 
-diff --git a/pkgs/by-name/qu/quartus-prime-lite/quartus.nix b/pkgs/by-name/qu/quartus-prime-lite/quartus.nix
-index af46e6429f29..da8c9265fae8 100644
---- a/pkgs/by-name/qu/quartus-prime-lite/quartus.nix
-+++ b/pkgs/by-name/qu/quartus-prime-lite/quartus.nix
-@@ -4,6 +4,7 @@
-   unstick,
-   unzip,
-   pkgsCross,
-+  radare2,
-   fetchurl,
-   variant,
-   withQuesta ? true,
-@@ -33,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # they are failed to be extracted because the installer tries to run its
-     # own `unzip` utility.
-     unzip
-+    radare2
-   ];
- 
-   buildCommand = ''
-@@ -110,6 +112,13 @@ stdenv.mkDerivation (finalAttrs: {
-     fi
-     set -e
- 
-+    # vendored library contains undocumented x87 instruction FFREEP
-+    # that rosetta-linux does not support; patch it out with the
-+    # semantically equivalent instruction FSTP
-+    # newer versions of macOS (27) seem to have fixed this issue, so
-+    # this hack can be removed once macOS 26 support is dropped from nixpkgs
-+    r2 -q -w -c 'aaaa; wx ddd @@=`/aF ffreep~[0]`' $out/quartus/linux64/libccl_sqlite3.so
-+
-     echo "installer log:"
-     cat "$out/logs/quartus-${finalAttrs.version}-linux-install.log"
- 
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576730
+base-commit: b86926a566e00e76cad1b4a0bb8417bfba11a1f4
