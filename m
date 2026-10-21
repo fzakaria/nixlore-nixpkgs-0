@@ -1,39 +1,30 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.smg-grpc-proto: fix build
-Date: Wed, 21 Oct 2026 11:44:41 +0000
-Message-ID: <576800.patch.a2364ca4b8dc@nixpkgs.nixlore.dev>
-In-Reply-To: <576800@nixpkgs.nixlore.dev>
-References: <576800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regclient: 0.11.6 -> 0.11.7
+Date: Wed, 21 Oct 2026 11:45:33 +0000
+Message-ID: <576746.c6315106022@nixpkgs.nixlore.dev>
+In-Reply-To: <576746@nixpkgs.nixlore.dev>
+References: <576746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576800/commits/a2364ca4b8dc5acb6d9ab066f2fe38b3042ddea0
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576746#issuecomment-6315106022
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove the grpcio-tools cap; that's required for upstream's CI because
-they use protobuf 6, nixpkgs' tools already produce protobuf 7.
----
- .../development/python-modules/smg-grpc-proto/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+@maxbrunet wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/smg-grpc-proto/default.nix b/pkgs/development/python-modules/smg-grpc-proto/default.nix
-index 22ecb9d97a4a..61a738fccd61 100644
---- a/pkgs/development/python-modules/smg-grpc-proto/default.nix
-+++ b/pkgs/development/python-modules/smg-grpc-proto/default.nix
-@@ -21,6 +21,14 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-qOoghyk0RyyU/6GSuvsqT3G8WRq0v7JAy1Z4ASEPvA8=";
-   };
- 
-+  # Remove the grpcio-tools cap; that's required for upstream's CI
-+  # because they use protobuf 6, nixpkgs' tools already produce
-+  # protobuf 7.
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"grpcio-tools>=1.81.1,<1.82"' '"grpcio-tools"'
-+  '';
-+
-   build-system = [
-     grpcio-tools
-     setuptools
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: maxbrunet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: maxbrunet is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
