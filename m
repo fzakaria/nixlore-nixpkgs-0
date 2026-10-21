@@ -1,17 +1,15 @@
-From: "tincotema" <tincotema@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{quango,pluto}: update, install desktop files and icons
-Date: Wed, 21 Oct 2026 16:44:20 +0000
-Message-ID: <576862.c6321374112@nixpkgs.nixlore.dev>
-In-Reply-To: <576862@nixpkgs.nixlore.dev>
-References: <576862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ca-certs-nss: 3.129-1 -> 3.131.1
+Date: Wed, 21 Oct 2026 16:45:31 +0000
+Message-ID: <576801.merged.1792601131@nixpkgs.nixlore.dev>
+In-Reply-To: <576801@nixpkgs.nixlore.dev>
+References: <576801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576862#issuecomment-6321374112
-X-GitHub-Login: tincotema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576801
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changed out the co-authored-by with assisted-by.
-
-forge is probably not reachable due to the current php security vulnerability situation. it should go up once the patches are out. i will start a discussion for a public mirror on GitHub for selected repositorys
+Merged into master as f8bdf9a8f9433030951d76068c3c6bbd35016214.
