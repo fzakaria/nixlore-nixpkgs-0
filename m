@@ -1,15 +1,22 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cron-descriptor: 2.1.1 -> 2.2.1
-Date: Wed, 21 Oct 2026 18:54:22 +0000
-Message-ID: <576193.merged.1792608862@nixpkgs.nixlore.dev>
-In-Reply-To: <576193@nixpkgs.nixlore.dev>
-References: <576193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] rPackages: update CRAN and BioC, add license metadata
+Date: Wed, 21 Oct 2026 18:55:15 +0000
+Message-ID: <576371.rc4340720418@nixpkgs.nixlore.dev>
+In-Reply-To: <576371.patch.394454a342b3@nixpkgs.nixlore.dev>
+References: <576371@nixpkgs.nixlore.dev> <576371.patch.394454a342b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576193
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576371#discussion_r4340720418
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3890f1a82e09ff62dfee0cddf56028aee07a149c.
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -2884,9 +2884,12 @@ let
+>      });
+>  
+>      s2 = old.s2.overrideAttrs (attrs: {
+> +      env.S2_FORCE_BUNDLED_ABSEIL = "false";
+
+This should probably be using `env = (attrs.env or { }) // { ... };`
