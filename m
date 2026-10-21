@@ -1,50 +1,67 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freetube: 0.25.3 -> 0.25.3-unstable-2026-10-23
-Date: Wed, 21 Oct 2026 23:09:20 +0000
-Message-ID: <577099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetube: 0.25.3 -> 0.25.3-unstable-2026-10-23
+Date: Wed, 21 Oct 2026 23:09:21 +0000
+Message-ID: <577099.patch.b6f9c3fa2367@nixpkgs.nixlore.dev>
+In-Reply-To: <577099@nixpkgs.nixlore.dev>
+References: <577099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577099/commits/b6f9c3fa2367b18b929ef6ef11d2492311a154f8
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: #576496
 Diff: https://github.com/FreeTubeApp/FreeTube/compare/v0.25.3-beta...59cdc37fe76128732a65d7567bb4a1141f87dd76
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577099
-base-commit: aa50d60ca94cceb36247d1a6760b67b8461ec5d0
+ pkgs/by-name/fr/freetube/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
+index d107619ecfee..d283688a5f31 100644
+--- a/pkgs/by-name/fr/freetube/package.nix
++++ b/pkgs/by-name/fr/freetube/package.nix
+@@ -9,27 +9,27 @@
+   nodejs,
+   pnpmConfigHook,
+   pnpmBuildHook,
+-  pnpm_10,
++  pnpm_11,
+   makeShellWrapper,
+   copyDesktopItems,
+   darwin,
+-  electron_42,
++  electron_44,
+   nixosTests,
+ }:
+ let
+   description = "Open Source YouTube app for privacy";
+-  pnpm = pnpm_10;
+-  electron = electron_42;
++  pnpm = pnpm_11;
++  electron = electron_44;
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "freetube";
+-  version = "0.25.3";
++  version = "0.25.3-unstable-2026-10-23";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeTubeApp";
+     repo = "FreeTube";
+-    tag = "v${finalAttrs.version}-beta";
+-    hash = "sha256-eaf10W8dBMJDlqOFd57hsqQqRcBOYAMavLrfmkuRbSw=";
++    rev = "59cdc37fe76128732a65d7567bb4a1141f87dd76";
++    hash = "sha256-C8/UCKfENOekXLNYCPwfERW3qmIaFGjd/5iAa2/mPTc=";
+   };
+ 
+   __structuredAttrs = true;
+@@ -58,7 +58,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-rsgDxK6X2EzgPwIb9A9I+STkKI882i8jDuL4pO5kJHU=";
++    hash = "sha256-lr79nLk/zdKlE9fmmmipp1jqLqJu1oPjXGP4JFuWNts=";
+   };
+ 
+   nativeBuildInputs = [
