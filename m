@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-nuke: 0.52.0 -> 0.53.0
-Date: Wed, 21 Oct 2026 01:00:45 +0000
-Message-ID: <576619.patch.4c0315b25885@nixpkgs.nixlore.dev>
-In-Reply-To: <576619@nixpkgs.nixlore.dev>
-References: <576619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netapp-ontap: fix dependencies
+Date: Wed, 21 Oct 2026 01:03:01 +0000
+Message-ID: <576567.c6305381472@nixpkgs.nixlore.dev>
+In-Reply-To: <576567@nixpkgs.nixlore.dev>
+References: <576567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576619/commits/4c0315b258857fc59601baaf1b9676393ce383f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576567#issuecomment-6305381472
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloud-nuke/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/cloud-nuke/package.nix b/pkgs/by-name/cl/cloud-nuke/package.nix
-index 17eec3bdfdd0..09af84f0f19f 100644
---- a/pkgs/by-name/cl/cloud-nuke/package.nix
-+++ b/pkgs/by-name/cl/cloud-nuke/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cloud-nuke";
--  version = "0.52.0";
-+  version = "0.53.0";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = "cloud-nuke";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UW6n1TFKkricWX71/zHGwLY+0fLtZRkAUU8bQQc5Lwg=";
-+    hash = "sha256-vZPKxpMgUuHGIJPh5CVt/G0gLM6O+hZR/KGiywrKu6E=";
-   };
- 
--  vendorHash = "sha256-ztaQ4PnBk5lr5PXK6O0MYt+dUNKIxB+/gpGZ4izaqWs=";
-+  vendorHash = "sha256-Cc9ubm+hiVMoczdZOQJ3ptR79Wc0UeP+1YHokLvR+Zo=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 576567`
+Commit: [`cae8823773d6036b46d542d2e83a78edee7152d1`](https://github.com/NixOS/nixpkgs/commit/cae8823773d6036b46d542d2e83a78edee7152d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cae8823773d6036b46d542d2e83a78edee7152d1..pull/576567/head))
+Merge: [`25a4fe510a3ffa73666ad0e15a349b12b6fd2bc7`](https://github.com/NixOS/nixpkgs/commit/25a4fe510a3ffa73666ad0e15a349b12b6fd2bc7)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/39524480612/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.netapp-ontap
+- python314Packages.netapp-ontap
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.netapp-ontap
+- python313Packages.netapp-ontap
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.netapp-ontap
+- python314Packages.netapp-ontap
