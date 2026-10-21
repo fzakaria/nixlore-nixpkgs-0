@@ -1,19 +1,19 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2026-09-24 -> 2.0.0-unstable-2026-10-07
-Date: Wed, 21 Oct 2026 03:33:53 +0000
-Message-ID: <571659.r5594655300@nixpkgs.nixlore.dev>
-In-Reply-To: <571659@nixpkgs.nixlore.dev>
-References: <571659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvproxy: 0.8.9 -> 0.9.0
+Date: Wed, 21 Oct 2026 05:47:28 +0000
+Message-ID: <571754.r5595449162@nixpkgs.nixlore.dev>
+In-Reply-To: <571754@nixpkgs.nixlore.dev>
+References: <571754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571659#pullrequestreview-5594655300
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571754#pullrequestreview-5595449162
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+@NixOS/nixpkgs-merge-bot merge
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
