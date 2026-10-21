@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OneDeuxTriSeiGo" <OneDeuxTriSeiGo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashy-ui: 4.6.14 -> 4.8.3
-Date: Tue, 20 Oct 2026 18:52:37 +0000
-Message-ID: <570032.merged.1792522357@nixpkgs.nixlore.dev>
-In-Reply-To: <570032@nixpkgs.nixlore.dev>
-References: <570032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode, opencode-desktop: 1.19.0 -> 2.0.32
+Date: Wed, 21 Oct 2026 01:27:05 +0000
+Message-ID: <569770.c6305723332@nixpkgs.nixlore.dev>
+In-Reply-To: <569770@nixpkgs.nixlore.dev>
+References: <569770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570032
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569770#issuecomment-6305723332
+X-GitHub-Login: OneDeuxTriSeiGo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c5a2cb9fe546df4d3c47a82cb90f3304dd5a1bb.
+okay so checking back in, the watcher service errors disappear after applying a patch created by my agent (adding an overlay to my nixpkgs that creates a rewrapped opencode with the following added to the wrapper).
+
+```
+--prefix LD_LIBRARY_PATH : "${final.lib.makeLibraryPath [ final.stdenv.cc.cc.lib ]}"
+```
+
+It's kinda hacky but it did seem to resolve the issue. Again I didn't really investigate this thoroughly but it seems there is some kind of problem here with an internal dep failing to load a shared library due to our packaging.
