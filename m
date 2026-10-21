@@ -1,38 +1,30 @@
 From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] openthread-border-router: 2026.09.0 -> 2026.10.0
-Date: Wed, 21 Oct 2026 14:30:04 +0000
-Message-ID: <576866.patch.6c232dcda58e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/openthread-border-router: use Type=notify
+Date: Wed, 21 Oct 2026 14:30:05 +0000
+Message-ID: <576866.patch.fc32c805d168@nixpkgs.nixlore.dev>
 In-Reply-To: <576866@nixpkgs.nixlore.dev>
 References: <576866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576866/commits/6c232dcda58eee84c09d2f30fa059dfeff001359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576866/commits/fc32c805d16808419d60e39b0d673d83ae6128e9
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openthread-border-router/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../services/home-automation/openthread-border-router.nix        | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/op/openthread-border-router/package.nix b/pkgs/by-name/op/openthread-border-router/package.nix
-index c5349dd9aae7..4ed0ebb64346 100644
---- a/pkgs/by-name/op/openthread-border-router/package.nix
-+++ b/pkgs/by-name/op/openthread-border-router/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openthread-border-router";
--  version = "2026.09.0";
-+  version = "2026.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "openthread";
-     repo = "ot-br-posix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-b/RuAy/A1e5kWJ2x4+/sZ7VDGW1StiXMF/g6kXHSoWQ=";
-+    hash = "sha256-saTJ6lt9kNOdyNVvZ1RRg16KsgooSrT5+Y6zrj9Ifb4=";
-     fetchSubmodules = true;
-   };
- 
+diff --git a/nixos/modules/services/home-automation/openthread-border-router.nix b/nixos/modules/services/home-automation/openthread-border-router.nix
+index 4d0c84e5b204..8f94eb828908 100644
+--- a/nixos/modules/services/home-automation/openthread-border-router.nix
++++ b/nixos/modules/services/home-automation/openthread-border-router.nix
+@@ -214,6 +214,7 @@ in
+           THREAD_IF = cfg.interfaceName;
+         };
+         serviceConfig = {
++          Type = "notify";
+           Group = "otbr";
+           ExecStart = lib.concatStringsSep " " (
+             lib.concatLists [
