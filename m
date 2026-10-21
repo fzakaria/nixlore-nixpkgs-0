@@ -1,87 +1,66 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cuda-bindings: build with cython_3_2
-Date: Wed, 21 Oct 2026 22:21:07 +0000
-Message-ID: <577065.patch.998f9aada0a2@nixpkgs.nixlore.dev>
-In-Reply-To: <577065@nixpkgs.nixlore.dev>
-References: <577065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop lufia
+Date: Wed, 21 Oct 2026 22:21:44 +0000
+Message-ID: <577066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577065/commits/998f9aada0a2ad5723c6d29c166009226c76603c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577066
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cuda-bindings/13_4.nix     | 27 +++++--------------
- .../python-modules/cuda-bindings/default.nix  |  5 ++--
- 2 files changed, 10 insertions(+), 22 deletions(-)
+Part of #576595.
 
-diff --git a/pkgs/development/python-modules/cuda-bindings/13_4.nix b/pkgs/development/python-modules/cuda-bindings/13_4.nix
-index 8218a7919dd9..d6767bfa48ee 100644
---- a/pkgs/development/python-modules/cuda-bindings/13_4.nix
-+++ b/pkgs/development/python-modules/cuda-bindings/13_4.nix
-@@ -20,21 +20,13 @@
-       ;
-   };
- 
--  postPatch =
--    # Remove cuda-pathfinder from build-system requirements
--    ''
--      substituteInPlace pyproject.toml \
--        --replace-fail \
--          '"cuda-pathfinder>=1.5",' \
--          ""
--    ''
--    # Relax cython constraint: https://github.com/NVIDIA/cuda-python/pull/2771
--    + ''
--      substituteInPlace pyproject.toml \
--        --replace-fail \
--          '"cython>=3.2.5,<3.3",' \
--          '"cython>=3.2.5",'
--    '';
-+  # Remove cuda-pathfinder from build-system requirements
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail \
-+        '"cuda-pathfinder>=1.5",' \
-+        ""
-+  '';
- 
-   pythonImportsCheck = [
-     "cuda.bindings.cudla"
-@@ -43,11 +35,6 @@
-   ];
- 
-   disabledTests = [
--    # Cython 3.3 no longer implicitly converts int to CUarray/cudaArray_t, fixed in the tests by
--    # https://github.com/NVIDIA/cuda-python/pull/2771
--    "test_cudart_eglFrame"
--    "test_eglFrame"
--
-     # Requires GPU discovery support not available in the test environment
-     "test_discover_gpus"
- 
-diff --git a/pkgs/development/python-modules/cuda-bindings/default.nix b/pkgs/development/python-modules/cuda-bindings/default.nix
-index b36ae94ca946..d5053d73870b 100644
---- a/pkgs/development/python-modules/cuda-bindings/default.nix
-+++ b/pkgs/development/python-modules/cuda-bindings/default.nix
-@@ -7,7 +7,7 @@
-   addDriverRunpath,
- 
-   # build-system
--  cython,
-+  cython_3_2,
-   setuptools,
-   setuptools-scm,
-   cuda-pathfinder,
-@@ -126,7 +126,8 @@ buildPythonPackage (finalAttrs: {
-   '';
- 
-   build-system = [
--    cython
-+    # All versions pin cython<3.3
-+    cython_3_2
-     setuptools
-     setuptools-scm
-   ]
+@lufia was last active in nixpkgs in [October 2018](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Alufia). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
+
+@lufia, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
+```
+rg "lufia"
+maintainers/maintainer-list.nix
+17375:  lufia = {
+17376:    email = "lufia@lufia.org";
+17377:    github = "lufia";
+
+pkgs/by-name/go/google-app-engine-go-sdk/package.nix
+53:    maintainers = with lib.maintainers; [ lufia ];
+```
+After this PR, `google-app-engine-go-sdk` has no maintainers. It is tracked in #576945.
+
+Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577066
+base-commit: 0fecb3cf4aa1eadfb9e8e3f1719cf6f709b97698
