@@ -1,139 +1,146 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.python3-sipsimple: 5.3.3.2 -> 5.6.2
-Date: Wed, 21 Oct 2026 07:49:00 +0000
-Message-ID: <576727.patch.aedd84ce83dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] blink-qt: 6.0.6 -> 7.1.3
+Date: Wed, 21 Oct 2026 07:49:01 +0000
+Message-ID: <576727.patch.25115c4aa90e@nixpkgs.nixlore.dev>
 In-Reply-To: <576727@nixpkgs.nixlore.dev>
 References: <576727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576727/commits/aedd84ce83ddbb2861a7459050f66d998e03fc89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576727/commits/25115c4aa90efa956e700bdf18ebe4771f587dbb
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/AGProjects/python3-sipsimple/blob/refs/tags/release-5.6.2/debian/changelog
+Changelog: https://github.com/AGProjects/blink-qt/releases/tag/7.1.3
 ---
- .../python3-sipsimple/default.nix             | 52 ++++++++-----------
- 1 file changed, 23 insertions(+), 29 deletions(-)
+ .../bl/blink-qt/fix-none-account.patch        | 25 -------------
+ pkgs/by-name/bl/blink-qt/package.nix          | 36 +++++++++++--------
+ 2 files changed, 22 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/by-name/bl/blink-qt/fix-none-account.patch
 
-diff --git a/pkgs/development/python-modules/python3-sipsimple/default.nix b/pkgs/development/python-modules/python3-sipsimple/default.nix
-index 85a9d3e04689..e8007b4b5911 100644
---- a/pkgs/development/python-modules/python3-sipsimple/default.nix
-+++ b/pkgs/development/python-modules/python3-sipsimple/default.nix
-@@ -3,9 +3,9 @@
-   buildPythonPackage,
+diff --git a/pkgs/by-name/bl/blink-qt/fix-none-account.patch b/pkgs/by-name/bl/blink-qt/fix-none-account.patch
+deleted file mode 100644
+index d766d24ea265..000000000000
+--- a/pkgs/by-name/bl/blink-qt/fix-none-account.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-From 6e438d1ab9f9da5e55b0cc96ea81fbac1f1a871b Mon Sep 17 00:00:00 2001
+-From: phanirithvij <phanirithvij2000@gmail.com>
+-Date: Sun, 5 Jul 2026 19:40:36 +0530
+-Subject: [PATCH] fix: handle None default_account on startup
+-
+----
+- blink/mainwindow.py | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/blink/mainwindow.py b/blink/mainwindow.py
+-index d0baa21..77c67e8 100644
+---- a/blink/mainwindow.py
+-+++ b/blink/mainwindow.py
+-@@ -1109,7 +1109,7 @@ class MainWindow(base_class, ui_class):
+- 
+-     def _NH_SIPAccountManagerDidStart(self, notification):
+-         account = notification.sender.default_account
+--        if account is not BonjourAccount() and account.sms.enable_pgp and account.sms.private_key is not None and os.path.exists(account.sms.private_key.normalized):
+-+        if account is not None and account is not BonjourAccount() and account.sms.enable_pgp and account.sms.private_key is not None and os.path.exists(account.sms.private_key.normalized):
+-             self.export_pgp_key_action.setEnabled(True)
+- 
+-     def _NH_SIPAccountManagerDidRemoveAccount(self, notification):
+--- 
+-2.54.0
+-
+diff --git a/pkgs/by-name/bl/blink-qt/package.nix b/pkgs/by-name/bl/blink-qt/package.nix
+index fdf7bfce63df..b51255566b16 100644
+--- a/pkgs/by-name/bl/blink-qt/package.nix
++++ b/pkgs/by-name/bl/blink-qt/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
    fetchFromGitHub,
-   fetchurl,
--  fetchpatch,
-   nix-update-script,
--  cython,
-+  fetchpatch2,
-+  cython_3_2,
-   setuptools,
-   alsa-lib,
-   ffmpeg_7,
-@@ -32,22 +32,22 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "python3-sipsimple";
--  version = "5.3.3.2";
-+  version = "5.6.2";
+-  fetchpatch2,
+   python3Packages,
+   qt6Packages,
+   libvncserver,
+@@ -10,25 +9,20 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "blink-qt";
+-  version = "6.0.6";
++  version = "7.1.3";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "AGProjects";
-     repo = "python3-sipsimple";
--    tag = "${finalAttrs.version}-mac";
--    hash = "sha256-kDXVzLmgfXxm8phKrV7DvPuZ9O2iNFo1s6Lc0jcc/dM=";
-+    tag = "release-${finalAttrs.version}";
-+    hash = "sha256-VNlIrij9MVVIYClt20+jBjGNSAWcUP87NgEJOGM+/Xo=";
+     repo = "blink-qt";
+     tag = finalAttrs.version;
+-    hash = "sha256-0hsuAYYp7KvfxErAcN4EX8G3goirGRmpijJfAMvbZJQ=";
++    hash = "sha256-cFfPSTCHhaZbf1Dy9nvWHd69P/pfZBjIKV1PcOSmQy4=";
    };
  
 -  patches = [
--    # Remove when version > 5.3.3.2-mac
--    (fetchpatch {
--      name = "0001-python3-sipsimple-port-to-cython-3.patch";
--      url = "https://github.com/AGProjects/python3-sipsimple/commit/ccbbbb0225b2417bdf6ae07da96bffe367e242be.patch";
--      hash = "sha256-MBiM9/yS5yX9QoZT7p76PI2rbBr22fZw6TAT4tw9iZk=";
-+  # TODO: remove on next release
-+  patches = lib.optionals (lib.compareVersions finalAttrs.version "5.6.3" == -1) [
-+    (fetchpatch2 {
-+      name = "make-build-work-without-G729-headers.patch";
-+      url = "https://github.com/AGProjects/python3-sipsimple/commit/99ffc170136b92c2b6989f1f33ae6b15dc1d44a3.patch?full_index=1";
-+      hash = "sha256-emfRPQO+g5W6gsrnBNsAQNhCx0Xbep+eFjl1bcAQ9XM=";
-     })
-   ];
+-    # Remove once https://github.com/AGProjects/blink-qt/pull/7 is merged and tagged
+-    ./fix-none-account.patch
+-  ];
+-
+   nativeBuildInputs = [ qt6Packages.wrapQtAppsHook ];
  
-@@ -55,13 +55,15 @@ buildPythonPackage (finalAttrs: {
-     substituteInPlace get_dependencies.sh \
-       --replace-fail 'sudo apt' 'echo Skipping sudo apt'
- 
--    substituteInPlace sipsimple/__info__.py \
--      --replace-fail '__version__ = "5.3.3"' '__version__ = "${finalAttrs.version}"'
-+    sed -i \
-+      's/__version__ = ".*"/__version__ = "${finalAttrs.version}"/' \
-+      sipsimple/__info__.py
-   '';
- 
-   env.NIX_CFLAGS_COMPILE = toString [
--    "-Wno-error=int-conversion"
-     "-Wno-error=implicit-function-declaration"
-+    "-Wno-error=incompatible-pointer-types"
-+    "-Wno-error=int-conversion"
-   ];
- 
-   nativeBuildInputs = [
-@@ -69,7 +71,7 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   build-system = [
+   build-system = with python3Packages; [
 -    cython
 +    cython_3_2
      setuptools
    ];
  
-@@ -116,29 +118,20 @@ buildPythonPackage (finalAttrs: {
-   passthru = {
-     updateScript = nix-update-script {
-       extraArgs = [
--        "--version-regex"
--        "^(.*)-mac$"
-+        "--version=branch"
-+        # "--version-regex"
-+        # "^release-(.*)$"
-       ];
-     };
-     extDeps = {
-       pjsip = rec {
-         # Hardcoded in get_dependencies.sh, checked at buildtime
-         # need tarball specifically for buildscript to detect it
--        version = "2.10";
-+        version = "2.17";
-         src = fetchurl {
-           url = "https://github.com/pjsip/pjproject/archive/${version}.tar.gz";
--          hash = "sha256-k2pMW5hgG1IyVGOjl93xGrQQbGp7BPjcfN03fvu1l94=";
-+          hash = "sha256-Bl/gbAZ4jZfDX1Y3ltWfAM5S/pVYpS17SQoEKpZvrM4=";
-         };
--        patches = [
--          # Backported https://github.com/pjsip/pjproject/commit/4a8d180529d6ffb0760838b1f8cadc4cb5f7ac03
--          ./pjsip-0001-NEON.patch
--
--          # Backported https://github.com/pjsip/pjproject/commit/f56fd48e23982c47f38574a3fd93ebf248ef3762
--          ./pjsip-0002-RISC-V.patch
--
--          # Backported https://github.com/pjsip/pjproject/commit/f94b18ef6e0c0b5d34eb274f85ac0a3b2cf9107a
--          ./pjsip-0003-LoongArch64.patch
--        ];
-       };
-       zrtpcpp = rec {
-         # Hardcoded in get_dependencies.sh, NOT checked at buildtime
-@@ -161,6 +154,7 @@ buildPythonPackage (finalAttrs: {
-     description = "SIP SIMPLE SDK written in Python";
-     homepage = "https://sipsimpleclient.org/";
-     downloadPage = "https://github.com/AGProjects/python3-sipsimple";
-+    changelog = "https://github.com/AGProjects/python3-sipsimple/blob/${finalAttrs.src.rev}/debian/changelog";
+@@ -47,7 +41,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       google-api-python-client
+       lxml
+       lxml-html-clean
+-      msrplib
+       python3-otr
+       pgpy
+       pyqt6
+@@ -55,10 +48,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       python3-application
+       python3-eventlib
+       python3-gnutls
++      python3-msrplib
+       python3-sipsimple
++      python3-xcaplib
+       sqlobject
+       standard-imghdr
+-      xcaplib
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       numpy
+@@ -72,14 +66,28 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   pythonImportsCheck = [ "blink" ];
+ 
+-  # no upstream tests exist
+-  doCheck = false;
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    # ModuleNotFoundError: No module named 'blink.conference'
++    "tests/test_pstn_normalize.py::ConferenceTests::test_conference_domains"
++
++    # AssertionError: Tuples differ: ('✓✓', 'displayed') != ('✔✔', 'displayed')
++    "tests/test_messagepane_format.py::DayTests::test_marks"
++
++    # FileNotFoundError: [Errno 2] No such file or directory:
++    # '/nix/store/<hash>-python3.14-pytest-9.1.1/lib/python3.14/site-packages/pytest/share/blink/session_info_panel.ui'
++    "tests/test_contact_repair.py::NameTests::test_echoed_names"
++    "tests/test_contact_repair.py::PlanTests::test_full_plan"
++  ];
+ 
+   meta = {
+     description = "Blink SIP Client";
+     homepage = "https://icanblink.com";
+     downloadPage = "https://github.com/agprojects/blink-qt";
+-    changelog = "https://github.com/AGProjects/blink-qt/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/AGProjects/blink-qt/blob/${finalAttrs.src.rev}/debian/changelog";
      license = lib.licenses.gpl3Plus;
      teams = [ lib.teams.ngi ];
-     maintainers = [ lib.maintainers.ethancedwards8 ];
+     platforms = lib.platforms.unix;
