@@ -1,49 +1,39 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "joshperry" <joshperry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mesa-gl-headers: enable structuredAttrs, use finalAttrs, tag
-Date: Wed, 21 Oct 2026 21:23:47 +0000
-Message-ID: <577024.patch.6ec76e2cd3d5@nixpkgs.nixlore.dev>
-In-Reply-To: <577024@nixpkgs.nixlore.dev>
-References: <577024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] python3Packages.aioimaplib: fix tests
+Date: Wed, 21 Oct 2026 21:25:10 +0000
+Message-ID: <577025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577024/commits/6ec76e2cd3d549cb97146f901dcfe3a20508f2a8
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577025
+X-GitHub-Login: joshperry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/headers.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/libraries/mesa/headers.nix b/pkgs/development/libraries/mesa/headers.nix
-index 230ca2685e1a..6acee85e27b1 100644
---- a/pkgs/development/libraries/mesa/headers.nix
-+++ b/pkgs/development/libraries/mesa/headers.nix
-@@ -12,7 +12,7 @@ let
-     "include/EGL/eglmesaext.h"
-   ];
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "mesa-gl-headers";
- 
-   # These are a bigger rebuild and don't change often, so keep them separate.
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     domain = "gitlab.freedesktop.org";
-     owner = "mesa";
-     repo = "mesa";
--    rev = "mesa-${version}";
-+    tag = "mesa-${finalAttrs.version}";
-     hash = "sha256-UlI+6OMUj5F6uVAw+Mg2wOZrjfdRq73d1qufaXVI/go";
-   };
- 
-@@ -38,5 +38,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = { inherit headers; };
- 
-+  __structuredAttrs = true;
-+
-   inherit (common) meta;
--}
-+})
+Backport a fix to aioimaplib tests from #561478 
+
+This same issue exists on python 3.13 on 26.05. I wasn't sure if it's worth renaming the patch filename so this is a clean cherry-pick.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577025
+base-commit: da6dc0e7b26060f2f71ce3ef7088fb56ee44fa36
