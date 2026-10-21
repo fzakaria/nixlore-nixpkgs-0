@@ -1,30 +1,19 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.show-in-file-manager: fix build
-Date: Wed, 21 Oct 2026 17:40:24 +0000
-Message-ID: <576927.c6322529223@nixpkgs.nixlore.dev>
-In-Reply-To: <576927@nixpkgs.nixlore.dev>
-References: <576927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markuplinkchecker: 1.2.2 -> 1.3.0
+Date: Wed, 21 Oct 2026 17:42:51 +0000
+Message-ID: <576610.r5603820250@nixpkgs.nixlore.dev>
+In-Reply-To: <576610@nixpkgs.nixlore.dev>
+References: <576610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576927#issuecomment-6322529223
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576610#pullrequestreview-5603820250
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@NixOS/nixpkgs-merge-bot merge
 
-Command: `nixpkgs-review pr 576927`
-Commit: `da9a3bc190e831f62e9d83e46e6a17b2828216b4`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.show-in-file-manager
-- python313Packages.show-in-file-manager
-- rapid-photo-downloader
-- hydrus
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
