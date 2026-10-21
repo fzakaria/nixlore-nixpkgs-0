@@ -1,63 +1,38 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop sterfield
-Date: Wed, 21 Oct 2026 23:59:30 +0000
-Message-ID: <577122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop sterfield
+Date: Wed, 21 Oct 2026 23:59:31 +0000
+Message-ID: <577122.patch.f34aa8bf4ed8@nixpkgs.nixlore.dev>
+In-Reply-To: <577122@nixpkgs.nixlore.dev>
+References: <577122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577122/commits/f34aa8bf4ed8818e2e1aa369a22141d334de919b
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576595.
+Inactive since 2019, see https://github.com/NixOS/nixpkgs/issues/576595
 
-@sterfield was last active in nixpkgs in [August 2019](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Asterfield). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
-
-@sterfield, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
-```
-rg "sterfield"
-maintainers/maintainer-list.nix
-28264:  sterfield = {
-28265:    email = "sterfield@gmail.com";
-28266:    github = "sterfield";
-```
-They don't maintain any packages, so this only touches `maintainer-list.nix`.
-
-Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577122
-base-commit: 24ef39abb78b9071e924cfd40fa74f569bd915b2
+ maintainers/maintainer-list.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b53c3f251ec..472c89e51449 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28261,12 +28261,6 @@
+     github = "stephsi";
+     githubId = 3120909;
+   };
+-  sterfield = {
+-    email = "sterfield@gmail.com";
+-    github = "sterfield";
+-    githubId = 5747061;
+-    name = "Guillaume Loetscher";
+-  };
+   sternenseemann = {
+     email = "sternenseemann@systemli.org";
+     github = "sternenseemann";
