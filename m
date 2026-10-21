@@ -1,52 +1,58 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] serve: prune deps before installation
-Date: Wed, 21 Oct 2026 19:04:32 +0000
-Message-ID: <576956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] serve: prune deps before installation
+Date: Wed, 21 Oct 2026 19:04:33 +0000
+Message-ID: <576956.patch.073c91a3cde2@nixpkgs.nixlore.dev>
+In-Reply-To: <576956@nixpkgs.nixlore.dev>
+References: <576956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576956/commits/073c91a3cde20c202c870b8458dcb9fd79937164
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Saves ~140mb of installation size
-
-Diff:
-https://github.com/user-attachments/assets/9cd67373-94bb-4e8f-ad22-8ecd6d423e91
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576956
-base-commit: 3b67ec39bfd056a4088e7949a7e77b1261488313
+ pkgs/by-name/se/serve/package.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/se/serve/package.nix b/pkgs/by-name/se/serve/package.nix
+index 361608fe2729..d939c608a839 100644
+--- a/pkgs/by-name/se/serve/package.nix
++++ b/pkgs/by-name/se/serve/package.nix
+@@ -17,6 +17,12 @@ buildNpmPackage (finalAttrs: {
+     hash = "sha256-lM04fuzgcLHz8/Jf4wJVYXveFcO6sFyJ9PQAcpweyjk=";
+   };
+ 
++  # This fails during `npmInstallHook` without patching
++  postPatch = ''
++    substituteInPlace package.json \
++      --replace-fail "prepare" "dont-prepare"
++  '';
++
+   npmDeps = null;
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+@@ -28,11 +34,19 @@ buildNpmPackage (finalAttrs: {
+   nativeBuildInputs = [ pnpm_10 ];
+   npmConfigHook = pnpmConfigHook;
+ 
+-  dontNpmBuild = true;
++  npmBuildScript = "compile";
++  dontNpmBuild = false;
+ 
+-  # takes too long to finish
++  # Use pnpm to prune deps instead
+   dontNpmPrune = true;
+ 
++  preInstall = ''
++    CI=true pnpm prune --prod --ignore-scripts
++    # Clean up broken symlinks left behind by `pnpm prune`
++    # https://github.com/pnpm/pnpm/issues/3645
++    find node_modules -xtype l -delete
++  '';
++
+   meta = {
+     description = "Static file serving and directory listing";
+     homepage = "https://github.com/vercel/serve";
