@@ -1,38 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/30] python3Packages.boto3-stubs: 1.43.115 -> 1.43.116
-Date: Wed, 21 Oct 2026 09:29:28 +0000
-Message-ID: <576752.patch.55164e5fd160@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/30] python3Packages.mypy-boto3-autoscaling: 1.43.80 -> 1.43.117
+Date: Wed, 21 Oct 2026 09:29:29 +0000
+Message-ID: <576752.patch.931759471f57@nixpkgs.nixlore.dev>
 In-Reply-To: <576752@nixpkgs.nixlore.dev>
 References: <576752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576752/commits/55164e5fd1607efd0c64fa93b37188ec2cf60c43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576752/commits/931759471f5722a1e8f64370a70ec7a2fbf7a508
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 5e188dd2e837..e760dd64063e 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 10fa95748501..dc06dfdf4893 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -147,8 +147,8 @@ in
+       "sha256-0QMHGUpHVdAUf8hw4RtgU3wManp26riDDbx49a9929U=";
  
- buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.43.115";
-+  version = "1.43.116";
-   pyproject = true;
+   mypy-boto3-autoscaling =
+-    buildMypyBoto3Package "autoscaling" "1.43.80"
+-      "sha256-cKf7AiygDC5u5F7FP/0L0hqQ6WpNvu3LzP6fIcZIF+M=";
++    buildMypyBoto3Package "autoscaling" "1.43.117"
++      "sha256-elsxYCZxud+9gTUnDUSHKg8b6BAAfxRf+WPSMJlIF5o=";
  
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-dxK78CHDkfjI1McgndwfAYtKNio1cyBYOSlxp+kDr4c=";
-+    hash = "sha256-TSXP/nmcSHWLqwChebc0DTXdHHNIfiiUIwmbrkJtNI0=";
-   };
- 
-   build-system = [ setuptools ];
+   mypy-boto3-autoscaling-plans =
+     buildMypyBoto3Package "autoscaling-plans" "1.43.0"
