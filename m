@@ -1,60 +1,84 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.18.0 -> 2.19.1
-Date: Wed, 21 Oct 2026 18:02:55 +0000
-Message-ID: <576932.c6322971511@nixpkgs.nixlore.dev>
-In-Reply-To: <576932@nixpkgs.nixlore.dev>
-References: <576932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dprint: use system CA by default
+Date: Wed, 21 Oct 2026 18:04:10 +0000
+Message-ID: <576933.c6322995985@nixpkgs.nixlore.dev>
+In-Reply-To: <576933@nixpkgs.nixlore.dev>
+References: <576933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576932#issuecomment-6322971511
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576933#issuecomment-6322995985
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#576932](https://github.com/NixOS/nixpkgs/pull/576932)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
-
-Command: `nixpkgs-review pr 576932`
-Commit: [`67d2f9c33d1875f6118e7d8a1be280a481b611a4`](https://github.com/NixOS/nixpkgs/commit/67d2f9c33d1875f6118e7d8a1be280a481b611a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67d2f9c33d1875f6118e7d8a1be280a481b611a4..pull/576932/head))
-Merge: [`2812aa32cdda48770d12fc4f03f4e5b4d529ef48`](https://github.com/NixOS/nixpkgs/commit/2812aa32cdda48770d12fc4f03f4e5b4d529ef48)
-
-Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/39646270561/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pocket-id
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pocket-id
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pocket-id
-
----
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 573409 --package nixosTests.pocket-id`
-Commit: `2af624e57790c748fb26e29bb45ec942f323dadf`
+Command: `nixpkgs-review pr 576933`
+Commit: `3d587ef620d38732dd16715e539dea903b0bed16`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 test built:
+  ✅ 15 packages built:
 
-- nixosTests.pocket-id
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+
+---
+### `aarch64-linux`
+
+  ✅ 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-biome
+
+---
+### `aarch64-darwin`
+
+  ✅ 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
