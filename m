@@ -1,17 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.104.1 -> 1.104.2
-Date: Wed, 21 Oct 2026 04:04:55 +0000
-Message-ID: <576637.c6307760947@nixpkgs.nixlore.dev>
-In-Reply-To: <576637@nixpkgs.nixlore.dev>
-References: <576637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lx-music-desktop: update electron to 44
+Date: Wed, 21 Oct 2026 04:07:39 +0000
+Message-ID: <576659.c6307794358@nixpkgs.nixlore.dev>
+In-Reply-To: <576659@nixpkgs.nixlore.dev>
+References: <576659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576637#issuecomment-6307760947
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576659#issuecomment-6307794358
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a release that isn't in the changelog, so it might be an unsupported release. We shouldn't be merging those, at least until they're in the changelog.
+Able to replicate on my machine. #576022 is the update PR.
 
-Also, the tests didn't pass per the pr description, so I want a chance to test those even if we don't merge this.
+@teutat3s Can you take a look at this? I do not really know what I'm looking at with Bazel.
