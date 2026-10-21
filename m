@@ -1,54 +1,77 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_12: bump webpki-root-certs to 1.0.10 and rustls-webpki to 0.103.16
-Date: Wed, 21 Oct 2026 08:31:54 +0000
-Message-ID: <576557.c6311629612@nixpkgs.nixlore.dev>
-In-Reply-To: <576557@nixpkgs.nixlore.dev>
-References: <576557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dms-shell: rename to dux-shell, 1.6.3 -> 2.0.0
+Date: Wed, 21 Oct 2026 08:32:10 +0000
+Message-ID: <576705.c6311635010@nixpkgs.nixlore.dev>
+In-Reply-To: <576705@nixpkgs.nixlore.dev>
+References: <576705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576557#issuecomment-6311629612
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576705#issuecomment-6311635010
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-Command: `nixpkgs-review pr 576557 --tests`
-Commit: `1e2989ebd45ea0e5fc49c6884d59ae697f9fa46f`
+Command: `nixpkgs-review pr 576705`
+Commit: [`b4c5f4881ef716466ac2d2771730dc558c792cc5`](https://github.com/NixOS/nixpkgs/commit/b4c5f4881ef716466ac2d2771730dc558c792cc5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4c5f4881ef716466ac2d2771730dc558c792cc5..pull/576705/head))
+Merge: [`df552803764f9db91fc3a0263ea7035b14a3a572`](https://github.com/NixOS/nixpkgs/commit/df552803764f9db91fc3a0263ea7035b14a3a572)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/39568961419/attempts/1
 
 ---
 ### `x86_64-linux`
+:fast_forward: 5 packages present in ofBorgs evaluation, but not found in the checkout:
 
-  ❌ 3 packages failed to build:
+- dankcalendar
+- dgop
+- dms-greeter
+- dms-shell
+- dsearch
+:fast_forward: 2 packages blacklisted:
 
-- zulip
-- heroic-unwrapped
-- heroic
+- tests.nixos-functions.nixos-test
+- nixos-install-tools
+:white_check_mark: 5 packages built:
 
-  ✅ 10 tests built:
+- dux-calendar
+- dux-dgop
+- dux-greeter
+- dux-search
+- dux-shell
 
-- pnpm.tests.pnpm.opencloud.idp-web (pnpm_12.tests.pnpm.opencloud.idp-web)
-- pnpm.tests.pnpm.pnpm_11_v4 (pnpm_12.tests.pnpm.pnpm_11_v4)
-- pnpm.tests.version (pnpm_12.tests.version)
-- typescript-language-server.tests.version
-- pnpm.tests.pnpm.pnpm-fixup-state-db (pnpm_12.tests.pnpm.pnpm-fixup-state-db)
-- pnpm.tests.pnpm.opencloud.web (pnpm_12.tests.pnpm.opencloud.web)
-- pnpm.tests.pnpm.pnpm-empty-lockfile (pnpm_12.tests.pnpm.pnpm-empty-lockfile)
-- cf.tests.functional
-- umami.tests.umami
-- authelia.tests.authelia
+---
+### `aarch64-linux`
+:fast_forward: 5 packages present in ofBorgs evaluation, but not found in the checkout:
 
-  ✅ 9 packages built:
+- dankcalendar
+- dgop
+- dms-greeter
+- dms-shell
+- dsearch
+:fast_forward: 2 packages blacklisted:
 
-- authelia
-- tests.pnpm.pnpm-workspaces.structured (pnpm_12.tests.pnpm.pnpm-workspaces.structured, pnpm.tests.pnpm.pnpm-workspaces.structured)
-- tests.pnpm.pnpm-workspaces.legacy (pnpm.tests.pnpm.pnpm-workspaces.legacy, pnpm_12.tests.pnpm.pnpm-workspaces.legacy)
-- tests.pnpm.pnpm_12_v4 (pnpm.tests.pnpm.pnpm_12_v4, pnpm_12.tests.pnpm.pnpm_12_v4)
-- typescript-language-server
-- umami
-- pnpm (pnpm_12)
-- cf
-- bash-language-server
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 5 packages built:
+
+- dux-calendar
+- dux-dgop
+- dux-greeter
+- dux-search
+- dux-shell
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- dgop
+- dsearch
+:x: 2 packages failed to build:
+
+- dux-dgop
+- dux-search
