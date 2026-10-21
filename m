@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacious: fix plugin translations
-Date: Wed, 21 Oct 2026 08:49:26 +0000
-Message-ID: <575513.merged.1792572566@nixpkgs.nixlore.dev>
-In-Reply-To: <575513@nixpkgs.nixlore.dev>
-References: <575513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] survex: 1.4.22 -> 1.4.24
+Date: Wed, 21 Oct 2026 09:13:12 +0000
+Message-ID: <575057.r5597448309@nixpkgs.nixlore.dev>
+In-Reply-To: <575057@nixpkgs.nixlore.dev>
+References: <575057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575513
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575057#pullrequestreview-5597448309
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a551dbe1baa623df6cad54ff46309d69db39ad68.
+Approved.
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
