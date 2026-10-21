@@ -1,47 +1,44 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jaq: 3.1.0 -> 3.1.1
-Date: Wed, 21 Oct 2026 16:48:56 +0000
-Message-ID: <576921.patch.5889669fe964@nixpkgs.nixlore.dev>
-In-Reply-To: <576921@nixpkgs.nixlore.dev>
-References: <576921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terracotta: update lockfile
+Date: Wed, 21 Oct 2026 16:48:59 +0000
+Message-ID: <576906.c6321479331@nixpkgs.nixlore.dev>
+In-Reply-To: <576906@nixpkgs.nixlore.dev>
+References: <576906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576921/commits/5889669fe964b15d0841f90b6bef89d6c14178d3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576906#issuecomment-6321479331
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/01mf02/jaq/compare/v3.1.0...v3.1.1
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/01mf02/jaq/releases/tag/v3.1.1
-(cherry picked from commit e7750174dc6f527581ac2d498c202bf40196cc36)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 576906`
+Commit: [`18220e53c32c3620841538e952e1305d456461cf`](https://github.com/NixOS/nixpkgs/commit/18220e53c32c3620841538e952e1305d456461cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18220e53c32c3620841538e952e1305d456461cf..pull/576906/head))
+Merge: [`ccefb725950d9b3ff47562dac66f6c0a1a0f0050`](https://github.com/NixOS/nixpkgs/commit/ccefb725950d9b3ff47562dac66f6c0a1a0f0050)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/39634778165/attempts/1
+
 ---
- pkgs/by-name/ja/jaq/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/by-name/ja/jaq/package.nix b/pkgs/by-name/ja/jaq/package.nix
-index d1f63072b49b..d3dd148209ac 100644
---- a/pkgs/by-name/ja/jaq/package.nix
-+++ b/pkgs/by-name/ja/jaq/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jaq";
--  version = "3.1.0";
-+  version = "3.1.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "01mf02";
-     repo = "jaq";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cwHYsLp9uBb3/etH0bGYzNLOJJypeE4qED7jTBESHiE=";
-+    hash = "sha256-/yAwLcPwfW5UH+PCCrsFaM0Nuk1S5QONLsNgvVCBLX8=";
-   };
- 
--  cargoHash = "sha256-9vLD5aYcnbdjQC+5FsTglLFYhbv/1lSqsfkD8oclwBs=";
-+  cargoHash = "sha256-5+IBUOTO7XNWogQBNEt8XydLZ1xTvldvx5lIfh7K0QA=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+- terracotta
+- hmcl
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- terracotta
+- hmcl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- hmcl
+- terracotta
