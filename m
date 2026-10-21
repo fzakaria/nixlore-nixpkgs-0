@@ -1,53 +1,55 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kvmfr: signed with .ko.cer
-Date: Wed, 21 Oct 2026 15:02:28 +0000
-Message-ID: <576883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foundationdb: fix build with GCC 16
+Date: Wed, 21 Oct 2026 15:02:29 +0000
+Message-ID: <576882.patch.559d7a285e86@nixpkgs.nixlore.dev>
+In-Reply-To: <576882@nixpkgs.nixlore.dev>
+References: <576882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576883
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576882/commits/559d7a285e860d89b3a6f4158c26fa88ddd1de65
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+GCC 16 no longer includes <cstdint> transitively:
+ClientWorkload.h:55: error: 'uint64_t' does not name a type
 
-Updated this to use properly signed modules.
-
-https://github.com/NixOS/nixpkgs/pull/571181
-
-Used claude and gpt to check some things.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576883
-base-commit: 6fea7ad0fbe45f1d17f19cfced9dd0a843f0b148
+ .../fo/foundationdb/fix-missing-cstdint.patch       | 13 +++++++++++++
+ pkgs/by-name/fo/foundationdb/package.nix            |  1 +
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/by-name/fo/foundationdb/fix-missing-cstdint.patch
+
+diff --git a/pkgs/by-name/fo/foundationdb/fix-missing-cstdint.patch b/pkgs/by-name/fo/foundationdb/fix-missing-cstdint.patch
+new file mode 100644
+index 000000000000..9abf985b81fb
+--- /dev/null
++++ b/pkgs/by-name/fo/foundationdb/fix-missing-cstdint.patch
+@@ -0,0 +1,13 @@
++ClientWorkload.h uses fixed-width integer types, so include <cstdint>
++explicitly rather than relying on transitive includes removed in GCC 16.
++
++--- a/bindings/c/foundationdb/ClientWorkload.h
+++++ b/bindings/c/foundationdb/ClientWorkload.h
++@@ -21,6 +21,7 @@
++ #pragma once
++ #ifndef CLIENT_WORKLOAD_H
++ #define CLIENT_WORKLOAD_H
+++#include <cstdint>
++ #include <string>
++ #include <vector>
++ #include <functional>
+diff --git a/pkgs/by-name/fo/foundationdb/package.nix b/pkgs/by-name/fo/foundationdb/package.nix
+index 965cb6485735..c5d5b44a55b2 100644
+--- a/pkgs/by-name/fo/foundationdb/package.nix
++++ b/pkgs/by-name/fo/foundationdb/package.nix
+@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./disable-flowbench.patch
+     ./don-t-use-static-boost-libs.patch
++    ./fix-missing-cstdint.patch
+     # <https://github.com/apple/foundationdb/pull/12373>
+     ./fix-toml11-4.0.patch
+     # GetMsgpack: add 4+ versions of upstream
