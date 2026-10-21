@@ -1,15 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsrouter: 0-unstable-2026-09-22 -> 0-unstable-2026-05-15
-Date: Wed, 21 Oct 2026 09:26:44 +0000
-Message-ID: <576388.c6312625884@nixpkgs.nixlore.dev>
-In-Reply-To: <576388@nixpkgs.nixlore.dev>
-References: <576388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] [26.05] electron_{42,43,44}: updates
+Date: Wed, 21 Oct 2026 09:36:43 +0000
+Message-ID: <576479.c6312807040@nixpkgs.nixlore.dev>
+In-Reply-To: <576479@nixpkgs.nixlore.dev>
+References: <576479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576388#issuecomment-6312625884
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576479#issuecomment-6312807040
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao why has this been marked as a draft? Talking with @xsteadfastx on Matrix the original PR used the date of the PR as the version, instead of the date of the commit. So this fixes that :)
+building on x86_64-linux
