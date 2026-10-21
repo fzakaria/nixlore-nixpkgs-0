@@ -1,15 +1,30 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seerr: 3.5.0 -> 3.5.1
-Date: Wed, 21 Oct 2026 17:00:18 +0000
-Message-ID: <576914.c6321713134@nixpkgs.nixlore.dev>
-In-Reply-To: <576914@nixpkgs.nixlore.dev>
-References: <576914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edhm-ui: 3.0.72 -> 3.0.74
+Date: Wed, 21 Oct 2026 17:00:25 +0000
+Message-ID: <576629.c6321715658@nixpkgs.nixlore.dev>
+In-Reply-To: <576629@nixpkgs.nixlore.dev>
+References: <576629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576914#issuecomment-6321713134
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576629#issuecomment-6321715658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, but I also am not sure why this change justifies potentially restarting people's services (and Hydra builds). IMO not every bump is worth merging and we should be more judicious (and look at diffs of bumps we propose).
+@GraysonTinker wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: GraysonTinker is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: GraysonTinker is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
