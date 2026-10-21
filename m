@@ -1,78 +1,49 @@
-From: "eihqnh" <eihqnh@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/crowdsec: escape % in tmpfiles f+ payloads (profiles with Sprintf("%dh") are never written)
-Date: Wed, 21 Oct 2026 01:42:49 +0000
-Message-ID: <576635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] requests-hardened: fix build with current uv-build
+Date: Wed, 21 Oct 2026 01:43:02 +0000
+Message-ID: <576636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576635
-X-GitHub-Login: eihqnh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576636
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
+the upstream pyproject.toml pins uv_build>=0.11.0,<0.12.0 which is incompatible with the current version of uv-build in nixpkgs. this removes the upper bound via substituteInPlace to allow the build to succeed.
 
-The crowdsec module writes generated files (e.g. `/etc/crowdsec/profiles.yaml`) via `systemd.tmpfiles` `f+` rules, but puts the generated content into the `argument` field without escaping `%`. `systemd-tmpfiles` expands specifiers in `argument`, so a `%` coming from user config is treated as a specifier. `%d` is not a valid tmpfiles specifier, so the rule is rejected and the file is never written.
+## Things done
 
-The failure is silent: `systemd-tmpfiles` exits with 65 (`DATAERR`), which is listed in `SuccessExitStatus` of the NixOS tmpfiles service, so `nixos-rebuild switch` does not report an error.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-## Reproduction
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```nix
-services.crowdsec = {
-  enable = true;
-  settings.profiles = [{
-    name = "test";
-    filters = [ "Alert.Remediation == true" ];
-    decisions = [{
-      type = "ban";
-      duration_expr = "Sprintf('%dh', 4)";
-    }];
-  }];
-};
-```
-
-After `nixos-rebuild switch`:
-
-```
-systemd-tmpfiles[...]: Failed to substitute specifiers in argument: Invalid slot
-```
-
-and `/etc/crowdsec/profiles.yaml` does not exist.
-
-`Sprintf('%dh', ...)` is the documented way to use `duration_expr`, so this is not an exotic configuration.
-
-## Cause
-
-In `nixos/modules/services/security/crowdsec/default.nix`:
-
-```nix
-createFile = dstPath: content: {
-  name = dstPath;
-  value."f+" = {
-    user = cfg.user;
-    group = cfg.group;
-    argument = content;   # not escaped
-  };
-};
-```
-
-`tmpfiles.d(5)` states: "Specifiers can be used in the "path" and "argument" fields. An unknown or unresolvable specifier is treated as invalid configuration."
-
-## Suggested fix
-
-Escape `%` in the payload:
-
-```nix
-argument = lib.replaceStrings [ "%" ] [ "%%" ] content;
-```
-
-This should ideally apply to all `f+` entries (profiles, console, acquisitions, simulation), or those files could be generated in the store and referenced via `L+`/`C+` instead.
-
-## Environment
-
-- nixpkgs: `02c087f3fe673c9e317f206a627cb6b910336dbe` (nixos-unstable)
-- systemd: 262
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/576635
+GitHub: https://github.com/NixOS/nixpkgs/pull/576636
+base-commit: 59864055c53a30eb64855473f96cf7a834c77fb2
