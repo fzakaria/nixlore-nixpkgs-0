@@ -1,19 +1,48 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factor-lang: 0.101 -> 0.102; Switch to pcre2; mark old versions for removal
-Date: Wed, 21 Oct 2026 10:51:17 +0000
-Message-ID: <573955.c6314152206@nixpkgs.nixlore.dev>
-In-Reply-To: <573955@nixpkgs.nixlore.dev>
-References: <573955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidcraft: init at 0.51.2
+Date: Wed, 21 Oct 2026 11:40:48 +0000
+Message-ID: <573809.c6315019710@nixpkgs.nixlore.dev>
+In-Reply-To: <573809@nixpkgs.nixlore.dev>
+References: <573809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573955#issuecomment-6314152206
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573809#issuecomment-6315019710
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good news! I was able to attack the caching problem for application deployment.
+## :x: `nixpkgs-review` result
 
-Introducing a `factor-packages.staging-images` package that enables `buildFactorApplication` to use staging images to speed up deployment.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfc8b68`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfc8b68b8d5385e0d2a5c41c2cb91a9a6cb08a5a))
 
-@mrjbq7 Could you take a look at `staging.nix`? What I want to happen here is that Factor build all possible staging images that a user could want. How could that be done?
+Command: `nixpkgs-review pr 573809`
+Commit: [`365c73f720f31285bd37ddd8c437b45325dbc269`](https://github.com/NixOS/nixpkgs/commit/365c73f720f31285bd37ddd8c437b45325dbc269) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/365c73f720f31285bd37ddd8c437b45325dbc269..pull/573809/head))
+Merge: [`29bf823f9741bebb034abbc1d1adee5ed0e350c5`](https://github.com/NixOS/nixpkgs/commit/29bf823f9741bebb034abbc1d1adee5ed0e350c5)
+
+Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/39590078161/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- solidcraft
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- solidcraft
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- solidcraft
