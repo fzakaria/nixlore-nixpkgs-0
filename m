@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: set PYTHONPATH so subprocesses can find dependencies
-Date: Wed, 21 Oct 2026 13:14:41 +0000
-Message-ID: <575605.c6316983753@nixpkgs.nixlore.dev>
-In-Reply-To: <575605@nixpkgs.nixlore.dev>
-References: <575605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: fix name
+Date: Wed, 21 Oct 2026 13:45:08 +0000
+Message-ID: <575686.r5600709995@nixpkgs.nixlore.dev>
+In-Reply-To: <575686@nixpkgs.nixlore.dev>
+References: <575686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575605#issuecomment-6316983753
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575686#pullrequestreview-5600709995
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't we get this from an env while building?
+Approved.
+
+Reviewed-by: repparw <repparw@users.noreply.github.com>
