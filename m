@@ -1,41 +1,75 @@
-From: "Kihara777" <Kihara777@users.noreply.github.com>
+From: "VAWVAW" <VAWVAW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-bilibili-stream: 2.1.5 -> 2.1.6
-Date: Wed, 21 Oct 2026 10:27:14 +0000
-Message-ID: <576741.r5598303595@nixpkgs.nixlore.dev>
-In-Reply-To: <576741@nixpkgs.nixlore.dev>
-References: <576741@nixpkgs.nixlore.dev>
+Subject: Build failure: todoman
+Date: Wed, 21 Oct 2026 10:29:54 +0000
+Message-ID: <576770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576741#pullrequestreview-5598303595
-X-GitHub-Login: Kihara777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576770
+X-GitHub-Login: VAWVAW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-# Release Notes for bilibili-stream-for-obs
+- Unstable (26.11)
 
-## [2.1.6] - 2026-10-21
+### Steps to reproduce
 
-### Improvements
+Build `todoman` on `nixos-unstable` or `master` (`ea03dba0d8ca`).
 
-- Network requests now run in the background, so the OBS UI no longer freezes (previously up to ~10s per request).
-- Menu actions are greyed out while a request is in flight, preventing duplicate submissions.
-- Exceptions in background tasks are caught and logged without affecting OBS.
+### Can Hydra reproduce this build failure?
 
-### Fixes
+Yes, Hydra can reproduce this build failure.
 
-- Start-stream failures no longer show a blank dialog; the error code is displayed when the error message is empty.
-- Hardened start-stream response parsing to report errors explicitly.
-- Category ids are parsed safely (no more `std::stoi` crash on malformed API data).
-- Length check added when reading `Set-Cookie` headers (out-of-bounds read fixed).
-- Corrected the macOS bundle id.
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/349778463
+
+### Relevant log output
+
+```console
+The HTML page is in .sphinx/singlehtml/singlehtml.
+Running phase: installSphinxPhase
+Executing installSphinxPhase
+rm: cannot remove '.sphinx/man/man/_static/jquery.js': No such file or directory
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.10, NixOS, 26.11 (Zokor), 26.11.20261015.fe13242`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - nixpkgs: `/nix/store/2g1ydkkflg5kl8hb1f8js0s0p9v4gl53-source`
+
+### Notify maintainers
+
+@antonmosich
 
 ---
 
-### AI assistance disclosure
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-This comment was drafted with accessibility assistance from an AI agent and reviewed by me.
 
-Reviewed-by: Kihara777 <Kihara777@users.noreply.github.com>
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/576770
