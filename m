@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tola: 0.8.0 -> 0.8.1
-Date: Wed, 21 Oct 2026 12:20:32 +0000
-Message-ID: <576712.c6315753019@nixpkgs.nixlore.dev>
-In-Reply-To: <576712@nixpkgs.nixlore.dev>
-References: <576712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hath-rust: 1.17.0 -> 1.18.0
+Date: Wed, 21 Oct 2026 12:20:57 +0000
+Message-ID: <576785.merged.1792585257@nixpkgs.nixlore.dev>
+In-Reply-To: <576785@nixpkgs.nixlore.dev>
+References: <576785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576712#issuecomment-6315753019
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576785
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I am very reluctant of merging a never-seen account into the maintainers list file. I am also reluctant of merging that new account to a `meta.maintainers`.
-
-You're very welcome to submit PRs for packages I maintain, but I think I will not merge `meta.maintainers` changes or `maintainers-list.nix` changes for some time.
-
-Sorry if that puts you off.
+Merged into master as 3504ce52edccab1cc31d5227a4b21ffdb7a938a7.
