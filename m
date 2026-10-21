@@ -1,15 +1,24 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {tor,mullvad}-browser: 15.0.25 -> 15.0.26
-Date: Wed, 21 Oct 2026 13:52:19 +0000
-Message-ID: <576838.merged.1792590739@nixpkgs.nixlore.dev>
-In-Reply-To: <576838@nixpkgs.nixlore.dev>
-References: <576838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] {tor,mullvad}-browser: 15.0.25 -> 15.0.26
+Date: Wed, 21 Oct 2026 13:52:49 +0000
+Message-ID: <576849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576838
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576849
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0c2a64b396c57285fc8106efca4ac0421559ba5.
+Bot-based backport to `release-26.05`, triggered by a label in #576838.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576849
+base-commit: bf209f2d0d3dbaae60131802d5a408ad98ba52a7
