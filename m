@@ -1,40 +1,51 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] imgui: 1.91.4 -> 1.93.0
-Date: Wed, 21 Oct 2026 05:12:32 +0000
-Message-ID: <576692.patch.909b5b0525fb@nixpkgs.nixlore.dev>
-In-Reply-To: <576692@nixpkgs.nixlore.dev>
-References: <576692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave{,-origin}: convert all sha256 to hash in fetchurl
+Date: Wed, 21 Oct 2026 05:15:53 +0000
+Message-ID: <576693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576692/commits/909b5b0525fbd93fc79da038cc2c31fb6bc9b85f
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576693
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imgui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changed update script and manually run the script.
 
-diff --git a/pkgs/by-name/im/imgui/package.nix b/pkgs/by-name/im/imgui/package.nix
-index 2b9f1697608f..ee6b778abebf 100644
---- a/pkgs/by-name/im/imgui/package.nix
-+++ b/pkgs/by-name/im/imgui/package.nix
-@@ -73,7 +73,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imgui";
--  version = "1.91.4";
-+  version = "1.93.0";
-   outputs = [
-     # Note: no "dev" because vcpkg installs include/ and imgui-config.cmake
-     # into different prefixes but expects the merged layout at import time
-@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ocornut";
-     repo = "imgui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6j4keBOAzbBDsV0+R4zTNlsltxz2dJDGI43UIrHXDNM=";
-+    hash = "sha256-NCD0li4ECPSFhhU0egSWMiYNBKSJDoB80rSOUiRAQ6c=";
-   };
- 
-   cmakeRules = "${vcpkgSource}/ports/imgui";
+Part of https://github.com/NixOS/nixpkgs/issues/325892
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576693
+base-commit: 65ac15a93954a6069e018e06649c739dbad183fc
