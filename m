@@ -1,17 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kernel updates for 2026-10-21
-Date: Wed, 21 Oct 2026 09:47:31 +0000
-Message-ID: <576744.r5597850422@nixpkgs.nixlore.dev>
-In-Reply-To: <576744@nixpkgs.nixlore.dev>
-References: <576744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dms-shell: rename to dux-shell, 1.6.3 -> 2.0.0
+Date: Wed, 21 Oct 2026 09:48:28 +0000
+Message-ID: <576705.c6313023981@nixpkgs.nixlore.dev>
+In-Reply-To: <576705@nixpkgs.nixlore.dev>
+References: <576705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576744#pullrequestreview-5597850422
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576705#issuecomment-6313023981
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-Since this PR also causes 651 rebuilds, it may also be considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably either `staging-nixos` or `staging`).
+@marcusramberg @LuckShiba do you guys think we should rename the `danklinux` team to `duxlabs` instead to conform with this?
+
+https://github.com/user-attachments/assets/5fe30e23-faa2-424b-8641-3e0129475752
