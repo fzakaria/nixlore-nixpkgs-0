@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etlegacy-unwrapped: 2.86.1 -> 2.86.2, unbreak build
-Date: Wed, 21 Oct 2026 14:31:34 +0000
-Message-ID: <576286.merged.1792593094@nixpkgs.nixlore.dev>
-In-Reply-To: <576286@nixpkgs.nixlore.dev>
-References: <576286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nordvpn: add meshnet support
+Date: Wed, 21 Oct 2026 14:37:32 +0000
+Message-ID: <576413.c6318709386@nixpkgs.nixlore.dev>
+In-Reply-To: <576413@nixpkgs.nixlore.dev>
+References: <576413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576286
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576413#issuecomment-6318709386
+X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e6336b8b210320535f0bf5f54273b6594be5949.
+> @novalkun could you also kindly conduct a manual verification of the PR?
+
+Tested 0656322b on real hardware (NixOS 26.05 + unstable): meshnet comes up, my iOS phone shows as a connected peer, ping by meshnet IP works, fileshare works both ways, and /etc/hosts stays untouched. nordvpn.cli build and nixosTests.nordvpn pass too.
