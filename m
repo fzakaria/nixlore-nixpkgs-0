@@ -1,73 +1,34 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] php86: mark as insecure
-Date: Wed, 21 Oct 2026 13:59:58 +0000
-Message-ID: <576853.patch.60e2de1de6df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] php83: 8.3.35 -> 8.3.36, fixes CVE-2026-109618, CVE-2026-109619
+Date: Wed, 21 Oct 2026 13:59:59 +0000
+Message-ID: <576853.patch.8122eb15f960@nixpkgs.nixlore.dev>
 In-Reply-To: <576853@nixpkgs.nixlore.dev>
 References: <576853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576853/commits/60e2de1de6df17621d7de2f5bd9a2c0a39a92c5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576853/commits/8122eb15f960d1e04ab982e4ee971c374133a1e8
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No patches for the RC available.
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.3.36
 ---
- pkgs/development/interpreters/php/default.nix | 12 +++++++++++-
- pkgs/development/interpreters/php/generic.nix |  2 ++
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 223edd87419a..08111c15b8b0 100644
+index 08111c15b8b0..04355e47ef4b 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
-@@ -13,11 +13,17 @@ let
-       version,
-       hash ? null,
-       phpSrc ? null,
-+      knownVulnerabilities ? [ ],
-     }:
-     let
-       base = callPackage ./generic.nix {
-         stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
--        inherit version hash phpSrc;
-+        inherit
-+          version
-+          hash
-+          phpSrc
-+          knownVulnerabilities
-+          ;
-       };
-     in
-     base.withExtensions (
-@@ -88,5 +94,9 @@ in
-       url = "https://downloads.php.net/~svpernova09/php-${version}.tar.xz";
-       hash = "sha256-Ex+Hoga92QwXjY5E6AJDrgwzPEzuhTH2PRyqms3YaWo=";
-     };
-+    knownVulnerabilities = [
-+      "CVE-2026-109619"
-+      "CVE-2026-109618"
-+    ];
+@@ -77,8 +77,8 @@ let
+ in
+ {
+   php83 = mkPhp {
+-    version = "8.3.35";
+-    hash = "sha256-4nnZ7JDZvKuQDRRoFuWxHT6JJLgOK6NsfX2ufXHcvy0=";
++    version = "8.3.36";
++    hash = "sha256-RvS0XjaI7SsYGQFae1MsFbUcwFW907E/0A3f7r7tzV8=";
    };
- }
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index a1dcce92de39..6f00169e38f4 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -38,6 +38,7 @@ let
-       version,
-       phpSrc ? null,
-       hash ? null,
-+      knownVulnerabilities ? [ ],
-       extraPatches ? [ ],
-       packageOverrides ? (final: prev: { }),
-       phpAttrsOverrides ? (final: prev: { }),
-@@ -427,6 +428,7 @@ let
- 
-           meta = {
-             description = "HTML-embedded scripting language";
-+            inherit knownVulnerabilities;
-             homepage = "https://www.php.net/";
-             license = lib.licenses.php301;
-             mainProgram = "php";
+   php84 = mkPhp {
+     version = "8.4.26";
