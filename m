@@ -1,48 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-cli: 1.2.0 -> 1.3.0
-Date: Thu, 10 Dec 2026 06:29:14 +0000
-Message-ID: <600182.patch.ffbc9e604dd4@nixpkgs.nixlore.dev>
-In-Reply-To: <600182@nixpkgs.nixlore.dev>
-References: <600182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport 26.05] c-ares: 1.34.8 -> 1.34.9
+Date: Wed, 21 Oct 2026 18:02:19 +0000
+Message-ID: <576937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600182/commits/ffbc9e604dd4415ee5e0676bf5156e54d481520e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576937
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thunderbird-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #576217.
 
-diff --git a/pkgs/by-name/th/thunderbird-cli/package.nix b/pkgs/by-name/th/thunderbird-cli/package.nix
-index eed0ad304381..b3f7f463d5bf 100644
---- a/pkgs/by-name/th/thunderbird-cli/package.nix
-+++ b/pkgs/by-name/th/thunderbird-cli/package.nix
-@@ -7,7 +7,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "thunderbird-cli";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,14 +15,14 @@ buildNpmPackage (finalAttrs: {
-     owner = "vitalio-sh";
-     repo = "thunderbird-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jglSjseZXA5c2yRdIWkvNZHbQukPtey/jdvhltLCJX0=";
-+    hash = "sha256-n3aanZmpP7gZwTzqnHHE2Xr8v2lhyS2BMZE7x3xp8nc=";
-   };
- 
-   forceEmptyCache = true;
-   dontNpmBuild = true;
- 
-   npmWorkspace = "cli";
--  npmDepsHash = "sha256-XUm+rKsB757d9ptjwukncyrFvNT9PK1BNAQBVE6rIWE=";
-+  npmDepsHash = "sha256-UsDAcmRue0DBYGs3RmALe0UB0j9gs1poe9rbQkYbcSE=";
- 
-   # TODO: revisit this when https://github.com/NixOS/nixpkgs/pull/333759 has landed
-   postInstall = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576937
+base-commit: 718676873705dc90ea2e0fbf91fad5da750f2d6d
