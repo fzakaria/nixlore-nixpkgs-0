@@ -1,35 +1,49 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "FrdrCkII" <FrdrCkII@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ladybird: fix Rust compiler errors
-Date: Wed, 21 Oct 2026 07:24:58 +0000
-Message-ID: <576716.patch.33b183a337e8@nixpkgs.nixlore.dev>
-In-Reply-To: <576716@nixpkgs.nixlore.dev>
-References: <576716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] oxidns: init at 1.6.1
+Date: Wed, 21 Oct 2026 07:26:58 +0000
+Message-ID: <576717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576716/commits/33b183a337e87b19a1b008211ca6e718f1db124e
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576717
+X-GitHub-Login: FrdrCkII
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/ladybird/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-index 75bbd7e90ea6..b403aadaeb3b 100644
---- a/pkgs/by-name/la/ladybird/package.nix
-+++ b/pkgs/by-name/la/ladybird/package.nix
-@@ -107,6 +107,12 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     sed -i '/iconutil/d' UI/CMakeLists.txt
- 
-+
-+    # https://github.com/LadybirdBrowser/ladybird/pull/12751
-+    # New Rust releases can deprecate APIs used by this snapshot.
-+    substituteInPlace Meta/CMake/rust_crate.cmake \
-+      --replace-fail 'set(RUSTC_TARGET_FLAGS -Dwarnings ' 'set(RUSTC_TARGET_FLAGS '
-+
-     # Upstream suffixes its reduced FFmpeg build to coexist with system FFmpeg.
-     # Use nixpkgs' FFmpeg, which already provides the additional decoders.
-     substituteInPlace Meta/CMake/check_for_dependencies.cmake \
+Added the oxidns package and the NixOS module.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576717
+base-commit: d85a99edcdba35d9a9b9f9342821d2d33c575eb3
