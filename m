@@ -1,66 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop svsdep
-Date: Wed, 21 Oct 2026 22:35:23 +0000
-Message-ID: <577079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop svsdep
+Date: Wed, 21 Oct 2026 22:35:24 +0000
+Message-ID: <577079.patch.a1638a0bcee2@nixpkgs.nixlore.dev>
+In-Reply-To: <577079@nixpkgs.nixlore.dev>
+References: <577079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577079/commits/a1638a0bcee2d98f4afbb24547391e08c656b212
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576595.
+Inactive since 2018, see https://github.com/NixOS/nixpkgs/issues/576595
 
-@svsdep was last active in nixpkgs in [March 2018](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Asvsdep). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
-
-@svsdep, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
-```
-rg "svsdep"
-maintainers/maintainer-list.nix
-28589:  svsdep = {
-28590:    email = "svsdep@gmail.com";
-28591:    github = "svsdep";
-
-pkgs/by-name/ke/keepass-keepassrpc/package.nix
-25:        svsdep
-```
-`keepass-keepassrpc` keeps @mgregoire as a maintainer, so nothing is orphaned.
-
-Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577079
-base-commit: 0f584e7c37a52b38bb201f5e7b8d66a74bf62d6a
+ maintainers/maintainer-list.nix                | 6 ------
+ pkgs/by-name/ke/keepass-keepassrpc/package.nix | 5 +----
+ 2 files changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b53c3f251ec..4535d07871a4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28586,12 +28586,6 @@
+     githubId = 850665;
+     name = "Shaw Vrana";
+   };
+-  svsdep = {
+-    email = "svsdep@gmail.com";
+-    github = "svsdep";
+-    githubId = 36695359;
+-    name = "Vasyl Solovei";
+-  };
+   swaggeroo = {
+     email = "swaggerooo@pm.me";
+     github = "swaggeroo";
+diff --git a/pkgs/by-name/ke/keepass-keepassrpc/package.nix b/pkgs/by-name/ke/keepass-keepassrpc/package.nix
+index 6c2a56e7d474..88bc21aadcc0 100644
+--- a/pkgs/by-name/ke/keepass-keepassrpc/package.nix
++++ b/pkgs/by-name/ke/keepass-keepassrpc/package.nix
+@@ -21,10 +21,7 @@ let
+       homepage = "https://github.com/kee-org/keepassrpc";
+       platforms = [ "x86_64-linux" ];
+       license = lib.licenses.gpl2;
+-      maintainers = with lib.maintainers; [
+-        svsdep
+-        mgregoire
+-      ];
++      maintainers = with lib.maintainers; [ mgregoire ];
+     };
+ 
+     dontUnpack = true;
