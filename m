@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vifm-full: 0.14.4 -> 0.14.5
-Date: Wed, 21 Oct 2026 23:07:15 +0000
-Message-ID: <576553.merged.1792624035@nixpkgs.nixlore.dev>
-In-Reply-To: <576553@nixpkgs.nixlore.dev>
-References: <576553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boohu: 0.14.0 -> 0.14.1
+Date: Wed, 21 Oct 2026 23:09:52 +0000
+Message-ID: <576502.c6328598006@nixpkgs.nixlore.dev>
+In-Reply-To: <576502@nixpkgs.nixlore.dev>
+References: <576502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576553
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576502#issuecomment-6328598006
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7aed7105359b251c25f9e26c001d89e4340fa265.
+> nevermind, i found it
+
+Thank you, next time I will include that info too if it is not directly in meta.homepage. :)
