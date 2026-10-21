@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudflared: 2026.10.1 -> 2026.10.3
-Date: Wed, 21 Oct 2026 10:01:59 +0000
-Message-ID: <576762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudflared: 2026.10.1 -> 2026.10.3
+Date: Wed, 21 Oct 2026 10:02:00 +0000
+Message-ID: <576762.patch.6ed958b166ec@nixpkgs.nixlore.dev>
+In-Reply-To: <576762@nixpkgs.nixlore.dev>
+References: <576762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576762/commits/6ed958b166ece07c2ef51894610b876cbcda6a93
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,28 @@ Content-Transfer-Encoding: 8bit
 https://github.com/cloudflare/cloudflared/releases/tag/2026.10.3
 Diff: https://github.com/cloudflare/cloudflared/compare/2026.10.1...2026.10.3
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ryan Omasta <git@ryand.ca>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576762
-base-commit: 115b9ea6f93fc0979711433a7f37706219694845
+ pkgs/by-name/cl/cloudflared/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cloudflared/package.nix b/pkgs/by-name/cl/cloudflared/package.nix
+index 10932c387536..e5a980f64637 100644
+--- a/pkgs/by-name/cl/cloudflared/package.nix
++++ b/pkgs/by-name/cl/cloudflared/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "cloudflared";
+-  version = "2026.10.1";
++  version = "2026.10.3";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "cloudflared";
+     tag = finalAttrs.version;
+-    hash = "sha256-dbpFR4X7Y+4BzwrHoJ6UGWZ+pwtggnsh00ETFAbfFoY=";
++    hash = "sha256-k1OMkHHItOT5VHhQqgC8ODm/RCJEtwtZi0Lxyf/esLg=";
+   };
+ 
+   vendorHash = "sha256-KqTLXEm0jxJ1TsyYzxAwYMe8niIgJxBHQPz/aZKmS40=";
