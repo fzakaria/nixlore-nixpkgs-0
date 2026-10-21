@@ -1,30 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ledger-live-desktop: 4.23.0 -> 4.24.0
-Date: Wed, 21 Oct 2026 08:30:29 +0000
-Message-ID: <576724.c6311602033@nixpkgs.nixlore.dev>
-In-Reply-To: <576724@nixpkgs.nixlore.dev>
-References: <576724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_12: bump webpki-root-certs to 1.0.10 and rustls-webpki to 0.103.16
+Date: Wed, 21 Oct 2026 08:31:54 +0000
+Message-ID: <576557.c6311629612@nixpkgs.nixlore.dev>
+In-Reply-To: <576557@nixpkgs.nixlore.dev>
+References: <576557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576724#issuecomment-6311602033
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576557#issuecomment-6311629612
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyanloutre wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: nyanloutre is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 576557 --tests`
+Commit: `1e2989ebd45ea0e5fc49c6884d59ae697f9fa46f`
+
+---
+### `x86_64-linux`
+
+  ❌ 3 packages failed to build:
+
+- zulip
+- heroic-unwrapped
+- heroic
+
+  ✅ 10 tests built:
+
+- pnpm.tests.pnpm.opencloud.idp-web (pnpm_12.tests.pnpm.opencloud.idp-web)
+- pnpm.tests.pnpm.pnpm_11_v4 (pnpm_12.tests.pnpm.pnpm_11_v4)
+- pnpm.tests.version (pnpm_12.tests.version)
+- typescript-language-server.tests.version
+- pnpm.tests.pnpm.pnpm-fixup-state-db (pnpm_12.tests.pnpm.pnpm-fixup-state-db)
+- pnpm.tests.pnpm.opencloud.web (pnpm_12.tests.pnpm.opencloud.web)
+- pnpm.tests.pnpm.pnpm-empty-lockfile (pnpm_12.tests.pnpm.pnpm-empty-lockfile)
+- cf.tests.functional
+- umami.tests.umami
+- authelia.tests.authelia
+
+  ✅ 9 packages built:
+
+- authelia
+- tests.pnpm.pnpm-workspaces.structured (pnpm_12.tests.pnpm.pnpm-workspaces.structured, pnpm.tests.pnpm.pnpm-workspaces.structured)
+- tests.pnpm.pnpm-workspaces.legacy (pnpm.tests.pnpm.pnpm-workspaces.legacy, pnpm_12.tests.pnpm.pnpm-workspaces.legacy)
+- tests.pnpm.pnpm_12_v4 (pnpm.tests.pnpm.pnpm_12_v4, pnpm_12.tests.pnpm.pnpm_12_v4)
+- typescript-language-server
+- umami
+- pnpm (pnpm_12)
+- cf
+- bash-language-server
