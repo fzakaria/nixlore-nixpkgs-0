@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripwire: 0.6.5 -> 0.6.8
-Date: Wed, 21 Oct 2026 23:58:44 +0000
-Message-ID: <577120.patch.38556f016a2c@nixpkgs.nixlore.dev>
-In-Reply-To: <577120@nixpkgs.nixlore.dev>
-References: <577120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miniflux: 2.3.3 -> 2.3.4
+Date: Wed, 21 Oct 2026 23:59:09 +0000
+Message-ID: <577121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577120/commits/38556f016a2c2d11b74527053cbff5694a133665
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577121
+X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/ripwire/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update miniflux to v2.3.3 
 
-diff --git a/pkgs/by-name/ri/ripwire/package.nix b/pkgs/by-name/ri/ripwire/package.nix
-index 87053062b64a..78849f36d78e 100644
---- a/pkgs/by-name/ri/ripwire/package.nix
-+++ b/pkgs/by-name/ri/ripwire/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ripwire";
--  version = "0.6.5";
-+  version = "0.6.8";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "redhat-et";
-     repo = "ripwire";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6TeiT79KcEMhJI0HJIDTIOtrjmWgUxz8t8mkLpa2InQ=";
-+    hash = "sha256-F3jJkGOxlGtOgUYTgLyyQjpEu0RAmGDbkym7+JKm648=";
-   };
- 
-   # Unvendor tree-sitter
+Changelog: https://github.com/miniflux/v2/releases/tag/2.3.4
+
+
+## Things done
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577121
+base-commit: 24ef39abb78b9071e924cfd40fa74f569bd915b2
