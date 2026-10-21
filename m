@@ -1,19 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: set soname to libsqlite3.so.0
-Date: Tue, 20 Oct 2026 23:23:08 +0000
-Message-ID: <573565.c6304034207@nixpkgs.nixlore.dev>
-In-Reply-To: <573565@nixpkgs.nixlore.dev>
-References: <573565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/82] swift: 6.3.3 -> 6.4.0
+Date: Wed, 21 Oct 2026 01:35:43 +0000
+Message-ID: <574002.c6305832695@nixpkgs.nixlore.dev>
+In-Reply-To: <574002@nixpkgs.nixlore.dev>
+References: <574002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573565#issuecomment-6304034207
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574002#issuecomment-6305832695
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we start setting soname, then let's set the suffix to `.$version` instead of `.0`?
-
-> libsqlite3.so without version, and that isn't available on Debian without installing the dev packages for sqlite3.
-
-Does Debian also set up a link with the real version number?
+I fixed the SourceKit-LSP build failure on Linux. I also fixed a bug in `fetchSwiftPMDeps` that was exposed by trying to package Swift Bundler, which is still using a version 1 resolved file. I also added an update script helper that can be sequenced with other updaters to update SwiftPM deps (added for Swift Bundler but used with Swiftly in this PR). I also rebased on staging to fix the conflict with Handy.
