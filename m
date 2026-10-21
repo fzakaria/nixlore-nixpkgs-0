@@ -1,66 +1,52 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop derchris
-Date: Wed, 21 Oct 2026 22:45:37 +0000
-Message-ID: <577085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop derchris
+Date: Wed, 21 Oct 2026 22:45:38 +0000
+Message-ID: <577085.patch.35a7052070d5@nixpkgs.nixlore.dev>
+In-Reply-To: <577085@nixpkgs.nixlore.dev>
+References: <577085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577085/commits/35a7052070d57c1eade13fe0ce74c44592d0a7b2
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576595.
+Inactive since 2019, see https://github.com/NixOS/nixpkgs/issues/576595
 
-@derchrisuk was last active in nixpkgs in [October 2019](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Aderchrisuk). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
-
-@derchrisuk, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
-```
-rg "derchris"
-maintainers/maintainer-list.nix
-7114:  derchris = {
-7115:    email = "derchris@me.com";
-7116:    github = "derchrisuk";
-
-pkgs/by-name/xt/xtermcontrol/package.nix
-27:    maintainers = [ lib.maintainers.derchris ];
-```
-After this PR, `xtermcontrol` has no maintainers. It is tracked in #576945.
-
-Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577085
-base-commit: f8d2ebd582541ae4f55837d9f57c40f01b3b4f7a
+ maintainers/maintainer-list.nix          | 6 ------
+ pkgs/by-name/xt/xtermcontrol/package.nix | 2 +-
+ 2 files changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b53c3f251ec..e914bce4c920 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7111,12 +7111,6 @@
+     githubId = 7504556;
+     name = "Dennis Bogers";
+   };
+-  derchris = {
+-    email = "derchris@me.com";
+-    github = "derchrisuk";
+-    githubId = 706758;
+-    name = "Christian Gerbrandt";
+-  };
+   derdennisop = {
+     email = "dennish@wuitz.de";
+     github = "DerDennisOP";
+diff --git a/pkgs/by-name/xt/xtermcontrol/package.nix b/pkgs/by-name/xt/xtermcontrol/package.nix
+index 31fa41c84f95..4da28c0d32a9 100644
+--- a/pkgs/by-name/xt/xtermcontrol/package.nix
++++ b/pkgs/by-name/xt/xtermcontrol/package.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "http://thrysoee.dk/xtermcontrol";
+     license = lib.licenses.gpl2;
+     platforms = lib.platforms.unix;
+-    maintainers = [ lib.maintainers.derchris ];
++    maintainers = [ ];
+     mainProgram = "xtermcontrol";
+   };
+ })
