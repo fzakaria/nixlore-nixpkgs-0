@@ -1,35 +1,15 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] electron: add gn flag "v8_version_hash_salt_files"
-Date: Wed, 21 Oct 2026 12:11:28 +0000
-Message-ID: <576806.patch.11937e51f6bd@nixpkgs.nixlore.dev>
-In-Reply-To: <576806@nixpkgs.nixlore.dev>
-References: <576806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-next-26.05] nodejs_24: 24.22.0 -> 24.22.1
+Date: Wed, 21 Oct 2026 12:11:32 +0000
+Message-ID: <576787.c6315586042@nixpkgs.nixlore.dev>
+In-Reply-To: <576787@nixpkgs.nixlore.dev>
+References: <576787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576806/commits/11937e51f6bd020d015778accdc57ed4b32c5094
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576787#issuecomment-6315586042
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron/common.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-index 018dde1e2c50..051781071487 100644
---- a/pkgs/development/tools/electron/common.nix
-+++ b/pkgs/development/tools/electron/common.nix
-@@ -192,6 +192,12 @@ in
-       cd third_party/node
-       grep patch update_npm_deps | sh
-     )
-+
-+    gnFlags+=' v8_version_hash_salt_files=["//electron/patches/v8/.patches"'
-+    for patch in $(cat electron/patches/v8/.patches); do
-+      gnFlags+=",\"//electron/patches/v8/$patch\""
-+    done
-+    gnFlags+=']'
-   ''
-   + (base.preConfigure or "");
- 
+https://github.com/NixOS/nixpkgs/pull/576792 would need to land and be backported first
