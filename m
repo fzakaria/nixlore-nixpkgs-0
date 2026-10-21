@@ -1,10 +1,12 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.diff-cover: 10.5.1 -> 10.6.0
-Date: Wed, 21 Oct 2026 14:01:36 +0000
-Message-ID: <576855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.diff-cover: 10.5.1 -> 10.6.0
+Date: Wed, 21 Oct 2026 14:01:37 +0000
+Message-ID: <576855.patch.b0b73319da32@nixpkgs.nixlore.dev>
+In-Reply-To: <576855@nixpkgs.nixlore.dev>
+References: <576855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576855/commits/b0b73319da320fdc2b44111e7a580c9b58a422e3
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,82 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/Bachmann1234/diff_cover/releases/tag/v10.6.0
 
-Assisted by antigravity-cli (Gemini 3.8 Flash)
-fixes #576851
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Antigravity (Gemini 3.8 Flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576855
-base-commit: d0c2a64b396c57285fc8106efca4ac0421559ba5
+ .../python-modules/diff-cover/default.nix     | 26 +++++++------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/diff-cover/default.nix b/pkgs/development/python-modules/diff-cover/default.nix
+index cd0f94c3d789..56c4c4e0d005 100644
+--- a/pkgs/development/python-modules/diff-cover/default.nix
++++ b/pkgs/development/python-modules/diff-cover/default.nix
+@@ -3,10 +3,9 @@
+   buildPythonPackage,
+   chardet,
+   fetchPypi,
++  hatchling,
+   jinja2,
+-  jinja2-pluralize,
+   pluggy,
+-  poetry-core,
+   pycodestyle,
+   pyflakes,
+   pygments,
+@@ -19,26 +18,28 @@
+ 
+ buildPythonPackage rec {
+   pname = "diff-cover";
+-  version = "10.5.1";
++  version = "10.6.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "diff_cover";
+     inherit version;
+-    hash = "sha256-8clBfGIRHkCoHEgsaSxc3RMf+TMXuqmTBEyykZEuu6M=";
++    hash = "sha256-jRGU37U39wSArJfJxF3UByHPTDJsmQP76ZfbZ6TbYZU=";
+   };
+ 
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     chardet
+     jinja2
+-    jinja2-pluralize
+     pluggy
+     pygments
+-    tomli
+   ];
+ 
++  optional-dependencies = {
++    toml = [ tomli ];
++  };
++
+   nativeCheckInputs = [
+     pycodestyle
+     pyflakes
+@@ -48,16 +49,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = [
+-    # Tests check for flake8
+-    "file_does_not_exist"
+-    # Comparing console output doesn't work reliable
+-    "console"
+-    # Assertion failure
+-    "test_html_with_external_css"
+-    "test_style_defs"
+-  ];
+-
+   pythonImportsCheck = [ "diff_cover" ];
+ 
+   meta = {
+@@ -66,5 +57,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/Bachmann1234/diff_cover/releases/tag/v${version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ dzabraev ];
++    mainProgram = "diff-cover";
+   };
+ }
