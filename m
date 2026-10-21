@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edhm-ui: 3.0.72 -> 3.0.74
-Date: Wed, 21 Oct 2026 16:55:26 +0000
-Message-ID: <576629.c6321614802@nixpkgs.nixlore.dev>
-In-Reply-To: <576629@nixpkgs.nixlore.dev>
-References: <576629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seerr: 3.5.0 -> 3.5.1
+Date: Wed, 21 Oct 2026 16:55:36 +0000
+Message-ID: <576914.c6321618108@nixpkgs.nixlore.dev>
+In-Reply-To: <576914@nixpkgs.nixlore.dev>
+References: <576914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576629#issuecomment-6321614802
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576914#issuecomment-6321618108
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Uh.. that is bad @booxter but thanks for letting me know. I will edit the description.
