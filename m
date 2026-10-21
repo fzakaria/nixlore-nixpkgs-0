@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Periodic merge failure reporting
-Date: Wed, 21 Oct 2026 11:49:42 +0000
-Message-ID: <562905.c6315180996@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 11:56:51 +0000
+Message-ID: <562905.c6315311684@nixpkgs.nixlore.dev>
 In-Reply-To: <562905@nixpkgs.nixlore.dev>
 References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6315180996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6315311684
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
