@@ -1,73 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
-Date: Wed, 21 Oct 2026 00:54:32 +0000
-Message-ID: <534821.c6305271625@nixpkgs.nixlore.dev>
-In-Reply-To: <534821@nixpkgs.nixlore.dev>
-References: <534821@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 03:54:39 +0000
+Message-ID: <534821.rc4332872007@nixpkgs.nixlore.dev>
+In-Reply-To: <534821.patch.470365f638eb@nixpkgs.nixlore.dev>
+References: <534821@nixpkgs.nixlore.dev> <534821.patch.470365f638eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#issuecomment-6305271625
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#discussion_r4332872007
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/services/hardware/bezel.nix b/nixos/modules/services/hardware/bezel.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +      wantedBy = [ "default.target" ];
+> +      serviceConfig = {
+> +        ExecStart = lib.getExe cfg.package;
+> +        Restart = "always";
+> +        RestartSec = 3;
+> +      };
+> +      # Gesture commands run through `sh -c`
+> +      path = [ pkgs.bashNonInteractive ] ++ cfg.extraPackages;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
-
-Command: `nixpkgs-review pr 534821`
-Commit: [`03c45124197213efce850bd63e7ac017cb75261c`](https://github.com/NixOS/nixpkgs/commit/03c45124197213efce850bd63e7ac017cb75261c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03c45124197213efce850bd63e7ac017cb75261c..pull/534821/head))
-Merge: [`eacaed07afacba9b57b55e38692a3d8d9cee4412`](https://github.com/NixOS/nixpkgs/commit/eacaed07afacba9b57b55e38692a3d8d9cee4412)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39523506579/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/ykacmc41ng8q84sncdkpb9rwvshsb100-bezel-1.0.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/7hg07miz863mmhsg1kpdknz30wa3sb33-bezel-1.0.0
-```
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- bezel
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- bezel
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+I think `pkgs.bashNonInteractive` is unnecessary here because bezel already includes a [patch](https://github.com/Indra55/bezel/blob/main/flake.nix#L57)
