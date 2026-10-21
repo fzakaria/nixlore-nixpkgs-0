@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "byteflavour" <byteflavour@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.botocore: use certifi for the CA bundle
-Date: Wed, 21 Oct 2026 20:15:17 +0000
-Message-ID: <576583.r5605653125@nixpkgs.nixlore.dev>
-In-Reply-To: <576583@nixpkgs.nixlore.dev>
-References: <576583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perses: 0.54.0 -> 0.55.0
+Date: Wed, 21 Oct 2026 20:16:12 +0000
+Message-ID: <576872.c6325595270@nixpkgs.nixlore.dev>
+In-Reply-To: <576872@nixpkgs.nixlore.dev>
+References: <576872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576583#pullrequestreview-5605653125
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576872#issuecomment-6325595270
+X-GitHub-Login: byteflavour
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Good point, thanks. Picking out two of them does suggest that fixing those is enough. I've reduced the release note to a single sentence that points to the upstream upgrade guide.
 
-Why would we not use what botocore does upstream, i.e., rely on certifi? See https://github.com/boto/botocore/blob/1.43.117/botocore/httpsession.py#L96.
-Certifi was patched to honor `NIX_SSL_CERT_FILE` in https://github.com/NixOS/nixpkgs/pull/205127.
-Feel free to add support for `SSL_CERT_FILE`.
+(Drafted with Claude Code (Claude Opus 5.5) and reviewed by me.)
