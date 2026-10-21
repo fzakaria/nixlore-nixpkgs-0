@@ -1,47 +1,76 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ratarmount: fix build
-Date: Wed, 21 Oct 2026 12:37:02 +0000
-Message-ID: <576818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ratarmountcore: 0.10.1 -> 0.11.1
+Date: Wed, 21 Oct 2026 12:37:03 +0000
+Message-ID: <576818.patch.25e6c983186a@nixpkgs.nixlore.dev>
+In-Reply-To: <576818@nixpkgs.nixlore.dev>
+References: <576818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576818/commits/25e6c983186adda0f5e54f588f47539af7b5d679
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576818
-base-commit: 9383f6adb67353305a158742eef66b9607df512a
+ .../python-modules/ratarmountcore/default.nix | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ratarmountcore/default.nix b/pkgs/development/python-modules/ratarmountcore/default.nix
+index 865014c7067a..70a909c31b6e 100644
+--- a/pkgs/development/python-modules/ratarmountcore/default.nix
++++ b/pkgs/development/python-modules/ratarmountcore/default.nix
+@@ -11,33 +11,35 @@
+   writableTmpDirAsHomeHook,
+   rapidgzip,
+   rarfile,
+-  setuptools,
++  setuptools_80,
+   zstandard, # Python bindings
+   zstd, # System tool
++  pypdf,
++  pillow,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ratarmountcore";
+-  version = "0.10.1";
++  version = "0.11.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mxmlnkn";
+     repo = "ratarmount";
+     tag = "core-v${version}";
+-    hash = "sha256-7xknOpJIjXMr7Z7JD3Jn3oma63hbEZcj/1zQ6FAp5aA=";
++    hash = "sha256-ScGmLLQPKt80fzNZgwRlsnHKK1DdmlXjOgjxv6hUb0E=";
+     fetchSubmodules = true;
+   };
+ 
+   sourceRoot = "${src.name}/core";
+ 
+   postPatch = ''
+-    substituteInPlace tests/test_AutoMountLayer.py \
+-      --replace-fail 'f"tests/{name}.tgz.tgz.gz"' 'os.path.join(os.path.dirname(__file__), f"../../tests/{name}.tgz.tgz.gz")' \
+-      --replace-fail 'copy_test_file("tests/double-compressed-nested-tar.tgz.tgz")' 'copy_test_file(os.path.join(os.path.dirname(__file__), "../../tests/double-compressed-nested-tar.tgz.tgz"))'
++    substituteInPlace tests/test_formats.py --replace-fail \
++      '"tests/single-file.tar"' \
++      '"single-file.tar"' \
+   '';
+ 
+-  build-system = [ setuptools ];
++  build-system = [ setuptools_80 ];
+ 
+   optional-dependencies = {
+     full = [
+@@ -53,6 +55,10 @@ buildPythonPackage rec {
+     rar = [ rarfile ];
+     xz = [ python-xz ];
+     zstd = [ indexed-zstd ];
++    pdf = [
++      pypdf
++      pillow
++    ];
+   };
+ 
+   nativeCheckInputs = [
