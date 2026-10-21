@@ -1,44 +1,322 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shipwright: 9.3.0 -> 9.3.1
-Date: Wed, 21 Oct 2026 10:01:41 +0000
-Message-ID: <575775.c6313275332@nixpkgs.nixlore.dev>
-In-Reply-To: <575775@nixpkgs.nixlore.dev>
-References: <575775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/84] maven: 3.9.16 -> 3.10.0
+Date: Wed, 21 Oct 2026 10:56:40 +0000
+Message-ID: <575970.c6314242366@nixpkgs.nixlore.dev>
+In-Reply-To: <575970@nixpkgs.nixlore.dev>
+References: <575970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575775#issuecomment-6313275332
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575970#issuecomment-6314242366
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 575775`
-Commit: [`de3cc27942893754477065e986e728a61a00c883`](https://github.com/NixOS/nixpkgs/commit/de3cc27942893754477065e986e728a61a00c883) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de3cc27942893754477065e986e728a61a00c883..pull/575775/head))
-Merge: [`f0b2aa9ee1b1f957461654d817796b222d48f0a7`](https://github.com/NixOS/nixpkgs/commit/f0b2aa9ee1b1f957461654d817796b222d48f0a7)
-
-Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/39580651915/attempts/1
+Command: `nixpkgs-review pr 575970`
+Commit: `89aec6e40d75e8d8734639e40840f3c7e66303e1`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  ⏩ 2 packages marked as broken and skipped:
 
-- shipwright
+- intellij-idea-oss
+- pycharm-oss
+
+  ✅ 102 packages built:
+
+- anyk
+- authentik-outposts.proxy
+- apgdiff
+- authentik-outposts.ldap
+- bytecode-viewer
+- authentik-outposts.radius
+- asciidoc-full-with-plugins
+- asciidoc-full
+- certificate-ripper
+- cfr
+- checkstyle
+- clevis
+- cratedb
+- commafeed
+- digital
+- exificient
+- filius
+- fop
+- gephi
+- ghidra-extensions.ghidra-delinker-extension
+- cryptomator
+- cryptomator-cli
+- h2
+- forge-mtg
+- global-platform-pro
+- dependency-track
+- java-language-server
+- igraph_0
+- jchempaint
+- gol
+- jnr-posix
+- graphhopper
+- joularjx
+- jpmml-evaluator
+- jsign
+- jugglinglab
+- jol
+- jmc2obj
+- keycloakPlugins.keycloak-2fa-app-authenticator
+- keycloakPlugins.keycloak-2fa-email-authenticator
+- jaxodraw
+- hal-hardware-analyzer
+- keycloakPlugins.keycloak-enforce-mfa-authenticator
+- keycloakPlugins.keycloak-home-idp-discovery
+- disorderfs
+- keycloakPlugins.keycloak-orgs
+- keycloakPlugins.keycloak-remember-me-authenticator
+- keycloakPlugins.keycloak-magic-link
+- keycloakPlugins.keycloak-discord
+- kotlin-interactive-shell
+- keycloak-config-cli
+- lemminx
+- lizzieyzy
+- keycloakPlugins.keycloak-restrict-client-auth
+- kotlin-language-server
+- maven (maven3)
+- gpsbabel-gui
+- miktex
+- mmj2
+- mustang-cli
+- mvnd
+- megabasterd
+- keycloakPlugins.keycloak-secrets-vault-provider
+- mariadb-connector-java
+- keycloakPlugins.keycloak-2fa-sms-authenticator
+- openapi-generator-cli
+- opendataloader-pdf
+- intellij-idea
+- open-pdf-sign
+- rep (kakounePlugins.rep)
+- nzbhydra2
+- openrefine
+- luksmeta
+- s3proxy
+- ninjabrain-bot
+- schemaspy
+- secp256k1-jdk
+- pdfsam-basic
+- sonar-scanner-cli
+- slipstream
+- sonarlint-ls
+- protege
+- sqlline
+- swagger-codegen3
+- tabula-java
+- sonar-scanner-cli-minimal
+- tika
+- trimmomatic
+- sportstracker
+- vatprism
+- quark-goldleaf
+- verapdf
+- warpgate
+- zxing
+- polyglot
+- verapdf-gui
+- tuxguitar
+- tang
+- scenebuilder
+- ns-usbloader
+- authentik
+- tinymediamanager
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  ⏩ 2 packages marked as broken and skipped:
 
-- shipwright
+- intellij-idea-oss
+- pycharm-oss
+
+  ✅ 98 packages built:
+
+- anyk
+- apgdiff
+- authentik-outposts.ldap
+- authentik-outposts.proxy
+- authentik-outposts.radius
+- bytecode-viewer
+- certificate-ripper
+- cfr
+- checkstyle
+- digital
+- cryptomator-cli
+- filius
+- fop
+- forge-mtg
+- gephi
+- exificient
+- global-platform-pro
+- gol
+- gpsbabel-gui
+- graphhopper
+- dependency-track
+- ghidra-extensions.ghidra-delinker-extension
+- igraph_0
+- hal-hardware-analyzer
+- h2
+- jaxodraw
+- jchempaint
+- jmc2obj
+- jnr-posix
+- jol
+- joularjx
+- jpmml-evaluator
+- jsign
+- jugglinglab
+- java-language-server
+- keycloak-config-cli
+- keycloakPlugins.keycloak-2fa-app-authenticator
+- keycloakPlugins.keycloak-2fa-email-authenticator
+- keycloakPlugins.keycloak-2fa-sms-authenticator
+- keycloakPlugins.keycloak-discord
+- keycloakPlugins.keycloak-enforce-mfa-authenticator
+- keycloakPlugins.keycloak-home-idp-discovery
+- intellij-idea
+- keycloakPlugins.keycloak-orgs
+- keycloakPlugins.keycloak-remember-me-authenticator
+- keycloakPlugins.keycloak-restrict-client-auth
+- keycloakPlugins.keycloak-secrets-vault-provider
+- kotlin-interactive-shell
+- kotlin-language-server
+- lemminx
+- lizzieyzy
+- keycloakPlugins.keycloak-magic-link
+- mariadb-connector-java
+- maven (maven3)
+- megabasterd
+- miktex
+- mmj2
+- mustang-cli
+- mvnd
+- ninjabrain-bot
+- open-pdf-sign
+- openapi-generator-cli
+- opendataloader-pdf
+- openrefine
+- rep (kakounePlugins.rep)
+- asciidoc-full
+- disorderfs
+- s3proxy
+- asciidoc-full-with-plugins
+- nzbhydra2
+- luksmeta
+- slipstream
+- sonar-scanner-cli
+- sonar-scanner-cli-minimal
+- protege
+- sonarlint-ls
+- clevis
+- swagger-codegen3
+- tabula-java
+- tang
+- schemaspy
+- polyglot
+- trimmomatic
+- tika
+- sqlline
+- verapdf
+- verapdf-gui
+- tuxguitar
+- zxing
+- secp256k1-jdk
+- sportstracker
+- vatprism
+- ns-usbloader
+- warpgate
+- quark-goldleaf
+- scenebuilder
+- tinymediamanager
+- authentik
 
 ---
-### `aarch64-darwin` (sandbox = false)
+### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+  ✅ 74 packages built:
 
-- shipwright
+- apgdiff
+- certificate-ripper
+- checkstyle
+- cfr
+- digital
+- exificient
+- fop
+- filius
+- ghidra-extensions.ghidra-delinker-extension
+- gol
+- forge-mtg
+- graphhopper
+- h2
+- gephi
+- bytecode-viewer
+- java-language-server
+- igraph_0
+- jchempaint
+- jmc2obj
+- jnr-posix
+- jogl
+- jol
+- jpmml-evaluator
+- jaxodraw
+- jugglinglab
+- keycloak-config-cli
+- keycloakPlugins.keycloak-2fa-app-authenticator
+- keycloakPlugins.keycloak-2fa-email-authenticator
+- keycloakPlugins.keycloak-2fa-sms-authenticator
+- keycloakPlugins.keycloak-discord
+- keycloakPlugins.keycloak-enforce-mfa-authenticator
+- keycloakPlugins.keycloak-home-idp-discovery
+- keycloakPlugins.keycloak-magic-link
+- keycloakPlugins.keycloak-orgs
+- keycloakPlugins.keycloak-remember-me-authenticator
+- keycloakPlugins.keycloak-restrict-client-auth
+- keycloakPlugins.keycloak-secrets-vault-provider
+- kotlin-interactive-shell
+- hal-hardware-analyzer
+- kotlin-language-server
+- lizzieyzy
+- mariadb-connector-java
+- maven (maven3)
+- megabasterd
+- mustang-cli
+- mvnd
+- gpsbabel-gui
+- open-pdf-sign
+- openapi-generator-cli
+- dependency-track
+- lemminx
+- ninjabrain-bot
+- s3proxy
+- scenebuilder
+- schemaspy
+- secp256k1-jdk
+- slipstream
+- sonar-scanner-cli
+- sonar-scanner-cli-minimal
+- sonarlint-ls
+- sqlline
+- swagger-codegen3
+- tabula-java
+- quark-goldleaf
+- trimmomatic
+- tuxguitar
+- verapdf
+- protege
+- tika
+- warpgate
+- verapdf-gui
+- asciidoc-full
+- rep (kakounePlugins.rep)
+- asciidoc-full-with-plugins
