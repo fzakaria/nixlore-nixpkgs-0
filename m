@@ -1,17 +1,28 @@
-From: "b2ag" <b2ag@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: System.map in kernel.dev makes external modules run depmod, breaking aggregateModules (v4l2loopback)
-Date: Wed, 21 Oct 2026 23:39:09 +0000
-Message-ID: <576406.c6329004991@nixpkgs.nixlore.dev>
-In-Reply-To: <576406@nixpkgs.nixlore.dev>
-References: <576406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.jax: 0.11.2 -> 0.12.0.1
+Date: Wed, 21 Oct 2026 23:46:17 +0000
+Message-ID: <576430.c6329101021@nixpkgs.nixlore.dev>
+In-Reply-To: <576430@nixpkgs.nixlore.dev>
+References: <576430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576406#issuecomment-6329004991
-X-GitHub-Login: b2ag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576430#issuecomment-6329101021
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->           subdir=lib/modules/${config.boot.kernelPackages.kernel.version}
+## `nixpkgs-review` result
 
-Had to use `config.boot.kernelPackages.kernel.modDirVersion` to make it work with Linux-Zen.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576430 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python313Packages.jax --package python314Packages.jax`
+Commit: `af1232bf35bc318a2b0c7c21cb2d96af0ae9bb8c`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.jax
+- python313Packages.jax
