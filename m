@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mihomo: 1.19.32 -> 1.19.33
-Date: Wed, 21 Oct 2026 23:45:19 +0000
-Message-ID: <577113.patch.06ff2d058853@nixpkgs.nixlore.dev>
-In-Reply-To: <577113@nixpkgs.nixlore.dev>
-References: <577113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 3.3.2 -> 3.3.3
+Date: Wed, 21 Oct 2026 23:46:01 +0000
+Message-ID: <577108.c6329097337@nixpkgs.nixlore.dev>
+In-Reply-To: <577108@nixpkgs.nixlore.dev>
+References: <577108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577113/commits/06ff2d0588533fea16e2caa8100de14bb295e9a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577108#issuecomment-6329097337
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mihomo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/mihomo/package.nix b/pkgs/by-name/mi/mihomo/package.nix
-index d1be72333cfb..67276ee66bad 100644
---- a/pkgs/by-name/mi/mihomo/package.nix
-+++ b/pkgs/by-name/mi/mihomo/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "mihomo";
--  version = "1.19.32";
-+  version = "1.19.33";
- 
-   src = fetchFromGitHub {
-     owner = "MetaCubeX";
-     repo = "mihomo";
-     rev = "v${version}";
--    hash = "sha256-tfO2JiG9/1lwf8LpjtexqSSVKGxqklm+kAWLSINAqoE=";
-+    hash = "sha256-O2OJ0WFt0T32yOIT1El+ACJWVm2oAJOjU1JTDXb2IEo=";
-   };
- 
--  vendorHash = "sha256-8uJNEL0+BFezjJFvDXnm0gLZARBIRB1G9GbYPjD4dig=";
-+  vendorHash = "sha256-wPkqyp2iuA762qID2FK3xWOMU5ZNxAle8saCmZzpeSI=";
- 
-   excludedPackages = [ "./test" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577108 --package paperless-ngx.passthru.tests.paperless`
+Commit: `a4d7f1aec740c3d6a56df2bc5771d04fdbeb674e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paperless-ngx.passthru.tests.paperless
