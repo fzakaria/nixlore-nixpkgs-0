@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipe-it: 8.7.2 -> 8.8.1
-Date: Wed, 21 Oct 2026 21:52:49 +0000
-Message-ID: <576732.c6327370562@nixpkgs.nixlore.dev>
-In-Reply-To: <576732@nixpkgs.nixlore.dev>
-References: <576732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ss14-launcher: rename from space-station-14-launcher; fix `__structuredAttrs` typo & `makeWrapperArgs`
+Date: Wed, 21 Oct 2026 21:58:08 +0000
+Message-ID: <576621.merged.1792619888@nixpkgs.nixlore.dev>
+In-Reply-To: <576621@nixpkgs.nixlore.dev>
+References: <576621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576732#issuecomment-6327370562
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576621
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #577044
+Merged into master as ec4199d95c53a76b96da0f5fe4018ea6e1bd6a5b.
