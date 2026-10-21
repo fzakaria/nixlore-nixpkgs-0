@@ -1,46 +1,45 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] electron-source.electron_43: 43.8.1 -> 43.8.3
-Date: Wed, 21 Oct 2026 12:11:21 +0000
-Message-ID: <576806.patch.f3f8fe7aff58@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] electron-source.electron_44: 44.9.1 -> 44.9.3
+Date: Wed, 21 Oct 2026 12:11:22 +0000
+Message-ID: <576806.patch.d0c40cf8e047@nixpkgs.nixlore.dev>
 In-Reply-To: <576806@nixpkgs.nixlore.dev>
 References: <576806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576806/commits/f3f8fe7aff583576241881a936d5ff8492524fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576806/commits/d0c40cf8e047e9f6eb7576b615a4ed9953429a7d
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v43.8.3
-- Diff: https://github.com/electron/electron/compare/refs/tags/v43.8.1...v43.8.3
+- Changelog: https://github.com/electron/electron/releases/tag/v44.9.3
+- Diff: https://github.com/electron/electron/compare/refs/tags/v44.9.1...v44.9.3
 ---
  pkgs/development/tools/electron/info.json | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index a14c180e65dd..ce69f0fa25ef 100644
+index ce69f0fa25ef..02fa80769a18 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -1504,10 +1504,10 @@
+@@ -2951,10 +2951,10 @@
              },
              "src/electron": {
                  "args": {
--                    "hash": "sha256-+DQQS9WzQ6U/4XVslYfaYLP13d/ouHF6pVPLzeKcUfg=",
-+                    "hash": "sha256-adUyEUqbjAEfBYxBPaeRPDtoTkwuBGMHIR6YZJ5e6qE=",
+-                    "hash": "sha256-fBhtdMzhspUyXDxIU9ylkand7skyqi49DgMSLDnxtG4=",
++                    "hash": "sha256-9FaI//rjfeUeVlcqTITMiHb4Cuk7npzEggrhoJhYTrs=",
                      "owner": "electron",
                      "repo": "electron",
--                    "tag": "v43.8.1"
-+                    "tag": "v43.8.3"
+-                    "tag": "v44.9.1"
++                    "tag": "v44.9.3"
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -2884,7 +2884,7 @@
+@@ -4364,6 +4364,6 @@
          },
-         "modules": "148",
+         "modules": "149",
          "node": "24.22.0",
--        "version": "43.8.1"
-+        "version": "43.8.3"
-     },
-     "44": {
-         "chrome": "152.0.7977.167",
+-        "version": "44.9.1"
++        "version": "44.9.3"
+     }
+ }
