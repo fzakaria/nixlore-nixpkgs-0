@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy-bin: 1.39.3 -> 1.40.0
-Date: Wed, 21 Oct 2026 23:06:56 +0000
-Message-ID: <576299.c6328553473@nixpkgs.nixlore.dev>
-In-Reply-To: <576299@nixpkgs.nixlore.dev>
-References: <576299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 0.12.0 -> 0.13.0
+Date: Wed, 21 Oct 2026 23:07:15 +0000
+Message-ID: <576291.merged.1792624035@nixpkgs.nixlore.dev>
+In-Reply-To: <576291@nixpkgs.nixlore.dev>
+References: <576291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576299#issuecomment-6328553473
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576291
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576299`
-Commit: `8b8b0966f9890a1e78c30eb88ae9288f1724272c`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- envoy-bin
+Merged into master as 08cb6f9648bf41ae42e49f6059f264c50999693f.
