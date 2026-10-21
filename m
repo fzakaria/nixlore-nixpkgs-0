@@ -1,57 +1,49 @@
-From: "XYenon" <i@xyenon.bid>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim-full: fix darwin build by defaulting to GTK3
-Date: Wed, 21 Oct 2026 07:49:12 +0000
-Message-ID: <576728.patch.a301cf532912@nixpkgs.nixlore.dev>
-In-Reply-To: <576728@nixpkgs.nixlore.dev>
-References: <576728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] quartus-prime: fixes for emulation under Rosetta2
+Date: Wed, 21 Oct 2026 07:49:29 +0000
+Message-ID: <576729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576728/commits/a301cf532912360ac85502fbcd643ffabf9c1326
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576729
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default GTK2 build on Darwin fails in image.c because struct Gui
-has no scale member with Vim 9.2.1164 and the image feature enabled.
-The same failure is reported in https://github.com/vim/vim/issues/21459.
+Depends on #575988; see https://github.com/NixOS/nixpkgs/pull/575988#issuecomment-6290361480 for rationale behind these changes (see also #539724).
 
-Remove the Darwin-specific GTK2 default introduced by
-https://github.com/NixOS/nixpkgs/pull/82097. GTK3 X11 support on Darwin
-was restored by https://github.com/NixOS/nixpkgs/pull/132239.
+## Things done
 
-Make wrapGAppsHook3 use gtk3-x11 as well. Its ordinary gtk3 dependency
-uses Quartz on Darwin and otherwise takes precedence over the X11
-headers, causing a missing gdk/gdkx.h error.
+- Built on platform:
+  - [x] x86_64-linux (on a native x86_64-linux system and on an aarch64-linux VM using rosetta-linux)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Tested the aarch64-darwin build and GTK3 GUI under Xvfb, including the
-file chooser, find/replace dialog, and Lua, Python and Ruby interpreters.
-The x86_64-linux derivations are unchanged.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Assisted-by: Amp (GPT-6.1-Sol)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/applications/editors/vim/full.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/full.nix b/pkgs/applications/editors/vim/full.nix
-index 596233affc65..d14ecf7ea037 100644
---- a/pkgs/applications/editors/vim/full.nix
-+++ b/pkgs/applications/editors/vim/full.nix
-@@ -34,7 +34,7 @@
- 
-   features ? "huge", # One of tiny, small, normal, big or huge
-   wrapPythonDrv ? false,
--  guiSupport ? config.vim.gui or (if stdenv.hostPlatform.isDarwin then "gtk2" else "gtk3"),
-+  guiSupport ? config.vim.gui or "gtk3",
-   waylandSupport ? !stdenv.hostPlatform.isDarwin,
-   luaSupport ? config.vim.lua or true,
-   perlSupport ? config.vim.perl or false, # Perl interpreter
-@@ -171,7 +171,7 @@ stdenv.mkDerivation {
-   ++ lib.optional wrapPythonDrv makeWrapper
-   ++ lib.optional nlsSupport gettext
-   ++ lib.optional perlSupport perl
--  ++ lib.optional (guiSupport == "gtk3") wrapGAppsHook3
-+  ++ lib.optional (guiSupport == "gtk3") (wrapGAppsHook3.override { gtk3 = gtk3-x11; })
-   ++ lib.optional waylandSupport wayland-scanner;
- 
-   buildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/576729
+base-commit: 8c1d4a5448f8d4c403e8096ebca3071bbb9b06d3
