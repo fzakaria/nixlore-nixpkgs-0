@@ -1,15 +1,26 @@
-From: "hannob" <hannob@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: vendored CA PEM bundles
-Date: Wed, 21 Oct 2026 07:08:27 +0000
-Message-ID: <576541.c6310217087@nixpkgs.nixlore.dev>
-In-Reply-To: <576541@nixpkgs.nixlore.dev>
-References: <576541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipass: Fix Qt 6.12 build failure
+Date: Wed, 21 Oct 2026 07:16:13 +0000
+Message-ID: <576531.rc4334035379@nixpkgs.nixlore.dev>
+In-Reply-To: <576531.patch.3febce17ce6c@nixpkgs.nixlore.dev>
+References: <576531@nixpkgs.nixlore.dev> <576531.patch.3febce17ce6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576541#issuecomment-6310217087
-X-GitHub-Login: hannob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576531#discussion_r4334035379
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just want to point out: many of the "stale" bundles contain the old Comodo root ("Comodo AAA Services root") that cross-signed the compromised eMudhra certificates. So those are affected as well.
+> diff --git a/pkgs/by-name/ch/chipass/package.nix b/pkgs/by-name/ch/chipass/package.nix
+> @@ -55,6 +55,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      ];
+>    };
+>  
+> +  # Fixes removal of 'QTEST_DISABLE_KEYPAD_NAVIGATION' in Qt 6.12.
+> +  # Fixed upstream in https://codeberg.org/ChiPass/ChiPass/pulls/247
+> +  # Remove on next version bump.
+> +  patches = [
+> +    ./0001-fix_qt6_keypad_removal.patch
+
+Please use `fetchpatch` instead.
