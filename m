@@ -1,26 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dux-files: init at 2.0.0
-Date: Wed, 21 Oct 2026 09:13:38 +0000
-Message-ID: <576721.r5597453176@nixpkgs.nixlore.dev>
-In-Reply-To: <576721@nixpkgs.nixlore.dev>
-References: <576721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pnpm_12: bump webpki-root-certs to 1.0.10 and rustls-webpki to 0.103.16
+Date: Wed, 21 Oct 2026 09:14:00 +0000
+Message-ID: <576740.r5597457127@nixpkgs.nixlore.dev>
+In-Reply-To: <576740@nixpkgs.nixlore.dev>
+References: <576740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576721#pullrequestreview-5597453176
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576740#pullrequestreview-5597457127
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+## `nixpkgs-review` result
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Command: `nixpkgs-review pr 576740 --tests`
+Commit: `71726ace0759c0030a4322ad9324eb043dd76669`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 tests built:
+
+- pnpm_12.tests.pnpm.pnpm-empty-lockfile
+- pnpm_12.tests.pnpm.pnpm-fixup-state-db
+- pnpm_12.tests.version
+- pnpm_12.tests.pnpm.pnpm-workspaces.legacy
+- pnpm_12.tests.pnpm.pnpm-workspaces.structured
+- pnpm_12.tests.pnpm.pnpm_11_v4
+- pnpm_12.tests.pnpm.pnpm_11_v3
+- umami.tests.umami
+
+  ✅ 4 packages built:
+
+- pnpm_12
+- tests.pnpm.pnpm_12_v4 (pnpm_12.tests.pnpm.pnpm_12_v4)
+- umami
+- zulip
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
