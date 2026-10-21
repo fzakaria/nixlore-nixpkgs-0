@@ -1,23 +1,27 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-cuda: add cudaCapabilities argument
-Date: Sun, 18 Oct 2026 20:26:35 +0000
-Message-ID: <515928.c6254745871@nixpkgs.nixlore.dev>
-In-Reply-To: <515928@nixpkgs.nixlore.dev>
-References: <515928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toofan: init at 2.2.0
+Date: Wed, 21 Oct 2026 11:16:21 +0000
+Message-ID: <515912.c6314585305@nixpkgs.nixlore.dev>
+In-Reply-To: <515912@nixpkgs.nixlore.dev>
+References: <515912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515928#issuecomment-6254745871
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515912#issuecomment-6314585305
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage I have raised these PRs relating to Jetson capabilities
-- https://github.com/NixOS/nixpkgs/pull/574662 (prereq to this one)
-- https://github.com/NixOS/nixpkgs/pull/575518
-- https://github.com/NixOS/nixpkgs/pull/575529
+## `nixpkgs-review` result
 
-I will rebase and publish this PR once the prereqs have been merged into mainline. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I also raised this PR but I suspect it may be better as an upstream fix
-- https://github.com/NixOS/nixpkgs/pull/575472
+Command: `nixpkgs-review pr 515912`
+Commit: `3cbc8c646fc63153ff5131c8c0055bd195318a34`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- toofan
