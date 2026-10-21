@@ -1,44 +1,92 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anyrun: 26.6.1 -> 26.10.0
-Date: Wed, 21 Oct 2026 19:41:20 +0000
-Message-ID: <576971.patch.ae83a3abd21b@nixpkgs.nixlore.dev>
-In-Reply-To: <576971@nixpkgs.nixlore.dev>
-References: <576971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop olcai
+Date: Wed, 21 Oct 2026 19:42:13 +0000
+Message-ID: <576972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576971/commits/ae83a3abd21b34032868916f3e5b1e54d6ecd35b
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576972
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/anyrun-org/anyrun/releases/tag/v26.10.0
-Diff: https://github.com/anyrun-org/anyrun/compare/v26.6.1...v26.10.0
----
- pkgs/by-name/an/anyrun/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Part of #576595.
 
-diff --git a/pkgs/by-name/an/anyrun/package.nix b/pkgs/by-name/an/anyrun/package.nix
-index 2ebe245b95a4..ee796cb4c86d 100644
---- a/pkgs/by-name/an/anyrun/package.nix
-+++ b/pkgs/by-name/an/anyrun/package.nix
-@@ -17,16 +17,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "anyrun";
--  version = "26.6.1";
-+  version = "26.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "anyrun-org";
-     repo = "anyrun";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+Fx+JfSboBk8KKVgmaMKDKvMe9c3WC+7RKYjnpvMVpg=";
-+    hash = "sha256-D1keVdbuuX6qM/tH8XRDPGv610oEvPKo9OhaHFluCFQ=";
-   };
- 
--  cargoHash = "sha256-NHWKgLvILeXVLyKxfm/uWxb2mwb1wM6Utw9vPlUPYaI=";
-+  cargoHash = "sha256-O37p+CCba7b29QDdXvkUQD2Nt3dsv+sv3waZMHpPMYY=";
- 
-   enableParallelBuilding = true;
-   doCheck = true;
+@olcai was last active in nixpkgs in [May 2015](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Aolcai). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
+
+@olcai, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
+```
+rg "olcai"
+maintainers/maintainer-list.nix
+22144:  olcai = {
+22146:    github = "olcai";
+
+pkgs/development/python-modules/azure-common/default.nix
+39:      olcai
+
+pkgs/development/python-modules/azure-mgmt-common/default.nix
+50:      olcai
+
+pkgs/development/python-modules/azure-mgmt-compute/default.nix
+43:      olcai
+
+pkgs/development/python-modules/azure-mgmt-network/default.nix
+45:      olcai
+
+pkgs/development/python-modules/azure-mgmt-nspkg/default.nix
+33:      olcai
+
+pkgs/development/python-modules/azure-mgmt-resource/default.nix
+45:      olcai
+
+pkgs/development/python-modules/azure-mgmt-storage/default.nix
+43:      olcai
+
+pkgs/development/python-modules/azure-nspkg/default.nix
+30:      olcai
+
+pkgs/development/python-modules/azure-servicemanagement-legacy/default.nix
+41:      olcai
+
+pkgs/development/python-modules/icalendar/default.nix
+65:    maintainers = with lib.maintainers; [ olcai ];
+```
+The `azure-*` packages keep @mwilsoncoding as a maintainer. After this PR, `python3Packages.icalendar` has no maintainers. It is tracked in #576945.
+
+Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576972
+base-commit: d0ddb216ef2798ff260f8207d6cf769cc630b11a
