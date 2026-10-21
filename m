@@ -1,27 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minia: add riscv64-linux support
-Date: Wed, 21 Oct 2026 16:14:27 +0000
-Message-ID: <576898.c6320719720@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 16:14:40 +0000
+Message-ID: <576898.r5602709868@nixpkgs.nixlore.dev>
 In-Reply-To: <576898@nixpkgs.nixlore.dev>
 References: <576898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576898#issuecomment-6320719720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576898#pullrequestreview-5602709868
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576898 --package minia`
-Commit: `c5849bfad2d99a4b40780838961d2b47850471d7`
-
----
-### `loongarch64-linux`
-
-  ✅ 1 package built:
-
-- minia
+Reviewed-by: wegank <wegank@users.noreply.github.com>
