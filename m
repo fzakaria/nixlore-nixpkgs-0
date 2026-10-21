@@ -1,51 +1,144 @@
-From: "tkr-sh" <tkr-sh@users.noreply.github.com>
+From: "tk" <49250442+tkr-sh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tkbar: init at 0.2.0
-Date: Wed, 21 Oct 2026 20:50:58 +0000
-Message-ID: <577008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tkbar: init at 0.2.0
+Date: Wed, 21 Oct 2026 20:50:59 +0000
+Message-ID: <577008.patch.c704b5130871@nixpkgs.nixlore.dev>
+In-Reply-To: <577008@nixpkgs.nixlore.dev>
+References: <577008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577008/commits/c704b5130871769858a5570cd31eabb16568b789
 X-GitHub-Login: tkr-sh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [`tkbar`](https://github.com/tkr-sh/tkbar), a minimalist, hardened GTK4 layer-shell status bar for Wayland.
-
-I also added myself as a maintainer.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577008
-base-commit: 1be9d4e480a06f07bb620b9edf9cf031c816e6af
+ pkgs/by-name/tk/tkbar/package.nix | 119 ++++++++++++++++++++++++++++++
+ 1 file changed, 119 insertions(+)
+ create mode 100644 pkgs/by-name/tk/tkbar/package.nix
+
+diff --git a/pkgs/by-name/tk/tkbar/package.nix b/pkgs/by-name/tk/tkbar/package.nix
+new file mode 100644
+index 000000000000..f3ba48ac581f
+--- /dev/null
++++ b/pkgs/by-name/tk/tkbar/package.nix
+@@ -0,0 +1,119 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  wrapGAppsHook4,
++  gtk4,
++  gtk4-layer-shell,
++  glib,
++  gsettings-desktop-schemas,
++  pipewire,
++
++  # Build-time variants: pkgs.tkbar.override { ... }
++  color ? "black",
++  wm ? "niri",
++  components ? [
++    "battery"
++    "brightness"
++    "clock"
++    "volume"
++    "wifi"
++  ],
++  withConfig ? true,
++  withCli ? false,
++}:
++
++assert lib.assertMsg (builtins.elem color [
++  "black"
++  "blue"
++  "cyan"
++  "green"
++  "orange"
++  "pink"
++  "purple"
++  "red"
++  "white"
++  "yellow"
++]) "tkbar: unknown color '${color}'";
++assert lib.assertMsg (
++  wm == null
++  || builtins.elem wm [
++    "niri"
++    "hyprland"
++    "sway"
++  ]
++) "tkbar: unknown WM backend '${wm}'";
++assert lib.assertMsg (lib.all (
++  c:
++  builtins.elem c [
++    "battery"
++    "brightness"
++    "clock"
++    "volume"
++    "wifi"
++  ]
++) components) "tkbar: unknown component in '${lib.concatStringsSep ", " components}'";
++
++let
++  withVolume = builtins.elem "volume" components;
++  features = [
++    color
++  ]
++  ++ lib.optional (wm != null) wm
++  ++ lib.optional withConfig "config"
++  ++ lib.optional withCli "cli"
++  ++ components;
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "tkbar";
++  version = "0.2.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "tkr-sh";
++    repo = "tkbar";
++    tag = finalAttrs.version;
++    hash = "sha256-VEca+B4bBWkh9DPPLShoVsnoPhboTUobmmtoGcWdgxU=";
++  };
++
++  cargoHash = "sha256-Odtdur5I8jSkd1YRJP01zwjubhQqqQNgmjUNd6se680=";
++
++  buildNoDefaultFeatures = true;
++  buildFeatures = features;
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook4
++  ]
++  ++ lib.optionals withVolume [ rustPlatform.bindgenHook ];
++
++  buildInputs = [
++    gtk4
++    gtk4-layer-shell
++    glib
++    gsettings-desktop-schemas
++  ]
++  ++ lib.optionals withVolume [ pipewire ];
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      "--set" "GDK_PIXBUF_MODULE_FILE" "/dev/null"
++      "--set" "GTK_A11Y" "none"
++      "--set" "GSK_RENDERER" "cairo"
++      "--set" "GDK_DISABLE" "gl,vulkan,dmabuf"
++      "--set" "GDK_BACKEND" "wayland"
++      "--set" "GDK_DEBUG" "no-portals"
++    )
++  '';
++
++  meta = {
++    description = "Minimalist, hardened status bar for Wayland";
++    homepage = "https://github.com/tkr-sh/tkbar";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "tkbar";
++    platforms = lib.platforms.linux;
++    maintainers = [ ];
++  };
++})
