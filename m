@@ -1,19 +1,17 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifast: 0.13.3 -> 0.14.1
-Date: Wed, 21 Oct 2026 12:41:20 +0000
-Message-ID: <576725.r5599804575@nixpkgs.nixlore.dev>
-In-Reply-To: <576725@nixpkgs.nixlore.dev>
-References: <576725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ss14-launcher: rename from space-station-14-launcher; fix `__structuredAttrs` typo & `makeWrapperArgs`
+Date: Wed, 21 Oct 2026 12:41:30 +0000
+Message-ID: <576621.rc4336903256@nixpkgs.nixlore.dev>
+In-Reply-To: <576621.rc4336817898@nixpkgs.nixlore.dev>
+References: <576621@nixpkgs.nixlore.dev> <576621.rc4336817898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576725#pullrequestreview-5599804575
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576621#discussion_r4336903256
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ss/ss14/package.nix b/pkgs/by-name/ss/ss14/package.nix
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Cleboost <Cleboost@users.noreply.github.com>
+Upstream is SS14.Launcher, so ss14-launcher for both the attribute and pname seems like the closest fit.
