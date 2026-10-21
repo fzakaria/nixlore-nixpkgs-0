@@ -1,42 +1,64 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netsurf: remove vendored ca bundle
-Date: Wed, 21 Oct 2026 20:00:21 +0000
-Message-ID: <576979.patch.c33aa3a53ece@nixpkgs.nixlore.dev>
-In-Reply-To: <576979@nixpkgs.nixlore.dev>
-References: <576979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cronet-go,sing-box: remove distrust certs
+Date: Wed, 21 Oct 2026 20:05:40 +0000
+Message-ID: <576980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576979/commits/c33aa3a53eceea4ebdd1826c159684288e18b130
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576980
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's unused in our configuration and produces a false positive when
-scanning for vendored ca bundles.
+#576544
 
-See https://github.com/NixOS/nixpkgs/issues/576541
+zimbatm/nix-cacert-scan result
+before:
+```
+files=2261 bytes=235604398 findings=3
+cronet-go-150.0.7871.63-3       /lib/linux_amd64/libcronet.a    106 roots       ECC G3
+cronet-go-150.0.7871.63-3       /lib/linux_amd64/libcronet.so   106 roots       ECC G3
+sing-box-1.14.3 /bin/sing-box   164 roots       ECC G3,AAA
+```
+after:
+```
+files=2261 bytes=235622542 findings=3
+cronet-go-150.0.7871.63-3       /lib/linux_amd64/libcronet.a    105 roots
+cronet-go-150.0.7871.63-3       /lib/linux_amd64/libcronet.so   105 roots
+sing-box-1.14.3 /bin/sing-box   160 roots
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ne/netsurf-browser/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/ne/netsurf-browser/package.nix b/pkgs/by-name/ne/netsurf-browser/package.nix
-index 0ee843fbd1a0..aad3218c546e 100644
---- a/pkgs/by-name/ne/netsurf-browser/package.nix
-+++ b/pkgs/by-name/ne/netsurf-browser/package.nix
-@@ -146,6 +146,15 @@ stdenv.mkDerivation (finalAttrs: {
-     "TARGET=${uilib}"
-   ];
- 
-+  postInstall = ''
-+    # Unused in our configuration.
-+    # See https://github.com/netsurf-browser/netsurf/blob/9d93ad260796dc43cba840d3e28740f2cda56efc/content/fetchers/curl.c#L2071
-+    # and grep src for ca_bundle and ca_path to see the platforms that do use it.
-+    # We remove it to avoid a false positive when looking for vendored ca-bundles.
-+    # https://github.com/NixOS/nixpkgs/issues/576541
-+    rm $out/share/ca-bundle.txt
-+  '';
-+
-   meta = {
-     homepage = "https://www.netsurf-browser.org/";
-     description = "Free, open source, small web browser";
+GitHub: https://github.com/NixOS/nixpkgs/pull/576980
+base-commit: 9383f6adb67353305a158742eef66b9607df512a
