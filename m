@@ -1,38 +1,25 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop mtreskin
-Date: Wed, 21 Oct 2026 19:37:10 +0000
-Message-ID: <576969.patch.82f901f8e5e3@nixpkgs.nixlore.dev>
-In-Reply-To: <576969@nixpkgs.nixlore.dev>
-References: <576969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: mark as deprecated
+Date: Wed, 21 Oct 2026 19:38:15 +0000
+Message-ID: <576967.rc4341147110@nixpkgs.nixlore.dev>
+In-Reply-To: <576967.patch.87db73a37a94@nixpkgs.nixlore.dev>
+References: <576967@nixpkgs.nixlore.dev> <576967.patch.87db73a37a94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576969/commits/82f901f8e5e32db96e9a31a2020a92f250b574e2
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576967#discussion_r4341147110
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2015, see https://github.com/NixOS/nixpkgs/issues/576595
+> diff --git a/pkgs/by-name/un/unifi/package.nix b/pkgs/by-name/un/unifi/package.nix
+> @@ -9,58 +9,67 @@
+>    jdk25_headless,
+>  }:
+>  
+> -stdenv.mkDerivation (finalAttrs: {
+> -  pname = "unifi-controller";
+> -  version = "10.6.106";
+> +lib.warnOnInstantiate
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b53c3f251ec..619961d3224c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20246,12 +20246,6 @@
-     githubId = 72663763;
-     keys = [ { fingerprint = "9656 0514 5815 198E 4EC6  8FCB 7E21 7574 BF8B 385B"; } ];
-   };
--  mtreskin = {
--    email = "zerthurd@gmail.com";
--    github = "Zert";
--    githubId = 39034;
--    name = "Max Treskin";
--  };
-   mtrsk = {
-     email = "marcos.schonfinkel@protonmail.com";
-     github = "schonfinkel";
+not 1000% sure this is the correct thing to do, i'm open to suggestions!
