@@ -1,15 +1,27 @@
-From: "Eschguy" <Eschguy@users.noreply.github.com>
+From: "wsipak" <wsipak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mealie: 3.22.0 -> 3.29.0
-Date: Wed, 21 Oct 2026 18:15:43 +0000
-Message-ID: <567449.c6323228860@nixpkgs.nixlore.dev>
-In-Reply-To: <567449@nixpkgs.nixlore.dev>
-References: <567449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kconfig-lsp: init at 0.4.0
+Date: Wed, 21 Oct 2026 19:33:48 +0000
+Message-ID: <567214.rc4341104339@nixpkgs.nixlore.dev>
+In-Reply-To: <567214.rc4331211193@nixpkgs.nixlore.dev>
+References: <567214@nixpkgs.nixlore.dev> <567214.rc4331211193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567449#issuecomment-6323228860
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567214#discussion_r4341104339
+X-GitHub-Login: wsipak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a blocker on this or are we just waiting on a maintainer to approve?
+> diff --git a/pkgs/by-name/kc/kconfig-lsp/package.nix b/pkgs/by-name/kc/kconfig-lsp/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    rev = "0579ddd3760ccd243a828b40cfbcd496d33b7808";
+> +    hash = "sha256-u3odBmcCXB1pCf92rWTlQwNRFHI4TUKd3OqIw+7Krq4=";
+> +  };
+> +
+> +  cargoHash = "sha256-VIZqGSdHW1R0gczvfKY7BX55sFteamUR36XWoTJuJwE=";
+> +
+> +  meta = {
+> +    description = "A language server for the Kconfig configuration language used in Linux, Zephyr, U-Boot, coreboot, and other projects.";
+
+okay, done
