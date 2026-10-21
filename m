@@ -1,54 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytensor: 3.3.3 -> 3.3.4
-Date: Wed, 21 Oct 2026 22:10:26 +0000
-Message-ID: <576458.c6327660136@nixpkgs.nixlore.dev>
-In-Reply-To: <576458@nixpkgs.nixlore.dev>
-References: <576458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.45.3 -> 2.46.1
+Date: Wed, 21 Oct 2026 22:10:28 +0000
+Message-ID: <576536.c6327660532@nixpkgs.nixlore.dev>
+In-Reply-To: <576536@nixpkgs.nixlore.dev>
+References: <576536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576458#issuecomment-6327660136
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576536#issuecomment-6327660532
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@mdarocha wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mdarocha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: mdarocha is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 576458`
-Commit: `1ed6b31a34d0c6a851ade223df84eba56442fabd`
-
----
-### `x86_64-linux`
-
-  ✅ 6 packages built:
-
-- python313Packages.nutpie
-- python313Packages.pymc
-- python313Packages.pytensor
-- python314Packages.pymc
-- python314Packages.pytensor
-- python313Packages.bambi
-
----
-### `aarch64-linux`
-
-  ✅ 6 packages built:
-
-- python313Packages.nutpie
-- python313Packages.pymc
-- python313Packages.bambi
-- python313Packages.pytensor
-- python314Packages.pytensor
-- python314Packages.pymc
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- python313Packages.pytensor
-- python313Packages.pymc
-- python314Packages.pymc
-- python314Packages.pytensor
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
