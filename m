@@ -1,48 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.102.0 -> 2.102.1
-Date: Wed, 21 Oct 2026 01:42:33 +0000
-Message-ID: <576634.patch.d351ce8d3f93@nixpkgs.nixlore.dev>
-In-Reply-To: <576634@nixpkgs.nixlore.dev>
-References: <576634@nixpkgs.nixlore.dev>
+Subject: nixos/crowdsec: escape % in tmpfiles f+ payloads (profiles with Sprintf("%dh") are never written)
+Date: Wed, 21 Oct 2026 01:42:49 +0000
+Message-ID: <576635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576634/commits/d351ce8d3f930e5c6cc8256a3e40f2e8971247a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576635
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
-index 2774bd8ce128..630da2420516 100644
---- a/pkgs/by-name/gh/gh/package.nix
-+++ b/pkgs/by-name/gh/gh/package.nix
-@@ -14,7 +14,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "gh";
--  version = "2.102.0";
-+  version = "2.102.1";
- 
-   __structuredAttrs = true;
-   separateDebugInfo = true;
-@@ -23,14 +23,14 @@ buildGo127Module (finalAttrs: {
-     owner = "cli";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9H1Y+e1V4n9hEHa6B/mrygThbfITN+JyG8DSzXJTfYU=";
-+    hash = "sha256-yc63APqTd5a/caRoU1qmNm5zv1eYlJ1QW/s28+OIfPI=";
- 
-     postCheckout = ''
-       git -C "$out" log -1 --pretty=%ct > $out/SOURCE_DATE_EPOCH
-     '';
-   };
- 
--  vendorHash = "sha256-hsG6wc7AfgPZhkWwO8Xzu4yR54Rp5+Z6yeTjwnI9S+o=";
-+  vendorHash = "sha256-l49T5ZXrXmeFcwT4lWeK4i3/pXv/Y7Btqd1Wwb+lJT8=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+The crowdsec module writes generated files (e.g. `/etc/crowdsec/profiles.yaml`) via `systemd.tmpfiles` `f+` rules, but puts the generated content into the `argument` field without escaping `%`. `systemd-tmpfiles` expands specifiers in `argument`, so a `%` coming from user config is treated as a specifier. `%d` is not a valid tmpfiles specifier, so the rule is rejected and the file is never written.
+
+The failure is silent: `systemd-tmpfiles` exits with 65 (`DATAERR`), which is listed in `SuccessExitStatus` of the NixOS tmpfiles service, so `nixos-rebuild switch` does not report an error.
+
+## Reproduction
+
+```nix
+services.crowdsec = {
+  enable = true;
+  settings.profiles = [{
+    name = "test";
+    filters = [ "Alert.Remediation == true" ];
+    decisions = [{
+      type = "ban";
+      duration_expr = "Sprintf('%dh', 4)";
+    }];
+  }];
+};
+```
+
+After `nixos-rebuild switch`:
+
+```
+systemd-tmpfiles[...]: Failed to substitute specifiers in argument: Invalid slot
+```
+
+and `/etc/crowdsec/profiles.yaml` does not exist.
+
+`Sprintf('%dh', ...)` is the documented way to use `duration_expr`, so this is not an exotic configuration.
+
+## Cause
+
+In `nixos/modules/services/security/crowdsec/default.nix`:
+
+```nix
+createFile = dstPath: content: {
+  name = dstPath;
+  value."f+" = {
+    user = cfg.user;
+    group = cfg.group;
+    argument = content;   # not escaped
+  };
+};
+```
+
+`tmpfiles.d(5)` states: "Specifiers can be used in the "path" and "argument" fields. An unknown or unresolvable specifier is treated as invalid configuration."
+
+## Suggested fix
+
+Escape `%` in the payload:
+
+```nix
+argument = lib.replaceStrings [ "%" ] [ "%%" ] content;
+```
+
+This should ideally apply to all `f+` entries (profiles, console, acquisitions, simulation), or those files could be generated in the store and referenced via `L+`/`C+` instead.
+
+## Environment
+
+- nixpkgs: `02c087f3fe673c9e317f206a627cb6b910336dbe` (nixos-unstable)
+- systemd: 262
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/576635
