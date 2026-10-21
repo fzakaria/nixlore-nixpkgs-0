@@ -1,46 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-snowflake-exporter: 0-unstable-2026-11-12 -> 0-unstable-2026-12-07
-Date: Thu, 10 Dec 2026 06:21:27 +0000
-Message-ID: <600180.patch.00e51731af09@nixpkgs.nixlore.dev>
-In-Reply-To: <600180@nixpkgs.nixlore.dev>
-References: <600180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop bcarrell
+Date: Wed, 21 Oct 2026 22:10:05 +0000
+Message-ID: <577056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600180/commits/00e51731af095ba6b3b6d60e86d5892d5172384e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577056
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210062127.SFZp8bPd7zCt_xH2Hgt2oHi4eH_gm3166lBYnzuZXuM@z>
+
+Part of #576595.
+
+@bcarrell was last active in nixpkgs in [April 2018](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Abcarrell). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
+
+@bcarrell, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
+```
+rg "bcarrell"
+maintainers/maintainer-list.nix
+3462:  bcarrell = {
+3464:    github = "bcarrell";
+```
+They don't maintain any packages, so this only touches `maintainer-list.nix`.
+
+Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/pr/prometheus-snowflake-exporter/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/pr/prometheus-snowflake-exporter/package.nix b/pkgs/by-name/pr/prometheus-snowflake-exporter/package.nix
-index 353181d0ce95..7bf9f65be1a5 100644
---- a/pkgs/by-name/pr/prometheus-snowflake-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-snowflake-exporter/package.nix
-@@ -10,18 +10,18 @@ buildGoModule (finalAttrs: {
-   pname = "prometheus-snowflake-exporter";
-   # No tagged release upstream (only a moving `latest` tag), so pin the commit and
-   # use nixpkgs' unstable versioning. Bump the date + rev on update.
--  version = "0-unstable-2026-11-12";
-+  version = "0-unstable-2026-12-07";
- 
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "snowflake-prometheus-exporter";
--    rev = "4a87f633ca0d63aadc50baed553cc04d89b0b9e0";
--    hash = "sha256-eTgtdWo8S6L9/4gdawaXUzQWrMnhUOqmrQEfuKHVWWE=";
-+    rev = "a19f1190785d4f0578cd2b5b60d10ce30076a2a0";
-+    hash = "sha256-pbE5SRjIiXP+RXK/ijxbjcYdFfH0tCCgvhlwYngSmrA=";
-   };
- 
--  vendorHash = "sha256-QukE6bYvEo98kSJ3Qjnj+cPOjo4XhFSY3bs2guf7bjE=";
-+  vendorHash = "sha256-EaXWtxxLIZw2D727WQV9IN/IUPmXP7zg9NSRsmNX8Ts=";
- 
-   ldflags = [
-     "-s"
+GitHub: https://github.com/NixOS/nixpkgs/pull/577056
+base-commit: 24e679d1b55c39fa88b3d58974790ea449f8fff5
