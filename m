@@ -1,31 +1,15 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plus42: 1.3.15 -> 1.4
-Date: Wed, 21 Oct 2026 15:20:18 +0000
-Message-ID: <576764.r5601999678@nixpkgs.nixlore.dev>
-In-Reply-To: <576764@nixpkgs.nixlore.dev>
-References: <576764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjodycode: 4.1.2 -> 4.2
+Date: Wed, 21 Oct 2026 15:21:00 +0000
+Message-ID: <576844.merged.1792596060@nixpkgs.nixlore.dev>
+In-Reply-To: <576844@nixpkgs.nixlore.dev>
+References: <576844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576764#pullrequestreview-5601999678
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576844
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576764`
-Commit: `0203a279712057ab47de27e48cc1d23d758b5df3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- plus42
-
-Reviewed-by: elfenermarcell <elfenermarcell@users.noreply.github.com>
+Merged into master as 0550f9898a855c5678d12d0d6d89594e238b4f95.
