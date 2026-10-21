@@ -1,63 +1,38 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop akc
-Date: Wed, 21 Oct 2026 20:43:56 +0000
-Message-ID: <576999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop akc
+Date: Wed, 21 Oct 2026 20:43:57 +0000
+Message-ID: <576999.patch.174456112392@nixpkgs.nixlore.dev>
+In-Reply-To: <576999@nixpkgs.nixlore.dev>
+References: <576999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576999/commits/1744561123921dc1fa8f48a8aa85b9dd0a0526b2
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576595.
+Inactive since 2017, see https://github.com/NixOS/nixpkgs/issues/576595
 
-@akc was last active in nixpkgs in [February 2017](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Aakc). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
-
-@akc, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
-```
-rg "akc"
-maintainers/maintainer-list.nix
-1111:  akc = {
-1112:    email = "akc@akc.is";
-1113:    github = "akc";
-```
-They don't maintain any packages, so this only touches `maintainer-list.nix`.
-
-Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576999
-base-commit: ba38428add8e6893c15de45b8bb5058084061c82
+ maintainers/maintainer-list.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b53c3f251ec..2f5876542367 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1108,12 +1108,6 @@
+     githubId = 5836586;
+     name = "Artjom Vejsel";
+   };
+-  akc = {
+-    email = "akc@akc.is";
+-    github = "akc";
+-    githubId = 1318982;
+-    name = "Anders Claesson";
+-  };
+   akechishiro = {
+     email = "akechishiro-aur+nixpkgs@lahfa.xyz";
+     github = "AkechiShiro";
