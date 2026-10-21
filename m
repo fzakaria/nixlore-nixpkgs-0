@@ -1,57 +1,35 @@
-From: "igorgbr" <igorgbr@users.noreply.github.com>
+From: "igorgbr" <igorgphotoarte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ashyterm: init at 26.10.09-2012
-Date: Wed, 21 Oct 2026 18:54:30 +0000
-Message-ID: <576952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add igorgbr
+Date: Wed, 21 Oct 2026 18:54:31 +0000
+Message-ID: <576952.patch.41e41a1f3c53@nixpkgs.nixlore.dev>
+In-Reply-To: <576952@nixpkgs.nixlore.dev>
+References: <576952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576952/commits/41e41a1f3c53aadc455bb8f999bf0ec6d56455a5
 X-GitHub-Login: igorgbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Ashyterm, a GTK4/libadwaita terminal emulator from the Brazilian BigLinux project, with SSH session management and an integrated file manager.
-
-Homepage: https://github.com/big-comm/ashyterm
-
-Notes for reviewers:
-- Tests are disabled: most of the suite needs a display or network access, and the full run exhausts memory in the sandbox. `pythonImportsCheck` covers the import.
-- The upstream launcher looks for the code under `/usr/lib`, so the package installs its own Python launcher.
-
-I wrote this package with help from Claude Code, then reviewed and tested it myself (`nix-build -A ashyterm` and running the app on NixOS with KDE Plasma).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576952
-base-commit: 3890f1a82e09ff62dfee0cddf56028aee07a149c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b53c3f251ec..e647151462fc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12228,6 +12228,12 @@
+     githubId = 85039990;
+     name = "Igor Melo";
+   };
++  igorgbr = {
++    email = "igorgphotoarte@gmail.com";
++    github = "igorgbr";
++    githubId = 33362898;
++    name = "Igor Giamoniano";
++  };
+   igsha = {
+     email = "igor.sharonov@gmail.com";
+     github = "igsha";
