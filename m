@@ -1,42 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xiaomi-ble: 1.17.0 -> 1.21.1
-Date: Wed, 21 Oct 2026 21:06:59 +0000
-Message-ID: <577017.patch.7a9b342f7e9e@nixpkgs.nixlore.dev>
-In-Reply-To: <577017@nixpkgs.nixlore.dev>
-References: <577017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.holidays: 0.106 -> 0.107
+Date: Wed, 21 Oct 2026 21:08:26 +0000
+Message-ID: <577018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577017/commits/7a9b342f7e9e9d5d6be22183c213519f66bbc65d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577018
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/xiaomi-ble/compare/v1.17.0...v1.21.1
+Diff: https://github.com/vacanza/python-holidays/compare/v0.106...v0.107
 
-Changelog: https://github.com/Bluetooth-Devices/xiaomi-ble/releases/tag/v1.21.1
+Changelog: https://github.com/vacanza/holidays/blob/v0.107/CHANGES.md
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/xiaomi-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/xiaomi-ble/default.nix b/pkgs/development/python-modules/xiaomi-ble/default.nix
-index 7482d73379df..401c3c26c361 100644
---- a/pkgs/development/python-modules/xiaomi-ble/default.nix
-+++ b/pkgs/development/python-modules/xiaomi-ble/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "xiaomi-ble";
--  version = "1.17.0";
-+  version = "1.21.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "xiaomi-ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wzl2E3LOPALnj40luIE16Kxj+2qHx3iNzmaGL4umxvE=";
-+    hash = "sha256-Yem3gH61HMZEpx78iNCKfd//XXsB9uQlgXJ5w/YD/yQ=";
-   };
- 
-   build-system = [ poetry-core ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/577018
+base-commit: 1f6b176c4432168bd5faf2c37b3b11ef32aa5e51
