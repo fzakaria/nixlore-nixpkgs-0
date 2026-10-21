@@ -1,33 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] linux_6_6: 6.6.159 -> 6.6.160
-Date: Wed, 21 Oct 2026 09:06:44 +0000
-Message-ID: <576744.patch.9e5e838ffd11@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] linux/common-config: update NTFS_FS
+Date: Wed, 21 Oct 2026 09:06:45 +0000
+Message-ID: <576744.patch.13deebc976cc@nixpkgs.nixlore.dev>
 In-Reply-To: <576744@nixpkgs.nixlore.dev>
 References: <576744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576744/commits/9e5e838ffd112e9df674ad9faac1b0101bd77be6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576744/commits/13deebc976cc25ad73afcd48357f87c7b80c1a2b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+removed in 6.6
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 053ed198bf31..9e81840e2ef0 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -10,8 +10,8 @@
-         "lts": true
-     },
-     "6.6": {
--        "version": "6.6.159",
--        "hash": "sha256:19cgdg23hdhg9i4kyybp33qg4wq63jgd4n1pl3s8apfs8ir741kj",
-+        "version": "6.6.160",
-+        "hash": "sha256:09f29v25lpm4zjz7v994chbq0h0wlpfpwmjq6f09b1hqwall0k5j",
-         "lts": true
-     },
-     "6.12": {
+https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=6626fb859f4c4772f2f59751d23937716e03f98f
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 49a2f5abd1cd..2ce7f84dcc0f 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -720,7 +720,7 @@ let
+       EXT4_FS_POSIX_ACL = yes;
+       EXT4_FS_SECURITY = yes;
+ 
+-      NTFS_FS = whenBetween "5.15" "6.9" no;
++      NTFS_FS = whenBetween "5.15" "6.5" no;
+       NTFS_FS_POSIX_ACL = whenAtLeast "7.1" yes;
+       NTFS_FS_WOF_COMPRESSION = whenAtLeast "7.3" yes;
+       NTFS3_LZX_XPRESS = whenAtLeast "5.15" yes;
