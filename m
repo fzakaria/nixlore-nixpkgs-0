@@ -1,15 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] positron-bin: fix launchers and libsecret loading (Linux)
-Date: Wed, 21 Oct 2026 12:40:32 +0000
-Message-ID: <571625.c6316142007@nixpkgs.nixlore.dev>
-In-Reply-To: <571625@nixpkgs.nixlore.dev>
-References: <571625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Remove admin user creation during installation
+Date: Wed, 21 Oct 2026 14:45:17 +0000
+Message-ID: <571775.c6318867169@nixpkgs.nixlore.dev>
+In-Reply-To: <571775@nixpkgs.nixlore.dev>
+References: <571775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571625#issuecomment-6316142007
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571775#issuecomment-6318867169
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This generally looks good to me. Could you resolve the merge conflicts so that nixpkgs-review runs cleanly?
+Why not rename the option and make it clear that it's an initial / one-time only thing? One thing I like about NixOS is the declarative deployment, and this feels like a step in the wrong direction.
