@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "joshzcold" <joshzcold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c-ares: 1.34.8 -> 1.34.9
-Date: Wed, 21 Oct 2026 18:02:20 +0000
-Message-ID: <576937.patch.e54a96e55664@nixpkgs.nixlore.dev>
-In-Reply-To: <576937@nixpkgs.nixlore.dev>
-References: <576937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riptide: init at 0.6.0
+Date: Wed, 21 Oct 2026 18:07:20 +0000
+Message-ID: <576938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576937/commits/e54a96e556642845cbd6dd9ee1ca0120db9e7a70
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576938
+X-GitHub-Login: joshzcold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59c3754faf6920ba1981721b58eff5d2f3b403c4)
----
- pkgs/by-name/c-/c-ares/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[Riptide](https://joshzcold.github.io/riptide/) is a keyboard-driven web browser with vim-like bindings, written in Rust on CEF (the Chromium Embedded Framework). Source: https://github.com/joshzcold/riptide. I'm the upstream author and will maintain the package.
 
-diff --git a/pkgs/by-name/c-/c-ares/package.nix b/pkgs/by-name/c-/c-ares/package.nix
-index 393f42dd7e2f..fcc384f84636 100644
---- a/pkgs/by-name/c-/c-ares/package.nix
-+++ b/pkgs/by-name/c-/c-ares/package.nix
-@@ -18,12 +18,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "c-ares";
--  version = "1.34.8";
-+  version = "1.34.9";
- 
-   src = fetchurl {
-     # Note: tag name varies in some versions, e.g. v1.30.0, c-ares-1_17_0.
-     url = "https://github.com/c-ares/c-ares/releases/download/v${version}/c-ares-${version}.tar.gz";
--    hash = "sha256-wiK21oEJb5RE0sSGPSwRdAGeJ8rMoKSlwRTTbdfXv3g=";
-+    hash = "sha256-k2S3ChLrWaBoMPtIjZNX+QEA3/DZiyPqNZOhg9Q+by8=";
-   };
- 
-   outputs = [
+It builds from source against `cef-binary`, overridden to the CEF build that riptide's `cef` crate pins (154.0.34). CEF 154 no longer ships `libEGL.so` and `libGLESv2.so`, so the override drops `cef-binary`'s two `patchelf` lines for them. The `cef-dll-sys` build script compiles CEF's C++ wrapper with cmake from `CEF_PATH`, as in `graphite`, so the cmake and ninja hooks are disabled.
+
+`checkPhase` runs the unit tests of the crates that don't need a display, and `versionCheckHook` runs `riptide --version`. The Nix store can't hold Chromium's setuid sandbox helper, so the sandbox uses user namespaces.
+
+Upstream builds the same derivation from its flake (`nix build github:joshzcold/riptide#riptide-source`), and its weekly CEF check keeps the pinned CEF values current there.
+
+AI disclosure: I wrote this package with Claude Code (Claude Opus 5.5). Both commits carry an `Assisted-by:` trailer. I reviewed the derivation, and checked it with `nix-build`, `nixfmt`, `nixpkgs-review` and upstream's smoke test (pages, tabs, windows, session restore) run against the result.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576938
+base-commit: 8bd525757851975db0aebe3af18073b7f52d6f34
