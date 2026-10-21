@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkdns: init at 0.7.1
-Date: Wed, 21 Oct 2026 10:52:06 +0000
-Message-ID: <471386.c6314165692@nixpkgs.nixlore.dev>
-In-Reply-To: <471386@nixpkgs.nixlore.dev>
-References: <471386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{fowl,shwim}: init
+Date: Wed, 21 Oct 2026 13:14:57 +0000
+Message-ID: <471307.c6316988903@nixpkgs.nixlore.dev>
+In-Reply-To: <471307@nixpkgs.nixlore.dev>
+References: <471307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471386#issuecomment-6314165692
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471307#issuecomment-6316988903
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3427
+Could someone merge or review please? 😅
