@@ -1,50 +1,35 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wealthfolio: use system CA certificates
-Date: Wed, 21 Oct 2026 12:45:27 +0000
-Message-ID: <576820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wealthfolio: use system CA certificates
+Date: Wed, 21 Oct 2026 12:45:28 +0000
+Message-ID: <576820.patch.fbe96ce90f27@nixpkgs.nixlore.dev>
+In-Reply-To: <576820@nixpkgs.nixlore.dev>
+References: <576820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576820/commits/fbe96ce90f27548941ae12a666abc0eaeeae3e58
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wealthfolio only trusts its own bundled Mozilla root certificates. This patches out the line that pins the roots, so `reqwest` falls back to the system CA store.
-
-Related to: #576544
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576820
-base-commit: 00e46e05ecc785e2469dd4adc4778b7f48b75840
+ pkgs/by-name/we/wealthfolio/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/we/wealthfolio/package.nix b/pkgs/by-name/we/wealthfolio/package.nix
+index 14fe5624fd51..4cb9af6799ae 100644
+--- a/pkgs/by-name/we/wealthfolio/package.nix
++++ b/pkgs/by-name/we/wealthfolio/package.nix
+@@ -69,6 +69,12 @@ stdenv.mkDerivation (finalAttrs: {
+   env.OPENSSL_NO_VENDOR = "1";
+ 
+   postPatch = ''
++    # Use the system CA certificates instead of the bundled Mozilla roots.
++    substituteInPlace crates/http/src/lib.rs \
++      --replace-fail \
++        'reqwest::Client::builder().tls_certs_only(ROOTS.iter().cloned())' \
++        'reqwest::Client::builder()'
++
+     jq \
+       '.plugins.updater.endpoints = [ ]
+       | .bundle.createUpdaterArtifacts = false' \
