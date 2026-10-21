@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.holidays: 0.106 -> 0.107
-Date: Wed, 21 Oct 2026 21:08:26 +0000
-Message-ID: <577018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.holidays: 0.106 -> 0.107
+Date: Wed, 21 Oct 2026 21:08:27 +0000
+Message-ID: <577018.patch.025f8fbccdba@nixpkgs.nixlore.dev>
+In-Reply-To: <577018@nixpkgs.nixlore.dev>
+References: <577018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577018/commits/025f8fbccdba039c30c6447d6350386b2537200e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/vacanza/python-holidays/compare/v0.106...v0.107
 
 Changelog: https://github.com/vacanza/holidays/blob/v0.107/CHANGES.md
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577018
-base-commit: 1f6b176c4432168bd5faf2c37b3b11ef32aa5e51
+ pkgs/development/python-modules/holidays/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
+index dd17048c9c11..d2f8426e201a 100644
+--- a/pkgs/development/python-modules/holidays/default.nix
++++ b/pkgs/development/python-modules/holidays/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "holidays";
+-  version = "0.106";
++  version = "0.107";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "vacanza";
+     repo = "python-holidays";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4cPnH8Pli1LoaTGuANVYC5WzTHrMuZ+sAIupSWi+nXY=";
++    hash = "sha256-DPp8gejmRsOYhIT0BZRrYsFHEQGpyWbH+K6BpWEecTE=";
+   };
+ 
+   build-system = [
