@@ -1,30 +1,348 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rbd03" <rbd03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-judge: 1.13.1 -> 1.13.3
-Date: Wed, 21 Oct 2026 16:46:48 +0000
-Message-ID: <576807.c6321431913@nixpkgs.nixlore.dev>
-In-Reply-To: <576807@nixpkgs.nixlore.dev>
-References: <576807@nixpkgs.nixlore.dev>
+Subject: udev battery change event only sometimes triggers.
+Date: Wed, 21 Oct 2026 16:48:08 +0000
+Message-ID: <576919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576807#issuecomment-6321431913
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576919
+X-GitHub-Login: rbd03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@criyle wants to merge this PR.
+NixOS Version: `26.11`
+Nix Channel: `nixos-unstable`
+```
+System Information
+	Manufacturer: ASUSTeK COMPUTER INC.
+	Product Name: Zenbook UX5400EG_UX5400EG
+	Version: 1.0
+```
+The problem:
+Udev battery change events only occur at 17%, 10% and 7% specifically, instead of sending change events every 1%.
+```
+$ cat /sys/class/power_supply/BAT0/alarm                                                      
+6300000
+$ cat /sys/class/power_supply/BAT0/energy_full_design 
+63004000
+```
+`sudo udevadm monitor --property --subsystem-match=power_supply`:
+```
+KERNEL[3252.373570] change   /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0 (power_supply)
+ACTION=change
+DEVPATH=/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=BAT0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Discharging
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_CYCLE_COUNT=1071
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=11978000
+POWER_SUPPLY_VOLTAGE_NOW=10344000
+POWER_SUPPLY_POWER_NOW=21835000
+POWER_SUPPLY_ENERGY_FULL_DESIGN=63004000
+POWER_SUPPLY_ENERGY_FULL=36580000
+POWER_SUPPLY_ENERGY_NOW=6288000
+POWER_SUPPLY_CAPACITY=17
+POWER_SUPPLY_CAPACITY_LEVEL=Low
+POWER_SUPPLY_MODEL_NAME=ASUS Battery
+POWER_SUPPLY_MANUFACTURER=ASUSTeK
+POWER_SUPPLY_SERIAL_NUMBER= 
+SEQNUM=5233
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: criyle is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: criyle is a maintainer of all touched packages on the master branch.
+UDEV  [3252.443439] change   /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0 (power_supply)
+ACTION=change
+DEVPATH=/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=BAT0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Discharging
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_CYCLE_COUNT=1071
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=11978000
+POWER_SUPPLY_VOLTAGE_NOW=10344000
+POWER_SUPPLY_POWER_NOW=21835000
+POWER_SUPPLY_ENERGY_FULL_DESIGN=63004000
+POWER_SUPPLY_ENERGY_FULL=36580000
+POWER_SUPPLY_ENERGY_NOW=6288000
+POWER_SUPPLY_CAPACITY=17
+POWER_SUPPLY_CAPACITY_LEVEL=Low
+POWER_SUPPLY_MODEL_NAME=ASUS Battery
+POWER_SUPPLY_MANUFACTURER=ASUSTeK
+POWER_SUPPLY_SERIAL_NUMBER= 
+SEQNUM=5233
+USEC_INITIALIZED=4311425
+PATH=/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/bin:/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/sbin
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+KERNEL[3668.656334] change   /devices/pci0000:00/0000:00:1f.0/PNP0C09:01/ACPI0003:00/power_supply/AC0 (power_supply)
+ACTION=change
+DEVPATH=/devices/pci0000:00/0000:00:1f.0/PNP0C09:01/ACPI0003:00/power_supply/AC0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=AC0
+POWER_SUPPLY_TYPE=Mains
+POWER_SUPPLY_ONLINE=0
+SEQNUM=5252
+
+KERNEL[3668.656478] change   /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0 (power_supply)
+ACTION=change
+DEVPATH=/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=BAT0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Discharging
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_CYCLE_COUNT=1072
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=11978000
+POWER_SUPPLY_VOLTAGE_NOW=10141000
+POWER_SUPPLY_POWER_NOW=22410000
+POWER_SUPPLY_ENERGY_FULL_DESIGN=63004000
+POWER_SUPPLY_ENERGY_FULL=36580000
+POWER_SUPPLY_ENERGY_NOW=3832000
+POWER_SUPPLY_CAPACITY=10
+POWER_SUPPLY_CAPACITY_LEVEL=Low
+POWER_SUPPLY_MODEL_NAME=ASUS Battery
+POWER_SUPPLY_MANUFACTURER=ASUSTeK
+POWER_SUPPLY_SERIAL_NUMBER= 
+SEQNUM=5253
+
+UDEV  [3668.679246] change   /devices/pci0000:00/0000:00:1f.0/PNP0C09:01/ACPI0003:00/power_supply/AC0 (power_supply)
+ACTION=change
+DEVPATH=/devices/pci0000:00/0000:00:1f.0/PNP0C09:01/ACPI0003:00/power_supply/AC0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=AC0
+POWER_SUPPLY_TYPE=Mains
+POWER_SUPPLY_ONLINE=0
+SEQNUM=5252
+USEC_INITIALIZED=4303986
+PATH=/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/bin:/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/sbin
+
+UDEV  [3668.724312] change   /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0 (power_supply)
+ACTION=change
+DEVPATH=/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=BAT0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Discharging
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_CYCLE_COUNT=1072
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=11978000
+POWER_SUPPLY_VOLTAGE_NOW=10141000
+POWER_SUPPLY_POWER_NOW=22410000
+POWER_SUPPLY_ENERGY_FULL_DESIGN=63004000
+POWER_SUPPLY_ENERGY_FULL=36580000
+POWER_SUPPLY_ENERGY_NOW=3832000
+POWER_SUPPLY_CAPACITY=10
+POWER_SUPPLY_CAPACITY_LEVEL=Low
+POWER_SUPPLY_MODEL_NAME=ASUS Battery
+POWER_SUPPLY_MANUFACTURER=ASUSTeK
+POWER_SUPPLY_SERIAL_NUMBER= 
+SEQNUM=5253
+USEC_INITIALIZED=4311425
+PATH=/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/bin:/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/sbin
+
+KERNEL[3891.485248] change   /devices/pci0000:00/0000:00:1f.0/PNP0C09:01/ACPI0003:00/power_supply/AC0 (power_supply)
+ACTION=change
+DEVPATH=/devices/pci0000:00/0000:00:1f.0/PNP0C09:01/ACPI0003:00/power_supply/AC0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=AC0
+POWER_SUPPLY_TYPE=Mains
+POWER_SUPPLY_ONLINE=1
+SEQNUM=5260
+
+UDEV  [3891.486294] change   /devices/pci0000:00/0000:00:1f.0/PNP0C09:01/ACPI0003:00/power_supply/AC0 (power_supply)
+ACTION=change
+DEVPATH=/devices/pci0000:00/0000:00:1f.0/PNP0C09:01/ACPI0003:00/power_supply/AC0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=AC0
+POWER_SUPPLY_TYPE=Mains
+POWER_SUPPLY_ONLINE=1
+SEQNUM=5260
+USEC_INITIALIZED=4303986
+PATH=/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/bin:/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/sbin
+
+KERNEL[3891.519538] change   /devices/pci0000:00/0000:00:1f.0/PNP0C09:01/ACPI0003:00/power_supply/AC0 (power_supply)
+ACTION=change
+DEVPATH=/devices/pci0000:00/0000:00:1f.0/PNP0C09:01/ACPI0003:00/power_supply/AC0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=AC0
+POWER_SUPPLY_TYPE=Mains
+POWER_SUPPLY_ONLINE=1
+SEQNUM=5261
+
+KERNEL[3891.524075] change   /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0 (power_supply)
+ACTION=change
+DEVPATH=/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=BAT0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Not charging
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_CYCLE_COUNT=1072
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=11978000
+POWER_SUPPLY_VOLTAGE_NOW=10007000
+POWER_SUPPLY_POWER_NOW=22123000
+POWER_SUPPLY_ENERGY_FULL_DESIGN=63004000
+POWER_SUPPLY_ENERGY_FULL=36580000
+POWER_SUPPLY_ENERGY_NOW=2419000
+POWER_SUPPLY_CAPACITY=7
+POWER_SUPPLY_CAPACITY_LEVEL=Low
+POWER_SUPPLY_MODEL_NAME=ASUS Battery
+POWER_SUPPLY_MANUFACTURER=ASUSTeK
+POWER_SUPPLY_SERIAL_NUMBER= 
+SEQNUM=5262
+
+UDEV  [3891.524657] change   /devices/pci0000:00/0000:00:1f.0/PNP0C09:01/ACPI0003:00/power_supply/AC0 (power_supply)
+ACTION=change
+DEVPATH=/devices/pci0000:00/0000:00:1f.0/PNP0C09:01/ACPI0003:00/power_supply/AC0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=AC0
+POWER_SUPPLY_TYPE=Mains
+POWER_SUPPLY_ONLINE=1
+SEQNUM=5261
+USEC_INITIALIZED=4303986
+PATH=/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/bin:/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/sbin
+
+UDEV  [3891.524823] change   /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0 (power_supply)
+ACTION=change
+DEVPATH=/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=BAT0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Not charging
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_CYCLE_COUNT=1072
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=11978000
+POWER_SUPPLY_VOLTAGE_NOW=10007000
+POWER_SUPPLY_POWER_NOW=22123000
+POWER_SUPPLY_ENERGY_FULL_DESIGN=63004000
+POWER_SUPPLY_ENERGY_FULL=36580000
+POWER_SUPPLY_ENERGY_NOW=2419000
+POWER_SUPPLY_CAPACITY=7
+POWER_SUPPLY_CAPACITY_LEVEL=Low
+POWER_SUPPLY_MODEL_NAME=ASUS Battery
+POWER_SUPPLY_MANUFACTURER=ASUSTeK
+POWER_SUPPLY_SERIAL_NUMBER= 
+SEQNUM=5262
+USEC_INITIALIZED=4311425
+PATH=/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/bin:/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/sbin
+
+KERNEL[3891.607359] change   /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0 (power_supply)
+ACTION=change
+DEVPATH=/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=BAT0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Not charging
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_CYCLE_COUNT=1072
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=11978000
+POWER_SUPPLY_VOLTAGE_NOW=10007000
+POWER_SUPPLY_POWER_NOW=22123000
+POWER_SUPPLY_ENERGY_FULL_DESIGN=63004000
+POWER_SUPPLY_ENERGY_FULL=36580000
+POWER_SUPPLY_ENERGY_NOW=2419000
+POWER_SUPPLY_CAPACITY=7
+POWER_SUPPLY_CAPACITY_LEVEL=Low
+POWER_SUPPLY_MODEL_NAME=ASUS Battery
+POWER_SUPPLY_MANUFACTURER=ASUSTeK
+POWER_SUPPLY_SERIAL_NUMBER= 
+SEQNUM=5263
+
+UDEV  [3891.608110] change   /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0 (power_supply)
+ACTION=change
+DEVPATH=/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:07/PNP0C09:01/PNP0C0A:03/power_supply/BAT0
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=BAT0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Not charging
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_CYCLE_COUNT=1072
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=11978000
+POWER_SUPPLY_VOLTAGE_NOW=10007000
+POWER_SUPPLY_POWER_NOW=22123000
+POWER_SUPPLY_ENERGY_FULL_DESIGN=63004000
+POWER_SUPPLY_ENERGY_FULL=36580000
+POWER_SUPPLY_ENERGY_NOW=2419000
+POWER_SUPPLY_CAPACITY=7
+POWER_SUPPLY_CAPACITY_LEVEL=Low
+POWER_SUPPLY_MODEL_NAME=ASUS Battery
+POWER_SUPPLY_MANUFACTURER=ASUSTeK
+POWER_SUPPLY_SERIAL_NUMBER= 
+SEQNUM=5263
+USEC_INITIALIZED=4311425
+PATH=/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/bin:/nix/store/bpxp4nbhpc6bqby83ajplcjzv1gwh408-udev-path/sbin
+
+KERNEL[3901.528140] change   /devices/platform/USBC000:00/power_supply/ucsi-source-psy-USBC000:001 (power_supply)
+ACTION=change
+DEVPATH=/devices/platform/USBC000:00/power_supply/ucsi-source-psy-USBC000:001
+SUBSYSTEM=power_supply
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=ucsi-source-psy-USBC000:001
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_CHARGE_TYPE=Standard
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_VOLTAGE_MAX=0
+POWER_SUPPLY_VOLTAGE_MIN=0
+POWER_SUPPLY_VOLTAGE_NOW=0
+POWER_SUPPLY_CURRENT_MAX=0
+POWER_SUPPLY_CURRENT_NOW=0
+POWER_SUPPLY_USB_TYPE=C [PD] PD_PPS
+POWER_SUPPLY_SCOPE=System
+SEQNUM=5264
+```
+`sudo sh -c 'dmesg | grep asus'`:
+```
+[    5.195593] asus_armoury: No matching power limits found for this system
+[    5.212471] asus_wmi: Initialization: 0x1
+[    5.212557] asus_wmi: BIOS WMI version: 9.0
+[    5.212628] asus_wmi: SFUN value: 0x21
+[    5.212634] asus-nb-wmi asus-nb-wmi: Detected ATK, not ASUSWMI, use DSTS
+[    5.221684] asus-nb-wmi asus-nb-wmi: Using throttle_thermal_policy for platform_profile support
+[    5.243187] input: Asus WMI hotkeys as /devices/platform/asus-nb-wmi/input/input30
+[    5.282424] asus_wmi: fan_curve_get_factory_default (0x00110024) failed: -19
+[    5.282951] asus_wmi: fan_curve_get_factory_default (0x00110025) failed: -19
+[    5.283488] asus_wmi: fan_curve_get_factory_default (0x00110032) failed: -19
+```
+`lsmod | grep asus`:
+```
+$ lsmod | grep asus                                                                           
+asus_nb_wmi            32768  0
+asus_armoury          122880  0
+firmware_attributes_class    12288  1 asus_armoury
+asus_wmi              118784  2 asus_armoury,asus_nb_wmi
+sparse_keymap          12288  1 asus_wmi
+battery                36864  1 asus_wmi
+video                  81920  5 asus_wmi,asus_nb_wmi,xe,i915,nvidia_modeset
+led_class              32768  5 snd_hda_codec_generic,videodev,input_leds,iwlmvm,asus_wmi
+wmi                    45056  5 video,asus_armoury,asus_wmi,wmi_bmof,mxm_wmi
+rfkill                 45056  7 iwlmvm,asus_wmi,bluetooth,cfg80211
+i8042                  57344  1 asus_wmi
+```
+
+I have tested over multiple runs, both within same session and across multiple reboots that the percentages that udev sends events appear consistent at 17% and 10%. I would appreciate any help on this. Thank you!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/576919
