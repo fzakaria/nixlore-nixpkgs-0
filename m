@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud{33,34,35}: use symlink to cacerts instead of vendored bundle
-Date: Wed, 21 Oct 2026 07:11:41 +0000
-Message-ID: <576600.c6310269089@nixpkgs.nixlore.dev>
-In-Reply-To: <576600@nixpkgs.nixlore.dev>
-References: <576600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 158.0-1 -> 158.0.1-1
+Date: Wed, 21 Oct 2026 07:11:44 +0000
+Message-ID: <576713.c6310269883@nixpkgs.nixlore.dev>
+In-Reply-To: <576713@nixpkgs.nixlore.dev>
+References: <576713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576600#issuecomment-6310269089
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576713#issuecomment-6310269883
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We had this patching in the past, but like @ma27 said we now do it via a config option: https://github.com/NixOS/nixpkgs/pull/481911
+note: this does not fix #576544, it only uses the upstream fix through the update.
