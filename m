@@ -1,41 +1,23 @@
-From: "kivikakk" <kivikakk@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comrak: 0.56.0 -> 0.57.0
-Date: Wed, 21 Oct 2026 07:17:19 +0000
-Message-ID: <576714.c6310361174@nixpkgs.nixlore.dev>
-In-Reply-To: <576714@nixpkgs.nixlore.dev>
-References: <576714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dms-shell: rename to dux-shell, 1.6.3 -> 2.0.0
+Date: Wed, 21 Oct 2026 07:17:49 +0000
+Message-ID: <576705.rc4334046874@nixpkgs.nixlore.dev>
+In-Reply-To: <576705@nixpkgs.nixlore.dev>
+References: <576705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576714#issuecomment-6310361174
-X-GitHub-Login: kivikakk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576705#discussion_r4334046874
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+> @@ -116,7 +116,7 @@
+>  
+>  - [hyprwhspr-rs](https://github.com/better-slop/hyprwhspr-rs), a keybind activated speech-to-text voice dictation utility built for use with Hyprland. Available as [services.hyprwhspr-rs](#opt-services.hyprwhspr-rs.enable).
+>  
+> -- [DankMaterialShell](https://danklinux.com), a complete desktop shell for Wayland compositors built with Quickshell. Available as [programs.dms-shell](#opt-programs.dms-shell.enable).
+> +- [DankMaterialShell](https://danklinux.com), a complete desktop shell for Wayland compositors built with Quickshell. Available as [programs.dms-shell](#opt-programs.dux-shell.enable).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576714`
-Commit: `ce2b78968e515eb192bc8c4253e95377fa4dc8d9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- comrak
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- comrak
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- comrak
+26.05 doesn't have this change.
