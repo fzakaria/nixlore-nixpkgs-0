@@ -1,13 +1,13 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "andreashgk" <andreashgk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 2.1.3 -> 2.1.7
-Date: Wed, 21 Oct 2026 13:53:08 +0000
-Message-ID: <576825.c6317800980@nixpkgs.nixlore.dev>
-In-Reply-To: <576825@nixpkgs.nixlore.dev>
-References: <576825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh-relay: 1.3.0 -> 1.4.0
+Date: Wed, 21 Oct 2026 13:54:23 +0000
+Message-ID: <576615.c6317827385@nixpkgs.nixlore.dev>
+In-Reply-To: <576615@nixpkgs.nixlore.dev>
+References: <576615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576825#issuecomment-6317800980
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576615#issuecomment-6317827385
+X-GitHub-Login: andreashgk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 576825`
-Commit: `dd4ba3cf94f2da500b8e91b93fe9d84a1ed0b26b`
+Command: `nixpkgs-review pr 576615`
+Commit: `db7c4dd3fd0432ef7005835c1b3ba3e2418a0660`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 5 packages built:
+  ✅ 2 packages built:
 
-- syncthing
-- syncthing-discovery
-- syncthing-relay
-- syncthingtray-minimal
-- syncthingtray
+- iroh-dns-server
+- iroh-relay
