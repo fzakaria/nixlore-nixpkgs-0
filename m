@@ -1,45 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deutex: modernize, install manpage
-Date: Wed, 21 Oct 2026 22:18:47 +0000
-Message-ID: <577059.c6327791634@nixpkgs.nixlore.dev>
-In-Reply-To: <577059@nixpkgs.nixlore.dev>
-References: <577059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cuda-bindings: build with cython_3_2
+Date: Wed, 21 Oct 2026 22:21:06 +0000
+Message-ID: <577065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577059#issuecomment-6327791634
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577065
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+Second take on #576123. It's easier to simply build `cuda-bindings` with the required `cython_3_2`.
 
-Command: `nixpkgs-review pr 577059`
-Commit: [`fdc0749fc30408b23e17c77b7562eaa218001790`](https://github.com/NixOS/nixpkgs/commit/fdc0749fc30408b23e17c77b7562eaa218001790) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fdc0749fc30408b23e17c77b7562eaa218001790..pull/577059/head))
-Merge: [`6a3bad5f1e537c644bf1ced13e8cabf1ea921669`](https://github.com/NixOS/nixpkgs/commit/6a3bad5f1e537c644bf1ced13e8cabf1ea921669)
+cc @nixos/cuda-maintainers
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/39684741118/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- deutex
-- freedoom
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- deutex
-- freedoom
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- deutex
-- freedoom
+GitHub: https://github.com/NixOS/nixpkgs/pull/577065
+base-commit: feb7538a6fa8685860281bd35419c68d8626e780
