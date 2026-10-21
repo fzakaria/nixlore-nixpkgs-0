@@ -1,19 +1,19 @@
-From: "FraGag" <FraGag@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacious: fix plugin translations
-Date: Wed, 21 Oct 2026 02:02:08 +0000
-Message-ID: <575513.r5594067774@nixpkgs.nixlore.dev>
-In-Reply-To: <575513@nixpkgs.nixlore.dev>
-References: <575513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.lenovo-legion-module: install module through modules_install
+Date: Wed, 21 Oct 2026 02:45:24 +0000
+Message-ID: <575468.r5594340927@nixpkgs.nixlore.dev>
+In-Reply-To: <575468@nixpkgs.nixlore.dev>
+References: <575468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575513#pullrequestreview-5594067774
-X-GitHub-Login: FraGag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575468#pullrequestreview-5594340927
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. I've had a similar fix myself locally for a while (`cp -Lnrs ${audacious-plugins}/share $out`) which I never bothered to upstream! Both methods appear to give the same result.
+Can't speak to the code itself, but this builds fine and fixes my system build with no obvious loss in functionality. Not the best time to have a breaking change :)
 
-Reviewed-by: FraGag <FraGag@users.noreply.github.com>
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
