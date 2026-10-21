@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snapraid: use the smartmontools store path for smartctl
-Date: Wed, 21 Oct 2026 07:46:35 +0000
-Message-ID: <560654.c6310837805@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 07:55:16 +0000
+Message-ID: <560654.merged.1792569316@nixpkgs.nixlore.dev>
 In-Reply-To: <560654@nixpkgs.nixlore.dev>
 References: <560654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560654#issuecomment-6310837805
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560654
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds and works with snapraid 15.0 , thanks!
+Merged into master as a61e7a2152eef0331cb5b49fac2b3572e1eeed17.
