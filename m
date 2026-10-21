@@ -1,71 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Mowerick" <Mowerick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imgui: 1.91.4 -> 1.93.0
-Date: Wed, 21 Oct 2026 06:03:49 +0000
-Message-ID: <576692.c6309264064@nixpkgs.nixlore.dev>
-In-Reply-To: <576692@nixpkgs.nixlore.dev>
-References: <576692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] notion-electron: 2.4.0 -> 2.5.0
+Date: Wed, 21 Oct 2026 06:06:55 +0000
+Message-ID: <576701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576692#issuecomment-6309264064
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576701
+X-GitHub-Login: Mowerick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Updated notion-electron from v2.4.0 to v2.5.0 and bumped electron to v44.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Release including changelog: https://github.com/anechunaev/notion-electron/releases/tag/v2.5.0
+## Things done
 
-Command: `nixpkgs-review pr 576692`
-Commit: [`909b5b0525fbd93fc79da038cc2c31fb6bc9b85f`](https://github.com/NixOS/nixpkgs/commit/909b5b0525fbd93fc79da038cc2c31fb6bc9b85f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/909b5b0525fbd93fc79da038cc2c31fb6bc9b85f..pull/576692/head))
-Merge: [`2645e47b6834e4e187ce7e2305574109fe79f7f3`](https://github.com/NixOS/nixpkgs/commit/2645e47b6834e4e187ce7e2305574109fe79f7f3)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/39548372093/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-:x: 10 packages failed to build:
-
-- imgui
-- imgui-file-dialog
-- imnodes
-- implot
-- imtui
-- python313Packages.dartsim
-- dartsim
-- python314Packages.dartsim
-- sony-headphones-client
-- comaps
-
----
-### `aarch64-linux`
-:x: 10 packages failed to build:
-
-- imgui
-- imgui-file-dialog
-- imnodes
-- implot
-- imtui
-- dartsim
-- python313Packages.dartsim
-- python314Packages.dartsim
-- sony-headphones-client
-- comaps
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 8 packages failed to build:
-
-- dartsim
-- imgui
-- imgui-file-dialog
-- imnodes
-- implot
-- imtui
-- python313Packages.dartsim
-- python314Packages.dartsim
+GitHub: https://github.com/NixOS/nixpkgs/pull/576701
+base-commit: 269632488aeba472bb2b4695263314fb1a3bcc70
