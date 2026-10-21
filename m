@@ -1,16 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
-Date: Wed, 21 Oct 2026 05:48:23 +0000
-Message-ID: <563157.c6309059497@nixpkgs.nixlore.dev>
-In-Reply-To: <563157@nixpkgs.nixlore.dev>
-References: <563157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/syslog-ng: init
+Date: Wed, 21 Oct 2026 08:45:59 +0000
+Message-ID: <563082.merged.1792572359@nixpkgs.nixlore.dev>
+In-Reply-To: <563082@nixpkgs.nixlore.dev>
+References: <563082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-6309059497
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563082
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Openmp PR needed before completing a change to 10+
-- https://github.com/NixOS/nixpkgs/pull/575569
+Merged into master as 4491b3b7dd10491e8928e2e5f73f68302a5d2ef6.
