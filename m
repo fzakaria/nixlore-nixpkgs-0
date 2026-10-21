@@ -1,44 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 3.8.0 -> 3.11.0
-Date: Wed, 21 Oct 2026 14:38:18 +0000
-Message-ID: <576869.patch.5de034fe5d38@nixpkgs.nixlore.dev>
-In-Reply-To: <576869@nixpkgs.nixlore.dev>
-References: <576869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] localsend: use system CA certificates
+Date: Wed, 21 Oct 2026 14:39:04 +0000
+Message-ID: <576870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576869/commits/5de034fe5d383d6964800e648b7776eeb420b644
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576870
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/werf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Replaces the vendored `webkpi-roots` with `native-roots`.
 
-diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
-index 90c235b3d506..8b651d1030a9 100644
---- a/pkgs/by-name/we/werf/package.nix
-+++ b/pkgs/by-name/we/werf/package.nix
-@@ -10,18 +10,18 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "werf";
--  version = "3.8.0";
-+  version = "3.11.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7k3zT7O/XvOMVr+yfQjl4hYs3ItTfFgkfxc5dBWEq+4=";
-+    hash = "sha256-Ai7EFuJDJBDeHS4CqY3kobG3RZi8Lii82i25kCHaydI=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-0zgQqYFo8K3bIEBTY/woYHB1L9yWsVErT7naodV/voY=";
-+  vendorHash = "sha256-sA0Vz5UjIL3NfEV5AM8RG9KcQ1QVqQRV79dv+0d/qxI=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs =
+**Verification** (cacert-scan):
+   - before: `cacert-scan` of unpatched `localsend-rust-lib-1.18.0` (from
+     cache.nixos.org): **2 findings** — DER store in both `.so` and `.a`,
+     `watch: [emSign ECC Root CA - C3, emSign ECC Root CA - G3, emSign Root CA -
+     C1, emSign Root CA - G1]`
+   - after: `cacert-scan` of the patched rust lib: **0 findings**; of the full
+     Flutter app output: **0 findings**
+
+Related to: https://github.com/NixOS/nixpkgs/issues/576544
+
+Assisted-by: pi-coding-agent (qwen3.8-flash-next)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576870
+base-commit: fb122f52ed3bc13fb7dcfb217a437e19219a125e
