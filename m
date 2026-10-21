@@ -1,48 +1,45 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: fix eval on numeric workerProcesses
-Date: Wed, 21 Oct 2026 15:06:13 +0000
-Message-ID: <576886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: fix eval on numeric workerProcesses
+Date: Wed, 21 Oct 2026 15:06:14 +0000
+Message-ID: <576886.patch.d5ba98285c50@nixpkgs.nixlore.dev>
+In-Reply-To: <576886@nixpkgs.nixlore.dev>
+References: <576886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576886/commits/d5ba98285c50e92590f4b0c33d45a8f75527f3a0
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reported in https://github.com/NixOS/nixpkgs/pull/574444#issuecomment-6317805952 .
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576886
-base-commit: 38cb528a0eddf71ca05ada1f64c7ef4cabb8decd
+ nixos/doc/manual/release-notes/rl-2611.section.md    | 2 +-
+ nixos/modules/services/web-servers/nginx/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 722d369338ec..b4ebba0378ac 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -372,7 +372,7 @@
+ 
+ - `services.sickbeard` has been removed because all remaining compatible forks were removed from Nixpkgs due to security concerns. See [#560697](https://github.com/NixOS/nixpkgs/issues/560697) for details.
+ 
+-- `services.nginx` has a new option to set the number of worker processes to launch. It's set by default to `auto` instead of the previous default `1`.
++- `services.nginx` has a new option to set the number of worker processes to launch. It's set by default to `auto` instead of the previous default `1`. Make sure to remove `worker_processes` from your own config (e.g. `services.nginx.appendConfig`) as nginx doesn't allow more than one definition.
+ 
+ - `services.komodo-periphery` has been updated to support version 2.0.0. Some options have been renamed to match the new configuration structure; compatibility aliases are provided for the renamed options. The `passkeys` and `outbound.onboardingKey` options have been removed; use `passkeyFiles`, `auth.privateKey`/`auth.corePublicKeys`, or `outbound.onboardingKeyFile` instead. New outbound mode configuration is available under `outbound.*`.
+ 
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index e834899ed5b0..2be0184e23f7 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -195,7 +195,7 @@ let
+         error_log ${cfg.logError};
+         daemon off;
+ 
+-        worker_processes ${cfg.workerProcesses};
++        worker_processes ${toString cfg.workerProcesses};
+ 
+         # load_module is a main-context directive that must precede events{}/http{}.
+         ${optionalString (
