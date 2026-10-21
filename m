@@ -1,29 +1,169 @@
-From: "mgnsk" <mgnsk@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages.nvidia_x11: nvidia-smi segfaults on start since patchelf 0.19.2
-Date: Wed, 21 Oct 2026 11:50:31 +0000
-Message-ID: <576412.c6315195935@nixpkgs.nixlore.dev>
-In-Reply-To: <576412@nixpkgs.nixlore.dev>
-References: <576412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] [26.05] electron_{42,43,44}: updates
+Date: Wed, 21 Oct 2026 12:00:08 +0000
+Message-ID: <576479.c6315369434@nixpkgs.nixlore.dev>
+In-Reply-To: <576479@nixpkgs.nixlore.dev>
+References: <576479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576412#issuecomment-6315195935
-X-GitHub-Login: mgnsk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576479#issuecomment-6315369434
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't limited to nvidia: `autoPatchelfHook` hits the same bug, so the nvidia-specific fix in #576397 won't cover other packages.
+## `nixpkgs-review` result
 
-`auto-patchelf` runs `patchelf --set-interpreter` and then `patchelf --set-rpath` as two separate invocations ([L406](https://github.com/NixOS/nixpkgs/blob/02c087f3fe673c9e317f206a627cb6b910336dbe/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py#L406), [L488](https://github.com/NixOS/nixpkgs/blob/02c087f3fe673c9e317f206a627cb6b910336dbe/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py#L488)). That's the order NixOS/patchelf#674 reports as broken, so any non-PIE executable patched by the hook can end up with the overlapping `LOAD` layout. I hit it with REAPER 7.82 (`reaper` from 9Prestidigitator/reaper-flake, a plain `autoPatchelfHook` package). It segfaults in `dl_main` on nixos-unstable 09063bd and 02c087f:
-```
-patchelf 0.19.2 (autoPatchelfHook output)
-  LOAD     0x000000 0x3ff000 0x003e58 RW     <- up to 0x402e58
-  LOAD     0x001254 0x400254 0xc0a56d R E    <- overlaps
-  DYNAMIC  0x003c18 0x402c18 0x000240 RW     <- mapped r-x, ld.so faults writing DT_DEBUG
-```
-Also:
-- The same two calls with patchelf 0.15.2 give a working binary, with `.dynamic` on its own RW page.
-- Upstream patchelf master at 3e996dbef1, which includes NixOS/patchelf#672, also gives a non-overlapping layout, and REAPER starts. So bumping nixpkgs' patchelf to include #672 should fix the `autoPatchelfHook` cases too.
-- Until then, a workaround for `autoPatchelfHook` packages: `patchelfFlags = [ "--page-size" "2097152" ];`. The hook passes these flags through to patchelf (`--extra-args`). 2 MiB matched the binary's own `LOAD` alignment, and REAPER then starts.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-AI disclosure: investigated with Claude Code (Claude Opus 5.5). I ran the reproductions above on my machine.
+Command: `nixpkgs-review pr 576479`
+Commit: `cfdd6292d111c8d0648f423203ca88b8d19a2267`
+
+---
+### `x86_64-linux`
+
+  ⏩ 3 packages marked as broken and skipped:
+
+- sparkle
+- slimevr
+- redisinsight
+
+  ❌ 114 packages failed to build:
+
+- electron (electron_43)
+- awakened-poe-trade
+- camunda-modeler
+- cheating-daddy
+- electron_44
+- blockbench
+- deezer-desktop
+- drawio
+- drawio-headless
+- figma-linux
+- filen-desktop
+- equibop
+- flaci
+- gridtracker2
+- affine-bin
+- headset
+- fcast-receiver
+- headlamp
+- aonsoku
+- gitify
+- antimatter-dimensions
+- chatd
+- bilibili
+- caprine
+- appium-inspector
+- affine
+- expresslrs-configurator
+- kando
+- bruno
+- breitbandmessung
+- bitwarden-directory-connector
+- inav-configurator
+- fastmail-desktop
+- kuro
+- antares
+- morgen
+- folo
+- openfortivpn-webview
+- legcord
+- nix-tour
+- mattermost-desktop
+- google-chat-linux
+- electron-fiddle
+- picgo
+- proton-pass
+- kopia-ui
+- obsidian
+- pandoc-drawio-filter
+- ddm
+- goofcord
+- protonmail-desktop
+- joplin-desktop
+- pear-desktop
+- revolt-desktop
+- pvzge
+- silverfort-client
+- pritunl-client
+- mqtt-explorer
+- slacky
+- standardnotes
+- sieve-editor-gui
+- session-desktop
+- stretchly
+- ride
+- teams-for-linux
+- super-productivity
+- terra-station
+- tetrio-desktop
+- sylk
+- threema-desktop
+- github-desktop
+- marktext
+- thorium-reader
+- uhk-agent
+- uhk-udev-rules
+- uivonim
+- twinejs
+- graphest
+- unofficial-homestuck-collection
+- whatsapp-electron
+- webeep-sync
+- vacuum-tube
+- yandex-music
+- webtorrent_desktop
+- z-library-desktop
+- vesktop
+- ytmdesktop
+- ivpn-ui
+- wire-desktop
+- isabelle
+- isabelle-components.isabelle-linter
+- zulip
+- zepp-simulator
+- zap-chip-gui
+- tlaps
+- gdlauncher-carbon
+- repath-studio
+- signal-desktop
+- python313Packages.mkdocs-drawio-exporter
+- feishin
+- python314Packages.mkdocs-drawio-exporter
+- ivette
+- anytype
+- r2modman
+- bitwarden-desktop
+- vikunja-desktop
+- siyuan
+- voicevox
+- sharedown
+- ytdownloader
+- itch
+- heroic-unwrapped
+- heroic
+- bs-manager
+
+  ✅ 20 packages built:
+
+- electron-chromedriver (electron-chromedriver_43)
+- electron-chromedriver_44
+- electron-chromedriver_42
+- electron_42-bin
+- electron_44-bin
+- electron-bin (electron_43-bin)
+- electron_42
+- freetube
+- penpot-desktop
+- lx-music-desktop
+- netron
+- httptoolkit
+- losslesscut
+- pocket-casts
+- shogihome
+- stoat-desktop
+- element-desktop
+- rocketchat-desktop
+- podman-desktop
+- vrcx
