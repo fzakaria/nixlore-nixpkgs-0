@@ -1,95 +1,200 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop mbode
-Date: Wed, 21 Oct 2026 23:18:33 +0000
-Message-ID: <577104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop mbode
+Date: Wed, 21 Oct 2026 23:18:34 +0000
+Message-ID: <577104.patch.a64ef16f00c2@nixpkgs.nixlore.dev>
+In-Reply-To: <577104@nixpkgs.nixlore.dev>
+References: <577104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577104/commits/a64ef16f00c2931f29d8f4c186b0f4ef46935a4a
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576595.
+Inactive since 2018, see https://github.com/NixOS/nixpkgs/issues/576595
 
-@mbode was last active in nixpkgs in [November 2018](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Ambode). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
-
-@mbode, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
-```
-rg "mbode"
-maintainers/maintainer-list.nix
-18742:  mbode = {
-18744:    github = "mbode";
-
-pkgs/by-name/aw/aws-rotate-key/package.nix
-36:    maintainers = [ lib.maintainers.mbode ];
-
-pkgs/by-name/cl/click/package.nix
-37:    maintainers = [ lib.maintainers.mbode ];
-
-pkgs/by-name/do/doitlive/package.nix
-33:    maintainers = with lib.maintainers; [ mbode ];
-
-pkgs/by-name/fl/flink/package.nix
-45:      mbode
-
-pkgs/by-name/ko/kontemplate/package.nix
-26:      mbode
-
-pkgs/by-name/st/stern/package.nix
-57:      mbode
-
-pkgs/by-name/te/terraform-landscape/package.nix
-20:      mbode
-
-pkgs/by-name/ve/velero/package.nix
-57:      mbode
-
-pkgs/development/python-modules/click-completion/default.nix
-45:    maintainers = with lib.maintainers; [ mbode ];
-
-pkgs/development/python-modules/click-didyoumean/default.nix
-32:    maintainers = with lib.maintainers; [ mbode ];
-
-pkgs/development/python-modules/shellingham/default.nix
-44:    maintainers = with lib.maintainers; [ mbode ];
-```
-`flink`, `kontemplate`, `stern` and `terraform-landscape` keep their other maintainers. After this PR, `aws-rotate-key`, `click`, `doitlive`, `velero`, `python3Packages.click-completion`, `python3Packages.click-didyoumean` and `python3Packages.shellingham` have no maintainers. They are tracked in #576945.
-
-Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577104
-base-commit: ebea73f5de7dfe7f86eff96a44747476b5084a42
+ maintainers/maintainer-list.nix                             | 6 ------
+ pkgs/by-name/aw/aws-rotate-key/package.nix                  | 2 +-
+ pkgs/by-name/cl/click/package.nix                           | 2 +-
+ pkgs/by-name/do/doitlive/package.nix                        | 2 +-
+ pkgs/by-name/fl/flink/package.nix                           | 5 +----
+ pkgs/by-name/ko/kontemplate/package.nix                     | 5 +----
+ pkgs/by-name/st/stern/package.nix                           | 5 +----
+ pkgs/by-name/te/terraform-landscape/package.nix             | 5 +----
+ pkgs/by-name/ve/velero/package.nix                          | 4 +---
+ .../development/python-modules/click-completion/default.nix | 2 +-
+ .../development/python-modules/click-didyoumean/default.nix | 2 +-
+ pkgs/development/python-modules/shellingham/default.nix     | 2 +-
+ 12 files changed, 11 insertions(+), 31 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b53c3f251ec..4085670f4e89 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18739,12 +18739,6 @@
+     githubId = 14008591;
+     name = "Mack Binns";
+   };
+-  mbode = {
+-    email = "maxbode@gmail.com";
+-    github = "mbode";
+-    githubId = 9051309;
+-    name = "Maximilian Bode";
+-  };
+   mBornand = {
+     email = "dev.mbornand@systemb.ch";
+     github = "mBornand";
+diff --git a/pkgs/by-name/aw/aws-rotate-key/package.nix b/pkgs/by-name/aw/aws-rotate-key/package.nix
+index aad03a7e5992..a4096358c0ab 100644
+--- a/pkgs/by-name/aw/aws-rotate-key/package.nix
++++ b/pkgs/by-name/aw/aws-rotate-key/package.nix
+@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
+     description = "Easily rotate your AWS key";
+     homepage = "https://github.com/stefansundin/aws-rotate-key";
+     license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.mbode ];
++    maintainers = [ ];
+     mainProgram = "aws-rotate-key";
+   };
+ })
+diff --git a/pkgs/by-name/cl/click/package.nix b/pkgs/by-name/cl/click/package.nix
+index 1afd7f01f9a9..0c5afae7ea23 100644
+--- a/pkgs/by-name/cl/click/package.nix
++++ b/pkgs/by-name/cl/click/package.nix
+@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Command Line Interactive Controller for Kubernetes";
+     homepage = "https://github.com/databricks/click";
+     license = lib.licenses.asl20;
+-    maintainers = [ lib.maintainers.mbode ];
++    maintainers = [ ];
+     mainProgram = "click";
+   };
+ })
+diff --git a/pkgs/by-name/do/doitlive/package.nix b/pkgs/by-name/do/doitlive/package.nix
+index cb2327b2391e..8bc83131eb96 100644
+--- a/pkgs/by-name/do/doitlive/package.nix
++++ b/pkgs/by-name/do/doitlive/package.nix
+@@ -30,7 +30,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     homepage = "https://github.com/sloria/doitlive";
+     changelog = "https://github.com/sloria/doitlive/blob/${finalAttrs.version}/CHANGELOG.rst";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ mbode ];
++    maintainers = [ ];
+     mainProgram = "doitlive";
+   };
+ })
+diff --git a/pkgs/by-name/fl/flink/package.nix b/pkgs/by-name/fl/flink/package.nix
+index ac711253363f..beee89cb9f1e 100644
+--- a/pkgs/by-name/fl/flink/package.nix
++++ b/pkgs/by-name/fl/flink/package.nix
+@@ -41,9 +41,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.asl20;
+     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [
+-      mbode
+-      autophagy
+-    ];
++    maintainers = with lib.maintainers; [ autophagy ];
+   };
+ }
+diff --git a/pkgs/by-name/ko/kontemplate/package.nix b/pkgs/by-name/ko/kontemplate/package.nix
+index 80fcc9a45ea1..23dc64d46daf 100644
+--- a/pkgs/by-name/ko/kontemplate/package.nix
++++ b/pkgs/by-name/ko/kontemplate/package.nix
+@@ -22,10 +22,7 @@ buildGoModule {
+     mainProgram = "kontemplate";
+     homepage = "https://code.tvl.fyi/about/ops/kontemplate";
+     license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [
+-      mbode
+-      tazjin
+-    ];
++    maintainers = with lib.maintainers; [ tazjin ];
+     platforms = lib.platforms.unix;
+ 
+     longDescription = ''
+diff --git a/pkgs/by-name/st/stern/package.nix b/pkgs/by-name/st/stern/package.nix
+index 0068ba15063a..a7f539adeb81 100644
+--- a/pkgs/by-name/st/stern/package.nix
++++ b/pkgs/by-name/st/stern/package.nix
+@@ -53,9 +53,6 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/stern/stern";
+     license = lib.licenses.asl20;
+     mainProgram = "stern";
+-    maintainers = with lib.maintainers; [
+-      mbode
+-      preisschild
+-    ];
++    maintainers = with lib.maintainers; [ preisschild ];
+   };
+ })
+diff --git a/pkgs/by-name/te/terraform-landscape/package.nix b/pkgs/by-name/te/terraform-landscape/package.nix
+index e2011a59fa9d..152f4bd42e76 100644
+--- a/pkgs/by-name/te/terraform-landscape/package.nix
++++ b/pkgs/by-name/te/terraform-landscape/package.nix
+@@ -16,10 +16,7 @@ bundlerApp {
+     description = "Improve Terraform's plan output to be easier to read and understand";
+     homepage = "https://github.com/coinbase/terraform-landscape";
+     license = with lib.licenses; asl20;
+-    maintainers = with lib.maintainers; [
+-      mbode
+-      nicknovitski
+-    ];
++    maintainers = with lib.maintainers; [ nicknovitski ];
+     platforms = lib.platforms.unix;
+   };
+ }
+diff --git a/pkgs/by-name/ve/velero/package.nix b/pkgs/by-name/ve/velero/package.nix
+index c68e101b0fc3..0f927fec3cc3 100644
+--- a/pkgs/by-name/ve/velero/package.nix
++++ b/pkgs/by-name/ve/velero/package.nix
+@@ -53,8 +53,6 @@ buildGoModule (finalAttrs: {
+     homepage = "https://velero.io/";
+     changelog = "https://github.com/velero-io/velero/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [
+-      mbode
+-    ];
++    maintainers = [ ];
+   };
+ })
+diff --git a/pkgs/development/python-modules/click-completion/default.nix b/pkgs/development/python-modules/click-completion/default.nix
+index 73e077d49377..36a3cfcb5d6b 100644
+--- a/pkgs/development/python-modules/click-completion/default.nix
++++ b/pkgs/development/python-modules/click-completion/default.nix
+@@ -42,6 +42,6 @@ buildPythonPackage (finalAttrs: {
+     description = "Add or enhance bash, fish, zsh and powershell completion in Click";
+     homepage = "https://github.com/click-contrib/click-completion";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ mbode ];
++    maintainers = [ ];
+   };
+ })
+diff --git a/pkgs/development/python-modules/click-didyoumean/default.nix b/pkgs/development/python-modules/click-didyoumean/default.nix
+index 4e294e5ab787..c6c460d95c47 100644
+--- a/pkgs/development/python-modules/click-didyoumean/default.nix
++++ b/pkgs/development/python-modules/click-didyoumean/default.nix
+@@ -29,6 +29,6 @@ buildPythonPackage rec {
+     description = "Enable git-like did-you-mean feature in click";
+     homepage = "https://github.com/click-contrib/click-didyoumean";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ mbode ];
++    maintainers = [ ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/shellingham/default.nix b/pkgs/development/python-modules/shellingham/default.nix
+index 5731146598cf..83903323ad39 100644
+--- a/pkgs/development/python-modules/shellingham/default.nix
++++ b/pkgs/development/python-modules/shellingham/default.nix
+@@ -41,6 +41,6 @@ buildPythonPackage (finalAttrs: {
+     homepage = "https://github.com/sarugaku/shellingham";
+     changelog = "https://github.com/sarugaku/shellingham/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+     license = lib.licenses.isc;
+-    maintainers = with lib.maintainers; [ mbode ];
++    maintainers = [ ];
+   };
+ })
