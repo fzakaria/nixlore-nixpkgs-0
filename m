@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradient: 2.0.0 -> 2.0.1, gradient-cli: 2.0.0 -> 2.0.1
-Date: Wed, 21 Oct 2026 10:18:05 +0000
-Message-ID: <576763.r5598205921@nixpkgs.nixlore.dev>
-In-Reply-To: <576763@nixpkgs.nixlore.dev>
-References: <576763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libslirp: modernize a bit
+Date: Wed, 21 Oct 2026 10:19:21 +0000
+Message-ID: <576765.r5598219229@nixpkgs.nixlore.dev>
+In-Reply-To: <576765@nixpkgs.nixlore.dev>
+References: <576765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576763#pullrequestreview-5598205921
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576765#pullrequestreview-5598219229
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
