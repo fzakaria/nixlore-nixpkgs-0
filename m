@@ -1,62 +1,115 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] eureka-editor: 1.27b -> 2.1.0, modernize, add darwin support
-Date: Wed, 21 Oct 2026 00:11:59 +0000
-Message-ID: <576606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] eureka-editor: 1.27b -> 2.1.0
+Date: Wed, 21 Oct 2026 00:12:00 +0000
+Message-ID: <576606.patch.b2a7032f2d4f@nixpkgs.nixlore.dev>
+In-Reply-To: <576606@nixpkgs.nixlore.dev>
+References: <576606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576606/commits/b2a7032f2d4f3480f69e1d72463505da046ad91c
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-https://github.com/ioan-chera/eureka-editor/blob/eureka-2.1.0/changelogs/2.1.0.md
-https://github.com/ioan-chera/eureka-editor/blob/eureka-2.1.0/changelogs/2.0.2.md
-https://github.com/ioan-chera/eureka-editor/blob/eureka-2.1.0/changelogs/2.0.1.md
-https://github.com/ioan-chera/eureka-editor/blob/eureka-2.1.0/changelogs/2.0.0.md
-
-- Bump to latest version
-- Modernize with current nixpkgs patterns
-- Add Darwin support
-- Clean up with `pedantix`
-- Add me to maintainers
-
-## LLM DISCLOSURE
-I used Claude Code for the Darwin support. It is completely untested on my end and I'm willing to drop it. The commit has the required trailer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576606
-base-commit: fc0c8edd77b72cff5cede5ab75798f70cca7bf80
+ pkgs/by-name/eu/eureka-editor/package.nix | 71 +++++++++++++++--------
+ 1 file changed, 47 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/by-name/eu/eureka-editor/package.nix b/pkgs/by-name/eu/eureka-editor/package.nix
+index 91457a4052c0..f987d8b5c336 100644
+--- a/pkgs/by-name/eu/eureka-editor/package.nix
++++ b/pkgs/by-name/eu/eureka-editor/package.nix
+@@ -1,45 +1,68 @@
+ {
+   lib,
+   stdenv,
+-  fetchzip,
+-  fltk,
+-  zlib,
+-  xdg-utils,
+-  libxinerama,
+-  libjpeg,
++  fetchFromGitHub,
++  cairo,
++  cmake,
++  fltk_1_4,
++  libGL,
+   libGLU,
++  libjpeg,
++  libpng,
++  libx11,
++  libxpm,
++  wrapGAppsHook3,
++  xdg-utils,
++  zlib,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "eureka-editor";
+-  version = "1.27b";
++  version = "2.1.0";
+ 
+-  src = fetchzip {
+-    url = "mirror://sourceforge/eureka-editor/Eureka/${lib.versions.majorMinor finalAttrs.version}/eureka-${finalAttrs.version}-source.tar.gz";
+-    sha256 = "075w7xxsgbgh6dhndc1pfxb2h1s5fhsw28yl1c025gmx9bb4v3bf";
++  src = fetchFromGitHub {
++    owner = "ioan-chera";
++    repo = "eureka-editor";
++    tag = "eureka-${finalAttrs.version}";
++    hash = "sha256-MwFa/AKFj+jV3W9YUuao4gqQbBuuyeS9dkS1IoPb0+4=";
+   };
+ 
+-  buildInputs = [
+-    fltk
+-    zlib
++  nativeBuildInputs = [
++    cmake
++    wrapGAppsHook3
+     xdg-utils
+-    libjpeg
+-    libxinerama
++  ];
++
++  buildInputs = [
++    cairo
++    fltk_1_4
++    libGL
+     libGLU
++    libjpeg
++    libpng
++    libx11
++    libxpm
++    zlib
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "BIN_DIR" "bin")
++    (lib.cmakeBool "ENABLE_UNIT_TESTS" false)
++    (lib.cmakeBool "USE_SYSTEM_FLTK" true)
+   ];
+ 
+-  enableParallelBuilding = true;
++  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev cairo}/include/cairo";
+ 
+-  postPatch = ''
+-    substituteInPlace src/main.cc --replace /usr/local $out
+-    substituteInPlace Makefile    --replace /usr/local $out
++  preInstall = ''
++    export XDG_DATA_HOME=$out/share HOME=$TMPDIR
+   '';
+ 
+-  preInstall = ''
+-    mkdir -p $out/bin $out/share/applications $out/share/icons $out/man/man6
+-    cp misc/eureka.desktop $out/share/applications
+-    cp misc/eureka.ico $out/share/icons
+-    cp misc/eureka.6 $out/man/man6
++  postInstall = ''
++    install -Dm644 ../misc/eureka.6 -t $out/share/man/man6
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(--add-flags "--install $out/share/eureka")
+   '';
+ 
+   meta = {
