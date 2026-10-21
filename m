@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] jaq: 3.1.0 -> 3.1.1
-Date: Wed, 21 Oct 2026 16:48:55 +0000
-Message-ID: <576921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jaq: 3.1.0 -> 3.1.1
+Date: Wed, 21 Oct 2026 16:48:56 +0000
+Message-ID: <576921.patch.5889669fe964@nixpkgs.nixlore.dev>
+In-Reply-To: <576921@nixpkgs.nixlore.dev>
+References: <576921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576921/commits/5889669fe964b15d0841f90b6bef89d6c14178d3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #549443.
+Diff: https://github.com/01mf02/jaq/compare/v3.1.0...v3.1.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/01mf02/jaq/releases/tag/v3.1.1
+(cherry picked from commit e7750174dc6f527581ac2d498c202bf40196cc36)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576921
-base-commit: 6d514b9bf1557282550ec5c96ad611f73066e7aa
+ pkgs/by-name/ja/jaq/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jaq/package.nix b/pkgs/by-name/ja/jaq/package.nix
+index d1f63072b49b..d3dd148209ac 100644
+--- a/pkgs/by-name/ja/jaq/package.nix
++++ b/pkgs/by-name/ja/jaq/package.nix
+@@ -9,17 +9,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "jaq";
+-  version = "3.1.0";
++  version = "3.1.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "01mf02";
+     repo = "jaq";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cwHYsLp9uBb3/etH0bGYzNLOJJypeE4qED7jTBESHiE=";
++    hash = "sha256-/yAwLcPwfW5UH+PCCrsFaM0Nuk1S5QONLsNgvVCBLX8=";
+   };
+ 
+-  cargoHash = "sha256-9vLD5aYcnbdjQC+5FsTglLFYhbv/1lSqsfkD8oclwBs=";
++  cargoHash = "sha256-5+IBUOTO7XNWogQBNEt8XydLZ1xTvldvx5lIfh7K0QA=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
