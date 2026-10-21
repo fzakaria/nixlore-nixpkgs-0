@@ -1,766 +1,974 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] dms-shell: rename to dux-shell, 1.6.3 -> 2.0.0
-Date: Wed, 21 Oct 2026 06:48:41 +0000
-Message-ID: <576705.patch.477c1bdb0ac3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] dank-greeter: rename to dux-greeter, 1.6.2 -> 2.0.0
+Date: Wed, 21 Oct 2026 06:48:42 +0000
+Message-ID: <576705.patch.7a59369f0074@nixpkgs.nixlore.dev>
 In-Reply-To: <576705@nixpkgs.nixlore.dev>
 References: <576705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576705/commits/477c1bdb0ac3b74925682806419417b778f25866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576705/commits/7a59369f0074d4d9ac6193c112876d0643c4b2f2
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2611.section.md   |   6 +-
+ .../manual/release-notes/rl-2611.section.md   |   2 +
  nixos/modules/module-list.nix                 |   2 +-
- nixos/modules/programs/wayland/dms-shell.nix  | 172 -----------------
- nixos/modules/programs/wayland/dux-shell.nix  | 173 ++++++++++++++++++
- .../services/display-managers/dms-greeter.nix |  28 +--
- pkgs/by-name/dm/dms-shell/package.nix         | 123 -------------
- pkgs/by-name/du/dux-shell/package.nix         | 125 +++++++++++++
+ .../services/display-managers/dms-greeter.nix | 375 -----------------
+ .../services/display-managers/dux-greeter.nix | 382 ++++++++++++++++++
+ pkgs/by-name/dm/dms-greeter/package.nix       |  63 ---
+ pkgs/by-name/du/dux-greeter/package.nix       |  64 +++
  pkgs/top-level/aliases.nix                    |   1 +
- 8 files changed, 318 insertions(+), 312 deletions(-)
- delete mode 100644 nixos/modules/programs/wayland/dms-shell.nix
- create mode 100644 nixos/modules/programs/wayland/dux-shell.nix
- delete mode 100644 pkgs/by-name/dm/dms-shell/package.nix
- create mode 100644 pkgs/by-name/du/dux-shell/package.nix
+ 7 files changed, 450 insertions(+), 439 deletions(-)
+ delete mode 100644 nixos/modules/services/display-managers/dms-greeter.nix
+ create mode 100644 nixos/modules/services/display-managers/dux-greeter.nix
+ delete mode 100644 pkgs/by-name/dm/dms-greeter/package.nix
+ create mode 100644 pkgs/by-name/du/dux-greeter/package.nix
 
 diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 25d312b17660..ca7927cb769a 100644
+index ca7927cb769a..486df0b55b87 100644
 --- a/nixos/doc/manual/release-notes/rl-2611.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -417,8 +417,10 @@
+@@ -417,6 +417,8 @@
  
  - The COSMIC desktop module now enables by default `system76-power` and `system76-scheduler` following upstream recommended packages. The previous power managment service can be enabled back by setting `services.power-profiles-daemon.enable = true`.
  
--- The `programs.dms-shell.enableVPN`, `enableDynamicTheming`, `enableAudioWavelength`, and `enableCalendarEvents` options have been removed. `matugen` and `cava` are now included in the default DMS environment and can be excluded with `programs.dms-shell.excludePackages`. Networking and calendar backends are configured separately.
--- `programs.dms-shell` no longer enables `services.power-profiles-daemon` by default. Configure a power profile provider separately.
-+- Use `pkgs.dux-shell` instead of `pkgs.dms-shell`. Replace `programs.dms-shell` with `programs.dux-shell` in your configuration. Dux Shell 2.0.0 replaces DankMaterialShell and keeps compatibility aliases for the old names. The command remains `dms`, and the systemd user service remains `dms.service`. The greeter's `configHome` option reads configuration from `~/.config/dms`, `~/.local/state/dms`, and `~/.cache/dms`.
++- Use `pkgs.dux-greeter` instead of `pkgs.dms-greeter`. Replace `services.displayManager.dms-greeter` with `services.displayManager.dux-greeter` in your configuration. Version 2.0.0 keeps compatibility aliases for the old names. The command remains `dms-greeter`. The greeter retains its `dms-greeter` system user and `/var/lib/dms-greeter` data directory.
 +
-+- The `programs.dux-shell.enableVPN`, `enableDynamicTheming`, `enableAudioWavelength`, and `enableCalendarEvents` options have been removed. `matugen` and `cava` are now included in the default DMS environment and can be excluded with `programs.dux-shell.excludePackages`. Networking and calendar backends are configured separately.
-+- `programs.dux-shell` no longer enables `services.power-profiles-daemon` by default. Configure a power profile provider separately.
+ - Use `pkgs.dux-shell` instead of `pkgs.dms-shell`. Replace `programs.dms-shell` with `programs.dux-shell` in your configuration. Dux Shell 2.0.0 replaces DankMaterialShell and keeps compatibility aliases for the old names. The command remains `dms`, and the systemd user service remains `dms.service`. The greeter's `configHome` option reads configuration from `~/.config/dms`, `~/.local/state/dms`, and `~/.cache/dms`.
  
- - `services.porn-vault.settings.persistence.libraryPath` needs to be appended with "/library" for existing users using a non-default value for that option, due to upstream changes.
- 
+ - The `programs.dux-shell.enableVPN`, `enableDynamicTheming`, `enableAudioWavelength`, and `enableCalendarEvents` options have been removed. `matugen` and `cava` are now included in the default DMS environment and can be excluded with `programs.dux-shell.excludePackages`. Networking and calendar backends are configured separately.
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 3014fe4973ea..cf9545801167 100644
+index cf9545801167..c8d0422ccb21 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -363,7 +363,7 @@
-   ./programs/vivid.nix
-   ./programs/vscode.nix
-   ./programs/wavemon.nix
--  ./programs/wayland/dms-shell.nix
-+  ./programs/wayland/dux-shell.nix
-   ./programs/wayland/dwl.nix
-   ./programs/wayland/gtklock.nix
-   ./programs/wayland/hyprland.nix
-diff --git a/nixos/modules/programs/wayland/dms-shell.nix b/nixos/modules/programs/wayland/dms-shell.nix
+@@ -652,7 +652,7 @@
+   ./services/display-managers/airlock.nix
+   ./services/display-managers/cosmic-greeter.nix
+   ./services/display-managers/default.nix
+-  ./services/display-managers/dms-greeter.nix
++  ./services/display-managers/dux-greeter.nix
+   ./services/display-managers/gdm.nix
+   ./services/display-managers/generic.nix
+   ./services/display-managers/greetd.nix
+diff --git a/nixos/modules/services/display-managers/dms-greeter.nix b/nixos/modules/services/display-managers/dms-greeter.nix
 deleted file mode 100644
-index ab65d81c1020..000000000000
---- a/nixos/modules/programs/wayland/dms-shell.nix
+index 5250234c40ba..000000000000
+--- a/nixos/modules/services/display-managers/dms-greeter.nix
 +++ /dev/null
-@@ -1,172 +0,0 @@
+@@ -1,375 +0,0 @@
 -{
 -  config,
 -  lib,
 -  pkgs,
--  utils,
 -  ...
 -}:
--
 -let
 -  inherit (lib)
+-    types
 -    mkEnableOption
 -    mkOption
 -    mkIf
--    mkPackageOption
--    types
--    mapAttrs
--    mapAttrs'
--    filterAttrs
+-    mkDefault
+-    literalExpression
+-    getExe
+-    makeBinPath
+-    optionalString
+-    escapeShellArgs
 -    ;
 -
--  cfg = config.programs.dms-shell;
+-  cfg = config.services.displayManager.dms-greeter;
+-  cfgDms = config.programs.dux-shell;
+-  cfgAutoLogin = config.services.displayManager.autoLogin;
+-  sessionData = config.services.displayManager.sessionData;
 -
--  path = [
--    "programs"
--    "dms-shell"
--  ];
+-  # Miracle WM is nested under `programs.wayland.miracle-wm` unlike the rest
+-  compositorOption =
+-    if cfg.compositor.name == "miracle-wm" then "wayland.miracle-wm" else "${cfg.compositor.name}";
+-  cacheDir = "/var/lib/dms-greeter";
 -
--  builtInRemovedMsg = "This is now built-in in DMS and doesn't need additional dependencies.";
+-  # Not all compositor packages match the name they use and Miracle does not have a package option
+-  compositorPkg =
+-    if cfg.compositor.name == "miracle-wm" then
+-      pkgs.miracle-wm
+-    else
+-      lib.attrByPath [
+-        "programs"
+-        cfg.compositor.name
+-        "package"
+-      ] null config;
+-
+-  greeterScript = pkgs.writeShellScriptBin "dms-greeter-start" ''
+-    export PATH=$PATH:${
+-      makeBinPath [
+-        cfg.quickshell.package
+-        compositorPkg
+-        pkgs.glib # provides gdbus, used by the fprintd hardware probe and portal reads
+-      ]
+-    }
+-    ${
+-      escapeShellArgs (
+-        [
+-          "${cfg.package}/bin/dms-greeter"
+-          "--cache-dir"
+-          cacheDir
+-          "--command"
+-          cfg.compositor.name
+-        ]
+-        ++ lib.optionals (cfg.compositor.customConfig != "") [
+-          "-C"
+-          "${pkgs.writeText "dmsgreeter-compositor-config" cfg.compositor.customConfig}"
+-        ]
+-      )
+-    } ${optionalString cfg.logs.save "> ${cfg.logs.path} 2>&1"}
+-  '';
+-
+-  autoLoginCommand =
+-    pkgs.runCommand "dms-greeter-autologin-command"
+-      {
+-        nativeBuildInputs = [
+-          pkgs.gnugrep
+-          pkgs.coreutils
+-        ];
+-      }
+-      ''
+-        set -euo pipefail
+-
+-        session="${sessionData.autologinSession}"
+-        desktops="${sessionData.desktops}"
+-
+-        for sessionFile in \
+-          "$desktops/share/wayland-sessions/$session.desktop" \
+-          "$desktops/share/xsessions/$session.desktop"
+-        do
+-          if [ -f "$sessionFile" ]; then
+-            command="$(grep -m1 '^Exec=' "$sessionFile" | cut -d= -f2- || true)"
+-
+-            if [ -n "$command" ]; then
+-              printf '%s\n' "$command" > "$out"
+-              exit 0
+-            fi
+-          fi
+-        done
+-
+-        echo "dms-greeter autologin: could not resolve Exec for session '$session'" >&2
+-        exit 1
+-      '';
+-
+-  jq = getExe pkgs.jq;
+-
+-  configFilesFromHome =
+-    if cfg.configHome != null then
+-      [
+-        "${cfg.configHome}/.config/dms/settings.json"
+-        "${cfg.configHome}/.local/state/dms/session.json"
+-        "${cfg.configHome}/.cache/dms/dms-colors.json"
+-      ]
+-    else
+-      [ ];
 -in
 -{
--  imports = [
--    (lib.mkRemovedOptionModule (path ++ [ "enableBrightnessControl" ]) builtInRemovedMsg)
--    (lib.mkRemovedOptionModule (path ++ [ "enableColorPicker" ]) builtInRemovedMsg)
--    (lib.mkRemovedOptionModule (
--      path ++ [ "enableSystemSound" ]
--    ) "qtmultimedia is now included on dms-shell package.")
--    (lib.mkRemovedOptionModule (path ++ [ "enableClipboard" ]) builtInRemovedMsg)
--    (lib.mkRemovedOptionModule (path ++ [ "enableSystemMonitoring" ]) builtInRemovedMsg)
--    (lib.mkRemovedOptionModule (path ++ [ "enableClipboardPaste" ]) builtInRemovedMsg)
--    (lib.mkRemovedOptionModule (path ++ [ "enableVPN" ])
--      "Networking backends are detected by DMS at runtime. Configure the desired networking service separately."
--    )
--    (lib.mkRemovedOptionModule (path ++ [ "enableDynamicTheming" ])
--      "matugen is included in the default DMS environment. Use programs.dms-shell.excludePackages to exclude it."
--    )
--    (lib.mkRemovedOptionModule (path ++ [ "enableAudioWavelength" ])
--      "cava is included in the default DMS environment. Use programs.dms-shell.excludePackages to exclude it."
--    )
--    (lib.mkRemovedOptionModule (
--      path ++ [ "enableCalendarEvents" ]
--    ) "Install a supported calendar backend separately and select it in DMS settings.")
--  ];
+-  options.services.displayManager.dms-greeter = {
+-    enable = mkEnableOption "DankMaterialShell greeter";
 -
--  options.programs.dms-shell = {
--    enable = mkEnableOption "DankMaterialShell, a complete desktop shell for Wayland compositors";
+-    package = lib.mkPackageOption pkgs "dms-greeter" { };
 -
--    package = mkPackageOption pkgs "dms-shell" { };
+-    compositor = {
+-      name = mkOption {
+-        type = types.enum [
+-          "niri"
+-          "hyprland"
+-          "sway"
+-          "mangowc"
+-          "miracle-wm"
+-          "labwc"
+-        ];
+-        example = "niri";
+-        description = ''
+-          The Wayland compositor to run the greeter in.
 -
--    excludePackages = mkOption {
--      type = types.listOf types.package;
--      default = [ ];
--      description = "Which packages DMS should exclude from its default environment.";
+-          The specified compositor must be enabled via its corresponding
+-          `programs.<compositor>.enable` option.
+-
+-          Supported compositors:
+-          - niri: A scrollable-tiling Wayland compositor
+-          - hyprland: A dynamic tiling Wayland compositor
+-          - sway: An i3-compatible Wayland compositor
+-          - mango: A dwm-inspired Wayland compositor with modern config options and multiple layouts
+-          - miracle-wm: A keyboard-driven Wayland compositor with smooth animations and extensibility
+-          - labwc: Lightweight stacking Wayland compositor inspired by Openbox
+-        '';
+-      };
+-
+-      customConfig = mkOption {
+-        type = types.lines;
+-        default = "";
+-        example = ''
+-          # Niri example
+-          input {
+-              keyboard {
+-                  xkb {
+-                      layout "us"
+-                  }
+-              }
+-          }
+-        '';
+-        description = ''
+-          Custom compositor configuration to use for the greeter session.
+-
+-          This configuration is written to a file and passed to the compositor
+-          when launching the greeter. The format and available options depend
+-          on the selected compositor.
+-
+-          Leave empty to use the system's default compositor configuration.
+-        '';
+-      };
 -    };
 -
--    systemd = {
--      enable = mkOption {
--        type = types.bool;
--        default = true;
--        description = ''
--          Whether to enable DankMaterialShell systemd startup service.
--        '';
--      };
+-    configFiles = mkOption {
+-      type = types.listOf types.path;
+-      default = [ ];
+-      example = literalExpression ''
+-        [
+-          "/home/user/.config/dms/settings.json"
+-          "/home/user/.local/state/dms/session.json"
+-        ]
+-      '';
+-      description = ''
+-        List of Dux Shell configuration files to copy into the greeter
+-        data directory at `/var/lib/dms-greeter`.
 -
--      target = mkOption {
--        type = types.str;
--        default = "graphical-session.target";
--        description = ''
--          The systemd target that will automatically start the DankMaterialShell service.
+-        This is useful for preserving user preferences like wallpapers, themes,
+-        and other settings in the greeter screen.
 -
--          Common targets include:
--          - `graphical-session.target` for most desktop environments
--          - `wayland-session.target` for Wayland-specific sessions
--        '';
--      };
+-        ::: {.tip}
+-        Use {option}`configHome` instead if your configuration files are in
+-        standard XDG locations.
+-        :::
+-      '';
+-    };
 -
--      restartIfChanged = mkOption {
--        type = types.bool;
--        default = true;
--        description = ''
--          Whether to restart the dms.service when the DankMaterialShell package or
--          configuration changes. This ensures the latest version is always running
--          after a system rebuild.
--        '';
--      };
+-    configHome = mkOption {
+-      type = types.nullOr types.str;
+-      default = null;
+-      example = "/home/alice";
+-      description = ''
+-        Path to a user's home directory from which to copy Dux Shell
+-        configuration files.
+-
+-        When set, the following files will be automatically copied to the greeter:
+-        - `~/.config/dms/settings.json`
+-        - `~/.local/state/dms/session.json`
+-        - `~/.cache/dms/dms-colors.json`
+-
+-        If your configuration files are in non-standard locations, use the
+-        {option}`configFiles` option instead.
+-      '';
 -    };
 -
 -    quickshell = {
--      package = mkPackageOption pkgs "quickshell" { };
+-      package = mkOption {
+-        type = types.package;
+-        default = if cfgDms.enable then cfgDms.quickshell.package else pkgs.quickshell;
+-        defaultText = literalExpression ''
+-          if config.programs.dux-shell.enable
+-          then config.programs.dux-shell.quickshell.package
+-          else pkgs.quickshell;
+-        '';
+-        description = ''
+-          The Quickshell package to use for the greeter.
+-
+-          Defaults to the quickshell package from `programs.dux-shell` if it is enabled,
+-          otherwise defaults to `pkgs.quickshell`.
+-        '';
+-      };
 -    };
 -
--    plugins = mkOption {
--      type = types.attrsOf (
--        types.submodule {
--          options = {
--            enable = mkOption {
--              type = types.bool;
--              default = true;
--              description = "Whether to enable this plugin";
--            };
--            src = mkOption {
--              type = types.either types.package types.path;
--              description = "Source of the plugin package or path";
--            };
--          };
--        }
--      );
--      default = { };
--      description = "DMS Plugins to install and enable";
--      example = lib.literalExpression ''
--        {
--          DockerManager = {
--            src = pkgs.fetchFromGitHub {
--              owner = "LuckShiba";
--              repo = "DmsDockerManager";
--              rev = "v1.2.0";
--              sha256 = "sha256-VoJCaygWnKpv0s0pqTOmzZnPM922qPDMHk4EPcgVnaU=";
--            };
--          };
--          AnotherPlugin = {
--            enable = true;
--            src = pkgs.another-plugin;
--          };
--        }
--      '';
+-    logs = {
+-      save = mkEnableOption "saving logs from the DMS greeter to a file";
+-
+-      path = mkOption {
+-        type = types.path;
+-        default = "/tmp/dms-greeter.log";
+-        example = "/var/log/dms-greeter.log";
+-        description = ''
+-          File path where DMS greeter logs will be saved.
+-
+-          This is useful for debugging greeter issues. Logs will include
+-          output from both the greeter and the compositor.
+-        '';
+-      };
 -    };
 -  };
 -
 -  config = mkIf cfg.enable {
--    systemd.packages = lib.mkIf cfg.systemd.enable [ cfg.package ];
+-    assertions = [
+-      {
+-        assertion =
+-          # Assemble the full attribute structure because miracle-wm is not nested in the same location as the others
+-          lib.attrByPath (
+-            [ "programs" ] ++ lib.splitString "." compositorOption ++ [ "enable" ]
+-          ) false config;
+-        message = ''
+-          DankMaterialShell greeter: The compositor "${cfg.compositor.name}" is not enabled.
 -
--    systemd.user.services.dms = lib.mkIf cfg.systemd.enable {
--      wantedBy = [ cfg.systemd.target ];
--      restartIfChanged = cfg.systemd.restartIfChanged;
--      path = lib.mkForce [ ];
+-          Please enable the compositor via:
+-            programs.${compositorOption}.enable = true;
+-        '';
+-      }
+-      {
+-        assertion = cfgAutoLogin.enable -> sessionData.autologinSession != null;
+-        message = ''
+-          dms-greeter auto-login requires services.displayManager.defaultSession to be set,
+-          or at least one session in services.displayManager.sessionPackages.
+-        '';
+-      }
+-    ];
+-
+-    services.greetd = {
+-      enable = mkDefault true;
+-      settings = {
+-        default_session = {
+-          user = "dms-greeter";
+-          command = getExe greeterScript;
+-        };
+-        initial_session = mkIf (cfgAutoLogin.enable && (cfgAutoLogin.user != null)) {
+-          inherit (cfgAutoLogin) user;
+-          command = ''${getExe pkgs.bash} -lc "${config.systemd.package}/bin/systemd-cat $(<${autoLoginCommand})"'';
+-        };
+-      };
 -    };
 -
--    environment.systemPackages = utils.removePackagesByName [
--      cfg.package
--      cfg.quickshell.package
--      pkgs.matugen
--      pkgs.cava
--    ] cfg.excludePackages;
+-    environment.systemPackages = [ cfg.package ];
 -
--    environment.etc =
--      mapAttrs'
--        (name: value: {
--          name = "xdg/quickshell/dms-plugins/${name}";
--          inherit value;
--        })
--        (
--          mapAttrs (name: plugin: {
--            source = plugin.src;
--          }) (filterAttrs (n: v: v.enable) cfg.plugins)
--        );
+-    fonts.packages = with pkgs; [
+-      fira-code
+-      inter
+-      material-symbols
+-    ];
 -
--    services.accounts-daemon.enable = lib.mkDefault true;
--    hardware.i2c.enable = lib.mkDefault true;
--    hardware.graphics.enable = lib.mkDefault true;
+-    systemd.tmpfiles.settings."10-dms-greeter".${cacheDir}.d = {
+-      user = "dms-greeter";
+-      group = "dms-greeter";
+-      mode = "0750";
+-    };
+-
+-    systemd.services.greetd.preStart =
+-      let
+-        allConfigFiles = cfg.configFiles ++ configFilesFromHome;
+-      in
+-      ''
+-        cd ${cacheDir}
+-        ${lib.concatStringsSep "\n" (
+-          lib.map (f: ''
+-            if [ -f "${f}" ]; then
+-                cp "${f}" .
+-            fi
+-          '') allConfigFiles
+-        )}
+-
+-        if [ -f session.json ]; then
+-            copy_wallpaper() {
+-                local path=$(${jq} -r ".$1 // empty" session.json)
+-                if [ -f "$path" ]; then
+-                    cp "$path" "$2"
+-                    ${jq} ".$1 = \"${cacheDir}/$2\"" session.json > session.tmp
+-                    mv session.tmp session.json
+-                fi
+-            }
+-
+-            copy_monitor_wallpapers() {
+-                ${jq} -r ".$1 // {} | to_entries[] | .key + \":\" + .value" session.json 2>/dev/null | while IFS=: read monitor path; do
+-                    local dest="$2-$(echo "$monitor" | tr -c '[:alnum:]' '-')"
+-                    if [ -f "$path" ]; then
+-                        cp "$path" "$dest"
+-                        ${jq} --arg m "$monitor" --arg p "${cacheDir}/$dest" ".$1[\$m] = \$p" session.json > session.tmp
+-                        mv session.tmp session.json
+-                    fi
+-                done
+-            }
+-
+-            copy_wallpaper "wallpaperPath" "wallpaper"
+-            copy_wallpaper "wallpaperPathLight" "wallpaper-light"
+-            copy_wallpaper "wallpaperPathDark" "wallpaper-dark"
+-            copy_monitor_wallpapers "monitorWallpapers" "wallpaper-monitor"
+-            copy_monitor_wallpapers "monitorWallpapersLight" "wallpaper-monitor-light"
+-            copy_monitor_wallpapers "monitorWallpapersDark" "wallpaper-monitor-dark"
+-        fi
+-
+-        if [ -f settings.json ]; then
+-            theme_file="$(${jq} -r '.customThemeFile // empty' settings.json)"
+-            if [ -f "$theme_file" ] && [ -r "$theme_file" ]; then
+-                cp "$theme_file" custom-theme.json
+-                mv settings.json settings.orig.json
+-                ${jq} '.customThemeFile = "${cacheDir}/custom-theme.json"' settings.orig.json > settings.json
+-            fi
+-        fi
+-
+-        mv dms-colors.json colors.json || :
+-        chown dms-greeter:dms-greeter * || :
+-      '';
+-
+-    services.displayManager.dms-greeter.configFiles = lib.mkIf (
+-      cfg.configHome != null
+-    ) configFilesFromHome;
+-
+-    users.groups.dms-greeter = { };
+-    users.users.dms-greeter = {
+-      description = "DankMaterialShell greeter user";
+-      isSystemUser = true;
+-      home = cacheDir;
+-      homeMode = "0750";
+-      createHome = true;
+-      group = "dms-greeter";
+-      extraGroups = [ "video" ];
+-    };
+-
+-    security.pam.services.dms-greeter = { };
+-
+-    hardware.graphics.enable = mkDefault true;
+-    services.libinput.enable = mkDefault true;
 -  };
 -
 -  meta.teams = [ lib.teams.danklinux ];
 -}
-diff --git a/nixos/modules/programs/wayland/dux-shell.nix b/nixos/modules/programs/wayland/dux-shell.nix
+diff --git a/nixos/modules/services/display-managers/dux-greeter.nix b/nixos/modules/services/display-managers/dux-greeter.nix
 new file mode 100644
-index 000000000000..75df5ccf0720
+index 000000000000..c72aa36bf713
 --- /dev/null
-+++ b/nixos/modules/programs/wayland/dux-shell.nix
-@@ -0,0 +1,173 @@
++++ b/nixos/modules/services/display-managers/dux-greeter.nix
+@@ -0,0 +1,382 @@
 +{
 +  config,
 +  lib,
 +  pkgs,
-+  utils,
 +  ...
 +}:
-+
 +let
 +  inherit (lib)
++    types
 +    mkEnableOption
 +    mkOption
 +    mkIf
-+    mkPackageOption
-+    types
-+    mapAttrs
-+    mapAttrs'
-+    filterAttrs
++    mkDefault
++    literalExpression
++    getExe
++    makeBinPath
++    optionalString
++    escapeShellArgs
 +    ;
 +
-+  cfg = config.programs.dux-shell;
++  cfg = config.services.displayManager.dux-greeter;
++  cfgDms = config.programs.dux-shell;
++  cfgAutoLogin = config.services.displayManager.autoLogin;
++  sessionData = config.services.displayManager.sessionData;
 +
-+  path = [
-+    "programs"
-+    "dux-shell"
-+  ];
++  # Miracle WM is nested under `programs.wayland.miracle-wm` unlike the rest
++  compositorOption =
++    if cfg.compositor.name == "miracle-wm" then "wayland.miracle-wm" else "${cfg.compositor.name}";
++  cacheDir = "/var/lib/dms-greeter";
 +
-+  builtInRemovedMsg = "This is now built-in in DMS and doesn't need additional dependencies.";
++  # Not all compositor packages match the name they use and Miracle does not have a package option
++  compositorPkg =
++    if cfg.compositor.name == "miracle-wm" then
++      pkgs.miracle-wm
++    else
++      lib.attrByPath [
++        "programs"
++        cfg.compositor.name
++        "package"
++      ] null config;
++
++  greeterScript = pkgs.writeShellScriptBin "dms-greeter-start" ''
++    export PATH=$PATH:${
++      makeBinPath [
++        cfg.quickshell.package
++        compositorPkg
++        pkgs.glib # provides gdbus, used by the fprintd hardware probe and portal reads
++      ]
++    }
++    ${
++      escapeShellArgs (
++        [
++          "${cfg.package}/bin/dms-greeter"
++          "--cache-dir"
++          cacheDir
++          "--command"
++          cfg.compositor.name
++        ]
++        ++ lib.optionals (cfg.compositor.customConfig != "") [
++          "-C"
++          "${pkgs.writeText "dmsgreeter-compositor-config" cfg.compositor.customConfig}"
++        ]
++      )
++    } ${optionalString cfg.logs.save "> ${cfg.logs.path} 2>&1"}
++  '';
++
++  autoLoginCommand =
++    pkgs.runCommand "dms-greeter-autologin-command"
++      {
++        nativeBuildInputs = [
++          pkgs.gnugrep
++          pkgs.coreutils
++        ];
++      }
++      ''
++        set -euo pipefail
++
++        session="${sessionData.autologinSession}"
++        desktops="${sessionData.desktops}"
++
++        for sessionFile in \
++          "$desktops/share/wayland-sessions/$session.desktop" \
++          "$desktops/share/xsessions/$session.desktop"
++        do
++          if [ -f "$sessionFile" ]; then
++            command="$(grep -m1 '^Exec=' "$sessionFile" | cut -d= -f2- || true)"
++
++            if [ -n "$command" ]; then
++              printf '%s\n' "$command" > "$out"
++              exit 0
++            fi
++          fi
++        done
++
++        echo "dms-greeter autologin: could not resolve Exec for session '$session'" >&2
++        exit 1
++      '';
++
++  jq = getExe pkgs.jq;
++
++  configFilesFromHome =
++    if cfg.configHome != null then
++      [
++        "${cfg.configHome}/.config/dms/settings.json"
++        "${cfg.configHome}/.local/state/dms/session.json"
++        "${cfg.configHome}/.cache/dms/dms-colors.json"
++      ]
++    else
++      [ ];
 +in
 +{
 +  imports = [
-+    (lib.mkRenamedOptionModule [ "programs" "dms-shell" ] [ "programs" "dux-shell" ])
-+    (lib.mkRemovedOptionModule (path ++ [ "enableBrightnessControl" ]) builtInRemovedMsg)
-+    (lib.mkRemovedOptionModule (path ++ [ "enableColorPicker" ]) builtInRemovedMsg)
-+    (lib.mkRemovedOptionModule (
-+      path ++ [ "enableSystemSound" ]
-+    ) "qtmultimedia is now included on dux-shell package.")
-+    (lib.mkRemovedOptionModule (path ++ [ "enableClipboard" ]) builtInRemovedMsg)
-+    (lib.mkRemovedOptionModule (path ++ [ "enableSystemMonitoring" ]) builtInRemovedMsg)
-+    (lib.mkRemovedOptionModule (path ++ [ "enableClipboardPaste" ]) builtInRemovedMsg)
-+    (lib.mkRemovedOptionModule (path ++ [ "enableVPN" ])
-+      "Networking backends are detected by DMS at runtime. Configure the desired networking service separately."
++    (lib.mkRenamedOptionModule
++      [ "services" "displayManager" "dms-greeter" ]
++      [ "services" "displayManager" "dux-greeter" ]
 +    )
-+    (lib.mkRemovedOptionModule (path ++ [ "enableDynamicTheming" ])
-+      "matugen is included in the default DMS environment. Use programs.dux-shell.excludePackages to exclude it."
-+    )
-+    (lib.mkRemovedOptionModule (path ++ [ "enableAudioWavelength" ])
-+      "cava is included in the default DMS environment. Use programs.dux-shell.excludePackages to exclude it."
-+    )
-+    (lib.mkRemovedOptionModule (
-+      path ++ [ "enableCalendarEvents" ]
-+    ) "Install a supported calendar backend separately and select it in DMS settings.")
 +  ];
 +
-+  options.programs.dux-shell = {
-+    enable = mkEnableOption "Dux Shell, a complete desktop shell for Wayland compositors";
++  options.services.displayManager.dux-greeter = {
++    enable = mkEnableOption "Dux Shell greeter";
 +
-+    package = mkPackageOption pkgs "dux-shell" { };
++    package = lib.mkPackageOption pkgs "dux-greeter" { };
 +
-+    excludePackages = mkOption {
-+      type = types.listOf types.package;
-+      default = [ ];
-+      description = "Which packages DMS should exclude from its default environment.";
++    compositor = {
++      name = mkOption {
++        type = types.enum [
++          "niri"
++          "hyprland"
++          "sway"
++          "mangowc"
++          "miracle-wm"
++          "labwc"
++        ];
++        example = "niri";
++        description = ''
++          The Wayland compositor to run the greeter in.
++
++          The specified compositor must be enabled via its corresponding
++          `programs.<compositor>.enable` option.
++
++          Supported compositors:
++          - niri: A scrollable-tiling Wayland compositor
++          - hyprland: A dynamic tiling Wayland compositor
++          - sway: An i3-compatible Wayland compositor
++          - mango: A dwm-inspired Wayland compositor with modern config options and multiple layouts
++          - miracle-wm: A keyboard-driven Wayland compositor with smooth animations and extensibility
++          - labwc: Lightweight stacking Wayland compositor inspired by Openbox
++        '';
++      };
++
++      customConfig = mkOption {
++        type = types.lines;
++        default = "";
++        example = ''
++          # Niri example
++          input {
++              keyboard {
++                  xkb {
++                      layout "us"
++                  }
++              }
++          }
++        '';
++        description = ''
++          Custom compositor configuration to use for the greeter session.
++
++          This configuration is written to a file and passed to the compositor
++          when launching the greeter. The format and available options depend
++          on the selected compositor.
++
++          Leave empty to use the system's default compositor configuration.
++        '';
++      };
 +    };
 +
-+    systemd = {
-+      enable = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Whether to enable Dux Shell systemd startup service.
-+        '';
-+      };
++    configFiles = mkOption {
++      type = types.listOf types.path;
++      default = [ ];
++      example = literalExpression ''
++        [
++          "/home/user/.config/dms/settings.json"
++          "/home/user/.local/state/dms/session.json"
++        ]
++      '';
++      description = ''
++        List of Dux Shell configuration files to copy into the greeter
++        data directory at `/var/lib/dms-greeter`.
 +
-+      target = mkOption {
-+        type = types.str;
-+        default = "graphical-session.target";
-+        description = ''
-+          The systemd target that will automatically start the Dux Shell service.
++        This is useful for preserving user preferences like wallpapers, themes,
++        and other settings in the greeter screen.
 +
-+          Common targets include:
-+          - `graphical-session.target` for most desktop environments
-+          - `wayland-session.target` for Wayland-specific sessions
-+        '';
-+      };
++        ::: {.tip}
++        Use {option}`configHome` instead if your configuration files are in
++        standard XDG locations.
++        :::
++      '';
++    };
 +
-+      restartIfChanged = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Whether to restart the dms.service when the Dux Shell package or
-+          configuration changes. This ensures the latest version is always running
-+          after a system rebuild.
-+        '';
-+      };
++    configHome = mkOption {
++      type = types.nullOr types.str;
++      default = null;
++      example = "/home/alice";
++      description = ''
++        Path to a user's home directory from which to copy Dux Shell
++        configuration files.
++
++        When set, the following files will be automatically copied to the greeter:
++        - `~/.config/dms/settings.json`
++        - `~/.local/state/dms/session.json`
++        - `~/.cache/dms/dms-colors.json`
++
++        If your configuration files are in non-standard locations, use the
++        {option}`configFiles` option instead.
++      '';
 +    };
 +
 +    quickshell = {
-+      package = mkPackageOption pkgs "quickshell" { };
++      package = mkOption {
++        type = types.package;
++        default = if cfgDms.enable then cfgDms.quickshell.package else pkgs.quickshell;
++        defaultText = literalExpression ''
++          if config.programs.dux-shell.enable
++          then config.programs.dux-shell.quickshell.package
++          else pkgs.quickshell;
++        '';
++        description = ''
++          The Quickshell package to use for the greeter.
++
++          Defaults to the quickshell package from `programs.dux-shell` if it is enabled,
++          otherwise defaults to `pkgs.quickshell`.
++        '';
++      };
 +    };
 +
-+    plugins = mkOption {
-+      type = types.attrsOf (
-+        types.submodule {
-+          options = {
-+            enable = mkOption {
-+              type = types.bool;
-+              default = true;
-+              description = "Whether to enable this plugin";
-+            };
-+            src = mkOption {
-+              type = types.either types.package types.path;
-+              description = "Source of the plugin package or path";
-+            };
-+          };
-+        }
-+      );
-+      default = { };
-+      description = "DMS Plugins to install and enable";
-+      example = lib.literalExpression ''
-+        {
-+          DockerManager = {
-+            src = pkgs.fetchFromGitHub {
-+              owner = "LuckShiba";
-+              repo = "DmsDockerManager";
-+              rev = "v1.2.0";
-+              sha256 = "sha256-VoJCaygWnKpv0s0pqTOmzZnPM922qPDMHk4EPcgVnaU=";
-+            };
-+          };
-+          AnotherPlugin = {
-+            enable = true;
-+            src = pkgs.another-plugin;
-+          };
-+        }
-+      '';
++    logs = {
++      save = mkEnableOption "saving logs from the DMS greeter to a file";
++
++      path = mkOption {
++        type = types.path;
++        default = "/tmp/dms-greeter.log";
++        example = "/var/log/dms-greeter.log";
++        description = ''
++          File path where DMS greeter logs will be saved.
++
++          This is useful for debugging greeter issues. Logs will include
++          output from both the greeter and the compositor.
++        '';
++      };
 +    };
 +  };
 +
 +  config = mkIf cfg.enable {
-+    systemd.packages = lib.mkIf cfg.systemd.enable [ cfg.package ];
++    assertions = [
++      {
++        assertion =
++          # Assemble the full attribute structure because miracle-wm is not nested in the same location as the others
++          lib.attrByPath (
++            [ "programs" ] ++ lib.splitString "." compositorOption ++ [ "enable" ]
++          ) false config;
++        message = ''
++          Dux Shell greeter: The compositor "${cfg.compositor.name}" is not enabled.
 +
-+    systemd.user.services.dms = lib.mkIf cfg.systemd.enable {
-+      wantedBy = [ cfg.systemd.target ];
-+      restartIfChanged = cfg.systemd.restartIfChanged;
-+      path = lib.mkForce [ ];
++          Please enable the compositor via:
++            programs.${compositorOption}.enable = true;
++        '';
++      }
++      {
++        assertion = cfgAutoLogin.enable -> sessionData.autologinSession != null;
++        message = ''
++          dms-greeter auto-login requires services.displayManager.defaultSession to be set,
++          or at least one session in services.displayManager.sessionPackages.
++        '';
++      }
++    ];
++
++    services.greetd = {
++      enable = mkDefault true;
++      settings = {
++        default_session = {
++          user = "dms-greeter";
++          command = getExe greeterScript;
++        };
++        initial_session = mkIf (cfgAutoLogin.enable && (cfgAutoLogin.user != null)) {
++          inherit (cfgAutoLogin) user;
++          command = ''${getExe pkgs.bash} -lc "${config.systemd.package}/bin/systemd-cat $(<${autoLoginCommand})"'';
++        };
++      };
 +    };
 +
-+    environment.systemPackages = utils.removePackagesByName [
-+      cfg.package
-+      cfg.quickshell.package
-+      pkgs.matugen
-+      pkgs.cava
-+    ] cfg.excludePackages;
++    environment.systemPackages = [ cfg.package ];
 +
-+    environment.etc =
-+      mapAttrs'
-+        (name: value: {
-+          name = "xdg/quickshell/dms-plugins/${name}";
-+          inherit value;
-+        })
-+        (
-+          mapAttrs (name: plugin: {
-+            source = plugin.src;
-+          }) (filterAttrs (n: v: v.enable) cfg.plugins)
-+        );
++    fonts.packages = with pkgs; [
++      fira-code
++      inter
++      material-symbols
++    ];
 +
-+    services.accounts-daemon.enable = lib.mkDefault true;
-+    hardware.i2c.enable = lib.mkDefault true;
-+    hardware.graphics.enable = lib.mkDefault true;
++    systemd.tmpfiles.settings."10-dms-greeter".${cacheDir}.d = {
++      user = "dms-greeter";
++      group = "dms-greeter";
++      mode = "0750";
++    };
++
++    systemd.services.greetd.preStart =
++      let
++        allConfigFiles = cfg.configFiles ++ configFilesFromHome;
++      in
++      ''
++        cd ${cacheDir}
++        ${lib.concatStringsSep "\n" (
++          lib.map (f: ''
++            if [ -f "${f}" ]; then
++                cp "${f}" .
++            fi
++          '') allConfigFiles
++        )}
++
++        if [ -f session.json ]; then
++            copy_wallpaper() {
++                local path=$(${jq} -r ".$1 // empty" session.json)
++                if [ -f "$path" ]; then
++                    cp "$path" "$2"
++                    ${jq} ".$1 = \"${cacheDir}/$2\"" session.json > session.tmp
++                    mv session.tmp session.json
++                fi
++            }
++
++            copy_monitor_wallpapers() {
++                ${jq} -r ".$1 // {} | to_entries[] | .key + \":\" + .value" session.json 2>/dev/null | while IFS=: read monitor path; do
++                    local dest="$2-$(echo "$monitor" | tr -c '[:alnum:]' '-')"
++                    if [ -f "$path" ]; then
++                        cp "$path" "$dest"
++                        ${jq} --arg m "$monitor" --arg p "${cacheDir}/$dest" ".$1[\$m] = \$p" session.json > session.tmp
++                        mv session.tmp session.json
++                    fi
++                done
++            }
++
++            copy_wallpaper "wallpaperPath" "wallpaper"
++            copy_wallpaper "wallpaperPathLight" "wallpaper-light"
++            copy_wallpaper "wallpaperPathDark" "wallpaper-dark"
++            copy_monitor_wallpapers "monitorWallpapers" "wallpaper-monitor"
++            copy_monitor_wallpapers "monitorWallpapersLight" "wallpaper-monitor-light"
++            copy_monitor_wallpapers "monitorWallpapersDark" "wallpaper-monitor-dark"
++        fi
++
++        if [ -f settings.json ]; then
++            theme_file="$(${jq} -r '.customThemeFile // empty' settings.json)"
++            if [ -f "$theme_file" ] && [ -r "$theme_file" ]; then
++                cp "$theme_file" custom-theme.json
++                mv settings.json settings.orig.json
++                ${jq} '.customThemeFile = "${cacheDir}/custom-theme.json"' settings.orig.json > settings.json
++            fi
++        fi
++
++        mv dms-colors.json colors.json || :
++        chown dms-greeter:dms-greeter * || :
++      '';
++
++    services.displayManager.dux-greeter.configFiles = lib.mkIf (
++      cfg.configHome != null
++    ) configFilesFromHome;
++
++    users.groups.dms-greeter = { };
++    users.users.dms-greeter = {
++      description = "Dux Shell greeter user";
++      isSystemUser = true;
++      home = cacheDir;
++      homeMode = "0750";
++      createHome = true;
++      group = "dms-greeter";
++      extraGroups = [ "video" ];
++    };
++
++    security.pam.services.dms-greeter = { };
++
++    hardware.graphics.enable = mkDefault true;
++    services.libinput.enable = mkDefault true;
 +  };
 +
 +  meta.teams = [ lib.teams.danklinux ];
 +}
-diff --git a/nixos/modules/services/display-managers/dms-greeter.nix b/nixos/modules/services/display-managers/dms-greeter.nix
-index 53996b3f064f..5250234c40ba 100644
---- a/nixos/modules/services/display-managers/dms-greeter.nix
-+++ b/nixos/modules/services/display-managers/dms-greeter.nix
-@@ -19,7 +19,7 @@ let
-     ;
- 
-   cfg = config.services.displayManager.dms-greeter;
--  cfgDms = config.programs.dms-shell;
-+  cfgDms = config.programs.dux-shell;
-   cfgAutoLogin = config.services.displayManager.autoLogin;
-   sessionData = config.services.displayManager.sessionData;
- 
-@@ -101,9 +101,9 @@ let
-   configFilesFromHome =
-     if cfg.configHome != null then
-       [
--        "${cfg.configHome}/.config/DankMaterialShell/settings.json"
--        "${cfg.configHome}/.local/state/DankMaterialShell/session.json"
--        "${cfg.configHome}/.cache/DankMaterialShell/dms-colors.json"
-+        "${cfg.configHome}/.config/dms/settings.json"
-+        "${cfg.configHome}/.local/state/dms/session.json"
-+        "${cfg.configHome}/.cache/dms/dms-colors.json"
-       ]
-     else
-       [ ];
-@@ -171,12 +171,12 @@ in
-       default = [ ];
-       example = literalExpression ''
-         [
--          "/home/user/.config/DankMaterialShell/settings.json"
--          "/home/user/.local/state/DankMaterialShell/session.json"
-+          "/home/user/.config/dms/settings.json"
-+          "/home/user/.local/state/dms/session.json"
-         ]
-       '';
-       description = ''
--        List of DankMaterialShell configuration files to copy into the greeter
-+        List of Dux Shell configuration files to copy into the greeter
-         data directory at `/var/lib/dms-greeter`.
- 
-         This is useful for preserving user preferences like wallpapers, themes,
-@@ -194,13 +194,13 @@ in
-       default = null;
-       example = "/home/alice";
-       description = ''
--        Path to a user's home directory from which to copy DankMaterialShell
-+        Path to a user's home directory from which to copy Dux Shell
-         configuration files.
- 
-         When set, the following files will be automatically copied to the greeter:
--        - `~/.config/DankMaterialShell/settings.json`
--        - `~/.local/state/DankMaterialShell/session.json`
--        - `~/.cache/DankMaterialShell/dms-colors.json`
-+        - `~/.config/dms/settings.json`
-+        - `~/.local/state/dms/session.json`
-+        - `~/.cache/dms/dms-colors.json`
- 
-         If your configuration files are in non-standard locations, use the
-         {option}`configFiles` option instead.
-@@ -212,14 +212,14 @@ in
-         type = types.package;
-         default = if cfgDms.enable then cfgDms.quickshell.package else pkgs.quickshell;
-         defaultText = literalExpression ''
--          if config.programs.dms-shell.enable
--          then config.programs.dms-shell.quickshell.package
-+          if config.programs.dux-shell.enable
-+          then config.programs.dux-shell.quickshell.package
-           else pkgs.quickshell;
-         '';
-         description = ''
-           The Quickshell package to use for the greeter.
- 
--          Defaults to the quickshell package from `programs.dms-shell` if it is enabled,
-+          Defaults to the quickshell package from `programs.dux-shell` if it is enabled,
-           otherwise defaults to `pkgs.quickshell`.
-         '';
-       };
-diff --git a/pkgs/by-name/dm/dms-shell/package.nix b/pkgs/by-name/dm/dms-shell/package.nix
+diff --git a/pkgs/by-name/dm/dms-greeter/package.nix b/pkgs/by-name/dm/dms-greeter/package.nix
 deleted file mode 100644
-index 91e268881f79..000000000000
---- a/pkgs/by-name/dm/dms-shell/package.nix
+index 3e51e2a995a4..000000000000
+--- a/pkgs/by-name/dm/dms-greeter/package.nix
 +++ /dev/null
-@@ -1,123 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
 -  lib,
+-  stdenvNoCC,
 -  buildGoModule,
 -  fetchFromGitHub,
 -  installShellFiles,
--  makeWrapper,
 -  nix-update-script,
--  coreutils,
--  fprintd,
--  kdePackages,
--  pam,
--  pam_u2f,
--  qt6,
 -}:
+-buildGoModule (finalAttrs: {
+-  pname = "dms-greeter";
+-  version = "1.6.2";
 -
--buildGoModule (
--  finalAttrs:
--  let
--    qmlPkgs = with kdePackages; [
--      kirigami.unwrapped
--      sonnet
--      qtmultimedia
--      qtimageformats
--      kimageformats
--    ];
+-  __structuredAttrs = true;
 -
--    qmlImportPath = lib.concatStringsSep ":" (map (o: "${o}/${qt6.qtbase.qtQmlPrefix}") qmlPkgs);
--    qtPluginPath = lib.concatStringsSep ":" (map (o: "${o}/${qt6.qtbase.qtPluginPrefix}") qmlPkgs);
--  in
--  {
--    pname = "dms-shell";
--    version = "1.6.3";
+-  src = fetchFromGitHub {
+-    owner = "AvengeMedia";
+-    repo = "dank-greeter";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-kON8+yjGeCwjvULWNoaHlPmC5OglqL+IejtVlzsvqv4=";
+-    fetchSubmodules = true;
+-  };
 -
--    src = fetchFromGitHub {
--      owner = "AvengeMedia";
--      repo = "DankMaterialShell";
--      tag = "v${finalAttrs.version}";
--      fetchSubmodules = true;
--      hash = "sha256-WRgr/uTGEQ6YWwFxOHqHU9+5s2ktAyfzrVd2gdTuShs=";
--    };
+-  vendorHash = "sha256-Ort6y6BTKfuMRjDpTjY5tnCE5VAS4CItwo1U5dAvHpw=";
 -
--    sourceRoot = "${finalAttrs.src.name}/core";
+-  modRoot = "core";
+-  subPackages = [ "cmd/dms-greeter" ];
 -
--    vendorHash = "sha256-ejDi+TzstUtxtWpcl5yYw4UZuTnZraOsIdJuXPKxJ6s=";
+-  tags = [ "withshell" ];
 -
--    tags = [ "withshell" ];
+-  # Bakes the quickshell UI into the binary
+-  preBuild = ''
+-    make sync-shell
+-  '';
 -
--    ldflags = [
--      "-s"
--      "-w"
--      "-X main.Version=${finalAttrs.version}"
--    ];
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X main.Version=${finalAttrs.version}"
+-  ];
 -
--    subPackages = [ "cmd/dms" ];
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
 -
--    nativeBuildInputs = [
--      installShellFiles
--      makeWrapper
--    ];
+-  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
+-    installShellCompletion --cmd dms-greeter \
+-      --bash <($out/bin/dms-greeter completion bash) \
+-      --fish <($out/bin/dms-greeter completion fish) \
+-      --zsh <($out/bin/dms-greeter completion zsh)
+-  '';
 -
--    preBuild = ''
--      chmod -R u+w ../quickshell
+-  passthru.updateScript = nix-update-script { };
 -
--      substituteInPlace ../quickshell/assets/pam/fprint \
--        --replace-fail pam_fprintd.so ${fprintd}/lib/security/pam_fprintd.so \
--        --replace-fail pam_deny.so ${pam}/lib/security/pam_deny.so \
--        --replace-fail pam_permit.so ${pam}/lib/security/pam_permit.so
--
--      substituteInPlace ../quickshell/assets/pam/u2f \
--        --replace-fail pam_u2f.so ${pam_u2f}/lib/security/pam_u2f.so \
--        --replace-fail pam_deny.so ${pam}/lib/security/pam_deny.so \
--        --replace-fail pam_permit.so ${pam}/lib/security/pam_permit.so
--
--      substituteInPlace ../quickshell/assets/pam/other \
--        --replace-fail pam_deny.so ${pam}/lib/security/pam_deny.so
--
--      make sync-shell
--    '';
--
--    postInstall = ''
--      install -D ${finalAttrs.src}/assets/dms-open.desktop \
--        $out/share/applications/dms-open.desktop
--      install -D ${finalAttrs.src}/assets/com.danklinux.dms.desktop \
--        $out/share/applications/com.danklinux.dms.desktop
--      install -D ${finalAttrs.src}/assets/com.danklinux.dms.notepad.desktop \
--        $out/share/applications/com.danklinux.dms.notepad.desktop
--      install -D ${finalAttrs.src}/core/assets/danklogo.svg \
--        $out/share/icons/hicolor/scalable/apps/danklogo.svg
--
--      wrapProgram $out/bin/dms \
--        --run 'export DMS_ORIG_NIXPKGS_QT6_QML_IMPORT_PATH="''${NIXPKGS_QT6_QML_IMPORT_PATH:-}"' \
--        --run 'export DMS_ORIG_QT_PLUGIN_PATH="''${QT_PLUGIN_PATH:-}"' \
--        --prefix "NIXPKGS_QT6_QML_IMPORT_PATH" ":" "${qmlImportPath}" \
--        --prefix "QT_PLUGIN_PATH" ":" "${qtPluginPath}"
--
--      install -Dm644 ${finalAttrs.src}/assets/systemd/dms.service \
--        $out/lib/systemd/user/dms.service
--
--      substituteInPlace $out/lib/systemd/user/dms.service \
--        --replace-fail /usr/bin/dms $out/bin/dms \
--        --replace-fail /bin/kill ${coreutils}/bin/kill
--
--      installShellCompletion --cmd dms \
--        --bash <($out/bin/dms completion bash) \
--        --fish <($out/bin/dms completion fish) \
--        --zsh <($out/bin/dms completion zsh)
--    '';
--
--    passthru = {
--      updateScript = nix-update-script { };
--    };
--
--    meta = {
--      description = "DankMaterialShell - Desktop shell for wayland compositors built with Quickshell & GO";
--      homepage = "https://danklinux.com";
--      changelog = "https://github.com/AvengeMedia/DankMaterialShell/releases/tag/v${finalAttrs.version}";
--      license = lib.licenses.mit;
--      teams = [ lib.teams.danklinux ];
--      mainProgram = "dms";
--      platforms = lib.platforms.linux;
--    };
--  }
--)
-diff --git a/pkgs/by-name/du/dux-shell/package.nix b/pkgs/by-name/du/dux-shell/package.nix
+-  meta = {
+-    description = "Greetd-based greeter for the Dank Material Linux suite";
+-    homepage = "https://github.com/AvengeMedia/dank-greeter";
+-    platforms = lib.platforms.linux;
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ johnrtitor ];
+-    teams = [ lib.teams.danklinux ];
+-    mainProgram = "dms-greeter";
+-  };
+-})
+diff --git a/pkgs/by-name/du/dux-greeter/package.nix b/pkgs/by-name/du/dux-greeter/package.nix
 new file mode 100644
-index 000000000000..1a23780c2978
+index 000000000000..d6e08c974d94
 --- /dev/null
-+++ b/pkgs/by-name/du/dux-shell/package.nix
-@@ -0,0 +1,125 @@
++++ b/pkgs/by-name/du/dux-greeter/package.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
++  stdenvNoCC,
 +  buildGo127Module,
 +  fetchFromGitHub,
 +  installShellFiles,
-+  makeWrapper,
 +  nix-update-script,
-+  coreutils,
-+  fprintd,
-+  kdePackages,
-+  pam,
-+  pam_u2f,
-+  qt6,
 +}:
++buildGo127Module (finalAttrs: {
++  pname = "dux-greeter";
++  version = "2.0.0";
 +
-+buildGo127Module (
-+  finalAttrs:
-+  let
-+    qmlPkgs = with kdePackages; [
-+      kirigami.unwrapped
-+      sonnet
-+      qtmultimedia
-+      qtimageformats
-+      kimageformats
-+    ];
++  __structuredAttrs = true;
 +
-+    qmlImportPath = lib.concatStringsSep ":" (map (o: "${o}/${qt6.qtbase.qtQmlPrefix}") qmlPkgs);
-+    qtPluginPath = lib.concatStringsSep ":" (map (o: "${o}/${qt6.qtbase.qtPluginPrefix}") qmlPkgs);
-+  in
-+  {
-+    pname = "dux-shell";
-+    version = "2.0.0";
++  src = fetchFromGitHub {
++    owner = "duxlabs-dev";
++    repo = "dux-greeter";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-iUEGxdMLPMrS9sHP0LEWRc5DzyUGZquP+Ds0Eyc1Ibc=";
++    fetchSubmodules = true;
++  };
 +
-+    __structuredAttrs = true;
++  vendorHash = "sha256-gtzhwzCoIwIeRFO4k6EKSThkLrzG0LECkQVuMVQNn88=";
 +
-+    src = fetchFromGitHub {
-+      owner = "duxlabs-dev";
-+      repo = "dux-shell";
-+      tag = "v${finalAttrs.version}";
-+      fetchSubmodules = true;
-+      hash = "sha256-TLb0rbQlxBJOFTVzp7PMEZiKytWn4UnJE2Gfpa+wrbk=";
-+    };
++  modRoot = "core";
++  subPackages = [ "cmd/dms-greeter" ];
 +
-+    sourceRoot = "${finalAttrs.src.name}/core";
++  tags = [ "withshell" ];
 +
-+    vendorHash = "sha256-fN7v7DuWaqhtD28cTr0FZUIyW7nUqhQoVuatsL2fuo4=";
++  # Bakes the quickshell UI into the binary
++  preBuild = ''
++    make sync-shell
++  '';
 +
-+    tags = [ "withshell" ];
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${finalAttrs.version}"
++  ];
 +
-+    ldflags = [
-+      "-s"
-+      "-w"
-+      "-X main.Version=${finalAttrs.version}"
-+    ];
++  nativeBuildInputs = [
++    installShellFiles
++  ];
 +
-+    subPackages = [ "cmd/dms" ];
++  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
++    installShellCompletion --cmd dms-greeter \
++      --bash <($out/bin/dms-greeter completion bash) \
++      --fish <($out/bin/dms-greeter completion fish) \
++      --zsh <($out/bin/dms-greeter completion zsh)
++  '';
 +
-+    nativeBuildInputs = [
-+      installShellFiles
-+      makeWrapper
-+    ];
++  passthru.updateScript = nix-update-script { };
 +
-+    preBuild = ''
-+      chmod -R u+w ../quickshell
-+
-+      substituteInPlace ../quickshell/assets/pam/fprint \
-+        --replace-fail pam_fprintd.so ${fprintd}/lib/security/pam_fprintd.so \
-+        --replace-fail pam_deny.so ${pam}/lib/security/pam_deny.so \
-+        --replace-fail pam_permit.so ${pam}/lib/security/pam_permit.so
-+
-+      substituteInPlace ../quickshell/assets/pam/u2f \
-+        --replace-fail pam_u2f.so ${pam_u2f}/lib/security/pam_u2f.so \
-+        --replace-fail pam_deny.so ${pam}/lib/security/pam_deny.so \
-+        --replace-fail pam_permit.so ${pam}/lib/security/pam_permit.so
-+
-+      substituteInPlace ../quickshell/assets/pam/other \
-+        --replace-fail pam_deny.so ${pam}/lib/security/pam_deny.so
-+
-+      make sync-shell
-+    '';
-+
-+    postInstall = ''
-+      install -D ${finalAttrs.src}/assets/dms-open.desktop \
-+        $out/share/applications/dms-open.desktop
-+      install -D ${finalAttrs.src}/assets/dev.duxlabs.shell.desktop \
-+        $out/share/applications/dev.duxlabs.shell.desktop
-+      install -D ${finalAttrs.src}/assets/dev.duxlabs.shell.notepad.desktop \
-+        $out/share/applications/dev.duxlabs.shell.notepad.desktop
-+      install -D ${finalAttrs.src}/assets/dev.duxlabs.shell.svg \
-+        $out/share/icons/hicolor/scalable/apps/dev.duxlabs.shell.svg
-+
-+      wrapProgram $out/bin/dms \
-+        --run 'export DMS_ORIG_NIXPKGS_QT6_QML_IMPORT_PATH="''${NIXPKGS_QT6_QML_IMPORT_PATH:-}"' \
-+        --run 'export DMS_ORIG_QT_PLUGIN_PATH="''${QT_PLUGIN_PATH:-}"' \
-+        --prefix "NIXPKGS_QT6_QML_IMPORT_PATH" ":" "${qmlImportPath}" \
-+        --prefix "QT_PLUGIN_PATH" ":" "${qtPluginPath}"
-+
-+      install -Dm644 ${finalAttrs.src}/assets/systemd/dms.service \
-+        $out/lib/systemd/user/dms.service
-+
-+      substituteInPlace $out/lib/systemd/user/dms.service \
-+        --replace-fail /usr/bin/dms $out/bin/dms \
-+        --replace-fail /bin/kill ${coreutils}/bin/kill
-+
-+      installShellCompletion --cmd dms \
-+        --bash <($out/bin/dms completion bash) \
-+        --fish <($out/bin/dms completion fish) \
-+        --zsh <($out/bin/dms completion zsh)
-+    '';
-+
-+    passthru = {
-+      updateScript = nix-update-script { };
-+    };
-+
-+    meta = {
-+      description = "Desktop shell for Wayland compositors built with Quickshell and Go";
-+      homepage = "https://duxlabs.dev";
-+      changelog = "https://github.com/duxlabs-dev/dux-shell/releases/tag/v${finalAttrs.version}";
-+      license = lib.licenses.mit;
-+      teams = [ lib.teams.danklinux ];
-+      mainProgram = "dms";
-+      platforms = lib.platforms.linux;
-+    };
-+  }
-+)
++  meta = {
++    description = "Greetd-based greeter for the Dux desktop";
++    homepage = "https://github.com/duxlabs-dev/dux-greeter";
++    changelog = "https://github.com/duxlabs-dev/dux-greeter/releases/tag/v${finalAttrs.version}";
++    platforms = lib.platforms.linux;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ johnrtitor ];
++    teams = [ lib.teams.danklinux ];
++    mainProgram = "dms-greeter";
++  };
++})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index fcf98252f1f1..9d4b5f0d06ff 100644
+index 9d4b5f0d06ff..65d2acccc8b0 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
 @@ -731,6 +731,7 @@ mapAliases {
    dleyna-core = throw "'dleyna-core' has been renamed to/replaced by 'dleyna'"; # Converted to throw 2025-10-27
    dleyna-renderer = throw "'dleyna-renderer' has been renamed to/replaced by 'dleyna'"; # Converted to throw 2025-10-27
    dleyna-server = throw "'dleyna-server' has been renamed to/replaced by 'dleyna'"; # Converted to throw 2025-10-27
-+  dms-shell = warnAlias "'dms-shell' has been renamed to 'dux-shell'" dux-shell; # Added 2026-10-21
++  dms-greeter = warnAlias "'dms-greeter' has been renamed to 'dux-greeter'" dux-greeter; # Added 2026-10-21
+   dms-shell = warnAlias "'dms-shell' has been renamed to 'dux-shell'" dux-shell; # Added 2026-10-21
    dnscrypt-proxy2 = throw "'dnscrypt-proxy2' has been renamed to/replaced by 'dnscrypt-proxy'"; # Converted to throw 2025-10-27
    dnslink-std-go = throw "'dnslink-std-go' has been removed as it is broken, unmaintained, and upstream archived the project in July 2026"; # Added 2026-09-18
-   dnsmon-go = throw "'dnsmon-go' has been removed because upstream archived the project in August 2025."; # Added 2026-09-02
