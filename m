@@ -1,27 +1,16 @@
-From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] quartus-prime-{standard,pro}: init
-Date: Wed, 21 Oct 2026 20:08:49 +0000
-Message-ID: <575988.rc4341432607@nixpkgs.nixlore.dev>
-In-Reply-To: <575988.patch.e26b6bc92c89@nixpkgs.nixlore.dev>
-References: <575988@nixpkgs.nixlore.dev> <575988.patch.e26b6bc92c89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waypaper-engine: 3.1.1 -> 3.3.0
+Date: Wed, 21 Oct 2026 20:10:04 +0000
+Message-ID: <575821.c6325476219@nixpkgs.nixlore.dev>
+In-Reply-To: <575821@nixpkgs.nixlore.dev>
+References: <575821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575988#discussion_r4341432607
-X-GitHub-Login: ZainKergaye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575821#issuecomment-6325476219
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quartus-prime-lite/quartus.nix b/pkgs/by-name/qu/quartus-prime-lite/quartus.nix
-> @@ -0,0 +1,263 @@
-> [...]
-> +          curlOptsList = [
-> +            "--user-agent"
-> +            "Alterabot/1.0"
-> +          ];
-> +        };
-> +    };
-> +
-> +  meta = {
-
-What will pop up if I search `quartus` in the official [search](https://search.nixos.org)? Will it show 4 packages? Is there a way to only allow the three variants and remove the `quartus-prime` package? I’m not finding a lot of [information](https://github.com/NixOS/nixos-search/tree/main) on what even is an entry. By just having the 3 variants, I think it removes confusion for people just wanting to use the package without looking into the source.
+Diff wise LGTM but for some reason my wallpaper doesn't change on xfce. I will debug it later when I find the time.
+I thought it was a regression but the current version in nixpkgs 3.1.1 has the same issue for me.
