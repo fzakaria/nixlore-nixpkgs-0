@@ -1,37 +1,49 @@
-From: "whoomee" <git@miglix.eu>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxtst: 1.2.5 -> 1.2.6
-Date: Wed, 21 Oct 2026 03:47:55 +0000
-Message-ID: <576666.patch.fa8414538b82@nixpkgs.nixlore.dev>
-In-Reply-To: <576666@nixpkgs.nixlore.dev>
-References: <576666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.cypari: 2.5.6 -> 2.5.7
+Date: Wed, 21 Oct 2026 03:49:30 +0000
+Message-ID: <576667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576666/commits/fa8414538b82d5c9d5e81e01beea11394f796669
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576667
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a107f0bec3c7af4c37b3e67ec3442a7f1118d323)
----
- pkgs/by-name/li/libxtst/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes build with Cython 3.3.0, seen failing here: https://hydra.nixos.org/build/349742443
 
-diff --git a/pkgs/by-name/li/libxtst/package.nix b/pkgs/by-name/li/libxtst/package.nix
-index 6cd9ababca26..64a7a683d3b6 100644
---- a/pkgs/by-name/li/libxtst/package.nix
-+++ b/pkgs/by-name/li/libxtst/package.nix
-@@ -12,11 +12,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libxtst";
--  version = "1.2.5";
-+  version = "1.2.6";
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/lib/libXtst-${finalAttrs.version}.tar.xz";
--    hash = "sha256-tQ1MJblwCadEcGwQOcWY9NjmSRDJ/eOBmU4criNdkkI=";
-+    hash = "sha256-+U8LN8B9gNh38+2iwkBcx+YqqYQvYxA1SqNJ49ZqT+U=";
-   };
- 
-   strictDeps = true;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576667
+base-commit: 1b651be05e78c97d0b68a8f08f3cf1baed8ee6b3
