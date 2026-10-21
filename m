@@ -1,21 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: programs embedding CA certificates
-Date: Wed, 21 Oct 2026 11:35:13 +0000
-Message-ID: <576475.c6314917898@nixpkgs.nixlore.dev>
-In-Reply-To: <576475@nixpkgs.nixlore.dev>
-References: <576475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipass: Fix Qt 6.12 build failure
+Date: Wed, 21 Oct 2026 11:39:12 +0000
+Message-ID: <576531.c6314987226@nixpkgs.nixlore.dev>
+In-Reply-To: <576531@nixpkgs.nixlore.dev>
+References: <576531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576475#issuecomment-6314917898
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576531#issuecomment-6314987226
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does https://github.com/advisories/GHSA-vxcg-jvmf-23hg related to this? https://issues.chromium.org/issues/503719488 seems just a Chromium bug.
+## `nixpkgs-review` result
 
-It seems unrelated.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> CVE-2026-111943 and https://bugzilla.mozilla.org/show_bug.cgi?id=2083449 should be linked instead.
+Command: `nixpkgs-review pr 576531`
+Commit: `3febce17ce6ccfd1c46469c1b3946f10cddebeb8`
 
-Updated the top ticket, also with a ref back to the meta ticket.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- chipass
