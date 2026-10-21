@@ -1,51 +1,61 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sandhole: 0.10.3 -> 0.10.4
-Date: Wed, 21 Oct 2026 16:24:55 +0000
-Message-ID: <576911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sandhole: 0.10.3 -> 0.10.4
+Date: Wed, 21 Oct 2026 16:24:56 +0000
+Message-ID: <576911.patch.e95e0c77ba3d@nixpkgs.nixlore.dev>
+In-Reply-To: <576911@nixpkgs.nixlore.dev>
+References: <576911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576911/commits/e95e0c77ba3d3a7c1aaead676441cd556ad22b27
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://codeberg.org/sandhole/sandhole/releases/tag/v0.10.4
-
-Source has migrated to Codeberg. Part of #576544
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576911
-base-commit: 67c4421ad610753e77809d6c423010c953d14117
+ pkgs/by-name/sa/sandhole/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/sa/sandhole/package.nix b/pkgs/by-name/sa/sandhole/package.nix
+index 4bc6769d439c..d34b83275f7f 100644
+--- a/pkgs/by-name/sa/sandhole/package.nix
++++ b/pkgs/by-name/sa/sandhole/package.nix
+@@ -1,6 +1,6 @@
+ {
+   cmake,
+-  fetchFromGitHub,
++  fetchFromCodeberg,
+   installShellFiles,
+   lib,
+   lld,
+@@ -11,16 +11,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sandhole";
+-  version = "0.10.3";
++  version = "0.10.4";
+ 
+-  src = fetchFromGitHub {
+-    owner = "EpicEric";
++  src = fetchFromCodeberg {
++    owner = "sandhole";
+     repo = "sandhole";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9Bs8J+aHxKoHX8ksxe/iwl297rVyKDk4nm3+vzzh7Lo=";
++    hash = "sha256-B5Viu9xdUrwZKbV9lUO1gtj7jAMibIoPetCrQFlHqNg=";
+   };
+ 
+-  cargoHash = "sha256-DQWVTI7cwVuqWSXMkAw4RwRtp1SXeJj0idP3C68QTT4=";
++  cargoHash = "sha256-z+KxjwggxbYUpvh6L2ZY/dAXL0jiSt8LAvUk7G5fXbM=";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -50,7 +50,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       No extra software required to beat NAT!
+     '';
+     homepage = "https://sandhole.com.br";
+-    changelog = "https://github.com/EpicEric/sandhole/releases/tag/v${finalAttrs.version}";
++    changelog = "https://codeberg.org/sandhole/sandhole/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.agpl3Plus;
+     mainProgram = "sandhole";
+     maintainers = with lib.maintainers; [ EpicEric ];
