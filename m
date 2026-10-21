@@ -1,66 +1,55 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop bodil
-Date: Wed, 21 Oct 2026 19:16:09 +0000
-Message-ID: <576959.patch.157b39084c36@nixpkgs.nixlore.dev>
-In-Reply-To: <576959@nixpkgs.nixlore.dev>
-References: <576959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium,chromedriver: 155.0.8059.84 -> 156.0.8078.47
+Date: Wed, 21 Oct 2026 19:19:25 +0000
+Message-ID: <576960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576959/commits/157b39084c36b402016405d7f18e8ae8bd36211a
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576960
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2014, see https://github.com/NixOS/nixpkgs/issues/576595
+https://chromereleases.googleblog.com/2026/10/stable-channel-update-for-desktop_02018666648.html
 
-Assisted-by: Claude Code (claude-opus-5-5)
+This update includes 353 security fixes.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+	  - [x] chromium
+	  - [x] chromedriver
+  - [x] aarch64-linux
+	  - [x] chromium
+	  - [x] chromedriver
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests] (`nixosTests.chromium`).
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- maintainers/maintainer-list.nix        | 6 ------
- pkgs/by-name/no/notify-osd/package.nix | 2 +-
- pkgs/by-name/po/ponysay/package.nix    | 2 +-
- 3 files changed, 2 insertions(+), 8 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b53c3f251ec..a8153b66d9df 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4046,12 +4046,6 @@
-     githubId = 71633864;
-     name = "Bodie";
-   };
--  bodil = {
--    email = "nix@bodil.org";
--    github = "bodil";
--    githubId = 17880;
--    name = "Bodil Stokke";
--  };
-   body20002 = {
-     email = "body20002.test@gmail.com";
-     github = "body20002";
-diff --git a/pkgs/by-name/no/notify-osd/package.nix b/pkgs/by-name/no/notify-osd/package.nix
-index b419cf461a42..99ed1429b3f5 100644
---- a/pkgs/by-name/no/notify-osd/package.nix
-+++ b/pkgs/by-name/no/notify-osd/package.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "notify-osd";
-     homepage = "https://launchpad.net/notify-osd";
-     license = lib.licenses.gpl3;
--    maintainers = with lib.maintainers; [ bodil ];
-+    maintainers = [ ];
-     platforms = lib.platforms.linux;
-   };
- })
-diff --git a/pkgs/by-name/po/ponysay/package.nix b/pkgs/by-name/po/ponysay/package.nix
-index 456a89d371d5..b121b0c2cb2c 100644
---- a/pkgs/by-name/po/ponysay/package.nix
-+++ b/pkgs/by-name/po/ponysay/package.nix
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Cowsay reimplementation for ponies";
-     homepage = "https://github.com/erkin/ponysay";
-     license = lib.licenses.gpl3;
--    maintainers = with lib.maintainers; [ bodil ];
-+    maintainers = [ ];
-     platforms = lib.platforms.unix;
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/576960
+base-commit: 2d66555679075fbfa33366a8af09600c6cf661be
