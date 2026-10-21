@@ -1,19 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuetorrent: 2.35.0 -> 2.37.0
-Date: Wed, 21 Oct 2026 05:07:29 +0000
-Message-ID: <570843.r5595196544@nixpkgs.nixlore.dev>
-In-Reply-To: <570843@nixpkgs.nixlore.dev>
-References: <570843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hindsight-api-slim: init at 1.1.0
+Date: Wed, 21 Oct 2026 05:09:03 +0000
+Message-ID: <570629.c6308551764@nixpkgs.nixlore.dev>
+In-Reply-To: <570629@nixpkgs.nixlore.dev>
+References: <570629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570843#pullrequestreview-5595196544
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570629#issuecomment-6308551764
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7817
