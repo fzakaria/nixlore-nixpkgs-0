@@ -1,65 +1,51 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop giogadi
-Date: Wed, 21 Oct 2026 22:15:55 +0000
-Message-ID: <577063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop giogadi
+Date: Wed, 21 Oct 2026 22:15:56 +0000
+Message-ID: <577063.patch.027f85416240@nixpkgs.nixlore.dev>
+In-Reply-To: <577063@nixpkgs.nixlore.dev>
+References: <577063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577063/commits/027f854162404ecd314c35691b33bb9fbb18c0b8
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576595.
+Inactive since 2018, see https://github.com/NixOS/nixpkgs/issues/576595
 
-@giogadi was last active in nixpkgs in [May 2015](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Agiogadi). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
-
-@giogadi, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
-```
-rg "giogadi"
-maintainers/maintainer-list.nix
-10664:  giogadi = {
-10666:    github = "giogadi";
-
-pkgs/by-name/ce/ceres-solver/package.nix
-134:    maintainers = with lib.maintainers; [ giogadi ];
-```
-`ceres-solver` stays maintained by `lib.teams.cuda`, so the `maintainers` line is removed.
-
-Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577063
-base-commit: e041c11787c1ed653bf28cc0101aeb9c27321e19
+ maintainers/maintainer-list.nix          | 6 ------
+ pkgs/by-name/ce/ceres-solver/package.nix | 1 -
+ 2 files changed, 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b53c3f251ec..1a4da0001ded 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10661,12 +10661,6 @@
+     github = "giodamelio";
+     githubId = 441646;
+   };
+-  giogadi = {
+-    email = "lgtorres42@gmail.com";
+-    github = "giogadi";
+-    githubId = 1713676;
+-    name = "Luis G. Torres";
+-  };
+   giomf = {
+     name = "giomf";
+     github = "giomf";
+diff --git a/pkgs/by-name/ce/ceres-solver/package.nix b/pkgs/by-name/ce/ceres-solver/package.nix
+index 597f71db131a..7637ea83964e 100644
+--- a/pkgs/by-name/ce/ceres-solver/package.nix
++++ b/pkgs/by-name/ce/ceres-solver/package.nix
+@@ -131,7 +131,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     homepage = "http://ceres-solver.org";
+     downloadPage = "https://github.com/ceres-solver/ceres-solver";
+     teams = [ lib.teams.cuda ];
+-    maintainers = with lib.maintainers; [ giogadi ];
+     platforms = lib.platforms.unix;
+   };
+ })
