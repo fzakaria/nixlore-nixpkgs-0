@@ -1,51 +1,49 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop msiedlarek
-Date: Wed, 21 Oct 2026 22:24:00 +0000
-Message-ID: <577069.patch.4fed5bed9143@nixpkgs.nixlore.dev>
-In-Reply-To: <577069@nixpkgs.nixlore.dev>
-References: <577069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xkbcomp: enable structuredAttrs
+Date: Wed, 21 Oct 2026 22:25:55 +0000
+Message-ID: <577070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577069/commits/4fed5bed9143d6a90a8b4f0daa4f316066626b32
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577070
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2018, see https://github.com/NixOS/nixpkgs/issues/576595
+No change in CA hash of the output (when cherry-picked onto master)
+.
+## Things done
 
-Assisted-by: Claude Code (claude-opus-5-5)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- maintainers/maintainer-list.nix        | 6 ------
- pkgs/by-name/gp/gpu-switch/package.nix | 2 +-
- 2 files changed, 1 insertion(+), 7 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b53c3f251ec..4134c07492d3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20167,12 +20167,6 @@
-     githubId = 68467027;
-     name = "Mshnwq";
-   };
--  msiedlarek = {
--    email = "mikolaj@siedlarek.pl";
--    github = "msiedlarek";
--    githubId = 133448;
--    name = "Mikołaj Siedlarek";
--  };
-   msladecek = {
-     email = "martin.sladecek+nixpkgs@gmail.com";
-     name = "Martin Sladecek";
-diff --git a/pkgs/by-name/gp/gpu-switch/package.nix b/pkgs/by-name/gp/gpu-switch/package.nix
-index 535af7107dda..be4722b13440 100644
---- a/pkgs/by-name/gp/gpu-switch/package.nix
-+++ b/pkgs/by-name/gp/gpu-switch/package.nix
-@@ -23,6 +23,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/0xbb/gpu-switch";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
--    maintainers = [ lib.maintainers.msiedlarek ];
-+    maintainers = [ ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/577070
+base-commit: 4f3bd3642003a86746748b84bfc1a62690f17574
