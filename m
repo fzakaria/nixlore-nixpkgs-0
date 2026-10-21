@@ -1,53 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jaq: 3.1.1 -> 3.1.2
-Date: Wed, 21 Oct 2026 12:56:35 +0000
-Message-ID: <576821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jaq: 3.1.1 -> 3.1.2
+Date: Wed, 21 Oct 2026 12:56:36 +0000
+Message-ID: <576821.patch.2c004c46c010@nixpkgs.nixlore.dev>
+In-Reply-To: <576821@nixpkgs.nixlore.dev>
+References: <576821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576821/commits/2c004c46c010724a0482f1a9f6fd227646fcb7b1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 Diff: https://github.com/01mf02/jaq/compare/v3.1.1...v3.1.2
+
 Changelog: https://github.com/01mf02/jaq/releases/tag/v3.1.2
-
-cc @siraben @eljamm @ethancedwards8 @phanirithvij @Prince213
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576821
-base-commit: 00e46e05ecc785e2469dd4adc4778b7f48b75840
+ pkgs/by-name/ja/jaq/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jaq/package.nix b/pkgs/by-name/ja/jaq/package.nix
+index 75917e32d11c..584deb5710af 100644
+--- a/pkgs/by-name/ja/jaq/package.nix
++++ b/pkgs/by-name/ja/jaq/package.nix
+@@ -10,17 +10,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "jaq";
+-  version = "3.1.1";
++  version = "3.1.2";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "01mf02";
+     repo = "jaq";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/yAwLcPwfW5UH+PCCrsFaM0Nuk1S5QONLsNgvVCBLX8=";
++    hash = "sha256-aUmJxZaILF2r/w2iXty9ZeRMqqIytQtJOnwPvTLeQFA=";
+   };
+ 
+-  cargoHash = "sha256-5+IBUOTO7XNWogQBNEt8XydLZ1xTvldvx5lIfh7K0QA=";
++  cargoHash = "sha256-zU7LNHoUK1H+BoK5KvOF59lyfc1Vy2TxbaaCiQ6/H9E=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
