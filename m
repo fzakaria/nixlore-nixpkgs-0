@@ -1,50 +1,48 @@
-From: "kawayww" <kawayww@users.noreply.github.com>
+From: "kawayww" <kawayww@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tola: 0.8.0 -> 0.8.1
-Date: Wed, 21 Oct 2026 06:58:56 +0000
-Message-ID: <576712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add kawayww
+Date: Wed, 21 Oct 2026 06:58:57 +0000
+Message-ID: <576712.patch.beec9000a771@nixpkgs.nixlore.dev>
+In-Reply-To: <576712@nixpkgs.nixlore.dev>
+References: <576712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576712/commits/beec9000a771e233fe8dc0d8d0ce089067ac09c6
 X-GitHub-Login: kawayww
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump to 0.8.1. Author, adding myself as maintainer.
-https://github.com/tola-rs/tola-ssg/releases/tag/v0.8.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576712
-base-commit: 1d834e11a48b443e3ede785cc58158a1d725d016
+ maintainers/maintainer-list.nix  | 6 ++++++
+ pkgs/by-name/to/tola/package.nix | 1 +
+ 2 files changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e0522839d331..346d6af48bf4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15041,6 +15041,12 @@
+     github = "katrinafyi";
+     githubId = 39479354;
+   };
++  kawayww = {
++    email = "kawayww@gmail.com";
++    github = "kawayww";
++    githubId = 213631983;
++    name = "kawayww";
++  };
+   kaweees = {
+     github = "kaweees";
+     githubId = 49963287;
+diff --git a/pkgs/by-name/to/tola/package.nix b/pkgs/by-name/to/tola/package.nix
+index 507f022dde53..0d1caca3abf2 100644
+--- a/pkgs/by-name/to/tola/package.nix
++++ b/pkgs/by-name/to/tola/package.nix
+@@ -38,6 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/tola-rs/tola-ssg";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
++      kawayww
+       matthiasbeyer
+     ];
+   };
