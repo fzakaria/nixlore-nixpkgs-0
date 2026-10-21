@@ -1,56 +1,49 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "Coca162" <Coca162@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python3Packages.reno: use setuptools_80"
-Date: Wed, 21 Oct 2026 01:07:59 +0000
-Message-ID: <576566.c6305447044@nixpkgs.nixlore.dev>
-In-Reply-To: <576566@nixpkgs.nixlore.dev>
-References: <576566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ss14-launcher: rename from space-station-14-launcher; fix `__structuredAttrs` typo & `makeWrapperArgs`
+Date: Wed, 21 Oct 2026 01:08:19 +0000
+Message-ID: <576621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576566#issuecomment-6305447044
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576621
+X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+I've pretty much always been bugged by the name of the package so might as well change it. ~~I prefer it being just `ss14` as I think users are most likely to expect that a multiplayer game will have the launcher as just the name of the "game" (even though its a launcher for any game compatible with the toolbox). `ss14-launcher` is also a fine alternative but I don't like it aesthetically.~~ This fits the name of the repository closer and is shorter.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+## Things done
 
-Command: `nixpkgs-review pr 576566`
-Commit: [`60c7665be27b5bb3cf1e2214869392f18a10a032`](https://github.com/NixOS/nixpkgs/commit/60c7665be27b5bb3cf1e2214869392f18a10a032) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60c7665be27b5bb3cf1e2214869392f18a10a032..pull/576566/head))
-Merge: [`a9a1e7607a1b568e9f9f227d5ad7c0ce3e427a26`](https://github.com/NixOS/nixpkgs/commit/a9a1e7607a1b568e9f9f227d5ad7c0ce3e427a26)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/39524500861/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.reno
-- python314Packages.reno
-- python314Packages.python-cinderclient
-- python313Packages.python-cinderclient
-- reno
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.reno
-- python314Packages.reno
-- python314Packages.python-cinderclient
-- python313Packages.python-cinderclient
-- reno
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.python-cinderclient
-- python313Packages.reno
-- python314Packages.python-cinderclient
-- python314Packages.reno
-- reno
+GitHub: https://github.com/NixOS/nixpkgs/pull/576621
+base-commit: 7384bcb0cd45ff0cc6043915b7e167d4fe111043
