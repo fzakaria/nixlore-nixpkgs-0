@@ -1,15 +1,15 @@
 From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: 22.23.3 -> 22.23.4
+Subject: Re: [PATCH 0/1] nodejs_26: 26.12.0 -> 26.12.1
 Date: Wed, 21 Oct 2026 10:53:00 +0000
-Message-ID: <576775.merged.1792579980@nixpkgs.nixlore.dev>
-In-Reply-To: <576775@nixpkgs.nixlore.dev>
-References: <576775@nixpkgs.nixlore.dev>
+Message-ID: <576776.merged.1792579980@nixpkgs.nixlore.dev>
+In-Reply-To: <576776@nixpkgs.nixlore.dev>
+References: <576776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576776
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e6783a814f109485411dbbd79e492b39243a2cc.
+Merged into master as 1e4a58186c5274abbd1142e5dfb32bcb6569bff9.
