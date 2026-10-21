@@ -1,41 +1,72 @@
-From: "Colin" <colin@uninsane.org>
+From: "marwing" <marwing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minimal-bootstrap.gcc: fix `fetchurl` hash
-Date: Wed, 21 Oct 2026 01:10:47 +0000
-Message-ID: <576623.patch.d33ca15cedfe@nixpkgs.nixlore.dev>
-In-Reply-To: <576623@nixpkgs.nixlore.dev>
-References: <576623@nixpkgs.nixlore.dev>
+Subject: Build failure: python314Packages.reuse
+Date: Wed, 21 Oct 2026 01:11:04 +0000
+Message-ID: <576624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576623/commits/d33ca15cedfe5a599a8c8df0fd8a681f1d3d811a
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576624
+X-GitHub-Login: marwing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the expression for this patch was originally borrowed from
-pkgs/development/compilers/gcc/ng/common/libgcc/default.nix
-which uses the same name/url/hash, but `fetchpatch` instead of
-`fetchurl`.
+### Nixpkgs version
 
-unfortunately, while `fetchurl` does operate reasonably on this URL,
-it does not generate an identical output. this expression only ever
-worked because the machine(s) building this had already realized the
-`fetchpatch`-based FOD, and so never actually built the expression
-listed here.
+- Unstable (26.11)
+
+### Steps to reproduce
+
+`nix build github:nixos/nixpkgs/07d363370177d2b7e91f9031e52317c6f72316eb#python314Packages.reuse`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/349755313
+
+### Relevant log output
+
+```console
+error: builder for '/nix/store/j2ggvyi3rgnv9xw40czig1pfb90xbk5m-python3.14-reuse-6.2.0.drv' failed to produce output path for output 'man' at "/nix/store/j2ggvyi3rgnv9xw40czig1pfb90xbk5m-python3.14-reuse-6.2.0.drv.chroot/root/nix/store/cv79li1fsy19bsbdx80ddagxrqnalas6-python3.14-reuse-6.2.0-man"
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.56, NixOS, 26.11 (Zokor), 26.11.20261015.3536189`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.3`
+ - nixpkgs: `/nix/store/g2r2yqxc61ly7xgp4zlakkj719glcbav-source`
+
+### Notify maintainers
+
+@FlorianFranzen @Luflosi
+
 ---
- pkgs/os-specific/linux/minimal-bootstrap/gcc/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/common.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/common.nix
-index 6eaf611e1b40..d4ac9e2d1310 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/common.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/common.nix
-@@ -16,7 +16,7 @@ let
-     (fetchurl {
-       name = "regular-libdir-includedir.patch";
-       url = "https://inbox.sourceware.org/gcc-patches/20250717174911.1536129-1-git@JohnEricson.me/raw";
--      hash = "sha256-Cn7rvg1FI7H/26GzSe4pv5VW/gvwbwGqivAqEeawkwk=";
-+      hash = "sha256-unPDAwW0F6ZSjSNLRiO3zcTHPKZKflK+2Yu8SYX1e8Q=";
-     })
-     ./configure-skip-target-libs-hooks.patch
-   ];
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/576624
