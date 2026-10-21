@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] censor: 0.10.1 -> 0.10.2
-Date: Wed, 21 Oct 2026 09:33:58 +0000
-Message-ID: <573777.merged.1792575238@nixpkgs.nixlore.dev>
-In-Reply-To: <573777@nixpkgs.nixlore.dev>
-References: <573777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocqPackages.vsrocq-language-server: 2.4.3 -> 2.5.0
+Date: Wed, 21 Oct 2026 10:12:59 +0000
+Message-ID: <573940.c6313484416@nixpkgs.nixlore.dev>
+In-Reply-To: <573940@nixpkgs.nixlore.dev>
+References: <573940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573777
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573940#issuecomment-6313484416
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f61affead78cd1b8bb1a88f6c660cdd373c5204.
+Hi! I'm sorry I did not think to check the list of open PRs before opening this one.
+
+I've cherry-picked your commit with the memprof-limits update on top of this branch.
