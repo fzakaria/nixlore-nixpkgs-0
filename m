@@ -1,47 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-tts: 4.0.0 -> 4.0.1
-Date: Wed, 21 Oct 2026 14:07:01 +0000
-Message-ID: <576850.c6318097263@nixpkgs.nixlore.dev>
-In-Reply-To: <576850@nixpkgs.nixlore.dev>
-References: <576850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] php: 8.3.35 -> 8.3.36, 8.4.26 -> 8.4.27, 8.5.11 -> 8.5.12
+Date: Wed, 21 Oct 2026 14:08:12 +0000
+Message-ID: <576853.c6318122817@nixpkgs.nixlore.dev>
+In-Reply-To: <576853@nixpkgs.nixlore.dev>
+References: <576853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576850#issuecomment-6318097263
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576853#issuecomment-6318122817
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+```
+=====================================================================
+TIME END 2026-10-21 14:06:21
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+=====================================================================
+TEST RESULT SUMMARY
+---------------------------------------------------------------------
+Exts skipped    :     0
+Exts tested     :    12
+---------------------------------------------------------------------
 
-Command: `nixpkgs-review pr 576850`
-Commit: `dff6367c335568820c418e04f94adebdbf9bbdb7`
+Number of tests :   119               119
+Tests skipped   :     0 (  0.0%) --------
+Tests warned    :     0 (  0.0%) (  0.0%)
+Tests failed    :     3 (  2.5%) (  2.5%)
+Expected fail   :     3 (  2.5%) (  2.5%)
+Tests passed    :   113 ( 95.0%) ( 95.0%)
+---------------------------------------------------------------------
+Time taken      :     2 seconds
+=====================================================================
 
----
-### `x86_64-linux`
+=====================================================================
+FAILED TEST SUMMARY
+---------------------------------------------------------------------
+filter.default=encoded doesn't reach hard limit while parsing POST data [tests/oom_filter_default_encoded.phpt]
+filter_input() doesn't reach hard limit [tests/oom_filter_input.phpt]
+filter_input_array() doesn't reach hard limit [tests/oom_filter_input_array.phpt]
+=====================================================================
+make: *** [Makefile:140: test] Error 1
+```
 
-  ✅ 3 packages built:
-
-- python314Packages.pocket-tts
-- python313Packages.pocket-tts
-- pocket-tts
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.pocket-tts
-- pocket-tts
-- python313Packages.pocket-tts
-
----
-### `aarch64-darwin`
-
-  ✅ 3 packages built:
-
-- python314Packages.pocket-tts
-- pocket-tts
-- python313Packages.pocket-tts
+Tests are broken, currently debugging that.
