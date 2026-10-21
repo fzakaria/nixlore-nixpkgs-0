@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.45.3 -> 2.46.1
-Date: Wed, 21 Oct 2026 22:18:21 +0000
-Message-ID: <576536.merged.1792621101@nixpkgs.nixlore.dev>
-In-Reply-To: <576536@nixpkgs.nixlore.dev>
-References: <576536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security/pki: distrust various roots with compromised intermediates
+Date: Wed, 21 Oct 2026 22:22:59 +0000
+Message-ID: <576390.c6327857259@nixpkgs.nixlore.dev>
+In-Reply-To: <576390@nixpkgs.nixlore.dev>
+References: <576390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576536
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576390#issuecomment-6327857259
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36d540aff1c4124919ea6663dfea0a8d69faf714.
+`Comodo AAA Services root` was already only trusted for emailProtection, and AFAIK the insecure intermediate certificates only apply to serverAuth. If there's software in Nixpkgs that doesn't respect the `Trusted for:` blocks, that seems like an issue that should be fixed separately.
