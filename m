@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdxgen: Prune deps before installation
-Date: Wed, 21 Oct 2026 20:36:06 +0000
-Message-ID: <576671.merged.1792614966@nixpkgs.nixlore.dev>
-In-Reply-To: <576671@nixpkgs.nixlore.dev>
-References: <576671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php.buildComposerProject2: use cacert for vendored composer/ca-bundle
+Date: Wed, 21 Oct 2026 20:37:24 +0000
+Message-ID: <576561.merged.1792615044@nixpkgs.nixlore.dev>
+In-Reply-To: <576561@nixpkgs.nixlore.dev>
+References: <576561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576671
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576561
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4934e264e273f1339ea8b366b71f01e485445c6.
+Merged into master as cd371f2bc2729484a060c231f5591b095fc5be4d.
