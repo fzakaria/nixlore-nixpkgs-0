@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mupen64plus: 0-unstable-2026-09-12 -> 0-unstable-2026-10-01
-Date: Wed, 21 Oct 2026 22:19:26 +0000
-Message-ID: <568440.merged.1792621166@nixpkgs.nixlore.dev>
-In-Reply-To: <568440@nixpkgs.nixlore.dev>
-References: <568440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] navidrome: 0.64.0 -> 0.64.2
+Date: Wed, 21 Oct 2026 22:49:22 +0000
+Message-ID: <568395.merged.1792622962@nixpkgs.nixlore.dev>
+In-Reply-To: <568395@nixpkgs.nixlore.dev>
+References: <568395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568440
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568395
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as feb7538a6fa8685860281bd35419c68d8626e780.
+Merged into release-26.05 as d544efa48c201dc307853464df7b9ded6cda2d30.
