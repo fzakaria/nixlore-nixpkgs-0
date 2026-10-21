@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nmap: remove vendored ncat CA bundle
-Date: Wed, 21 Oct 2026 11:02:17 +0000
-Message-ID: <576788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nmap: remove vendored ncat CA bundle
+Date: Wed, 21 Oct 2026 11:02:18 +0000
+Message-ID: <576788.patch.f44226b872b5@nixpkgs.nixlore.dev>
+In-Reply-To: <576788@nixpkgs.nixlore.dev>
+References: <576788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576788/commits/f44226b872b56fbd51ba2ab6166d3087dd9a19a0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #576568.
+ncat loads the OpenSSL default verify paths and then also
+share/ncat/ca-bundle.crt (123 roots, stale, trusts AAA Certificate
+Services). The trust store is the union of both. Thus an update of
+cacert, or SSL_CERT_FILE / NIX_SSL_CERT_FILE, cannot remove a root.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Remove the bundle. ncat ignores the load failure and uses only the
+system store. NSE does not verify certificates and does not use it.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Part of #576541.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5)
+(cherry picked from commit c94c4033dabde3e221a1e1cad47211d23f37e829)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576788
-base-commit: 6aae007add1d53897ffb3c20474f00dca75fe425
+ pkgs/by-name/nm/nmap/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/nm/nmap/package.nix b/pkgs/by-name/nm/nmap/package.nix
+index c4c3b232b87b..b63472fb9dbf 100644
+--- a/pkgs/by-name/nm/nmap/package.nix
++++ b/pkgs/by-name/nm/nmap/package.nix
+@@ -38,6 +38,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postInstall = ''
+     install -m 444 -D nselib/data/passwords.lst $out/share/wordlists/nmap.lst
++
++    # ncat trusts the union of the OpenSSL default store and this vendored bundle.
++    # Remove the bundle so that ncat uses only the system store.
++    rm -r $out/share/ncat
+   '';
+ 
+   postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
