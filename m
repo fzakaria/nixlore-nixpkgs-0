@@ -1,17 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] music-assistant-desktop: 0.7.1 -> 0.7.2
-Date: Wed, 21 Oct 2026 18:27:44 +0000
-Message-ID: <576233.r5604363272@nixpkgs.nixlore.dev>
-In-Reply-To: <576233@nixpkgs.nixlore.dev>
-References: <576233@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: programs embedding CA certificates
+Date: Wed, 21 Oct 2026 18:41:36 +0000
+Message-ID: <576475.c6323737576@nixpkgs.nixlore.dev>
+In-Reply-To: <576475@nixpkgs.nixlore.dev>
+References: <576475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576233#pullrequestreview-5604363272
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576475#issuecomment-6323737576
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+A related program I found while looking around 
+https://github.com/19h/cert-dump
