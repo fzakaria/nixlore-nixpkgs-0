@@ -1,44 +1,24 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] terracotta: update lockfile
-Date: Wed, 21 Oct 2026 21:41:30 +0000
-Message-ID: <577021.c6327181585@nixpkgs.nixlore.dev>
-In-Reply-To: <577021@nixpkgs.nixlore.dev>
-References: <577021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hinoirisetr: 1.6.3 -> 1.6.5
+Date: Wed, 21 Oct 2026 21:41:40 +0000
+Message-ID: <577034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577021#issuecomment-6327181585
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577034
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #572898.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 577021`
-Commit: [`64a70e0cf4cc042cdd772dde3cc78afd02d46d80`](https://github.com/NixOS/nixpkgs/commit/64a70e0cf4cc042cdd772dde3cc78afd02d46d80) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64a70e0cf4cc042cdd772dde3cc78afd02d46d80..pull/577021/head))
-Merge: [`749558c12ffd358d658b6391f6179a7705938263`](https://github.com/NixOS/nixpkgs/commit/749558c12ffd358d658b6391f6179a7705938263)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/39678492770/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- terracotta
-- hmcl
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- terracotta
-- hmcl
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- hmcl
-- terracotta
+GitHub: https://github.com/NixOS/nixpkgs/pull/577034
+base-commit: 1c6e336f3c4b8cad155afb71148444f55e14a92e
