@@ -1,58 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cypari: 2.5.6 -> 2.5.7
-Date: Wed, 21 Oct 2026 04:15:39 +0000
-Message-ID: <576667.c6307893895@nixpkgs.nixlore.dev>
-In-Reply-To: <576667@nixpkgs.nixlore.dev>
-References: <576667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] obs-bilibili-stream: init at 2.1.5
+Date: Wed, 21 Oct 2026 04:16:17 +0000
+Message-ID: <576672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576667#issuecomment-6307893895
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576672
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #574725.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 576667`
-Commit: [`ffb8cca0c258986f82fb5f738524b06aba9e61bf`](https://github.com/NixOS/nixpkgs/commit/ffb8cca0c258986f82fb5f738524b06aba9e61bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffb8cca0c258986f82fb5f738524b06aba9e61bf..pull/576667/head))
-Merge: [`d3fb6de128822d9f0cd950ab127564291464d34a`](https://github.com/NixOS/nixpkgs/commit/d3fb6de128822d9f0cd950ab127564291464d34a)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @alejo7797 (17302493)
-Logs: https://github.com/alejo7797/nixpkgs-review-gha/actions/runs/39541089292/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 5 packages built:
-
-- python313Packages.cypari
-- python314Packages.cypari
-- snappy-topology
-- python314Packages.snappy
-- python313Packages.snappy
-
----
-### `aarch64-linux`
-:white_check_mark: 5 packages built:
-
-- python314Packages.cypari
-- python313Packages.cypari
-- python314Packages.snappy
-- snappy-topology
-- python313Packages.snappy
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 5 packages built:
-
-- python313Packages.cypari
-- python313Packages.snappy
-- python314Packages.cypari
-- python314Packages.snappy
-- snappy-topology
+GitHub: https://github.com/NixOS/nixpkgs/pull/576672
+base-commit: 256d0aa660ceed22a4efe27fba7eab2951912991
