@@ -1,15 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfcpu: 0.16.1 -> 0.16.3
-Date: Wed, 21 Oct 2026 10:33:13 +0000
-Message-ID: <576767.merged.1792578793@nixpkgs.nixlore.dev>
-In-Reply-To: <576767@nixpkgs.nixlore.dev>
-References: <576767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libsndfile: add patches for CVE-2024-50612, CVE-2026-37555
+Date: Wed, 21 Oct 2026 10:34:06 +0000
+Message-ID: <576771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576767
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576771
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c81ba2f4f80a521df257a05b0c5161b0c3d366e.
+Bot-based backport to `staging-26.05`, triggered by a label in #575364.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576771
+base-commit: 75c0c28d57c9a500586330dde7b1310933cb62b2
