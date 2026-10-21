@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intltool: enable strictDeps, enable structuredAttrs
-Date: Wed, 21 Oct 2026 23:08:50 +0000
-Message-ID: <577037.merged.1792624130@nixpkgs.nixlore.dev>
-In-Reply-To: <577037@nixpkgs.nixlore.dev>
-References: <577037@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Packages to be orphaned (please consider adopting)
+Date: Wed, 21 Oct 2026 23:11:43 +0000
+Message-ID: <576945.c6328624518@nixpkgs.nixlore.dev>
+In-Reply-To: <576945@nixpkgs.nixlore.dev>
+References: <576945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577037
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576945#issuecomment-6328624518
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bb47de2782bc8112ffb5b456bffe4225d348613b.
+> I think we should really have maintainerless rachet warn, so people using newly unmaintained packages can see "package is unmaintained and candidate for removal" on update of their systems
+
+Agreed. Right now we only have this drafted: https://github.com/NixOS/nixpkgs/pull/531180
