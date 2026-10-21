@@ -1,49 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xcb-proto: enable structuredAttrs
-Date: Wed, 21 Oct 2026 21:37:28 +0000
-Message-ID: <577030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xcb-proto: enable structuredAttrs
+Date: Wed, 21 Oct 2026 21:37:29 +0000
+Message-ID: <577030.patch.c30f7f6c0ed4@nixpkgs.nixlore.dev>
+In-Reply-To: <577030@nixpkgs.nixlore.dev>
+References: <577030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577030/commits/c30f7f6c0ed4380c3308a9191df1cdb59fe96648
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hash of the output (when cherry-picked onto master).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577030
-base-commit: e244e0e83740a6734b31bd758acc1f1114a6b89f
+ pkgs/by-name/xc/xcb-proto/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/xc/xcb-proto/package.nix b/pkgs/by-name/xc/xcb-proto/package.nix
+index d5fd73e2f42c..47c3e7061b75 100644
+--- a/pkgs/by-name/xc/xcb-proto/package.nix
++++ b/pkgs/by-name/xc/xcb-proto/package.nix
+@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "XML-XCB protocol descriptions used by libxcb for the X11 protocol & extensions";
+     homepage = "https://gitlab.freedesktop.org/xorg/proto/xcbproto";
