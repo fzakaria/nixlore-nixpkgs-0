@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] goupile: 3.12.8 -> 3.12.9
-Date: Wed, 21 Oct 2026 02:07:27 +0000
-Message-ID: <576644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goupile: 3.12.8 -> 3.12.9
+Date: Wed, 21 Oct 2026 02:07:28 +0000
+Message-ID: <576644.patch.a001cdced6a8@nixpkgs.nixlore.dev>
+In-Reply-To: <576644@nixpkgs.nixlore.dev>
+References: <576644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576644/commits/a001cdced6a8e25822559e51fc039d0279f0ca01
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #576433.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9cede8af2edf1d0d2050a04610e91e47a9c10abd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576644
-base-commit: 73641195cdba61e8a4d2d10267f7106b86097cb2
+ pkgs/by-name/go/goupile/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/go/goupile/package.nix b/pkgs/by-name/go/goupile/package.nix
+index a5b9e67ccc2a..39ece9ce298c 100644
+--- a/pkgs/by-name/go/goupile/package.nix
++++ b/pkgs/by-name/go/goupile/package.nix
+@@ -27,14 +27,14 @@ let
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "goupile";
+-  version = "3.12.8";
++  version = "3.12.9";
+ 
+   # https://github.com/Koromix/rygel/tags
+   src = fetchFromGitHub {
+     owner = "Koromix";
+     repo = "rygel";
+     tag = "goupile/${finalAttrs.version}";
+-    hash = "sha256-mAC+s4JsKdulgP/YUI/6p8yZO9OKxqHBb3X98EJdQlI=";
++    hash = "sha256-VBphauxPRESpgzAyBAqScMq0fluvzgTbSAdfrdUV64w=";
+   };
+ 
+   nativeBuildInputs = [
