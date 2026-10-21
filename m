@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastmcp-slim: use mcp_1
-Date: Wed, 21 Oct 2026 23:39:58 +0000
-Message-ID: <577109.reopened.1792625998@nixpkgs.nixlore.dev>
-In-Reply-To: <577109@nixpkgs.nixlore.dev>
-References: <577109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 3.3.3 -> 3.3.5
+Date: Wed, 21 Oct 2026 23:44:40 +0000
+Message-ID: <577111.closed.1792626280@nixpkgs.nixlore.dev>
+In-Reply-To: <577111@nixpkgs.nixlore.dev>
+References: <577111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577109
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577111
+X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
