@@ -1,51 +1,32 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] passage: signal pass.withExtensions that we don't have passmenu to wrap
-Date: Wed, 21 Oct 2026 12:30:43 +0000
-Message-ID: <576816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] passage: signal pass.withExtensions that we don't have passmenu to wrap
+Date: Wed, 21 Oct 2026 12:30:44 +0000
+Message-ID: <576816.patch.872a44160813@nixpkgs.nixlore.dev>
+In-Reply-To: <576816@nixpkgs.nixlore.dev>
+References: <576816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576816/commits/872a4416081382c0c4b956ecc561ed9b582bfc72
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #576711
-
-cc @yushisora @pbsds @jodizzle
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576816
-base-commit: 8c50f5fd8d07ea325e0b0cac8cf124d38defe772
+ pkgs/by-name/pa/passage/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pa/passage/package.nix b/pkgs/by-name/pa/passage/package.nix
+index e12e50544994..57db5a8dce61 100644
+--- a/pkgs/by-name/pa/passage/package.nix
++++ b/pkgs/by-name/pa/passage/package.nix
+@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "WITH_ALLCOMP=yes"
+   ];
+   passthru = {
+-    withExtensions = pass.withExtensions.override {
++    withExtensions = (pass.override { dmenuSupport = false; }).withExtensions.override {
+       pass = passage;
+       brokenExtensions = extensionsNotSupportinPassage;
+     };
