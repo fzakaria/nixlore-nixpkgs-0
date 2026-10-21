@@ -1,17 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "nolith" <nolith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-next-26.05] brotli: fix out-of-bound write
-Date: Wed, 21 Oct 2026 13:00:46 +0000
-Message-ID: <576823.r5600062736@nixpkgs.nixlore.dev>
-In-Reply-To: <576823@nixpkgs.nixlore.dev>
-References: <576823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undock: 0.14.0 -> 0.14.1
+Date: Wed, 21 Oct 2026 13:00:49 +0000
+Message-ID: <576819.c6316689030@nixpkgs.nixlore.dev>
+In-Reply-To: <576819@nixpkgs.nixlore.dev>
+References: <576819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576823#pullrequestreview-5600062736
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576819#issuecomment-6316689030
+X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
