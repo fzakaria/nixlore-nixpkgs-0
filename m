@@ -1,49 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MisterKartoffel" <MisterKartoffel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.102.0 -> 2.102.1
-Date: Wed, 21 Oct 2026 23:15:13 +0000
-Message-ID: <577101.patch.2b057d20109c@nixpkgs.nixlore.dev>
-In-Reply-To: <577101@nixpkgs.nixlore.dev>
-References: <577101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] commit-mono: add maintainer MisterKartoffel
+Date: Wed, 21 Oct 2026 23:15:52 +0000
+Message-ID: <577102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577101/commits/2b057d20109c3bc176da54ab1a8fb2a08542b6b9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577102
+X-GitHub-Login: MisterKartoffel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d351ce8d3f930e5c6cc8256a3e40f2e8971247a6)
----
- pkgs/by-name/gh/gh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- https://github.com/NixOS/nixpkgs/issues/576945
 
-diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
-index 2774bd8ce128..630da2420516 100644
---- a/pkgs/by-name/gh/gh/package.nix
-+++ b/pkgs/by-name/gh/gh/package.nix
-@@ -14,7 +14,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "gh";
--  version = "2.102.0";
-+  version = "2.102.1";
- 
-   __structuredAttrs = true;
-   separateDebugInfo = true;
-@@ -23,14 +23,14 @@ buildGo127Module (finalAttrs: {
-     owner = "cli";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9H1Y+e1V4n9hEHa6B/mrygThbfITN+JyG8DSzXJTfYU=";
-+    hash = "sha256-yc63APqTd5a/caRoU1qmNm5zv1eYlJ1QW/s28+OIfPI=";
- 
-     postCheckout = ''
-       git -C "$out" log -1 --pretty=%ct > $out/SOURCE_DATE_EPOCH
-     '';
-   };
- 
--  vendorHash = "sha256-hsG6wc7AfgPZhkWwO8Xzu4yR54Rp5+Z6yeTjwnI9S+o=";
-+  vendorHash = "sha256-l49T5ZXrXmeFcwT4lWeK4i3/pXv/Y7Btqd1Wwb+lJT8=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Adopting `commit-mono`. I have used the nerd-font variant of this font for just about a year as my sole terminal font, and want to help prevent it being orphaned.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577102
+base-commit: 4dad454b27c6deba7d35dc626904a019948b93a1
