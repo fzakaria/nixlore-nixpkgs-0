@@ -1,17 +1,37 @@
-From: "guttermonk" <guttermonk@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/luks: passphrase prompt can be painted before the keyboard is usable, silently losing the first keystrokes
-Date: Wed, 21 Oct 2026 03:18:37 +0000
-Message-ID: <576661.c6307172673@nixpkgs.nixlore.dev>
-In-Reply-To: <576661@nixpkgs.nixlore.dev>
-References: <576661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lx-music-desktop: update electron to 44
+Date: Wed, 21 Oct 2026 03:23:51 +0000
+Message-ID: <576659.c6307238051@nixpkgs.nixlore.dev>
+In-Reply-To: <576659@nixpkgs.nixlore.dev>
+References: <576659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576661#issuecomment-6307172673
-X-GitHub-Login: guttermonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576659#issuecomment-6307238051
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed upstream as systemd/systemd#44332 — that issue argues the ordering gap belongs in systemd (the password agent should not paint an interactive prompt before input is possible, and udev already computes `ID_INPUT_KEYBOARD`).
+## :x: `nixpkgs-review` result
 
-This request still stands on its own regardless of how that one goes: nixpkgs owns initrd generation, and right now a NixOS user's only remedy is hand-authoring a systemd unit plus a drop-in against a systemd-shipped unit.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 576659`
+Commit: [`32ea67648a3c75dd1c2c99051fcdb7e370aeb1ff`](https://github.com/NixOS/nixpkgs/commit/32ea67648a3c75dd1c2c99051fcdb7e370aeb1ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32ea67648a3c75dd1c2c99051fcdb7e370aeb1ff..pull/576659/head))
+Merge: [`5f3003afbb1effc46431790c3d0b5113c3578051`](https://github.com/NixOS/nixpkgs/commit/5f3003afbb1effc46431790c3d0b5113c3578051)
+
+Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/39537424301/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- lx-music-desktop
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- lx-music-desktop
