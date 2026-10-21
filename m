@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.102.0 -> 2.102.1
-Date: Wed, 21 Oct 2026 23:15:13 +0000
-Message-ID: <576634.c6328674278@nixpkgs.nixlore.dev>
-In-Reply-To: <576634@nixpkgs.nixlore.dev>
-References: <576634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] telegram-desktop: 7.3.1 -> 7.3.2
+Date: Wed, 21 Oct 2026 23:27:32 +0000
+Message-ID: <576625.merged.1792625252@nixpkgs.nixlore.dev>
+In-Reply-To: <576625@nixpkgs.nixlore.dev>
+References: <576625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576634#issuecomment-6328674278
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576625
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #577101
+Merged into master as 64318aaf392df9cc52af5340e6814e28904a4a2a.
