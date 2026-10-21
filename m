@@ -1,51 +1,43 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvd: add maintainer iedame
-Date: Wed, 21 Oct 2026 18:57:25 +0000
-Message-ID: <576953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvd: add maintainer iedame
+Date: Wed, 21 Oct 2026 18:57:26 +0000
+Message-ID: <576953.patch.1601b57f58a5@nixpkgs.nixlore.dev>
+In-Reply-To: <576953@nixpkgs.nixlore.dev>
+References: <576953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576953/commits/1601b57f58a52590751794a0346545a8ea4742f8
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/576945
-
-Adding myself as a maintainer for `nvd`. I used to maintain this package until last year, and I'd like to prevent it from becoming orphaned. I also changed a `rev` to a `tag` that had slipped by unnoticed until now.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576953
-base-commit: da1ef16540bf77ec8363d06856c67c56ef4d20d0
+ pkgs/by-name/nv/nvd/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/nv/nvd/package.nix b/pkgs/by-name/nv/nvd/package.nix
+index 2cc7afa9f97e..350c5b90496c 100644
+--- a/pkgs/by-name/nv/nvd/package.nix
++++ b/pkgs/by-name/nv/nvd/package.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromSourcehut {
+     owner = "~khumba";
+     repo = "nvd";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-3Fb6MDz4z41at3XpjLVng8NBwUJn/N7QBgU6Cbh0w98=";
+   };
+ 
+@@ -37,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://khumba.net/projects/nvd";
+     license = lib.licenses.asl20;
+     mainProgram = "nvd";
+-    maintainers = with lib.maintainers; [ khumba ];
++    maintainers = with lib.maintainers; [
++      iedame
++      khumba
++    ];
+     platforms = lib.platforms.all;
+   };
+ })
