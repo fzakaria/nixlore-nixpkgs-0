@@ -1,51 +1,49 @@
-From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitify: 7.9.0 -> 7.10.0
-Date: Wed, 21 Oct 2026 03:08:12 +0000
-Message-ID: <576658.patch.62694a9c0337@nixpkgs.nixlore.dev>
-In-Reply-To: <576658@nixpkgs.nixlore.dev>
-References: <576658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lx-music-desktop: update electron to 44
+Date: Wed, 21 Oct 2026 03:10:22 +0000
+Message-ID: <576659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576658/commits/62694a9c03379afecf9db34f935b0141e093f666
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576659
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix CVE-2026-112050 (login CSRF through missing OAuth state validation).
-Upstream fix:
-https://github.com/gitify-app/gitify/commit/10235b243e167a7c76eafd6a3d0ebc8c575eebc7
-Related: https://github.com/NixOS/nixpkgs/issues/575935
----
- pkgs/by-name/gi/gitify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Tracks https://github.com/NixOS/nixpkgs/issues/576496
 
-diff --git a/pkgs/by-name/gi/gitify/package.nix b/pkgs/by-name/gi/gitify/package.nix
-index e4dc25526cac..3f3e29af5f89 100644
---- a/pkgs/by-name/gi/gitify/package.nix
-+++ b/pkgs/by-name/gi/gitify/package.nix
-@@ -21,13 +21,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gitify";
--  version = "7.9.0";
-+  version = "7.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "gitify-app";
-     repo = "gitify";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yL4ORr0t8rxlWRmlmwiUVMPKo9TX7s6R9QiIH1mDaKU=";
-+    hash = "sha256-bvh79v4N4LHmfVVjeSEVklF6c/r6MOakliK4OIaxyu8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-qMDsulcZKttYtVAbx/RvwZgfUgQMqq7mIt/S5vP/rJ8=";
-+    hash = "sha256-1TorCd8NVShDm/dz2RpopwpxslWW05bGwSPvN/PHN3I=";
-   };
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576659
+base-commit: 1ffae4e5196105ad0fdd63baf50328a58acc4044
