@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copilot-language-server: 1.552.0 -> 1.556.0
-Date: Wed, 21 Oct 2026 22:58:36 +0000
-Message-ID: <577092.patch.8897e5dd3561@nixpkgs.nixlore.dev>
-In-Reply-To: <577092@nixpkgs.nixlore.dev>
-References: <577092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sameboy: 1.0.2 -> 1.0.5, modernize, add darwin support
+Date: Wed, 21 Oct 2026 22:58:55 +0000
+Message-ID: <577087.c6328434423@nixpkgs.nixlore.dev>
+In-Reply-To: <577087@nixpkgs.nixlore.dev>
+References: <577087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577092/commits/8897e5dd3561ef64c98815f9211f9e3faa5bfd0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577087#issuecomment-6328434423
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copilot-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index 71f2eeeffce2..d3139a0f6b4c 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -13,14 +13,14 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "copilot-language-server";
--  version = "1.552.0";
-+  version = "1.556.0";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-   src = fetchzip {
-     url = "https://github.com/github/copilot-language-server-release/releases/download/${finalAttrs.version}/copilot-language-server-js-${finalAttrs.version}.zip";
--    hash = "sha256-F0q8GmUeLGjOq1mKI3t3USoHQ1Ism5cKkGwQ4V0OlOI=";
-+    hash = "sha256-wYcFzRXZvj2HZEPkhaQU0YY5Zg/P0WkPl4oeS8h/bxY=";
-     stripRoot = false;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 577087`
+Commit: [`72d3e40b0ade8ee0c4b36f3e0513819e27759575`](https://github.com/NixOS/nixpkgs/commit/72d3e40b0ade8ee0c4b36f3e0513819e27759575) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/72d3e40b0ade8ee0c4b36f3e0513819e27759575..pull/577087/head))
+Merge: [`01f5b315ec7d268a0d0b0c2cce73e655f7f92229`](https://github.com/NixOS/nixpkgs/commit/01f5b315ec7d268a0d0b0c2cce73e655f7f92229)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/39689625496/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- sameboy
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sameboy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- sameboy
