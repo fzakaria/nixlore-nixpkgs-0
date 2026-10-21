@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] php: 8.3.35 -> 8.3.36, 8.4.26 -> 8.4.27, 8.5.11 -> 8.5.12
-Date: Wed, 21 Oct 2026 15:58:49 +0000
-Message-ID: <576853.c6320391703@nixpkgs.nixlore.dev>
-In-Reply-To: <576853@nixpkgs.nixlore.dev>
-References: <576853@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: noctalia-qs
+Date: Wed, 21 Oct 2026 15:59:30 +0000
+Message-ID: <576889.c6320403260@nixpkgs.nixlore.dev>
+In-Reply-To: <576889@nixpkgs.nixlore.dev>
+References: <576889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576853#issuecomment-6320391703
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576889#issuecomment-6320403260
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+There's not really much I can do here, since noctalia-shell (v4) has been deprecated and is now unmaintained in favor of noctalia (v5).
 
-https://discourse.nixos.org/t/php2shell-9-2-cve-published-today/80668/2
+https://github.com/noctalia-dev/noctalia-qs is archived and no longer accepts any PRs.
