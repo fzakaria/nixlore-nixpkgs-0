@@ -1,15 +1,16 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] gh: enable separateDebugInfo, use generic buildPhase, enable tests
-Date: Wed, 21 Oct 2026 23:14:29 +0000
-Message-ID: <576643.merged.1792624469@nixpkgs.nixlore.dev>
-In-Reply-To: <576643@nixpkgs.nixlore.dev>
-References: <576643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.102.0 -> 2.102.1
+Date: Wed, 21 Oct 2026 23:15:13 +0000
+Message-ID: <576634.c6328674278@nixpkgs.nixlore.dev>
+In-Reply-To: <576634@nixpkgs.nixlore.dev>
+References: <576634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576643
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576634#issuecomment-6328674278
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 91039bfcc47f81b742d7aa9637219232cbded3c6.
+Successfully created backport PR for `release-26.05`:
+- #577101
