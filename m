@@ -1,34 +1,47 @@
-From: "Mikael Finstad" <finstaden@gmail.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] losslesscut-bin: update homepage
-Date: Wed, 21 Oct 2026 14:19:04 +0000
-Message-ID: <576860.patch.922ba8b26a2f@nixpkgs.nixlore.dev>
-In-Reply-To: <576860@nixpkgs.nixlore.dev>
-References: <576860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailman: fix build
+Date: Wed, 21 Oct 2026 14:21:17 +0000
+Message-ID: <576861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576860/commits/922ba8b26a2ff1a17d203533a03c34353cba2326
-X-GitHub-Login: mifi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576861
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The official website moved from https://mifi.no/losslesscut/ (now a redirect) to https://losslesscut.app/.
+## Things done
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/lo/losslesscut-bin/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/lo/losslesscut-bin/package.nix b/pkgs/by-name/lo/losslesscut-bin/package.nix
-index 82ad7eea6f3f..41a79a470162 100644
---- a/pkgs/by-name/lo/losslesscut-bin/package.nix
-+++ b/pkgs/by-name/lo/losslesscut-bin/package.nix
-@@ -9,7 +9,7 @@ let
-   version = "3.69.0";
-   metaCommon = {
-     description = "Swiss army knife of lossless video/audio editing";
--    homepage = "https://mifi.no/losslesscut/";
-+    homepage = "https://losslesscut.app/";
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [
-       ShamrockLee
+GitHub: https://github.com/NixOS/nixpkgs/pull/576861
+base-commit: cf2189fe1559195d441e39d77127fbad17e83101
