@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kernel updates for 2026-10-21
-Date: Wed, 21 Oct 2026 10:53:47 +0000
-Message-ID: <576744.merged.1792580027@nixpkgs.nixlore.dev>
-In-Reply-To: <576744@nixpkgs.nixlore.dev>
-References: <576744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nodejs_22: 22.23.3 -> 22.23.4
+Date: Wed, 21 Oct 2026 10:54:17 +0000
+Message-ID: <576781.r5598588490@nixpkgs.nixlore.dev>
+In-Reply-To: <576781@nixpkgs.nixlore.dev>
+References: <576781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576744
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576781#pullrequestreview-5598588490
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as b71813d1d73cd97b05e723fdf3f5efd80d7352e1.
+Approved.
+
+Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
