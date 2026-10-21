@@ -1,38 +1,64 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop dgonyeo
-Date: Wed, 21 Oct 2026 19:47:38 +0000
-Message-ID: <576974.patch.7419984adacc@nixpkgs.nixlore.dev>
-In-Reply-To: <576974@nixpkgs.nixlore.dev>
-References: <576974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop ellis
+Date: Wed, 21 Oct 2026 19:48:56 +0000
+Message-ID: <576975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576974/commits/7419984adacc09d6879c84cd7d77049c304c5fc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576975
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2016, see https://github.com/NixOS/nixpkgs/issues/576595
+Part of #576595.
 
-Assisted-by: Claude Code (claude-opus-5-5)
+@ellis was last active in nixpkgs in [May 2015](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Aellis). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
+
+@ellis, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
+```
+rg "maintainers[^;]*\bellis\b|^\s+ellis\s*$"
+maintainers/maintainer-list.nix
+8507:  ellis = {
+
+pkgs/by-name/gi/git-remote-gcrypt/package.nix
+59:      ellis
+```
+`git-remote-gcrypt` keeps @montag451 as a maintainer, so nothing is orphaned.
+
+Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b53c3f251ec..f8736139aa74 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7322,12 +7322,6 @@
-     githubId = 2032823;
-     name = "Daniel Gollings";
-   };
--  dgonyeo = {
--    email = "derek@gonyeo.com";
--    github = "cgonyeo";
--    githubId = 2439413;
--    name = "Derek Gonyeo";
--  };
-   dguenther = {
-     email = "dguenther9@gmail.com";
-     github = "dguenther";
+GitHub: https://github.com/NixOS/nixpkgs/pull/576975
+base-commit: d0ddb216ef2798ff260f8207d6cf769cc630b11a
