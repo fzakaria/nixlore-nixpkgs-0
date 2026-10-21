@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] headsetcontrol: 4.1.0 -> 4.2.0
-Date: Wed, 21 Oct 2026 01:06:14 +0000
-Message-ID: <576620.patch.afba46c8a9f6@nixpkgs.nixlore.dev>
-In-Reply-To: <576620@nixpkgs.nixlore.dev>
-References: <576620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3Packages.reno: use setuptools_80"
+Date: Wed, 21 Oct 2026 01:07:59 +0000
+Message-ID: <576566.c6305447044@nixpkgs.nixlore.dev>
+In-Reply-To: <576566@nixpkgs.nixlore.dev>
+References: <576566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576620/commits/afba46c8a9f64ccb61005e63f47741bff060e637
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576566#issuecomment-6305447044
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/headsetcontrol/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/he/headsetcontrol/package.nix b/pkgs/by-name/he/headsetcontrol/package.nix
-index b352cedc5478..5760159b78b9 100644
---- a/pkgs/by-name/he/headsetcontrol/package.nix
-+++ b/pkgs/by-name/he/headsetcontrol/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "headsetcontrol";
--  version = "4.1.0";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Sapd";
-     repo = "HeadsetControl";
-     rev = finalAttrs.version;
--    sha256 = "sha256-56SYgHY8HPjmVKSqrLCsUeTTle91RneWZWZeMQR/pWI=";
-+    sha256 = "sha256-QwgH6w2CFRbH22Dc+MOdbtNZENbjf70XLhQ7D4DnhQc=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 576566`
+Commit: [`60c7665be27b5bb3cf1e2214869392f18a10a032`](https://github.com/NixOS/nixpkgs/commit/60c7665be27b5bb3cf1e2214869392f18a10a032) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60c7665be27b5bb3cf1e2214869392f18a10a032..pull/576566/head))
+Merge: [`a9a1e7607a1b568e9f9f227d5ad7c0ce3e427a26`](https://github.com/NixOS/nixpkgs/commit/a9a1e7607a1b568e9f9f227d5ad7c0ce3e427a26)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/39524500861/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.reno
+- python314Packages.reno
+- python314Packages.python-cinderclient
+- python313Packages.python-cinderclient
+- reno
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.reno
+- python314Packages.reno
+- python314Packages.python-cinderclient
+- python313Packages.python-cinderclient
+- reno
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.python-cinderclient
+- python313Packages.reno
+- python314Packages.python-cinderclient
+- python314Packages.reno
+- reno
