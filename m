@@ -1,21 +1,27 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typewriter: drop
-Date: Wed, 21 Oct 2026 10:22:50 +0000
-Message-ID: <576750.r5598255266@nixpkgs.nixlore.dev>
-In-Reply-To: <576750@nixpkgs.nixlore.dev>
-References: <576750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 158.0-1 -> 158.0.1-1
+Date: Wed, 21 Oct 2026 10:25:11 +0000
+Message-ID: <576713.c6313699812@nixpkgs.nixlore.dev>
+In-Reply-To: <576713@nixpkgs.nixlore.dev>
+References: <576713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576750#pullrequestreview-5598255266
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576713#issuecomment-6313699812
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks. Looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@0xda157 thanks for having maintained it :)
+Command: `nixpkgs-review pr 576713`
+Commit: `cb9804584705e1fa25cb22f6444c56f5390c2845`
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- librewolf-unwrapped
