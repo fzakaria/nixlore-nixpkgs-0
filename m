@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapraid: use the smartmontools store path for smartctl
-Date: Wed, 21 Oct 2026 07:55:16 +0000
-Message-ID: <560654.merged.1792569316@nixpkgs.nixlore.dev>
-In-Reply-To: <560654@nixpkgs.nixlore.dev>
-References: <560654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clickhouse-sqlalchemy: init at 0.3.2-unstable-2025-11-24
+Date: Wed, 21 Oct 2026 09:56:55 +0000
+Message-ID: <560830.merged.1792576615@nixpkgs.nixlore.dev>
+In-Reply-To: <560830@nixpkgs.nixlore.dev>
+References: <560830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560654
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560830
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a61e7a2152eef0331cb5b49fac2b3572e1eeed17.
+Merged into master as 53cb1bdbd1e26eca2419fdf33d6edd311775783f.
