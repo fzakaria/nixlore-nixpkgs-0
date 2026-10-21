@@ -1,47 +1,59 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openblas: {0.3.33 -> 0.3.34, backport patches to fix racey buffer overflow}
-Date: Wed, 21 Oct 2026 17:47:19 +0000
-Message-ID: <576934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openblas: 0.3.33 -> 0.3.34
+Date: Wed, 21 Oct 2026 17:47:20 +0000
+Message-ID: <576934.patch.3449b1d9799c@nixpkgs.nixlore.dev>
+In-Reply-To: <576934@nixpkgs.nixlore.dev>
+References: <576934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576934/commits/3449b1d9799c90915af855047f34de3806f8c2f2
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576934
-base-commit: 94759199aa3282bf2f87fc9e321592b950fd9f63
+ .../libraries/science/math/openblas/default.nix  | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 89ad14774c9f..08c2ee33c748 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -169,7 +169,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openblas";
+-  version = "0.3.33";
++  version = "0.3.34";
+ 
+   outputs = [
+     "out"
+@@ -180,7 +180,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "OpenMathLib";
+     repo = "OpenBLAS";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-EArf0K2Gs+w8IRD5wkMOQv79e8yMoTgQfa9kzjXKn3Y=";
++    hash = "sha256-usCAvjNUua91vBd1aXjsTyx8YrpuAkKGOpiQ58fT8Hc=";
+   };
+ 
+   patches = [
+@@ -189,18 +189,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # INCLUDEDIR already fixed in upstream HEAD & significant refactor
+     # to config gen so not PRing changes
+     ./cmake-include-fixes.patch
+-    # This was an attempted fix for the below commit but still leaves some scipy tests failing.
+-    (fetchpatch {
+-      url = "https://github.com/OpenMathLib/OpenBLAS/commit/e3ce4623c299068bbd47c35ee87aab334bac73b1.patch";
+-      revert = true;
+-      hash = "sha256-WrP3RCDk/EbpqVOw9XGLnFI+6/bBGJTIrt2TRYGLVQ4=";
+-    })
+-    # This commit led to miscompilation of certain ASIMD extensions code paths.
+-    (fetchpatch {
+-      url = "https://github.com/OpenMathLib/OpenBLAS/commit/3f6e928d34aca977bd5d4191e6d2c2338a342.patch";
+-      revert = true;
+-      hash = "sha256-EccgzxgyfAjVbV+HPemGHmzkRe0kpixu3eS3BZWr0g4=";
+-    })
+   ];
+ 
+   inherit blas64;
