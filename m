@@ -1,10 +1,12 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustical: 0.16.6 -> 0.16.7
-Date: Wed, 21 Oct 2026 21:38:44 +0000
-Message-ID: <577031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustical: 0.16.6 -> 0.16.7
+Date: Wed, 21 Oct 2026 21:38:45 +0000
+Message-ID: <577031.patch.332014349934@nixpkgs.nixlore.dev>
+In-Reply-To: <577031@nixpkgs.nixlore.dev>
+References: <577031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577031/commits/332014349934bad73880a7fd6e9305bb2e989372
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,32 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/lennart-k/rustical/compare/v0.16.6...v0.16.7
 
 Changelog: https://github.com/lennart-k/rustical/releases/tag/v0.16.7
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577031
-base-commit: dd7f9cacc51972f8a4110c387f863dd4c48ea857
+ pkgs/by-name/ru/rustical/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
+index d7ce76cf35a2..8e1661da030f 100644
+--- a/pkgs/by-name/ru/rustical/package.nix
++++ b/pkgs/by-name/ru/rustical/package.nix
+@@ -11,17 +11,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rustical";
+-  version = "0.16.6";
++  version = "0.16.7";
+   __darwinAllowLocalNetworking = true;
+ 
+   src = fetchFromGitHub {
+     owner = "lennart-k";
+     repo = "rustical";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dSnjxZE74uJBLlCBj3yq8phKAgoKDhiL84xvX91Vvd0=";
++    hash = "sha256-v9HbrZIqDiWzIoEyXWSJvKEsneRHgb9FGjyjm5JHbf8=";
+   };
+ 
+-  cargoHash = "sha256-8/PJG5F1yNyme/24rG/N3d3OSldAMOOFTaipTQyfpPo=";
++  cargoHash = "sha256-pXUOmBDwKofd5YDep8KAKzBSwuqMB4q/WzwR5kn9Z6c=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
