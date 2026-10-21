@@ -1,29 +1,24 @@
-From: "FabianRig" <FabianRig@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: technitium-dns-server-library
-Date: Wed, 21 Oct 2026 19:29:58 +0000
-Message-ID: <576856.c6324704259@nixpkgs.nixlore.dev>
-In-Reply-To: <576856@nixpkgs.nixlore.dev>
-References: <576856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kaledis: init at 4.1.0
+Date: Wed, 21 Oct 2026 19:30:05 +0000
+Message-ID: <576913.c6324706568@nixpkgs.nixlore.dev>
+In-Reply-To: <576913@nixpkgs.nixlore.dev>
+References: <576913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576856#issuecomment-6324704259
-X-GitHub-Login: FabianRig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576913#issuecomment-6324706568
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably work as a temporary fix until the build is complete:
+Thank you for making the pull request.
 
-```
-   services.technitium-dns-server.enable = true;
-   services.technitium-dns-server.openFirewall = true;
+Could we create one commit for each logical unit?
 
-  # drop once fixed in nixpkgs
-  nixpkgs.overlays = [
-    (final: prev: {
-      technitium-dns-server-library = prev.technitium-dns-server-library.overrideAttrs (old: {
-        src = old.src.override { tag = "dns-server-v${old.version}"; };
-      });
-    })
-  ];
-```
+I think we should have two commits only in this pull request. Squash the rest of the miscellaneous commits.
+
+- `maintainers: add jerryx77`
+- `kaledis: init at 4.1.0`
+
+See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions for more information.
