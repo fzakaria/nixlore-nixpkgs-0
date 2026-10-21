@@ -1,46 +1,49 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "1nv0k32" <1nv0k32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustup: 1.29.1 -> 1.29.2
-Date: Wed, 21 Oct 2026 18:38:25 +0000
-Message-ID: <576946.patch.c46b786628c9@nixpkgs.nixlore.dev>
-In-Reply-To: <576946@nixpkgs.nixlore.dev>
-References: <576946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agent-marketplace: init at 5.1.1
+Date: Wed, 21 Oct 2026 18:40:50 +0000
+Message-ID: <576947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576946/commits/c46b786628c9b1b7bd35a270d055c6265f352b3e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576947
+X-GitHub-Login: 1nv0k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blog: https://blog.rust-lang.org/2026/10/20/Rustup-1.29.2/
-changelog: https://github.com/rust-lang/rustup/blob/1.29.2/CHANGELOG.md
-diff: https://github.com/rust-lang/rustup/compare/1.29.1...1.29.2
-(cherry picked from commit f38b6c1d44c927bacfbec37f672364e95d6d359a)
----
- pkgs/development/tools/rust/rustup/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/Adyen/agent-marketplace
 
-diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
-index a475a97b6130..2be6093f5736 100644
---- a/pkgs/development/tools/rust/rustup/default.nix
-+++ b/pkgs/development/tools/rust/rustup/default.nix
-@@ -25,16 +25,16 @@ in
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustup";
--  version = "1.29.1";
-+  version = "1.29.2";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "rustup";
-     tag = finalAttrs.version;
--    hash = "sha256-zL/N2Bx3HIEzrRQQVdTQ7VnSoNNbqe8FE26GcjwHSjM=";
-+    hash = "sha256-vtfZNMkUAmbdXv0sv7wdm62AjCkYJY188jLx8RrmO2M=";
-   };
- 
--  cargoHash = "sha256-soSeDzZzIPxR9cham+0VQfI21LgLX5o/9r00xK7fNHY=";
-+  cargoHash = "sha256-UL6nS3SbxKXFWftJLeFY622VQEyAimhNz+YJgZsLHJc=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576947
+base-commit: e1f7c6a33c1ec34612d58d21504770ce3608ed4f
