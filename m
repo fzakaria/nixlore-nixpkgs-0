@@ -1,75 +1,19 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shogihome: unpin electron version
-Date: Wed, 21 Oct 2026 11:54:46 +0000
-Message-ID: <576803.patch.bf0793d5a1b8@nixpkgs.nixlore.dev>
-In-Reply-To: <576803@nixpkgs.nixlore.dev>
-References: <576803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.smg-grpc-proto: fix build
+Date: Wed, 21 Oct 2026 11:55:12 +0000
+Message-ID: <576800.r5599248424@nixpkgs.nixlore.dev>
+In-Reply-To: <576800@nixpkgs.nixlore.dev>
+References: <576800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576803/commits/bf0793d5a1b88f23f10a37158d328ebc8cde6c21
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576800#pullrequestreview-5599248424
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Electron 43 is already used in upstream's development branch without any workarounds:
-https://github.com/sunfish-shogi/shogihome/commit/453b40e967dddbdc99910d5e17cc4fbd961bff2e#diff-7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519R95
----
- pkgs/by-name/sh/shogihome/package.nix | 25 ++-----------------------
- 1 file changed, 2 insertions(+), 23 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
-index a8bd8d142525..b1a1197d47c3 100644
---- a/pkgs/by-name/sh/shogihome/package.nix
-+++ b/pkgs/by-name/sh/shogihome/package.nix
-@@ -4,7 +4,8 @@
-   buildNpmPackage,
-   fetchFromGitHub,
-   makeWrapper,
--  electron_42,
-+  # Both upstream stable and latest releases often stay on EOL Electron.
-+  electron,
-   cacert,
-   makeDesktopItem,
-   copyDesktopItems,
-@@ -12,16 +13,11 @@
-   nix-update-script,
-   _experimental-update-script-combinators,
-   writeShellApplication,
--  nix,
-   curl,
-   common-updater-scripts,
-   jq,
--  gnugrep,
- }:
- 
--let
--  electron = electron_42;
--in
- buildNpmPackage (finalAttrs: {
-   pname = "shogihome";
-   version = "1.29.1";
-@@ -154,23 +150,6 @@ buildNpmPackage (finalAttrs: {
-           "--version=skip"
-         ];
-       })
--      (lib.getExe (writeShellApplication {
--        name = "${finalAttrs.pname}-electron-updater";
--        runtimeInputs = [
--          nix
--          jq
--          gnugrep
--        ];
--        runtimeEnv = {
--          PNAME = finalAttrs.pname;
--          PKG_FILE = toString ./package.nix;
--        };
--        text = ''
--          new_src="$(nix-build --attr "pkgs.$PNAME.src" --no-out-link)"
--          new_electron_major="$(jq '.devDependencies.electron' "$new_src/package.json" | grep --perl-regexp --only-matching '\d+' | head -n 1)"
--          sed -i -E "s/electron_[0-9]+/electron_$new_electron_major/g" "$PKG_FILE"
--        '';
--      }))
-     ];
-   };
- 
+Fixes build on x86_64-linux.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
