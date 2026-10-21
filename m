@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/30] python3Packages.mypy-boto3-lambda: 1.43.114 -> 1.43.118
-Date: Wed, 21 Oct 2026 09:29:36 +0000
-Message-ID: <576752.patch.e11ffad3301e@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/30] python3Packages.mypy-boto3-lexv2-models: 1.43.101 -> 1.43.117
+Date: Wed, 21 Oct 2026 09:29:37 +0000
+Message-ID: <576752.patch.2437a1f9bb86@nixpkgs.nixlore.dev>
 In-Reply-To: <576752@nixpkgs.nixlore.dev>
 References: <576752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576752/commits/e11ffad3301e0a66df859962c94134c8c2231836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576752/commits/2437a1f9bb863fbe111d5b3029934f455aa453d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 923d321ae6f8..786f76265960 100644
+index 786f76265960..fb8de65842d3 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -766,8 +766,8 @@ in
-       "sha256-EpsTSth9/rJZHoco1YLkOzvOnT0UKg3bPm5688DyQbk=";
+@@ -778,8 +778,8 @@ in
+       "sha256-1kE3yNQBw8a1bYq3xMfAEfqW2p4FduGQ/uAJjI81xds=";
  
-   mypy-boto3-lambda =
--    buildMypyBoto3Package "lambda" "1.43.114"
--      "sha256-zJ8VW8aLrWhScWmMj+pSvvlzbMv0IUBfdR0VkPjRFWg=";
-+    buildMypyBoto3Package "lambda" "1.43.118"
-+      "sha256-R0hUGNg1fs6jyDCKFzmmNAktimIUG3kQtOoN4oQLFs4=";
+   mypy-boto3-lexv2-models =
+-    buildMypyBoto3Package "lexv2-models" "1.43.101"
+-      "sha256-i8AkIqLXnBdi+GtynB/C8P+hplqmMKkClC4M0imld7k=";
++    buildMypyBoto3Package "lexv2-models" "1.43.117"
++      "sha256-a62YgpY7NBMboHRj7Abidvjxds/7tnCJGQ41q+7SjYg=";
  
-   mypy-boto3-lex-models =
-     buildMypyBoto3Package "lex-models" "1.43.3"
+   mypy-boto3-lexv2-runtime =
+     buildMypyBoto3Package "lexv2-runtime" "1.43.0"
