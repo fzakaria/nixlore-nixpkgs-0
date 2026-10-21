@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] hinoirisetr: 1.6.3 -> 1.6.5
-Date: Wed, 21 Oct 2026 21:47:29 +0000
-Message-ID: <577034.c6327281683@nixpkgs.nixlore.dev>
-In-Reply-To: <577034@nixpkgs.nixlore.dev>
-References: <577034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.uv-build: 0.12.5 -> 0.13.4
+Date: Wed, 21 Oct 2026 21:47:46 +0000
+Message-ID: <576993.c6327286349@nixpkgs.nixlore.dev>
+In-Reply-To: <576993@nixpkgs.nixlore.dev>
+References: <576993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577034#issuecomment-6327281683
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576993#issuecomment-6327286349
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vavakado wants to merge this PR.
+> We might still want to go ahead with the change and deal with the fallout because of [astral-sh/uv#22760](https://github.com/astral-sh/uv/pull/22760).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: vavakado is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: vavakado is a maintainer of all touched packages on the release-26.05 branch.
+Thanks, I hate it.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+> Do you think upstream would be receptive to have a feature that doesn't vendor certs? Not a blocker or anything, just an observation.
+
+Honestly, a good week to pose that question. Ideally we could make whoever validates the certificates in this case honor our system ca bundle. Is that rustls or does webpki have validation logic?
