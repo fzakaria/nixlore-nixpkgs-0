@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dms-shell: rename to dux-shell, 1.6.3 -> 2.0.0
-Date: Wed, 21 Oct 2026 06:49:29 +0000
-Message-ID: <576705.r5595921292@nixpkgs.nixlore.dev>
-In-Reply-To: <576705@nixpkgs.nixlore.dev>
-References: <576705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud{33,34,35}: use symlink to cacerts instead of vendored bundle
+Date: Wed, 21 Oct 2026 06:49:33 +0000
+Message-ID: <576600.c6309924104@nixpkgs.nixlore.dev>
+In-Reply-To: <576600@nixpkgs.nixlore.dev>
+References: <576600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576705#pullrequestreview-5595921292
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576600#issuecomment-6309924104
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+We already do this in the module by setting `default_certificates_bundle_path` there. This has the benefit that we're also applying blacklisted things from the ca module, i.e. changes like the one that was done yesterday are already applied.
