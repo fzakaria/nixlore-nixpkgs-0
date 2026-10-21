@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: move cmake to nativeBuildInputs
-Date: Wed, 21 Oct 2026 21:44:57 +0000
-Message-ID: <576768.merged.1792619097@nixpkgs.nixlore.dev>
-In-Reply-To: <576768@nixpkgs.nixlore.dev>
-References: <576768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio: use system CA certificates
+Date: Wed, 21 Oct 2026 21:46:45 +0000
+Message-ID: <576820.c6327269206@nixpkgs.nixlore.dev>
+In-Reply-To: <576820@nixpkgs.nixlore.dev>
+References: <576820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576768
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576820#issuecomment-6327269206
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 310c9ef4029c89cf04e62384d3bcf92a3925bd4c.
+please also report this upstream
