@@ -1,55 +1,52 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] openbsd: add boot and login utilities
-Date: Wed, 21 Oct 2026 21:48:05 +0000
-Message-ID: <577039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] openbsd.init: add package
+Date: Wed, 21 Oct 2026 21:48:06 +0000
+Message-ID: <577039.patch.2ad78a19b8e2@nixpkgs.nixlore.dev>
+In-Reply-To: <577039@nixpkgs.nixlore.dev>
+References: <577039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577039/commits/2ad78a19b8e233691fd567bed2eb0c526833a092
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add OpenBSD’s `init`, `stat`, `getcap` and `passwd` for system startup, file metadata, capability queries and password management.
+Package the OpenBSD init process and use the configured shell.
+Preserve the system PATH for boot and single-user sessions.
 
-Include `netstart`, `protocols` and `services` in `openbsd.rc` to support network startup and protocol/service lookups.
-
-Cross-built all five packages on `x86_64-linux` for `x86_64-openbsd`
-
-_Assisted by Codex (gpt-6.1-sol)._
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (gpt-6.1-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577039
-base-commit: f08165cc7ec25ad452e67b109de747a606e9bfca
+ .../bsd/openbsd/pkgs/init/package.nix         | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/init/package.nix
+
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/init/package.nix b/pkgs/os-specific/bsd/openbsd/pkgs/init/package.nix
+new file mode 100644
+index 000000000000..91f12045b6de
+--- /dev/null
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/init/package.nix
+@@ -0,0 +1,23 @@
++{
++  lib,
++  mkDerivation,
++  runtimeShell,
++}:
++mkDerivation {
++  path = "sbin/init";
++
++  postPatch = ''
++    substituteInPlace "$BSDSRCDIR/sbin/init/pathnames.h" \
++      --replace-fail '#include <paths.h>' \
++        $'#include <paths.h>\n\n#undef _PATH_BSHELL\n#define _PATH_BSHELL "${runtimeShell}"'
++    substituteInPlace "$BSDSRCDIR/sbin/init/init.c" \
++      --replace-fail '	setenv("PATH", _PATH_STDPATH, 1);' ""
++  '';
++
++  meta = {
++    description = "OpenBSD system initialization process";
++    license = lib.licenses.bsd3;
++    mainProgram = "init";
++    platforms = lib.platforms.openbsd;
++  };
++}
