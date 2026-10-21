@@ -1,13 +1,13 @@
-From: "Myzel394" <Myzel394@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck-app: 1.4.5 -> 1.4.6
-Date: Wed, 21 Oct 2026 08:01:31 +0000
-Message-ID: <576731.c6311089642@nixpkgs.nixlore.dev>
-In-Reply-To: <576731@nixpkgs.nixlore.dev>
-References: <576731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] virtualbox: 7.2.20 -> 7.2.22
+Date: Wed, 21 Oct 2026 08:03:24 +0000
+Message-ID: <576700.c6311123855@nixpkgs.nixlore.dev>
+In-Reply-To: <576700@nixpkgs.nixlore.dev>
+References: <576700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576731#issuecomment-6311089642
-X-GitHub-Login: Myzel394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576700#issuecomment-6311123855
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,35 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 576731`
-Commit: `53692b312171e0186106fa8c6eb449ebed4635c5`
+Command: `nixpkgs-review pr 576700`
+Commit: `353497a79a1b50a6f88d77bc013647f73f09ec40`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 24 packages built:
 
-- deck-app
+- linuxKernel.packages.linux_6_1.virtualboxGuestAdditions
+- linuxPackages.virtualboxGuestAdditions (linuxKernel.packages.linux_6_18.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_6_6.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_12.virtualboxGuestAdditions
+- linuxKernel.packages.linux_7_2.virtualboxGuestAdditions
+- linuxPackages_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_7_3.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_6_1.virtualbox
+- linuxKernel.packages.linux_6_12.virtualbox
+- linuxPackages_xanmod.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_7_2.virtualbox
+- linuxPackages_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_latest.virtualbox, linuxPackages_xanmod_stable.virtualbox)
+- linuxPackages.virtualbox (linuxKernel.packages.linux_6_18.virtualbox)
+- linuxPackages_xanmod_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions, linuxPackages_xanmod_stable.virtualboxGuestAdditions)
+- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
+- linuxKernel.packages.linux_6_6.virtualbox
+- linuxPackages_zen.virtualboxGuestAdditions (linuxKernel.packages.linux_zen.virtualboxGuestAdditions)
+- linuxPackages_latest.virtualbox (linuxKernel.packages.linux_7_3.virtualbox)
+- virtualbox
+- virtualboxExtpack
+- virtualboxHardened
+- virtualboxHeadless
+- virtualboxKvm
+- virtualboxWithExtpack
+- linuxPackages_xanmod.virtualbox (linuxKernel.packages.linux_xanmod.virtualbox)
