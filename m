@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 155.0.8059.84 -> 156.0.8078.47
-Date: Wed, 21 Oct 2026 01:59:43 +0000
-Message-ID: <576633.merged.1792547983@nixpkgs.nixlore.dev>
-In-Reply-To: <576633@nixpkgs.nixlore.dev>
-References: <576633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] telegram-desktop: 7.3.1 -> 7.3.2
+Date: Wed, 21 Oct 2026 02:00:31 +0000
+Message-ID: <576625.c6306146154@nixpkgs.nixlore.dev>
+In-Reply-To: <576625@nixpkgs.nixlore.dev>
+References: <576625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576633
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576625#issuecomment-6306146154
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 73641195cdba61e8a4d2d10267f7106b86097cb2.
+Well the forks do need the patch, but it doesn't apply cleanly.
