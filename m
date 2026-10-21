@@ -1,49 +1,46 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs_22,nodejs_26: fix build
-Date: Wed, 21 Oct 2026 11:14:32 +0000
-Message-ID: <576794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_22,nodejs_26: fix build
+Date: Wed, 21 Oct 2026 11:14:33 +0000
+Message-ID: <576794.patch.607036aace1d@nixpkgs.nixlore.dev>
+In-Reply-To: <576794@nixpkgs.nixlore.dev>
+References: <576794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576794/commits/607036aace1dbcfeb0897d709519ca14f82ba227
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should have landed with https://github.com/NixOS/nixpkgs/pull/576776 and https://github.com/NixOS/nixpkgs/pull/576775
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576794
-base-commit: 29e1c621ceb1ca550232c41ebdd4fbafbdccecf7
+ pkgs/development/web/nodejs/nodejs.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index d0d7b0f4e500..8a6b5d9ebe1f 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -134,8 +134,22 @@ let
+   useSharedZstd = lib.versionAtLeast version "22.15";
+ 
+   sharedLibDeps = {
++    # TODO: remove this on staging and land with https://github.com/NixOS/nixpkgs/pull/576792
++    brotli =
++      if majorVersion == "24" then
++        brotli
++      else
++        brotli.overrideAttrs (old: {
++          patches = old.patches ++ [
++            # Fix for CVE-2026-111497
++            (fetchurl {
++              url = "https://github.com/google/brotli/commit/0ed4268a4401abcb4472096340477cf4af7d1a2b.patch?full_index=1";
++              hash = "sha256-1vliUJAAIj3vcGKVgim9CEV+XgMuftDR2U+3kLBUsfw=";
++            })
++          ];
++        });
++
+     inherit
+-      brotli
+       libuv
+       nghttp2
+       nghttp3
