@@ -1,46 +1,24 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustical: 0.16.6 -> 0.16.7
-Date: Wed, 21 Oct 2026 21:38:45 +0000
-Message-ID: <577031.patch.332014349934@nixpkgs.nixlore.dev>
-In-Reply-To: <577031@nixpkgs.nixlore.dev>
-References: <577031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] linux_xanmod, linux_xanmod_latest: 2026-10-21
+Date: Wed, 21 Oct 2026 21:38:57 +0000
+Message-ID: <577032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577031/commits/332014349934bad73880a7fd6e9305bb2e989372
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577032
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lennart-k/rustical/compare/v0.16.6...v0.16.7
+Bot-based backport to `release-26.05`, triggered by a label in #576941.
 
-Changelog: https://github.com/lennart-k/rustical/releases/tag/v0.16.7
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ru/rustical/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
-index d7ce76cf35a2..8e1661da030f 100644
---- a/pkgs/by-name/ru/rustical/package.nix
-+++ b/pkgs/by-name/ru/rustical/package.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustical";
--  version = "0.16.6";
-+  version = "0.16.7";
-   __darwinAllowLocalNetworking = true;
- 
-   src = fetchFromGitHub {
-     owner = "lennart-k";
-     repo = "rustical";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dSnjxZE74uJBLlCBj3yq8phKAgoKDhiL84xvX91Vvd0=";
-+    hash = "sha256-v9HbrZIqDiWzIoEyXWSJvKEsneRHgb9FGjyjm5JHbf8=";
-   };
- 
--  cargoHash = "sha256-8/PJG5F1yNyme/24rG/N3d3OSldAMOOFTaipTQyfpPo=";
-+  cargoHash = "sha256-pXUOmBDwKofd5YDep8KAKzBSwuqMB4q/WzwR5kn9Z6c=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/577032
+base-commit: 1c6e336f3c4b8cad155afb71148444f55e14a92e
