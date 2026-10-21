@@ -1,39 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starlark: 0-unstable-2026-10-05 -> 0-unstable-2026-10-21
-Date: Wed, 21 Oct 2026 22:13:05 +0000
-Message-ID: <577060.patch.b33181a09654@nixpkgs.nixlore.dev>
-In-Reply-To: <577060@nixpkgs.nixlore.dev>
-References: <577060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop evck
+Date: Wed, 21 Oct 2026 22:13:57 +0000
+Message-ID: <577061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577060/commits/b33181a09654f51694032718dfae8c314ce2e530
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577061
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/starlark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Part of #576595.
 
-diff --git a/pkgs/by-name/st/starlark/package.nix b/pkgs/by-name/st/starlark/package.nix
-index 4d0ad27dff61..dc6afac1fad2 100644
---- a/pkgs/by-name/st/starlark/package.nix
-+++ b/pkgs/by-name/st/starlark/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule {
-   pname = "starlark";
--  version = "0-unstable-2026-10-05";
-+  version = "0-unstable-2026-10-21";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "starlark-go";
--    rev = "bcb1a1a55bf90eb528261c9a4fe51b6df41a64ee";
--    hash = "sha256-1WiVRefldGH1iMPOV+U0VA+/uy7SKjbmBb1XBlp76p8=";
-+    rev = "4f4267fb140d1e8b91c9bce55cee2f809e8840dd";
-+    hash = "sha256-O+37V+/3kmnkpOM2nMznpyBALoBg6fn6XLKMi2NS/hI=";
-   };
- 
-   vendorHash = "sha256-Ejw5f5ulEcLHm4WYKatwA7FZ9lfdqZTOE3SdkaK6jYE=";
+@ericevenchick was last active in nixpkgs in [August 2018](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Aericevenchick). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
+
+@ericevenchick, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
+```
+rg -w "evck"
+maintainers/maintainer-list.nix
+9072:  evck = {
+
+pkgs/os-specific/linux/can-isotp/default.nix
+38:    maintainers = [ lib.maintainers.evck ];
+```
+After this PR, `linuxPackages.can-isotp` has no maintainers. It is tracked in #576945.
+
+Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577061
+base-commit: a25e9c4a89e945b656bf5b8853b6d1bf74ecfee4
