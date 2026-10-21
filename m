@@ -1,15 +1,15 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron 42 EOL
-Date: Wed, 21 Oct 2026 22:56:02 +0000
-Message-ID: <576496.c6328389716@nixpkgs.nixlore.dev>
-In-Reply-To: <576496@nixpkgs.nixlore.dev>
-References: <576496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boohu: 0.14.0 -> 0.14.1
+Date: Wed, 21 Oct 2026 22:57:52 +0000
+Message-ID: <576502.c6328418074@nixpkgs.nixlore.dev>
+In-Reply-To: <576502@nixpkgs.nixlore.dev>
+References: <576502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576496#issuecomment-6328389716
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576502#issuecomment-6328418074
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vrcx: #577088
+how can i confirm this is the official repo?
