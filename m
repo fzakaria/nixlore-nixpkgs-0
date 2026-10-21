@@ -1,42 +1,62 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-alloy: use only the system CA store
-Date: Wed, 21 Oct 2026 00:10:34 +0000
-Message-ID: <576604.patch.ca5e4a1c20da@nixpkgs.nixlore.dev>
-In-Reply-To: <576604@nixpkgs.nixlore.dev>
-References: <576604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] eureka-editor: 1.27b -> 2.1.0, modernize, add darwin support
+Date: Wed, 21 Oct 2026 00:11:59 +0000
+Message-ID: <576606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576604/commits/ca5e4a1c20da2a0c28862670f7e7463ae85d3505
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576606
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alloy imports golang.org/x/crypto/x509roots/fallback. That bundle
-(2024-02-08) contains AAA Certificate Services and the eMudhra emSign
-roots. Go uses it when no system roots load, for example in a container
-without /etc/ssl. It does not get cacert updates.
+Changelogs:
+https://github.com/ioan-chera/eureka-editor/blob/eureka-2.1.0/changelogs/2.1.0.md
+https://github.com/ioan-chera/eureka-editor/blob/eureka-2.1.0/changelogs/2.0.2.md
+https://github.com/ioan-chera/eureka-editor/blob/eureka-2.1.0/changelogs/2.0.1.md
+https://github.com/ioan-chera/eureka-editor/blob/eureka-2.1.0/changelogs/2.0.0.md
 
-Remove the import, so that TLS uses only the system CA store.
+- Bump to latest version
+- Modernize with current nixpkgs patterns
+- Add Darwin support
+- Clean up with `pedantix`
+- Add me to maintainers
 
-Assisted-by: Claude Code (claude-opus-5)
-(cherry picked from commit 9a08ca1ff2fe9661f1aa2ca391455edb4f90dcf9)
+## LLM DISCLOSURE
+I used Claude Code for the Darwin support. It is completely untested on my end and I'm willing to drop it. The commit has the required trailer.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/gr/grafana-alloy/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
-index 7a802ca30581..e36e261ab378 100644
---- a/pkgs/by-name/gr/grafana-alloy/package.nix
-+++ b/pkgs/by-name/gr/grafana-alloy/package.nix
-@@ -55,6 +55,10 @@ buildGoModule (finalAttrs: {
-   patchPhase = ''
-     cp -av ${finalAttrs.frontend}/share internal/web/ui/dist
- 
-+    # Use only the system CA store. The embedded fallback bundle does not get cacert updates.
-+    substituteInPlace flowcmd/flowcmd.go \
-+      --replace-fail '_ "golang.org/x/crypto/x509roots/fallback"' ""
-+
-     goSumBeylaVersion="$(grep beyla go.sum | head -1 | cut -d ' ' -f2)"
-     if [[ "$goSumBeylaVersion" != "${beylaVersion}" ]];then
-       echo "beyla version in go.sum ($goSumBeylaVersion) doesn't match the one set in the expression (${beylaVersion}), needs updating."
+GitHub: https://github.com/NixOS/nixpkgs/pull/576606
+base-commit: fc0c8edd77b72cff5cede5ab75798f70cca7bf80
