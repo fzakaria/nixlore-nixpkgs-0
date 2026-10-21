@@ -1,70 +1,121 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "r4v3n6101" <raven6107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] materialgram: 7.0.5.1 -> 7.3.1.1
-Date: Wed, 21 Oct 2026 01:15:34 +0000
-Message-ID: <576625.patch.81c866b857c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] telegram-desktop: fix darwin build with Swift compilation
+Date: Wed, 21 Oct 2026 01:15:35 +0000
+Message-ID: <576625.patch.1f45dce204f1@nixpkgs.nixlore.dev>
 In-Reply-To: <576625@nixpkgs.nixlore.dev>
 References: <576625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576625/commits/81c866b857c578106621424b84ac0b4431103a51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576625/commits/1f45dce204f113ac96ecbf2bf9a04a2f84fe1e82
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kukuruzka165/materialgram/compare/v7.0.5.1...v7.3.1.1
-
-Changelog: https://github.com/kukuruzka165/materialgram/releases/tag/v7.3.1.1
 ---
- pkgs/by-name/ma/materialgram/package.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ .../telegram/kotatogram-desktop/default.nix              | 5 +++++
+ .../telegram/telegram-desktop/unwrapped.nix              | 9 +++++++--
+ pkgs/by-name/_6/_64gram/package.nix                      | 5 +++++
+ pkgs/by-name/ay/ayugram-desktop/package.nix              | 5 +++++
+ 4 files changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
-index 03ffde0a42ab..0388376f4f20 100644
---- a/pkgs/by-name/ma/materialgram/package.nix
-+++ b/pkgs/by-name/ma/materialgram/package.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+index 445fefe3274c..9c64f305d073 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+@@ -1,5 +1,6 @@
+ {
    lib,
-   telegram-desktop,
++  stdenv,
    fetchFromGitHub,
-+  fetchpatch2,
+   telegram-desktop,
    withWebkit ? true,
+@@ -23,6 +24,10 @@ telegram-desktop.override {
+       fetchSubmodules = true;
+     };
+ 
++    # Find the Swift SDK overlays needed by the translation provider.
++    # Remove after next release
++    env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-L/usr/lib/swift";
++
+     meta = {
+       description = "Kotatogram – experimental Telegram Desktop fork";
+       longDescription = ''
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index 0344468bc243..edcb1455f4d4 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -37,6 +37,7 @@
+   libicns,
+   wallet-engine,
+   apple-sdk_15,
++  swift,
+   nix-update-script,
  }:
  
-@@ -11,16 +12,24 @@ telegram-desktop.override {
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
-     finalAttrs: previousAttrs: {
-       pname = "materialgram-unwrapped";
--      version = "7.0.5.1";
-+      version = "7.3.1.1";
+@@ -68,6 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     gobject-introspection
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    swift
+   ];
  
-       src = fetchFromGitHub {
-         owner = "kukuruzka165";
-         repo = "materialgram";
--        hash = "sha256-OE7TbxFEYzTM2IB7HMokR3a+tsrg4n4cbHmRXPITykI=";
-+        hash = "sha256-7ov8GtHTS8nUADwah8KEg9j88ksZ8Eb6SlZc3z83UaM=";
-         tag = "v${finalAttrs.version}";
+   buildInputs = [
+@@ -111,8 +115,9 @@ stdenv.mkDerivation (finalAttrs: {
+     # We're allowed to used the API ID of the Snap package:
+     (lib.cmakeFeature "TDESKTOP_API_ID" "611335")
+     (lib.cmakeFeature "TDESKTOP_API_HASH" "d524b414d21f4d37f08684c1df41ac9c")
+-    # swift 6 is not available in nixpkgs
+-    (lib.cmakeBool "DESKTOP_APP_DISABLE_SWIFT6" true)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    (lib.cmakeFeature "CMAKE_Swift_COMPILER_TARGET" stdenv.hostPlatform.swift.triple)
+   ];
+ 
+   installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
+diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
+index 37ee3b21f262..3d66027ce19c 100644
+--- a/pkgs/by-name/_6/_64gram/package.nix
++++ b/pkgs/by-name/_6/_64gram/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   telegram-desktop,
+   withWebkit ? true,
+@@ -20,6 +21,10 @@ telegram-desktop.override {
+       fetchSubmodules = true;
+     };
+ 
++    # Find the Swift SDK overlays needed by the translation provider.
++    # Remove after next release
++    env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-L/usr/lib/swift";
++
+     meta = {
+       description = "Unofficial Telegram Desktop providing Windows 64bit build and extra features";
+       license = lib.licenses.gpl3Only;
+diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
+index 5781bb56663a..bd62effd801f 100644
+--- a/pkgs/by-name/ay/ayugram-desktop/package.nix
++++ b/pkgs/by-name/ay/ayugram-desktop/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   nix-update-script,
+   telegram-desktop,
+@@ -22,6 +23,10 @@ telegram-desktop.override {
          fetchSubmodules = true;
        };
  
-+      patches = [
-+        # Fixed nixpkgs swift build missing runtime library paths
-+        (fetchpatch2 {
-+          url = "https://github.com/telegramdesktop/tdesktop/commit/e8a7ff26b34bc180c36a1a02b34a6c1d5878c3f5.patch?full_index=1";
-+          hash = "sha256-3XPbKeSGqsRZcCNzxRt0weMPtycOQdiZ8yRhIU8lgA0=";
-+        })
-+      ];
++      # Find the Swift SDK overlays needed by the translation provider.
++      # Remove after next release
++      env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-L/usr/lib/swift";
 +
+       passthru.updateScript = nix-update-script { };
+ 
        meta = previousAttrs.meta // {
-         description = "Telegram Desktop fork with material icons and some improvements";
-         longDescription = ''
-@@ -35,9 +44,6 @@ telegram-desktop.override {
-           stellessia
-         ];
-         mainProgram = "materialgram";
--        knownVulnerabilities = [
--          "CVE-2026-107181: Telegram Desktop before 7.2.9 IPC Record Injection File Exfiltration via interpret: Scheme"
--        ];
-       };
-     }
-   );
