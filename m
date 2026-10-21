@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mattermost: 11.7.12 -> 11.7.13
-Date: Wed, 21 Oct 2026 21:46:33 +0000
-Message-ID: <577038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost: 11.7.12 -> 11.7.13
+Date: Wed, 21 Oct 2026 21:46:34 +0000
+Message-ID: <577038.patch.ccb0523ae024@nixpkgs.nixlore.dev>
+In-Reply-To: <577038@nixpkgs.nixlore.dev>
+References: <577038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577038/commits/ccb0523ae024e7b6da3ae276729e7d44ea59465d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #576218.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d6438b7833156a43b2682915ea0f01479824009b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577038
-base-commit: 1c6e336f3c4b8cad155afb71148444f55e14a92e
+ pkgs/by-name/ma/mattermost/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index a90236d853f4..25331f6f481f 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -27,10 +27,10 @@
+     #
+     # Ensure you also check ../mattermostLatest/package.nix.
+     regex = "^v(11\\.7\\.[0-9]+)$";
+-    version = "11.7.12";
+-    srcHash = "sha256-j8ZpLnQ74mDW8mqwO3yhaxkmMEhMPYEHCbKNuPPup3E=";
++    version = "11.7.13";
++    srcHash = "sha256-Eq/JLbu51Z22dWlI6WVtRSnhQjOsCfsxiXXagy/lv18=";
+     vendorHash = "sha256-SUKDVVnHAuS1SDdVXn5onU/0fx6IEc48yrWr+zOeZng=";
+-    npmDepsHash = "sha256-hjNOWUmqRkkSofEMXkOuJt9tStqc24/z3GD2JfYSRlM=";
++    npmDepsHash = "sha256-/S0TGcbP8wVLR2zOkl0KIs0edg/xSpNnBKbwHh3+FmE=";
+     lockfileOverlay = ''
+       .packages["node_modules/rollup"] |= (del(.resolved, .integrity) | .version = "2.80.0")
+     '';
