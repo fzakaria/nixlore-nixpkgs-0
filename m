@@ -1,40 +1,53 @@
-From: "Moraxyc" <i@qaq.li>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] easytier: fix outdated patch
-Date: Wed, 21 Oct 2026 18:27:29 +0000
-Message-ID: <576942.patch.87aa3ddae1a0@nixpkgs.nixlore.dev>
-In-Reply-To: <576942@nixpkgs.nixlore.dev>
-References: <576942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] changelogen: prune deps before installing
+Date: Wed, 21 Oct 2026 18:27:59 +0000
+Message-ID: <576943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576942/commits/87aa3ddae1a097d4a15ac37e6d87ba40e0816548
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576943
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0002-rustls-select-ring-provider-explicitly.patch        | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Saves ~100mb of install size
+Have to patch package.json since this fails during `npmInstallHook` otherwise
 
-diff --git a/pkgs/by-name/ea/easytier/0002-rustls-select-ring-provider-explicitly.patch b/pkgs/by-name/ea/easytier/0002-rustls-select-ring-provider-explicitly.patch
-index a68b27dba389..b02f076d224f 100644
---- a/pkgs/by-name/ea/easytier/0002-rustls-select-ring-provider-explicitly.patch
-+++ b/pkgs/by-name/ea/easytier/0002-rustls-select-ring-provider-explicitly.patch
-@@ -4,13 +4,16 @@
- diff --git a/easytier-core/src/connectivity/manual/discovery/implementation.rs b/easytier-core/src/connectivity/manual/discovery/implementation.rs
- --- a/easytier-core/src/connectivity/manual/discovery/implementation.rs
- +++ b/easytier-core/src/connectivity/manual/discovery/implementation.rs
--@@ -187,9 +187,13 @@ where
-+@@ -187,9 +187,16 @@ where
-          let root_store = rustls::RootCertStore {
-              roots: webpki_roots::TLS_SERVER_ROOTS.to_vec(),
-          };
- -        let tls_config = rustls::ClientConfig::builder()
- -            .with_root_certificates(root_store)
- -            .with_no_client_auth();
-++        // A host application can enable another rustls backend through Cargo
-++        // feature unification. Select ring explicitly instead of requiring a
-++        // process-wide provider to have been initialized first (#2607).
- +        let tls_config = rustls::ClientConfig::builder_with_provider(Arc::new(
- +            rustls::crypto::ring::default_provider(),
- +        ))
+Diff:
+https://github.com/user-attachments/assets/4eb7a60e-cef3-4360-b584-2ae2327bd996
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576943
+base-commit: 38cb528a0eddf71ca05ada1f64c7ef4cabb8decd
