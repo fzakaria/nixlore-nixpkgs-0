@@ -1,15 +1,24 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc: add passthru.tests.withCheck derivation for glibc tests
-Date: Wed, 21 Oct 2026 08:58:04 +0000
-Message-ID: <565558.c6312096442@nixpkgs.nixlore.dev>
-In-Reply-To: <565558@nixpkgs.nixlore.dev>
-References: <565558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk27: init at 27.0.1.1+4
+Date: Wed, 21 Oct 2026 14:39:14 +0000
+Message-ID: <565775.rc4338178991@nixpkgs.nixlore.dev>
+In-Reply-To: <565775.rc4331432460@nixpkgs.nixlore.dev>
+References: <565775@nixpkgs.nixlore.dev> <565775.rc4331432460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565558#issuecomment-6312096442
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565775#discussion_r4338178991
+X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 I've rebased on top of `master` so now it runs tests for version 2.44. I've addressed your comments, as well as some tests that were failing in this new version.
+> diff --git a/pkgs/by-name/op/openjfx/package.nix b/pkgs/by-name/op/openjfx/package.nix
+> @@ -64,6 +69,9 @@ stdenv.mkDerivation {
+>  
+>    inherit (source) src;
+>  
+> +  __structuredAttrs = lib.versionAtLeast featureVersion "27";
+> +  strictDeps = lib.versionAtLeast featureVersion "27";
+
+There could be more rebuilds, idk.
+EDIT: well in a later PR there won't be any problem
