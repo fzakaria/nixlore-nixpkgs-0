@@ -1,66 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop rbasso
-Date: Wed, 21 Oct 2026 22:32:14 +0000
-Message-ID: <577073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop rbasso
+Date: Wed, 21 Oct 2026 22:32:15 +0000
+Message-ID: <577073.patch.c67f8181838a@nixpkgs.nixlore.dev>
+In-Reply-To: <577073@nixpkgs.nixlore.dev>
+References: <577073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577073/commits/c67f8181838a312ce91611647cc58b1f7a4d27ad
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576595.
+Inactive since 2018, see https://github.com/NixOS/nixpkgs/issues/576595
 
-@rbasso was last active in nixpkgs in [September 2018](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Arbasso). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
-
-@rbasso, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
-```
-rg "rbasso"
-maintainers/maintainer-list.nix
-24681:  rbasso = {
-24682:    email = "rbasso@sharpgeeks.net";
-24683:    github = "rbasso";
-
-pkgs/by-name/ex/exercism/package.nix
-42:      lib.maintainers.rbasso
-```
-`exercism` keeps @NobbZ as a maintainer, so nothing is orphaned.
-
-Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577073
-base-commit: 0f584e7c37a52b38bb201f5e7b8d66a74bf62d6a
+ maintainers/maintainer-list.nix      | 6 ------
+ pkgs/by-name/ex/exercism/package.nix | 5 +----
+ 2 files changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b53c3f251ec..280d78729559 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24678,12 +24678,6 @@
+     githubId = 7775707;
+     name = "RB";
+   };
+-  rbasso = {
+-    email = "rbasso@sharpgeeks.net";
+-    github = "rbasso";
+-    githubId = 16487165;
+-    name = "Rafael Basso";
+-  };
+   rbreslow = {
+     name = "Rocky Breslow";
+     github = "rbreslow";
+diff --git a/pkgs/by-name/ex/exercism/package.nix b/pkgs/by-name/ex/exercism/package.nix
+index f8fed453f87d..5e0abadd2c69 100644
+--- a/pkgs/by-name/ex/exercism/package.nix
++++ b/pkgs/by-name/ex/exercism/package.nix
+@@ -38,10 +38,7 @@ buildGoModule (finalAttrs: {
+     inherit (finalAttrs.src.meta) homepage;
+     description = "Go based command line tool for exercism.io";
+     license = lib.licenses.mit;
+-    maintainers = [
+-      lib.maintainers.rbasso
+-      lib.maintainers.nobbz
+-    ];
++    maintainers = [ lib.maintainers.nobbz ];
+     mainProgram = "exercism";
+   };
+ })
