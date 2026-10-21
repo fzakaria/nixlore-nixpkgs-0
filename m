@@ -1,148 +1,63 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano: 9.2 -> 9.3
-Date: Wed, 21 Oct 2026 20:43:02 +0000
-Message-ID: <576988.c6326118138@nixpkgs.nixlore.dev>
-In-Reply-To: <576988@nixpkgs.nixlore.dev>
-References: <576988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop akc
+Date: Wed, 21 Oct 2026 20:43:56 +0000
+Message-ID: <576999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576988#issuecomment-6326118138
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576999
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Part of #576595.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@akc was last active in nixpkgs in [February 2017](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Aakc). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
 
-Command: `nixpkgs-review pr 576988`
-Commit: `8b7c4dec8f8c14e969797166d2b698bd92d45489`
+@akc, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
+```
+rg "akc"
+maintainers/maintainer-list.nix
+1111:  akc = {
+1112:    email = "akc@akc.is";
+1113:    github = "akc";
+```
+They don't maintain any packages, so this only touches `maintainer-list.nix`.
+
+Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ⏩ 8 packages marked as broken and skipped:
-
-- tests.hardeningFlags-clang.allExplicitDisabledRelRO
-- tests.hardeningFlags-clang.fortify3ExplicitEnabled
-- tests.hardeningFlags-clang.relROExplicitDisabled
-- tests.hardeningFlags-clang.stackClashProtectionExplicitEnabled
-- tests.hardeningFlags-gcc.allExplicitDisabledRelRO
-- tests.hardeningFlags-gcc.relROExplicitDisabled
-- tests.hardeningFlags.allExplicitDisabledRelRO
-- tests.hardeningFlags.relROExplicitDisabled
-
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ✅ 107 packages built:
-
-- cabal2nix
-- tattoy
-- tests.hardeningFlags-clang.allExplicitDisabledBindNow
-- tests.hardeningFlags-clang.allExplicitDisabledFortify
-- tests.hardeningFlags-clang.allExplicitDisabledStackClashProtection
-- tests.hardeningFlags-clang.allExplicitDisabledStackProtector
-- tests.hardeningFlags-clang.bindNowExplicitDisabled
-- tests.hardeningFlags-clang.bindNowExplicitEnabled
-- tests.hardeningFlags-clang.fortify1ExplicitDisabledCmdlineEnabled
-- tests.hardeningFlags-clang.fortify1ExplicitEnabledCmdlineDisabled
-- tests.hardeningFlags-clang.fortify3EnabledEnvEnablesFortify1
-- tests.hardeningFlags-clang.fortify3ExplicitDisabled
-- tests.hardeningFlags-clang.fortify3ExplicitDisabledDoesntDisableFortify
-- tests.hardeningFlags-clang.fortify3StdenvUnsupp
-- cvsps
-- tests.hardeningFlags-clang.fortify3StdenvUnsuppDoesntUnsuppFortify1
-- tests.hardeningFlags-clang.fortifyExplicitDisabled
-- tests.hardeningFlags-clang.fortifyExplicitDisabledDisablesFortify3
-- tests.hardeningFlags-clang.fortifyExplicitEnabled
-- tests.hardeningFlags-clang.fortifyStdenvUnsupp
-- tests.hardeningFlags-clang.fortifyStdenvUnsuppUnsupportsFortify3
-- tests.hardeningFlags-clang.pieAlwaysEnabled
-- tests.hardeningFlags-clang.relROExplicitEnabled
-- tests.hardeningFlags-clang.sfa1EnabledEnvDoesntEnableSfa3
-- nix-prefetch-cvs
-- tests.hardeningFlags-clang.sfa1StdenvUnsupp
-- tests.hardeningFlags-clang.sfa1explicitDisabled
-- nano
-- tests.hardeningFlags-clang.fortifyEnabledEnvDoesntEnableFortify3
-- tests.hardeningFlags-clang.sfa3EnabledEnvEnablesSfa1
-- cvsq
-- debian-devscripts
-- nix-prefetch-scripts
-- cvs
-- tests.hardeningFlags-clang.sfa3StdenvUnsupp
-- cvs-fast-export
-- tests.hardeningFlags-clang.stackClashProtectionExplicitDisabled
-- tests.hardeningFlags-clang.sfa3explicitDisabledDoesntDisableSfa1
-- tests.hardeningFlags-clang.stackProtectorExplicitEnabled
-- tests.hardeningFlags-clang.sfa1explicitEnabledDoesntProtectDefLen1
-- tests.hardeningFlags-clang.sfa3explicitEnabledProtectsDefLen1
-- tests.hardeningFlags-clang.stackProtectorReenabledFromAllEnv
-- tests.hardeningFlags-clang.stackProtectorReenabledEnv
-- git-buildpackage
-- tests.hardeningFlags-clang.stackClashProtectionStdenvUnsupp
-- tests.hardeningFlags-clang.sfa3StdenvUnsuppDoesntUnsuppSfa1
-- tests.hardeningFlags-clang.sfa3explicitEnabledDoesntProtectCorrectFlex
-- tests.hardeningFlags-clang.sfa1StdenvUnsuppUnsupportsSfa3
-- tests.hardeningFlags.bindNowExplicitDisabled (tests.hardeningFlags-gcc.bindNowExplicitDisabled)
-- tests.hardeningFlags.allExplicitDisabledBindNow (tests.hardeningFlags-gcc.allExplicitDisabledBindNow)
-- tests.hardeningFlags.fortify1ExplicitDisabledCmdlineEnabled (tests.hardeningFlags-gcc.fortify1ExplicitDisabledCmdlineEnabled)
-- tests.hardeningFlags.fortify1ExplicitEnabledCmdlineDisabled (tests.hardeningFlags-gcc.fortify1ExplicitEnabledCmdlineDisabled)
-- tests.hardeningFlags-clang.stackProtectorExplicitDisabled
-- tests.hardeningFlags-clang.sfa1explicitDisabledDisablesSfa3
-- tests.hardeningFlags.allExplicitDisabledFortify (tests.hardeningFlags-gcc.allExplicitDisabledFortify)
-- tests.hardeningFlags.fortify3ExplicitEnabled (tests.hardeningFlags-gcc.fortify3ExplicitEnabled)
-- tests.hardeningFlags.allExplicitDisabledStackProtector (tests.hardeningFlags-gcc.allExplicitDisabledStackProtector)
-- tests.hardeningFlags.fortify3StdenvUnsuppDoesntUnsuppFortify1 (tests.hardeningFlags-gcc.fortify3StdenvUnsuppDoesntUnsuppFortify1)
-- tests.hardeningFlags.fortify3StdenvUnsupp (tests.hardeningFlags-gcc.fortify3StdenvUnsupp)
-- tests.hardeningFlags.fortifyExplicitDisabled (tests.hardeningFlags-gcc.fortifyExplicitDisabled)
-- tests.hardeningFlags.bindNowExplicitEnabled (tests.hardeningFlags-gcc.bindNowExplicitEnabled)
-- tests.hardeningFlags.fortifyExplicitEnabled (tests.hardeningFlags-gcc.fortifyExplicitEnabled)
-- tests.hardeningFlags.fortify3ExplicitDisabled (tests.hardeningFlags-gcc.fortify3ExplicitDisabled)
-- tests.hardeningFlags.fortifyEnabledEnvDoesntEnableFortify3 (tests.hardeningFlags-gcc.fortifyEnabledEnvDoesntEnableFortify3)
-- tests.hardeningFlags.pieAlwaysEnabled (tests.hardeningFlags-gcc.pieAlwaysEnabled)
-- tests.hardeningFlags-clang.stackProtectorStdenvUnsupp
-- tests.hardeningFlags.relROExplicitEnabled (tests.hardeningFlags-gcc.relROExplicitEnabled)
-- tests.hardeningFlags-clang.stackProtectorUnsupportedEnabledEnv
-- tests.hardeningFlags.allExplicitDisabledStackClashProtection (tests.hardeningFlags-gcc.allExplicitDisabledStackClashProtection)
-- tests.hardeningFlags.sfa1explicitDisabled (tests.hardeningFlags-gcc.sfa1explicitDisabled)
-- tests.hardeningFlags.fortifyExplicitDisabledDisablesFortify3 (tests.hardeningFlags-gcc.fortifyExplicitDisabledDisablesFortify3)
-- tests.hardeningFlags.sfa1explicitEnabled (tests.hardeningFlags-gcc.sfa1explicitEnabled)
-- tests.hardeningFlags-clang.sfa1explicitEnabled
-- tests.hardeningFlags-clang.stackProtectorRedisabledEnv
-- tests.hardeningFlags.sfa1StdenvUnsupp (tests.hardeningFlags-gcc.sfa1StdenvUnsupp)
-- tests.hardeningFlags.fortifyStdenvUnsuppUnsupportsFortify3 (tests.hardeningFlags-gcc.fortifyStdenvUnsuppUnsupportsFortify3)
-- tests.hardeningFlags.fortify3EnabledEnvEnablesFortify1 (tests.hardeningFlags-gcc.fortify3EnabledEnvEnablesFortify1)
-- tests.hardeningFlags.fortify3ExplicitDisabledDoesntDisableFortify (tests.hardeningFlags-gcc.fortify3ExplicitDisabledDoesntDisableFortify)
-- tests.hardeningFlags.sfa3explicitDisabledDoesntDisableSfa1 (tests.hardeningFlags-gcc.sfa3explicitDisabledDoesntDisableSfa1)
-- tests.hardeningFlags.sfa3explicitEnabledDoesntProtectCorrectFlex (tests.hardeningFlags-gcc.sfa3explicitEnabledDoesntProtectCorrectFlex)
-- tests.hardeningFlags.sfa1StdenvUnsuppUnsupportsSfa3 (tests.hardeningFlags-gcc.sfa1StdenvUnsuppUnsupportsSfa3)
-- tests.hardeningFlags.sfa1explicitDisabledDisablesSfa3 (tests.hardeningFlags-gcc.sfa1explicitDisabledDisablesSfa3)
-- tests.hardeningFlags.stackProtectorExplicitDisabled (tests.hardeningFlags-gcc.stackProtectorExplicitDisabled)
-- tests.hardeningFlags.sfa1explicitEnabledDoesntProtectDefLen1 (tests.hardeningFlags-gcc.sfa1explicitEnabledDoesntProtectDefLen1)
-- tests.hardeningFlags.stackProtectorRedisabledEnv (tests.hardeningFlags-gcc.stackProtectorRedisabledEnv)
-- tests.hardeningFlags.stackProtectorReenabledEnv (tests.hardeningFlags-gcc.stackProtectorReenabledEnv)
-- tests.hardeningFlags.stackClashProtectionStdenvUnsupp (tests.hardeningFlags-gcc.stackClashProtectionStdenvUnsupp)
-- tests.hardeningFlags.stackClashProtectionExplicitDisabled (tests.hardeningFlags-gcc.stackClashProtectionExplicitDisabled)
-- tests.hardeningFlags.stackProtectorReenabledFromAllEnv (tests.hardeningFlags-gcc.stackProtectorReenabledFromAllEnv)
-- luarocks-packages-updater
-- tests.hardeningFlags.fortifyStdenvUnsupp (tests.hardeningFlags-gcc.fortifyStdenvUnsupp)
-- nix-update-source
-- tests.hardeningFlags.sfa3explicitEnabledProtectsDefLen1 (tests.hardeningFlags-gcc.sfa3explicitEnabledProtectsDefLen1)
-- tests.hardeningFlags.sfa1EnabledEnvDoesntEnableSfa3 (tests.hardeningFlags-gcc.sfa1EnabledEnvDoesntEnableSfa3)
-- tests.hardeningFlags.sfa3EnabledEnvEnablesSfa1 (tests.hardeningFlags-gcc.sfa3EnabledEnvEnablesSfa1)
-- tests.hardeningFlags.stackClashProtectionExplicitEnabled (tests.hardeningFlags-gcc.stackClashProtectionExplicitEnabled)
-- tests.hardeningFlags.stackProtectorStdenvUnsupp (tests.hardeningFlags-gcc.stackProtectorStdenvUnsupp)
-- tests.hardeningFlags.stackProtectorExplicitEnabled (tests.hardeningFlags-gcc.stackProtectorExplicitEnabled)
-- tests.hardeningFlags.stackProtectorUnsupportedEnabledEnv (tests.hardeningFlags-gcc.stackProtectorUnsupportedEnabledEnv)
-- tests.hardeningFlags.sfa3StdenvUnsuppDoesntUnsuppSfa1 (tests.hardeningFlags-gcc.sfa3StdenvUnsuppDoesntUnsuppSfa1)
-- tests.hardeningFlags.sfa3StdenvUnsupp (tests.hardeningFlags-gcc.sfa3StdenvUnsupp)
-- crip
-- ikiwiki-full
-- tests.trivial-builders.references
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.testers.nixosTest-example
-- tests.testers.lycheeLinkCheck.network
+GitHub: https://github.com/NixOS/nixpkgs/pull/576999
+base-commit: ba38428add8e6893c15de45b8bb5058084061c82
