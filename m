@@ -1,48 +1,47 @@
 From: "Salva HG" <salva.hg@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/31] cosmic-session: 1.10.0 -> 1.11.0
-Date: Wed, 21 Oct 2026 20:53:26 +0000
-Message-ID: <577012.patch.8d1c630f51e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/31] cosmic-idle: 1.10.0 -> 1.11.0
+Date: Wed, 21 Oct 2026 20:53:27 +0000
+Message-ID: <577012.patch.e3488deeb816@nixpkgs.nixlore.dev>
 In-Reply-To: <577012@nixpkgs.nixlore.dev>
 References: <577012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577012/commits/8d1c630f51e1fb8e7272cd2855976164818c0875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577012/commits/e3488deeb816b21734df781d83ae97325a8d05a9
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-session/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-idle/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-session/package.nix b/pkgs/by-name/co/cosmic-session/package.nix
-index 7262038d5920..82487400f72f 100644
---- a/pkgs/by-name/co/cosmic-session/package.nix
-+++ b/pkgs/by-name/co/cosmic-session/package.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/by-name/co/cosmic-idle/package.nix b/pkgs/by-name/co/cosmic-idle/package.nix
+index 970d04df0f60..3a3673e58f2d 100644
+--- a/pkgs/by-name/co/cosmic-idle/package.nix
++++ b/pkgs/by-name/co/cosmic-idle/package.nix
+@@ -16,21 +16,21 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-session";
+   pname = "cosmic-idle";
 -  version = "1.10.0";
 +  version = "1.11.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-session";
+     repo = "cosmic-idle";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-NJoLNuiBdUZmhtZcDUmw0JiKpg3OKqinuA3kOFMp2C8=";
-+    hash = "sha256-HRfPlVTd97ku+KmZs55cWBg8v1MMWKsxX1oirm8oc4E=";
+-    hash = "sha256-+UgxU3jlNJa6Io6p5dDlslI8xIrRExwkjMzAm0tRqMc=";
++    hash = "sha256-j1SkYPmePDs4M8aEuRSujCk5L56BT7KD53axn/0AFTI=";
    };
  
    postPatch = ''
-@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '/usr/bin/start-cosmic' "$out/bin/start-cosmic"
+     substituteInPlace src/main.rs --replace-fail '"/bin/sh"' '"${lib.getExe' bash "sh"}"'
    '';
  
--  cargoHash = "sha256-bZVmC+q/CVLPttQC762ZC1Qkr4zHOMMvchqMBHObCyM=";
-+  cargoHash = "sha256-o/ufWQ6A2c3p530jxvGwr/p/ArC4n8mzIQQKXx1MpFY=";
+-  cargoHash = "sha256-2Lvp6HMk+bfOCT2Uo0NjW83S3lKmNApA104Pk6hIeNU=";
++  cargoHash = "sha256-jWTVQDwID/GkPTBL1SFDta/22j/7FM0uPK0/JVe3BvA=";
  
    separateDebugInfo = true;
    __structuredAttrs = true;
