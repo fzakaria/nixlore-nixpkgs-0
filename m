@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.redhat.java: 1.56.0 -> 1.58.0
-Date: Wed, 21 Oct 2026 11:29:15 +0000
-Message-ID: <576795.patch.24b8234ceb6e@nixpkgs.nixlore.dev>
-In-Reply-To: <576795@nixpkgs.nixlore.dev>
-References: <576795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pleroma: use system cacerts for both certifi and castore dependency
+Date: Wed, 21 Oct 2026 11:30:59 +0000
+Message-ID: <576791.c6314842698@nixpkgs.nixlore.dev>
+In-Reply-To: <576791@nixpkgs.nixlore.dev>
+References: <576791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576795/commits/24b8234ceb6eb2c31cba23e92f751cfa5879e704
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576791#issuecomment-6314842698
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index cc9346e4d214..ffa32b6f5c92 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3967,8 +3967,8 @@ let
-         mktplcRef = {
-           publisher = "redhat";
-           name = "java";
--          version = "1.56.0";
--          hash = "sha256-PGqCHXYS64efpAKAtsWFNC7sgtaxs+jc/k0DleBiQ0M=";
-+          version = "1.58.0";
-+          hash = "sha256-0BGO8WfVmDQ4CLzPPqVOJI0qGrKX3ALgCybn6+ydDMQ=";
-         };
-         buildInputs = [ jdk ];
-         meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576791`
+Commit: `b8382440142b7bd002638c4f3e94fd63cdd1a618`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- pleroma
