@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 3.3.3 -> 3.3.5
-Date: Wed, 21 Oct 2026 23:32:14 +0000
-Message-ID: <577111.c6328909888@nixpkgs.nixlore.dev>
-In-Reply-To: <577111@nixpkgs.nixlore.dev>
-References: <577111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.triton-bin: 3.7.1 -> 3.8.0; python3Packages.torch-bin: 2.13.0 -> 2.14.1
+Date: Wed, 21 Oct 2026 23:36:12 +0000
+Message-ID: <577098.merged.1792625772@nixpkgs.nixlore.dev>
+In-Reply-To: <577098@nixpkgs.nixlore.dev>
+References: <577098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577111#issuecomment-6328909888
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577098
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dupe of https://github.com/NixOS/nixpkgs/pull/577086
+Merged into master as 509d050f25fa6c1e040c23272ccb4ac4a6441a95.
