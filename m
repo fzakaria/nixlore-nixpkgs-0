@@ -1,61 +1,93 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "pi" <pi@localhost>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] localsend: use system CA certificates
-Date: Wed, 21 Oct 2026 14:39:04 +0000
-Message-ID: <576870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] localsend: use system CA certificates
+Date: Wed, 21 Oct 2026 14:39:05 +0000
+Message-ID: <576870.patch.e6b800960687@nixpkgs.nixlore.dev>
+In-Reply-To: <576870@nixpkgs.nixlore.dev>
+References: <576870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576870/commits/e6b8009606879b0f99642b45391223df76eb79e6
 X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaces the vendored `webkpi-roots` with `native-roots`.
-
-**Verification** (cacert-scan):
-   - before: `cacert-scan` of unpatched `localsend-rust-lib-1.18.0` (from
-     cache.nixos.org): **2 findings** — DER store in both `.so` and `.a`,
-     `watch: [emSign ECC Root CA - C3, emSign ECC Root CA - G3, emSign Root CA -
-     C1, emSign Root CA - G1]`
-   - after: `cacert-scan` of the patched rust lib: **0 findings**; of the full
-     Flutter app output: **0 findings**
-
-Related to: https://github.com/NixOS/nixpkgs/issues/576544
-
 Assisted-by: pi-coding-agent (qwen3.8-flash-next)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576870
-base-commit: fb122f52ed3bc13fb7dcfb217a437e19219a125e
+ pkgs/by-name/lo/localsend/linux.nix          |  4 +-
+ pkgs/by-name/lo/localsend/native-roots.patch | 51 ++++++++++++++++++++
+ 2 files changed, 54 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/lo/localsend/native-roots.patch
+
+diff --git a/pkgs/by-name/lo/localsend/linux.nix b/pkgs/by-name/lo/localsend/linux.nix
+index 82e96e534d25..be060d40ddee 100644
+--- a/pkgs/by-name/lo/localsend/linux.nix
++++ b/pkgs/by-name/lo/localsend/linux.nix
+@@ -115,7 +115,9 @@ flutter341.buildFlutterApplication (finalAttrs: {
+     rustLib = rustPlatform.buildRustPackage {
+       pname = "${finalAttrs.pname}-rust-lib";
+       inherit (finalAttrs) version src;
+-      cargoHash = "sha256-mdyWYfzS6YieY+dwQXREZJDo4PEKO5W9C3A3XGWoDKI=";
++      # use the system CA trust store instead of the vendored webpki-roots
++      cargoPatches = [ ./native-roots.patch ];
++      cargoHash = "sha256-N3I+9ziS4pEIcRYbjLZ7s7rO5G+9gG1W+3/IJaI1/FA=";
+       buildAndTestSubdir = "packages/localsend_isolates/rust";
+     };
+     tests = { inherit (nixosTests) localsend; };
+diff --git a/pkgs/by-name/lo/localsend/native-roots.patch b/pkgs/by-name/lo/localsend/native-roots.patch
+new file mode 100644
+index 000000000000..6685539c00a7
+--- /dev/null
++++ b/pkgs/by-name/lo/localsend/native-roots.patch
+@@ -0,0 +1,51 @@
++--- a/packages/core/Cargo.toml
+++++ b/packages/core/Cargo.toml
++@@ -32,7 +32,7 @@
++ tokio = { version = "1.53.1", features = ["full"] }
++ tokio-rustls = { version = "0.26.4", default-features = false, features = ["ring", "tls12"], optional = true }
++ tokio-stream = "0.1.19"
++-tokio-tungstenite = { version = "0.30.0", features = ["rustls-tls-webpki-roots"], optional = true }
+++tokio-tungstenite = { version = "0.30.0", features = ["rustls-tls-native-roots"], optional = true }
++ tokio-util = { version = "0.7.19", features = ["rt"], optional = true }
++ tracing = "0.1.44"
++ tracing-subscriber = { version = "0.3.23" }
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -4243,11 +4243,11 @@
++  "futures-util",
++  "log",
++  "rustls",
+++ "rustls-native-certs",
++  "rustls-pki-types",
++  "tokio",
++  "tokio-rustls",
++  "tungstenite 0.30.0",
++- "webpki-roots 0.26.11",
++ ]
++ 
++ [[package]]
++@@ -4730,24 +4730,6 @@
++ dependencies = [
++  "rustls-pki-types",
++ ]
++-
++-[[package]]
++-name = "webpki-roots"
++-version = "0.26.11"
++-source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "521bc38abb08001b01866da9f51eb7c5d647a19260e00054a8c7fd5f9e57f7a9"
++-dependencies = [
++- "webpki-roots 1.0.9",
++-]
++-
++-[[package]]
++-name = "webpki-roots"
++-version = "1.0.9"
++-source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "7dcd9d09a39985f5344844e66b0c530a33843579125f23e21e9f0f220850f22a"
++-dependencies = [
++- "rustls-pki-types",
++-]
++ 
++ [[package]]
++ name = "webrtc"
