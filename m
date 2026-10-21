@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libansilove: 1.4.2 -> 1.4.3
-Date: Wed, 21 Oct 2026 20:27:37 +0000
-Message-ID: <576989.patch.89d2df14754c@nixpkgs.nixlore.dev>
-In-Reply-To: <576989@nixpkgs.nixlore.dev>
-References: <576989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jaq: 3.1.1 -> 3.1.2
+Date: Wed, 21 Oct 2026 20:28:29 +0000
+Message-ID: <576982.c6325833058@nixpkgs.nixlore.dev>
+In-Reply-To: <576982@nixpkgs.nixlore.dev>
+References: <576982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576989/commits/89d2df14754cbcdb084bbdc9bf5552a45b935c16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576982#issuecomment-6325833058
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libansilove/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times. [logs](https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/39667740811)
+https://www.githubstatus.com/incidents/nms1dpzmh9d9
 
-diff --git a/pkgs/by-name/li/libansilove/package.nix b/pkgs/by-name/li/libansilove/package.nix
-index bd2e6e52cd60..98520e0accf7 100644
---- a/pkgs/by-name/li/libansilove/package.nix
-+++ b/pkgs/by-name/li/libansilove/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libansilove";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "ansilove";
-     repo = "libansilove";
-     tag = finalAttrs.version;
--    hash = "sha256-kbQ7tbQbJ8zYhdbfiVZY26woyR4NNzqjCJ/5nrunlWs=";
-+    hash = "sha256-UcpUrYZKZqCeq0+SxTFsgVogQms7yEI2ced9wRj1iMY=";
-   };
- 
-   nativeBuildInputs = [
+It builds on aarch64-linux and x86_64-linux.
