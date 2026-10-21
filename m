@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul-template: 0.43.0 -> 0.43.1
-Date: Wed, 21 Oct 2026 21:43:41 +0000
-Message-ID: <577036.patch.82b9f66cc0ca@nixpkgs.nixlore.dev>
-In-Reply-To: <577036@nixpkgs.nixlore.dev>
-References: <577036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] intltool: enable strictDeps, enable structuredAttrs
+Date: Wed, 21 Oct 2026 21:45:04 +0000
+Message-ID: <577037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577036/commits/82b9f66cc0ca388d41d110d311644be614bce1b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577037
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/consul-template/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No change in CA hash of the output (when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/co/consul-template/package.nix b/pkgs/by-name/co/consul-template/package.nix
-index 1ff36fffb718..f55749ec611a 100644
---- a/pkgs/by-name/co/consul-template/package.nix
-+++ b/pkgs/by-name/co/consul-template/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "consul-template";
--  version = "0.43.0";
-+  version = "0.43.1";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "consul-template";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-54+MHi6ZmcDcHk1Swwt+25ZQOLPRytgZ8oDdlXsGVKo=";
-+    hash = "sha256-BLyBMQBSaZMCLgVr0UFO0qfXnWLyyt3ZQjl9PHjMfpc=";
-   };
- 
--  vendorHash = "sha256-TffXWuVQKzaxwXozpdPJhwnBi9fmtolTZDPBsbVrOLY=";
-+  vendorHash = "sha256-37ahE08vJjCQOS7fiZLZiFuXWWDNFQRIYxRoBlk78fA=";
- 
-   # consul-template tests depend on vault and consul services running to
-   # execute tests so we skip them here
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577037
+base-commit: e244e0e83740a6734b31bd758acc1f1114a6b89f
