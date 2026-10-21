@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 3.6.1 -> 3.6.2
-Date: Wed, 21 Oct 2026 06:30:12 +0000
-Message-ID: <576703.c6309639580@nixpkgs.nixlore.dev>
-In-Reply-To: <576703@nixpkgs.nixlore.dev>
-References: <576703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secp256k1-jdk: disable Kotlin compiler daemon
+Date: Wed, 21 Oct 2026 06:32:37 +0000
+Message-ID: <576556.merged.1792564357@nixpkgs.nixlore.dev>
+In-Reply-To: <576556@nixpkgs.nixlore.dev>
+References: <576556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576703#issuecomment-6309639580
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576556
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security: CPU-expensive parsing of crafted DNS messages.  That affects Knot Resolver more than Knot DNS itself (they share the parser).
+Merged into master as 191e87d6a88658d67b3c5c5a22762ced3e7d65aa.
