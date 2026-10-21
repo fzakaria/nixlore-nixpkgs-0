@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langgraph-checkpoint: 4.2.0 -> 4.3.0
-Date: Wed, 21 Oct 2026 07:47:28 +0000
-Message-ID: <576726.patch.53cb1febbf12@nixpkgs.nixlore.dev>
-In-Reply-To: <576726@nixpkgs.nixlore.dev>
-References: <576726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] blink-qt: 6.0.6 -> 7.1.3; rename & update dependency packages
+Date: Wed, 21 Oct 2026 07:48:56 +0000
+Message-ID: <576727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576726/commits/53cb1febbf129d5d36d4d41f7fd964cab5e43a4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576727
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langgraph-checkpoint/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Changes
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-index beef4247ed5a..9f7a65fd6d31 100644
---- a/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langgraph-checkpoint";
--  version = "4.2.0";
-+  version = "4.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langgraph";
-     tag = "checkpoint==${finalAttrs.version}";
--    hash = "sha256-Odn44pOTMyEvEDv3s/hfV+CKG7FS8sjTjA+bUDNLS2M=";
-+    hash = "sha256-sSk8M78cAnPSbgZ/RcLSfbeFYu9+4m5qp5E6cv8W7qw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/checkpoint";
+- **python3Packages.msrplib: rename to python3-msrplib**
+- **python3Packages.xcaplib: rename to python3-xcaplib**
+- **python3Packages.python3-sipsimple: fix build**
+- **python3Packages.python3-sipsimple: 5.3.3.2 -> 5.6.2**
+  - Changelog: https://github.com/AGProjects/python3-sipsimple/blob/refs/tags/release-5.6.2/debian/changelog
+- **blink-qt: 6.0.6 -> 7.1.3**
+  - Changelog: https://github.com/AGProjects/blink-qt/blob/refs/tags/7.1.3/debian/changelog
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576727
+base-commit: fac2a449a945b3bc32b28bcdd7677e46afba5464
