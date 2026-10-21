@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/devenv: init
-Date: Mon, 19 Oct 2026 15:28:58 +0000
-Message-ID: <543412.merged.1792423738@nixpkgs.nixlore.dev>
-In-Reply-To: <543412@nixpkgs.nixlore.dev>
-References: <543412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdeconnect: add openFirewall option
+Date: Wed, 21 Oct 2026 21:09:27 +0000
+Message-ID: <543442.r5606263925@nixpkgs.nixlore.dev>
+In-Reply-To: <543442@nixpkgs.nixlore.dev>
+References: <543442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543412
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543442#pullrequestreview-5606263925
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80d530698498cb5ae3c20abcb2c65febaf6015f4.
+The PR's base branch is set to `staging-nixos`, but 110 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto f5c4b11455bdf8e590a545d41dc3d08645456f0e fc52259ba8680daec89c820ea839bea0c3d71d04
+  git push --force-with-lease
+  ```
