@@ -1,48 +1,31 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cataclysm-dda: fix build with GCC 16; 0.I-2026-06-11-1250 -> 0.I-1
-Date: Wed, 21 Oct 2026 00:24:38 +0000
-Message-ID: <576540.c6304874605@nixpkgs.nixlore.dev>
-In-Reply-To: <576540@nixpkgs.nixlore.dev>
-References: <576540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildPythonPackage: move assertions to `meta.problems` to optimise and expand coverage
+Date: Wed, 21 Oct 2026 00:26:18 +0000
+Message-ID: <576379.rc4331758790@nixpkgs.nixlore.dev>
+In-Reply-To: <576379.patch.d11b0ac1c4c2@nixpkgs.nixlore.dev>
+References: <576379@nixpkgs.nixlore.dev> <576379.patch.d11b0ac1c4c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576540#issuecomment-6304874605
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576379#discussion_r4331758790
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -469,12 +470,80 @@ lib.extendMkDerivation {
+> [...]
+> 
+> +          # Any of enabledTest* is an empty list (internal)
+> +          ${
+> +            if
+> +              # `enabledTestPaths` is the most common,
+> +              # and then `enabledTests`,
+> +              # `enabledTestMarks` being the least common.
+> +              finalAttrs.enabledTestPaths or null == [ ]
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
-
-Command: `nixpkgs-review pr 576540`
-Commit: [`038c7babe9f9d29a0b681ae9de956851e155bdf7`](https://github.com/NixOS/nixpkgs/commit/038c7babe9f9d29a0b681ae9de956851e155bdf7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/038c7babe9f9d29a0b681ae9de956851e155bdf7..pull/576540/head))
-Merge: [`db01ad9092f348e326c1b10c7023b80af1d00d97`](https://github.com/NixOS/nixpkgs/commit/db01ad9092f348e326c1b10c7023b80af1d00d97)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/39494655796/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- cataclysm-dda
-- cataclysm-dda-git
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- cataclysm-dda
-- cataclysm-dda-git
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- cataclysm-dda
+Mentioned this on previous review, but I don't think it was understood. This hot path should be using code like:
+```nix
+finalAttrs ? enabledTestParhs && finalAttrs.enabledTestPaths == []
+```
+Since it's relatively uncommon for these attributes to be set, this version can exit early even they're not set, and doesn't have to allocate `[ ]` for a comparison.
