@@ -1,149 +1,314 @@
-From: "irgolic" <irgolic@users.noreply.github.com>
+From: "Rafael Irgolic" <hello@irgolic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] temurin-bin: generate cacerts from cacert
-Date: Wed, 21 Oct 2026 23:00:45 +0000
-Message-ID: <577094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] temurin-bin: generate cacerts from cacert
+Date: Wed, 21 Oct 2026 23:00:46 +0000
+Message-ID: <577094.patch.f2957b081271@nixpkgs.nixlore.dev>
+In-Reply-To: <577094@nixpkgs.nixlore.dev>
+References: <577094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577094/commits/f2957b081271777e3141ea91c8ed22c752f3c919
 X-GitHub-Login: irgolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576543.
-
-Heads up, most of this change is a reindent – you can press "hide whitespace" in the diff to make it easier to read.
-
-The Temurin binary JDKs, `temurin-bin` and `temurin-jre-bin`, have a bundled Java trust store, `lib/security/cacerts`. This change makes a new `cacerts` from the `cacert` bundle with `jre-generate-cacerts`, as the merged `openjdk` change #576518 does. `temurin-bin` is also the bootstrap JDK of `openjdk`. Thus, this change adds the argument `regenerateCacerts`, and `openjdk` sets it to `false` for its bootstrap JDK. The `drvPath` of each `openjdk` does not change. This change does not change `jmods/java.base.jmod` or the darwin packages.
-
-The JDKs `semeru-bin` and `semeru-jre-bin` also come from `temurin-bin/jdk-linux-base.nix`. At this time, their JVM does not start on nixpkgs, and it shows this error: `cannot enable executable stack as shared object requires: Invalid argument`. This occurs because glibc 2.41 and newer versions do not accept a library that must have an executable stack, and `libj9vm29.so` is such a library. Thus, it is not possible to use `keytool` at build time. This change sets `regenerateCacerts = false` for these two packages, and their `drvPath` does not change. The repair of these two packages (a new version, or `meta.broken`) is a different task.
-
-> [!WARNING]
-> **AI Disclosure**: Claude Code made the code change, the commit message and the first version of this pull request description. Claude Code used Claude Fable 5.1 and Claude Opus 5.5. I examined all of this work. Claude Code also wrote all of [nix-cacert-harness](https://github.com/irgolic/nix-cacert-harness). This pull request description is written in ASD-STE100 (Simplified Technical English), examined with [memelint](https://github.com/antimemes/memelint) in `strict` mode.
-
-### Test
-
-[nix-cacert-harness](https://github.com/irgolic/nix-cacert-harness) examines the package before and after this change. A local copy of nixpkgs is not necessary. The harness builds the binary JDK one time.
-```sh
-nix run github:irgolic/nix-cacert-harness -- temurin-bin --pr 577094
-nix run github:irgolic/nix-cacert-harness -- temurin-jre-bin --pr 577094
-```
-Harness output: temurin-bin
-```console
-$ nix run github:irgolic/nix-cacert-harness -- temurin-bin --base 8915027df75d0403ef013dd0cbf09ff3c602fd03 --after github:irgolic/nixpkgs/f2957b081271777e3141ea91c8ed22c752f3c919
-base (before) = 8915027df75d0403ef013dd0cbf09ff3c602fd03
-reference: fprs4zi8r6227x12qbsd1grvfrpz6201-nss-cacert-3.131.1 TLS roots=118 all=169
-==================================================================
-ATTR temurin-bin
-before: 8915027df75d0403ef013dd0cbf09ff3c602fd03   after: f2957b081271777e3141ea91c8ed22c752f3c919
-before ok (0 built, 1s)
-        drv /nix/store/…-temurin-bin-21.0.12.drv
-after  ok (0 built, 1s)
-        drv /nix/store/…-temurin-bin-21.0.12.drv
-
-| output:path | before | after |
-|---|---|---|
-| out:/lib/security/cacerts | keystore 118 certs: 4 not in cacert, 1 in cacert but not for TLS, 5 cacert TLS roots missing [no-password]; scanner: ECC G3 | keystore 118 certs == cacert [no-password] |
-
-cacert in runtime closure (before): no
-cacert in runtime closure (after): no
-CAs trusted before but not trusted for TLS by cacert (5 total), e.g.:
-  - CN=emSign ECC Root CA - C3, O=eMudhra Inc, OU=emSign PKI, C=US
-  - CN=emSign ECC Root CA - G3, O=eMudhra Technologies Limited, OU=emSign PKI, C=IN
-  - CN=emSign Root CA - C1, O=eMudhra Inc, OU=emSign PKI, C=US
-  - C=DE, O=Atos, CN=Atos TrustedRoot 2011
-  - OU=ePKI Root Certification Authority, O="Chunghwa Telecom Co., Ltd.", C=TW
-VERDICT temurin-bin: FIXED: before trusted CAs outside cacert; after: 1 store(s) == cacert, none with extra CAs
-
-base=8915027df75d0403ef013dd0cbf09ff3c602fd03 shim=shims/java-runtime.nix
-  package derivations to build for the matrix: 1 temurin-bin-21.0.12.drv
-  before-stock: REFUSED -> /nix/store/…-ca-behave-temurin-bin-stock
-  before-test: REFUSED -> /nix/store/…-ca-behave-temurin-bin-test
-  after-stock: REFUSED -> /nix/store/…-ca-behave-temurin-bin-stock
-  after-test: CONNECTED -> /nix/store/…-ca-behave-temurin-bin-test
-
-temurin-bin  (before 8915027df75d0403ef013dd0cbf09ff3c602fd03, after f2957b081271777e3141ea91c8ed22c752f3c919)
-         | stock cacert | + test root  | override with test-root cacert
-before   | REFUSED      | REFUSED      | NO-OP (package does not take cacert)
-after    | REFUSED      | CONNECTED    | yes (rebuilt with cacert + test root)
-control (before cells): curl --cacert test-root: CONNECTED, curl --cacert stock: REFUSED
-VERDICT temurin-bin: PASS: after-fix trust follows cacert; before-fix ignores it
-```
-Harness output: temurin-jre-bin
-```console
-$ nix run github:irgolic/nix-cacert-harness -- temurin-jre-bin --base 8915027df75d0403ef013dd0cbf09ff3c602fd03 --after github:irgolic/nixpkgs/f2957b081271777e3141ea91c8ed22c752f3c919
-base (before) = 8915027df75d0403ef013dd0cbf09ff3c602fd03
-reference: fprs4zi8r6227x12qbsd1grvfrpz6201-nss-cacert-3.131.1 TLS roots=118 all=169
-==================================================================
-ATTR temurin-jre-bin
-before: 8915027df75d0403ef013dd0cbf09ff3c602fd03   after: f2957b081271777e3141ea91c8ed22c752f3c919
-before ok (0 built, 1s)
-        drv /nix/store/…-temurin-jre-bin-21.0.12.drv
-after  ok (0 built, 1s)
-        drv /nix/store/…-temurin-jre-bin-21.0.12.drv
-
-| output:path | before | after |
-|---|---|---|
-| out:/lib/security/cacerts | keystore 118 certs: 4 not in cacert, 1 in cacert but not for TLS, 5 cacert TLS roots missing [no-password]; scanner: ECC G3 | keystore 118 certs == cacert [no-password] |
-
-cacert in runtime closure (before): no
-cacert in runtime closure (after): no
-CAs trusted before but not trusted for TLS by cacert (5 total), e.g.:
-  - CN=emSign ECC Root CA - C3, O=eMudhra Inc, OU=emSign PKI, C=US
-  - CN=emSign ECC Root CA - G3, O=eMudhra Technologies Limited, OU=emSign PKI, C=IN
-  - CN=emSign Root CA - C1, O=eMudhra Inc, OU=emSign PKI, C=US
-  - C=DE, O=Atos, CN=Atos TrustedRoot 2011
-  - OU=ePKI Root Certification Authority, O="Chunghwa Telecom Co., Ltd.", C=TW
-VERDICT temurin-jre-bin: FIXED: before trusted CAs outside cacert; after: 1 store(s) == cacert, none with extra CAs
-
-base=8915027df75d0403ef013dd0cbf09ff3c602fd03 shim=shims/java-runtime.nix
-  package derivations to build for the matrix: 1 temurin-jre-bin-21.0.12.drv
-  before-stock: REFUSED -> /nix/store/…-ca-behave-temurin-jre-bin-stock
-  before-test: REFUSED -> /nix/store/…-ca-behave-temurin-jre-bin-test
-  after-stock: REFUSED -> /nix/store/…-ca-behave-temurin-jre-bin-stock
-  after-test: CONNECTED -> /nix/store/…-ca-behave-temurin-jre-bin-test
-
-temurin-jre-bin  (before 8915027df75d0403ef013dd0cbf09ff3c602fd03, after f2957b081271777e3141ea91c8ed22c752f3c919)
-         | stock cacert | + test root  | override with test-root cacert
-before   | REFUSED      | REFUSED      | NO-OP (package does not take cacert)
-after    | REFUSED      | CONNECTED    | yes (rebuilt with cacert + test root)
-control (before cells): curl --cacert test-root: CONNECTED, curl --cacert stock: REFUSED
-VERDICT temurin-jre-bin: PASS: after-fix trust follows cacert; before-fix ignores it
-```
-In the second part of the output, the harness adds a temporary test root to `cacert` and builds the JDK again. Then a small Java test sends a request to a local `openssl s_server` with the default trust store. The certificate of this server chains to the test root. Before this change, `cacert` has no effect on the result. After this change, it has an effect. The harness compares the certificates by their SHA-256 fingerprints, because `jre-generate-cacerts` does not keep the usual aliases.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Fable 5.1)
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577094
-base-commit: 24ef39abb78b9071e924cfd40fa74f569bd915b2
+ .../development/compilers/openjdk/generic.nix |   2 +
+ .../compilers/semeru-bin/jdk-linux.nix        |   7 +-
+ .../compilers/temurin-bin/jdk-linux-base.nix  | 243 ++++++++++--------
+ 3 files changed, 141 insertions(+), 111 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
+index 78980adcf797..fc7978e79e00 100644
+--- a/pkgs/development/compilers/openjdk/generic.nix
++++ b/pkgs/development/compilers/openjdk/generic.nix
+@@ -124,6 +124,8 @@ let
+   jdk-bootstrap' = jdk-bootstrap.override {
+     # when building a headless jdk, also bootstrap it with a headless jdk
+     gtkSupport = !headless;
++    # its trust store is never used, and regenerating it would rebuild OpenJDK
++    regenerateCacerts = false;
+   };
+ in
+ 
+diff --git a/pkgs/development/compilers/semeru-bin/jdk-linux.nix b/pkgs/development/compilers/semeru-bin/jdk-linux.nix
+index 8044e7de8c6e..c16c21b760fd 100644
+--- a/pkgs/development/compilers/semeru-bin/jdk-linux.nix
++++ b/pkgs/development/compilers/semeru-bin/jdk-linux.nix
+@@ -2,7 +2,12 @@
+ 
+ let
+   sources = (lib.importJSON ./sources.json).openj9.linux;
+-  common = opts: callPackage (import ./jdk-linux-base.nix opts) { };
++  common =
++    opts:
++    callPackage (import ./jdk-linux-base.nix opts) {
++      # TODO: drop once semeru is updated; OpenJ9 0.44 cannot start on glibc >= 2.41, so keytool cannot run.
++      regenerateCacerts = false;
++    };
+ 
+ in
+ # EOL = [ "This JDK/JRE version has reached End of Life." ];
+diff --git a/pkgs/development/compilers/temurin-bin/jdk-linux-base.nix b/pkgs/development/compilers/temurin-bin/jdk-linux-base.nix
+index 8c2c1a728e67..429a46b5e372 100644
+--- a/pkgs/development/compilers/temurin-bin/jdk-linux-base.nix
++++ b/pkgs/development/compilers/temurin-bin/jdk-linux-base.nix
+@@ -13,6 +13,10 @@
+   autoPatchelfHook,
+   makeWrapper,
+   setJavaClassPath,
++  cacert,
++  jre-generate-cacerts,
++  # regenerate lib/security/cacerts from cacert; needs a runnable keytool
++  regenerateCacerts ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+   # minimum dependencies
+   alsa-lib,
+   fontconfig,
+@@ -50,116 +54,135 @@ let
+   providedCpuTypes = builtins.filter (arch: builtins.elem arch validCpuTypes) (
+     builtins.attrNames sourcePerArch
+   );
+-  result = stdenv.mkDerivation {
+-    pname =
+-      if sourcePerArch.packageType == "jdk" then
+-        "${name-prefix}-bin"
+-      else
+-        "${name-prefix}-${sourcePerArch.packageType}-bin";
+-
+-    version = sourcePerArch.${cpuName}.version or "unsupported";
+-
+-    srcs = [
+-      (fetchurl {
+-        inherit (sourcePerArch.${cpuName}) url sha256;
+-      })
+-    ]
+-    ++ lib.optional (jmodsSourcePreArch != null) (fetchurl {
+-      inherit (jmodsSourcePreArch.${cpuName}) url sha256;
+-    });
+-
+-    sourceRoot = ".";
+-
+-    buildInputs = [
+-      alsa-lib # libasound.so wanted by lib/libjsound.so
+-      fontconfig
+-      freetype
+-      (lib.getLib stdenv.cc.cc) # libstdc++.so.6
+-      libx11
+-      libxext
+-      libxi
+-      libxrender
+-      libxtst
+-      zlib
+-    ]
+-    ++ lib.optional stdenv.hostPlatform.isAarch32 libffi;
+-
+-    nativeBuildInputs = [
+-      autoPatchelfHook
+-      makeWrapper
+-    ];
+-
+-    # See: https://github.com/NixOS/patchelf/issues/10
+-    dontStrip = 1;
+-
+-    installPhase = ''
+-      # compatible semeru jdk
+-      TARGET_SOURCE=$(find . -maxdepth 1 -type d ! -name "." ! -name "*jmods" -print -quit)
+-
+-      mv "$TARGET_SOURCE" $out
+-
+-      ${lib.optionalString (jmodsSourcePreArch != null) "mv */ $out/jmods"}
+-
+-      # jni.h expects jni_md.h to be in the header search path.
+-      ln -s $out/include/linux/*_md.h $out/include/
+-
+-      # Remove some broken manpages.
+-      # Only for 11 and earlier.
+-      [ -e "$out/man/ja" ] && rm -r $out/man/ja*
+-
+-      # Remove embedded freetype to avoid problems like
+-      # https://github.com/NixOS/nixpkgs/issues/57733
+-      find "$out" -name 'libfreetype.so*' -delete
+-
+-      # Propagate the setJavaClassPath setup hook from the JDK so that
+-      # any package that depends on the JDK has $CLASSPATH set up
+-      # properly.
+-      mkdir -p $out/nix-support
+-      printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
+-
+-      # Set JAVA_HOME automatically.
+-      cat <<EOF >> "$out/nix-support/setup-hook"
+-      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
+-      EOF
+-
+-      # We cannot use -exec since wrapProgram is a function but not a command.
+-      #
+-      # jspawnhelper is executed from JVM, so it doesn't need to wrap it, and it
+-      # breaks building OpenJDK (#114495).
+-      for bin in $( find "$out" -executable -type f -not -name jspawnhelper ); do
+-        if patchelf --print-interpreter "$bin" &> /dev/null; then
+-          wrapProgram "$bin" --prefix LD_LIBRARY_PATH : "${runtimeLibraryPath}"
+-        fi
+-      done
+-    '';
+-
+-    preFixup = ''
+-      find "$out" -name libfontmanager.so -exec \
+-        patchelf --add-needed libfontconfig.so {} \;
+-    '';
+-
+-    # FIXME: use multiple outputs or return actual JRE package
+-    passthru = {
+-      jre = result;
+-      home = result;
+-    };
+-
+-    meta = {
+-      license = with lib.licenses; [
+-        gpl2
+-        classpathException20
++  # only the JDK 8 tarball keeps its JRE under jre/
++  isJdk8 =
++    sourcePerArch.packageType == "jdk" && lib.versions.major sourcePerArch.${cpuName}.version == "8";
++  result = stdenv.mkDerivation (
++    {
++      pname =
++        if sourcePerArch.packageType == "jdk" then
++          "${name-prefix}-bin"
++        else
++          "${name-prefix}-${sourcePerArch.packageType}-bin";
++
++      version = sourcePerArch.${cpuName}.version or "unsupported";
++
++      srcs = [
++        (fetchurl {
++          inherit (sourcePerArch.${cpuName}) url sha256;
++        })
++      ]
++      ++ lib.optional (jmodsSourcePreArch != null) (fetchurl {
++        inherit (jmodsSourcePreArch.${cpuName}) url sha256;
++      });
++
++      sourceRoot = ".";
++
++      buildInputs = [
++        alsa-lib # libasound.so wanted by lib/libjsound.so
++        fontconfig
++        freetype
++        (lib.getLib stdenv.cc.cc) # libstdc++.so.6
++        libx11
++        libxext
++        libxi
++        libxrender
++        libxtst
++        zlib
++      ]
++      ++ lib.optional stdenv.hostPlatform.isAarch32 libffi;
++
++      nativeBuildInputs = [
++        autoPatchelfHook
++        makeWrapper
+       ];
+-      sourceProvenance = with lib.sourceTypes; [
+-        binaryNativeCode
+-        binaryBytecode
+-      ];
+-      description = "${brand-name}, prebuilt OpenJDK binary";
+-      platforms = map (arch: arch + "-linux") providedCpuTypes; # some inherit jre.meta.platforms
+-      maintainers = with lib.maintainers; [ taku0 ];
+-      teams = [ lib.teams.java ];
+-      inherit knownVulnerabilities;
+-      mainProgram = "java";
+-    };
+-  };
++
++      # See: https://github.com/NixOS/patchelf/issues/10
++      dontStrip = 1;
++
++      installPhase = ''
++        # compatible semeru jdk
++        TARGET_SOURCE=$(find . -maxdepth 1 -type d ! -name "." ! -name "*jmods" -print -quit)
++
++        mv "$TARGET_SOURCE" $out
++
++        ${lib.optionalString (jmodsSourcePreArch != null) "mv */ $out/jmods"}
++
++        # jni.h expects jni_md.h to be in the header search path.
++        ln -s $out/include/linux/*_md.h $out/include/
++
++        # Remove some broken manpages.
++        # Only for 11 and earlier.
++        [ -e "$out/man/ja" ] && rm -r $out/man/ja*
++
++        # Remove embedded freetype to avoid problems like
++        # https://github.com/NixOS/nixpkgs/issues/57733
++        find "$out" -name 'libfreetype.so*' -delete
++
++        # Propagate the setJavaClassPath setup hook from the JDK so that
++        # any package that depends on the JDK has $CLASSPATH set up
++        # properly.
++        mkdir -p $out/nix-support
++        printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
++
++        # Set JAVA_HOME automatically.
++        cat <<EOF >> "$out/nix-support/setup-hook"
++        if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
++        EOF
++
++        # We cannot use -exec since wrapProgram is a function but not a command.
++        #
++        # jspawnhelper is executed from JVM, so it doesn't need to wrap it, and it
++        # breaks building OpenJDK (#114495).
++        for bin in $( find "$out" -executable -type f -not -name jspawnhelper ); do
++          if patchelf --print-interpreter "$bin" &> /dev/null; then
++            wrapProgram "$bin" --prefix LD_LIBRARY_PATH : "${runtimeLibraryPath}"
++          fi
++        done
++      '';
++
++      preFixup = ''
++        find "$out" -name libfontmanager.so -exec \
++          patchelf --add-needed libfontconfig.so {} \;
++      '';
++
++      # FIXME: use multiple outputs or return actual JRE package
++      passthru = {
++        jre = result;
++        home = result;
++      };
++
++      meta = {
++        license = with lib.licenses; [
++          gpl2
++          classpathException20
++        ];
++        sourceProvenance = with lib.sourceTypes; [
++          binaryNativeCode
++          binaryBytecode
++        ];
++        description = "${brand-name}, prebuilt OpenJDK binary";
++        platforms = map (arch: arch + "-linux") providedCpuTypes; # some inherit jre.meta.platforms
++        maintainers = with lib.maintainers; [ taku0 ];
++        teams = [ lib.teams.java ];
++        inherit knownVulnerabilities;
++        mainProgram = "java";
++      };
++    }
++    // lib.optionalAttrs regenerateCacerts {
++      # keytool must already be patched when postFixup regenerates cacerts
++      dontAutoPatchelf = true;
++      # regenerate the bundled CA keystore from cacert, as openjdk/generic.nix does
++      postFixup = ''
++        autoPatchelf -- "$out"
++        pushd "$out/${lib.optionalString isJdk8 "jre/"}lib/security"
++        rm cacerts
++        JAVA_TOOL_OPTIONS="-Dkeystore.pkcs12.certProtectionAlgorithm=NONE -Dkeystore.pkcs12.macAlgorithm=NONE" \
++          ${jre-generate-cacerts} "$out/bin/keytool" ${cacert}/etc/ssl/certs/ca-bundle.crt
++        [ -s cacerts ] || { echo "failed to generate cacerts" >&2; exit 1; }
++        popd
++      '';
++    }
++  );
+ in
+ result
