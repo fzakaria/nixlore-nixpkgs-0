@@ -1,28 +1,37 @@
-From: "knightfemale" <knightfemale@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter-unattended-wayland: init at 1.5.0
-Date: Wed, 21 Oct 2026 13:23:43 +0000
-Message-ID: <561724.c6317179325@nixpkgs.nixlore.dev>
-In-Reply-To: <561724@nixpkgs.nixlore.dev>
-References: <561724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rayfish: init at 0.5.21
+Date: Wed, 21 Oct 2026 18:49:55 +0000
+Message-ID: <561773.c6323903702@nixpkgs.nixlore.dev>
+In-Reply-To: <561773@nixpkgs.nixlore.dev>
+References: <561773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561724#issuecomment-6317179325
-X-GitHub-Login: knightfemale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561773#issuecomment-6323903702
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this. 1.5.0 was released on 30 Sep (tag `fada664`) and now contains this work, so `22b1ed1` is a pre-release tree three weeks older than the stable tag:
+## :white_check_mark: `nixpkgs-review` result for [#561773](https://github.com/NixOS/nixpkgs/pull/561773)
 
-- `src/server/drm_capturer.rs`, `src/ipc/drm.rs`, `libs/scrap/src/common/drmtap_dl.rs`
-- the `drm` / `drm-wake` cargo features in `Cargo.toml` (`drm-wake = ["drm"]`)
-- upstream's own separate `rustdesk-unattended-wayland` build job in `.github/workflows/flutter-build.yml` (built via `build.py … --drm`)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
 
-Would you consider rebasing the variant onto `1.5.0`? Since the tag is already packaged in nixpkgs, most of the duplicated files can go away: `version`, `src`, `cargoDeps`, `pubspecLock` and `gitHashes` can all be inherited from `rustdesk-flutter`, leaving only what actually differs — `cargoBuildFeatures = [ "drm" "drm-wake" ]`, `libdrmtap`, the `drmtap_dl.rs` path substitution, the wrapper, and the tests.
+Command: `nixpkgs-review pr 561773`
+Commit: [`f58cbc1a4fdcec8d00531e4c3b74846b5032ae2e`](https://github.com/NixOS/nixpkgs/commit/f58cbc1a4fdcec8d00531e4c3b74846b5032ae2e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f58cbc1a4fdcec8d00531e4c3b74846b5032ae2e..pull/561773/head))
+Merge: [`c740e99b89a5c48ba89a26786f7e7bbcbc83131b`](https://github.com/NixOS/nixpkgs/commit/c740e99b89a5c48ba89a26786f7e7bbcbc83131b)
 
-Two details on rebase:
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/39651748426/attempts/1
 
-- upstream's libdrmtap pin moved: `build.py` now has `LIBDRMTAP_SHA_PINNED = '95d4d74549631aa5c39461300acfd2e106583cc9'` (v0.5.8), while this PR packages 0.5.4 (`5da68a3`).
-- the same `extended_text` mismatch you patch around exists in the main package too: upstream pins `14.0.0` while the shipped lock has `15.0.2`, so keeping your `substituteInPlace` on `pubspec.yaml` is the right call.
+---
+### `x86_64-linux`
 
-On naming: upstream calls the artifact `rustdesk-unattended-wayland`, so `rustdesk-flutter-unattended-wayland` would describe it better than `-nightly` once it is built from a stable tag.
+  :white_check_mark: 1 package built:
+
+- rayfish
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rayfish
