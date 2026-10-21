@@ -1,19 +1,30 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{quango,pluto}: update, install desktop files and icons
-Date: Wed, 21 Oct 2026 15:54:17 +0000
-Message-ID: <576862.c6320292437@nixpkgs.nixlore.dev>
-In-Reply-To: <576862@nixpkgs.nixlore.dev>
-References: <576862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ziglint: 0.6.2 -> 0.7.0
+Date: Wed, 21 Oct 2026 15:54:20 +0000
+Message-ID: <576842.c6320293598@nixpkgs.nixlore.dev>
+In-Reply-To: <576842@nixpkgs.nixlore.dev>
+References: <576842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576862#issuecomment-6320292437
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576842#issuecomment-6320293598
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cant seem to build at this time as `forge.frm2.tum.de` is unreachable for me (?)
+@xqtc161 wants to merge this PR.
 
-Also please add `Assisted-by` instead of/additionally to `Co-authored-by` (see CONTRIBUTING.md):
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xqtc161 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: xqtc161 is a maintainer of all touched packages on the master branch.
 
-> In the case of LLM‐based AI tooling used for commits, this must be in the form of an Assisted-by: Git commit trailer, including at least the tool name and the primary model name and version used for the contribution. A Co-authored-by: trailer does not satisfy this policy.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
