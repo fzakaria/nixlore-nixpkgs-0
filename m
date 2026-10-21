@@ -1,96 +1,22 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kati: init rkati
-Date: Wed, 21 Oct 2026 04:47:35 +0000
-Message-ID: <576685.patch.98db077e5386@nixpkgs.nixlore.dev>
-In-Reply-To: <576685@nixpkgs.nixlore.dev>
-References: <576685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ss14-launcher: rename from space-station-14-launcher; fix `__structuredAttrs` typo & `makeWrapperArgs`
+Date: Wed, 21 Oct 2026 04:47:46 +0000
+Message-ID: <576621.rc4333134344@nixpkgs.nixlore.dev>
+In-Reply-To: <576621.patch.efec878f06a3@nixpkgs.nixlore.dev>
+References: <576621@nixpkgs.nixlore.dev> <576621.patch.efec878f06a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576685/commits/98db077e538686dbd978b26f127635c27c02bd58
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576621#discussion_r4333134344
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-assisted by chatgpt
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2473,6 +2470,7 @@ mapAliases {
+>    sourcehut = throw "'sourcehut.*' has been removed due to being broken and unmaintained"; # Added 2025-06-15
+>    SP800-90B_EntropyAssessment = throw "'SP800-90B_EntropyAssessment' has been renamed to/replaced by 'sp800-90b-entropyassessment'"; # Converted to throw 2025-10-27
+>    space-orbit = throw "'space-orbit' has been removed because it is unmaintained; Debian upstream stopped tracking it in 2011."; # Added 2025-06-08
+> +  space-station-14-launcher = ss14; # Added 2026-10-21
 
-rkati is a rust port of ckati--both are in the same repo.
----
- pkgs/by-name/ka/kati/package.nix | 51 ++++++++++++++++++++++++--------
- 1 file changed, 38 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/by-name/ka/kati/package.nix b/pkgs/by-name/ka/kati/package.nix
-index 3023682f09a6..fd5f33d0143a 100644
---- a/pkgs/by-name/ka/kati/package.nix
-+++ b/pkgs/by-name/ka/kati/package.nix
-@@ -3,11 +3,10 @@
-   stdenv,
-   fetchFromGitHub,
-   replaceVars,
-+  symlinkJoin,
-+  rustPlatform,
- }:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "kati-unstable";
--  version = "0-unstable-2026-09-18";
-+let
- 
-   src = fetchFromGitHub {
-     owner = "google";
-@@ -16,15 +15,41 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-VStvrYUQIBqv9TTbMOzCJYye8BrlIcRz1pmglVAabl4=";
-   };
- 
--  patches = [
--    (replaceVars ./version.patch {
--      version = finalAttrs.src.rev;
--    })
--  ];
-+  version = "0-unstable-2026-09-18";
-+
-+  rkati = rustPlatform.buildRustPackage {
-+    pname = "rkati";
-+    inherit src version;
-+
-+    cargoHash = "sha256-FqfxF2TmjCA1A8xAmI1/ctpECci69ykPaLS6VvxM6Sc=";
-+  };
-+
-+  ckati = stdenv.mkDerivation (finalAttrs: {
-+    # pname = "kati-unstable";
-+    pname = "ckati";
- 
--  installPhase = ''
--    install -D ckati $out/bin/ckati
--  '';
-+    inherit src version;
-+
-+    patches = [
-+      (replaceVars ./version.patch {
-+        version = finalAttrs.src.rev;
-+      })
-+    ];
-+
-+    installPhase = ''
-+      install -Dm755 ckati $out/bin/ckati
-+    '';
-+  });
-+
-+in
-+
-+symlinkJoin {
-+  name = "kati-unstable-${version}";
-+
-+  paths = [
-+    ckati
-+    rkati
-+  ];
- 
-   meta = {
-     description = "Experimental GNU make clone";
-@@ -37,4 +62,4 @@ stdenv.mkDerivation (finalAttrs: {
-       evanwporter
-     ];
-   };
--})
-+}
+You should add a simple throw alerting users to the name change
