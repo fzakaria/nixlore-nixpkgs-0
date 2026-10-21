@@ -1,15 +1,17 @@
-From: "3j14" <3j14@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chipass: Fix Qt 6.12 build failure
-Date: Wed, 21 Oct 2026 21:40:48 +0000
-Message-ID: <576531.c6327169680@nixpkgs.nixlore.dev>
-In-Reply-To: <576531@nixpkgs.nixlore.dev>
-References: <576531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsrouter: 0-unstable-2026-09-22 -> 0-unstable-2026-05-15
+Date: Wed, 21 Oct 2026 21:41:16 +0000
+Message-ID: <576388.c6327177534@nixpkgs.nixlore.dev>
+In-Reply-To: <576388@nixpkgs.nixlore.dev>
+References: <576388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576531#issuecomment-6327169680
-X-GitHub-Login: 3j14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576388#issuecomment-6327177534
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks, @provokateurin and @pbsds :)
+> @NickCao why has this been marked as a draft? Talking with @xsteadfastx on Matrix the original PR used the date of the PR as the version, instead of the date of the commit. So this fixes that :)
+
+I see, thought something was wrong with the update bot.
