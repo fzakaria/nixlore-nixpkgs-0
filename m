@@ -1,19 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tola: 0.8.0 -> 0.8.1
-Date: Wed, 21 Oct 2026 14:35:15 +0000
-Message-ID: <576712.r5601416620@nixpkgs.nixlore.dev>
-In-Reply-To: <576712@nixpkgs.nixlore.dev>
-References: <576712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] php: 8.3.35 -> 8.3.36, 8.4.26 -> 8.4.27, 8.5.11 -> 8.5.12
+Date: Wed, 21 Oct 2026 14:35:56 +0000
+Message-ID: <576853.c6318682588@nixpkgs.nixlore.dev>
+In-Reply-To: <576853@nixpkgs.nixlore.dev>
+References: <576853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576712#pullrequestreview-5601416620
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576853#issuecomment-6318682588
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+OK, we're good to go.
 
-Other than the darwin failure, LGTM! Up to the maintainers if they would like to fix the darwin build now or in a separate PR, left a comment with my feedback after reading the logs.
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Shoutout to @eyJhb for helping me debug the test-failure! <3
