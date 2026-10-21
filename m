@@ -1,17 +1,15 @@
-From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] logseq_2: init at 2.0.2
-Date: Sat, 10 Oct 2026 19:33:28 +0000
-Message-ID: <516682.c6101381858@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 09:43:24 +0000
+Message-ID: <516682.c6312927103@nixpkgs.nixlore.dev>
 In-Reply-To: <516682@nixpkgs.nixlore.dev>
 References: <516682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516682#issuecomment-6101381858
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516682#issuecomment-6312927103
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested on x86_64-linux with `nixpkgs-review`.
-(With the suggested changes,) both `logseq_2` (DB) and `logseq-og` (Markdown) build cleanly and run without binary or desktop item collisions.
-You could split this PR if you wanted to speed up the review process. One adding logseq_2, and one fixing the og.
+Nice, thanks for packaging the new version. By the way, 2.0.2 is out now. And it changed the package layout a bit, so it might be worth updating this PR (or separating them as suggested above). The UI package is now the workspace root. The CLI provides bundled skills that need some shuffling at build time to get e.g. `logseq skill show` to work.
