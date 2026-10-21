@@ -1,55 +1,48 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-id: 2.18.0 -> 2.19.1
-Date: Wed, 21 Oct 2026 17:42:54 +0000
-Message-ID: <576932.patch.df4f7858694c@nixpkgs.nixlore.dev>
-In-Reply-To: <576932@nixpkgs.nixlore.dev>
-References: <576932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoprefixer: Prune non-prod deps before install
+Date: Wed, 21 Oct 2026 17:43:38 +0000
+Message-ID: <576664.c6322591905@nixpkgs.nixlore.dev>
+In-Reply-To: <576664@nixpkgs.nixlore.dev>
+References: <576664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576932/commits/df4f7858694c1966d0b113f56164d7c855d0e42b
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576664#issuecomment-6322591905
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* diff: https://github.com/pocket-id/pocket-id/compare/v2.18.0...v2.19.1
-* changelog: https://github.com/pocket-id/pocket-id/releases/tag/v2.19.1
----
- pkgs/by-name/po/pocket-id/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#576664](https://github.com/NixOS/nixpkgs/pull/576664)
 
-diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-index d19dd168483f..f9de58c1d301 100644
---- a/pkgs/by-name/po/pocket-id/package.nix
-+++ b/pkgs/by-name/po/pocket-id/package.nix
-@@ -14,18 +14,18 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "pocket-id";
--  version = "2.18.0";
-+  version = "2.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "pocket-id";
-     repo = "pocket-id";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7QdaCb9jcf7orRuJ3SxVVuK4C1J9+lfGAugGjKs52ro=";
-+    hash = "sha256-v+lPLUeEe8/FO7J/yz8rcb0OdocYoTiAEi24woY19CY=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/backend";
- 
--  vendorHash = "sha256-nwvgYWUMlt51dH+uYQd8KeTo0E55kSAyMkBGjObbkb8=";
-+  vendorHash = "sha256-H7UCkkX71VXsfkYsacxSPRONvw+lqZOhQUg/2b5DxRI=";
- 
-   env.CGO_ENABLED = 0;
-   ldflags = [
-@@ -70,7 +70,7 @@ buildGo127Module (finalAttrs: {
-       inherit (finalAttrs) pname version src;
-       pnpm = pnpm_10;
-       fetcherVersion = 4;
--      hash = "sha256-zCwpCnxYVEVQUjC64W3ZZlloNNtQXD8SVlpV+0JgDzQ=";
-+      hash = "sha256-0RUOUMI7jllUAYF0v1Vuk5aiI7vStzOZp+KFwuv68D4=";
-     };
- 
-     env.BUILD_OUTPUT_PATH = "dist";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 576664`
+Commit: [`11e79fdafd9ec26e97fb5f8c95545372db2fa4e8`](https://github.com/NixOS/nixpkgs/commit/11e79fdafd9ec26e97fb5f8c95545372db2fa4e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11e79fdafd9ec26e97fb5f8c95545372db2fa4e8..pull/576664/head))
+Merge: [`7c8c7d28d5e19165463c77b5d7fdc7c4deb2d695`](https://github.com/NixOS/nixpkgs/commit/7c8c7d28d5e19165463c77b5d7fdc7c4deb2d695)
+
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/39645515718/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- autoprefixer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- autoprefixer
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- autoprefixer
