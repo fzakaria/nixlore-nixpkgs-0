@@ -1,39 +1,41 @@
 From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] riscv-pk: 1.0.0-unstable-2024-10-09 -> 1.0.0-unstable-2025-09-18
-Date: Wed, 21 Oct 2026 02:20:21 +0000
-Message-ID: <576649.patch.911dabc20bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] spike: 1.1.0-unstable-2024-09-21 -> 1.1.0-unstable-2026-10-20
+Date: Wed, 21 Oct 2026 02:20:22 +0000
+Message-ID: <576649.patch.3ca8861afaca@nixpkgs.nixlore.dev>
 In-Reply-To: <576649@nixpkgs.nixlore.dev>
 References: <576649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576649/commits/911dabc20bcb59bf1bd3954af3fc43e97ed40cf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576649/commits/3ca8861afacadbe8c420c8f8726f403c4d7a12f3
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ri/riscv-pk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sp/spike/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ri/riscv-pk/package.nix b/pkgs/by-name/ri/riscv-pk/package.nix
-index 595c16a7f379..a28ca04a9a2a 100644
---- a/pkgs/by-name/ri/riscv-pk/package.nix
-+++ b/pkgs/by-name/ri/riscv-pk/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/sp/spike/package.nix b/pkgs/by-name/sp/spike/package.nix
+index ed59a9b5bb09..40fe19ceb572 100644
+--- a/pkgs/by-name/sp/spike/package.nix
++++ b/pkgs/by-name/sp/spike/package.nix
+@@ -8,13 +8,15 @@
  
  stdenv.mkDerivation {
-   pname = "riscv-pk";
--  version = "1.0.0-unstable-2024-10-09";
-+  version = "1.0.0-unstable-2025-09-18";
+   pname = "spike";
+-  version = "1.1.0-unstable-2024-09-21";
++  version = "1.1.0-unstable-2026-10-20";
  
    src = fetchFromGitHub {
      owner = "riscv-software-src";
-     repo = "riscv-pk";
--    rev = "abadfdc507d5a75b6272dc360e70a80a510c758a";
--    sha256 = "sha256-02qcj0TAs7g4CSorWWbUzouS6mNthUOSdeocibw5g2A=";
-+    rev = "9c61d29846d8521d9487a57739330f9682d5b542";
-+    sha256 = "sha256-jYva0aIom809y02WgEYEdeqMMjh5DcvoFVzF3nyHqkw=";
+     repo = "riscv-isa-sim";
+-    rev = "de5094a1a901d77ff44f89b38e00fefa15d4018e";
+-    sha256 = "sha256-mAgR2VzDgeuIdmPEgrb+MaA89BnWfmNanOVidqn0cgc=";
++    rev = "d140cbc0ae4ef4fc64ad323f3f175ff15f6dca56";
++    sha256 = "sha256-chyTl7v7pZUGcRczzrawLOYxSYbbk7eWohcbduU7VBU=";
++    # Pulls in ucb-bar/berkeley-softfloat-3
++    fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [ autoreconfHook ];
+   nativeBuildInputs = [ dtc ];
