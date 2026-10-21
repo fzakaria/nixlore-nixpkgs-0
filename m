@@ -1,19 +1,50 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linux: keep enough to rebuild images from `vmlinux`
-Date: Wed, 21 Oct 2026 13:21:42 +0000
-Message-ID: <571170.c6317135374@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 13:24:10 +0000
+Message-ID: <571170.c6317188768@nixpkgs.nixlore.dev>
 In-Reply-To: <571170@nixpkgs.nixlore.dev>
 References: <571170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571170#issuecomment-6317135374
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571170#issuecomment-6317188768
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this all the config you've got? Including nixos-hardware stuff?
+> Commit [a43236f](https://github.com/NixOS/nixpkgs/commit/a43236f0859d073bf65388fd89c1a9cad6eeb8cf) breaks building the modules on my NixOS config:
+> 
+> ```nix
+> structuredAttrs is enabled
+> pkgs.buildEnv error: two given paths contain a conflicting subpath:
+>   `/nix/store/93n5879v79ljfdhaglr8p4kxndrgmq0d-v4l2loopback-0.15.4/lib/modules/7.2.11/modules.dep' and
+>   `/nix/store/36c6ybh6gv1mbnfq5n5sbqy2ghbdcgsa-linux-7.2.11-modules/lib/modules/7.2.11/modules.dep'
+> hint: this may be caused by two different versions of the same package in buildEnv's `paths` parameter
+> hint: `pkgs.nix-diff` can be used to compare derivations
+> ```
+> 
+> Confirmed this by reverting.
+> 
+> kernel/boot config:
+> 
+> ```nix
+>   boot.kernelPackages = pkgs.linuxPackages_latest;
+>   boot.initrd.availableKernelModules = [
+>     "xhci_pci"
+>     "thunderbolt"
+>     "nvme"
+>     "usbhid"
+>     "usb_storage"
+>     "sd_mod"
+>   ];
+>   boot.initrd.kernelModules = [ ];
+>   boot.kernelModules = [ "kvm-intel" "usblp" ];
+>   boot.extraModulePackages = [ ];
+> 
+>   hardware.enableRedistributableFirmware = true;
+>   boot.initrd.systemd.enable = true;
+>   boot.supportedFilesystems.ntfs = true;
+>   boot.loader.systemd-boot.enable = true;
+> ```
 
-Asking because just that config builds fine for me and the v4l2loopback thing from the logs doesn't seem to be added anywhere in your config.
-
-Tested on nixpkgs rev 191e87d6a88658d67b3c5c5a22762ced3e7d65aa
+this is fixed by #575861
