@@ -1,15 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdxgen: Prune deps before installation
-Date: Wed, 21 Oct 2026 20:24:20 +0000
-Message-ID: <576671.c6325752597@nixpkgs.nixlore.dev>
-In-Reply-To: <576671@nixpkgs.nixlore.dev>
-References: <576671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localsend: use system CA certificates
+Date: Wed, 21 Oct 2026 20:27:55 +0000
+Message-ID: <576870.c6325822088@nixpkgs.nixlore.dev>
+In-Reply-To: <576870@nixpkgs.nixlore.dev>
+References: <576870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576671#issuecomment-6325752597
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576870#issuecomment-6325822088
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not need a backport to 26.05. We don't have latest version of cdxgen in stable.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576870`
+Commit: `e6b8009606879b0f99642b45391223df76eb79e6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- localsend
