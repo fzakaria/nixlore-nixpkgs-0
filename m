@@ -1,28 +1,42 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.gcc: fix `fetchurl` hash
-Date: Wed, 21 Oct 2026 08:44:09 +0000
-Message-ID: <576623.r5597107376@nixpkgs.nixlore.dev>
-In-Reply-To: <576623@nixpkgs.nixlore.dev>
-References: <576623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: fix Rust compiler errors
+Date: Wed, 21 Oct 2026 08:49:03 +0000
+Message-ID: <576716.c6311935971@nixpkgs.nixlore.dev>
+In-Reply-To: <576716@nixpkgs.nixlore.dev>
+References: <576716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576623#pullrequestreview-5597107376
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576716#issuecomment-6311935971
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-I also ran on that issue! Reproducible with:
-```nix
-nix-build -E 'let pkgs = import ./. {}; in
-  (pkgs.fetchurl {
-      name = "regular-libdir-includedir.patch";
-      url = "https://inbox.sourceware.org/gcc-patches/20250717174911.1536129-1-git@JohnEricson.me/raw";
-      hash = "sha256-Cn7rvg1FI7H/26GzSe4pv5VW/gvwbwGqivAqEeawkwk=";
-      # hash = "sha256-unPDAwW0F6ZSjSNLRiO3zcTHPKZKflK+2Yu8SYX1e8Q=";
-  })' -v  --check
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Command: `nixpkgs-review pr 576716`
+Commit: [`33b183a337e87b19a1b008211ca6e718f1db124e`](https://github.com/NixOS/nixpkgs/commit/33b183a337e87b19a1b008211ca6e718f1db124e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33b183a337e87b19a1b008211ca6e718f1db124e..pull/576716/head))
+Merge: [`ddf44f82e86349e151befaa460dd3e8ab37727a2`](https://github.com/NixOS/nixpkgs/commit/ddf44f82e86349e151befaa460dd3e8ab37727a2)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/39562213859/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ladybird
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ladybird
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ladybird
