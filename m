@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.quadprog: 0.1.13 -> 0.1.14
-Date: Wed, 21 Oct 2026 12:31:49 +0000
-Message-ID: <576817.patch.ea590be4a2d5@nixpkgs.nixlore.dev>
-In-Reply-To: <576817@nixpkgs.nixlore.dev>
-References: <576817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ss14-launcher: rename from space-station-14-launcher; fix `__structuredAttrs` typo & `makeWrapperArgs`
+Date: Wed, 21 Oct 2026 12:33:33 +0000
+Message-ID: <576621.rc4336817898@nixpkgs.nixlore.dev>
+In-Reply-To: <576621.r5599696846@nixpkgs.nixlore.dev>
+References: <576621@nixpkgs.nixlore.dev> <576621.r5599696846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576817/commits/ea590be4a2d5b1b213ac4fa82d124c897999736a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576621#discussion_r4336817898
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/quadprog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ss/ss14/package.nix b/pkgs/by-name/ss/ss14/package.nix
 
-diff --git a/pkgs/development/python-modules/quadprog/default.nix b/pkgs/development/python-modules/quadprog/default.nix
-index a0bb44548a11..5e243d9f7c29 100644
---- a/pkgs/development/python-modules/quadprog/default.nix
-+++ b/pkgs/development/python-modules/quadprog/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "quadprog";
--  version = "0.1.13";
-+  version = "0.1.14";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "quadprog";
-     repo = "quadprog";
-     rev = "v${version}";
--    hash = "sha256-8gPuqDY3ajw/+B6kJdtpq+HL+Oq2Nsy/O7m+IWzxP38=";
-+    hash = "sha256-pSiDQsSxcSZ9Wphq9zltIGOxnfRn+YuKKiI1X7N6CGc=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  pname = "SS14.Launcher";
+  pname = "ss14-launcher";
+```
