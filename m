@@ -1,15 +1,15 @@
-From: "VitorCBSB" <VitorCBSB@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: musescore
-Date: Wed, 21 Oct 2026 22:55:35 +0000
-Message-ID: <576580.closed.1792623335@nixpkgs.nixlore.dev>
-In-Reply-To: <576580@nixpkgs.nixlore.dev>
-References: <576580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grist-core: 1.7.20 -> 1.7.21
+Date: Wed, 21 Oct 2026 22:56:40 +0000
+Message-ID: <576730.merged.1792623400@nixpkgs.nixlore.dev>
+In-Reply-To: <576730@nixpkgs.nixlore.dev>
+References: <576730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576580
-X-GitHub-Login: VitorCBSB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576730
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 543f711a8f540839af214fcdd30fa9aec23d7459.
