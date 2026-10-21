@@ -1,97 +1,79 @@
 From: "rugbedbugg" <yes.par781@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ly-lock: init at 0.1.1
-Date: Wed, 21 Oct 2026 17:14:32 +0000
-Message-ID: <576925.patch.9777d41eb35a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/ly-lock: init module
+Date: Wed, 21 Oct 2026 17:14:33 +0000
+Message-ID: <576925.patch.f55ac8c5b157@nixpkgs.nixlore.dev>
 In-Reply-To: <576925@nixpkgs.nixlore.dev>
 References: <576925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576925/commits/9777d41eb35a09c1c234f8895de7e9bed092151b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576925/commits/f55ac8c5b1573463df5ff4cc000d7f6d1d055dcf
 X-GitHub-Login: rugbedbugg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ly-lock is a Wayland lock screen that draws the ly display manager's login screen, reading ly's own config.ini.
-
-https://github.com/rugbedbugg/ly-lock
+programs.ly-lock installs ly-lock and the PAM service it authenticates with. Without the PAM service ly-lock cannot unlock the session.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/ly/ly-lock/package.nix | 67 +++++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/ly/ly-lock/package.nix
+ .../manual/release-notes/rl-2611.section.md   |  2 ++
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/wayland/ly-lock.nix    | 24 +++++++++++++++++++
+ 3 files changed, 27 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/ly-lock.nix
 
-diff --git a/pkgs/by-name/ly/ly-lock/package.nix b/pkgs/by-name/ly/ly-lock/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index ce079af435ae..1f3c2cd6b6cd 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -53,6 +53,8 @@
+ 
+ - [Gradient](https://github.com/wavelens/gradient), a Nix-based continuous integration system. Available as [services.gradient](#opt-services.gradient.enable).
+ 
++- [ly-lock](https://github.com/rugbedbugg/ly-lock), a Wayland lock screen that draws the login screen of the [ly](https://codeberg.org/fairyglade/ly) display manager. Available as [programs.ly-lock](#opt-programs.ly-lock.enable).
++
+ - [Portmaster](https://safing.io/portmaster/), a privacy-focused application
+   firewall, is available through
+   [services.portmaster](#opt-services.portmaster.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index c12e7246dcf9..0a2765beab83 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -371,6 +371,7 @@
+   ./programs/wayland/hyprlock.nix
+   ./programs/wayland/kanshi.nix
+   ./programs/wayland/labwc.nix
++  ./programs/wayland/ly-lock.nix
+   ./programs/wayland/mango.nix
+   ./programs/wayland/miracle-wm.nix
+   ./programs/wayland/niri.nix
+diff --git a/nixos/modules/programs/wayland/ly-lock.nix b/nixos/modules/programs/wayland/ly-lock.nix
 new file mode 100644
-index 000000000000..137f1a24fed2
+index 000000000000..2043fd46daa8
 --- /dev/null
-+++ b/pkgs/by-name/ly/ly-lock/package.nix
-@@ -0,0 +1,67 @@
++++ b/nixos/modules/programs/wayland/ly-lock.nix
+@@ -0,0 +1,24 @@
 +{
++  config,
 +  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  wrapGAppsHook4,
-+  gobject-introspection,
-+  gtk4,
-+  gtk4-layer-shell,
++  pkgs,
++  ...
 +}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "ly-lock";
-+  version = "0.1.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "rugbedbugg";
-+    repo = "ly-lock";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GQS5POZzOM8u+3uRNWHsIvKpS32TxCpo4/Vw9SAaPdQ=";
++let
++  cfg = config.programs.ly-lock;
++in
++{
++  options.programs.ly-lock = {
++    enable = lib.mkEnableOption "ly-lock, a Wayland lock screen that looks like the ly display manager";
++    package = lib.mkPackageOption pkgs "ly-lock" { };
 +  };
 +
-+  build-system = [ python3Packages.setuptools ];
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
 +
-+  nativeBuildInputs = [
-+    wrapGAppsHook4
-+    gobject-introspection
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    gtk4-layer-shell
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    numpy
-+    pygobject3
-+    pyopengl
-+    python-pam
-+  ];
-+
-+  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
-+
-+  dontWrapGApps = true;
-+  preFixup = ''
-+    makeWrapperArgs+=(
-+      "''${gappsWrapperArgs[@]}"
-+      --set LY_LOCK_LAYER_SHELL ${gtk4-layer-shell}/lib/libgtk4-layer-shell.so.0
-+    )
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 pam/ly-lock $out/etc/pam.d/ly-lock
-+  '';
-+
-+  pythonImportsCheck = [ "ly_lock" ];
-+
-+  meta = {
-+    description = "Wayland lock screen that looks and behaves like the ly display manager";
-+    homepage = "https://github.com/rugbedbugg/ly-lock";
-+    changelog = "https://github.com/rugbedbugg/ly-lock/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.wtfpl;
-+    maintainers = with lib.maintainers; [ rugbedbugg ];
-+    mainProgram = "ly-lock";
-+    platforms = lib.platforms.linux;
++    # ly-lock authenticates through its own PAM service.
++    security.pam.services.ly-lock = { };
 +  };
-+})
++
++  meta.maintainers = with lib.maintainers; [ rugbedbugg ];
++}
