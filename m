@@ -1,27 +1,17 @@
-From: "jodizzle" <jodizzle@users.noreply.github.com>
+From: "bmckay959" <bmckay959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passage: signal pass.withExtensions that we don't have passmenu to wrap
-Date: Wed, 21 Oct 2026 14:01:49 +0000
-Message-ID: <576816.c6317985537@nixpkgs.nixlore.dev>
-In-Reply-To: <576816@nixpkgs.nixlore.dev>
-References: <576816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] php: 8.3.35 -> 8.3.36, 8.4.26 -> 8.4.27, 8.5.11 -> 8.5.12
+Date: Wed, 21 Oct 2026 14:01:57 +0000
+Message-ID: <576853.c6317988362@nixpkgs.nixlore.dev>
+In-Reply-To: <576853@nixpkgs.nixlore.dev>
+References: <576853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576816#issuecomment-6317985537
-X-GitHub-Login: jodizzle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576853#issuecomment-6317988362
+X-GitHub-Login: bmckay959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I created this one too that I think can be closed. I was doing them individually...but together makes more sense?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576816`
-Commit: `0885d570da8444464ba908c8a34d11ae7bd7eae2`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- wofi-pass
+https://github.com/NixOS/nixpkgs/pull/576854
