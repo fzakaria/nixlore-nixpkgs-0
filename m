@@ -1,38 +1,51 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop fro_ozen
-Date: Wed, 21 Oct 2026 19:32:44 +0000
-Message-ID: <576966.patch.0533eaa9a8c3@nixpkgs.nixlore.dev>
-In-Reply-To: <576966@nixpkgs.nixlore.dev>
-References: <576966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifi: mark as deprecated
+Date: Wed, 21 Oct 2026 19:34:15 +0000
+Message-ID: <576967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576966/commits/0533eaa9a8c311f48213542ca66c9e5127ad1c35
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576967
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2015, see https://github.com/NixOS/nixpkgs/issues/576595
+See discussion in https://github.com/NixOS/nixpkgs/issues/570927.
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Closes https://github.com/NixOS/nixpkgs/issues/570927.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b53c3f251ec..ce562b889d04 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10029,12 +10029,6 @@
-     githubId = 1010248;
-     name = "Frank Lanitz";
-   };
--  fro_ozen = {
--    email = "fro_ozen@gmx.de";
--    github = "froozen";
--    githubId = 1943632;
--    name = "fro_ozen";
--  };
-   frontear = {
-     name = "Ali Rizvi";
-     email = "perm-iterate-0b@icloud.com";
+GitHub: https://github.com/NixOS/nixpkgs/pull/576967
+base-commit: 4cad354c92c2bfbecb45ca4517817e6521c93894
