@@ -1,66 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop aaronschif
-Date: Wed, 21 Oct 2026 22:08:18 +0000
-Message-ID: <577055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop aaronschif
+Date: Wed, 21 Oct 2026 22:08:19 +0000
+Message-ID: <577055.patch.f77562f1b937@nixpkgs.nixlore.dev>
+In-Reply-To: <577055@nixpkgs.nixlore.dev>
+References: <577055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577055/commits/f77562f1b937e9b12ece2ebb9b134ed0432b97bb
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576595.
+Inactive since 2018, see https://github.com/NixOS/nixpkgs/issues/576595
 
-@aaronschif was last active in nixpkgs in [February 2018](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Aaaronschif). That is well past the 3 months in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), so they can be removed as a maintainer.
-
-@aaronschif, you have a week (**_until Oct 28, 2026_**) to object to this. Even if this goes through, you're welcome back anytime.
-```
-rg "aaronschif"
-maintainers/maintainer-list.nix
-501:  aaronschif = {
-502:    email = "aaronschif@gmail.com";
-503:    github = "aaronschif";
-
-pkgs/by-name/ho/homesick/package.nix
-30:      aaronschif
-```
-`homesick` keeps @nicknovitski as a maintainer, so nothing is orphaned.
-
-Prepared with AI assistance: Claude Code (claude-opus-5-5). I reviewed the change myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577055
-base-commit: 24e679d1b55c39fa88b3d58974790ea449f8fff5
+ maintainers/maintainer-list.nix      | 6 ------
+ pkgs/by-name/ho/homesick/package.nix | 5 +----
+ 2 files changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b53c3f251ec..db0abc5a6475 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -498,12 +498,6 @@
+     githubId = 806876;
+     name = "Aaron Jheng";
+   };
+-  aaronschif = {
+-    email = "aaronschif@gmail.com";
+-    github = "aaronschif";
+-    githubId = 2258953;
+-    name = "Aaron Schif";
+-  };
+   aaschmid = {
+     email = "service@aaschmid.de";
+     github = "aaschmid";
+diff --git a/pkgs/by-name/ho/homesick/package.nix b/pkgs/by-name/ho/homesick/package.nix
+index 2af627ba9b20..5a4499a3c3b3 100644
+--- a/pkgs/by-name/ho/homesick/package.nix
++++ b/pkgs/by-name/ho/homesick/package.nix
+@@ -26,10 +26,7 @@ bundlerEnv {
+     '';
+     homepage = "https://github.com/technicalpickles/homesick";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      aaronschif
+-      nicknovitski
+-    ];
++    maintainers = with lib.maintainers; [ nicknovitski ];
+     platforms = lib.platforms.unix;
+     mainProgram = "homesick";
+   };
