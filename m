@@ -1,51 +1,87 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cuda-bindings: build with cython_3_2
-Date: Wed, 21 Oct 2026 22:21:06 +0000
-Message-ID: <577065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cuda-bindings: build with cython_3_2
+Date: Wed, 21 Oct 2026 22:21:07 +0000
+Message-ID: <577065.patch.998f9aada0a2@nixpkgs.nixlore.dev>
+In-Reply-To: <577065@nixpkgs.nixlore.dev>
+References: <577065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577065/commits/998f9aada0a2ad5723c6d29c166009226c76603c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Second take on #576123. It's easier to simply build `cuda-bindings` with the required `cython_3_2`.
-
-cc @nixos/cuda-maintainers
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577065
-base-commit: feb7538a6fa8685860281bd35419c68d8626e780
+ .../python-modules/cuda-bindings/13_4.nix     | 27 +++++--------------
+ .../python-modules/cuda-bindings/default.nix  |  5 ++--
+ 2 files changed, 10 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cuda-bindings/13_4.nix b/pkgs/development/python-modules/cuda-bindings/13_4.nix
+index 8218a7919dd9..d6767bfa48ee 100644
+--- a/pkgs/development/python-modules/cuda-bindings/13_4.nix
++++ b/pkgs/development/python-modules/cuda-bindings/13_4.nix
+@@ -20,21 +20,13 @@
+       ;
+   };
+ 
+-  postPatch =
+-    # Remove cuda-pathfinder from build-system requirements
+-    ''
+-      substituteInPlace pyproject.toml \
+-        --replace-fail \
+-          '"cuda-pathfinder>=1.5",' \
+-          ""
+-    ''
+-    # Relax cython constraint: https://github.com/NVIDIA/cuda-python/pull/2771
+-    + ''
+-      substituteInPlace pyproject.toml \
+-        --replace-fail \
+-          '"cython>=3.2.5,<3.3",' \
+-          '"cython>=3.2.5",'
+-    '';
++  # Remove cuda-pathfinder from build-system requirements
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail \
++        '"cuda-pathfinder>=1.5",' \
++        ""
++  '';
+ 
+   pythonImportsCheck = [
+     "cuda.bindings.cudla"
+@@ -43,11 +35,6 @@
+   ];
+ 
+   disabledTests = [
+-    # Cython 3.3 no longer implicitly converts int to CUarray/cudaArray_t, fixed in the tests by
+-    # https://github.com/NVIDIA/cuda-python/pull/2771
+-    "test_cudart_eglFrame"
+-    "test_eglFrame"
+-
+     # Requires GPU discovery support not available in the test environment
+     "test_discover_gpus"
+ 
+diff --git a/pkgs/development/python-modules/cuda-bindings/default.nix b/pkgs/development/python-modules/cuda-bindings/default.nix
+index b36ae94ca946..d5053d73870b 100644
+--- a/pkgs/development/python-modules/cuda-bindings/default.nix
++++ b/pkgs/development/python-modules/cuda-bindings/default.nix
+@@ -7,7 +7,7 @@
+   addDriverRunpath,
+ 
+   # build-system
+-  cython,
++  cython_3_2,
+   setuptools,
+   setuptools-scm,
+   cuda-pathfinder,
+@@ -126,7 +126,8 @@ buildPythonPackage (finalAttrs: {
+   '';
+ 
+   build-system = [
+-    cython
++    # All versions pin cython<3.3
++    cython_3_2
+     setuptools
+     setuptools-scm
+   ]
