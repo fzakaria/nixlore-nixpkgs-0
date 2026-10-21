@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yalexs-ble: 4.0.5 -> 7.2.2
-Date: Wed, 21 Oct 2026 07:02:45 +0000
-Message-ID: <576655.merged.1792566165@nixpkgs.nixlore.dev>
-In-Reply-To: <576655@nixpkgs.nixlore.dev>
-References: <576655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 4.23.0 -> 4.24.0
+Date: Wed, 21 Oct 2026 07:05:13 +0000
+Message-ID: <576594.c6310165450@nixpkgs.nixlore.dev>
+In-Reply-To: <576594@nixpkgs.nixlore.dev>
+References: <576594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576655
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576594#issuecomment-6310165450
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4f353ac4a4179840c3f196a33b02053958a3f1d.
+@NixOS/nixpkgs-merge-bot merge
