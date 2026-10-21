@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazaar: 0.9.1 -> 0.9.9
-Date: Wed, 21 Oct 2026 20:26:27 +0000
-Message-ID: <563589.c6325793560@nixpkgs.nixlore.dev>
-In-Reply-To: <563589@nixpkgs.nixlore.dev>
-References: <563589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu27: init at 27.0.0
+Date: Wed, 21 Oct 2026 23:48:46 +0000
+Message-ID: <563815.r5607608356@nixpkgs.nixlore.dev>
+In-Reply-To: <563815@nixpkgs.nixlore.dev>
+References: <563815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563589#issuecomment-6325793560
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563815#pullrequestreview-5607608356
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it needs libdex from GNOME 51, the bazaar bump shouldn't be merged to `master` just yet because the libdex bump has to go through a staging cycle first until it lands on `master`.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
