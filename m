@@ -1,15 +1,17 @@
-From: "cakeforcat" <cakeforcat@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ds4u: 0.1.1 -> 0.1.3, fix build
-Date: Wed, 21 Oct 2026 21:30:01 +0000
-Message-ID: <576902.r5606482594@nixpkgs.nixlore.dev>
-In-Reply-To: <576902@nixpkgs.nixlore.dev>
-References: <576902@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Maintainers inactive for over a year
+Date: Wed, 21 Oct 2026 21:34:19 +0000
+Message-ID: <576595.c6327057824@nixpkgs.nixlore.dev>
+In-Reply-To: <576595@nixpkgs.nixlore.dev>
+References: <576595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576902#pullrequestreview-5606482594
-X-GitHub-Login: cakeforcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576595#issuecomment-6327057824
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+>      [@sarahec](https://github.com/sarahec) AFAIK, the standard is to give a weeks notice. 
+
+It is. This is just the list.
