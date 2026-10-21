@@ -1,17 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fractal-l" <fractal-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns: 5.1.4 -> 5.1.5
-Date: Wed, 21 Oct 2026 22:58:28 +0000
-Message-ID: <576814.c6328427823@nixpkgs.nixlore.dev>
-In-Reply-To: <576814@nixpkgs.nixlore.dev>
-References: <576814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] telegram-desktop: 7.3.1 -> 7.3.2
+Date: Wed, 21 Oct 2026 23:00:59 +0000
+Message-ID: <576625.c6328465223@nixpkgs.nixlore.dev>
+In-Reply-To: <576625@nixpkgs.nixlore.dev>
+References: <576625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576814#issuecomment-6328427823
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576625#issuecomment-6328465223
+X-GitHub-Login: fractal-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> release-26.05 is on 5.0.x, need an manual update.
+## `nixpkgs-review` result
 
-See https://github.com/NixOS/nixpkgs/pull/577091
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576625`
+Commit: `1f45dce204f113ac96ecbf2bf9a04a2f84fe1e82`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- _64gram
+- telegram-desktop
+- materialgram
+- kotatogram-desktop
+- ayugram-desktop
