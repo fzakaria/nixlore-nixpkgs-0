@@ -1,40 +1,17 @@
-From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-{,{demo,headless,space-age}-}experimental: 2.1.22 -> 2.1.23
-Date: Wed, 21 Oct 2026 04:46:44 +0000
-Message-ID: <576679.c6308278011@nixpkgs.nixlore.dev>
-In-Reply-To: <576679@nixpkgs.nixlore.dev>
-References: <576679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyjwt: fix build on sandboxed Darwin
+Date: Wed, 21 Oct 2026 04:47:28 +0000
+Message-ID: <576684.r5595076328@nixpkgs.nixlore.dev>
+In-Reply-To: <576684@nixpkgs.nixlore.dev>
+References: <576684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576679#issuecomment-6308278011
-X-GitHub-Login: ulic-youthlic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576684#pullrequestreview-5595076328
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576679`
-Commit: `0267168c6d6faf830e33de8b823cbf7f8aadf81a`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- factorio-headless-experimental
-- factorio-demo-experimental
-- factorio-experimental
-- factorio-space-age-experimental
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- factorio-headless-experimental
-- factorio-demo-experimental
-- factorio-space-age-experimental
-- factorio-experimental
+The PR's base branch is set to `master`, but this PR causes 2301 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
