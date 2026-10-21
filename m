@@ -1,18 +1,27 @@
-From: "bohanubis" <bohanubis@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.acpi_call: install module through modules_install
-Date: Wed, 21 Oct 2026 18:31:03 +0000
-Message-ID: <575394.c6323531170@nixpkgs.nixlore.dev>
-In-Reply-To: <575394@nixpkgs.nixlore.dev>
-References: <575394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wla-dx: 10.6 -> 10.7
+Date: Wed, 21 Oct 2026 18:41:46 +0000
+Message-ID: <575214.c6323740643@nixpkgs.nixlore.dev>
+In-Reply-To: <575214@nixpkgs.nixlore.dev>
+References: <575214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575394#issuecomment-6323531170
-X-GitHub-Login: bohanubis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575214#issuecomment-6323740643
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so I figured it out
-(tbh I have no idea how I spent 3 hours on this not being able to read that installphase changed to postinstall (Im blind))
+## `nixpkgs-review` result
 
-anyway can confirm that this works with kernel 7.3 at least
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575214`
+Commit: `29f68c74333f057447bc3ab9daf3519949a503f1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- wla-dx
