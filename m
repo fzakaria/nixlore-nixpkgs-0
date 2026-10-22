@@ -1,45 +1,30 @@
-From: "necerlend" <erlend@oncoimmunity.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixi: 0.82.0 -> 0.82.1
-Date: Thu, 22 Oct 2026 12:56:12 +0000
-Message-ID: <577363.patch.9b5322106bd5@nixpkgs.nixlore.dev>
-In-Reply-To: <577363@nixpkgs.nixlore.dev>
-References: <577363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] dprint: 0.54.0 -> 0.55.1
+Date: Thu, 22 Oct 2026 12:57:54 +0000
+Message-ID: <577196.c6341324133@nixpkgs.nixlore.dev>
+In-Reply-To: <577196@nixpkgs.nixlore.dev>
+References: <577196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577363/commits/9b5322106bd5aeaae8841abae8aaa878d399c73b
-X-GitHub-Login: necerlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577196#issuecomment-6341324133
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/prefix-dev/pixi/compare/v0.82.0...v0.82.1
+@kachick wants to merge this PR.
 
-Changelog: https://pixi.sh/latest/CHANGELOG
----
- pkgs/by-name/pi/pixi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kachick is a maintainer of all touched packages on the release-26.05 branch.
 
-diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
-index baa72d1c3e20..468f49f4c689 100644
---- a/pkgs/by-name/pi/pixi/package.nix
-+++ b/pkgs/by-name/pi/pixi/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pixi";
--  version = "0.82.0";
-+  version = "0.82.1";
- 
-   src = fetchFromGitHub {
-     owner = "prefix-dev";
-     repo = "pixi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EKUnOZpo0aG2kykpyzKcChOHHyzqcSUC5AwUXsbZJdc=";
-+    hash = "sha256-zzYQ7iv7Un0TSYp0QYRqTg8VTyZSYzzuid4gI/Sr4uw=";
-   };
- 
--  cargoHash = "sha256-8cWlblwbWmq2Z5U0fgjLkZh8+GI9kRHDClJLw5iLL+0=";
-+  cargoHash = "sha256-BxW4V4DU4CjTLUJQjPGnMU3+O8ZGKiGsaMtgstFa2fM=";
- 
-   nativeBuildInputs = [
-     pkg-config
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
