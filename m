@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-top: 0.6.4 -> 0.6.5
-Date: Thu, 22 Oct 2026 07:08:11 +0000
-Message-ID: <576983.merged.1792652891@nixpkgs.nixlore.dev>
-In-Reply-To: <576983@nixpkgs.nixlore.dev>
-References: <576983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] snipe-it: 8.7.2 -> 8.8.1
+Date: Thu, 22 Oct 2026 07:14:03 +0000
+Message-ID: <577044.r5610496328@nixpkgs.nixlore.dev>
+In-Reply-To: <577044@nixpkgs.nixlore.dev>
+References: <577044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576983
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577044#pullrequestreview-5610496328
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74d2a017dda698a74459191745ad35e2fd1e5847.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
