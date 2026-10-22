@@ -1,31 +1,27 @@
-From: "wizardlink" <wizardlink@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miraclecast: 1.0-unstable-2024-07-13 -> 1.0-unstable-2026-03-10
-Date: Thu, 22 Oct 2026 02:43:52 +0000
-Message-ID: <574434.r5608666942@nixpkgs.nixlore.dev>
-In-Reply-To: <574434@nixpkgs.nixlore.dev>
-References: <574434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beansprout: init at 1.1.1
+Date: Thu, 22 Oct 2026 06:32:47 +0000
+Message-ID: <574533.rc4345234461@nixpkgs.nixlore.dev>
+In-Reply-To: <574533.patch.f833c593fbfd@nixpkgs.nixlore.dev>
+References: <574533@nixpkgs.nixlore.dev> <574533.patch.f833c593fbfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574434#pullrequestreview-5608666942
-X-GitHub-Login: wizardlink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574533#discussion_r4345234461
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/be/beansprout/package.nix b/pkgs/by-name/be/beansprout/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    mainProgram = "beansprout";
+> +    inherit (zig.meta) platforms;
+> +
+> +    description = "DWM-style tiling window manager with built-in wallpaper and a clock/bar, written in Zig with configuration in Kdl";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574434`
-Commit: `68519e2d0dd8caa7d0a0b88cd1c69a22e342b095`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- miraclecast
-
-Reviewed-by: wizardlink <wizardlink@users.noreply.github.com>
+can we make kdl all caps
