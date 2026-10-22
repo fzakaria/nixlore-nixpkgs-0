@@ -1,49 +1,61 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vesktop: 1.6.7 -> 1.6.8
-Date: Thu, 22 Oct 2026 08:23:33 +0000
-Message-ID: <577234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vesktop: 1.6.7 -> 1.6.8
+Date: Thu, 22 Oct 2026 08:23:34 +0000
+Message-ID: <577234.patch.41365242cf1d@nixpkgs.nixlore.dev>
+In-Reply-To: <577234@nixpkgs.nixlore.dev>
+References: <577234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577234/commits/41365242cf1d18ac36a2c5cc05e0be86a88e46ea
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Vencord/Vesktop/releases/tag/v1.6.8
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577234
-base-commit: 2cd4a42c5591b1cfc1168fba6b4ed80b6e772d94
+ pkgs/by-name/ve/vesktop/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index 0b4144615241..5400acb51df6 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -8,7 +8,7 @@
+   makeDesktopItem,
+   copyDesktopItems,
+   vencord,
+-  electron_43,
++  electron_44,
+   libicns,
+   pipewire,
+   libpulseaudio,
+@@ -26,17 +26,17 @@
+   withSystemVencord ? false,
+ }:
+ let
+-  electron = electron_43;
++  electron = electron_44;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vesktop";
+-  version = "1.6.7";
++  version = "1.6.8";
+ 
+   src = fetchFromGitHub {
+     owner = "Vencord";
+     repo = "Vesktop";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Y74FIqcY26Dizz+DoY+r8caOfX+4/VmiEbmhcOpMHqE=";
++    hash = "sha256-K7vgEtHf8047mge06KsoAJeg0v2leHgGbADW0rSfoXQ=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_11;
+     fetcherVersion = 4;
+-    hash = "sha256-AK+ZbylpG7iKWKsIA0nfFfZYP7HaTCTSeDbNUFx/iY4=";
++    hash = "sha256-7wzkmGaXx1t43zNAWsocKJy12ib9CUoDNN3d9unoahg=";
+   };
+ 
+   nativeBuildInputs = [
