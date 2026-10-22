@@ -1,19 +1,17 @@
 From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spike: 1.1.0-unstable-2024-09-21 -> 1.1.0-unstable-2026-10-20, riscv-pk: 1.0.0-unstable-2024-10-09 -> 1.0.0-unstable-2025-09-18
-Date: Thu, 22 Oct 2026 06:54:39 +0000
-Message-ID: <576649.r5610308899@nixpkgs.nixlore.dev>
-In-Reply-To: <576649@nixpkgs.nixlore.dev>
-References: <576649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] libsndfile: add patches for CVE-2024-50612, CVE-2026-37555
+Date: Thu, 22 Oct 2026 06:56:08 +0000
+Message-ID: <576771.r5610326364@nixpkgs.nixlore.dev>
+In-Reply-To: <576771@nixpkgs.nixlore.dev>
+References: <576771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576649#pullrequestreview-5610308899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576771#pullrequestreview-5610326364
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
-
-Thanks for updating.
 
 Reviewed-by: blitz <blitz@users.noreply.github.com>
