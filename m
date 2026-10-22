@@ -1,15 +1,15 @@
 From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/29] lazysql: modernize (#570040)
-Date: Thu, 22 Oct 2026 16:32:20 +0000
-Message-ID: <577444.patch.163f78c0af1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/29] nodtool: 2.0.0-alpha.9 -> 2.0.0-alpha.12, fix update script (#575629)
+Date: Thu, 22 Oct 2026 16:32:21 +0000
+Message-ID: <577444.patch.600c9778cb5a@nixpkgs.nixlore.dev>
 In-Reply-To: <577444@nixpkgs.nixlore.dev>
 References: <577444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577444/commits/163f78c0af1fe5733e22f175cb53d6660f0224d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577444/commits/600c9778cb5a68c2be8d2c27cbcb756972e5a809
 X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 163f78c0af1fe5733e22f175cb53d6660f0224d8 is a merge and has no patch of its own.]
+[nixlore: commit 600c9778cb5a68c2be8d2c27cbcb756972e5a809 is a merge and has no patch of its own.]
