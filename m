@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsrpc: 0.28.0 -> 0.29.0
+Subject: Re: [PATCH 0/3] f3d: 3.5.0 -> 4.0.0
 Date: Thu, 22 Oct 2026 20:49:15 +0000
-Message-ID: <577447.merged.1792702155@nixpkgs.nixlore.dev>
-In-Reply-To: <577447@nixpkgs.nixlore.dev>
-References: <577447@nixpkgs.nixlore.dev>
+Message-ID: <577488.merged.1792702155@nixpkgs.nixlore.dev>
+In-Reply-To: <577488@nixpkgs.nixlore.dev>
+References: <577488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577447
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577488
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fed63400614a930b1d888cbda332075c24d3144d.
+Merged into master as 2fb38ad8cd48c6bbc879c4a61ddde4592aaa7198.
