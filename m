@@ -1,31 +1,20 @@
-From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-swap: fix config example url
-Date: Thu, 22 Oct 2026 08:54:57 +0000
-Message-ID: <577251.patch.d0ffd00fd9f2@nixpkgs.nixlore.dev>
-In-Reply-To: <577251@nixpkgs.nixlore.dev>
-References: <577251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: 2.7.12 -> 2.8.0
+Date: Thu, 22 Oct 2026 08:58:05 +0000
+Message-ID: <577117.rc4346406134@nixpkgs.nixlore.dev>
+In-Reply-To: <577117.patch.a3c381642667@nixpkgs.nixlore.dev>
+References: <577117@nixpkgs.nixlore.dev> <577117.patch.a3c381642667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577251/commits/d0ffd00fd9f2daa3363f8dcd2eac1f5f74c4340c
-X-GitHub-Login: fidgetingbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577117#discussion_r4346406134
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/llama-swap.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ke/keepassxc/package.nix b/pkgs/by-name/ke/keepassxc/package.nix
+> @@ -168,28 +151,23 @@ stdenv.mkDerivation (finalAttrs: {
+>      curl
 
-diff --git a/nixos/modules/services/networking/llama-swap.nix b/nixos/modules/services/networking/llama-swap.nix
-index 0a838afd155f..8cd00e570572 100644
---- a/nixos/modules/services/networking/llama-swap.nix
-+++ b/nixos/modules/services/networking/llama-swap.nix
-@@ -95,7 +95,7 @@ in
-     settings = lib.mkOption {
-       type = lib.types.submodule { freeformType = settingsFormat.type; };
-       description = ''
--        llama-swap configuration. Refer to the [llama-swap example configuration](https://github.com/mostlygeek/llama-swap/blob/main/config.example.yaml)
-+        llama-swap configuration. Refer to the [llama-swap example configuration](https://github.com/mostlygeek/llama-swap/blob/main/docs/config.example.yaml)
-         for details on supported values.
-       '';
-       example = lib.literalExpression ''
+Seems like curl is unused 
+https://github.com/keepassxreboot/keepassxc/commit/056bbaa92169152ca96466615b1cd77a272998c6#diff-0504d0e7dcab5a47554075f2e367bcc14ca3eaff1148c90d096ddb233d098c18L31-L192
