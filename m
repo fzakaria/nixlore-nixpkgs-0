@@ -1,74 +1,15 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "PharosFox" <PharosFox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obfs4: 0.8.1 -> 0.9.0
-Date: Thu, 22 Oct 2026 21:59:08 +0000
-Message-ID: <577546.patch.ce91a197c1e0@nixpkgs.nixlore.dev>
-In-Reply-To: <577546@nixpkgs.nixlore.dev>
-References: <577546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtubedr: fix hash mismatch
+Date: Thu, 22 Oct 2026 21:59:32 +0000
+Message-ID: <577523.c6352237514@nixpkgs.nixlore.dev>
+In-Reply-To: <577523@nixpkgs.nixlore.dev>
+References: <577523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577546/commits/ce91a197c1e055b5468afe2a79d20042bd2afe20
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577523#issuecomment-6352237514
+X-GitHub-Login: PharosFox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird/-/blob/0.9.0/ChangeLog
-diff: https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird/-/compare/lyrebird-0.8.1...0.9.0
-
-tag format changed as well. tried to make sensible changes wherever that happened.
----
- pkgs/by-name/ob/obfs4/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/ob/obfs4/package.nix b/pkgs/by-name/ob/obfs4/package.nix
-index 6e1c34fa9d60..5aabf5eb28a9 100644
---- a/pkgs/by-name/ob/obfs4/package.nix
-+++ b/pkgs/by-name/ob/obfs4/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "obfs4";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.torproject.org";
-@@ -18,11 +18,11 @@ buildGoModule (finalAttrs: {
-     # We don't use pname = lyrebird and we use the old obfs4 name as the first
-     # will collide with lyrebird Gtk3 program.
-     repo = "lyrebird";
--    tag = "lyrebird-${finalAttrs.version}";
--    hash = "sha256-KI9tGQomqSbiW8itxQ72rPwL67LVTmP110FrYVELr5w=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-6zxGK6ZbYBEtsmlpNvQ9TVpiPPYKYv2hAE8Sq6mc/GM=";
-   };
- 
--  vendorHash = "sha256-AlLRJieCiCLQPbqT+0J3Zxe73ryNB8MQkAyHsU+wr2A=";
-+  vendorHash = "sha256-73ynRbmX3/Czv9juBbNA3/d0kPks222pfCnkVit8MpY=";
- 
-   ldflags = [
-     "-s"
-@@ -40,11 +40,12 @@ buildGoModule (finalAttrs: {
-   '';
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
--  versionCheckProgramArg = "--version";
-   doInstallCheck = true;
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru.updateScript = nix-update-script {
--    extraArgs = [ "--version-regex=^lyrebird-(\\d+\\.\\d+\\.\\d+)$" ];
-+    extraArgs = [ "--version-regex=^(\\d+\\.\\d+\\.\\d+)$" ];
-   };
- 
-   meta = {
-@@ -61,7 +62,7 @@ buildGoModule (finalAttrs: {
-       multiple pluggable transports.
-     '';
-     homepage = "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird";
--    changelog = "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird/-/blob/lyrebird-${finalAttrs.version}/ChangeLog";
-+    changelog = "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird/-/blob/${finalAttrs.version}/ChangeLog";
-     license = with lib.licenses; [
-       bsd2
-       bsd3
+Looks good from me, thank you
