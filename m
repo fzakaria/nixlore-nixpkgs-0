@@ -1,31 +1,18 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yb: 0.5.2 -> 0.7.2
-Date: Thu, 22 Oct 2026 22:16:46 +0000
-Message-ID: <574353.c6352516754@nixpkgs.nixlore.dev>
-In-Reply-To: <574353@nixpkgs.nixlore.dev>
-References: <574353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] release.nix: channel block for all supported systems
+Date: Thu, 22 Oct 2026 23:18:31 +0000
+Message-ID: <574420.c6353456958@nixpkgs.nixlore.dev>
+In-Reply-To: <574420@nixpkgs.nixlore.dev>
+References: <574420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574353#issuecomment-6352516754
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574420#issuecomment-6353456958
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+If this would be implemented it probably also needs an adjustment in the docs:
+https://nixos.org/manual/nixpkgs/unstable/#sec-platform-breakdown
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574353 --package nixosTests.yb --package yb`
-Commit: `098bec6b8e3907c725389f2674bf0991c60c6079`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.yb
-
-  :white_check_mark: 1 package built:
-
-- yb
+Whether channel blocking for all supported systems is sensible (with the current build infra) i can't say. I'm a bit skeptical though.
