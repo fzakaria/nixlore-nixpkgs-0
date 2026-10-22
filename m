@@ -1,30 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starlark: 0-unstable-2026-10-05 -> 0-unstable-2026-10-21
-Date: Thu, 22 Oct 2026 01:03:04 +0000
-Message-ID: <577060.c6330118527@nixpkgs.nixlore.dev>
-In-Reply-To: <577060@nixpkgs.nixlore.dev>
-References: <577060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia-bin: use cacert bundle instead of vendored CA bundle
+Date: Thu, 22 Oct 2026 01:07:08 +0000
+Message-ID: <577130.rc4343561285@nixpkgs.nixlore.dev>
+In-Reply-To: <577130.patch.96a7df638f97@nixpkgs.nixlore.dev>
+References: <577130@nixpkgs.nixlore.dev> <577130.patch.96a7df638f97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577060#issuecomment-6330118527
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577130#discussion_r4343561285
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjheng wants to merge this PR.
+> diff --git a/pkgs/development/compilers/julia/generic-bin.nix b/pkgs/development/compilers/julia/generic-bin.nix
+> @@ -104,6 +105,7 @@ stdenv.mkDerivation {
+>    installPhase = ''
+>      runHook preInstall
+>      cp -r . $out
+> +    ln -sf ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt $out/share/julia/cert.pem
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Overall LGTM, but I think it works with the regular `etc/ssl/certs/ca-bundle.crt` too?
