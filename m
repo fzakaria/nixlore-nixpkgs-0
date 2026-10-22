@@ -1,53 +1,66 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.typer: fix test_file_error with many xdist workers
-Date: Thu, 22 Oct 2026 06:50:51 +0000
-Message-ID: <577207.patch.7b68a3f2a31c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.typer: cleanup
+Date: Thu, 22 Oct 2026 06:50:52 +0000
+Message-ID: <577207.patch.bf1f33ba079a@nixpkgs.nixlore.dev>
 In-Reply-To: <577207@nixpkgs.nixlore.dev>
 References: <577207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577207/commits/7b68a3f2a31ce670db7bc8b5a48f3c09c5dcb258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577207/commits/bf1f33ba079a4bda547538c88169f6eb711cab3e
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test_file_error checks that the tmp_path file name appears in the error
-panel. From pytest-xdist worker gw10 onwards the path is one character
-longer, and rich wraps it at the default 80 columns in the middle of
-"cannot-open.txt", so the check fails whenever the build has 11 or more
-cores. Hydra builds with 2 workers, which is why it passes there.
-
-Upstream's scripts/test.sh sets TERMINAL_WIDTH=3000 before running
-pytest; do the same.
-
-Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/development/python-modules/typer/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ .../development/python-modules/typer/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
-index cc8c577597c0..ab4c0454a754 100644
+index ab4c0454a754..0a413f8a1024 100644
 --- a/pkgs/development/python-modules/typer/default.nix
 +++ b/pkgs/development/python-modules/typer/default.nix
-@@ -65,10 +65,17 @@ buildPythonPackage rec {
-     procps
-   ];
+@@ -19,7 +19,7 @@
+   procps,
+ }:
  
--  preCheck = ''
-+  preCheck =
-     # Fix "No module named 'tests'" error in tests/test_types_file.py::test_binary_stderr
--    export PYTHONPATH="$PWD:$PYTHONPATH"
--  '';
-+    ''
-+      export PYTHONPATH="$PWD:$PYTHONPATH"
-+    ''
-+    # Match upstream's scripts/test.sh. Otherwise rich wraps output at 80 columns, and
-+    # test_file_error fails with 11 or more xdist workers (popen-gw10 and up), whose longer tmp_path
-+    # gets split mid-name.
-+    + ''
-+      export TERMINAL_WIDTH=3000
-+    '';
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "typer";
+   version = "0.27.2";
+   pyproject = true;
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "fastapi";
+     repo = "typer";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-vBHSJoyIQawkqqhbPJGKzPjBPm42OR/Ref/k6XFJTi8=";
+   };
  
-   pythonImportsCheck = [ "typer" ];
- 
+@@ -37,9 +37,11 @@ buildPythonPackage rec {
+       sed -z -i 's/"-m",\n\?\s*"coverage",\n\?\s*"run",//g' "$f"
+       sed -i 's/-m coverage run//g' "$f"
+     done
+-    # These are already included in the PYTHONPATH.
+-    # Overriding PYTHONPATH breaks the tests when executed by Nix
+-    # ("No module named 'typer'" error) because it's used to find `typer` too.
++  ''
++  # These are already included in the PYTHONPATH.
++  # Overriding PYTHONPATH breaks the tests when executed by Nix ("No module named 'typer'" error)
++  # because it's used to find `typer` too.
++  + ''
+     substituteInPlace tests/test_tutorial/test_subcommands/test_tutorial001.py \
+       --replace-fail 'env["PYTHONPATH"] = ":".join(list(tutorial001_py310.__path__))' ""
+     substituteInPlace tests/test_tutorial/test_subcommands/test_tutorial003.py \
+@@ -82,8 +84,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library for building CLI applications";
+     homepage = "https://typer.tiangolo.com/";
+-    changelog = "https://github.com/tiangolo/typer/releases/tag/${version}";
++    changelog = "https://github.com/tiangolo/typer/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ winpat ];
+   };
+-}
++})
