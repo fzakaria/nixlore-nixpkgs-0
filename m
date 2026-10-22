@@ -1,47 +1,46 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libsForQt5.fcitx5-qt, qt6Packages.fcitx5-qt: modernize a bit
-Date: Thu, 22 Oct 2026 17:50:59 +0000
-Message-ID: <577473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fcitx5-qt: use `finalAttrs` and `tag`
+Date: Thu, 22 Oct 2026 17:51:00 +0000
+Message-ID: <577473.patch.77d35bd25053@nixpkgs.nixlore.dev>
+In-Reply-To: <577473@nixpkgs.nixlore.dev>
+References: <577473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577473/commits/77d35bd25053cb6758b6f32a5df519a886fcb8b2
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+this does not change the derivation
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577473
-base-commit: 4957d0ba5064595afe91b16213a4f412068a3f74
+ pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
+index 4d6c8c9c43e1..cf6653ea087b 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
+@@ -14,14 +14,14 @@
+ let
+   majorVersion = lib.versions.major qtbase.version;
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "fcitx5-qt${majorVersion}";
+   version = "5.1.16";
+ 
+   src = fetchFromGitHub {
+     owner = "fcitx";
+     repo = "fcitx5-qt";
+-    rev = version;
++    tag = finalAttrs.version;
+     hash = "sha256-UJxO+1F9fj6dZKyex680W1fHh+azoQGQAsLPSEQ8dHI=";
+   };
+ 
+@@ -61,4 +61,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ poscat ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
