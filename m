@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] music-assistant-desktop: 0.7.1 -> 0.7.2
-Date: Thu, 22 Oct 2026 01:21:34 +0000
-Message-ID: <576233.merged.1792632094@nixpkgs.nixlore.dev>
-In-Reply-To: <576233@nixpkgs.nixlore.dev>
-References: <576233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-elixir: 0.17.0 -> 0.17.1
+Date: Thu, 22 Oct 2026 01:55:18 +0000
+Message-ID: <576201.c6330802247@nixpkgs.nixlore.dev>
+In-Reply-To: <576201@nixpkgs.nixlore.dev>
+References: <576201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576233
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576201#issuecomment-6330802247
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec23913a092c95110ec438796c55c30e7c4ec022.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576201`
+Commit: `6daad1c685599fb0329f5786f48318779156ef91`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- protoc-gen-elixir
