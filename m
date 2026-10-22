@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/OWNERS: add booxter for thunderbird wrapper
-Date: Thu, 22 Oct 2026 17:36:53 +0000
-Message-ID: <574677.merged.1792690613@nixpkgs.nixlore.dev>
-In-Reply-To: <574677@nixpkgs.nixlore.dev>
-References: <574677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buzz-cli: fix darwin UUID reproducibility
+Date: Thu, 22 Oct 2026 19:33:12 +0000
+Message-ID: <574661.r5619792584@nixpkgs.nixlore.dev>
+In-Reply-To: <574661@nixpkgs.nixlore.dev>
+References: <574661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574677
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574661#pullrequestreview-5619792584
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5eb0a6bfa90b9f99812b276b5f56b06814832a1.
+Approved.
+
+Looks good, thanks. ring stays at 0.17.14 in the current release (desktop-v0.5.28) and on Buzz main, so this survives the next bump. (Reviewed with help from Claude Code.)
+
+Reviewed-by: kleinbem <kleinbem@users.noreply.github.com>
