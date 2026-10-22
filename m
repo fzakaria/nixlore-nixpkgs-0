@@ -1,34 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libsForQt5.fcitx5-qt, qt6Packages.fcitx5-qt: modernize a bit
-Date: Thu, 22 Oct 2026 18:16:28 +0000
-Message-ID: <577473.c6347965232@nixpkgs.nixlore.dev>
-In-Reply-To: <577473@nixpkgs.nixlore.dev>
-References: <577473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.isort: 8.0.1 -> 9.0.2
+Date: Thu, 22 Oct 2026 18:16:38 +0000
+Message-ID: <577484.r5618836822@nixpkgs.nixlore.dev>
+In-Reply-To: <577484@nixpkgs.nixlore.dev>
+References: <577484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577473#issuecomment-6347965232
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577484#pullrequestreview-5618836822
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 577473`
-Commit: `f8016829f059936cf90796bf9d0aafe82f611792`
-
----
-### `x86_64-linux`
-
-  ✅ 8 packages built:
-
-- kdePackages.fcitx5-chinese-addons (qt6Packages.fcitx5-chinese-addons)
-- fcitx5-sitelen-pona
-- kdePackages.fcitx5-qt (qt6Packages.fcitx5-qt)
-- kdePackages.fcitx5-skk-qt (qt6Packages.fcitx5-skk-qt)
-- kdePackages.fcitx5-unikey (qt6Packages.fcitx5-unikey)
-- kdePackages.fcitx5-configtool (qt6Packages.fcitx5-configtool)
-- kdePackages.fcitx5-with-addons (qt6Packages.fcitx5-with-addons)
-- libsForQt5.fcitx5-qt
+The PR's base branch is set to `master`, but this PR causes 2759 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
