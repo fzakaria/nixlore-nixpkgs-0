@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "rub-br" <rub-br@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.{bioutils,biocommons-seqrepo,hgvs,ga4gh,refgen-detector}: init
-Date: Thu, 22 Oct 2026 07:05:52 +0000
-Message-ID: <564215.r5610371978@nixpkgs.nixlore.dev>
-In-Reply-To: <564215@nixpkgs.nixlore.dev>
-References: <564215@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 13:03:24 +0000
+Message-ID: <564215.rc4348642982@nixpkgs.nixlore.dev>
+In-Reply-To: <564215.rc4345438572@nixpkgs.nixlore.dev>
+References: <564215@nixpkgs.nixlore.dev> <564215.rc4345438572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564215#pullrequestreview-5610371978
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564215#discussion_r4348642982
+X-GitHub-Login: rub-br
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, sorry it took a while to review this. There are some issues I've mentioned below, with the `setuptools-scm` pinning being the biggest blocker.
+> diff --git a/pkgs/development/python-modules/refgen-detector/default.nix b/pkgs/development/python-modules/refgen-detector/default.nix
+
+Coincidence has it that they had a new release no later than yesterday, which is tagged, so I changed to the latest.
