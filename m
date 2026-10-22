@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.nvidia-modelopt: init at 0.47.0
+Subject: [PATCH 2/2] python3Packages.torch-tensorrt: init at 2.13.0
 Date: Thu, 22 Oct 2026 06:14:27 +0000
-Message-ID: <577198.patch.e350ed2b5d45@nixpkgs.nixlore.dev>
-In-Reply-To: <577198@nixpkgs.nixlore.dev>
-References: <577198@nixpkgs.nixlore.dev>
+Message-ID: <577199.patch.3c8f5219a7f0@nixpkgs.nixlore.dev>
+In-Reply-To: <577199@nixpkgs.nixlore.dev>
+References: <577199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577198/commits/e350ed2b5d4525e4cf83f71f0b9613fbfe7f3bab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577199/commits/3c8f5219a7f03ab95107ab405b5ccef00df677cf
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,322 +14,180 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../nvidia-modelopt/default.nix               | 295 ++++++++++++++++++
+ .../python-modules/torch-tensorrt/default.nix | 153 ++++++++++++++++++
  pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 297 insertions(+)
- create mode 100644 pkgs/development/python-modules/nvidia-modelopt/default.nix
+ 2 files changed, 155 insertions(+)
+ create mode 100644 pkgs/development/python-modules/torch-tensorrt/default.nix
 
-diff --git a/pkgs/development/python-modules/nvidia-modelopt/default.nix b/pkgs/development/python-modules/nvidia-modelopt/default.nix
+diff --git a/pkgs/development/python-modules/torch-tensorrt/default.nix b/pkgs/development/python-modules/torch-tensorrt/default.nix
 new file mode 100644
-index 000000000000..b1905dbba2f4
+index 000000000000..f70b9f7ca579
 --- /dev/null
-+++ b/pkgs/development/python-modules/nvidia-modelopt/default.nix
-@@ -0,0 +1,295 @@
++++ b/pkgs/development/python-modules/torch-tensorrt/default.nix
+@@ -0,0 +1,153 @@
 +{
 +  lib,
-+  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  fetchpatch2,
-+
-+  nix-update-script,
-+  python,
++  fetchpatch,
++  cudaPackages,
 +
 +  # build-system
++  pyyaml,
 +  setuptools,
-+  setuptools-scm,
 +
 +  # dependencies
-+  huggingface-hub,
-+  ninja,
++  dllist,
++  filelock,
 +  numpy,
-+  nvidia-ml-py,
-+  omegaconf,
 +  packaging,
-+  pulp,
-+  pydantic,
-+  pyyaml,
-+  regex,
-+  rich,
-+  safetensors,
-+  scipy,
++  psutil,
++  tensorrt,
 +  torch,
-+  tqdm,
++  typing-extensions,
 +
 +  # optional-dependencies
-+  accelerate,
-+  cppimport,
-+  datasets,
-+  deepspeed,
-+  diffusers,
-+  fire,
-+  hydra-core,
-+  immutabledict,
-+  lief,
-+  lru-dict,
-+  ml-dtypes,
-+  nltk,
-+  onnx,
-+  onnx-graphsurgeon,
-+  onnxconverter-common,
-+  onnxruntime,
-+  onnxscript,
-+  onnxslim,
-+  pandas,
-+  peft,
-+  polygraphy,
-+  sentencepiece,
-+  tiktoken,
-+  transformers,
-+  typeguard,
++  cuda-core,
 +
 +  # tests
-+  pytest-timeout,
++  expecttest,
++  parameterized,
 +  pytestCheckHook,
-+  timm,
-+  torch-geometric,
-+  torchvision,
-+  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "nvidia-modelopt";
-+  version = "0.47.0";
++  pname = "torch-tensorrt";
++  # Releases track PyTorch minor versions (each requires torch>=X.Y,<X.(Y+1)); keep this in step with torch.
++  version = "2.13.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "NVIDIA";
-+    repo = "Model-Optimizer";
-+    tag = finalAttrs.version;
-+    hash = "sha256-kvvyPPZ8APbN8kvT7fOqX5uxuzA6MTWY/4CEEKbSh8U=";
++    owner = "pytorch";
++    repo = "TensorRT";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZDfYZev9NdvWKmo76iUEKA8vmxJT6AmL8FklD3Hu2Tk=";
 +  };
 +
 +  patches = [
-+    # Import requests and huggingface_hub only where they are used, so `import modelopt.torch` works without the hf
-+    # extra (and without requests, which nothing declares)
-+    # https://github.com/NVIDIA/Model-Optimizer/pull/2671
-+    (fetchpatch2 {
-+      name = "fix-import-without-hf-extra.patch";
-+      url = "https://github.com/NVIDIA/Model-Optimizer/commit/d7cbff3486a3ffb1a357e32d9810da0bfc649709.patch?full_index=1";
-+      excludes = [ "CHANGELOG.rst" ];
-+      hash = "sha256-td8b9S+Ly13sI1i6GvdB085dbdC5o0efj4vej6fYBsY=";
-+    })
-+    # Run the column-major ONNX tests without onnxruntime's graph optimizations: since 1.25, onnxruntime fuses one graph
-+    # into MatMulNBits, so the pair no longer computes the same thing
-+    # https://github.com/NVIDIA/Model-Optimizer/pull/2809
-+    (fetchpatch2 {
-+      name = "column-major-tests-without-ort-fusions.patch";
-+      url = "https://github.com/NVIDIA/Model-Optimizer/commit/786b84e4a5ecd26575f688595616653d9e4cf50c.patch?full_index=1";
-+      includes = [ "tests/unit/onnx/quantization/test_qdq_utils.py" ];
-+      hunks = [
-+        1
-+        2
-+        3
-+        4
-+      ];
-+      hash = "sha256-EsZu7917KV2DOVU6Ff3l4L+1ptvEbGb7bNszG++LoGg=";
-+    })
-+    # Allow setuptools-scm 10, which Nixpkgs has, as a build requirement again
-+    # https://github.com/NVIDIA/Model-Optimizer/pull/3022
-+    (fetchpatch2 {
-+      name = "allow-setuptools-scm-10.patch";
-+      url = "https://github.com/NVIDIA/Model-Optimizer/commit/607263d4b00b48eba2972e94af8b67666a67048a.patch?full_index=1";
-+      hash = "sha256-ezf36wbLjg4CLrsU9Tj18CNNCMB3uWYwiMJvkmX6Ruw=";
++    # Don't query the CUDA device on import (`import torch_tensorrt` fails without a GPU, as in pythonImportsCheck)
++    # https://github.com/pytorch/TensorRT/pull/4504
++    (fetchpatch {
++      name = "fix-cpu-only-import.patch";
++      url = "https://github.com/pytorch/TensorRT/commit/1caa73d0748391700d53ef4c3c66d1a78650766f.patch";
++      hash = "sha256-wCv+xXjjohW/b2WciwWCJVOe9qkYB8icttxFDDKqOo4=";
 +    })
 +  ];
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
++  postPatch =
++    # cffi, ninja and pybind11 (pinned to 2.6.2) are only used to build the C++ extension, which isn't built here.
++    ''
++      sed -i -E '/^ *"(cffi|ninja|pybind11)[<>=]/d' pyproject.toml
++    ''
++    # The version of TensorRT recorded in torch_tensorrt._version, which is only used to find libnvinfer.so.<major> on
++    # the host when `import tensorrt` fails.
++    + ''
++      sed -i 's/^__tensorrt_version__: .*/__tensorrt_version__: "${tensorrt.version}"/' dev_dep_versions.yml
++    '';
 +
-+  # setuptools is a run-time dependency: torch.utils.cpp_extension, used to JIT-compile the CUDA kernels, imports it.
-+  # huggingface-hub too, in 0.47.0: max calibration imports modelopt.torch.export, which imports it
-+  # (https://github.com/NVIDIA/Model-Optimizer/pull/1828 removed that import for 0.48.0).
-+  dependencies = [
-+    huggingface-hub
-+    ninja
-+    numpy
-+    nvidia-ml-py
-+    omegaconf
-+    packaging
-+    pulp
-+    pydantic
-+    pyyaml
-+    regex
-+    rich
-+    safetensors
-+    scipy
-+    setuptools
-+    torch
-+    tqdm
-+  ];
++  env = {
++    # Build only the Python package: the dynamo and torch.compile frontends with the Python TensorRT runtime. The C++
++    # parts (libtorchtrt_runtime, used by the C++ runtime, and libtorchtrt, for the TorchScript frontend) need Bazel
++    # with dependencies fetched from the network, and the CMake build upstream ships is not maintained (it is missing
++    # sources Bazel builds). Without the C++ runtime, compiled modules use the Python runtime
++    # (`use_python_runtime=True`) and can't be serialized with TorchScript or torch.export's C++ ops, or run from C++;
++    # `ENABLED_FEATURES.torch_tensorrt_runtime` and `.torchscript_frontend` are False.
++    PYTHON_ONLY = "1";
 +
-+  optional-dependencies = {
-+    # Left out: cupy-cuda12x, an optional GPU accelerator for INT4 ONNX quantization, which falls back to NumPy.
-+    onnx = [
-+      cppimport
-+      lief
-+      ml-dtypes
-+      onnx
-+      onnx-graphsurgeon
-+      onnxconverter-common
-+      onnxruntime
-+      onnxscript
-+      onnxslim
-+      polygraphy
-+    ];
-+    # 0.47.0 is tested with transformers 4.57 to 5.14 and warns on import with newer ones. With 5.15 to 5.18, HF
-+    # tensor-parallel quantization, Puzzletron's Qwen3-VL, Liger evaluation in ModelOpt's trainers and the llm_qat
-+    # configs that set warmup_ratio need https://github.com/NVIDIA/Model-Optimizer/pull/2649 (in 0.48.0).
-+    # Left out: wonderwords, used to generate the RULER calibration dataset for sparse attention, isn't packaged.
-+    hf = [
-+      accelerate
-+      datasets
-+      deepspeed
-+      diffusers
-+      huggingface-hub
-+      nltk
-+      peft
-+      sentencepiece
-+      tiktoken
-+      transformers
-+    ];
-+    puzzletron = [
-+      fire
-+      hydra-core
-+      immutabledict
-+      lru-dict
-+      pandas
-+      typeguard
-+    ];
++    # Use `version` rather than `<version.txt>.dev0+<git hash>`.
++    RELEASE = "1";
++    BUILD_VERSION = finalAttrs.version;
++
++    # The NGC container ("DLFW") build mode: torch and tensorrt are left out of the requirements, as they come from the
++    # environment. Otherwise setup.py pins them to the release's minor versions and adds the CUDA-specific
++    # tensorrt-cu1x(-bindings,-libs) wheels, which Nixpkgs' tensorrt doesn't provide as separate distributions.
++    CI_PIPELINE_ID = "nixpkgs";
++
++    # Recorded in torch_tensorrt.__cuda_version__ instead of the version in dev_dep_versions.yml.
++    CU_VERSION = "cu${lib.replaceStrings [ "." ] [ "" ] cudaPackages.cudaMajorMinorVersion}";
 +  };
 +
-+  # modelopt.onnx.quantization.extensions builds the INT4 packing extension with cppimport on first use, next to its
-+  # source, which is read-only in the store (it falls back to NumPy then). Build it here instead. This happens after
-+  # fixupPhase because cppimport validates the extension by a checksum it appends to the shared object, which stripping
-+  # would remove.
-+  nativeBuildInputs = [ cppimport ];
-+
-+  # Without debug info, which would keep references to the compiler, glibc's headers and pybind11 in the runtime
-+  # closure, and without the rendered source (cppimport's input to the compiler), which loading doesn't need.
-+  postFixup = ''
-+    src_dir="$out/${python.sitePackages}/modelopt/onnx/quantization/src"
-+    CXXFLAGS=-g0 python -c 'import cppimport, sys; cppimport.build_filepath(sys.argv[1])' \
-+      "$src_dir/modelopt_round_and_pack_ext.cpp"
-+    rm "$src_dir/.rendered.modelopt_round_and_pack_ext.cpp"
-+  '';
-+
-+  # Check that the extension in $out loads from a read-only directory without a rebuild. `-P` keeps the source tree in
-+  # the working directory off sys.path. Importing modelopt.onnx needs the onnx extra, which only the check inputs have.
-+  postInstallCheck = ''
-+    src_dir="$out/${python.sitePackages}/modelopt/onnx/quantization/src"
-+    chmod a-w "$src_dir"
-+    PYTHONPATH="$out/${python.sitePackages}:$PYTHONPATH" python -P -c \
-+      'import modelopt.onnx.quantization.extensions as ext; assert ext.round_and_pack_ext is not None'
-+    chmod u+w "$src_dir"
-+  '';
-+
-+  pythonImportsCheck = [
-+    "modelopt"
-+    "modelopt.torch"
-+    "modelopt.torch.quantization"
++  # setup.py imports torch.
++  build-system = [
++    packaging
++    pyyaml
++    setuptools
++    torch
 +  ];
++
++  dependencies = [
++    dllist
++    filelock
++    numpy
++    packaging
++    psutil
++    tensorrt
++    torch
++    typing-extensions
++  ];
++
++  # Leaves out the executorch extra, which needs the C++ runtime.
++  optional-dependencies = {
++    # Upstream lists cuda-python; torch_tensorrt.kernels uses cuda.core.
++    kernels = [ cuda-core ];
++  };
++
++  pythonImportsCheck = [ "torch_tensorrt" ];
 +
 +  nativeCheckInputs = [
-+    pytest-timeout
++    expecttest
++    parameterized
 +    pytestCheckHook
-+    timm
-+    torch-geometric
-+    torchvision
-+    writableTmpDirAsHomeHook
-+  ]
-+  ++ finalAttrs.passthru.optional-dependencies.onnx;
++  ];
 +
-+  # Drop the coverage and pytest-instafail options.
 +  pytestFlags = [
-+    "-oaddopts=--strict-markers"
++    # Drop upstream's `-n auto` (pytest-xdist), which runs a process per core on one GPU.
++    "--override-ini=addopts="
 +  ];
 +
-+  # A subset of the CPU unit tests: quantization, the conversion/save/restore machinery and the ONNX tooling.
 +  enabledTestPaths = [
-+    "tests/unit/onnx"
-+    "tests/unit/torch/opt"
-+    "tests/unit/torch/quantization"
-+    # Imports modelopt.torch without the hf extra's modules (and requests)
-+    "tests/unit/torch/test_import.py"
++    "tests/py/dynamo/backend"
++    "tests/py/dynamo/runtime"
 +  ];
 +
-+  disabledTestPaths = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
-+    # RuntimeError: Failed to initialize cpuinfo!
-+    # This one also fails outside the sandbox on aarch64 (an NVIDIA GB10): oneDNN can't create a float16 convolution
-+    "tests/unit/torch/opt/test_chaining.py::test_chained_modes_preserve_forward_patching_during_quantize"
-+    "tests/unit/torch/quantization/test_forward_patching.py::test_quantize_calibration_calls_quantizers_with_runtime_forward_patch"
-+    "tests/unit/torch/quantization/test_lsq.py::TestEnableLSQ::test_learnable_amax_uses_input_dtype[dtype0]"
-+    "tests/unit/torch/quantization/test_lsq.py::TestLSQWeightIteration::test_multiple_singular_weight_quantizers_use_their_weight_dtypes"
-+    "tests/unit/torch/quantization/test_tensor_quant_cpu.py::TestFakeTensorQuantCPU::test_overflow_fp16"
-+  ];
++  # Tests need a GPU.
++  doCheck = false;
 +
-+  passthru = {
-+    # nix-update's default source, the releases feed, also lists upstream's development tags (such as 0.48.0dev) as
-+    # stable versions. GitHub's release list leaves them out and marks the release candidates as prereleases.
-+    updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
-+  }
-+  // lib.optionalAttrs torch.cudaSupport {
-+    # Quantizes with the CUDA kernels, which torch.utils.cpp_extension JIT-compiles on first use.
-+    gpuCheck = finalAttrs.finalPackage.overrideAttrs (prevAttrs: {
-+      requiredSystemFeatures = [ "cuda" ];
-+
-+      # buildPythonPackage renames the check inputs (nativeCheckInputs to nativeInstallCheckInputs, checkInputs to
-+      # installCheckInputs), and overrideAttrs sees the renamed attributes. The CUDA packages are torch's, so the kernels
-+      # build with the CUDA release torch uses.
-+      # torch.utils.cpp_extension runs `ninja` from PATH (as a dependency, it is only on PYTHONPATH) and takes the prefix
-+      # of the `nvcc` on PATH as its CUDA home.
-+      nativeInstallCheckInputs = prevAttrs.nativeInstallCheckInputs ++ [
-+        torch.cudaPackages.cuda_nvcc
-+        ninja
-+      ];
-+
-+      # The kernels include the CUDA runtime's headers and link against it. It propagates CCCL's headers and, from CUDA
-+      # 13.0, the CRT's.
-+      installCheckInputs = prevAttrs.installCheckInputs ++ [ torch.cudaPackages.cuda_cudart ];
-+
-+      # Bound the parallelism of the ninja builds torch.utils.cpp_extension runs.
-+      preCheck = (prevAttrs.preCheck or "") + ''
-+        export MAX_JOBS="$NIX_BUILD_CORES"
-+      '';
-+
-+      enabledTestPaths = [
-+        # Compiles the tensor_quant, FP8 and MX extensions
-+        "tests/gpu/_extensions/test_torch_extensions.py"
-+        # Fake quantization with the compiled tensor_quant extension
-+        "tests/gpu/torch/quantization/test_tensor_quant_cuda.py"
-+        "tests/gpu/torch/quantization/test_quantize_cuda.py"
-+      ];
-+    });
++  passthru.gpuCheck = finalAttrs.finalPackage.overrideAttrs {
++    requiredSystemFeatures = [ "cuda" ];
++    doInstallCheck = true;
 +  };
 +
 +  meta = {
-+    description = "Library of model optimization techniques such as quantization, pruning, distillation and speculative decoding";
-+    homepage = "https://github.com/NVIDIA/Model-Optimizer";
-+    changelog = "https://github.com/NVIDIA/Model-Optimizer/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-+    license = lib.licenses.asl20;
++    description = "PyTorch compiler for NVIDIA GPUs using TensorRT";
++    homepage = "https://docs.pytorch.org/TensorRT/";
++    downloadPage = "https://github.com/pytorch/TensorRT";
++    changelog = "https://github.com/pytorch/TensorRT/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.bsd3;
++    # Needs a CUDA build of torch, and a torch of the minor version the release is made for.
++    broken =
++      !torch.cudaSupport
++      || lib.versions.majorMinor torch.version != lib.versions.majorMinor finalAttrs.version;
 +    maintainers = with lib.maintainers; [ connorbaker ];
 +    teams = [ lib.teams.cuda ];
++    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57ea7e304066..a92338529e90 100644
+index 8f7442d7e2f4..7992f1195e28 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12448,6 +12448,8 @@ self: super: with self; {
+@@ -21027,6 +21027,8 @@ self: super: with self; {
  
-   nvidia-ml-py = callPackage ../development/python-modules/nvidia-ml-py { };
+   torch-tb-profiler = callPackage ../development/python-modules/torch-tb-profiler/default.nix { };
  
-+  nvidia-modelopt = callPackage ../development/python-modules/nvidia-modelopt { };
++  torch-tensorrt = callPackage ../development/python-modules/torch-tensorrt { };
 +
-   nvidia-resiliency-ext = callPackage ../development/python-modules/nvidia-resiliency-ext { };
- 
-   nvmath-python = callPackage ../development/python-modules/nvmath-python { };
+   torchWithCuda = self.torch.override {
+     triton = self.triton-cuda;
+     cudaSupport = true;
