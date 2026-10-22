@@ -1,50 +1,39 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fangfrisch: 1.9.2 -> 1.9.3
-Date: Thu, 22 Oct 2026 12:54:04 +0000
-Message-ID: <577361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntpsec: 1.2.5 -> 1.2.6
+Date: Thu, 22 Oct 2026 12:54:05 +0000
+Message-ID: <577360.patch.26ecd1576dd9@nixpkgs.nixlore.dev>
+In-Reply-To: <577360@nixpkgs.nixlore.dev>
+References: <577360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577361
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577360/commits/26ecd1576dd95ff1422343a4ebab2c51046c4581
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Contains a breaking change to the urlhaus. It was enabled by default but now requires a api key to work. The module has been changed accordingly.
-Python tests have been enabled in the package.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577361
-base-commit: 76986a7b1a34a995c9860dfaf233322da85d3ff1
+ pkgs/by-name/nt/ntpsec/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/nt/ntpsec/package.nix b/pkgs/by-name/nt/ntpsec/package.nix
+index cbe4e2900c13..6283ff519762 100644
+--- a/pkgs/by-name/nt/ntpsec/package.nix
++++ b/pkgs/by-name/nt/ntpsec/package.nix
+@@ -20,14 +20,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ntpsec";
+-  version = "1.2.5";
++  version = "1.2.6";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+   src = fetchurl {
+     url = "https://ftp.ntpsec.org/pub/releases/ntpsec-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-b7GRzdr2B+d1Sx9pFaGmHcQBiz5O7z0v+s7JYcloKUk=";
++    hash = "sha256-gCO+uaDIapPwv5TUP9OIxxpvpU2AvL10fYmZFRkbtZI=";
+   };
+ 
+   outputs = [
