@@ -1,39 +1,27 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] swaylock-effects: modernize
-Date: Thu, 22 Oct 2026 11:25:42 +0000
-Message-ID: <577293.patch.bcd4073792ce@nixpkgs.nixlore.dev>
-In-Reply-To: <577293@nixpkgs.nixlore.dev>
-References: <577293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaookctl: 0-unstable-2026-08-14 -> 0-unstable-2026-10-08
+Date: Thu, 22 Oct 2026 11:26:18 +0000
+Message-ID: <577140.c6339589498@nixpkgs.nixlore.dev>
+In-Reply-To: <577140@nixpkgs.nixlore.dev>
+References: <577140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577293/commits/bcd4073792ce58b2a9bbd206f2be72960fc2e4cf
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577140#issuecomment-6339589498
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swaylock-effects/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sw/swaylock-effects/package.nix b/pkgs/by-name/sw/swaylock-effects/package.nix
-index 4478a364fb11..c3b9484f6bda 100644
---- a/pkgs/by-name/sw/swaylock-effects/package.nix
-+++ b/pkgs/by-name/sw/swaylock-effects/package.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "jirutka";
-     repo = "swaylock-effects";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-cuFM+cbUmGfI1EZu7zOsQUj4rA4Uc4nUXcvIfttf9zE=";
-   };
- 
-@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     sed -i "s/version: '1\.3',/version: '${finalAttrs.version}',/" meson.build
-   '';
- 
-+  __structuredAttrs = true;
-   strictDeps = true;
-   depsBuildBuild = [ pkg-config ];
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577140`
+Commit: `9c09774bb485b7a232269628a609fcbb71fd4dd6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- yaookctl
