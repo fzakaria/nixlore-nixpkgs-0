@@ -1,15 +1,15 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] breaktimer: bump electron to 44 (#576503)
-Date: Thu, 22 Oct 2026 11:21:18 +0000
-Message-ID: <577289.patch.d24c7626857a@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] linux_xanmod, linux_xanmod_latest: 2026-10-21 (#576941)
+Date: Thu, 22 Oct 2026 11:21:19 +0000
+Message-ID: <577289.patch.dd7f9cacc519@nixpkgs.nixlore.dev>
 In-Reply-To: <577289@nixpkgs.nixlore.dev>
 References: <577289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/d24c7626857a99ebb32575c728bbd6711797b06c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/dd7f9cacc51972f8a4110c387f863dd4c48ea857
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d24c7626857a99ebb32575c728bbd6711797b06c is a merge and has no patch of its own.]
+[nixlore: commit dd7f9cacc51972f8a4110c387f863dd4c48ea857 is a merge and has no patch of its own.]
