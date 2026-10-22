@@ -1,49 +1,42 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] selenium-manager: fix system libs
-Date: Thu, 22 Oct 2026 07:19:57 +0000
-Message-ID: <577214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] selenium-manager: fix system libs
+Date: Thu, 22 Oct 2026 07:19:58 +0000
+Message-ID: <577214.patch.df8ac88ea03a@nixpkgs.nixlore.dev>
+In-Reply-To: <577214@nixpkgs.nixlore.dev>
+References: <577214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577214/commits/df8ac88ea03a411acee548023dbbad970d4e7efc
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix: https://github.com/NixOS/nixpkgs/pull/537108
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577214
-base-commit: 7ea6c79c3b643ab47674e59c53bbcd4422f9e798
+ pkgs/by-name/se/selenium-manager/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/se/selenium-manager/package.nix b/pkgs/by-name/se/selenium-manager/package.nix
+index 917ec5ebd78c..936d0cdbe6f6 100644
+--- a/pkgs/by-name/se/selenium-manager/package.nix
++++ b/pkgs/by-name/se/selenium-manager/package.nix
+@@ -2,6 +2,8 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  pkg-config,
++  zstd,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -25,6 +27,10 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-D7lki2/xWcNStcHIS8q1fTkW+37Q+m/yetn05DwA2C8=";
+ 
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ zstd ];
++
+   # TODO: enable tests
+   # The test suite depends on a number of browsers and network requests,
+   # check the Gentoo package for inspiration
