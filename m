@@ -1,19 +1,656 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vue-language-server: 3.3.12 -> 3.3.13
-Date: Thu, 22 Oct 2026 05:31:07 +0000
-Message-ID: <573060.r5609665234@nixpkgs.nixlore.dev>
-In-Reply-To: <573060@nixpkgs.nixlore.dev>
-References: <573060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-monitoring: 2.31.0 -> 2.32.0
+Date: Thu, 22 Oct 2026 05:50:27 +0000
+Message-ID: <573345.c6333780686@nixpkgs.nixlore.dev>
+In-Reply-To: <573345@nixpkgs.nixlore.dev>
+References: <573345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573060#pullrequestreview-5609665234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573345#issuecomment-6333780686
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :x: `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Command: `nixpkgs-review pr 573345`
+Commit: [`79f6e8bd516d33cce7654f59db7b36ba30f1d814`](https://github.com/NixOS/nixpkgs/commit/79f6e8bd516d33cce7654f59db7b36ba30f1d814) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/79f6e8bd516d33cce7654f59db7b36ba30f1d814..pull/573345/head))
+Merge: [`459be2bdd2be0e0cecbabdafe8d6e1c52ba8dfd5`](https://github.com/NixOS/nixpkgs/commit/459be2bdd2be0e0cecbabdafe8d6e1c52ba8dfd5)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39430332939/attempts/2
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/w373qllmbdb50h1q35b8fn051m4q29f2-inventree-1.5.6-dist \
+  /nix/store/7crgm6hp0jgy8p1gxpsxrp3ckkk56qka-python3.14-flower-2.2.0 \
+  /nix/store/zarnpkgjhk9g30dl34sw7bqdirdd872a-python3.13-dvc-3.67.1 \
+  /nix/store/kzm8i60017bwsnynpxp7c6iarh4y8y5r-python3.14-swh-scheduler-3.3.2-dist \
+  /nix/store/n21f86a0qxi2l54dkmikvpwsk61ds3dx-python3.14-dvclive-3.49.0-dist \
+  /nix/store/hqspycmvgd8x3r052msbdc86c67xcb43-python3.14-celery-redbeat-2.4.2-dist \
+  /nix/store/6x3x8cgdv50vqcdxfyp266qrivw3spyb-python3.13-celery-singleton-0.3.1-dist \
+  /nix/store/lzkw0xaignpi9ajpj9m34dran3s8y6jl-python3.13-django-filingcabinet-0.17-unstable-2026-05-07 \
+  /nix/store/nsf4brm22vvdbz7350jmlyknz71s0qls-python3.14-django-structlog-10.1.0-dist \
+  /nix/store/85yjr8dixj318a56i0qb3d4xyg2rlbrk-python3.14-dvc-hdfs-3.0.0-dist \
+  /nix/store/0hrvw8w75ccgmjnb4a11r2sk5ygwd9zz-python3.14-django-filingcabinet-0.17-unstable-2026-05-07-dist \
+  /nix/store/fn263a6kclyld1dvfkqjpr9gkz6cq5jz-python3.14-django-google-analytics-app-6.0.0 \
+  /nix/store/9pakhvbq0pg6i3in8lr4jhrfirjws4sm-python3.13-celery-redbeat-2.4.2-dist \
+  /nix/store/570zk3y05fdxhi70yl13bnb2amgx2mw6-python3.13-django-google-analytics-app-6.0.0 \
+  /nix/store/z1lhw44mzc7p75flmlsfg98kbn13vdi4-python3.14-dvc-3.67.1 \
+  /nix/store/jiydimx88pkq8an9p1a6dm6wnyqnjy6c-python3.13-swh-scheduler-3.3.2-dist \
+  /nix/store/dhvga74br1sr4cdv3j5mh6agp1waimdn-python3.14-celery-5.6.3-dist \
+  /nix/store/35pkcpass9yllcvfhycdnamlnqf6mary-python3.14-mmcv-2.2.0 \
+  /nix/store/p67jjf2g0j0dnzgc1r7md4gylrc58nh9-python3.14-celery-batches-0.11 \
+  /nix/store/b8p3kwdpjgwrcd0j18bwscq8mvszh43q-python3.14-mmengine-0.10.7-dist \
+  /nix/store/w8nipsvi4ildhbi31dsj918dkna32iqy-python3.13-mmengine-0.10.7-dist \
+  /nix/store/j6ws7jjmif1ksm14l6swpcycx07hvvqw-python3.13-pytest-celery-1.3.0-dist \
+  /nix/store/1mr242w9xmdk19vywwvpkx97bwz0jdvi-python3.13-djmail-2.0.0 \
+  /nix/store/3mmf7w0q88vhsmmzszr37wa8lnjz0a96-python3.13-flower-2.2.0 \
+  /nix/store/24yasja5lisq0zvl6yl2h1d01mr5sb9l-python3.13-google-cloud-monitoring-2.32.0-dist \
+  /nix/store/r2i5qhzyci6r093ms8k84zyhgybb4gg1-python3.14-nameko-2.14.1-dist \
+  /nix/store/kiwjafpvcrvv9rdhn193lwqs0pbx75vp-python3.14-google-cloud-spanner-3.63.0 \
+  /nix/store/qa6gwl3bg1yaqi7ixib93b1js6pll20q-lasuite-meet-1.35.0-dist \
+  /nix/store/81z39fp395vxfwwr4c3ahnpgxvrwq5km-python3.13-django-celery-email-3.0.0 \
+  /nix/store/jyf3ck4z0apxwwxk7lm44mnywkl7ly6j-weblate-2026.9.1 \
+  /nix/store/gikl5rwh3i112w8n6gidb115mwjadxnn-python3.13-nameko-2.14.1-dist \
+  /nix/store/4hglipyvcrgx46nk87m0m1g4i5a9h633-python3.14-django-celery-beat-2.9.0-dist \
+  /nix/store/fgw3dpk4xxz43lpjzhdz0x4wdz6vm1dq-paperless-ngx-3.3.2 \
+  /nix/store/bc7375v0d7jcnm4qljhq0wr11sswsm3j-python3.14-dvc-task-0.40.2-dist \
+  /nix/store/rzlivdp1z4gf8n1yf4s870kh9hm1z0wa-python3.14-nameko-2.14.1 \
+  /nix/store/02z82w2gwvb3rgg284yh5a14qbyxgqbg-python3.13-mmcv-2.2.0-dist \
+  /nix/store/7701qp6hl3x6wsi262bn90f89d937bkh-python3.13-kombu-5.6.2 \
+  /nix/store/8k40dkcn0h180f5i5q0163p6i6zzzh9x-python3.14-celery-5.6.3 \
+  /nix/store/pfriwdq1w7nnwpf83nrhyv2y1i1la8ml-python3.13-django-celery-results-2.6.0-dist \
+  /nix/store/0nagq7mwqivfq46vl81jxfi32rn6b2zz-python3.14-celery-batches-0.11-dist \
+  /nix/store/dgsvqkp4s6lsy37czhnr1w12drr7skf1-python3.13-django-filingcabinet-0.17-unstable-2026-05-07-dist \
+  /nix/store/w0fcdrilh4ldx028mb6ahzsdadhwy471-python3.14-django-lasuite-0.0.29-dist \
+  /nix/store/a44vf9vkzg5wlkr6b31p34jdzq9y6z8a-mediagoblin-0.15.0 \
+  /nix/store/6fqlwb2fcjkyk762cj3y69krgzk7lg3i-scoutsuite-5.14.0-dist \
+  /nix/store/i0vb7rqkbmw01xwnkmrvb0pl5qx6gha4-python3.13-dvclive-3.49.0 \
+  /nix/store/s9whfd8x1h077m7cqiqfh402q5krxqin-python3.14-dvc-3.67.1 \
+  /nix/store/6bgbh41y3h7z9vcws80qsmdnhk3dxzbc-python3.14-google-cloud-spanner-3.63.0-dist \
+  /nix/store/21lhyr0bp440h4swywrk9d0jmjxcyfgx-pretix-2026.8.0 \
+  /nix/store/1za4hmf0k962ly964p6dv9z439k76wf4-python3.13-django-structlog-10.1.0 \
+  /nix/store/s0ym443a9h3vzkjrbn28iwqq8w71777y-python3.14-dvc-3.67.1-dist \
+  /nix/store/8gzk2yzk0wjlkyhq0i6gv5g5hcf7jcfp-lasuite-drive-0.19.0-dist \
+  /nix/store/s9ajwvvass7shgq94mkc4iandkdy7xxq-python3.14-django-celery-email-3.0.0-dist \
+  /nix/store/a741z6kr3a7a6nayiiffiibm4m03i3jp-python3.13-djmail-2.0.0-dist \
+  /nix/store/qy3xfkjx7g8z0msccbqv52i5bf20v2s2-python3.13-kombu-5.6.2-dist \
+  /nix/store/xldddj0j6lwiik5ckry1fn118d7xh58q-python3.14-swh-scheduler-3.3.2 \
+  /nix/store/g8d6yyw8r7d9bisdvjpy2plcvywvx7sc-python3.14-djmail-2.0.0-dist \
+  /nix/store/xhb5gkrr1nsq1fp86jmyy4mmzqdl97wk-python3.14-django-celery-results-2.6.0-dist \
+  /nix/store/8ng7kw1r1697yv3yxg8grsrnynx4sfzj-python3.13-django-celery-results-2.6.0 \
+  /nix/store/131wfrh6c8r59wjdfdlkwxhzsbqw22g0-python3.13-django-structlog-10.1.0-dist \
+  /nix/store/1fbbxqdrbgv8paa325a6ig07ryl8688g-python3.13-flower-2.2.0-dist \
+  /nix/store/fbbc1nfg46hyha3w4ndnsf9i2skr71a0-inventree-1.5.6 \
+  /nix/store/2bgwa7wfjcj62dxph7qaaslj0ipj7nj9-python3.14-pytest-celery-1.3.0-dist \
+  /nix/store/jv111wzcs7sdfkf8bczyhpns8l6lz4c6-python3.14-opentelemetry-instrumentation-celery-0.64b0 \
+  /nix/store/4v9f9r2wdig33vsqipbzkr80jagabg8d-python3.13-celery-singleton-0.3.1 \
+  /nix/store/l1cqvbyh7igzix37z156d26z3jypslb4-python3.14-celery-singleton-0.3.1-dist \
+  /nix/store/2lx7l8yvkv5b4r5vm16fr4250zjisbnc-python3.13-nameko-2.14.1 \
+  /nix/store/lja3m5qp37ksz33r9z1dd20vb3fr0hfa-python3.14-kombu-5.6.2-dist \
+  /nix/store/247ly3bjp593v2bqzxw98dz1ywxh0mkk-python3.13-django-lasuite-0.0.29-dist \
+  /nix/store/g6l8m5csls39hkvzv296sbrmnjwk8hbb-python3.13-dvc-3.67.1-dist \
+  /nix/store/zmqbjq10hsplil9hkxkidfxbxxcq3k67-python3.13-celery-5.6.3 \
+  /nix/store/ysxaqin4nfx3h6y43840cchmxxllqffv-python3.14-dvc-3.67.1 \
+  /nix/store/v8f64aqahb9w5vr4k2b7mpi30ly9j3b7-lasuite-drive-0.19.0 \
+  /nix/store/70af2jz3y662xigjj0kqfbwaqpaahlg0-python3.14-django-filingcabinet-0.17-unstable-2026-05-07 \
+  /nix/store/ni3gzr0d6nijs614dxqzb5f05adli71q-python3.14-django-google-analytics-app-6.0.0-dist \
+  /nix/store/wrzjln1ixh9iya50l06q8gvldwp9bwph-python3.13-mmcv-2.2.0 \
+  /nix/store/9mhzjgss6i35fhm67al6ll7qsnw9dvgf-python3.13-opentelemetry-instrumentation-celery-0.64b0-dist \
+  /nix/store/2n8n4993r4b0gk25mrphh2w0nncrma1s-lasuite-docs-5.7.0-dist \
+  /nix/store/hypxkb6lbs4yjbadj6grz26lgcr3gmxc-pretalx-2026.2.1 \
+  /nix/store/z11bqada2v0ggkzcs7ra35cmncqqgnsw-python3.13-pytest-celery-1.3.0 \
+  /nix/store/3pzmfw06pivz4hx2vg2b1q5h82876ilq-pretalx-2026.2.1-static \
+  /nix/store/wgqw7cc2f7wwnwl2mhzn70gkq7xx81bf-python3.14-google-cloud-monitoring-2.32.0-dist \
+  /nix/store/n8d8bvimh1rx99dpmx8mbb8q4hh5722v-python3.13-dvc-hdfs-3.0.0-dist \
+  /nix/store/mzh5s97gy420zgd3ryj014nba3r1ndfg-python3.14-djmail-2.0.0 \
+  /nix/store/i5dk22sp3hwryyj0x2w5n4d5jr9h2zhx-paperless-ngx-3.3.2-dist \
+  /nix/store/px0v4bibf5higp53l2ab4b8ck26rc3wr-python3.13-django-celery-beat-2.9.0 \
+  /nix/store/1v0bv3ja37nainbd2wfabrc286iw283k-python3.13-celery-redbeat-2.4.2 \
+  /nix/store/cf8zj5p734kb7j3fd56y8hmvgqwazvkm-python3.14-celery-redbeat-2.4.2 \
+  /nix/store/pja8knzpks6b3sg8zmh29r28qw0zn8qy-python3.14-dvclive-3.49.0 \
+  /nix/store/j2ivzvysn8i867k6y0mzn3mwhf9facs9-weblate-2026.9.1-static \
+  /nix/store/y2jilk76qc9d312h4qk2llg1pwi215ga-python3.13-google-cloud-monitoring-2.32.0 \
+  /nix/store/qlg8s8q47wlav6s3b2w2a9cbbwfid619-python3.14-pytest-celery-1.3.0 \
+  /nix/store/fvv5ld22hhz8d8fc0288px44sd592g5h-python3.14-dvc-3.67.1-dist \
+  /nix/store/nn9l8svbggwng1av64wr294jffaczvb8-python3.14-django-celery-results-2.6.0 \
+  /nix/store/ahwgkb9gjly6ycjc7z1l6gjrrcdp9y4h-python3.14-dvc-hdfs-3.0.0 \
+  /nix/store/ixj7zmxqjz81qmr9fd55z2c4c1zjg1nw-python3.13-mmengine-0.10.7 \
+  /nix/store/gk0k6j1z5apw6vrmm6pyzy98x39ycf7y-python3.14-celery-singleton-0.3.1 \
+  /nix/store/xg4kizync07xdfxvpi0i10h08lx1wswj-python3.14-django-celery-beat-2.9.0 \
+  /nix/store/rml52fywviaf7q5hpwyyq31nj7jr2y1z-python3.13-tenant-schemas-celery-5.0.0-dist \
+  /nix/store/mqwls1d0fdpc4mahkr2ry78ra2f4623w-python3.14-google-cloud-monitoring-2.32.0 \
+  /nix/store/57vni6lqpkcvgnaf1ccr8y7ardz0xviz-python3.13-tenant-schemas-celery-5.0.0 \
+  /nix/store/20jx9izv5m2r9cwh7w95q06bwvb6g416-python3.14-django-lasuite-0.0.29 \
+  /nix/store/k718w5ga808dzx4s5xhvpqjhjgipwlzx-python3.13-celery-5.6.3-dist \
+  /nix/store/y6q6vd3v9y5akm257148yhfz7f69piw1-python3.13-django-lasuite-0.0.29 \
+  /nix/store/jfkk15gca9rn8115l3c35v2cr15x9ilj-python3.13-dvc-task-0.40.2-dist \
+  /nix/store/gi6zi0klhv32wv48h7w8jqvrbx5fn2xq-pretalx-2026.2.1-dist \
+  /nix/store/xwq9pysya2ypqw92mr7iypmb97fm2l78-python3.13-dvc-hdfs-3.0.0 \
+  /nix/store/6c01fc9kw3c4ywkrsbb63i721s62c4zs-python3.14-mmengine-0.10.7 \
+  /nix/store/gk4k2m6y55xz96xqpib01m3xz0r06djp-scoutsuite-5.14.0 \
+  /nix/store/502sdjh6idm8xa1rfzy08nfdx8wd8yaq-python3.14-kombu-5.6.2 \
+  /nix/store/kgacnbp9zkzayizf7jrv66dmimv53w3s-python3.13-celery-batches-0.11-dist \
+  /nix/store/8wrlp7arsag9ckikjxwycmammz2frijq-python3.13-celery-batches-0.11 \
+  /nix/store/v2c3vws0f9hqybqjwbm1c7m4zhklv6yl-python3.14-tenant-schemas-celery-5.0.0 \
+  /nix/store/c98q645dp9l0wkqbvxdflfldswnskg6y-mediagoblin-0.15.0-dist \
+  /nix/store/r72gr5r3i622c4gx3jyvndjp4ar7hvg1-python3.14-tenant-schemas-celery-5.0.0-dist \
+  /nix/store/lyg748hf1diq38p8305kdr8b7fr6imqr-python3.14-django-celery-email-3.0.0 \
+  /nix/store/2q94h5zfl8643ds6fg30wgljca5xhn40-lasuite-docs-5.7.0 \
+  /nix/store/4cwpw3vz002mfks2xa0zbaa1miaisvdq-python3.14-dvc-3.67.1-dist \
+  /nix/store/dvr0lnbaixj1gpw4zmpbb85ahhf2fcbv-python3.13-django-celery-beat-2.9.0-dist \
+  /nix/store/jqfq6x3d7c8rri73lywrcxsl7vsl3r03-python3.14-opentelemetry-instrumentation-celery-0.64b0-dist \
+  /nix/store/26q5q988kmxq6iz5id3rlx0llmbscigk-lasuite-meet-1.35.0 \
+  /nix/store/addk80r36j9gzdwg2zlih4yvfiryfqhr-python3.13-opentelemetry-instrumentation-celery-0.64b0 \
+  /nix/store/r3s0pvdwigihjh36gxxmz6id6phzgyrl-python3.13-django-celery-email-3.0.0-dist \
+  /nix/store/sd61bzcw16z7whp69d9h2v8jmc4ldhfl-python3.14-mmcv-2.2.0-dist \
+  /nix/store/g9626nfb8hl6b590s5ddk501lga29nbl-python3.13-django-google-analytics-app-6.0.0-dist \
+  /nix/store/0lfm2w7y9xfjvaapj5dahc4ai1jj0ndb-python3.14-flower-2.2.0-dist \
+  /nix/store/52micbmd0syw0041qckzc9zvwrgm0w8i-python3.14-dvc-task-0.40.2 \
+  /nix/store/jq7cd6a5v2hkqxf203x4j7097l0zs5f3-pretix-2026.8.0-dist \
+  /nix/store/qdc4f4ir8wnmgb400axkl0lzaqbw6lqs-weblate-2026.9.1-dist \
+  /nix/store/7rbwnkb1zm05wjcl108j1p6h7cfg8vhy-python3.13-dvc-task-0.40.2 \
+  /nix/store/c85pqwy6kdizs3c9k4nbwdjy1sbwxm1r-python3.13-dvclive-3.49.0-dist \
+  /nix/store/qc7b5jkp9ksiza0f88r7bnh427b81c9b-python3.14-django-structlog-10.1.0 \
+  /nix/store/86aiki7mhfj325008nkcq7n61waq1r6d-python3.13-swh-scheduler-3.3.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/yy2m0r9sfk4sf337fxlkb620fvfffzns-python3.13-django-lasuite-0.0.29-dist \
+  /nix/store/r03vs7980kgywz667jzrm14hs7bajdvi-python3.14-dvc-3.67.1 \
+  /nix/store/7b989qav5qxfngy9h5704l36l8jwhfkk-python3.13-nameko-2.14.1 \
+  /nix/store/533bpcx1s6r1n834mdcyckx54sfz95fx-paperless-ngx-3.3.2 \
+  /nix/store/fmkidg8lhyny7ls1an57pkxb2wbchsmr-python3.13-django-lasuite-0.0.29 \
+  /nix/store/97zs46i3jgk2j180l1ma6y67hbf4gx4r-lasuite-docs-5.7.0 \
+  /nix/store/pai9g5dzbwzayd7irfjaxa9lji4pw7ma-python3.13-celery-singleton-0.3.1 \
+  /nix/store/b7rrg2fgvld76w4qka0ck4glrajxip0v-python3.14-google-cloud-monitoring-2.32.0-dist \
+  /nix/store/g7c6iybi5dscw6n8mfmdiqbnlbj0h2fm-python3.14-kombu-5.6.2-dist \
+  /nix/store/35iac2xm2r3422vwzfa27s6dml1bk7ys-python3.13-djmail-2.0.0 \
+  /nix/store/4zv1r902vsn6dhcgdwaacmzr6sd78k7j-python3.13-pytest-celery-1.3.0 \
+  /nix/store/jzikylwbnp1lhfh5krd1a58h9j33pi20-python3.13-tenant-schemas-celery-5.0.0-dist \
+  /nix/store/my4m6qs2fj1d3p6wwfk4vkzzb6izy51x-python3.14-django-google-analytics-app-6.0.0 \
+  /nix/store/ff7wcdgipjky4y7h9hbl6xfc6zwa82l1-python3.14-django-lasuite-0.0.29 \
+  /nix/store/cs2336cwfg34i3qdz0x5kladh3s8m860-python3.14-djmail-2.0.0-dist \
+  /nix/store/7fsa2ic31ygvb19mp8vhp7n3pchpcn2n-weblate-2026.9.1-static \
+  /nix/store/y1n5dpacqwnpvas4jdjl42vj5dn0c7an-python3.13-dvc-3.67.1-dist \
+  /nix/store/h9mz2a4nlymnr5ywvy5q80ij78m5i94s-python3.13-dvclive-3.49.0-dist \
+  /nix/store/gg8z9bd0n551v1py2pnknwygippkh0w4-scoutsuite-5.14.0-dist \
+  /nix/store/mrfhnw1h8y7f2bc4gj99m8qayjqd7dxs-python3.13-django-filingcabinet-0.17-unstable-2026-05-07 \
+  /nix/store/mwlqfn80dggs0p2ahl23flfghqv5bwdq-scoutsuite-5.14.0 \
+  /nix/store/pz017fyim83z0b5r0v0s3km4nsgmbzhv-python3.14-dvc-task-0.40.2 \
+  /nix/store/1kvdnbi5ad21da7ym4s783v4xc5w658b-python3.14-tenant-schemas-celery-5.0.0 \
+  /nix/store/07ba3vp8f36gjyshzyqpwx8si75xm53l-python3.13-django-celery-email-3.0.0-dist \
+  /nix/store/3zrl6ykll0in6ca88308yabz7zp23jjq-python3.14-swh-scheduler-3.3.2-dist \
+  /nix/store/bwfhl44b3cfkb52knpfw9lzy4bikfz2y-python3.14-djmail-2.0.0 \
+  /nix/store/sq4h6b1dyfbd81f4ihs2gk94pf7sxzfd-python3.14-dvc-3.67.1 \
+  /nix/store/dxgfgjkf7pwvb1m7n9rzkjbalyxigbyy-python3.14-celery-redbeat-2.4.2 \
+  /nix/store/zqad4b7isbq4wak28fjsfsvnqgap8s22-lasuite-docs-5.7.0-dist \
+  /nix/store/myzdfyghx3m3a0ckdnwykrkc9hv1wavm-python3.13-dvc-3.67.1 \
+  /nix/store/05bwl19l0mdbdg4rzx909qv76p3rl870-python3.13-django-celery-email-3.0.0 \
+  /nix/store/8n42wqpl87h5d25i4zgjmvldlbshdspi-python3.13-dvc-hdfs-3.0.0 \
+  /nix/store/a24y2bdzbf4rr7lyh9fs0wzhp8c1vf1c-python3.13-google-cloud-monitoring-2.32.0-dist \
+  /nix/store/c80zmpk01c3kn5549f87fzyvvxzmd7al-python3.13-django-celery-beat-2.9.0-dist \
+  /nix/store/0baywm2kva4rb7lcrgi5i84fwrz1nqpf-lasuite-drive-0.19.0 \
+  /nix/store/kfvmcj2wh6pc75i3hww6py696pps147v-python3.13-djmail-2.0.0-dist \
+  /nix/store/zzjdsyv2qs57k71f0wy7c5fk50b78ngv-python3.14-mmcv-2.2.0-dist \
+  /nix/store/rsrl0pqs20xdfrv1hc6g3i16hys4d62j-python3.13-django-structlog-10.1.0-dist \
+  /nix/store/xhgqr245qvp2hmr5f28dcw9agdkk2pyw-pretalx-2026.2.1-static \
+  /nix/store/mx5ckg29gi3r92j99ddi1p6xnii753c7-python3.13-dvc-task-0.40.2-dist \
+  /nix/store/yphk0pdxkaay13b82mdr2i5j5rr45fhm-python3.14-google-cloud-monitoring-2.32.0 \
+  /nix/store/1fr926n1ybqw992l733520f8bvw9yn3p-lasuite-drive-0.19.0-dist \
+  /nix/store/hljpv663i8cq0wghzabk3wxc630k04vn-python3.14-nameko-2.14.1-dist \
+  /nix/store/iw8px8gzaqm1qnd8gm1q71mqz9yvpcx1-python3.13-celery-redbeat-2.4.2-dist \
+  /nix/store/ghj877iibw8aw3zramxbz5v1bzjy8h0l-python3.14-opentelemetry-instrumentation-celery-0.64b0 \
+  /nix/store/x3m0h91s81qsna9jfk38qx9xpzw5bl4f-python3.13-celery-singleton-0.3.1-dist \
+  /nix/store/r13y2h232vcclc04jxharjgv66x76xby-python3.14-pytest-celery-1.3.0 \
+  /nix/store/lwjwiyq69bdfl7yvhhc5pb5qfkahbv7c-python3.14-pytest-celery-1.3.0-dist \
+  /nix/store/fwjpjgird5k1jgcpybmbcl2vi7c2l3n3-python3.14-mmcv-2.2.0 \
+  /nix/store/zkz26zrlyzxrivqkw2gwzymxc80615m6-python3.13-mmengine-0.10.7 \
+  /nix/store/fi1m5k36rqy9nw0pl9zan66sdi3aa11q-python3.14-django-celery-beat-2.9.0 \
+  /nix/store/91jmak74rn1gnmg9fhy4l3ih70w64sc9-python3.14-dvc-3.67.1-dist \
+  /nix/store/gk9vb3viz3h69ggvlr7c1p5k9zvs2m1x-inventree-1.5.6 \
+  /nix/store/lhs0lky6hb345ddby8jw819kmqmxcd5w-inventree-1.5.6-dist \
+  /nix/store/zzaxqj4ssj1vv7cmihf1m0ckkqpkq81v-python3.13-flower-2.2.0-dist \
+  /nix/store/rpwhv0hpnr6w2hs25ysrn32sima2b8iq-python3.14-mmengine-0.10.7 \
+  /nix/store/xis57jhq1gb3gx0f03wlk7y0w84q5919-pretix-2026.8.0-dist \
+  /nix/store/sdf1brqd7qsviydn9lpzsqhfz7r1v6i8-python3.14-celery-5.6.3-dist \
+  /nix/store/wqbmzd7qvyfm3kqjp4lhsa6d7yrv40a4-python3.14-celery-batches-0.11 \
+  /nix/store/gkgy45mjj1hlh9dxcx751qr380ycdzrf-python3.13-celery-5.6.3 \
+  /nix/store/kn73zyzw6ghj9p3qar6si4a656n34li3-lasuite-meet-1.35.0 \
+  /nix/store/pyarqfq4rlyi3whsmlxq2wjgcqhqmnj0-python3.14-flower-2.2.0 \
+  /nix/store/rplmmbn8abf1d4mcihz5nr4cfz0nvr9n-python3.14-django-structlog-10.1.0-dist \
+  /nix/store/9b7h708fm0wx2grqrdhv54n75v9hcz2x-python3.14-django-structlog-10.1.0 \
+  /nix/store/8ng8dji1pqjhx3vpcs490bhkkgr04h0l-python3.13-celery-batches-0.11 \
+  /nix/store/v4kibmqyiyvrz3mfji3z85i7k744j6xm-python3.14-google-cloud-spanner-3.63.0-dist \
+  /nix/store/5qbwdmkkwk252z13qbwd04jswx841ik8-python3.13-kombu-5.6.2 \
+  /nix/store/zn41h2v6ss2xk1fy8k68qdyb4pfd3mbh-python3.14-django-celery-beat-2.9.0-dist \
+  /nix/store/kj3c263lhpgfw15q7s4ckfkmhay49cdv-pretix-2026.8.0 \
+  /nix/store/c160s8cyh6h88qy2dr33lnf3ayh8a0dz-python3.14-dvc-3.67.1-dist \
+  /nix/store/2m4bz0bjdz65glm7sgvv7bmx9ymsqyli-python3.14-kombu-5.6.2 \
+  /nix/store/9r5zdjhwqmra0r6fp7vkcr4zflyh7cpb-python3.14-opentelemetry-instrumentation-celery-0.64b0-dist \
+  /nix/store/8a2g8kwqm6bwg4w0nl5l2550v6ixqn42-python3.14-celery-5.6.3 \
+  /nix/store/p9q8jddfpbv0vklfawjwqz5vywb8y1hc-mediagoblin-0.15.0-dist \
+  /nix/store/50cfp900182hvn2dpc82c1f8dj1rqdg2-python3.13-django-filingcabinet-0.17-unstable-2026-05-07-dist \
+  /nix/store/a80lh36v4341bqjmg9lfw7rlkpav9hyl-pretalx-2026.2.1-dist \
+  /nix/store/yy1dgwv2brg3ipzl31ck0qs8nyv4wb9g-python3.13-swh-scheduler-3.3.2 \
+  /nix/store/mj6cy6h87axif3xldv1697r9qra47g8r-python3.14-swh-scheduler-3.3.2 \
+  /nix/store/a86lpdfh0c8yasycaa915nskykbngwwd-python3.14-dvc-task-0.40.2-dist \
+  /nix/store/djfivc5q9zvl4b6gwfrq6q3zgpybk87f-python3.13-opentelemetry-instrumentation-celery-0.64b0 \
+  /nix/store/6z4a67lqwcx90bpbm0hsmbcdib2wwi5q-python3.14-dvclive-3.49.0 \
+  /nix/store/lqmafy3x1gfs5n364lws7ir9xnqdz3gk-python3.14-celery-redbeat-2.4.2-dist \
+  /nix/store/h4yq4j86skj2np2mcddplan4na0nn0kb-python3.14-django-celery-email-3.0.0 \
+  /nix/store/cz1qmaixi893nv5ghy89q44iw5h23sn8-python3.14-celery-singleton-0.3.1-dist \
+  /nix/store/1n1d9cd1jjh47pas6596g25hd4hmslc9-python3.14-dvc-hdfs-3.0.0 \
+  /nix/store/5yh700mavkqw6nrbrbmxs2l1d4xiqxa8-python3.13-mmcv-2.2.0 \
+  /nix/store/49zv2gm1n1fwg6g5z6jw0vz68ib2ywzh-paperless-ngx-3.3.2-dist \
+  /nix/store/pyrzr28bhsxkdw425552jk3h50527fm6-python3.14-django-celery-results-2.6.0 \
+  /nix/store/gznisqq11fi74hv9b31z652icq8qfi7p-python3.13-django-structlog-10.1.0 \
+  /nix/store/vxn6pwl05w21f6rgyamhxbv0ivc0mxr2-python3.13-mmcv-2.2.0-dist \
+  /nix/store/25xycrs2p30n3yxcyld2p5b1w21pzmn8-lasuite-meet-1.35.0-dist \
+  /nix/store/dvkc7yilfm3dskrjv9mphshv9267fgnv-pretalx-2026.2.1 \
+  /nix/store/sjqsi972w8slrx2db42z9gpdf07xslwg-python3.13-kombu-5.6.2-dist \
+  /nix/store/m48w8n629a679zzdnk900f780aqv0bdh-python3.14-mmengine-0.10.7-dist \
+  /nix/store/3mc3h0i6y005n8igg8a3xf911lix5fn0-python3.14-django-lasuite-0.0.29-dist \
+  /nix/store/nyac3ia38cv8jc39kf1qivjppz7v24lj-python3.13-celery-5.6.3-dist \
+  /nix/store/9xw7dxigwa980c0fiycxk8nxrhwwcf4w-python3.14-django-celery-email-3.0.0-dist \
+  /nix/store/5r601w0jjap7w6w27ziw83n35nmgqjz9-python3.14-django-filingcabinet-0.17-unstable-2026-05-07 \
+  /nix/store/ahyhqnszb0l9hbkcl46mcfxgq8xv9fva-python3.14-dvc-3.67.1 \
+  /nix/store/6409z47n6bv3hs2zhi4b4bdqmhb96ym3-python3.14-django-celery-results-2.6.0-dist \
+  /nix/store/jiqg2md6fbqc09pyh9zzqiyxyn9ff9py-python3.13-flower-2.2.0 \
+  /nix/store/i5f277xvis8pqjsqnk1bz1njcvknnz1y-weblate-2026.9.1 \
+  /nix/store/sm5js0v7yvflma79x7w5qg6sgnsjgvwx-python3.13-django-google-analytics-app-6.0.0 \
+  /nix/store/g7l6dk94jr81yhiqb67s8bp5fhpg3qv1-python3.13-django-celery-results-2.6.0 \
+  /nix/store/jv4fc7862w0x2vqixbc0dxwgxr1qs17k-python3.13-pytest-celery-1.3.0-dist \
+  /nix/store/lw7i96naxw9ba6c9gx2x6byxf61qwl9c-python3.14-tenant-schemas-celery-5.0.0-dist \
+  /nix/store/srqbvljawmqf3vggxw70lnf95nphwrfx-python3.14-dvclive-3.49.0-dist \
+  /nix/store/00bhaklnkqd5ydi64xz96nx72vc16bdv-python3.13-dvc-hdfs-3.0.0-dist \
+  /nix/store/y712rygzkxl1v7pgjb84av7xjbmz9m9g-python3.14-django-google-analytics-app-6.0.0-dist \
+  /nix/store/c9mg6kznhp1hf524kac3g2l2akgrb2am-python3.14-django-filingcabinet-0.17-unstable-2026-05-07-dist \
+  /nix/store/1hc4ar49nd6f5c52mqwmjnhw7ilwhfxy-python3.13-mmengine-0.10.7-dist \
+  /nix/store/vlzgs30cak9lmfjipb3gd5i0hky4f1qs-python3.13-celery-batches-0.11-dist \
+  /nix/store/jc41cxwq3683izmav0z7ajjl89dkckkn-python3.13-google-cloud-monitoring-2.32.0 \
+  /nix/store/g2b18iywx08rlzlqkxv0k46ysn8nwsrf-python3.14-dvc-hdfs-3.0.0-dist \
+  /nix/store/kfslldyac7issl2dn7v4z0anzj5nwn7h-python3.14-google-cloud-spanner-3.63.0 \
+  /nix/store/ydr48xax1yrlxjnhjjs75sab3qvrw8s8-python3.13-dvc-task-0.40.2 \
+  /nix/store/hm0bpk5xkq97wk393b4nggjy1z5zz4xh-python3.13-tenant-schemas-celery-5.0.0 \
+  /nix/store/34f94l8dg739n4jd13rpss9agjjlwasp-python3.13-celery-redbeat-2.4.2 \
+  /nix/store/g37nqyq17i3l3d658kcqx7pv6grpy1ig-python3.14-flower-2.2.0-dist \
+  /nix/store/jl8115v66jb4fjrsl1i9y6j96vsahqgl-python3.13-dvclive-3.49.0 \
+  /nix/store/w6gwsbiyyk6pb55da2li2rir0h3c4p6w-python3.13-django-celery-beat-2.9.0 \
+  /nix/store/hs8mygv4lby7df1sngkyg0i61xavqbad-weblate-2026.9.1-dist \
+  /nix/store/gd5m111qc57bm4sz14dxaf2apjlalhna-python3.14-nameko-2.14.1 \
+  /nix/store/1cydqrxvd96jb9r69pawarx21160vdpj-python3.13-nameko-2.14.1-dist \
+  /nix/store/vj4ym9f4i80csy5f3zg3rgj64bwdcy5x-python3.14-celery-singleton-0.3.1 \
+  /nix/store/mg5a53b2sqsn3y6a2v642pahyvvgkv1a-python3.13-django-celery-results-2.6.0-dist \
+  /nix/store/b2p2xq3kib3y936kh342hj1s5ma58w1r-mediagoblin-0.15.0 \
+  /nix/store/l7fy7f9znz8ivsjygd6q8bxwx329r9g6-python3.13-opentelemetry-instrumentation-celery-0.64b0-dist \
+  /nix/store/jl9gl06r97s7snpjl01l3fcd18g81lif-python3.13-swh-scheduler-3.3.2-dist \
+  /nix/store/268vx5lxayknhn37gmhbygswr83zd5zi-python3.13-django-google-analytics-app-6.0.0-dist \
+  /nix/store/480zxzm48x1fg2dhr1xxb1592x81mvcl-python3.14-celery-batches-0.11-dist \
+  /nix/store/57vbm8nfwavsn6v8xa7zykmm3i2gxj9p-python3.14-dvc-3.67.1-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/6vm2ynmqpgy6nni58w56j7w7bc92dwrh-python3.13-opentelemetry-instrumentation-celery-0.64b0-dist \
+  /nix/store/v73lswv8v7718258r7qnp2vzl2c06mn3-python3.14-django-structlog-10.1.0-dist \
+  /nix/store/qmi03csv97kzsqvr2nzmgdvb6h9pcxk6-python3.13-celery-singleton-0.3.1-dist \
+  /nix/store/5j75jirsb9gsvjcimfpsw17llbvyx69z-python3.14-tenant-schemas-celery-5.0.0-dist \
+  /nix/store/70mjrhmlm38q40pxzvnylpvcby78crf1-python3.13-pytest-celery-1.3.0 \
+  /nix/store/acl9468sz4ri8fi2qwr22hn3r9spal5w-scoutsuite-5.14.0 \
+  /nix/store/sdmphqjqllrv10688vbf9ibm33inzial-python3.14-dvc-task-0.40.2 \
+  /nix/store/18087ddp1cbnkcpiyplf1x2h93hh3ncf-python3.14-pytest-celery-1.3.0 \
+  /nix/store/jl5wrm04qc9zd09bv1ga61gwsxkblca5-python3.14-mmengine-0.10.7-dist \
+  /nix/store/rh1v5h203gb13cfkvr26w2szyrr0ih4d-python3.13-mmcv-2.2.0-dist \
+  /nix/store/r8sfwnrkj3w0vv4vay8x9ais2sx3k3m6-python3.13-mmengine-0.10.7-dist \
+  /nix/store/qzhlny4skvh9mfrg8bbvppkc24xl4xm3-python3.14-kombu-5.6.2 \
+  /nix/store/1p4pk4ybc4c4h00rlbw0sl42w2nwhs0p-python3.13-mmengine-0.10.7 \
+  /nix/store/7vyhyhqnq3430r2hdw0l4n9ah9dalili-paperless-ngx-3.3.2 \
+  /nix/store/jqip8h6fgdx7whiwcwzx91qpm8fcwxkq-python3.14-django-celery-results-2.6.0-dist \
+  /nix/store/dw5hpdlzq2mac36vj042h304n7wgg2js-python3.14-dvclive-3.49.0 \
+  /nix/store/mmyfswmz7h8xx3x23ds46v6apddvglzx-python3.13-kombu-5.6.2-dist \
+  /nix/store/4sl308vcqmir2qs52fsviln07bhwav7h-python3.14-celery-batches-0.11-dist \
+  /nix/store/fzwlnx39cnqg23z8pn7xjp1f8vvjhavk-python3.13-celery-singleton-0.3.1 \
+  /nix/store/02ankk61mrsysz3kixxjiplki0n1nj5a-python3.13-opentelemetry-instrumentation-celery-0.64b0 \
+  /nix/store/4gvab1l31v3s4v3jvqhjmzrm0zpykjb7-python3.13-dvc-hdfs-3.0.0 \
+  /nix/store/16aa6sfydp0sh6caqnix9xr6r0xhwsy1-python3.14-google-cloud-spanner-3.63.0-dist \
+  /nix/store/10g502928d5pyk76w056798qwk16gf24-python3.14-google-cloud-spanner-3.63.0 \
+  /nix/store/0884i83bv82bc0315zc1y8jqvnz52c2x-python3.13-celery-5.6.3-dist \
+  /nix/store/jc8nr8g0w4wbm76risbhr9zh9g65kwr2-python3.14-dvc-3.67.1-dist \
+  /nix/store/yygazcvcwb30g2319s0nhkadpxdl9d9c-python3.13-tenant-schemas-celery-5.0.0 \
+  /nix/store/lb3px33h9i32hy1dp3jfnmm09r0f3k49-python3.13-django-celery-email-3.0.0 \
+  /nix/store/s25n2dgyrxrn1qihcxy14fimwsyzfx2z-python3.13-django-structlog-10.1.0 \
+  /nix/store/x2j3nvv2kcyj5y4ns4x773zhvvy8rw50-python3.14-django-google-analytics-app-6.0.0 \
+  /nix/store/7bfvqknmaxkdci18wcqp2xx01gck5hr8-python3.13-celery-redbeat-2.4.2 \
+  /nix/store/xng2w0g5gki96chiq55mf4f9hxlxljy4-python3.13-dvc-3.67.1-dist \
+  /nix/store/z46a4gjvxqh70x1ycl6ymg62f75q17nj-python3.13-django-structlog-10.1.0-dist \
+  /nix/store/4zpc98xjd591dxm65wm7pg2vyzvi3v63-python3.14-celery-singleton-0.3.1-dist \
+  /nix/store/zvhi8wfljiazlq71zywsb9lw6qj2nvgx-python3.14-django-celery-beat-2.9.0 \
+  /nix/store/c70fajdpz5101i4c2q4p3356616fhhrs-python3.13-pytest-celery-1.3.0-dist \
+  /nix/store/nx441anjvgmgrackx9dl9yqsjjhkajsh-python3.14-celery-5.6.3-dist \
+  /nix/store/i4yl14kbh7rqhm8l8fscmd8c8x0jbwpg-python3.13-celery-redbeat-2.4.2-dist \
+  /nix/store/mn8j0lvxj2g8046jzyjxb7q60p2nkh1x-python3.13-django-filingcabinet-0.17-unstable-2026-05-07 \
+  /nix/store/h8wbanin1kqw1slihbldwyv9hs9j8ari-python3.13-swh-scheduler-3.3.2 \
+  /nix/store/vfxzfdcal8i6adk05asq1y6csxgjg3k1-python3.14-celery-redbeat-2.4.2 \
+  /nix/store/clkz538nhqxrqy61f202i25nmlhhzjzg-python3.13-mmcv-2.2.0 \
+  /nix/store/7jyw89aakrvfk9scip4ihq17yfs6mqr4-python3.13-django-google-analytics-app-6.0.0 \
+  /nix/store/ghr01mjpdsv4s1w5p97qj5wqg10xj0j0-python3.14-swh-scheduler-3.3.2 \
+  /nix/store/lpw8vfxhrqw3if1098pa6hxy641j5v5i-python3.14-flower-2.2.0 \
+  /nix/store/rzs13vfbw48fhc6df5jd8k50viwgss1l-python3.14-nameko-2.14.1 \
+  /nix/store/waal3hp5gznxh3gms6arld3mfgza2h0b-python3.13-dvclive-3.49.0 \
+  /nix/store/xsy73y0p4z8f6wvkxbx9jnrq9jyh2lhk-python3.14-pytest-celery-1.3.0-dist \
+  /nix/store/kk7fyxgbdha8d3f5rn957g7b7xz5xy53-python3.13-django-celery-beat-2.9.0 \
+  /nix/store/p28dyg8ynscmqssb6095lpl2sw34yry9-python3.14-opentelemetry-instrumentation-celery-0.64b0-dist \
+  /nix/store/p1y4gcfs36mndcc28sg4cvax4x61p75d-python3.14-django-structlog-10.1.0 \
+  /nix/store/g8yy3y46gsy1fqbc1mncjd2addwzflwg-python3.14-django-filingcabinet-0.17-unstable-2026-05-07-dist \
+  /nix/store/hscrrzbprkx2fdqby0dmbgwjjaxqq7gx-python3.14-mmcv-2.2.0-dist \
+  /nix/store/pb83hsj7sfz83nksm30ngwzy9l694wlj-python3.14-django-google-analytics-app-6.0.0-dist \
+  /nix/store/sk16plzvg2hhsrllbxic5rnhzwp90hx2-python3.14-dvclive-3.49.0-dist \
+  /nix/store/6v1c5py45za6f3rrnffd8qsm02jnr3kw-python3.14-dvc-3.67.1-dist \
+  /nix/store/8a1nff3kd0dcyfw15nvvk17m3nljifim-python3.13-flower-2.2.0 \
+  /nix/store/k7j4dxajc7fx624hhyz1hdpzzhrrg9gd-python3.13-nameko-2.14.1 \
+  /nix/store/2kxgvlhv2l9hm0dqyf9mbzbxlzxh1ywm-python3.14-tenant-schemas-celery-5.0.0 \
+  /nix/store/56axnp0zdglk7k6q4x0865qahfmqk6ia-python3.14-celery-singleton-0.3.1 \
+  /nix/store/49b98g4n1ldncbiskz4lkvpki8ly025f-python3.14-dvc-hdfs-3.0.0-dist \
+  /nix/store/dh4x2aayvw3a44r9ybfqwprcnvz8r7bw-python3.14-django-filingcabinet-0.17-unstable-2026-05-07 \
+  /nix/store/wns52r5ab5b64w0dhphvkxpfsps8knaq-python3.13-dvc-hdfs-3.0.0-dist \
+  /nix/store/4lig5capmgrcyi400lj3jckbh2pza9ac-scoutsuite-5.14.0-dist \
+  /nix/store/cf4p13ya0fm1njg5if32n9dwlghichzh-python3.13-celery-batches-0.11-dist \
+  /nix/store/bkqsh46v22jxvv3p2l7vx4fbbycp33wq-python3.14-celery-batches-0.11 \
+  /nix/store/hzkj59inh8p0d7lywn07xqzrs0lm1dl5-python3.14-dvc-task-0.40.2-dist \
+  /nix/store/2xxd3j49l56kg8khfval4p1sfv4vnz05-python3.14-kombu-5.6.2-dist \
+  /nix/store/n1yzcj1hgvpgmp7ay32jb1xf89pynzvk-python3.13-dvc-task-0.40.2-dist \
+  /nix/store/6bp85bbl3cdjjhn48mm4w0cw9rsv8w2y-python3.13-celery-batches-0.11 \
+  /nix/store/kghcmdfdk1jz73xj1i4brbf0g6gb0hah-python3.14-django-celery-email-3.0.0 \
+  /nix/store/6j4a6m6yzfvvaklydyqnk3x9307wmv4f-python3.13-dvc-3.67.1 \
+  /nix/store/lrff9y2i3ifik9r45450crnbq8l4qlkb-python3.14-dvc-hdfs-3.0.0 \
+  /nix/store/g197f2pv57aqjgnvqqk2l4mb7r5m7qlq-python3.13-kombu-5.6.2 \
+  /nix/store/wn3dafa09g4z3xm0m46xf8a5gp11x4ji-python3.14-celery-5.6.3 \
+  /nix/store/2zpg6rhcb0kwl4piq8kg2abgc3mrl95d-python3.13-django-celery-results-2.6.0 \
+  /nix/store/lskdpsyd40k3xy0hgq8a96kmx578ic7h-python3.14-django-celery-beat-2.9.0-dist \
+  /nix/store/zm0iwscimp9av4q9w7gximybggxc1737-python3.13-dvclive-3.49.0-dist \
+  /nix/store/lryqpxhf6r3kx7v2x26bn6aabcsm1rhv-paperless-ngx-3.3.2-dist \
+  /nix/store/2jdrq66x755zia0zskxxv0fnh4rar2pq-python3.13-dvc-task-0.40.2 \
+  /nix/store/94yd78v8dljmqhn5g2kngx8iwzvh4zsx-python3.14-opentelemetry-instrumentation-celery-0.64b0 \
+  /nix/store/qgirg9pk5g5bs6ccmricfzrm71d3ayjn-python3.14-dvc-3.67.1 \
+  /nix/store/yv7jyqdcpgmaxb2rjfcpjlkc8cj8ddx0-python3.13-flower-2.2.0-dist \
+  /nix/store/l76plwmpb3ydqzw636vyffggwcq6m499-python3.13-nameko-2.14.1-dist \
+  /nix/store/v855v9l9630ikf2fcxhn11mzf81zppcr-python3.14-mmengine-0.10.7 \
+  /nix/store/5qfs52nxxb539bgsj6i3zk31a9qwzywd-python3.13-django-celery-email-3.0.0-dist \
+  /nix/store/hiyi1jj87ypj9dddsph881kldqj2avms-python3.13-djmail-2.0.0-dist \
+  /nix/store/m5hiyh504dam6d7q1gfps2qiarzrj50n-python3.13-google-cloud-monitoring-2.32.0 \
+  /nix/store/3x920pvwfqv3lzjv666vn9mx5zbh8215-python3.13-celery-5.6.3 \
+  /nix/store/bllqf5jp7acwd9m8z71dh109gkdk0cch-python3.14-djmail-2.0.0-dist \
+  /nix/store/bff6mwmp8c3fhbzyk2v9m17zr2wqfkb3-python3.14-dvc-3.67.1 \
+  /nix/store/53sb4h3qcsqj2618m9xa7hkllaabjgxd-python3.13-google-cloud-monitoring-2.32.0-dist \
+  /nix/store/abfm5hlk5ms0y9krkima3ql4zm2r19g6-python3.14-django-celery-email-3.0.0-dist \
+  /nix/store/gwwamh32racvk65dpi3q5gyhsmb1ba6m-python3.14-nameko-2.14.1-dist \
+  /nix/store/7x6wd56480can2i27zxniljlsmjmgbzm-python3.13-swh-scheduler-3.3.2-dist \
+  /nix/store/wy3j7szp62nn25gc62sfhdwn9shg9q4s-python3.14-flower-2.2.0-dist \
+  /nix/store/91w815rrgn3c3whpqz93rqqksfkaa1ff-python3.13-django-filingcabinet-0.17-unstable-2026-05-07-dist \
+  /nix/store/1c2zi3wi246qvfy5cn7a3n7g9nr557k0-python3.14-django-celery-results-2.6.0 \
+  /nix/store/lgczmkiq1i5dlfgmqfdl64p5jn7nkll5-python3.14-google-cloud-monitoring-2.32.0-dist \
+  /nix/store/0nf622ch0flbwafj8fxn02wngq1q2213-python3.14-djmail-2.0.0 \
+  /nix/store/6vap81kfa8hv4gg88vp1zssl0g1hz9rf-python3.14-dvc-3.67.1 \
+  /nix/store/0hvqsjjsghsy7pql74kpfmycik5v52x1-python3.13-django-google-analytics-app-6.0.0-dist \
+  /nix/store/qdb179z49fmlccs5qykgkywiin2av8ch-python3.14-celery-redbeat-2.4.2-dist \
+  /nix/store/fkmna4rvcwzx755p0ajcgfp24m3kmswd-python3.14-swh-scheduler-3.3.2-dist \
+  /nix/store/c2ra9271mlbyrip08miy813aan5qnsbv-python3.13-django-celery-beat-2.9.0-dist \
+  /nix/store/1bgwaxzq297xhpdhf2hxkkh0gmwax9cv-python3.13-django-celery-results-2.6.0-dist \
+  /nix/store/nj3is3qndvwpcjcv9v5b6z0srckgaglr-python3.14-dvc-3.67.1-dist \
+  /nix/store/r563hh8363zxx6mjkdyrmm46r4frjgdb-python3.14-mmcv-2.2.0 \
+  /nix/store/c065whp0mwcg1gzq93q25smxavdpjiwr-python3.13-tenant-schemas-celery-5.0.0-dist \
+  /nix/store/n5yrq73n62h3l20p669myn57h9dw4kaw-python3.14-google-cloud-monitoring-2.32.0 \
+  /nix/store/38bg9li812dsa7r1iff4v9ygqymmg3na-python3.13-djmail-2.0.0
+```
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- froide
+- froide-govplan
+- python313Packages.django-raster
+- python313Packages.google-cloud-spanner
+- python314Packages.django-raster
+- swh
+
+  :white_check_mark: 65 packages built:
+
+- dvc
+- dvc-with-remotes
+- inventree
+- lasuite-drive
+- lasuite-docs
+- lasuite-meet
+- mediagoblin
+- pretalx
+- pretix
+- python313Packages.celery
+- python313Packages.celery-batches
+- python313Packages.celery-singleton
+- python313Packages.celery-redbeat
+- python313Packages.django-celery-email
+- python313Packages.django-celery-results
+- python313Packages.django-celery-beat
+- python313Packages.django-google-analytics-app
+- python313Packages.django-lasuite
+- python313Packages.django-structlog
+- python313Packages.djmail
+- python313Packages.django-filingcabinet
+- python313Packages.dvc
+- python313Packages.dvc-task
+- python313Packages.dvc-hdfs
+- python313Packages.flower
+- python313Packages.google-cloud-monitoring
+- python313Packages.kombu
+- python313Packages.dvclive
+- python313Packages.mmengine
+- python313Packages.nameko
+- python313Packages.opentelemetry-instrumentation-celery
+- python313Packages.pytest-celery
+- python313Packages.mmcv
+- python313Packages.tenant-schemas-celery
+- python314Packages.celery
+- python314Packages.celery-batches
+- python314Packages.celery-redbeat
+- python314Packages.celery-singleton
+- python314Packages.django-celery-beat
+- python314Packages.django-celery-email
+- python314Packages.django-celery-results
+- python314Packages.django-filingcabinet
+- python313Packages.swh-scheduler
+- python314Packages.django-lasuite
+- python314Packages.django-google-analytics-app
+- python314Packages.django-structlog
+- python314Packages.djmail
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvc-task
+- python314Packages.dvclive
+- python314Packages.flower
+- python314Packages.google-cloud-monitoring
+- python314Packages.google-cloud-spanner
+- python314Packages.kombu
+- paperless-ngx
+- python314Packages.nameko
+- python314Packages.opentelemetry-instrumentation-celery
+- python314Packages.pytest-celery
+- python314Packages.mmengine
+- python314Packages.mmcv
+- python314Packages.tenant-schemas-celery
+- python314Packages.swh-scheduler
+- scoutsuite
+- weblate
+
+---
+### `aarch64-linux`
+
+  :x: 6 packages failed to build:
+
+- froide
+- froide-govplan
+- python313Packages.django-raster
+- python313Packages.google-cloud-spanner
+- python314Packages.django-raster
+- swh
+
+  :white_check_mark: 65 packages built:
+
+- dvc
+- dvc-with-remotes
+- inventree
+- lasuite-drive
+- lasuite-meet
+- lasuite-docs
+- pretalx
+- mediagoblin
+- pretix
+- python313Packages.celery
+- python313Packages.celery-batches
+- python313Packages.celery-singleton
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-email
+- python313Packages.celery-redbeat
+- python313Packages.django-celery-results
+- python313Packages.django-google-analytics-app
+- python313Packages.django-lasuite
+- python313Packages.django-structlog
+- python313Packages.djmail
+- python313Packages.django-filingcabinet
+- python313Packages.dvc
+- python313Packages.dvc-task
+- python313Packages.dvc-hdfs
+- python313Packages.dvclive
+- python313Packages.google-cloud-monitoring
+- python313Packages.kombu
+- python313Packages.flower
+- python313Packages.mmengine
+- python313Packages.nameko
+- python313Packages.opentelemetry-instrumentation-celery
+- python313Packages.pytest-celery
+- python313Packages.mmcv
+- python313Packages.tenant-schemas-celery
+- python313Packages.swh-scheduler
+- python314Packages.celery-batches
+- python314Packages.celery-redbeat
+- python314Packages.celery-singleton
+- python314Packages.django-celery-beat
+- python314Packages.django-celery-email
+- python314Packages.django-celery-results
+- python314Packages.django-filingcabinet
+- python314Packages.django-google-analytics-app
+- python314Packages.celery
+- python314Packages.django-lasuite
+- python314Packages.djmail
+- python314Packages.django-structlog
+- python314Packages.dvc-hdfs
+- python314Packages.dvc-task
+- python314Packages.dvclive
+- python314Packages.flower
+- python314Packages.google-cloud-monitoring
+- paperless-ngx
+- python314Packages.kombu
+- python314Packages.dvc
+- python314Packages.google-cloud-spanner
+- python314Packages.nameko
+- python314Packages.opentelemetry-instrumentation-celery
+- python314Packages.pytest-celery
+- python314Packages.swh-scheduler
+- python314Packages.tenant-schemas-celery
+- python314Packages.mmengine
+- python314Packages.mmcv
+- scoutsuite
+- weblate
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 6 packages failed to build:
+
+- froide-govplan
+- mediagoblin
+- python313Packages.django-raster
+- python313Packages.google-cloud-spanner
+- python314Packages.django-raster
+- swh
+
+  :white_check_mark: 55 packages built:
+
+- dvc
+- dvc-with-remotes
+- paperless-ngx
+- python313Packages.celery
+- python313Packages.celery-batches
+- python313Packages.celery-redbeat
+- python313Packages.celery-singleton
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-email
+- python313Packages.django-celery-results
+- python313Packages.django-filingcabinet
+- python313Packages.django-google-analytics-app
+- python313Packages.django-structlog
+- python313Packages.djmail
+- python313Packages.dvc
+- python313Packages.dvc-hdfs
+- python313Packages.dvc-task
+- python313Packages.dvclive
+- python313Packages.flower
+- python313Packages.google-cloud-monitoring
+- python313Packages.kombu
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.nameko
+- python313Packages.opentelemetry-instrumentation-celery
+- python313Packages.pytest-celery
+- python313Packages.swh-scheduler
+- python313Packages.tenant-schemas-celery
+- python314Packages.celery
+- python314Packages.celery-batches
+- python314Packages.celery-redbeat
+- python314Packages.celery-singleton
+- python314Packages.django-celery-beat
+- python314Packages.django-celery-email
+- python314Packages.django-celery-results
+- python314Packages.django-filingcabinet
+- python314Packages.django-google-analytics-app
+- python314Packages.django-structlog
+- python314Packages.djmail
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvc-task
+- python314Packages.dvclive
+- python314Packages.flower
+- python314Packages.google-cloud-monitoring
+- python314Packages.google-cloud-spanner
+- python314Packages.kombu
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.nameko
+- python314Packages.opentelemetry-instrumentation-celery
+- python314Packages.pytest-celery
+- python314Packages.swh-scheduler
+- python314Packages.tenant-schemas-celery
+- scoutsuite
