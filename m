@@ -1,27 +1,20 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "toothbrush" <toothbrush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.61.1 -> 0.64.1
-Date: Thu, 22 Oct 2026 04:46:13 +0000
-Message-ID: <577184.c6332937275@nixpkgs.nixlore.dev>
-In-Reply-To: <577184@nixpkgs.nixlore.dev>
-References: <577184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] entire: add git-remote-entire helper
+Date: Thu, 22 Oct 2026 04:49:58 +0000
+Message-ID: <577185.c6332986849@nixpkgs.nixlore.dev>
+In-Reply-To: <577185@nixpkgs.nixlore.dev>
+References: <577185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577184#issuecomment-6332937275
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577185#issuecomment-6332986849
+X-GitHub-Login: toothbrush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates the embed CA for https://github.com/NixOS/nixpkgs/issues/576544. See also another solution: https://github.com/NixOS/nixpkgs/pull/576933
+Result of `nixpkgs-review pr 577185` run on aarch64-darwin
 
-```console
-> nix run github:zimbatm/nix-cacert-scan -- /nix/store/92yx92d0vqz4110c1sb51mg35cc4gzra-dprint-0.61.1
-patterns: 309
-files=1008 bytes=85728900 findings=1
-dprint-0.61.1   /bin/dprint     141 roots       ECC G3,AAA
+1 package built:
+- entire
 
-> nix run github:zimbatm/nix-cacert-scan -- /nix/store/98zvgk7bikrki0sc7pzsg8jrb667s7as-dprint-0.64.1
-patterns: 309
-files=1008 bytes=88579441 findings=1
-dprint-0.64.1   /bin/dprint     117 roots
-```
+Both `entire` and `git-remote-entire` land in `result/bin`; the helper was exercised against a live `entire://` remote (capabilities + ref listing).
