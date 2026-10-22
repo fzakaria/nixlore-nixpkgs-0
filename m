@@ -1,211 +1,54 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.nvidia-dali: init at 2.4.0
+Subject: [PATCH 0/4] python3Packages.{onnx-graphsurgeon,polygraphy,cppimport,nvidia-modelopt}: init
 Date: Thu, 22 Oct 2026 06:14:23 +0000
-Message-ID: <577197.patch.30a3a5c4180e@nixpkgs.nixlore.dev>
-In-Reply-To: <577197@nixpkgs.nixlore.dev>
-References: <577197@nixpkgs.nixlore.dev>
+Message-ID: <577198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577197/commits/30a3a5c4180ee1f7607ce853118ff62bd449b258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577198
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- .../python-modules/nvidia-dali/default.nix    | 171 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 173 insertions(+)
- create mode 100644 pkgs/development/python-modules/nvidia-dali/default.nix
+Adds NVIDIA Model Optimizer and the TensorRT tools it uses:
 
-diff --git a/pkgs/development/python-modules/nvidia-dali/default.nix b/pkgs/development/python-modules/nvidia-dali/default.nix
-new file mode 100644
-index 000000000000..89c2d56bb88e
---- /dev/null
-+++ b/pkgs/development/python-modules/nvidia-dali/default.nix
-@@ -0,0 +1,171 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  cudaPackages,
-+  python,
-+
-+  # buildInputs
-+  pybind11,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  astunparse,
-+  gast,
-+  libcst,
-+  makefun,
-+  numpy,
-+  nvtx,
-+  optree,
-+  packaging,
-+  six,
-+}:
-+
-+let
-+  inherit (cudaPackages) dali;
-+  inherit (lib) cmakeBool cmakeFeature;
-+in
-+buildPythonPackage (finalAttrs: {
-+  pname = "nvidia-dali";
-+  inherit (dali) version src patches;
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  postPatch =
-+    # Replaces the submodules of the header-only libraries with Nixpkgs', as for the C++ libraries.
-+    dali.postPatch
-+    # Name the distribution nvidia-dali instead of nvidia-dali-cuda<CUDA major>0, since Nixpkgs selects the CUDA version
-+    # with cudaPackages, and drop the requirements on the nvImageCodec and nvCOMP wheels: DALI loads both with dlopen,
-+    # and cudaPackages.dali has them in its runpath.
-+    + ''
-+      substituteInPlace dali/python/setup.py.in \
-+        --replace-fail \
-+          "name='nvidia-dali@DALI_FLAVOR_MINUS@-cuda@CUDA_VERSION_SHORT_DIGIT_ONLY@'" \
-+          "name='nvidia-dali'" \
-+        --replace-fail "@DALI_INSTALL_REQUIRES_NVIMGCODEC@" "" \
-+        --replace-fail "@DALI_INSTALL_REQUIRES_NVCOMP@" ""
-+    '';
-+
-+  # The bindings are built with the configuration of the C++ libraries, which CMake checks again.
-+  inherit (dali) nativeBuildInputs;
-+
-+  buildInputs = dali.buildInputs ++ [
-+    dali
-+    pybind11
-+  ];
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    astunparse
-+    gast
-+    libcst
-+    makefun
-+    numpy
-+    nvtx
-+    optree
-+    packaging
-+    six
-+  ];
-+
-+  # Build only the Python bindings (backend_impl and the python_function plugin), against the C++ libraries of
-+  # cudaPackages.dali, like conda-forge does. The flags of the C++ libraries set BUILD_PYTHON=OFF; the later value wins.
-+  cmakeFlags = dali.cmakeFlags ++ [
-+    (cmakeBool "BUILD_PYTHON" true)
-+    (cmakeBool "PREBUILD_DALI_LIBS" true)
-+    (cmakeFeature "PYTHON_VERSIONS" python.pythonVersion)
-+    (cmakeBool "USE_PREBUILD_PYBIND11" true)
-+  ];
-+
-+  # The Python package (with the headers for building plugins) is staged in dali/python of the build tree.
-+  preBuild = ''
-+    cmake --build . --target dali_python python_function_plugin copy_post_build_target install_headers
-+    cd dali/python
-+  '';
-+
-+  # nvidia.dali.sysconfig points plugin builds (-L, -ldali) at the package directory, where the wheels bundle the C++
-+  # libraries.
-+  postInstall = ''
-+    ln -s ${lib.getLib dali}/lib/libdali*.so "$out/${python.sitePackages}/nvidia/dali/"
-+  '';
-+
-+  pythonImportsCheck = [
-+    "nvidia.dali"
-+    # The experimental dynamic mode, the only user of nvtx
-+    "nvidia.dali.experimental.dynamic"
-+  ];
-+
-+  passthru = {
-+    # Decodes JPEGs on the GPU with nvImageCodec, resizes and median-blurs them (CV-CUDA), and inflates LZ4 data with
-+    # nvCOMP, which DALI all loads with dlopen.
-+    gpuCheck =
-+      ((cudaPackages.writeGpuTestPython.override { python3Packages = python.pkgs; })
-+        {
-+          name = "nvidia-dali-gpu-check";
-+          libraries = ps: [
-+            ps.lz4
-+            ps.nvidia-dali
-+          ];
-+        }
-+        ''
-+          import lz4.block
-+          import numpy as np
-+          from nvidia.dali import fn, pipeline_def, types
-+
-+          images = "${finalAttrs.src}/docs/examples/data/images"
-+
-+
-+          @pipeline_def(batch_size=4, num_threads=2, device_id=0)
-+          def decode():
-+              jpegs, _ = fn.readers.file(file_root=images)
-+              decoded = fn.decoders.image(jpegs, device="mixed", output_type=types.RGB)
-+              resized = fn.resize(decoded, resize_x=224, resize_y=224)
-+              return fn.experimental.median_blur(resized, window_size=3), fn.decoders.image(jpegs, device="cpu")
-+
-+
-+          pipe = decode()
-+          gpu, cpu = pipe.run()
-+          for sample in gpu.as_cpu():
-+              assert np.array(sample).shape == (224, 224, 3), np.array(sample).shape
-+          for sample in cpu:
-+              assert np.array(sample).ndim == 3
-+          print("decoded, resized and blurred", len(gpu), "images")
-+
-+          frames = np.arange(85, dtype=np.int32).reshape(17, 5)
-+          chunks = [np.frombuffer(lz4.block.compress(f.tobytes(), store_size=False), np.uint8) for f in frames]
-+          sizes = np.array([len(c) for c in chunks], dtype=np.int32)
-+          # An odd offset, which nvCOMP 6 requires DALI to stage in aligned buffers
-+          offsets = np.array(1 + np.cumsum([0, *sizes[:-1]]), dtype=np.int32)
-+          compressed = np.concatenate([np.zeros(1, np.uint8), *chunks])
-+
-+
-+          @pipeline_def(batch_size=1, num_threads=2, device_id=0)
-+          def inflate():
-+              data = fn.external_source(source=lambda: compressed, batch=False)
-+              return fn.decoders.inflate(
-+                  data.gpu(), shape=[5], dtype=types.INT32, chunk_offsets=offsets, chunk_sizes=sizes
-+              )
-+
-+
-+          (inflated,) = inflate().run()
-+          np.testing.assert_array_equal(np.array(inflated.as_cpu()[0]), frames)
-+          print("inflated", len(chunks), "LZ4 chunks")
-+        ''
-+      ).gpuCheck;
-+
-+    # The version and source are cudaPackages.dali's: its update script, run on that attribute, updates both.
-+    updateScript = dali.updateScript // {
-+      attrPath = "cudaPackages.dali";
-+    };
-+  };
-+
-+  meta = {
-+    description = "GPU-accelerated library for data loading and pre-processing for deep learning (Python API)";
-+    homepage = "https://github.com/NVIDIA/DALI";
-+    changelog = "https://github.com/NVIDIA/DALI/releases/tag/${finalAttrs.src.tag}";
-+    inherit (dali.meta) license platforms;
-+    maintainers = with lib.maintainers; [ connorbaker ];
-+    teams = [ lib.teams.cuda ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 031d2cbd591d..cf88cc3a471a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12434,6 +12434,8 @@ self: super: with self; {
- 
-   nvidia-cutlass-operators = callPackage ../development/python-modules/nvidia-cutlass-operators { };
- 
-+  nvidia-dali = callPackage ../development/python-modules/nvidia-dali { };
-+
-   nvidia-dlprof-pytorch-nvtx =
-     callPackage ../development/python-modules/nvidia-dlprof-pytorch-nvtx
-       { };
+- `python3Packages.onnx-graphsurgeon`: init at 0.6.2, from NVIDIA/TensorRT `tools/onnx-graphsurgeon` (PyPI stops at 0.6.1: https://github.com/NVIDIA/TensorRT/issues/4895).
+- `python3Packages.polygraphy`: init at 0.53.6, from NVIDIA/TensorRT `tools/Polygraphy`. TensorRT 11.3 removed its `setup.py` (https://github.com/NVIDIA/TensorRT/issues/4894), so this vendors the `pyproject.toml` commit of https://github.com/NVIDIA/TensorRT/pull/4896 (open).
+- `python3Packages.cppimport`: init at 26.04.17; modelopt's ONNX INT4 quantization imports it.
+- `python3Packages.nvidia-modelopt`: init at 0.47.0, from the GitHub tag (PyPI only has wheels).
+
+onnx-graphsurgeon and polygraphy build from `cudaPackages.tensorrt-samples.src`, the TensorRT OSS release of `cudaPackages.tensorrt` (v11.4), so Nixpkgs fetches that tree once.
+
+Update scripts:
+- onnx-graphsurgeon and polygraphy are versioned separately from TensorRT. Their update scripts set `version` to the tool's `__version__` in that source, so a TensorRT update should run them in the same change.
+- nvidia-modelopt runs nix-update with `--use-github-releases`, because the default releases feed also lists upstream's `0.48.0dev` tag as a stable version.
+- cppimport uses buildPythonPackage's default, nix-update.
+
+For review:
+- Where cudaPackages selects an older TensorRT, the source doesn't match `version`. With Jetson capabilities, for example, it selects TensorRT 11.1, whose tools are 0.6.1 and 0.49.27, so their builds would fail, at the latest in `pythonMetadataCheckPhase` (not built).
+- The shared tree is 271 MB; the two sparse checkouts it replaces were 13 MB together.
+- modelopt's INT4 extension is prebuilt in `postFixup`, because stripping would invalidate cppimport's checksum.
+- `torch-geometric` is a check input, so the PyTorch Geometric plugin tests run.
+- modelopt JIT-compiles its CUDA quantization kernels at run time with `torch.utils.cpp_extension`, so users need a CUDA toolkit (nvcc and the CUDA runtime headers) and a C++ compiler and ninja available. Without them, integer and FP8 fake quantization fall back to PyTorch, but MX quantization raises; so does NVFP4, unless Triton is available and the GPU's compute capability is at least 8.9, in which case it uses a Triton kernel instead.
+- Left out of the extras: `wonderwords` (not packaged), `cupy-cuda12x` (optional; INT4 quantization falls back to NumPy) and `mlflow`.
+- On aarch64-linux, 6 polygraphy tests and 5 nvidia-modelopt tests are deselected. Each converts a tensor to or from float16 on the CPU, which fails in the build sandbox with `RuntimeError: Failed to initialize cpuinfo!`: the sandbox has no `/sys` at all (checked on an aarch64-linux builder), the cause torch-cluster and accelerate cite for the same deselects. Outside the sandbox, on a GB10, the 6 polygraphy tests and 4 of the 5 nvidia-modelopt tests pass. `test_chained_modes_preserve_forward_patching_during_quantize` fails there too, differently: oneDNN can't create a float16 convolution.
+
+Testing, at this push merged into master ecbf60a6 (2026-10-28), with Python 3.14:
+- x86_64-linux, with and without `cudaSupport` (`cudaCapabilities = [ "8.9" ]`):
+  - onnx-graphsurgeon: 287 passed, 1 skipped. polygraphy: 285 passed, 4 skipped. Their wheels are byte-identical to those built from the sparse checkouts.
+  - nvidia-modelopt: 1530 passed, 17 skipped. Its `gpuCheck`: 180 passed, 30 skipped on an RTX 4090.
+- aarch64-linux, with and without `cudaSupport` (`cudaCapabilities = [ "12.1" ]`):
+  - cppimport: 16 passed, 1 skipped. onnx-graphsurgeon: 287 passed, 1 skipped.
+  - polygraphy: 279 passed, 4 skipped, 6 deselected. nvidia-modelopt: 1525 passed, 17 skipped, 5 deselected.
+  - nvidia-modelopt's `gpuCheck`, run outside the sandbox on a GB10 (the build sandbox there has no GPU): 180 passed, 30 skipped.
+- Update scripts, run through `maintainers/scripts/update.nix` on an earlier push (not re-run at this one; the `updateScript`s are unchanged):
+  - onnx-graphsurgeon and polygraphy change nothing at the current version, and restore the committed version from a wrong one.
+  - cppimport and nvidia-modelopt change nothing at the current version. On an earlier push with the same expressions, they restored the committed version and hash from an older one.
+- All four evaluate on x86_64-linux, aarch64-linux and aarch64-darwin, with `allowAliases = false` and `checkMeta = true`. With `cudaSupport`, all four evaluate on the two Linux systems.
+- Not tested: builds on aarch64-darwin, Polygraphy's TensorRT tests, builds with Jetson capabilities for onnx-graphsurgeon and polygraphy, and `gpuCheck` in an aarch64-linux build sandbox.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577198
+base-commit: 964de16063afbdb3b6df676ee4570e7f308a621e
