@@ -1,33 +1,42 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] convos: enable strictDeps
-Date: Thu, 22 Oct 2026 09:45:04 +0000
-Message-ID: <577262.patch.3c7ee7bc780f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] convos: enable structuredAttrs, use tag/hash
+Date: Thu, 22 Oct 2026 09:45:05 +0000
+Message-ID: <577262.patch.e2ec5136ea73@nixpkgs.nixlore.dev>
 In-Reply-To: <577262@nixpkgs.nixlore.dev>
 References: <577262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577262/commits/3c7ee7bc780fc6721bd51d42f18394d75fea4b0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577262/commits/e2ec5136ea73701f5afc1f4ca3d26014f7dcdc2b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/convos/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/co/convos/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/co/convos/package.nix b/pkgs/by-name/co/convos/package.nix
-index 1923672f7aec..56a0ada73275 100644
+index 56a0ada73275..c440cfaa6e21 100644
 --- a/pkgs/by-name/co/convos/package.nix
 +++ b/pkgs/by-name/co/convos/package.nix
-@@ -50,7 +50,9 @@ perlPackages.buildPerlPackage rec {
+@@ -16,8 +16,8 @@ perlPackages.buildPerlPackage rec {
+   src = fetchFromGitHub {
+     owner = "convos-chat";
+     repo = "convos";
+-    rev = "v${version}";
+-    sha256 = "sha256-dBvXo8y4OMKcb0imgnnzoklnPN3YePHDvy5rIBOkTfs=";
++    tag = "v${version}";
++    hash = "sha256-dBvXo8y4OMKcb0imgnnzoklnPN3YePHDvy5rIBOkTfs=";
+   };
  
-   propagatedBuildInputs = [ openssl ];
+   nativeBuildInputs = [ makeWrapper ];
+@@ -116,6 +116,8 @@ perlPackages.buildPerlPackage rec {
  
--  nativeCheckInputs = with perlPackages; [ TestDeep ];
-+  nativeCheckInputs = [ openssl ] ++ (with perlPackages; [ TestDeep ]);
+   passthru.tests = nixosTests.convos;
+ 
++  __structuredAttrs = true;
 +
-+  strictDeps = true;
- 
-   postPatch = ''
-     patchShebangs script/convos
+   meta = {
+     homepage = "https://convos.chat";
+     description = "IRC browser client";
