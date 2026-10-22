@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speechd: build python library
-Date: Thu, 22 Oct 2026 12:25:13 +0000
-Message-ID: <576062.merged.1792671913@nixpkgs.nixlore.dev>
-In-Reply-To: <576062@nixpkgs.nixlore.dev>
-References: <576062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {cp2k,umpire}: fix cuda builds
+Date: Thu, 22 Oct 2026 12:38:11 +0000
+Message-ID: <576324.c6340934499@nixpkgs.nixlore.dev>
+In-Reply-To: <576324@nixpkgs.nixlore.dev>
+References: <576324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576062
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576324#issuecomment-6340934499
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 239069074d1cfb3785b30a68f1d8324928ea0766.
+Alright, now also Sirius fixed, CP2K should build fine now with CUDA in all dependencies :crossed_fingers: (I got a hash mismatch for nccl from cuda though, while building. Did you also get that?)
