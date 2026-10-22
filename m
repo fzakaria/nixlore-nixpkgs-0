@@ -1,94 +1,51 @@
-From: "Rafael Irgolic" <hello@irgolic.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubyPackages.{algoliasearch,excon,httpclient,nap}: use cacert bundle instead of vendored CA files
-Date: Thu, 22 Oct 2026 00:13:27 +0000
-Message-ID: <577131.patch.455bac55433a@nixpkgs.nixlore.dev>
-In-Reply-To: <577131@nixpkgs.nixlore.dev>
-References: <577131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] getmail6: 6.20.01 -> 6.20.02
+Date: Thu, 22 Oct 2026 00:14:10 +0000
+Message-ID: <577132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577131/commits/455bac55433a26749575d130eb567efd97f09589
-X-GitHub-Login: irgolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577132
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Fable 5.1)
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- .../ruby-modules/gem-config/default.nix       | 35 +++++++++++++++++++
- 1 file changed, 35 insertions(+)
+Diff: https://github.com/getmail6/getmail6/compare/v6.20.01...v6.20.02
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 2851836b3ebd..c629a7585631 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -59,6 +59,7 @@
-   pcre2,
-   gecode_3,
-   curl,
-+  cacert,
-   libsodium,
-   snappy,
-   libossp_uuid,
-@@ -143,6 +144,14 @@ in
-     meta.mainProgram = "zentest";
-   };
- 
-+  algoliasearch = attrs: {
-+    postInstall = ''
-+      installPath=$(cat $out/nix-support/gem-meta/install-path)
-+      rm $installPath/resources/ca-bundle.crt
-+      ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $installPath/resources/ca-bundle.crt
-+    '';
-+  };
-+
-   atk = attrs: {
-     dependencies = attrs.dependencies ++ [ "gobject-introspection" ];
-     nativeBuildInputs = [
-@@ -295,6 +304,14 @@ in
-     '';
-   };
- 
-+  excon = attrs: {
-+    postInstall = ''
-+      installPath=$(cat $out/nix-support/gem-meta/install-path)
-+      rm $installPath/data/cacert.pem
-+      ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $installPath/data/cacert.pem
-+    '';
-+  };
-+
-   exiv2 = attrs: {
-     buildFlags = [
-       "--with-exiv2-lib=${exiv2}/lib"
-@@ -634,6 +651,16 @@ in
-     ];
-   };
- 
-+  httpclient = attrs: {
-+    postInstall = ''
-+      installPath=$(cat $out/nix-support/gem-meta/install-path)
-+      for f in cacert.pem cacert1024.pem; do
-+        rm $installPath/lib/httpclient/$f
-+        ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $installPath/lib/httpclient/$f
-+      done
-+    '';
-+  };
-+
-   iconv = attrs: {
-     buildFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-       "--with-iconv-dir=${lib.getLib libiconv}"
-@@ -771,6 +798,14 @@ in
-     ];
-   };
- 
-+  nap = attrs: {
-+    postInstall = ''
-+      installPath=$(cat $out/nix-support/gem-meta/install-path)
-+      rm $installPath/support/cacert.pem
-+      ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $installPath/support/cacert.pem
-+    '';
-+  };
-+
-   ncursesw = attrs: {
-     buildInputs = [ ncurses ];
-     buildFlags = [
+Changelog: https://github.com/getmail6/getmail6/blob/v6.20.02/docs/CHANGELOG
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577132
+base-commit: 5c801add8b988ddd0955cfeec0aea331a803af21
