@@ -1,28 +1,28 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DiffSK configobj __init__.py _sectionmarker redos
-Date: Thu, 22 Oct 2026 11:39:09 +0000
-Message-ID: <577316@nixpkgs.nixlore.dev>
+Subject: Dolibarr CSP document.php protection mechanism
+Date: Thu, 22 Oct 2026 11:39:28 +0000
+Message-ID: <577317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577317
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3129)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3130)
 
-## [CVE-2026-112300](https://tracker.security.nixos.org/suggestions/by-id/57397) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-112300))
+## [CVE-2026-112361](https://tracker.security.nixos.org/suggestions/by-id/57403) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-112361))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
 - Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
@@ -31,10 +31,10 @@ Content-Transfer-Encoding: 8bit
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
 - Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,27 +49,34 @@ Content-Transfer-Encoding: 8bit
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
 
-**DiffSK configobj __init__.py _sectionmarker redos**
-A vulnerability was identified in DiffSK configobj up to 5.0.9. Affected by this vulnerability is the function _sectionmarker of the file configobj/__init__.py. The manipulation leads to inefficient regular expression complexity. Remote exploitation of the attack is possible. The project was informed of the problem early through an issue report but has not responded yet.
+**Dolibarr CSP document.php protection mechanism**
+A vulnerability has been found in Dolibarr up to 23.0.2. The impacted element is an unknown function of the file htdocs/document.php of the component CSP. Such manipulation leads to protection mechanism failure. The attack can be executed remotely. Upgrading to version 24.0.0 is sufficient to resolve this issue. The name of the patch is 9f9ffa288d4ad2632c1d5dd88272c699a592f4ec. You should upgrade the affected component.
 
 ### References
 
-- [VDB-422346 | DiffSK configobj __init__.py _sectionmarker redos](https://vuldb.com/vuln/422346) (`technical-description`, `vdb-entry`)
-- [VDB-422346 | CTI Indicators (IOB, IOC, TTP, IOA)](https://vuldb.com/vuln/422346/cti) (`signature`, `permissions-required`)
-- [CVE-2026-112300 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-112300) (`third-party-advisory`)
-- [Submit #989395 | DiffSK configobj 5.0.9 Denial of Service](https://vuldb.com/submit/989395) (`third-party-advisory`)
-- https://github.com/DiffSK/configobj/issues/281 (`issue-tracking`)
-- https://github.com/DiffSK/configobj/ (`product`)
+- [VDB-422397 | Dolibarr CSP document.php protection mechanism](https://vuldb.com/vuln/422397) (`vdb-entry`)
+- [VDB-422397 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/422397/cti) (`signature`, `permissions-required`)
+- [CVE-2026-112361 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-112361) (`third-party-advisory`)
+- [Submit #990315 | Dolibarr Dolibarr ERP CRM Latest develop branch as of the submission date, confirmed on official Docker image (v23.0.2) Content-Type Override and API Authorization Bypass Leading to Un](https://vuldb.com/submit/990315) (`third-party-advisory`)
+- https://github.com/Dolibarr/dolibarr/commit/9f9ffa288d4ad2632c1d5dd88272c699a592f4ec (`patch`)
+- https://github.com/Dolibarr/dolibarr/releases/tag/24.0.0 (`patch`)
+- https://github.com/Dolibarr/dolibarr/ (`product`)
 
+### Additional comment
+```
+Needs something for stable
+```
 ## Affected packages
 
-- `python313Packages.configobj` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.configobj+in%3Atitle+-%3E+in%3Atitle))
-  - 5.0.9@master
-  - 5.0.9@release-25.11
-  - 5.0.9@release-26.05
-- `python314Packages.configobj` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.configobj+in%3Atitle+-%3E+in%3Atitle))
-  - 5.0.9@master
-  - 5.0.9@release-26.05
+- `dolibarr` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+dolibarr+in%3Atitle+-%3E+in%3Atitle))
+  - 24.0.2@master
+  - 22.0.2@release-25.05
+  - 22.0.4@release-25.11
+  - 23.0.4@release-26.05
+
+## Affected package maintainers
+
+@GaetanLepage
 
 # Next steps
 
@@ -77,4 +84,4 @@ A vulnerability was identified in DiffSK configobj up to 5.0.9. Affected by this
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/577316
+GitHub: https://github.com/NixOS/nixpkgs/issues/577317
