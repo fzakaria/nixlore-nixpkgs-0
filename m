@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _389-ds-base: enable __structuredAttrs, strictDeps
-Date: Sat, 17 Oct 2026 15:37:47 +0000
-Message-ID: <544463.merged.1792251467@nixpkgs.nixlore.dev>
-In-Reply-To: <544463@nixpkgs.nixlore.dev>
-References: <544463@nixpkgs.nixlore.dev>
+Subject: Re: Mojo::JWT versions before 1.02 for Perl verify HMAC signatures with a non-constant-time string comparison
+Date: Thu, 22 Oct 2026 18:58:50 +0000
+Message-ID: <544184.closed.1792695530@nixpkgs.nixlore.dev>
+In-Reply-To: <544184@nixpkgs.nixlore.dev>
+References: <544184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544463
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544184
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0d8351e4555ab709177b708670c3cf0ddcb6510.
+Closed.
