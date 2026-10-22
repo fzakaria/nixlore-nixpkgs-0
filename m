@@ -1,17 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-desktop: 2.0.0 -> 2.0.0-unstable-2026-08-31
-Date: Thu, 22 Oct 2026 02:57:15 +0000
-Message-ID: <575247.c6331571542@nixpkgs.nixlore.dev>
-In-Reply-To: <575247@nixpkgs.nixlore.dev>
-References: <575247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: 2.3.2 -> 2.3.3
+Date: Thu, 22 Oct 2026 03:45:54 +0000
+Message-ID: <575197.c6332174228@nixpkgs.nixlore.dev>
+In-Reply-To: <575197@nixpkgs.nixlore.dev>
+References: <575197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575247#issuecomment-6331571542
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575197#issuecomment-6332174228
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I should mention, qtwebengine fails to build for me on current master (both on NixOS and macOS), so this build fails too – but it builds and runs fine against the qtwebengine on current nixos-unstable.
-
-There's staging fix that should address it. We can validate it works when it lands to master.
+@NixOS/nixpkgs-merge-bot merge
