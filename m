@@ -1,39 +1,47 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eddie: use cacert bundle instead of vendored CA file
-Date: Thu, 22 Oct 2026 03:26:06 +0000
-Message-ID: <577169.patch.c718cc0920a5@nixpkgs.nixlore.dev>
-In-Reply-To: <577169@nixpkgs.nixlore.dev>
-References: <577169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-apple-macros: include the Previews macros
+Date: Thu, 22 Oct 2026 03:26:18 +0000
+Message-ID: <577170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577169/commits/c718cc0920a5e8feffc655e66375a4fe53f01a2c
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577170
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/eddie/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/ed/eddie/package.nix b/pkgs/by-name/ed/eddie/package.nix
-index f4ad11d0d898..90b978c27633 100644
---- a/pkgs/by-name/ed/eddie/package.nix
-+++ b/pkgs/by-name/ed/eddie/package.nix
-@@ -19,6 +19,8 @@
- 
-   libayatana-indicator,
- 
-+  cacert,
-+
-   mono,
- 
-   versionCheckHook,
-@@ -83,6 +85,7 @@ buildDotnetModule (finalAttrs: {
- 
-   postPatch = ''
-     patchShebangs src
-+    ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt resources/cacert.pem
-   '';
- 
-   postBuild = ''
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577170
+base-commit: 2ba9c5cfc1f6eb6c604c0442f1d1452fab9e3cba
