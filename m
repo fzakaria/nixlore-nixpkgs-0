@@ -1,17 +1,15 @@
-From: "C4N-6" <C4N-6@users.noreply.github.com>
+From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Packages to be orphaned (please consider adopting)
-Date: Thu, 22 Oct 2026 22:08:51 +0000
-Message-ID: <576945.c6352389664@nixpkgs.nixlore.dev>
-In-Reply-To: <576945@nixpkgs.nixlore.dev>
-References: <576945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xray: 26.9.9 -> 26.10.31
+Date: Thu, 22 Oct 2026 22:20:06 +0000
+Message-ID: <576986.c6352569293@nixpkgs.nixlore.dev>
+In-Reply-To: <576986@nixpkgs.nixlore.dev>
+References: <576986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576945#issuecomment-6352389664
-X-GitHub-Login: C4N-6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576986#issuecomment-6352569293
+X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 13\. add me as a co-maintainer
-
-@iedame I could not figure out how to add a co-maintainer so I added you after my name, is that okay?
+Ah, you’re right—I misunderstood. I thought rebuilding with a newer Go version wouldn’t be sufficient, based on the change in [this PR](https://github.com/XTLS/Xray-core/pull/7212/files#diff-33ef32bf6c23acb95f5902d7097b7a1d5128ca061167ec0716715b0b9eeaa5f6R26), but I see now that it is. Sorry for the confusion, and thanks for clarifying!
