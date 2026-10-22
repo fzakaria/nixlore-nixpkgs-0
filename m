@@ -1,419 +1,184 @@
 From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] nixos/wanderer: init
-Date: Thu, 22 Oct 2026 11:20:32 +0000
-Message-ID: <577289.patch.b2e711e829cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] nixos/wanderer: add manual chapter
+Date: Thu, 22 Oct 2026 11:20:33 +0000
+Message-ID: <577289.patch.a806564331be@nixpkgs.nixlore.dev>
 In-Reply-To: <577289@nixpkgs.nixlore.dev>
 References: <577289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/b2e711e829cfb4f744e5ac86f7252eaf5507ae91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/a806564331bea670ba4915dbe7b4db108d9f10c0
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Based on the documentation from #552684.
+
 Co-authored-by: Maarten Behn <nixpkgs@stroby.org>
 ---
- .../manual/release-notes/rl-2611.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/web-apps/wanderer.nix  | 366 ++++++++++++++++++
- 3 files changed, 369 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/wanderer.nix
+ nixos/doc/manual/redirects.json              |  18 +++
+ nixos/modules/services/web-apps/wanderer.md  | 113 +++++++++++++++++++
+ nixos/modules/services/web-apps/wanderer.nix |   1 +
+ 3 files changed, 132 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/wanderer.md
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 722d369338ec..18b8d7f51f3f 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -176,6 +176,8 @@
- 
- - [Netbird Relay](https://netbird.io/), a module to relay traffic when a point-to-point connection is not possible.
- 
-+- [wanderer](https://wanderer.to), a self-hosted trail database. Save your adventures! Available as [services.wanderer](#opt-services.wanderer.enable).
-+
- - [ollaya](https://ollaya.dev), a server for local decision models, with an Ollama-style CLI and a TypeSafe-compatible API. Available as [services.ollaya](#opt-services.ollaya.enable).
- 
- - [Spotify Soloist](https://developer.spotify.com/documentation/soloist), a headless Spotify Connect client. Available as [services.soloist](#opt-services.soloist.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 8212f283f6cb..58bc07ceb143 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1885,6 +1885,7 @@
-   ./services/web-apps/umami.nix
-   ./services/web-apps/vikunja.nix
-   ./services/web-apps/wakapi.nix
-+  ./services/web-apps/wanderer.nix
-   ./services/web-apps/wealthfolio.nix
-   ./services/web-apps/weblate.nix
-   ./services/web-apps/websurfx.nix
-diff --git a/nixos/modules/services/web-apps/wanderer.nix b/nixos/modules/services/web-apps/wanderer.nix
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 816478a7acef..7af06be12775 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -1462,6 +1462,24 @@
+   "modules-services-certspotter-hooks": [
+     "index.html#modules-services-certspotter-hooks"
+   ],
++  "module-services-wanderer": [
++    "index.html#module-services-wanderer"
++  ],
++  "module-services-wanderer-basic-usage": [
++    "index.html#module-services-wanderer-basic-usage"
++  ],
++  "module-services-wanderer-superuser": [
++    "index.html#module-services-wanderer-superuser"
++  ],
++  "module-services-wanderer-secrets": [
++    "index.html#module-services-wanderer-secrets"
++  ],
++  "module-services-wanderer-plugins": [
++    "index.html#module-services-wanderer-plugins"
++  ],
++  "module-services-wanderer-external-meilisearch": [
++    "index.html#module-services-wanderer-external-meilisearch"
++  ],
+   "module-services-weechat": [
+     "index.html#module-services-weechat"
+   ],
+diff --git a/nixos/modules/services/web-apps/wanderer.md b/nixos/modules/services/web-apps/wanderer.md
 new file mode 100644
-index 000000000000..73b06111aaa4
+index 000000000000..7ff48f98d285
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/wanderer.nix
-@@ -0,0 +1,366 @@
++++ b/nixos/modules/services/web-apps/wanderer.md
+@@ -0,0 +1,113 @@
++# wanderer {#module-services-wanderer}
++
++[wanderer](https://wanderer.to) is a self-hosted trail database for storing and managing GPS tracks.
++It consists of a PocketBase backend (`wanderer.service`), a web frontend (`wanderer-web.service`) and a [meilisearch](https://www.meilisearch.com) instance.
++By default, the module sets up meilisearch through {option}`services.meilisearch`.
++
++## Basic usage {#module-services-wanderer-basic-usage}
++
++Run wanderer with a local meilisearch instance:
++
++```nix
 +{
-+  config,
-+  pkgs,
-+  lib,
-+  ...
-+}:
++  services.meilisearch.masterKeyFile = "/run/secrets/meilisearch-master-key";
 +
-+let
-+  cfg = config.services.wanderer;
-+  inherit (lib)
-+    mkEnableOption
-+    mkPackageOption
-+    mkOption
-+    types
-+    mkIf
-+    getExe
-+    getExe'
-+    mapAttrs
-+    filterAttrs
-+    mapAttrsToList
-+    literalExpression
-+    optional
-+    optionals
-+    ;
-+
-+  stateDir = "/var/lib/wanderer";
-+
-+  pluginDir = pkgs.symlinkJoin {
-+    name = "wanderer-plugins";
-+    paths = cfg.plugins;
-+  };
-+
-+  environment = mapAttrs (_: v: if lib.isBool v then lib.boolToString v else toString v) (
-+    filterAttrs (_: v: v != null) cfg.settings
-+  );
-+
-+  webPackage =
-+    if cfg.about == null then
-+      cfg.package.web
-+    else
-+      cfg.package.web.override {
-+        aboutFile = if types.path.check cfg.about then cfg.about else pkgs.writeText "about.md" cfg.about;
-+      };
-+
-+  secrets = filterAttrs (_: v: v != null) cfg.secrets;
-+  webSecrets = filterAttrs (n: _: n == "POCKETBASE_PROXY_SECRET") secrets;
-+
-+  # wanderer only reads secrets from environment variables, so export each credential loaded through `LoadCredential`
-+  exportSecrets =
-+    secrets:
-+    lib.concatMapStrings (name: ''
-+      export ${name}="$(< "$CREDENTIALS_DIRECTORY/${name}")"
-+    '') (lib.attrNames secrets);
-+
-+  serviceDefaults = {
-+    Type = "simple";
-+    DynamicUser = true;
-+    User = "wanderer";
-+    Group = "wanderer";
-+    Restart = "on-failure";
-+    RestartSec = "5s";
-+
-+    CapabilityBoundingSet = "";
-+    DevicePolicy = "closed";
-+    LockPersonality = true;
-+    NoNewPrivileges = true;
-+    PrivateDevices = true;
-+    PrivateTmp = true;
-+    PrivateUsers = true;
-+    ProcSubset = "pid";
-+    ProtectClock = true;
-+    ProtectControlGroups = true;
-+    ProtectHome = true;
-+    ProtectHostname = true;
-+    ProtectKernelLogs = true;
-+    ProtectKernelModules = true;
-+    ProtectKernelTunables = true;
-+    ProtectProc = "invisible";
-+    ProtectSystem = "strict";
-+    RemoveIPC = true;
-+    RestrictAddressFamilies = [
-+      "AF_INET"
-+      "AF_INET6"
-+      "AF_UNIX"
-+    ];
-+    RestrictNamespaces = true;
-+    RestrictRealtime = true;
-+    RestrictSUIDSGID = true;
-+    SystemCallArchitectures = "native";
-+    SystemCallFilter = [
-+      "@system-service"
-+      "~@privileged"
-+    ];
-+    UMask = "0077";
-+  };
-+in
-+{
-+  options.services.wanderer = {
-+    enable = mkEnableOption "wanderer, a self-hosted trail database";
-+
-+    package = mkPackageOption pkgs "wanderer" { };
-+
-+    plugins = mkOption {
-+      type = types.listOf types.package;
-+      default = [ ];
-+      example = literalExpression "with pkgs.wanderer.plugins; [ komoot strava ]";
-+      description = ''
-+        Plugins to install.
-+        The first-party plugins are available in `pkgs.wanderer.plugins`.
-+      '';
++  services.wanderer = {
++    enable = true;
++    settings.ORIGIN = "https://wanderer.example.com";
++    secrets = {
++      POCKETBASE_ENCRYPTION_KEY = "/run/secrets/wanderer-encryption-key";
++      POCKETBASE_PROXY_SECRET = "/run/secrets/wanderer-proxy-secret";
 +    };
-+
-+    host = mkOption {
-+      type = types.str;
-+      default = "127.0.0.1";
-+      example = "0.0.0.0";
-+      description = "Address on which the wanderer web frontend listens.";
-+    };
-+
-+    port = mkOption {
-+      type = types.port;
-+      default = 3000;
-+      description = "Port on which the wanderer web frontend listens.";
-+    };
-+
-+    openFirewall = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = "Whether to open {option}`services.wanderer.port` in the firewall.";
-+    };
-+
-+    pocketbase = {
-+      host = mkOption {
-+        type = types.str;
-+        default = "127.0.0.1";
-+        description = "Address on which the wanderer PocketBase backend listens.";
-+      };
-+
-+      port = mkOption {
-+        type = types.port;
-+        default = 8090;
-+        description = "Port on which the wanderer PocketBase backend listens.";
-+      };
-+    };
-+
-+    about = mkOption {
-+      type = with types; nullOr (either path str);
-+      default = null;
-+      example = literalExpression "./about.md";
-+      description = ''
-+        Markdown shown in the "About" section to visitors who are not logged in.
-+        Note that changing this rebuilds the web frontend!
-+      '';
-+    };
-+
-+    meilisearch.enable = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = ''
-+        Whether to enable a local meilisearch instance through {option}`services.meilisearch`.
-+        If disabled, point {option}`services.wanderer.settings.MEILI_URL` at an existing instance.
-+      '';
-+    };
-+
-+    settings = mkOption {
-+      type = types.submodule {
-+        freeformType =
-+          with types;
-+          attrsOf (
-+            nullOr (oneOf [
-+              bool
-+              int
-+              str
-+            ])
-+          );
-+
-+        options = {
-+          ORIGIN = mkOption {
-+            type = types.str;
-+            example = "https://wanderer.example.com";
-+            description = ''
-+              Scheme and address via which the wanderer frontend is reachable.
-+              This must match what users enter into their browser's address bar *exactly*,
-+              otherwise wanderer shows a warning about mismatched hosts on every page.
-+              This also applies when running behind a reverse proxy.
-+            '';
-+          };
-+
-+          MEILI_URL = mkOption {
-+            type = types.str;
-+            default = "http://${config.services.meilisearch.listenAddress}:${toString config.services.meilisearch.listenPort}";
-+            defaultText = literalExpression ''"http://''${config.services.meilisearch.listenAddress}:''${toString config.services.meilisearch.listenPort}"'';
-+            description = "URL of the meilisearch instance, including scheme and port.";
-+          };
-+
-+          PUBLIC_POCKETBASE_URL = mkOption {
-+            type = types.str;
-+            default = "http://${cfg.pocketbase.host}:${toString cfg.pocketbase.port}";
-+            defaultText = literalExpression ''"http://''${config.services.wanderer.pocketbase.host}:''${toString config.services.wanderer.pocketbase.port}"'';
-+            description = "URL under which the frontend reaches the PocketBase backend.";
-+          };
-+
-+          PUBLIC_DISABLE_SIGNUP = mkOption {
-+            type = types.bool;
-+            default = false;
-+            description = "Whether to disable signups of new users.";
-+          };
-+
-+          PUBLIC_PRIVATE_INSTANCE = mkOption {
-+            type = types.bool;
-+            default = false;
-+            description = "Whether to block visitors without an account from viewing any content.";
-+          };
-+
-+          BODY_SIZE_LIMIT = mkOption {
-+            type = types.str;
-+            default = "Infinity";
-+            example = "512M";
-+            description = ''
-+              Maximum allowed request body size, and therefore upload size, in bytes.
-+              The suffixes `K`, `M` and `G` are accepted, `Infinity` disables the limit.
-+            '';
-+          };
-+        };
-+      };
-+      default = { };
-+      example = {
-+        ORIGIN = "https://wanderer.example.com";
-+        PUBLIC_DISABLE_SIGNUP = true;
-+        POCKETBASE_SMTP_ENABLED = true;
-+        POCKETBASE_SMTP_SENDER_NAME = "wanderer";
-+      };
-+      description = ''
-+        Environment variables passed to the wanderer backend and frontend.
-+        See [the wanderer documentation](https://wanderer.to/run/environment-configuration/) for available options.
-+        Secrets must be set using {option}`services.wanderer.secrets` instead.
-+      '';
-+    };
-+
-+    secrets = mkOption {
-+      type = types.submodule {
-+        freeformType = with types; attrsOf (nullOr path);
-+
-+        options = {
-+          MEILI_MASTER_KEY = mkOption {
-+            type = with types; nullOr path;
-+            default = if cfg.meilisearch.enable then config.services.meilisearch.masterKeyFile else null;
-+            defaultText = literalExpression "if config.services.wanderer.meilisearch.enable then config.services.meilisearch.masterKeyFile else null";
-+            description = "File containing the meilisearch master key.";
-+          };
-+
-+          POCKETBASE_ENCRYPTION_KEY = mkOption {
-+            type = with types; nullOr path;
-+            default = null;
-+            example = "/run/secrets/wanderer-encryption-key";
-+            description = ''
-+              File containing the key used to encrypt secrets in the database.
-+              Must be exactly 32 characters long, for example generated with `openssl rand -hex 16`.
-+            '';
-+          };
-+
-+          POCKETBASE_PROXY_SECRET = mkOption {
-+            type = with types; nullOr path;
-+            default = null;
-+            example = "/run/secrets/wanderer-proxy-secret";
-+            description = ''
-+              File containing the secret authenticating the frontend to the backend, for example generated with `openssl rand -hex 32`.
-+            '';
-+          };
-+        };
-+      };
-+      default = { };
-+      example = {
-+        POCKETBASE_ENCRYPTION_KEY = "/run/secrets/wanderer-encryption-key";
-+        POCKETBASE_PROXY_SECRET = "/run/secrets/wanderer-proxy-secret";
-+        POCKETBASE_SMTP_PASSWORD = "/run/secrets/wanderer-smtp-password";
-+      };
-+      description = ''
-+        Files containing secrets, passed to the backend as environment variables named after the attribute.
-+        {env}`POCKETBASE_PROXY_SECRET` is passed to the frontend as well.
-+        The files are loaded with systemd's `LoadCredential` and need not be readable by the service user.
-+      '';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    assertions =
-+      map
-+        (name: {
-+          assertion = cfg.secrets.${name} != null;
-+          message = "services.wanderer.secrets.${name} must be set.";
-+        })
-+        [
-+          "MEILI_MASTER_KEY"
-+          "POCKETBASE_ENCRYPTION_KEY"
-+          "POCKETBASE_PROXY_SECRET"
-+        ];
-+
-+    services.meilisearch.enable = mkIf cfg.meilisearch.enable (lib.mkDefault true);
-+
-+    systemd.services.wanderer = {
-+      description = "wanderer PocketBase backend";
-+      wants = optional cfg.meilisearch.enable "meilisearch.service";
-+      after = [ "network.target" ] ++ optional cfg.meilisearch.enable "meilisearch.service";
-+      wantedBy = [ "multi-user.target" ];
-+
-+      inherit environment;
-+
-+      script = ''
-+        ${exportSecrets secrets}
-+        exec ${
-+          lib.escapeShellArgs [
-+            (getExe cfg.package)
-+            "serve"
-+            "--dir=${stateDir}"
-+            "--http=${cfg.pocketbase.host}:${toString cfg.pocketbase.port}"
-+          ]
-+        }
-+      '';
-+
-+      serviceConfig = serviceDefaults // {
-+        StateDirectory = [
-+          "wanderer"
-+          "wanderer/migrations/initial_data"
-+        ]
-+        ++ optional (cfg.plugins != [ ]) "wanderer/data/plugins";
-+        WorkingDirectory = stateDir;
-+        BindReadOnlyPaths = [
-+          "${cfg.package}/share/wanderer/initial_data:${stateDir}/migrations/initial_data"
-+        ]
-+        ++ optional (cfg.plugins != [ ]) "${pluginDir}:${stateDir}/data/plugins";
-+        LoadCredential = mapAttrsToList (name: path: "${name}:${path}") secrets;
-+      };
-+    };
-+
-+    systemd.services.wanderer-web = {
-+      description = "wanderer web frontend";
-+      bindsTo = [ "wanderer.service" ];
-+      after = [ "wanderer.service" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      environment = environment // {
-+        HOST = cfg.host;
-+        PORT = toString cfg.port;
-+      };
-+
-+      script = ''
-+        ${exportSecrets webSecrets}
-+        exec ${getExe' webPackage "wanderer-web"}
-+      '';
-+
-+      serviceConfig = serviceDefaults // {
-+        LoadCredential = mapAttrsToList (name: path: "${name}:${path}") webSecrets;
-+      };
-+    };
-+
-+    networking.firewall.allowedTCPPorts = optionals cfg.openFirewall [ cfg.port ];
-+  };
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [
-+      charludo
-+      maartenbehn
-+    ];
 +  };
 +}
++```
++
++Set {option}`services.wanderer.settings.ORIGIN` to exactly the address users enter into their browser.
++Otherwise, wanderer shows a warning about mismatched hosts on every page.
++
++Expose the frontend through NGINX:
++
++```nix
++{ config, ... }:
++{
++  services.nginx = {
++    enable = true;
++    virtualHosts."wanderer.example.com" = {
++      forceSSL = true;
++      enableACME = true;
++      locations."/" = {
++        proxyPass = "http://127.0.0.1:${toString config.services.wanderer.port}";
++        proxyWebsockets = true;
++      };
++    };
++  };
++}
++```
++
++Users only need to reach the frontend.
++The backend listens on `127.0.0.1` by default.
++
++## Creating the first superuser {#module-services-wanderer-superuser}
++
++A PocketBase superuser is required to manage the instance via the admin interface.
++Until such a superuser exists, the backend prints a setup link on every start.
++The link is valid for 30 minutes.
++
++1. Forward the backend port to your machine:
++
++   ```shell
++   ssh -L 8090:127.0.0.1:8090 <YOUR-HOST>
++   ```
++
++2. Find the setup link in the backend log:
++
++   ```shell
++   journalctl -u wanderer.service | grep pbinstall
++   ```
++
++3. Open the link in your browser and create the superuser.
++
++If the link has expired, restart `wanderer.service` to get a new one.
++
++## Secrets {#module-services-wanderer-secrets}
++
++Set each attribute of {option}`services.wanderer.secrets` to a file.
++The backend reads the content of each file into the environment variable of the same name.
++wanderer requires the following secrets:
++
++- {env}`MEILI_MASTER_KEY`: defaults to {option}`services.meilisearch.masterKeyFile` if the local meilisearch instance is enabled.
++- {env}`POCKETBASE_ENCRYPTION_KEY`: exactly 32 characters, for example generated with `openssl rand -hex 16`.
++- {env}`POCKETBASE_PROXY_SECRET`: for example generated with `openssl rand -hex 32`. The frontend receives this secret as well.
++
++Add further secrets, such as {env}`POCKETBASE_SMTP_PASSWORD`, the same way.
++
++## Plugins {#module-services-wanderer-plugins}
++
++Install plugins to integrate third-party services:
++
++```nix
++{ pkgs, ... }:
++{
++  services.wanderer.plugins = with pkgs.wanderer.plugins; [
++    komoot
++    strava
++  ];
++}
++```
++
++Users configure installed plugins in the plugin settings of the web interface.
++
++## Using an external meilisearch instance {#module-services-wanderer-external-meilisearch}
++
++Use an existing meilisearch instance instead of a local one:
++
++```nix
++{
++  services.wanderer = {
++    meilisearch.enable = false;
++    settings.MEILI_URL = "https://meilisearch.example.com";
++    secrets.MEILI_MASTER_KEY = "/run/secrets/meilisearch-master-key";
++  };
++}
++```
+diff --git a/nixos/modules/services/web-apps/wanderer.nix b/nixos/modules/services/web-apps/wanderer.nix
+index 73b06111aaa4..eb6948d26d21 100644
+--- a/nixos/modules/services/web-apps/wanderer.nix
++++ b/nixos/modules/services/web-apps/wanderer.nix
+@@ -358,6 +358,7 @@ in
+   };
+ 
+   meta = {
++    doc = ./wanderer.md;
+     maintainers = with lib.maintainers; [
+       charludo
+       maartenbehn
