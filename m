@@ -1,23 +1,31 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Cosmic stable 1.11.0
-Date: Thu, 22 Oct 2026 13:18:09 +0000
-Message-ID: <577012.r5614834844@nixpkgs.nixlore.dev>
-In-Reply-To: <577012@nixpkgs.nixlore.dev>
-References: <577012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mayberry: init at 0.8.29
+Date: Thu, 22 Oct 2026 14:05:18 +0000
+Message-ID: <577043.rc4349302502@nixpkgs.nixlore.dev>
+In-Reply-To: <577043.patch.494ecce8f702@nixpkgs.nixlore.dev>
+References: <577043@nixpkgs.nixlore.dev> <577043.patch.494ecce8f702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577012#pullrequestreview-5614834844
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577043#discussion_r4349302502
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ma/mayberry/package.nix b/pkgs/by-name/ma/mayberry/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Federated library branch daemon for Mayberry";
+> +    homepage = "https://joinmayberry.com/";
+> +    changelog = "https://github.com/SoFriendly/mayberry-branch/releases/tag/v${finalAttrs.version}";
 
-Tested ~5 packages manually and booted the nixos test into a live session.
-Worked well.
+```suggestion
+    changelog = "https://github.com/SoFriendly/mayberry-branch/releases/tag/${finalAttrs.src.tag}";
+```
 
-
-> [cosmic-viewer: add nixpkgs no auto update](https://github.com/NixOS/nixpkgs/pull/572347/commits/c1a77c2ed8e2165817b986795b01473d03561e3c)
-
-Since we added `no auto update` to the `cosmic-viewer`, I think we should bump it here with the rest of the session.
+Both approaches generate the same URL for the reviewed source. However, the latter directly links the changelog to the source tag. If upstream updates its tag format, changing `src.tag` once will update the changelog URL as well.
