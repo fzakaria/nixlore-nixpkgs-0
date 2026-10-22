@@ -1,54 +1,40 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.pytensor: 3.3.3 -> 3.3.4
-Date: Thu, 22 Oct 2026 11:21:25 +0000
-Message-ID: <577289.patch.1ed6b31a34d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] julia_110: skip loading tests that need network
+Date: Thu, 22 Oct 2026 11:21:26 +0000
+Message-ID: <577289.patch.a1e84bf50959@nixpkgs.nixlore.dev>
 In-Reply-To: <577289@nixpkgs.nixlore.dev>
 References: <577289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/1ed6b31a34d0c6a851ade223df84eba56442fabd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/a1e84bf50959e8a7d5464f58a70172c77c4dd5b9
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pymc-devs/pytensor/compare/rel-3.3.3...rel-3.3.4
+The extension tests in loading.jl run Pkg.precompile() in a child
+process, which tries to reach pkg.julialang.org and fails in the
+sandbox. julia 1.11+ already skip "loading"; do the same for 1.10.
 
-Changelog: https://github.com/pymc-devs/pytensor/releases/tag/rel-3.3.4
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/development/python-modules/pytensor/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/julia/generic.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
-index ea836236d2eb..7f4744ec38d2 100644
---- a/pkgs/development/python-modules/pytensor/default.nix
-+++ b/pkgs/development/python-modules/pytensor/default.nix
-@@ -34,7 +34,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pytensor";
--  version = "3.3.3";
-+  version = "3.3.4";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${finalAttrs.src.tag})"/' $out/pytensor/_version.py
-     '';
--    hash = "sha256-FBTLgb5dqxvMRYMFRRNGndoCp3ldvGl5VOW2DcA9tLs=";
-+    hash = "sha256-b2CYHqjWtbugKotEfSjnU21m+P8RhoH+nelbc0whfqI=";
-   };
- 
-   build-system = [
-@@ -117,6 +117,10 @@ buildPythonPackage (finalAttrs: {
-     # AssertionError: equal_computations failed
-     "test_infer_shape_db_handles_xtensor_lowering"
- 
-+    # With fastmath=False, the LLVM IR still contains a `fcmp reassoc` instruction
-+    # AssertionError: assert True == False
-+    "test_config_options_fastmath_vectorized"
-+
-     # pytensor.link.c.exceptions.CompileError: Compilation failed (return status=1)
-     "OpFromGraph"
-     "add"
+diff --git a/pkgs/development/compilers/julia/generic.nix b/pkgs/development/compilers/julia/generic.nix
+index af09a91b3210..604db0c4ee3b 100644
+--- a/pkgs/development/compilers/julia/generic.nix
++++ b/pkgs/development/compilers/julia/generic.nix
+@@ -40,8 +40,11 @@ let
+     "ambiguous"
+     "compiler/contextual"
+   ]
+-  ++ lib.optionals (lib.versionAtLeast version "1.11") [
++  ++ lib.optionals (lib.versionAtLeast version "1.10") [
++    # Loading tests try to download package registries in the sandbox.
+     "loading"
++  ]
++  ++ lib.optionals (lib.versionAtLeast version "1.11") [
+     "cmdlineargs"
+   ]
+   ++ lib.optionals (lib.versionAtLeast version "1.12") [
