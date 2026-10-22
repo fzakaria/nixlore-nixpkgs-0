@@ -1,12 +1,12 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qt: link share/color-schemes into profiles
-Date: Thu, 22 Oct 2026 18:31:24 +0000
-Message-ID: <576269.r5619015773@nixpkgs.nixlore.dev>
-In-Reply-To: <576269@nixpkgs.nixlore.dev>
-References: <576269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.efl: fix cross compilation
+Date: Thu, 22 Oct 2026 18:33:11 +0000
+Message-ID: <576380.r5619037602@nixpkgs.nixlore.dev>
+In-Reply-To: <576380@nixpkgs.nixlore.dev>
+References: <576380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576269#pullrequestreview-5619015773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576380#pullrequestreview-5619037602
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
