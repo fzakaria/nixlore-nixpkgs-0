@@ -1,27 +1,17 @@
 From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] intellij-idea: Fix profiler attach not working
-Date: Thu, 22 Oct 2026 09:00:43 +0000
-Message-ID: <556887.rc4346429344@nixpkgs.nixlore.dev>
-In-Reply-To: <556887.patch.5ce5a80266b2@nixpkgs.nixlore.dev>
-References: <556887@nixpkgs.nixlore.dev> <556887.patch.5ce5a80266b2@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 09:08:36 +0000
+Message-ID: <556887.r5611694447@nixpkgs.nixlore.dev>
+In-Reply-To: <556887@nixpkgs.nixlore.dev>
+References: <556887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556887#discussion_r4346429344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556887#pullrequestreview-5611694447
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intellij-idea/package.nix b/pkgs/by-name/in/intellij-idea/package.nix
-> @@ -41,13 +48,37 @@ jetbrains.mkJetBrainsProduct {
-> [...]
->      # keep-sorted start
->      lldb
->      musl
->      # keep-sorted end
->    ];
->  
-> +  profilerBinaryDirName = profilerBinaryDirNames.${stdenv.hostPlatform.system} or "";
-> +  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+I'm not a Java programmer and I don't use IntelliJ IDEA but I wanted to test this since it's been open for a while.
 
-Since you are checking `$profilerBinaryDirName` below anyway you could uncondionally have this postFixup.
+However I can't reproduce the issue, the profiler attaches just fine for me on unstable (even without this PR).
