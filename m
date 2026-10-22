@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: refactor, switch from rev to tag
-Date: Thu, 22 Oct 2026 14:33:39 +0000
-Message-ID: <544714.merged.1792679619@nixpkgs.nixlore.dev>
-In-Reply-To: <544714@nixpkgs.nixlore.dev>
-References: <544714@nixpkgs.nixlore.dev>
+Subject: Re: Ansible-core: argument injection in ansible-galaxy collection install via git clone (incomplete fix for cve-2026-11332)
+Date: Thu, 22 Oct 2026 19:04:17 +0000
+Message-ID: <544978.closed.1792695857@nixpkgs.nixlore.dev>
+In-Reply-To: <544978@nixpkgs.nixlore.dev>
+References: <544978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544714
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544978
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fca5d041099eb7bc58c49f3f54b55451ffb7f921.
+Closed.
