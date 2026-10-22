@@ -1,48 +1,34 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] toybox: add maintainer
-Date: Thu, 22 Oct 2026 19:22:16 +0000
-Message-ID: <577501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] toybox: add maintainer
+Date: Thu, 22 Oct 2026 19:22:17 +0000
+Message-ID: <577501.patch.d273fcb1f6f3@nixpkgs.nixlore.dev>
+In-Reply-To: <577501@nixpkgs.nixlore.dev>
+References: <577501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577501/commits/d273fcb1f6f3c1f1cb78e5f73016d8e9775777e0
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576945.
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577501
-base-commit: 1b5013eae5588142a5da9b57eca22a88701451da
+ pkgs/by-name/to/toybox/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/to/toybox/package.nix b/pkgs/by-name/to/toybox/package.nix
+index 23ed817bafeb..9d9934c03e6d 100644
+--- a/pkgs/by-name/to/toybox/package.nix
++++ b/pkgs/by-name/to/toybox/package.nix
+@@ -94,7 +94,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://landley.net/toybox/";
+     license = lib.licenses.bsd0;
+     platforms = with lib.platforms; linux ++ darwin ++ freebsd;
+-    maintainers = with lib.maintainers; [ hhm ];
++    maintainers = with lib.maintainers; [
++      hhm
++      coolcuber
++    ];
+     priority = 10;
+   };
+ })
