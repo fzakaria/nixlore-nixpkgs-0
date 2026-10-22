@@ -1,91 +1,51 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.v4l2loopback: Use kernel make rules
-Date: Thu, 22 Oct 2026 08:06:16 +0000
-Message-ID: <577221.patch.53a020611893@nixpkgs.nixlore.dev>
-In-Reply-To: <577221@nixpkgs.nixlore.dev>
-References: <577221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.ddcci-driver: Use kernel make rules
+Date: Thu, 22 Oct 2026 08:07:29 +0000
+Message-ID: <577222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577221/commits/53a020611893492f9bbea82eb0deb6fcee8a299d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577222
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/v4l2loopback/default.nix            | 34 ++++++++++++-------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+This is part of a series of PRs about making the kernel module packages more uniform in how they work, mainly as demonstration of what the right way to build these is in order to motivate a WIP kernel module build hook I put together.
 
-diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
-index 8c113cb84234..13e1ee4be4ae 100644
---- a/pkgs/os-specific/linux/v4l2loopback/default.nix
-+++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   fetchFromGitHub,
-   kernel,
--  kmod,
-   kernelModuleMakeFlags,
-   nix-update-script,
- }:
-@@ -12,6 +11,10 @@ stdenv.mkDerivation rec {
-   pname = "v4l2loopback";
-   version = "0.15.4";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+  enableParallelBuilding = true;
-+
-   src = fetchFromGitHub {
-     owner = "umlaeute";
-     repo = "v4l2loopback";
-@@ -24,16 +27,7 @@ stdenv.mkDerivation rec {
-     "pic"
-   ];
- 
--  # Don't use makeFlags for this
--  postBuild = ''
--    make utils
--  '';
--
--  nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
--
--  postInstall = ''
--    make install-utils PREFIX=$bin
--  '';
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
- 
-   outputs = [
-     "out"
-@@ -42,8 +36,6 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = kernelModuleMakeFlags ++ [
-     "KERNELRELEASE=${kernel.modDirVersion}"
--    "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
--    "v4l2loopback.ko"
-   ];
- 
-   installFlags = [
-@@ -51,6 +43,22 @@ stdenv.mkDerivation rec {
-     "INSTALL_MOD_PATH=${placeholder "out"}"
-   ];
- 
-+  buildPhase = ''
-+    runHook preBuild
-+    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) "''${makeFlags[@]}"
-+    # Don't use makeFlags for this
-+    make utils
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) modules_install \
-+      "''${makeFlags[@]}" "''${installFlags[@]}"
-+    make install-utils PREFIX=$bin
-+    runHook postInstall
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+See: #577224
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577222
+base-commit: f2fe58c8e857a1597acf1a1b4c842d009b26479b
