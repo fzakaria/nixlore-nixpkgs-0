@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.57.4 -> 0.60.1
-Date: Thu, 22 Oct 2026 14:05:41 +0000
-Message-ID: <570789.c6342742975@nixpkgs.nixlore.dev>
-In-Reply-To: <570789@nixpkgs.nixlore.dev>
-References: <570789@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored copies of system libraries in Rust crates
+Date: Thu, 22 Oct 2026 17:17:00 +0000
+Message-ID: <570943.c6346776659@nixpkgs.nixlore.dev>
+In-Reply-To: <570943@nixpkgs.nixlore.dev>
+References: <570943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570789#issuecomment-6342742975
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570943#issuecomment-6346776659
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #577398
+Related: https://github.com/NixOS/nixpkgs/issues/576544
+
+Would be great to have rustls automatically replace webpki-roots with the native roots, and fail if webpki-roots is installed anyway.
