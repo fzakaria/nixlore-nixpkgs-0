@@ -1,21 +1,26 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hostapd: add `interfaceName` option
-Date: Thu, 22 Oct 2026 16:19:48 +0000
-Message-ID: <575450.r5617424730@nixpkgs.nixlore.dev>
-In-Reply-To: <575450@nixpkgs.nixlore.dev>
-References: <575450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] easytier: 2.6.4 -> 2.7.0
+Date: Thu, 22 Oct 2026 16:22:29 +0000
+Message-ID: <575504.r5617464555@nixpkgs.nixlore.dev>
+In-Reply-To: <575504@nixpkgs.nixlore.dev>
+References: <575504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575450#pullrequestreview-5617424730
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575504#pullrequestreview-5617464555
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation.
 
-I would have like to add some tests for this (the wifi 7 stuff specifically), but unfortunately i have not found an easy way (or any way at all tbh) to do this in the VM tests.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Changes look good to me, thank you!
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Reviewed-by: oddlama <oddlama@users.noreply.github.com>
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
