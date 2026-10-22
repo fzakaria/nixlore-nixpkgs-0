@@ -1,44 +1,41 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "jjba23" <jjba23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: patchelf failures caused by 0.19.2
-Date: Thu, 22 Oct 2026 13:46:19 +0000
-Message-ID: <577387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guile-dbd-sqlite3: init at 2.1.8
+Date: Thu, 22 Oct 2026 13:46:21 +0000
+Message-ID: <577388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577387
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577388
+X-GitHub-Login: jjba23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`patchelf` was updated in dcd39b08ff0d6319b0cdc69dbab3df2d32213cc0.  This introduced some cases where `patchelf` would crash, or output an executable that would crash.
+## Description of changes
 
-e.g.
-```
-autoFixElfFiles: using addDriverRunpath to fix /nix/store/rl7n8mx6794l9pbcj16qhpsh6vpzvz78-cuda13.4-libcufile-1.19.1.55/tools/gdsio
-patchelf: patchelf.cc:547: void ElfFile<Elf_Ehdr, Elf_Phdr, Elf_Shdr, Elf_Nhdr, Elf_Addr, Elf_Off, Elf_Dyn, Elf_Sym, Elf_Versym, Elf_Verdef, Elf_Verdaux, Elf_Verneed, Elf_Vernaux, Elf_Rel, Elf_Rela, ElfClass>::shiftFile(unsigned int, size_t, size_t) [with Elf_Ehdr = Elf64_Ehdr; Elf_Phdr = Elf64_Phdr; Elf_Shdr = Elf64_Shdr; Elf_Nhdr = Elf64_Nhdr; Elf_Addr = long unsigned int; Elf_Off = long unsigned int; Elf_Dyn = Elf64_Dyn; Elf_Sym = Elf64_Sym; Elf_Versym = short unsigned int; Elf_Verdef = Elf64_Verdef; Elf_Verdaux = Elf64_Verdaux; Elf_Verneed = Elf64_Verneed; Elf_Vernaux = Elf64_Vernaux; Elf_Rel = Elf64_Rel; Elf_Rela = Elf64_Rela; unsigned int ElfClass = 64; size_t = long unsigned int]: Assertion `splitIndex == -1' failed.
-/nix/store/c9fggk6arh8c1x8fbama99crqng8wcmx-add-driver-runpath-hook/nix-support/setup-hook: line 23:   379 Aborted                    (core dumped) patchelf --set-rpath "/run/opengl-driver/lib:$origRpath" ${forceRpath:+--force-rpath} "$file"
-```
-```
-Segmentation fault (core dumped)
-Run exit: 139
-```
-https://github.com/NixOS/patchelf/pull/672 includes a fix related to this.
+Adds `guile-dbd-sqlite3`, the SQLite3 plugin for `guile-dbi`.
 
-Based on this comment, it's unclear if it will solve all of the problems:
+Upstream: https://codeberg.org/jjba23/guile-dbi
 
-https://github.com/NixOS/patchelf/pull/672#issuecomment-6288458214
+**Depends on `guile-dbi`**: see that PR.
 
-> With this PR, the Grpc.Tools patch sequence still produces invalid output or aborts:
+## Things done
 
-Workaround commits that should potentially be reverted:
+- Built on platform: x86_64-linux (`nix build .#` on this branch)
+- [x] Tested, as applicable:
+  - `nix build .#guile-dbd-sqlite3` succeeds
+  - `guile -c '(use-modules ())'` succeeds against the built package
+- [ ] Tested compilation of all packages that depend on this change
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
 
-- [ ] 6cd13711c3e572c983ea6f908d61810acd00f3d9
-- [ ] e59d8331a8728c061160dc7a087dce3dfd564cfb
-- [ ] 70ec0449ae1b034051030931d0163a4790738266
-- [ ] 11dd0499746d81b7d11fa012e8bb4334b1915fde
-- [ ] 967152e4070ab72a7b510bccac2fd598602314eb
-- [ ] a5a6ed318377d5626871844cfccc18fb13f5bc70
-- [ ] ac606dd05c1a71236dc1c47e7d465c79e271503a
+## Notes
+
+Draft: needs the `guile-dbi` package first.
+
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/577387
+
+🤖 Generated with [ECA](https://eca.dev) (deepseek/deepseek-flash)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577388
+base-commit: 7b995718d7e1f4d52aee88f576202de9c63fa703
