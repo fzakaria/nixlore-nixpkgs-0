@@ -1,49 +1,34 @@
-From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
+From: "ulic-youthlic" <ulic.youthlic@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fcitx5-rose-pine: add `ulic-youthlic` as maintainer, add update script and update
-Date: Thu, 22 Oct 2026 13:19:08 +0000
-Message-ID: <577368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fcitx5-rose-pine: add `ulic-youthlic` to maintainer list
+Date: Thu, 22 Oct 2026 13:19:09 +0000
+Message-ID: <577368.patch.0ae0afcf7538@nixpkgs.nixlore.dev>
+In-Reply-To: <577368@nixpkgs.nixlore.dev>
+References: <577368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577368/commits/0ae0afcf753830c53b8d620943a7ffdfe4b9f08d
 X-GitHub-Login: ulic-youthlic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracks https://github.com/NixOS/nixpkgs/issues/576595, https://github.com/NixOS/nixpkgs/issues/576945
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577368
-base-commit: 5cf1ba568dd5c875ad16fc959e5df930085be1d1
+ pkgs/by-name/fc/fcitx5-rose-pine/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fc/fcitx5-rose-pine/package.nix b/pkgs/by-name/fc/fcitx5-rose-pine/package.nix
+index eede613baa7b..59a144858276 100644
+--- a/pkgs/by-name/fc/fcitx5-rose-pine/package.nix
++++ b/pkgs/by-name/fc/fcitx5-rose-pine/package.nix
+@@ -27,7 +27,10 @@ stdenvNoCC.mkDerivation {
+   meta = {
+     description = "Fcitx5 themes based on Rosé Pine";
+     homepage = "https://github.com/rose-pine/fcitx5";
+-    maintainers = with lib.maintainers; [ rosehobgoblin ];
++    maintainers = with lib.maintainers; [
++      rosehobgoblin
++      ulic-youthlic
++    ];
+     platforms = lib.platforms.all;
+     license = lib.licenses.unfree;
+   };
