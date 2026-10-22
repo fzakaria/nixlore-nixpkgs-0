@@ -1,44 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.24.2 -> 1.25.2
-Date: Thu, 22 Oct 2026 10:45:58 +0000
-Message-ID: <577228.c6338860293@nixpkgs.nixlore.dev>
-In-Reply-To: <577228@nixpkgs.nixlore.dev>
-References: <577228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vrrtest: add maintainer nivalux
+Date: Thu, 22 Oct 2026 10:46:03 +0000
+Message-ID: <577277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577228#issuecomment-6338860293
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577277
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Adding myself as maintainer to prevent it from being dropped according to https://github.com/NixOS/nixpkgs/issues/576945
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+It is a usefull tool to test display settings, so it would be a shame for it to be removed.
 
-Command: `nixpkgs-review pr 577228`
-Commit: [`bfb21e9a02f52b51fc7aa7986625e98a7dff1253`](https://github.com/NixOS/nixpkgs/commit/bfb21e9a02f52b51fc7aa7986625e98a7dff1253) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bfb21e9a02f52b51fc7aa7986625e98a7dff1253..pull/577228/head))
-Merge: [`17727f265e28ddbc923eaf6d5cc7466937e87552`](https://github.com/NixOS/nixpkgs/commit/17727f265e28ddbc923eaf6d5cc7466937e87552)
+## Things done
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/39746682517/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor-fhs
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor-fhs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- zed-editor
+GitHub: https://github.com/NixOS/nixpkgs/pull/577277
+base-commit: 67e66123ca9be98ddb44b03bfa4b6d480f519720
