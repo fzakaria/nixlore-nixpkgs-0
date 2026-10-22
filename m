@@ -1,27 +1,15 @@
-From: "1nv0k32" <1nv0k32@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agent-marketplace: init at 5.1.1
-Date: Thu, 22 Oct 2026 18:40:06 +0000
-Message-ID: <576947.c6348452350@nixpkgs.nixlore.dev>
-In-Reply-To: <576947@nixpkgs.nixlore.dev>
-References: <576947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.happy-eyeballs: 2.0.2 -> 2.1.0
+Date: Thu, 22 Oct 2026 18:41:11 +0000
+Message-ID: <576992.merged.1792694471@nixpkgs.nixlore.dev>
+In-Reply-To: <576992@nixpkgs.nixlore.dev>
+References: <576992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576947#issuecomment-6348452350
-X-GitHub-Login: 1nv0k32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576992
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576947`
-Commit: `be5f5c9644663c3a790bdd1a869517c4b58f9b77`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- agent-marketplace
+Merged into master as e39e4f0431e5cddf2fe9e0cd15ca4a05e3795a17.
