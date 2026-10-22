@@ -1,27 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dolphin-emu-primehack: 1.0.8 -> 1.0.9, fix darwin build
-Date: Thu, 22 Oct 2026 11:40:31 +0000
-Message-ID: <576892.rc4347863731@nixpkgs.nixlore.dev>
-In-Reply-To: <576892.patch.9d114dde4705@nixpkgs.nixlore.dev>
-References: <576892@nixpkgs.nixlore.dev> <576892.patch.9d114dde4705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spike: 1.1.0-unstable-2024-09-21 -> 1.1.0-unstable-2026-10-20, riscv-pk: 1.0.0-unstable-2024-10-09 -> 1.0.0-unstable-2025-09-18
+Date: Thu, 22 Oct 2026 11:41:22 +0000
+Message-ID: <576649.merged.1792669282@nixpkgs.nixlore.dev>
+In-Reply-To: <576649@nixpkgs.nixlore.dev>
+References: <576649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576892#discussion_r4347863731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576649
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
-> @@ -52,158 +53,258 @@
-> [...]
-> +
-> +    passthru = {
-> +      tests = {
-> +        version = testers.testVersion (
-> +          {
-> +            package = finalAttrs.finalPackage;
-> +          }
-> +          // variantInfo.versionTestAttrs
-
-i think it would be clearner to `inherit` from versionTestAttrs
+Merged into master as ae47cad40fa9ca006dcae9b292d07f45c9d25f67.
