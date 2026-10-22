@@ -1,28 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] wordpressPackages.plugins.{hcaptcha-for-forms-and-more,wpforms-lite}: use cacert bundle instead of vendored bundle
-Date: Thu, 22 Oct 2026 23:41:35 +0000
-Message-ID: <577543.c6353772998@nixpkgs.nixlore.dev>
-In-Reply-To: <577543@nixpkgs.nixlore.dev>
-References: <577543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swift: 6.4.0 -> 6.4.2
+Date: Thu, 22 Oct 2026 23:41:45 +0000
+Message-ID: <577150.c6353775207@nixpkgs.nixlore.dev>
+In-Reply-To: <577150@nixpkgs.nixlore.dev>
+References: <577150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577543#issuecomment-6353772998
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577150#issuecomment-6353775207
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 577543`
-Commit: `f8224a839d9e9aa19f79b2daae97961e42faa24d`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- wordpressPackages.plugins.hcaptcha-for-forms-and-more
-- wordpressPackages.plugins.wpforms-lite
+Visually this looks good to me (finally an easy update!). I'm building on darwin to confirm. Side note that's unrelated to the actual changes: looks like no reviewers were automatically picked up by CI (and I see the `7.no default reviewers` label). I wonder if there's a way to mark `pkgs/development/compilers/swift/{sources.json,swift-version}` as maintained by the Swift team
