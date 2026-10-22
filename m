@@ -1,34 +1,15 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "QiroNT" <QiroNT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moon-buggy: add starryreverie to maintainer list
-Date: Thu, 22 Oct 2026 11:17:01 +0000
-Message-ID: <577287.patch.d4d00e8b3612@nixpkgs.nixlore.dev>
-In-Reply-To: <577287@nixpkgs.nixlore.dev>
-References: <577287@nixpkgs.nixlore.dev>
+Subject: Re: gcc-arm-embedded: gcc and binutils report segment fault on start up
+Date: Thu, 22 Oct 2026 11:17:24 +0000
+Message-ID: <577189.c6339430677@nixpkgs.nixlore.dev>
+In-Reply-To: <577189@nixpkgs.nixlore.dev>
+References: <577189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577287/commits/d4d00e8b36125eecee7c9cdae15e824dcff1f6be
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577189#issuecomment-6339430677
+X-GitHub-Login: QiroNT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moon-buggy/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/mo/moon-buggy/package.nix b/pkgs/by-name/mo/moon-buggy/package.nix
-index 714c969afb73..b670cf2ea5b8 100644
---- a/pkgs/by-name/mo/moon-buggy/package.nix
-+++ b/pkgs/by-name/mo/moon-buggy/package.nix
-@@ -21,7 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Simple character graphics game where you drive some kind of car across the moon's surface";
-     mainProgram = "moon-buggy";
-     license = lib.licenses.gpl2Only;
--    maintainers = [ lib.maintainers.rybern ];
-+    maintainers = [
-+      lib.maintainers.rybern
-+      lib.maintainers.starryreverie
-+    ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     homepage = "https://www.seehuhn.de/pages/moon-buggy";
-   };
+also a https://github.com/NixOS/patchelf/issues/674 issue
