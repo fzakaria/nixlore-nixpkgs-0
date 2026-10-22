@@ -1,15 +1,29 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Packages to be orphaned (please consider adopting)
-Date: Thu, 22 Oct 2026 14:57:49 +0000
-Message-ID: <576945.c6343866621@nixpkgs.nixlore.dev>
-In-Reply-To: <576945@nixpkgs.nixlore.dev>
-References: <576945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.mcdreforged: 2.16.0 -> 2.16.2
+Date: Thu, 22 Oct 2026 15:08:07 +0000
+Message-ID: <577003.c6344091155@nixpkgs.nixlore.dev>
+In-Reply-To: <577003@nixpkgs.nixlore.dev>
+References: <577003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576945#issuecomment-6343866621
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577003#issuecomment-6344091155
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame did you create the list using a script? if yes, would you mind sharing it? might be helpful in the future
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577003`
+Commit: `5de95e079e7fc6a9ff2e270b54091cfa170654e3`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- mcdreforged
+- python314Packages.mcdreforged
+- python313Packages.mcdreforged
