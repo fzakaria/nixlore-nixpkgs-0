@@ -1,34 +1,24 @@
-From: "EnovaMaker" <enovamaker@gmail.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dsvpn: add enovamaker as maintainer
-Date: Thu, 22 Oct 2026 11:54:41 +0000
-Message-ID: <577328.patch.f669a76366b5@nixpkgs.nixlore.dev>
-In-Reply-To: <577328@nixpkgs.nixlore.dev>
-References: <577328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
+Date: Thu, 22 Oct 2026 11:55:33 +0000
+Message-ID: <577286.r5613735168@nixpkgs.nixlore.dev>
+In-Reply-To: <577286@nixpkgs.nixlore.dev>
+References: <577286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577328/commits/f669a76366b5a3442174d43d46e72f003b7a54a5
-X-GitHub-Login: EnovaMaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#pullrequestreview-5613735168
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dsvpn has maintainers = [ ] on master. I'm adopting it.
+Changes requested.
 
-Assisted-by: Claude Code (Claude Sonnet 5.5)
----
- pkgs/by-name/ds/dsvpn/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+A few general concerns:
+- upgrading in place from sable v1 to sable-next with migration of user sessions does seem to be supported: [v1-v2-migration.md](https://git.sable.moe/SableClient/sable-next/src/branch/main/docs/v1-v2-migration.md)
+- however:
+  > Encrypted historical stores require their original passphrase; unsupported stores fail without publishing an account. Close v1 windows before upgrading so both versions cannot rotate the same refresh token. Retained data alone does not make rollback work with rotated tokens.
 
-diff --git a/pkgs/by-name/ds/dsvpn/package.nix b/pkgs/by-name/ds/dsvpn/package.nix
-index 497d4a1c8360..ca8f70192b3d 100644
---- a/pkgs/by-name/ds/dsvpn/package.nix
-+++ b/pkgs/by-name/ds/dsvpn/package.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Dead Simple VPN";
-     homepage = "https://github.com/jedisct1/dsvpn";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ enovamaker ];
-     platforms = lib.platforms.unix;
-     mainProgram = "dsvpn";
-   };
+  This definitely requires some form of heads-up to the user. Maybe in the form of an eval warning, maybe even a separate package that needs to be intentionally switched to on existing installs. What's good is that sable wasn't on a stable channel yet, that's one concern less.
+  - sable v1 is "no longer actively maintained", but IMO it can be kept around under the old package attribute *for now*.
+- Have you tested if the config.json mechanism we re-use from cinny still works the same? I couldn't find a mention of this at first glance.
