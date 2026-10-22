@@ -1,40 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python3Packages.solaredged: remove disabled
-Date: Thu, 22 Oct 2026 11:21:06 +0000
-Message-ID: <577289.patch.80c0c53a6f80@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] libretro.opera: 0-unstable-2026-08-21 -> 0-unstable-2026-10-12
+Date: Thu, 22 Oct 2026 11:21:07 +0000
+Message-ID: <577289.patch.0fc32e636115@nixpkgs.nixlore.dev>
 In-Reply-To: <577289@nixpkgs.nixlore.dev>
 References: <577289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/80c0c53a6f8083f2e6335fbccf48b16a081481b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/0fc32e636115e5231c1c31f991e03db9dc8678db
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed pythonOlder dependency and disabled condition for version 3.12.
 ---
- pkgs/development/python-modules/solaredged/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/li/libretroPackages/cores/opera.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/solaredged/default.nix b/pkgs/development/python-modules/solaredged/default.nix
-index a011be97c1a1..789ec670e9c3 100644
---- a/pkgs/development/python-modules/solaredged/default.nix
-+++ b/pkgs/development/python-modules/solaredged/default.nix
-@@ -8,7 +8,6 @@
-   pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonOlder,
-   rich,
-   syrupy,
-   textual,
-@@ -21,8 +20,6 @@ buildPythonPackage (finalAttrs: {
-   version = "0.5.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/li/libretroPackages/cores/opera.nix b/pkgs/by-name/li/libretroPackages/cores/opera.nix
+index 5170847d3600..b438f4e54cbf 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/opera.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/opera.nix
+@@ -6,13 +6,13 @@
+ }:
+ mkLibretroCore {
+   core = "opera";
+-  version = "0-unstable-2026-08-21";
++  version = "0-unstable-2026-10-12";
  
--  disabled = pythonOlder "3.12";
--
    src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-solaredged";
+     owner = "libretro";
+     repo = "opera-libretro";
+-    rev = "a501a278d057b952d1ad6165549c59ab178ca497";
+-    hash = "sha256-eDZ11SD6ZMeXfRZk24uIM/96t7bXVnSTzHmjRiSwuU0=";
++    rev = "684926fe2079ba12b59d99082291c0a8fe780c67";
++    hash = "sha256-c1z5bXKn+bcakhoN6u3pXbvLLjd7xHf4kIJl6ZoWJhE=";
+   };
+ 
+   makefile = "Makefile";
