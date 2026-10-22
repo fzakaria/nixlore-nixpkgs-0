@@ -1,41 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] libgedit-amtk: 5.10.0 -> 5.11.0
-Date: Thu, 22 Oct 2026 18:18:17 +0000
-Message-ID: <577486.patch.b63aaab1754a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] gedit: 50.0 -> 51.0
+Date: Thu, 22 Oct 2026 18:18:18 +0000
+Message-ID: <577486.patch.a9a72ee1109c@nixpkgs.nixlore.dev>
 In-Reply-To: <577486@nixpkgs.nixlore.dev>
 References: <577486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577486/commits/b63aaab1754a3485b35e00e876d3b75c0cfaab77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577486/commits/a9a72ee1109cc1ffd189cd43d47e7c2ed8290802
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/World/gedit/libgedit-amtk/-/compare/5.10.0...5.11.0
+https://gitlab.gnome.org/World/gedit/gedit/-/compare/50.0...51.0
 ---
- pkgs/by-name/li/libgedit-amtk/package.nix | 4 ++--
+ pkgs/by-name/ge/gedit/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libgedit-amtk/package.nix b/pkgs/by-name/li/libgedit-amtk/package.nix
-index 48239b0ef25b..dbb58cae80b3 100644
---- a/pkgs/by-name/li/libgedit-amtk/package.nix
-+++ b/pkgs/by-name/li/libgedit-amtk/package.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/by-name/ge/gedit/package.nix b/pkgs/by-name/ge/gedit/package.nix
+index e9902f20413a..1c6a9d6fca46 100644
+--- a/pkgs/by-name/ge/gedit/package.nix
++++ b/pkgs/by-name/ge/gedit/package.nix
+@@ -28,7 +28,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libgedit-amtk";
--  version = "5.10.0";
-+  version = "5.11.0";
+   pname = "gedit";
+-  version = "50.0";
++  version = "51.0";
  
    outputs = [
      "out"
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "libgedit-amtk";
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "gedit";
      tag = finalAttrs.version;
-     forceFetchGit = true; # To avoid occasional 501 failures.
--    hash = "sha256-wA5KRA1qWJzw5JRXQL/kP2BgCQiNhf6aIe6RppBEH90=";
-+    hash = "sha256-zn0ZE1qp8akVNxP4Bi8Yo2menaEYl/czoRHeMi8WpxU=";
+     fetchSubmodules = true;
+-    hash = "sha256-UkKd1H7twf9r9Jf5Cx6br/8lVT2F2O9U5jR2Ihom0ZA=";
++    hash = "sha256-8O4FPIxyzqq2GqUX6RFYsDkwKCCwq2boXL0VDq+UZnI=";
    };
  
-   strictDeps = true;
+   patches = [
