@@ -1,15 +1,15 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [26.05] adminneo: 5.3.0 -> 5.5.1
-Date: Thu, 22 Oct 2026 19:20:08 +0000
-Message-ID: <550926.closed.1792696808@nixpkgs.nixlore.dev>
-In-Reply-To: <550926@nixpkgs.nixlore.dev>
-References: <550926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.afdko: Disable failing tests on powerpc64-linux
+Date: Thu, 22 Oct 2026 21:26:09 +0000
+Message-ID: <550831.c6351670034@nixpkgs.nixlore.dev>
+In-Reply-To: <550831@nixpkgs.nixlore.dev>
+References: <550831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550926
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550831#issuecomment-6351670034
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+are you perchance using a wiiu?
