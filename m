@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonDocs.html.python315: 3.15.0 -> 3.15.1
-Date: Thu, 22 Oct 2026 01:45:17 +0000
-Message-ID: <577151.patch.b4a1bcd900db@nixpkgs.nixlore.dev>
-In-Reply-To: <577151@nixpkgs.nixlore.dev>
-References: <577151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.filelock: 4.1.2 -> 4.2.4
+Date: Thu, 22 Oct 2026 01:46:08 +0000
+Message-ID: <577152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577151/commits/b4a1bcd900db51111795701881d8c8bf4e3a6b3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577152
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/python/cpython/docs/3.15-html.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/tox-dev/filelock/compare/4.1.2...4.2.4
 
-diff --git a/pkgs/development/interpreters/python/cpython/docs/3.15-html.nix b/pkgs/development/interpreters/python/cpython/docs/3.15-html.nix
-index f05fa8a4ad06..31f855257cac 100644
---- a/pkgs/development/interpreters/python/cpython/docs/3.15-html.nix
-+++ b/pkgs/development/interpreters/python/cpython/docs/3.15-html.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation {
-   pname = "python315-docs-html";
--  version = "3.15.0";
-+  version = "3.15.1";
- 
-   src = fetchurl {
--    url = "https://www.python.org/ftp/python/doc/3.15.0/python-3.15.0-docs-html.tar.bz2";
--    sha256 = "sha256-jJE8LrZaFEQCw/aS3h/LDMeebauP+W9ASIBIbHUnfIQ=";
-+    url = "https://www.python.org/ftp/python/doc/3.15.1/python-3.15.1-docs-html.tar.bz2";
-+    sha256 = "sha256-ni1iRohFopk0ocM5JP0XQgs730I38ipn5URq7Rd1Ga4=";
-   };
-   installPhase = ''
-     mkdir -p $out/share/doc/python315
+Changelog: https://github.com/tox-dev/filelock/blob/4.2.4/docs/changelog.rst
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577152
+base-commit: 15b831341bcb82abf9a1fc88eab2d7744f1b2f9b
