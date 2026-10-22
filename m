@@ -1,15 +1,17 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbomnix: fix build errors with recent staging
-Date: Thu, 22 Oct 2026 07:59:16 +0000
-Message-ID: <577215.c6335786989@nixpkgs.nixlore.dev>
-In-Reply-To: <577215@nixpkgs.nixlore.dev>
-References: <577215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages / aggregateModules: Minor improvements post-module-signing
+Date: Thu, 22 Oct 2026 08:01:42 +0000
+Message-ID: <577219.r5610986255@nixpkgs.nixlore.dev>
+In-Reply-To: <577219@nixpkgs.nixlore.dev>
+References: <577219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577215#issuecomment-6335786989
-X-GitHub-Login: henrirosten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577219#pullrequestreview-5610986255
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as: https://github.com/NixOS/nixpkgs/pull/576284
+The PR's base branch is set to `master`, but this PR causes 1398 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
