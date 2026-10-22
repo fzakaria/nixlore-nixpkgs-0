@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-resolver_6: 6.5.0 -> 6.5.1
-Date: Thu, 22 Oct 2026 19:58:38 +0000
-Message-ID: <577245.merged.1792699118@nixpkgs.nixlore.dev>
-In-Reply-To: <577245@nixpkgs.nixlore.dev>
-References: <577245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] knot-resolver_6: 6.5.0 -> 6.5.1
+Date: Thu, 22 Oct 2026 19:58:59 +0000
+Message-ID: <577515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577245
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577515
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36618517d89c1172777ec456a9266fc2060a8a1f.
+Bot-based backport to `release-26.05`, triggered by a label in #577245.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577515
+base-commit: 5e8923bbd98534f767af2f88125e5eb936c64730
