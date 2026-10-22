@@ -1,8 +1,8 @@
 From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: ncps
-Date: Thu, 22 Oct 2026 00:35:36 +0000
-Message-ID: <574569.closed.1792629336@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 00:45:22 +0000
+Message-ID: <574569.reopened.1792629922@nixpkgs.nixlore.dev>
 In-Reply-To: <574569@nixpkgs.nixlore.dev>
 References: <574569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
