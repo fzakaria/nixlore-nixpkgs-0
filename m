@@ -1,67 +1,48 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint: 0.57.4 -> 0.60.1
-Date: Thu, 22 Oct 2026 14:05:39 +0000
-Message-ID: <577398.patch.a083196cc9fb@nixpkgs.nixlore.dev>
-In-Reply-To: <577398@nixpkgs.nixlore.dev>
-References: <577398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-vi-mode: add starryreverie to maintainer list, modernize
+Date: Thu, 22 Oct 2026 14:05:49 +0000
+Message-ID: <577296.c6342745825@nixpkgs.nixlore.dev>
+In-Reply-To: <577296@nixpkgs.nixlore.dev>
+References: <577296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577398/commits/a083196cc9fb5f6c7e2b6dde532a62e30def080f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577296#issuecomment-6342745825
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dprint/dprint/compare/0.57.4...0.60.1
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/dprint/dprint/releases/tag/0.60.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-Without adding __darwinAllowLocalNetworking,
-new tests failed in Darwin sandbox mode.
+Command: `nixpkgs-review pr 577296`
+Commit: [`5ca7dff4299e16c9140e6594070496833df94482`](https://github.com/NixOS/nixpkgs/commit/5ca7dff4299e16c9140e6594070496833df94482) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ca7dff4299e16c9140e6594070496833df94482..pull/577296/head))
+Merge: [`fe96c759c0e3525cb6208037e65832fb423c3023`](https://github.com/NixOS/nixpkgs/commit/fe96c759c0e3525cb6208037e65832fb423c3023)
 
-failures:
-    utils::url::test::downloads_from_server
-    utils::url::test::downloads_through_http_proxy
-    utils::url::test::request_error_message_says_when_proxy_is_unreachable
-    utils::url::test::request_error_message_when_cannot_connect
-(cherry picked from commit 225397e29a67d1c6063dca21b61aa1b6054b3ec6)
+Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/39791798269/attempts/1
+
 ---
- pkgs/by-name/dp/dprint/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index 7eb0d438d877..0a7cf8736685 100644
---- a/pkgs/by-name/dp/dprint/package.nix
-+++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dprint";
--  version = "0.57.4";
-+  version = "0.60.1";
- 
-   # Prefer repository rather than crate here
-   #   - They have Cargo.lock in the repository
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dprint";
-     repo = "dprint";
-     tag = finalAttrs.version;
--    hash = "sha256-x746fFULv8/Na9JXbpDWbXXqONyQhcg5wOMJ6ntt73Y=";
-+    hash = "sha256-frvCKrRWH2m1DhYf26LflyL5npG0xkcW9s9+Ji4Nl1Q=";
-   };
- 
--  cargoHash = "sha256-8H+znlW7tr59SLcQoh1cA6Bm38ouQ3JJQJffi7Kfj1w=";
-+  cargoHash = "sha256-wPN+gsanyM57BK9KYkRoFN3tf8ZboIaYf+pJxK2CW40=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -32,6 +32,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Adding "libunwind" in buildInputs did not resolve it.
-   env.RUSTFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-C link-args=-Wl,-undefined,dynamic_lookup";
- 
-+  # Avoiding utils::url::test::* failures in the Darwin sandbox
-+  __darwinAllowLocalNetworking = true;
-+
-   cargoBuildFlags = [
-     "--package=dprint"
-     # Required only for dprint package tests; the binary is removed in postInstall.
+  :white_check_mark: 1 package built:
+
+- zsh-vi-mode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zsh-vi-mode
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zsh-vi-mode
