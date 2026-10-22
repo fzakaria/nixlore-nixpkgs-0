@@ -1,76 +1,126 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openmvs: fix crash when logging CUDA errors without a GPU
-Date: Thu, 22 Oct 2026 15:17:55 +0000
-Message-ID: <577422.patch.34a7fda13473@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openmvs: support CUDA
+Date: Thu, 22 Oct 2026 15:17:56 +0000
+Message-ID: <577422.patch.179530b6118a@nixpkgs.nixlore.dev>
 In-Reply-To: <577422@nixpkgs.nixlore.dev>
 References: <577422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577422/commits/34a7fda134730556f19f9cf7e46ca1c7424a4c73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577422/commits/179530b6118a67918fcf7f71e79d1e77845e3d01
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cuGetErrorName and cuGetErrorString leave their out-parameters
-untouched when they fail, as they do with the CUDA driver stub on
-machines without a GPU. openMVS then logs uninitialized pointers and
-crashes in initDevice before it can fall back to the CPU. Initialize
-the strings.
+With cudaSupport enabled, OpenCV's exported CMake config requires the
+CUDA toolkit, so configuring openmvs failed with "Could not find nvcc".
+When nvcc is instead propagated by a dependency (e.g. ceres-solver via
+CUDA-enabled suitesparse), openMVS silently enables its own CUDA backend
+and then fails on the missing CUDA::curand target.
+
+Make openMVS's CUDA backend follow cudaSupport:
+- set OpenMVS_USE_CUDA explicitly instead of relying on nvcc detection
+- add cuda_nvcc, cuda_cudart and libcurand, and build with backendStdenv
+- set CMAKE_CUDA_ARCHITECTURES from cudaPackages.flags instead of the
+  upstream "native" default, which requires a GPU at build time
+- drop the hardcoded pyOpenMVS CUDA architectures (50;72;75), which
+  CUDA 13 rejects; upstream removed them after v2.4.0 in b2f21a032376,
+  which doesn't apply to v2.4.0
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/op/openmvs/package.nix           |  7 ++++++
- .../op/openmvs/report-cuda-error-uninit.patch | 25 +++++++++++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/op/openmvs/report-cuda-error-uninit.patch
+ pkgs/by-name/op/openmvs/package.nix | 39 +++++++++++++++++++++++++----
+ 1 file changed, 34 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/op/openmvs/package.nix b/pkgs/by-name/op/openmvs/package.nix
-index 3a089ae20a08..fe0d3e83d1cb 100644
+index fe0d3e83d1cb..505b1ba1bda1 100644
 --- a/pkgs/by-name/op/openmvs/package.nix
 +++ b/pkgs/by-name/op/openmvs/package.nix
-@@ -41,6 +41,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-0tL2tqHYBQMGL9k+NqTUxieWuDP3YB6X9DcXYnlGWWg=";
-   };
+@@ -4,6 +4,9 @@
+   ceres-solver,
+   cgal,
+   cmake,
++  config,
++  cudaPackages,
++  cudaSupport ? config.cudaSupport,
+   eigen,
+   fetchFromGitHub,
+   glfw,
+@@ -25,11 +28,13 @@
+ }:
  
-+  patches = [
-+    # Without a GPU, logging a CUDA error dereferences uninitialized strings and crashes instead of
-+    # falling back to the CPU.
-+    # https://github.com/cdcseacave/openMVS/pull/1316
-+    ./report-cuda-error-uninit.patch
-+  ];
+ let
++  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
 +
+   boostWithZstd = boost.overrideAttrs (old: {
+     buildInputs = old.buildInputs ++ [ zstd ];
+   });
+ in
+-stdenv.mkDerivation (finalAttrs: {
++effectiveStdenv.mkDerivation (finalAttrs: {
+   version = "2.4.0";
+   pname = "openmvs";
+ 
+@@ -49,13 +54,30 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
    postPatch = ''
-     substituteInPlace CMakeLists.txt --replace-fail \
-       'FIND_PACKAGE(Boost REQUIRED COMPONENTS iostreams program_options system serialization OPTIONAL_COMPONENTS ''${Boost_EXTRA_COMPONENTS})' \
-diff --git a/pkgs/by-name/op/openmvs/report-cuda-error-uninit.patch b/pkgs/by-name/op/openmvs/report-cuda-error-uninit.patch
-new file mode 100644
-index 000000000000..be57efafff72
---- /dev/null
-+++ b/pkgs/by-name/op/openmvs/report-cuda-error-uninit.patch
-@@ -0,0 +1,25 @@
-+Initialize the CUDA error name and description before logging them.
-+
-+cuGetErrorName and cuGetErrorString leave their out-parameters untouched when
-+they fail, as they do with the CUDA driver stub (CUDA_ERROR_STUB_LIBRARY) on
-+machines without a GPU. __reportCudaError then passes uninitialized pointers to
-+printf, which crashes (e.g. in initDevice, before the CPU fallback is reached).
-+
-+--- a/libs/Common/UtilCUDA.h
-++++ b/libs/Common/UtilCUDA.h
-+@@ -54,10 +54,13 @@
-+ inline CUresult __reportCudaError(CUresult result, LPCSTR errorMessage) {
-+ 	if (result == CUDA_SUCCESS)
-+ 		return CUDA_SUCCESS;
-++	// the out-parameters are left untouched on failure (e.g. CUDA_ERROR_STUB_LIBRARY)
-+ 	LPCSTR szName;
-+-	cuGetErrorName(result, &szName);
-++	if (cuGetErrorName(result, &szName) != CUDA_SUCCESS)
-++		szName = "unknown";
-+ 	LPCSTR szError;
-+-	cuGetErrorString(result, &szError);
-++	if (cuGetErrorString(result, &szError) != CUDA_SUCCESS)
-++		szError = "unknown error";
-+ 	#ifdef _DEBUG
-+ 	VERBOSE("CUDA error at %s:%d: %s (%s (code %d) - %s)", __FILE__, __LINE__, errorMessage, szName, static_cast<unsigned>(result), szError);
-+ 	#else
+-    substituteInPlace CMakeLists.txt --replace-fail \
+-      'FIND_PACKAGE(Boost REQUIRED COMPONENTS iostreams program_options system serialization OPTIONAL_COMPONENTS ''${Boost_EXTRA_COMPONENTS})' \
+-      'FIND_PACKAGE(Boost REQUIRED COMPONENTS iostreams program_options serialization OPTIONAL_COMPONENTS ''${Boost_EXTRA_COMPONENTS})'
++    substituteInPlace CMakeLists.txt \
++      --replace-fail \
++        'FIND_PACKAGE(Boost REQUIRED COMPONENTS iostreams program_options system serialization OPTIONAL_COMPONENTS ''${Boost_EXTRA_COMPONENTS})' \
++        'FIND_PACKAGE(Boost REQUIRED COMPONENTS iostreams program_options serialization OPTIONAL_COMPONENTS ''${Boost_EXTRA_COMPONENTS})'
++  ''
++  # pyOpenMVS hardcodes CUDA architectures (including ones CUDA 13 no longer supports) instead of
++  # using CMAKE_CUDA_ARCHITECTURES. Removed upstream in
++  # https://github.com/cdcseacave/openMVS/commit/b2f21a032376 (after v2.4.0).
++  + lib.optionalString cudaSupport ''
++    substituteInPlace libs/MVS/CMakeLists.txt \
++      --replace-fail \
++        'SET_TARGET_PROPERTIES(pyOpenMVS PROPERTIES CUDA_ARCHITECTURES "50;72;75")' \
++        ""
+   '';
+ 
+   cmakeFlags = [
+     (lib.cmakeFeature "Python3_EXECUTABLE" (lib.getExe python3Packages.python))
++    # Upstream enables CUDA whenever nvcc is found (e.g. when propagated by OpenCV or Ceres);
++    # make it follow cudaSupport instead.
++    (lib.cmakeBool "OpenMVS_USE_CUDA" cudaSupport)
++  ]
++  ++ lib.optionals cudaSupport [
++    # Upstream defaults to "native", which requires a GPU at build time.
++    (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
+   ]
+   # SSE is enabled by default
+   ++ lib.optionals (!stdenv.hostPlatform.isx86_64) [
+@@ -78,12 +100,19 @@ stdenv.mkDerivation (finalAttrs: {
+     opencv
+     llvmPackages.openmp
+     vcg
++  ]
++  ++ lib.optionals cudaSupport [
++    cudaPackages.cuda_cudart # CUDA::cudart and CUDA::cuda_driver
++    cudaPackages.libcurand # CUDA::curand
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+     python3Packages.python
++  ]
++  ++ lib.optionals cudaSupport [
++    cudaPackages.cuda_nvcc
+   ];
+ 
+   postInstall = ''
+@@ -111,7 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/cdcseacave/openMVS";
+     changelog = "https://github.com/cdcseacave/openMVS/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.agpl3Only;
+-    platforms = lib.platforms.unix;
++    platforms = if cudaSupport then lib.platforms.linux else lib.platforms.unix;
+     maintainers = with lib.maintainers; [
+       bouk
+       miniharinn
