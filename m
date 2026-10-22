@@ -1,81 +1,80 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] linuxPackages.v4l2loopback: Use kernelModuleHook
-Date: Thu, 22 Oct 2026 08:09:13 +0000
-Message-ID: <577224.patch.5173c5ba2fb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] linuxPackages.ddcci-driver: Use kernelModuleHook
+Date: Thu, 22 Oct 2026 08:09:14 +0000
+Message-ID: <577224.patch.337349091eb8@nixpkgs.nixlore.dev>
 In-Reply-To: <577224@nixpkgs.nixlore.dev>
 References: <577224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577224/commits/5173c5ba2fb0f3a414e032fc75690bce4673a03c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577224/commits/337349091eb8755c3a0874d8a35ef4565476574a
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/v4l2loopback/default.nix            | 28 ++++---------------
- 1 file changed, 5 insertions(+), 23 deletions(-)
+ pkgs/os-specific/linux/ddcci/default.nix | 30 ++++--------------------
+ 1 file changed, 5 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
-index 13e1ee4be4ae..1ebe661a3547 100644
---- a/pkgs/os-specific/linux/v4l2loopback/default.nix
-+++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
-@@ -2,8 +2,7 @@
-   lib,
+diff --git a/pkgs/os-specific/linux/ddcci/default.nix b/pkgs/os-specific/linux/ddcci/default.nix
+index 3a190e92d434..a8590cf5d269 100644
+--- a/pkgs/os-specific/linux/ddcci/default.nix
++++ b/pkgs/os-specific/linux/ddcci/default.nix
+@@ -3,7 +3,7 @@
    stdenv,
-   fetchFromGitHub,
--  kernel,
+   fetchFromGitLab,
+   kernel,
 -  kernelModuleMakeFlags,
 +  kernelModuleHook,
-   nix-update-script,
  }:
  
-@@ -13,7 +12,6 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+@@ -13,7 +13,6 @@ stdenv.mkDerivation rec {
  
    __structuredAttrs = true;
    strictDeps = true;
 -  enableParallelBuilding = true;
  
-   src = fetchFromGitHub {
-     owner = "umlaeute";
-@@ -27,36 +25,20 @@ stdenv.mkDerivation rec {
-     "pic"
-   ];
+   src = fetchFromGitLab {
+     owner = "${pname}-linux";
+@@ -24,36 +23,17 @@ stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "pic" ];
  
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = [ kernelModuleHook ];
  
-   outputs = [
-     "out"
-     "bin"
+   patches = [
+     ./0001-Use-sysfs_emit-and-field-width-specifier.patch
    ];
  
 -  makeFlags = kernelModuleMakeFlags ++ [
 -    "KERNELRELEASE=${kernel.modDirVersion}"
--  ];
--
++  kbuildDirectories = [
++    "ddcci"
++    "ddcci-backlight"
+   ];
+ 
 -  installFlags = [
--    "DEPMOD=true"
 -    "INSTALL_MOD_PATH=${placeholder "out"}"
 -  ];
 -
 -  buildPhase = ''
 -    runHook preBuild
--    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) "''${makeFlags[@]}"
--    # Don't use makeFlags for this
-+  # Don't use makeFlags for this
-+  postBuild = ''
-     make utils
+-    make modules -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd)/ddcci "''${makeFlags[@]}"
+-    make modules -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd)/ddcci-backlight "''${makeFlags[@]}"
 -    runHook postBuild
-   '';
- 
+-  '';
+-
 -  installPhase = ''
 -    runHook preInstall
--    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) modules_install \
+-    make modules_install -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd)/ddcci \
 -      "''${makeFlags[@]}" "''${installFlags[@]}"
-+  postInstall = ''
-     make install-utils PREFIX=$bin
+-    make modules_install -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd)/ddcci-backlight \
+-      "''${makeFlags[@]}" "''${installFlags[@]}"
 -    runHook postInstall
-   '';
- 
-   passthru.updateScript = nix-update-script { };
+-  '';
+-
+   meta = {
+     description = "Kernel module driver for DDC/CI monitors";
+     homepage = "https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux";
