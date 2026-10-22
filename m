@@ -1,32 +1,15 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.xpad-noone: install module through modules_install
-Date: Thu, 22 Oct 2026 17:31:30 +0000
-Message-ID: <576469.c6347068171@nixpkgs.nixlore.dev>
-In-Reply-To: <576469@nixpkgs.nixlore.dev>
-References: <576469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.63.0 -> 2.64.0
+Date: Thu, 22 Oct 2026 17:54:05 +0000
+Message-ID: <576474.merged.1792691645@nixpkgs.nixlore.dev>
+In-Reply-To: <576474@nixpkgs.nixlore.dev>
+References: <576474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576469#issuecomment-6347068171
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576474
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am using it with `hardware.xone.enable`, just have not actually used that controller in a while. 
-Looking at that option, it seems to load more than just kernel module:
-
-```nix
-config = lib.mkIf cfg.enable {
-    boot = {
-      blacklistedKernelModules = [
-        "xpad"
-        "mt76x2u"
-      ];
-      extraModulePackages = with config.boot.kernelPackages; [ xone ];
-    };
-    hardware.firmware = [ pkgs.xone-dongle-firmware ];
-    hardware.xpad-noone.enable = lib.mkDefault true;
-  };
-```
-I only needed the xbox one controller support, including the dongle. Not sure if for my case I even need the xpad-noone module.
-But it's good to have it build correctly anyway. Thank you :)
+Merged into master as 933fb7ed6985f2f0e17e2052c2c1d69df59b0099.
