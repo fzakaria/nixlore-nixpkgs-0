@@ -1,83 +1,37 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] f3d: sort inputs
-Date: Thu, 22 Oct 2026 18:20:27 +0000
-Message-ID: <577488.patch.5e9fa1d2659d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] f3d: simplify thumbnailer patching
+Date: Thu, 22 Oct 2026 18:20:28 +0000
+Message-ID: <577488.patch.da32a7486e9e@nixpkgs.nixlore.dev>
 In-Reply-To: <577488@nixpkgs.nixlore.dev>
 References: <577488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577488/commits/5e9fa1d2659d4d4bf591f3ca00dcb1c96161bc8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577488/commits/da32a7486e9e3f0f507eb779627e4842436d0793
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/f3/f3d/package.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/by-name/f3/f3d/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/f3/f3d/package.nix b/pkgs/by-name/f3/f3d/package.nix
-index 30fc75864293..3d5d0726e410 100644
+index 3d5d0726e410..335b5d70bceb 100644
 --- a/pkgs/by-name/f3/f3d/package.nix
 +++ b/pkgs/by-name/f3/f3d/package.nix
-@@ -2,19 +2,19 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  assimp,
-+  autoPatchelfHook,
-   cmake,
--  help2man,
-+  fontconfig,
-   gzip,
-+  help2man,
-   libxcb,
-   libxt,
--  openusd,
-   onetbb,
--  vtk,
--  autoPatchelfHook,
--  python3Packages,
-   opencascade-occt,
--  assimp,
--  fontconfig,
-+  openusd,
-+  python3Packages,
-+  vtk,
-   withManual ? !stdenv.hostPlatform.isDarwin,
-   withPythonBinding ? false,
-   withUsd ? openusd.meta.available,
-@@ -39,8 +39,8 @@ stdenv.mkDerivation rec {
-   ]
-   ++ lib.optionals withManual [
-     # manpage
--    help2man
-     gzip
-+    help2man
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isElf [
-     # https://github.com/f3d-app/f3d/pull/1217
-@@ -48,11 +48,11 @@ stdenv.mkDerivation rec {
+@@ -86,11 +86,9 @@ stdenv.mkDerivation rec {
    ];
  
-   buildInputs = [
--    vtk
--    opencascade-occt
-     assimp
-     fontconfig
-     libxcb
-+    opencascade-occt
-+    vtk
-   ]
-   ++ lib.optionals withPythonBinding [
-     python3Packages.python
-@@ -61,8 +61,8 @@ stdenv.mkDerivation rec {
-   ]
-   ++ lib.optionals withUsd [
-     libxt
--    openusd
-     onetbb
-+    openusd
-   ];
+   postInstall = ''
+-    for thumbnailer in $out/share/thumbnailers/f3d-plugin-*.thumbnailer; do
+-      substituteInPlace $thumbnailer \
+-        --replace-fail "TryExec=f3d" "TryExec=$out/bin/f3d" \
+-        --replace-fail "Exec=f3d" "Exec=$out/bin/f3d"
+-    done
++    substituteInPlace $out/share/thumbnailers/f3d-plugin-*.thumbnailer \
++      --replace-fail "TryExec=f3d" "TryExec=$out/bin/f3d" \
++      --replace-fail "Exec=f3d" "Exec=$out/bin/f3d"
+   '';
  
-   cmakeFlags = [
+   meta = {
