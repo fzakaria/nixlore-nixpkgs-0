@@ -1,42 +1,49 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] convos: enable structuredAttrs, use tag/hash
-Date: Thu, 22 Oct 2026 09:45:05 +0000
-Message-ID: <577262.patch.e2ec5136ea73@nixpkgs.nixlore.dev>
-In-Reply-To: <577262@nixpkgs.nixlore.dev>
-References: <577262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mrustc-bootstrap: fix check for "Hello, world!"
+Date: Thu, 22 Oct 2026 09:50:10 +0000
+Message-ID: <577263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577262/commits/e2ec5136ea73701f5afc1f4ca3d26014f7dcdc2b
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577263
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/convos/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Hi,
+mrustc's "hello world" sample [changed a bit](https://github.com/thepowersgang/mrustc/commit/c6da7d5de88d35a8e4a9f34561a73fc419f14711) recently and now outputs "Hello, world!". This broke the previous (case sensitive) grep :upside_down_face:
 
-diff --git a/pkgs/by-name/co/convos/package.nix b/pkgs/by-name/co/convos/package.nix
-index 56a0ada73275..c440cfaa6e21 100644
---- a/pkgs/by-name/co/convos/package.nix
-+++ b/pkgs/by-name/co/convos/package.nix
-@@ -16,8 +16,8 @@ perlPackages.buildPerlPackage rec {
-   src = fetchFromGitHub {
-     owner = "convos-chat";
-     repo = "convos";
--    rev = "v${version}";
--    sha256 = "sha256-dBvXo8y4OMKcb0imgnnzoklnPN3YePHDvy5rIBOkTfs=";
-+    tag = "v${version}";
-+    hash = "sha256-dBvXo8y4OMKcb0imgnnzoklnPN3YePHDvy5rIBOkTfs=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -116,6 +116,8 @@ perlPackages.buildPerlPackage rec {
- 
-   passthru.tests = nixosTests.convos;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://convos.chat";
-     description = "IRC browser client";
+Note: I came across this while looking into where Hydra spends most build time: `mrustc` is one of the "multiple failing rebuilds of a big project" candidates.
+
+Thanks!
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577263
+base-commit: bd48d87c50e892d099645f48e702dda37a101513
