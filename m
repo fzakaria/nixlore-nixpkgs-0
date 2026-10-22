@@ -1,53 +1,102 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rusty-path-of-building: 0.2.18 -> 0.3.1
-Date: Thu, 22 Oct 2026 00:30:54 +0000
-Message-ID: <577137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rusty-path-of-building: 0.2.18 -> 0.3.1
+Date: Thu, 22 Oct 2026 00:30:55 +0000
+Message-ID: <577137.patch.0a1795b061a1@nixpkgs.nixlore.dev>
+In-Reply-To: <577137@nixpkgs.nixlore.dev>
+References: <577137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577137/commits/0a1795b061a1104f1fdb21adab172cb95712e4ff
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/meehl/rusty-path-of-building/releases/tag/v0.3.1
-
-The lua runtime dependencies have been replaced by rust implementations, and are no longer needed. (https://github.com/meehl/rusty-path-of-building/releases/tag/v0.3.0)
-
-I've also updated the url handler / mimetype for pob1 and pob2, as per #478071
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog:
+https://github.com/meehl/rusty-path-of-building/releases/tag/v0.3.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577137
-base-commit: 98f98a6c4fb52c8afb42b8ffc6624307f9e50750
+ .../ru/rusty-path-of-building/package.nix     | 29 +++++--------------
+ 1 file changed, 8 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rusty-path-of-building/package.nix b/pkgs/by-name/ru/rusty-path-of-building/package.nix
+index dc7898a12e9b..1877c5ad928b 100644
+--- a/pkgs/by-name/ru/rusty-path-of-building/package.nix
++++ b/pkgs/by-name/ru/rusty-path-of-building/package.nix
+@@ -8,7 +8,7 @@
+   pkg-config,
+   icoutils,
+   luajit,
+-  zlib,
++  openssl,
+   libxkbcommon,
+   vulkan-loader,
+   wayland,
+@@ -18,16 +18,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rusty-path-of-building";
+-  version = "0.2.18";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "meehl";
+     repo = "rusty-path-of-building";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9YHXTUtTJO3GPf+NqASEkxf+a94doBGTjLyYruuxRg4=";
++    hash = "sha256-6ZXJZW/ct9cRhHNr8lBPYnDX49qOGOdjU9TO9DlgiOw=";
+   };
+ 
+-  cargoHash = "sha256-8J1tZukp/Cchxj0QireOhu/eZd0N7uZa86XDLTBmHQk=";
++  cargoHash = "sha256-jHCLhrk6bORFQsoKV6MbhK51K69atOBoe97emrSofqI=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -38,21 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [
+     luajit
+-    luajit.pkgs.lua-curl
+-    luajit.pkgs.luautf8
+-    luajit.pkgs.luasocket
+-
+-    # this is weird and vendored and should probably stay that way
+-    (luajit.pkgs.buildLuaPackage {
+-      pname = "lzip";
+-      inherit (finalAttrs) version;
+-      src = "${finalAttrs.src}/lua/libs/lzip";
+-
+-      nativeBuildInputs = [ pkg-config ];
+-      buildInputs = [ zlib ];
+-      installFlags = [ "LUA_CMOD=$(out)/lib/lua/${luajit.luaversion}" ];
+-    })
+-
++    openssl
+     wayland
+   ];
+ 
+@@ -83,7 +69,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       name = "rusty-path-of-building-1";
+       desktopName = "Path of Building";
+       comment = "Offline build planner for Path of Exile";
+-      exec = "rusty-path-of-building poe1";
++      exec = "rusty-path-of-building poe1 %u";
+       terminal = false;
+       type = "Application";
+       icon = "path-of-building";
+@@ -101,7 +87,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       name = "rusty-path-of-building-2";
+       desktopName = "Path of Building 2";
+       comment = "Offline build planner for Path of Exile 2";
+-      exec = "rusty-path-of-building poe2";
++      exec = "rusty-path-of-building poe2 %u";
+       terminal = false;
+       type = "Application";
+       icon = "path-of-building";
+@@ -113,6 +99,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         "path"
+         "exile"
+       ];
++      mimeTypes = [ "x-scheme-handler/pob2" ];
+     })
+   ];
+ 
