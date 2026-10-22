@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VideoLAN libbluray through 1.5.1 Out-of-Bounds Read via clpi_access_point
-Date: Thu, 22 Oct 2026 11:38:26 +0000
-Message-ID: <577308@nixpkgs.nixlore.dev>
+Subject: Netpbm through 11.16.00 Heap Out-of-Bounds Write via rasttopnm pr_load_image
+Date: Thu, 22 Oct 2026 11:38:29 +0000
+Message-ID: <577309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577309
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3121)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3122)
 
-## [CVE-2026-112282](https://tracker.security.nixos.org/suggestions/by-id/57182) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-112282))
+## [CVE-2026-112275](https://tracker.security.nixos.org/suggestions/by-id/57201) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-112275))
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
@@ -22,7 +22,7 @@ Content-Transfer-Encoding: 8bit
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
@@ -33,7 +33,7 @@ Content-Transfer-Encoding: 8bit
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,29 +49,23 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**VideoLAN libbluray through 1.5.1 Out-of-Bounds Read via clpi_access_point**
-VideoLAN libbluray through 1.5.1 contains an out-of-bounds read vulnerability in clpi_access_point() that allows attackers to crash applications by supplying a ClipInfo file with an empty EP-map fine table. Attackers can place a crafted .clpi file in BDMV/CLIPINF with num_ep_fine set to zero and an unclamped ref_ep_fine_id, triggering reads during seeking for denial of service.
+**Netpbm through 11.16.00 Heap Out-of-Bounds Write via rasttopnm pr_load_image**
+Netpbm through 11.16.00 contains a heap out-of-bounds write vulnerability in the rasttopnm Sun rasterfile run-length decoder pr_load_image in converter/other/rast.c. Attackers can supply a byte-encoded rasterfile with tiny dimensions and a long run-length body to write controlled bytes past md_image, causing memory corruption and crashes.
 
 ### References
 
-- https://hackmd.io/@haindpwn/libbluray-clpi-ep-map-oob-read (`third-party-advisory`, `exploit`)
-- https://code.videolan.org/videolan/libbluray/-/blob/1.5.1/src/libbluray/bdnav/clpi_parse.c (`technical-description`)
-- [VulnCheck Advisory: VideoLAN libbluray through 1.5.1 Out-of-Bounds Read via clpi_access_point](https://www.vulncheck.com/advisories/videolan-libbluray-through-1.5.1-out-of-bounds-read-via-clpi-access-point) (`third-party-advisory`)
+- https://hackmd.io/@haindpwn/netpbm-sunraster-rle-oob-write-palette-oob-read (`third-party-advisory`)
+- https://sourceforge.net/p/netpbm/code/5400/tree/advanced/converter/other/rast.c (`technical-description`)
+- https://sourceforge.net/p/netpbm/code/5400/tree/super_stable/converter/other/rast.c (`technical-description`)
+- https://netpbm.sourceforge.net/ (`product`)
+- [VulnCheck Advisory: Netpbm through 11.16.00 Heap Out-of-Bounds Write via rasttopnm pr_load_image](https://www.vulncheck.com/advisories/netpbm-through-11.16.00-heap-out-of-bounds-write-via-rasttopnm-pr-load-image) (`third-party-advisory`)
 
 ## Affected packages
 
-- `libbluray` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libbluray+in%3Atitle+-%3E+in%3Atitle))
-  - 1.4.1@master
-  - 1.3.4@release-25.05
-  - 1.3.4@release-25.11
-  - 1.4.1@release-26.05
-- `libbluray-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libbluray-full+in%3Atitle+-%3E+in%3Atitle))
-  - 1.4.1@master
-  - 1.4.1@release-26.05
-
-## Affected package maintainers
-
-@amarshall
+- `netpbm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+netpbm+in%3Atitle+-%3E+in%3Atitle))
+  - 11.15.3@master
+  - 11.12.0@release-25.11
+  - 11.13.3@release-26.05
 
 # Next steps
 
@@ -79,4 +73,4 @@ VideoLAN libbluray through 1.5.1 contains an out-of-bounds read vulnerability in
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/577308
+GitHub: https://github.com/NixOS/nixpkgs/issues/577309
