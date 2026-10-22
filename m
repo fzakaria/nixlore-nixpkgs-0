@@ -1,15 +1,15 @@
 From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/29] maintainers: update sigmasquadron (#577243)
-Date: Thu, 22 Oct 2026 16:27:12 +0000
-Message-ID: <577440.patch.a2815cf595ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] atuin: 18.24.1 -> 18.24.2
+Date: Thu, 22 Oct 2026 16:27:13 +0000
+Message-ID: <577440.closed.1792686433@nixpkgs.nixlore.dev>
 In-Reply-To: <577440@nixpkgs.nixlore.dev>
 References: <577440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577440/commits/a2815cf595caef1e0018a45707b62366ec2a88f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577440
 X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a2815cf595caef1e0018a45707b62366ec2a88f9 is a merge and has no patch of its own.]
+Closed without merging.
