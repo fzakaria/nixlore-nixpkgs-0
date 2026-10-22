@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alden" <alden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildpack: 0.40.9 -> 0.40.10
-Date: Thu, 22 Oct 2026 01:52:45 +0000
-Message-ID: <577153.patch.4d68d956d620@nixpkgs.nixlore.dev>
-In-Reply-To: <577153@nixpkgs.nixlore.dev>
-References: <577153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fooyin: 0.13.1 -> 0.14.0
+Date: Thu, 22 Oct 2026 01:53:14 +0000
+Message-ID: <577141.c6330776885@nixpkgs.nixlore.dev>
+In-Reply-To: <577141@nixpkgs.nixlore.dev>
+References: <577141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577153/commits/4d68d956d62021a9f259eb4d7e1a6b785eda94d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577141#issuecomment-6330776885
+X-GitHub-Login: alden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildpack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Thanks for opening this so quickly. I was also working on an update with a bunch of modernization changes.
+> 
+> If you want to include the changes, here's a patch:
+> ...
+>
+> We'll probably want to look into getting Darwin support added as well, and a longer-term thing I want to figure out is a `mkFooyinPlugin` builder, similar to Yazi or Deadbeef. Luke recently added per my request an env. var we can use to allow plugins to exist in the nix store.
 
-diff --git a/pkgs/by-name/bu/buildpack/package.nix b/pkgs/by-name/bu/buildpack/package.nix
-index 454392c4f3c0..60ac512aa1e3 100644
---- a/pkgs/by-name/bu/buildpack/package.nix
-+++ b/pkgs/by-name/bu/buildpack/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pack";
--  version = "0.40.9";
-+  version = "0.40.10";
- 
-   src = fetchFromGitHub {
-     owner = "buildpacks";
-     repo = "pack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RBDkPqlck64ChnXGFa1sa0WmC2T66ZBN6nQbstymSHU=";
-+    hash = "sha256-IRNtF09I9R6X1s5oRiUH31A+BIjZ3fSXq5yVSwXTceA=";
-   };
- 
--  vendorHash = "sha256-iJTEdnWJb1YyZ0mkamlKkCq/dJsMP6s0h+S8Bh3CnVM=";
-+  vendorHash = "sha256-mUfLk5teaJswky7ipTiPWfDeaAk6B7yq0E7mI19e6D4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Thanks! That all sounds great. I'll apply your patch, and depending on how long you think the modernization changes will take, I'm also happy to close this PR or have you take it over.
