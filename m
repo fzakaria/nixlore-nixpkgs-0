@@ -1,17 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "1nv0k32" <1nv0k32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 155.0.8059.84 -> 156.0.8078.47
-Date: Thu, 22 Oct 2026 18:21:28 +0000
-Message-ID: <576960.c6348062178@nixpkgs.nixlore.dev>
-In-Reply-To: <576960@nixpkgs.nixlore.dev>
-References: <576960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-marketplace: init at 5.1.1
+Date: Thu, 22 Oct 2026 18:40:06 +0000
+Message-ID: <576947.c6348452350@nixpkgs.nixlore.dev>
+In-Reply-To: <576947@nixpkgs.nixlore.dev>
+References: <576947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576960#issuecomment-6348062178
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576947#issuecomment-6348452350
+X-GitHub-Login: 1nv0k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, if I may ask: What makes you build `chromium` from source and especially this early? `nixos-unstable-small` has not advanced yet, let alone `nixos-unstable`.
+## `nixpkgs-review` result
 
-I've run on `master` for about four years now, and I just... build from source. 🙂 I do a lot of staging builds, and I have a big enough machine that I can make it heat my office without worry.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576947`
+Commit: `be5f5c9644663c3a790bdd1a869517c4b58f9b77`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- agent-marketplace
