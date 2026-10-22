@@ -1,17 +1,16 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacert: 3.131.1 -> 3.131
-Date: Thu, 22 Oct 2026 15:26:11 +0000
-Message-ID: <577423.r5616656232@nixpkgs.nixlore.dev>
-In-Reply-To: <577423@nixpkgs.nixlore.dev>
-References: <577423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.4.2 -> 1.4.4
+Date: Thu, 22 Oct 2026 15:27:44 +0000
+Message-ID: <577354.c6344531523@nixpkgs.nixlore.dev>
+In-Reply-To: <577354@nixpkgs.nixlore.dev>
+References: <577354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577423#pullrequestreview-5616656232
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577354#issuecomment-6344531523
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-No thanks.
+both failures are hash mismatch.
+I think it's fine to merge this.
