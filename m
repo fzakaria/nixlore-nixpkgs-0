@@ -1,48 +1,30 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xss-lock: add maintainer, modernize
-Date: Thu, 22 Oct 2026 20:01:03 +0000
-Message-ID: <577517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xss-lock: add maintainer
+Date: Thu, 22 Oct 2026 20:01:04 +0000
+Message-ID: <577517.patch.c09b2305d4b9@nixpkgs.nixlore.dev>
+In-Reply-To: <577517@nixpkgs.nixlore.dev>
+References: <577517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577517/commits/c09b2305d4b965f3f33e79742510726c19a6f393
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576945.
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577517
-base-commit: d3662d15007a936b509154dda94747ce58a912ff
+ pkgs/by-name/xs/xss-lock/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/xs/xss-lock/package.nix b/pkgs/by-name/xs/xss-lock/package.nix
+index 8b40b1fc105c..1aa5f26c278d 100644
+--- a/pkgs/by-name/xs/xss-lock/package.nix
++++ b/pkgs/by-name/xs/xss-lock/package.nix
+@@ -52,6 +52,7 @@ stdenv.mkDerivation {
+     mainProgram = "xss-lock";
+     maintainers = with lib.maintainers; [
+       malyn
++      coolcuber
+     ];
+     platforms = lib.platforms.linux;
+   };
