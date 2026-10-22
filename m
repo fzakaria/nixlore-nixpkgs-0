@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koffan: 2.15.0 -> 2.17.0
-Date: Thu, 22 Oct 2026 11:42:51 +0000
-Message-ID: <576074.merged.1792669371@nixpkgs.nixlore.dev>
-In-Reply-To: <576074@nixpkgs.nixlore.dev>
-References: <576074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cider-2: add aarch64 support
+Date: Thu, 22 Oct 2026 11:49:22 +0000
+Message-ID: <576121.c6340008322@nixpkgs.nixlore.dev>
+In-Reply-To: <576121@nixpkgs.nixlore.dev>
+References: <576121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576074
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576121#issuecomment-6340008322
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6842bf2875b0ef4cd763e57bb87baf173ec4a3ec.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576121`
+Commit: `55f122a37c9394d58c6ff3f0311ceae7cd4141bf`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cider-2
