@@ -1,46 +1,31 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] fcitx5-qt: use `finalAttrs` and `tag`
-Date: Thu, 22 Oct 2026 17:51:00 +0000
-Message-ID: <577473.patch.77d35bd25053@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] fcitx5-qt: `__structuredAttrs`
+Date: Thu, 22 Oct 2026 17:51:01 +0000
+Message-ID: <577473.patch.a093b17cfc03@nixpkgs.nixlore.dev>
 In-Reply-To: <577473@nixpkgs.nixlore.dev>
 References: <577473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577473/commits/77d35bd25053cb6758b6f32a5df519a886fcb8b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577473/commits/a093b17cfc039311062cf67771e8473cf6ea3cab
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this does not change the derivation
+does not change the output (modulo path)
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-index 4d6c8c9c43e1..cf6653ea087b 100644
+index cf6653ea087b..403d54bed4c4 100644
 --- a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
 +++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-@@ -14,14 +14,14 @@
- let
-   majorVersion = lib.versions.major qtbase.version;
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "fcitx5-qt${majorVersion}";
-   version = "5.1.16";
+@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace \$"{CMAKE_INSTALL_QT${majorVersion}PLUGINDIR}" $out/${qtbase.qtPluginPrefix}
+   '';
  
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "fcitx5-qt";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-UJxO+1F9fj6dZKyex680W1fHh+azoQGQAsLPSEQ8dHI=";
-   };
- 
-@@ -61,4 +61,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ poscat ];
-     platforms = lib.platforms.linux;
-   };
--}
-+})
++  __structuredAttrs = true;
+   cmakeFlags = [
+     "-DENABLE_QT4=OFF"
+     "-DENABLE_QT5=OFF"
