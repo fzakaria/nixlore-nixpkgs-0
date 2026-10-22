@@ -1,35 +1,27 @@
-From: "Robbe Van Petegem" <git@robbevp.be>
+From: "Gordon01" <Gordon01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby_4_0: 4.0.7 -> 4.0.9
-Date: Thu, 22 Oct 2026 08:42:46 +0000
-Message-ID: <577241.patch.13e9a147e7b7@nixpkgs.nixlore.dev>
-In-Reply-To: <577241@nixpkgs.nixlore.dev>
-References: <577241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazarus: add darwin support
+Date: Thu, 22 Oct 2026 08:44:04 +0000
+Message-ID: <577231.rc4346279567@nixpkgs.nixlore.dev>
+In-Reply-To: <577231.patch.76390bb2d75d@nixpkgs.nixlore.dev>
+References: <577231@nixpkgs.nixlore.dev> <577231.patch.76390bb2d75d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577241/commits/13e9a147e7b7999cdfedc031db4d9cabd41f3e5b
-X-GitHub-Login: robbevp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577231#discussion_r4346279567
+X-GitHub-Login: Gordon01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ruby/ruby/releases/tag/v4.0.8
-https://github.com/ruby/ruby/releases/tag/v4.0.9
----
- pkgs/development/interpreters/ruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ul/ultrastardx/package.nix b/pkgs/by-name/ul/ultrastardx/package.nix
+> @@ -85,8 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+>      make macos-app
+>      mkdir -p "$out/Applications" "$out/bin"
+> -    cp -R UltraStarDeluxe.app "$out/Applications/"
+> -    ln -s "$out/Applications/UltraStarDeluxe.app/Contents/MacOS/ultrastardx" \
+> +    cp -R "UltraStar Deluxe.app" "$out/Applications/"
+> +    ln -s "$out/Applications/UltraStar Deluxe.app/Contents/MacOS/ultrastardx" \
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 669e3104acee..e359b4c6fae9 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -405,8 +405,8 @@ in
-   };
- 
-   ruby_4_0 = generic {
--    version = rubyVersion "4" "0" "7" "";
--    hash = "sha256-kRrOIPkNBoyg5N2m0OTw+B5S5S8t1PQATHIeJTQS6C0=";
-+    version = rubyVersion "4" "0" "9" "";
-+    hash = "sha256-w1NQaC/wULeXAtV63kUW5zNgY/UQFV0Z+y+1s/OQlRE=";
-     cargoHash = "sha256-z7NwWc4TaR042hNx0xgRkh/BQEpEJtE53cfrN0qNiE0=";
-   };
- 
+This app was broken and wasn't built because lazarus for darwin was unavailable. I've checked this app - it works:
+
+https://github.com/user-attachments/assets/53b2f107-9eae-4dfe-a818-2ed7bc6e4f12
