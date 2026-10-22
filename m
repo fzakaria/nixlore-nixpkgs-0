@@ -1,41 +1,55 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] gedit: 50.0 -> 51.0
-Date: Thu, 22 Oct 2026 18:18:18 +0000
-Message-ID: <577486.patch.a9a72ee1109c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] enter-tex: 3.49.0 -> 3.51.0
+Date: Thu, 22 Oct 2026 18:18:19 +0000
+Message-ID: <577486.patch.3195a5bfc9a1@nixpkgs.nixlore.dev>
 In-Reply-To: <577486@nixpkgs.nixlore.dev>
 References: <577486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577486/commits/a9a72ee1109cc1ffd189cd43d47e7c2ed8290802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577486/commits/3195a5bfc9a1d459629da4d5c6315e762ddb3668
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/World/gedit/gedit/-/compare/50.0...51.0
+https://gitlab.gnome.org/World/gedit/enter-tex/-/compare/3.49.0...3.51.0
 ---
- pkgs/by-name/ge/gedit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/en/enter-tex/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ge/gedit/package.nix b/pkgs/by-name/ge/gedit/package.nix
-index e9902f20413a..1c6a9d6fca46 100644
---- a/pkgs/by-name/ge/gedit/package.nix
-+++ b/pkgs/by-name/ge/gedit/package.nix
-@@ -28,7 +28,7 @@
+diff --git a/pkgs/by-name/en/enter-tex/package.nix b/pkgs/by-name/en/enter-tex/package.nix
+index 6f1e211e5e04..9df0c4375be6 100644
+--- a/pkgs/by-name/en/enter-tex/package.nix
++++ b/pkgs/by-name/en/enter-tex/package.nix
+@@ -21,12 +21,13 @@
+   libgedit-gtksourceview,
+   libgedit-tepl,
+   libgee,
++  libhandy,
+   gitUpdater,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gedit";
--  version = "50.0";
-+  version = "51.0";
+   pname = "enter-tex";
+-  version = "3.49.0";
++  version = "3.51.0";
  
-   outputs = [
-     "out"
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "gedit";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+@@ -34,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "gedit";
+     repo = "enter-tex";
      tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-UkKd1H7twf9r9Jf5Cx6br/8lVT2F2O9U5jR2Ihom0ZA=";
-+    hash = "sha256-8O4FPIxyzqq2GqUX6RFYsDkwKCCwq2boXL0VDq+UZnI=";
+-    hash = "sha256-CRxWN4eeB9uDdLtRh3aXHoN+gSlXSPDftGHcPtjgAzU=";
++    hash = "sha256-hkgbc1n8kzwfqr7FPL5gI6SHvE1zoxWWmLDx3mf2/os=";
    };
  
-   patches = [
+   nativeBuildInputs = [
+@@ -60,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libgedit-gtksourceview
+     libgedit-tepl
+     libgee
++    libhandy
+   ];
+ 
+   preBuild = ''
