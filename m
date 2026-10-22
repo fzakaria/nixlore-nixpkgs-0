@@ -1,49 +1,100 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fluux-messenger: 0.17.4 -> 0.18.1
-Date: Thu, 22 Oct 2026 13:21:23 +0000
-Message-ID: <577369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fluux-messenger: 0.17.4 -> 0.18.1
+Date: Thu, 22 Oct 2026 13:21:24 +0000
+Message-ID: <577369.patch.171fe826c9ad@nixpkgs.nixlore.dev>
+In-Reply-To: <577369@nixpkgs.nixlore.dev>
+References: <577369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577369/commits/171fe826c9ad5fd854fda520d9bd295987f3d47b
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream Changelog: https://github.com/processone/fluux-messenger/blob/v0.18.0/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code:claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577369
-base-commit: d990ab8305ff51d9fe49571a7b9fb5bc79b35c1a
+ pkgs/by-name/fl/fluux-messenger/package.nix | 29 ++++++++++++++-------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/fl/fluux-messenger/package.nix b/pkgs/by-name/fl/fluux-messenger/package.nix
+index f6792d68bc66..3f840fa2e01b 100644
+--- a/pkgs/by-name/fl/fluux-messenger/package.nix
++++ b/pkgs/by-name/fl/fluux-messenger/package.nix
+@@ -14,11 +14,12 @@
+   cacert,
+   wrapGAppsHook3,
+   autoPatchelfHook,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "fluux-messenger";
+-  version = "0.17.4";
++  version = "0.18.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+@@ -26,17 +27,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "processone";
+     repo = "fluux-messenger";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HHXdWdKXf0qLKNJQEA1oPPpv4kxpfNuPH2uXEMo3DHg=";
++    hash = "sha256-3hOe7pEs9QMuAX4K3SGrDRFIjpWK4PEsR3KuQVbGr9Y=";
+   };
+ 
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+     inherit (finalAttrs) src;
+-    hash = "sha256-Gy1zXHsclHo0FNfZh8v0GLfSKel4boSAKBKIYxGfSW0=";
++    hash = "sha256-mKGzLzgMtdY09x/pHBd1R1HZbUccofl1Ho0xE1hYuMw=";
+   };
+ 
+   cargoRoot = "apps/fluux/src-tauri";
+-  cargoHash = "sha256-/Gx4fu9fBL8IEZqMP+ePpv5hvTwLrl2Nywf76g0d/Fw=";
++
++  # The swift-rs pin is a macOS-only workaround that Cargo.lock lists as
++  # [[patch.unused]]; fetchCargoVendor does not vendor it, so the offline
++  # build would try to fetch it.
++  postPatch = ''
++    substituteInPlace ${finalAttrs.cargoRoot}/Cargo.toml \
++      --replace-fail 'swift-rs = { git = ' '# swift-rs = { git = '
++  '';
++
++  cargoHash = "sha256-BEhToIykuf4ZMHlYETzZ3hdaVcjbp25FLSflLawcj6s=";
+ 
+   nativeBuildInputs = [
+     cargo-tauri.hook
+@@ -45,19 +55,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     pkg-config
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    (wrapGAppsHook3.override { isGraphical = true; })
++    wrapGAppsHook3
+     autoPatchelfHook
+   ];
+ 
+-  buildInputs = [
+-    cacert
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     webkitgtk_4_1
+     libayatana-appindicator
+     libxscrnsaver
+   ];
+ 
++  nativeCheckInputs = [ cacert ];
++
+   # libayatana-appindicator is not in the RUNPATH by default
+   runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [ libayatana-appindicator ];
+ 
+@@ -69,6 +78,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   preInstall = "pushd $buildAndTestSubdir";
+   postInstall = "popd";
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "XMPP client for communities and organizations";
+     longDescription = "A modern, Web and Desktop cross-platform XMPP client for communities and organizations, built with a reusable Typescript SDK and Tauri for desktop";
