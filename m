@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: flutter.passthru.unwrapped
-Date: Thu, 22 Oct 2026 17:47:16 +0000
-Message-ID: <575354.closed.1792691236@nixpkgs.nixlore.dev>
-In-Reply-To: <575354@nixpkgs.nixlore.dev>
-References: <575354@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: flutter.passthru.unwrapped if Git has `withBreakingChanges = true`
+Date: Thu, 22 Oct 2026 17:47:17 +0000
+Message-ID: <575366.closed.1792691237@nixpkgs.nixlore.dev>
+In-Reply-To: <575366@nixpkgs.nixlore.dev>
+References: <575366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575366
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
