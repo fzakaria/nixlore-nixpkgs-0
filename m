@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] python314Packages.mcdreforged: 2.16.0 -> 2.16.2
-Date: Thu, 22 Oct 2026 15:15:41 +0000
-Message-ID: <577419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python314Packages.mcdreforged: 2.16.0 -> 2.16.1
+Date: Thu, 22 Oct 2026 15:15:42 +0000
+Message-ID: <577419.patch.59601db776ac@nixpkgs.nixlore.dev>
+In-Reply-To: <577419@nixpkgs.nixlore.dev>
+References: <577419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577419/commits/59601db776ac3608f6231de7f40b9b0d9a3bcdef
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #577003.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a3fa0106feb6a7656f8f76ac6729b74f589c6b8e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577419
-base-commit: 1e93de5f6da447ce71322128505012dbfc2429d9
+ pkgs/development/python-modules/mcdreforged/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mcdreforged/default.nix b/pkgs/development/python-modules/mcdreforged/default.nix
+index 217e9ac7e4eb..ba666c7be2b6 100644
+--- a/pkgs/development/python-modules/mcdreforged/default.nix
++++ b/pkgs/development/python-modules/mcdreforged/default.nix
+@@ -23,14 +23,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mcdreforged";
+-  version = "2.16.0";
++  version = "2.16.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "MCDReforged";
+     repo = "MCDReforged";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-D/g3mLXEAOYimSjNrAfM3mIyTZenbkLKmanhfmV1InI=";
++    hash = "sha256-CTtBBd/BeLvFWR9MHPNnl0eMDj9PqVCigEvzax+Prjw=";
+   };
+ 
+   build-system = [ setuptools ];
