@@ -1,59 +1,53 @@
-From: "Ladas552" <me@ladas552.me>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/watt: add extraFlags option
-Date: Thu, 22 Oct 2026 05:41:35 +0000
-Message-ID: <577192.patch.030a4f7c604e@nixpkgs.nixlore.dev>
-In-Reply-To: <577192@nixpkgs.nixlore.dev>
-References: <577192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.304 -> 2.1.308
+Date: Thu, 22 Oct 2026 05:41:55 +0000
+Message-ID: <577193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577192/commits/030a4f7c604eed7749e8b9729346d5224791d9e1
-X-GitHub-Login: Ladas552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577193
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/watt.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+Prepared with the assistance of Claude Code (Claude Opus 5.5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-diff --git a/nixos/modules/services/hardware/watt.nix b/nixos/modules/services/hardware/watt.nix
-index 56b3d6f5036d..a2f959c9e711 100644
---- a/nixos/modules/services/hardware/watt.nix
-+++ b/nixos/modules/services/hardware/watt.nix
-@@ -11,8 +11,9 @@ let
-     mkEnableOption
-     mkPackageOption
-     getExe
-+    concatStringsSep
-     ;
--  inherit (lib.types) submodule;
-+  inherit (lib.types) listOf str submodule;
- 
-   cfg = config.services.watt;
- 
-@@ -38,6 +39,16 @@ in
-       type = submodule { freeformType = format.type; };
-       description = "Configuration for Watt. Options at https://github.com/notaShelf/watt";
-     };
-+
-+    extraFlags = mkOption {
-+      type = listOf str;
-+      default = [ ];
-+      example = [ "-q" ];
-+      description = ''
-+        Extra flags passed to the Watt command in the service definition.
-+      '';
-+    };
-+
-   };
- 
-   config = mkIf cfg.enable {
-@@ -59,7 +70,7 @@ in
-       conflicts = map (service: "${service}.service") conflictingServices;
-       serviceConfig = {
-         WorkingDirectory = "";
--        ExecStart = getExe cfg.package;
-+        ExecStart = "${getExe cfg.package} ${concatStringsSep " " cfg.extraFlags}";
-         Restart = "on-failure";
- 
-         RuntimeDirectory = "watt";
+Bump claude-code and the VS Code extension to 2.1.308. Supersedes #576698.
+
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577193
+base-commit: e644c07f341913bbe092cef7d665f9b3d0b17893
