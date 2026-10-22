@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] guile-gnutls: 5.0.2 -> 5.0.3
-Date: Thu, 22 Oct 2026 13:35:16 +0000
-Message-ID: <577374.patch.400de9919ddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] guile-gnutls: update homepage
+Date: Thu, 22 Oct 2026 13:35:17 +0000
+Message-ID: <577374.patch.47e33c451799@nixpkgs.nixlore.dev>
 In-Reply-To: <577374@nixpkgs.nixlore.dev>
 References: <577374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577374/commits/400de9919ddf6a75a5c34fb1c142026f22d0c15b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577374/commits/47e33c4517997daec4a0a7c41a50cfa1a4a18f25
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/guile-gnutls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gu/guile-gnutls/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/gu/guile-gnutls/package.nix b/pkgs/by-name/gu/guile-gnutls/package.nix
-index 2ffd949aa77f..b629234ae281 100644
+index b629234ae281..728271d99faf 100644
 --- a/pkgs/by-name/gu/guile-gnutls/package.nix
 +++ b/pkgs/by-name/gu/guile-gnutls/package.nix
-@@ -12,11 +12,11 @@
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+   guileImportsCheck = [ "gnutls" ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "guile-gnutls";
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gnutls/guile-gnutls-${finalAttrs.version}.tar.gz";
--    hash = "sha256-droqD0ft3n/S9YP8EWLtHOgzm9r36dnMOTh/zJX7k1s=";
-+    hash = "sha256-Iwrk+J3/rG1X//YYQQYRgg4VUJB67vYGWxIf5kEKe2s=";
-   };
- 
-   strictDeps = true;
+   meta = {
+-    homepage = "https://gitlab.com/gnutls/guile/";
++    homepage = "https://codeberg.org/guile-gnutls/guile-gnutls";
+     description = "Guile bindings for GnuTLS library";
+     license = lib.licenses.lgpl21Plus;
+     maintainers = [ ];
