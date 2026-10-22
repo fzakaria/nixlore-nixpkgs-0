@@ -1,96 +1,43 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linuxPackages: Add DEPMOD=true to kernelModuleMakeFlags
-Date: Thu, 22 Oct 2026 07:56:04 +0000
-Message-ID: <577219.patch.b46ebdd60707@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linuxPackages: Add INSTALL_MOD_STRIP=1 to kernelModuleMakeFlags
+Date: Thu, 22 Oct 2026 07:56:05 +0000
+Message-ID: <577219.patch.ff3b622b9b36@nixpkgs.nixlore.dev>
 In-Reply-To: <577219@nixpkgs.nixlore.dev>
 References: <577219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577219/commits/b46ebdd6070714a9b7f2082f9c5f41a79819ce31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577219/commits/ff3b622b9b36e5c69b18e69434a55c4d3edd2a8e
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/kernel-module-verification.nix                | 1 -
- pkgs/os-specific/linux/amneziawg/default.nix              | 1 -
- pkgs/os-specific/linux/netatop/fix-makefile-install.patch | 2 +-
- pkgs/os-specific/linux/virtio_vmmci/default.nix           | 1 -
- pkgs/os-specific/linux/vmm_clock/default.nix              | 1 -
- pkgs/top-level/linux-kernels.nix                          | 1 +
- 6 files changed, 2 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix | 1 -
+ pkgs/top-level/linux-kernels.nix                     | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/kernel-module-verification.nix b/nixos/tests/kernel-module-verification.nix
-index d7c37e694cf7..89ee916dc499 100644
---- a/nixos/tests/kernel-module-verification.nix
-+++ b/nixos/tests/kernel-module-verification.nix
-@@ -24,7 +24,6 @@ let
+diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
+index 1ba5815aa381..9e6998017f87 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
+@@ -47,7 +47,6 @@ stdenv.mkDerivation {
+     ];
  
-         "M=$(PWD)"
-         "INSTALL_MOD_PATH=${placeholder "out"}"
--        "DEPMOD=true"
-       ]
-       ++ kernelModuleMakeFlags;
- 
-diff --git a/pkgs/os-specific/linux/amneziawg/default.nix b/pkgs/os-specific/linux/amneziawg/default.nix
-index fb7c55b4ac31..0e1da0c4d875 100644
---- a/pkgs/os-specific/linux/amneziawg/default.nix
-+++ b/pkgs/os-specific/linux/amneziawg/default.nix
-@@ -33,7 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
+   buildTargets = [ "modules" ];
+-  installFlags = [ "INSTALL_MOD_STRIP=1" ];
+   installTargets = [ "modules_install" ];
    enableParallelBuilding = true;
  
-   installFlags = [
--    "DEPMOD=true"
-     "INSTALL_MOD_PATH=${placeholder "out"}"
-   ];
- 
-diff --git a/pkgs/os-specific/linux/netatop/fix-makefile-install.patch b/pkgs/os-specific/linux/netatop/fix-makefile-install.patch
-index 90f23daf2954..eb2c22e754b9 100644
---- a/pkgs/os-specific/linux/netatop/fix-makefile-install.patch
-+++ b/pkgs/os-specific/linux/netatop/fix-makefile-install.patch
-@@ -8,7 +8,7 @@ diff --color -ruN netatop-3.2.2.orig/Makefile netatop-3.2.2/Makefile
- -			cd /usr/src; dkms add -m netatop -v $(CURVERS)
- -			dkms build   -m netatop -v $(CURVERS)
- -			dkms install -m netatop -v $(CURVERS)
--+			$(MAKE) -C $(KERNDIR) M=$(THISDIR) modules_install INSTALL_MOD_PATH=$(out) INSTALL_MOD_DIR=extra DEPMOD=true
-++			$(MAKE) -C $(KERNDIR) M=$(THISDIR) modules_install INSTALL_MOD_PATH=$(out) INSTALL_MOD_DIR=extra
-  			#
- -			install netatopd -t /usr/sbin
- -			install -m 0644 netatop.service -t /lib/systemd/system
-diff --git a/pkgs/os-specific/linux/virtio_vmmci/default.nix b/pkgs/os-specific/linux/virtio_vmmci/default.nix
-index 5d635e95892f..55f3babc49f3 100644
---- a/pkgs/os-specific/linux/virtio_vmmci/default.nix
-+++ b/pkgs/os-specific/linux/virtio_vmmci/default.nix
-@@ -29,7 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   makeFlags = kernelModuleMakeFlags ++ [
--    "DEPMOD=echo"
-     "INSTALL_MOD_PATH=$(out)"
-     "KERNELRELEASE=${kernel.modDirVersion}"
-     "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-diff --git a/pkgs/os-specific/linux/vmm_clock/default.nix b/pkgs/os-specific/linux/vmm_clock/default.nix
-index eacf4352a762..57ec2249d033 100644
---- a/pkgs/os-specific/linux/vmm_clock/default.nix
-+++ b/pkgs/os-specific/linux/vmm_clock/default.nix
-@@ -28,7 +28,6 @@ stdenv.mkDerivation rec {
-   '';
- 
-   makeFlags = kernelModuleMakeFlags ++ [
--    "DEPMOD=echo"
-     "INSTALL_MOD_PATH=$(out)"
-     "KERNELRELEASE=${kernel.modDirVersion}"
-     "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
 diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 3e448016d2a6..f2e3f3a2c812 100644
+index f2e3f3a2c812..a91b74e41b09 100644
 --- a/pkgs/top-level/linux-kernels.nix
 +++ b/pkgs/top-level/linux-kernels.nix
-@@ -239,6 +239,7 @@ in
-         inherit (kernel) kernelOlder kernelAtLeast;
+@@ -240,6 +240,7 @@ in
          kernelModuleMakeFlags = self.kernel.commonMakeFlags ++ [
            "KBUILD_OUTPUT=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+          "DEPMOD=true"
+           "DEPMOD=true"
++          "INSTALL_MOD_STRIP=1"
          ];
          # Obsolete aliases (these packages do not depend on the kernel).
          inherit (pkgs) odp-dpdk pktgen; # added 2018-05
