@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Zabbix{60,70,74}: 6.0.48 -> 6.0.49, 7.0.31 -> 7.0.32, 7.4.15 -> 7.4.16
-Date: Thu, 22 Oct 2026 00:59:59 +0000
-Message-ID: <576438.merged.1792630799@nixpkgs.nixlore.dev>
-In-Reply-To: <576438@nixpkgs.nixlore.dev>
-References: <576438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyopenjtalk-plus: fix build with Cython 3.3.0
+Date: Thu, 22 Oct 2026 01:16:11 +0000
+Message-ID: <576063.c6330295939@nixpkgs.nixlore.dev>
+In-Reply-To: <576063@nixpkgs.nixlore.dev>
+References: <576063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576438
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576063#issuecomment-6330295939
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ef847be938d4196bb7eb67466a69674aef0ab01.
+@Raekellie Alternatively, if you're not using Japanese, you can also just `super.piper-tts.override { withJapanese = false; }` (and if you're at it, also turn off `withTrain`.)
