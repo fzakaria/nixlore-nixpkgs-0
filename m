@@ -1,15 +1,15 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruqola: 2.8.1 -> 2.9.0
-Date: Thu, 22 Oct 2026 18:11:00 +0000
-Message-ID: <577466.c6347856182@nixpkgs.nixlore.dev>
-In-Reply-To: <577466@nixpkgs.nixlore.dev>
-References: <577466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsoap: 2.8.144 -> 2.8.145
+Date: Thu, 22 Oct 2026 18:13:37 +0000
+Message-ID: <577403.merged.1792692817@nixpkgs.nixlore.dev>
+In-Reply-To: <577403@nixpkgs.nixlore.dev>
+References: <577403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577466#issuecomment-6347856182
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577403
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 6c97285f0a400d46306b63af4f8ebc0eb94450da.
