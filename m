@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libxfont_1: enable structuredAttrs
-Date: Thu, 22 Oct 2026 09:01:18 +0000
-Message-ID: <577076.closed.1792659678@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 09:01:19 +0000
+Message-ID: <577076.reopened.1792659679@nixpkgs.nixlore.dev>
 In-Reply-To: <577076@nixpkgs.nixlore.dev>
 References: <577076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
