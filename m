@@ -1,17 +1,49 @@
-From: "joshzcold" <joshzcold@users.noreply.github.com>
+From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] riptide: init at 0.7.0
-Date: Thu, 22 Oct 2026 18:04:38 +0000
-Message-ID: <577470.c6347726958@nixpkgs.nixlore.dev>
-In-Reply-To: <577470@nixpkgs.nixlore.dev>
-References: <577470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update liamthexpl0rer
+Date: Thu, 22 Oct 2026 18:05:27 +0000
+Message-ID: <577482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577470#issuecomment-6347726958
-X-GitHub-Login: joshzcold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577482
+X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `update.sh` as `passthru.updateScript`, so a riptide release that moves to a new CEF can be updated automatically too. It runs `nix-update` for the version and hashes, then reads the `cef` crate from the release's `Cargo.lock`. When CEF changed, it takes the new build's pins from https://cef-builds.spotifycdn.com/index.json, checks the tarball against the index's SHA-1, and writes the pins and hash into `package.nix`.
+Adding email and removing gpg fingerprint due to broken HW key (new key is on its way). :D
 
-Tested with `maintainers/scripts/update.nix` from a rollback to 0.4.0 (CEF 154.0.33): one run reproduces this PR's `package.nix` exactly. On the current package it changes nothing. The package output is unchanged. I'll squash it into the init commit before merge if you prefer.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577482
+base-commit: 85c6c8440b01c2c4fe6b7d9e60f1338d2239c9a6
