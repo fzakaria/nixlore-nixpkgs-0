@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] commandergenius: 3.5.2 -> 3.6.4, modernize
-Date: Thu, 22 Oct 2026 22:54:12 +0000
-Message-ID: <573441.merged.1792709652@nixpkgs.nixlore.dev>
-In-Reply-To: <573441@nixpkgs.nixlore.dev>
-References: <573441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.requirements-detector: 1.3.2 -> 1.6.0, unbreak
+Date: Thu, 22 Oct 2026 23:00:21 +0000
+Message-ID: <573285.merged.1792710021@nixpkgs.nixlore.dev>
+In-Reply-To: <573285@nixpkgs.nixlore.dev>
+References: <573285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573285
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69d39d4d843a299c3bfa5b1c79ddcdb6f9f0a0a2.
+Merged into master as ebc90094e3d4312177a7993533056e46ae8ab68e.
