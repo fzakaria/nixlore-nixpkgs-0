@@ -1,27 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2026-10-02 -> 2026-10-22
-Date: Thu, 22 Oct 2026 11:39:35 +0000
-Message-ID: <577281.c6339831584@nixpkgs.nixlore.dev>
-In-Reply-To: <577281@nixpkgs.nixlore.dev>
-References: <577281@nixpkgs.nixlore.dev>
+Subject: Locust through 2.46.7 CSRF via Web UI /stop and /stats/reset
+Date: Thu, 22 Oct 2026 11:39:38 +0000
+Message-ID: <577320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577281#issuecomment-6339831584
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577320
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3133)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## [CVE-2026-111883](https://tracker.security.nixos.org/suggestions/by-id/57455) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-111883))
 
-Command: `nixpkgs-review pr 577281`
-Commit: `1fe288fced066923b0805b6706c342d5ce74e614`
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**Locust through 2.46.7 CSRF via Web UI /stop and /stats/reset**
+Locust through 2.46.7 contains a cross-site request forgery vulnerability that allows remote attackers to stop load tests or reset statistics via GET requests to /stop and /stats/reset. Attackers can lure an operator to a malicious page triggering cross-site GET requests, terminating running swarms and wiping recorded performance results.
+
+### References
+
+- https://github.com/locustio/locust/issues/3566 (`issue-tracking`)
+- https://github.com/locustio/locust/commit/3a1d0caa5bde59494ede55f513fcb4becbf406a0 (`patch`)
+- https://github.com/locustio/locust/blob/2.46.7/locust/web.py (`technical-description`)
+- [VulnCheck Advisory: Locust through 2.46.7 CSRF via Web UI /stop and /stats/reset](https://www.vulncheck.com/advisories/locust-through-2.46.7-csrf-via-web-ui-stop-and-stats-reset) (`third-party-advisory`)
+
+## Affected packages
+
+- `python313Packages.locust` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.locust+in%3Atitle+-%3E+in%3Atitle))
+  - 2.46.3@master
+  - 2.42.2@release-25.11
+  - 2.43.1@release-26.05
+- `python314Packages.locust` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.locust+in%3Atitle+-%3E+in%3Atitle))
+  - 2.46.3@master
+  - 2.43.1@release-26.05
+
+## Affected package maintainers
+
+@jokatzke
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- exploitdb
+GitHub: https://github.com/NixOS/nixpkgs/issues/577320
