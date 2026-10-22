@@ -1,15 +1,15 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] sqlpage: 0.45.0 -> 0.47.0 (#570500)
-Date: Thu, 22 Oct 2026 11:21:48 +0000
-Message-ID: <577289.patch.a25e9c4a89e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] wealthfolio: use system CA certificates (#576820)
+Date: Thu, 22 Oct 2026 11:21:49 +0000
+Message-ID: <577289.patch.e041c11787c1@nixpkgs.nixlore.dev>
 In-Reply-To: <577289@nixpkgs.nixlore.dev>
 References: <577289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/a25e9c4a89e945b656bf5b8853b6d1bf74ecfee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/e041c11787c1ed653bf28cc0101aeb9c27321e19
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a25e9c4a89e945b656bf5b8853b6d1bf74ecfee4 is a merge and has no patch of its own.]
+[nixlore: commit e041c11787c1ed653bf28cc0101aeb9c27321e19 is a merge and has no patch of its own.]
