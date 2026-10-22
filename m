@@ -1,63 +1,76 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openmvs: support CUDA
-Date: Thu, 22 Oct 2026 15:17:54 +0000
-Message-ID: <577422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openmvs: fix crash when logging CUDA errors without a GPU
+Date: Thu, 22 Oct 2026 15:17:55 +0000
+Message-ID: <577422.patch.34a7fda13473@nixpkgs.nixlore.dev>
+In-Reply-To: <577422@nixpkgs.nixlore.dev>
+References: <577422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577422/commits/34a7fda134730556f19f9cf7e46ca1c7424a4c73
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openmvs doesn't build with `cudaSupport = true`. On master, configuring fails because OpenCV's exported CMake config requires the CUDA toolkit ("Could not find nvcc"). Where a dependency propagates nvcc instead (for example ceres-solver with a CUDA-enabled SuiteSparse, as in #485208), openMVS automatically enables its own CUDA backend and then fails on the missing `CUDA::curand` target.
+cuGetErrorName and cuGetErrorString leave their out-parameters
+untouched when they fail, as they do with the CUDA driver stub on
+machines without a GPU. openMVS then logs uninitialized pointers and
+crashes in initDevice before it can fall back to the CPU. Initialize
+the strings.
 
-Two commits:
-
-1. **openmvs: fix crash when logging CUDA errors without a GPU.** `__reportCudaError` logs the strings from `cuGetErrorName`/`cuGetErrorString` without checking whether those calls succeeded. When they fail, they leave their out-parameters untouched, as they do with the CUDA driver stub (`CUDA_ERROR_STUB_LIBRARY`). openMVS then prints uninitialized pointers and segfaults in `initDevice` before it can fall back to the CPU. Under gdb in the build sandbox: `__strlen_evex` ← `__vsnprintf_internal` ← `SEACAVE::Log::Write` ← `SEACAVE::CUDA::initDevice` ← `MVS::Mesh::InitKernels` ← `PipelineTest`. The patch initializes both strings. Upstream `develop` still has the bug; I've submitted it upstream as cdcseacave/openMVS#1316.
-2. **openmvs: support CUDA.**
-   - When `cudaSupport` is on, build openMVS's own CUDA backend: set `OpenMVS_USE_CUDA` from `cudaSupport`, add `cuda_nvcc`, `cuda_cudart` and `libcurand`, and use `backendStdenv`. Setting `OpenMVS_USE_CUDA` explicitly means the backend no longer turns on just because nvcc happens to be present.
-   - Set `CMAKE_CUDA_ARCHITECTURES` from `cudaPackages.flags`. Upstream's default is `native`, which needs a GPU at build time.
-   - Drop the hardcoded `CUDA_ARCHITECTURES "50;72;75"` for pyOpenMVS, which CUDA 13 rejects (`compute_50`). Upstream removed it after v2.4.0 in cdcseacave/openMVS@b2f21a032376. That's a squash of 23 files, and its hunk for this file doesn't apply to v2.4.0, so the line is removed with `substituteInPlace` instead.
-
-With commit 1, `PipelineTest` passes in the CUDA build without a GPU, taking the CPU path.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-Built on x86_64-linux with `cudaCapabilities = [ "8.9" ]`, CUDA 13.4. Both `UnitTests` and `PipelineTest` pass with and without CUDA. The CUDA build reports `Found CUDA: 13.4.92 with GPU arch: 89`. The CUDA builds and an earlier no-CUDA build ran on a slightly older master. After rebasing onto current master I rebuilt only without CUDA, because CUDA dependencies aren't in the binary cache. An earlier revision, which skipped `PipelineTest` instead of patching the crash, also built with CUDA on top of #485208 (suitesparse 7.14.1). Before this change, that combination failed on `CUDA::curand`.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577422
-base-commit: c4c49d9b94a6e75984cbb517136ca2b8566cad9f
+ pkgs/by-name/op/openmvs/package.nix           |  7 ++++++
+ .../op/openmvs/report-cuda-error-uninit.patch | 25 +++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/op/openmvs/report-cuda-error-uninit.patch
+
+diff --git a/pkgs/by-name/op/openmvs/package.nix b/pkgs/by-name/op/openmvs/package.nix
+index 3a089ae20a08..fe0d3e83d1cb 100644
+--- a/pkgs/by-name/op/openmvs/package.nix
++++ b/pkgs/by-name/op/openmvs/package.nix
+@@ -41,6 +41,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-0tL2tqHYBQMGL9k+NqTUxieWuDP3YB6X9DcXYnlGWWg=";
+   };
+ 
++  patches = [
++    # Without a GPU, logging a CUDA error dereferences uninitialized strings and crashes instead of
++    # falling back to the CPU.
++    # https://github.com/cdcseacave/openMVS/pull/1316
++    ./report-cuda-error-uninit.patch
++  ];
++
+   postPatch = ''
+     substituteInPlace CMakeLists.txt --replace-fail \
+       'FIND_PACKAGE(Boost REQUIRED COMPONENTS iostreams program_options system serialization OPTIONAL_COMPONENTS ''${Boost_EXTRA_COMPONENTS})' \
+diff --git a/pkgs/by-name/op/openmvs/report-cuda-error-uninit.patch b/pkgs/by-name/op/openmvs/report-cuda-error-uninit.patch
+new file mode 100644
+index 000000000000..be57efafff72
+--- /dev/null
++++ b/pkgs/by-name/op/openmvs/report-cuda-error-uninit.patch
+@@ -0,0 +1,25 @@
++Initialize the CUDA error name and description before logging them.
++
++cuGetErrorName and cuGetErrorString leave their out-parameters untouched when
++they fail, as they do with the CUDA driver stub (CUDA_ERROR_STUB_LIBRARY) on
++machines without a GPU. __reportCudaError then passes uninitialized pointers to
++printf, which crashes (e.g. in initDevice, before the CPU fallback is reached).
++
++--- a/libs/Common/UtilCUDA.h
+++++ b/libs/Common/UtilCUDA.h
++@@ -54,10 +54,13 @@
++ inline CUresult __reportCudaError(CUresult result, LPCSTR errorMessage) {
++ 	if (result == CUDA_SUCCESS)
++ 		return CUDA_SUCCESS;
+++	// the out-parameters are left untouched on failure (e.g. CUDA_ERROR_STUB_LIBRARY)
++ 	LPCSTR szName;
++-	cuGetErrorName(result, &szName);
+++	if (cuGetErrorName(result, &szName) != CUDA_SUCCESS)
+++		szName = "unknown";
++ 	LPCSTR szError;
++-	cuGetErrorString(result, &szError);
+++	if (cuGetErrorString(result, &szError) != CUDA_SUCCESS)
+++		szError = "unknown error";
++ 	#ifdef _DEBUG
++ 	VERBOSE("CUDA error at %s:%d: %s (%s (code %d) - %s)", __FILE__, __LINE__, errorMessage, szName, static_cast<unsigned>(result), szError);
++ 	#else
