@@ -1,184 +1,95 @@
 From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] nixos/wanderer: add manual chapter
-Date: Thu, 22 Oct 2026 11:20:33 +0000
-Message-ID: <577289.patch.a806564331be@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] nixos/tests/wanderer: init
+Date: Thu, 22 Oct 2026 11:20:34 +0000
+Message-ID: <577289.patch.4a681bb09098@nixpkgs.nixlore.dev>
 In-Reply-To: <577289@nixpkgs.nixlore.dev>
 References: <577289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/a806564331bea670ba4915dbe7b4db108d9f10c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/4a681bb09098cbab468a909e8007bd6287c44853
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on the documentation from #552684.
+Based on the test from #552684.
 
 Co-authored-by: Maarten Behn <nixpkgs@stroby.org>
 ---
- nixos/doc/manual/redirects.json              |  18 +++
- nixos/modules/services/web-apps/wanderer.md  | 113 +++++++++++++++++++
- nixos/modules/services/web-apps/wanderer.nix |   1 +
- 3 files changed, 132 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/wanderer.md
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/wanderer.nix  | 54 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 nixos/tests/wanderer.nix
 
-diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index 816478a7acef..7af06be12775 100644
---- a/nixos/doc/manual/redirects.json
-+++ b/nixos/doc/manual/redirects.json
-@@ -1462,6 +1462,24 @@
-   "modules-services-certspotter-hooks": [
-     "index.html#modules-services-certspotter-hooks"
-   ],
-+  "module-services-wanderer": [
-+    "index.html#module-services-wanderer"
-+  ],
-+  "module-services-wanderer-basic-usage": [
-+    "index.html#module-services-wanderer-basic-usage"
-+  ],
-+  "module-services-wanderer-superuser": [
-+    "index.html#module-services-wanderer-superuser"
-+  ],
-+  "module-services-wanderer-secrets": [
-+    "index.html#module-services-wanderer-secrets"
-+  ],
-+  "module-services-wanderer-plugins": [
-+    "index.html#module-services-wanderer-plugins"
-+  ],
-+  "module-services-wanderer-external-meilisearch": [
-+    "index.html#module-services-wanderer-external-meilisearch"
-+  ],
-   "module-services-weechat": [
-     "index.html#module-services-weechat"
-   ],
-diff --git a/nixos/modules/services/web-apps/wanderer.md b/nixos/modules/services/web-apps/wanderer.md
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 89399caf861c..38c82878339c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -2015,6 +2015,7 @@ in
+   vsftpd = runTest ./vsftpd.nix;
+   waagent = runTest ./waagent.nix;
+   wakapi = runTest ./wakapi.nix;
++  wanderer = runTest ./wanderer.nix;
+   warpgate = runTest ./warpgate.nix;
+   warzone2100 = runTest ./warzone2100.nix;
+   wastebin = runTest ./wastebin.nix;
+diff --git a/nixos/tests/wanderer.nix b/nixos/tests/wanderer.nix
 new file mode 100644
-index 000000000000..7ff48f98d285
+index 000000000000..75e98dde558e
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/wanderer.md
-@@ -0,0 +1,113 @@
-+# wanderer {#module-services-wanderer}
-+
-+[wanderer](https://wanderer.to) is a self-hosted trail database for storing and managing GPS tracks.
-+It consists of a PocketBase backend (`wanderer.service`), a web frontend (`wanderer-web.service`) and a [meilisearch](https://www.meilisearch.com) instance.
-+By default, the module sets up meilisearch through {option}`services.meilisearch`.
-+
-+## Basic usage {#module-services-wanderer-basic-usage}
-+
-+Run wanderer with a local meilisearch instance:
-+
-+```nix
++++ b/nixos/tests/wanderer.nix
+@@ -0,0 +1,54 @@
++{ pkgs, lib, ... }:
 +{
-+  services.meilisearch.masterKeyFile = "/run/secrets/meilisearch-master-key";
++  name = "wanderer";
++  meta.maintainers = with lib.maintainers; [ charludo ];
 +
-+  services.wanderer = {
-+    enable = true;
-+    settings.ORIGIN = "https://wanderer.example.com";
-+    secrets = {
-+      POCKETBASE_ENCRYPTION_KEY = "/run/secrets/wanderer-encryption-key";
-+      POCKETBASE_PROXY_SECRET = "/run/secrets/wanderer-proxy-secret";
-+    };
-+  };
-+}
-+```
++  nodes.machine = {
++    services.meilisearch.masterKeyFile = pkgs.writeText "meili-master-key" "a-very-secret-meili-master-key-123456789";
 +
-+Set {option}`services.wanderer.settings.ORIGIN` to exactly the address users enter into their browser.
-+Otherwise, wanderer shows a warning about mismatched hosts on every page.
-+
-+Expose the frontend through NGINX:
-+
-+```nix
-+{ config, ... }:
-+{
-+  services.nginx = {
-+    enable = true;
-+    virtualHosts."wanderer.example.com" = {
-+      forceSSL = true;
-+      enableACME = true;
-+      locations."/" = {
-+        proxyPass = "http://127.0.0.1:${toString config.services.wanderer.port}";
-+        proxyWebsockets = true;
++    services.wanderer = {
++      enable = true;
++      settings.ORIGIN = "http://localhost:3000";
++      secrets = {
++        POCKETBASE_ENCRYPTION_KEY = pkgs.writeText "encryption-key" "12345678901234567890123456789012";
++        POCKETBASE_PROXY_SECRET = pkgs.writeText "proxy-secret" "proxy-secret";
 +      };
++      plugins = [ pkgs.wanderer.plugins.komoot ];
++      about = ''
++        # Welcome to the NixOS test instance
++
++        nixos-about-marker
++      '';
 +    };
 +  };
++
++  testScript =
++    #python
++    ''
++      import json
++
++      machine.wait_for_unit("meilisearch.service")
++      machine.wait_for_unit("wanderer.service")
++      machine.wait_for_unit("wanderer-web.service")
++      machine.wait_for_open_port(8090)
++      machine.wait_for_open_port(3000)
++
++      machine.succeed("curl -fsS http://127.0.0.1:8090/api/health")
++      machine.succeed("curl -fsS http://localhost:3000/ | grep -i wanderer")
++
++      with subtest("about section is overridden"):
++          for encoding in ["br", "gzip", "identity"]:
++              headers = machine.succeed(f"curl -fsS -o /dev/null -D - -H 'Accept-Encoding: {encoding}' http://localhost:3000/md/about.md")
++              if encoding != "identity":
++                  assert f"content-encoding: {encoding}" in headers.lower(), headers
++              machine.succeed(f"curl -fsS --compressed -H 'Accept-Encoding: {encoding}' http://localhost:3000/md/about.md | grep -x nixos-about-marker")
++
++      with subtest("plugins are discovered"):
++          credentials = json.dumps({"username": "test", "email": "test@example.com", "password": "password1234", "passwordConfirm": "password1234"})
++          machine.succeed(f"curl -fsS -H 'Content-Type: application/json' -d '{credentials}' http://127.0.0.1:8090/api/collections/users/records")
++          login = json.dumps({"identity": "test@example.com", "password": "password1234"})
++          token = json.loads(machine.succeed(f"curl -fsS -H 'Content-Type: application/json' -d '{login}' http://127.0.0.1:8090/api/collections/users/auth-with-password"))["token"]
++          plugins = json.loads(machine.succeed(f"curl -fsS -H 'Authorization: {token}' http://127.0.0.1:8090/plugins"))["items"]
++          assert [p["id"] for p in plugins] == ["komoot"], plugins
++    '';
 +}
-+```
-+
-+Users only need to reach the frontend.
-+The backend listens on `127.0.0.1` by default.
-+
-+## Creating the first superuser {#module-services-wanderer-superuser}
-+
-+A PocketBase superuser is required to manage the instance via the admin interface.
-+Until such a superuser exists, the backend prints a setup link on every start.
-+The link is valid for 30 minutes.
-+
-+1. Forward the backend port to your machine:
-+
-+   ```shell
-+   ssh -L 8090:127.0.0.1:8090 <YOUR-HOST>
-+   ```
-+
-+2. Find the setup link in the backend log:
-+
-+   ```shell
-+   journalctl -u wanderer.service | grep pbinstall
-+   ```
-+
-+3. Open the link in your browser and create the superuser.
-+
-+If the link has expired, restart `wanderer.service` to get a new one.
-+
-+## Secrets {#module-services-wanderer-secrets}
-+
-+Set each attribute of {option}`services.wanderer.secrets` to a file.
-+The backend reads the content of each file into the environment variable of the same name.
-+wanderer requires the following secrets:
-+
-+- {env}`MEILI_MASTER_KEY`: defaults to {option}`services.meilisearch.masterKeyFile` if the local meilisearch instance is enabled.
-+- {env}`POCKETBASE_ENCRYPTION_KEY`: exactly 32 characters, for example generated with `openssl rand -hex 16`.
-+- {env}`POCKETBASE_PROXY_SECRET`: for example generated with `openssl rand -hex 32`. The frontend receives this secret as well.
-+
-+Add further secrets, such as {env}`POCKETBASE_SMTP_PASSWORD`, the same way.
-+
-+## Plugins {#module-services-wanderer-plugins}
-+
-+Install plugins to integrate third-party services:
-+
-+```nix
-+{ pkgs, ... }:
-+{
-+  services.wanderer.plugins = with pkgs.wanderer.plugins; [
-+    komoot
-+    strava
-+  ];
-+}
-+```
-+
-+Users configure installed plugins in the plugin settings of the web interface.
-+
-+## Using an external meilisearch instance {#module-services-wanderer-external-meilisearch}
-+
-+Use an existing meilisearch instance instead of a local one:
-+
-+```nix
-+{
-+  services.wanderer = {
-+    meilisearch.enable = false;
-+    settings.MEILI_URL = "https://meilisearch.example.com";
-+    secrets.MEILI_MASTER_KEY = "/run/secrets/meilisearch-master-key";
-+  };
-+}
-+```
-diff --git a/nixos/modules/services/web-apps/wanderer.nix b/nixos/modules/services/web-apps/wanderer.nix
-index 73b06111aaa4..eb6948d26d21 100644
---- a/nixos/modules/services/web-apps/wanderer.nix
-+++ b/nixos/modules/services/web-apps/wanderer.nix
-@@ -358,6 +358,7 @@ in
-   };
- 
-   meta = {
-+    doc = ./wanderer.md;
-     maintainers = with lib.maintainers; [
-       charludo
-       maartenbehn
