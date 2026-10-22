@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] premake5: add riscv64-linux support
-Date: Thu, 22 Oct 2026 13:35:47 +0000
-Message-ID: <577352.c6342105929@nixpkgs.nixlore.dev>
-In-Reply-To: <577352@nixpkgs.nixlore.dev>
-References: <577352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx5-rose-pine: add `ulic-youthlic` as maintainer, add update script and update
+Date: Thu, 22 Oct 2026 13:35:59 +0000
+Message-ID: <577368.r5615080135@nixpkgs.nixlore.dev>
+In-Reply-To: <577368@nixpkgs.nixlore.dev>
+References: <577368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577352#issuecomment-6342105929
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577368#pullrequestreview-5615080135
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 577352 --package premake5`
-Commit: `159484d9b45465c86f11078873c3126741d5690e`
-
----
-### `loongarch64-linux`
-
-  ✅ 1 package built:
-
-- premake5
+I don't see much refactor here and would instead suggest you use a different title such as update / add update script which would be a more accurate summary of the changes.
