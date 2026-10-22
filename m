@@ -1,46 +1,157 @@
-From: "jjba23" <jjba23@users.noreply.github.com>
+From: "Josep Bigorra" <jjbigorra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mutastructura: init at 0.9.1
-Date: Thu, 22 Oct 2026 13:46:31 +0000
-Message-ID: <577391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mutastructura: init at 0.9.1
+Date: Thu, 22 Oct 2026 13:46:32 +0000
+Message-ID: <577391.patch.074448d9df0d@nixpkgs.nixlore.dev>
+In-Reply-To: <577391@nixpkgs.nixlore.dev>
+References: <577391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577391/commits/074448d9df0d5e14ef677ca98f8e64548dfc9499
 X-GitHub-Login: jjba23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds `mutastructura`, a migration tool for relational database schemas written in GNU Guile, with transactional migrations and checksums recorded per migration.
-
-Upstream: https://codeberg.org/jjba23/mutastructura
-
-**Depends on the `guile-dbi` family** (`guile-dbi`, `guile-dbd-sqlite3`, `guile-dbd-mysql`, `guile-dbd-postgresql`), none of which are in nixpkgs yet.  This PR is a draft until those are merged.  The wrapper points `GUILE_DBD_PATH` at the plugins.
-
-The command is the upstream shell wrapper, installed next to the Guile modules
-it runs.  `makeWrapper` puts `bash`, `coreutils`, `util-linux` and `guile` on
-`PATH` and the Guile load paths of the propagated inputs in
-`GUILE_LOAD_PATH`, so `mutastructura --help` works out of the box.
-
-## Things done
-
-- Built on platform: x86_64-linux (`nix build .#` on this branch)
-- [x] Tested, as applicable:
-  - `nix build .#mutastructura` succeeds
-  - `./result/bin/mutastructura --help` runs and prints the upstream usage text
-- [ ] Tested compilation of all packages that depend on this change
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-
-## Notes
-
-Draft: needs the `guile-dbi` family first.
-
-
+Relational database schema migrations powered by GNU Guile.
 ---
+ pkgs/by-name/mu/mutastructura/package.nix | 131 ++++++++++++++++++++++
+ 1 file changed, 131 insertions(+)
+ create mode 100644 pkgs/by-name/mu/mutastructura/package.nix
 
-🤖 Generated with [ECA](https://eca.dev) (deepseek/deepseek-flash)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/577391
-base-commit: 7b995718d7e1f4d52aee88f576202de9c63fa703
+diff --git a/pkgs/by-name/mu/mutastructura/package.nix b/pkgs/by-name/mu/mutastructura/package.nix
+new file mode 100644
+index 000000000000..ba2f13f11fcc
+--- /dev/null
++++ b/pkgs/by-name/mu/mutastructura/package.nix
+@@ -0,0 +1,131 @@
++{
++  lib,
++  stdenv,
++  fetchFromCodeberg,
++  guile,
++  makeWrapper,
++  bash,
++  coreutils,
++  util-linux,
++  guile-dbi,
++  guile-dbd-sqlite3,
++  guile-dbd-mysql,
++  guile-dbd-postgresql,
++  guile-gcrypt,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mutastructura";
++  version = "0.9.1";
++
++  src = fetchFromCodeberg {
++    owner = "jjba23";
++    repo = "mutastructura";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-13jxW9yjVYop6YZS4m9RVkERwXo3pd77HlQ0/i7wEos=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    guile
++    makeWrapper
++  ];
++  buildInputs = [
++    guile
++  ];
++
++  propagatedBuildInputs = [
++    guile-dbi
++    guile-dbd-sqlite3
++    guile-dbd-mysql
++    guile-dbd-postgresql
++    guile-gcrypt
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    siteDir=$out/${guile.siteDir}
++    install -d "$siteDir"
++    cp -R src/. "$siteDir"/
++
++    export GUILE_AUTO_COMPILE=0
++    export GUILE_LOAD_PATH="$siteDir''${GUILE_LOAD_PATH:+:$GUILE_LOAD_PATH}"
++
++    find src -name '*.scm' | while IFS= read -r file; do
++      rel="''${file#src/}"
++      guild compile -o "$siteDir/''${rel%.scm}.go" "$file"
++    done
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++        runHook preInstall
++    install -Dm755 scripts/mutastructura $out/bin/mutastructura
++    cp -R resources $out/share/resources
++        runHook postInstall
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/mutastructura \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          bash
++          coreutils
++          util-linux
++          guile
++        ]
++      } \
++      --prefix GUILE_LOAD_PATH : "$out/${guile.siteDir}:${
++        lib.makeSearchPath "share/guile/site/3.0" [
++          guile-dbi
++          guile-dbd-sqlite3
++          guile-dbd-mysql
++          guile-dbd-postgresql
++          guile-gcrypt
++        ]
++      }" \
++      --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteDir}:${
++        lib.makeSearchPath "share/guile/site/3.0" [
++          guile-dbi
++          guile-dbd-sqlite3
++          guile-dbd-mysql
++          guile-dbd-postgresql
++          guile-gcrypt
++        ]
++      }" \
++      --suffix GUILE_DBD_PATH : "${
++        lib.makeSearchPath "lib" [
++          guile-dbd-sqlite3
++          guile-dbd-mysql
++          guile-dbd-postgresql
++        ]
++      }"
++  '';
++
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++
++    # guileImportsCheckHook points GUILE_LOAD_PATH at $out only, which hides
++    # the Guile libraries this package depends on, so ask for a module that
++    # pulls in both dbi and the package's own code.
++    GUILE_AUTO_COMPILE=0 \
++      GUILE_LOAD_PATH="$out/${guile.siteDir}:$GUILE_LOAD_PATH" \
++      guile -c '(use-modules (mutastructura persistence migration-runner))'
++
++    runHook postCheck
++  '';
++
++  meta = {
++    homepage = "https://codeberg.org/jjba23/mutastructura";
++    description = "Relational database schema migrations powered by GNU Guile";
++    license = lib.licenses.agpl3Plus;
++    mainProgram = "mutastructura";
++    maintainers = [ lib.maintainers.jjba23 ];
++    platforms = guile.meta.platforms;
++  };
++})
