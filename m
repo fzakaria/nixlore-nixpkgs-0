@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.mcdreforged: 2.16.0 -> 2.16.2
-Date: Thu, 22 Oct 2026 15:15:44 +0000
-Message-ID: <577003.c6344257981@nixpkgs.nixlore.dev>
-In-Reply-To: <577003@nixpkgs.nixlore.dev>
-References: <577003@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Packages to be orphaned (please consider adopting)
+Date: Thu, 22 Oct 2026 15:44:53 +0000
+Message-ID: <576945.c6344902638@nixpkgs.nixlore.dev>
+In-Reply-To: <576945@nixpkgs.nixlore.dev>
+References: <576945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577003#issuecomment-6344257981
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576945#issuecomment-6344902638
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #577419
+Adopting `git-crypt` (#577430) and `goaccess` (#577431).
