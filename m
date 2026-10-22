@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] star-history: 1.0.32 -> 1.0.33
-Date: Thu, 22 Oct 2026 11:42:51 +0000
-Message-ID: <568571.merged.1792669371@nixpkgs.nixlore.dev>
-In-Reply-To: <568571@nixpkgs.nixlore.dev>
-References: <568571@nixpkgs.nixlore.dev>
+Subject: Re: VLC media player before 3.0.24 Path Traversal via skins2
+Date: Thu, 22 Oct 2026 18:08:30 +0000
+Message-ID: <568625.closed.1792692510@nixpkgs.nixlore.dev>
+In-Reply-To: <568625@nixpkgs.nixlore.dev>
+References: <568625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568571
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568625
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 868114f62c0fe1264208594a0db31058bb6bb541.
+Closed.
