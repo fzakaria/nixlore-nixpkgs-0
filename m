@@ -1,15 +1,17 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dolphin-emu-primehack: 1.0.8 -> 1.0.9, fix darwin build
-Date: Thu, 22 Oct 2026 04:18:46 +0000
-Message-ID: <576892.c6332586640@nixpkgs.nixlore.dev>
-In-Reply-To: <576892@nixpkgs.nixlore.dev>
-References: <576892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] virtualbox: 7.2.20 -> 7.2.22
+Date: Thu, 22 Oct 2026 04:18:53 +0000
+Message-ID: <576871.r5609207700@nixpkgs.nixlore.dev>
+In-Reply-To: <576871@nixpkgs.nixlore.dev>
+References: <576871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576892#issuecomment-6332586640
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576871#pullrequestreview-5609207700
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a much cleaner way to do this, thanks for the effort you put in. Also very nicely lets us add future variants
+Approved.
+
+Reviewed-by: FriedrichAltheide <FriedrichAltheide@users.noreply.github.com>
