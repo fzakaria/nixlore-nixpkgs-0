@@ -1,27 +1,27 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbit-manage: 4.13.0 -> 4.14.0
-Date: Thu, 22 Oct 2026 11:24:25 +0000
-Message-ID: <577288.c6339555146@nixpkgs.nixlore.dev>
-In-Reply-To: <577288@nixpkgs.nixlore.dev>
-References: <577288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [26.05] Lix lib tests
+Date: Thu, 22 Oct 2026 11:24:41 +0000
+Message-ID: <577291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577288#issuecomment-6339555146
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577291
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backports as required per https://matrix.to/#/!EoslJfrUGMtQOAfnht:lassul.us/$X5LTaIyMX61SwGG_ICHV01krxRB8QX2yPaiEdtJrf9I?via=nixos.org&via=matrix.org&via=catgirl.cloud.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Should solve https://github.com/NixOS/nixpkgs/actions/runs/39739430058/job/119726172048?pr=577211.
 
-Command: `nixpkgs-review pr 577288`
-Commit: `e56130c55c222ae91e57bb10a4153f77482140b8`
+Backport of https://github.com/NixOS/nixpkgs/pull/574183.
+
+## Things done
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- qbit-manage
+GitHub: https://github.com/NixOS/nixpkgs/pull/577291
+base-commit: 84e8e12322d8785bfc3274bdb55b440c8f499b24
