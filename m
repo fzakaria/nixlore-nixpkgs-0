@@ -1,15 +1,32 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phan: 6.0.7 -> 6.0.11
-Date: Thu, 22 Oct 2026 15:43:42 +0000
-Message-ID: <576227.merged.1792683822@nixpkgs.nixlore.dev>
-In-Reply-To: <576227@nixpkgs.nixlore.dev>
-References: <576227@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: CA roots compiled into binaries
+Date: Thu, 22 Oct 2026 15:58:17 +0000
+Message-ID: <576544.c6345195147@nixpkgs.nixlore.dev>
+In-Reply-To: <576544@nixpkgs.nixlore.dev>
+References: <576544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576227
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576544#issuecomment-6345195147
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87e1cc883ba6926edf9f3c5f0a9953ad7ef5676c.
+On `master`, the following packages have been removed:
+- cup-docker
+- kdash
+- keeweb
+- pangolin
+- pgcat
+- polar-bookshelf
+- polar-bookshelf1
+- popcorntime
+- publii
+- qbz
+- rates
+- react-native-debugger
+- streamlink-twitch-gui-bin
+- thedesk
+- venera
+- firefox-beta-unwrapped (doesn't error, though)
+- waveterm
