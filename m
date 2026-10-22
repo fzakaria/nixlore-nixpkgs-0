@@ -1,17 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rectangle: 2.0.3 -> 2.0.4
-Date: Thu, 22 Oct 2026 21:34:49 +0000
-Message-ID: <577500.r5621157525@nixpkgs.nixlore.dev>
-In-Reply-To: <577500@nixpkgs.nixlore.dev>
-References: <577500@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.aarch64-multiplatform.gcc
+Date: Thu, 22 Oct 2026 21:35:23 +0000
+Message-ID: <577062.c6351835288@nixpkgs.nixlore.dev>
+In-Reply-To: <577062@nixpkgs.nixlore.dev>
+References: <577062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577500#pullrequestreview-5621157525
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577062#issuecomment-6351835288
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+Interesting, I didn't think this would be part of a bootstrap job. Thanks for pointing that out.
