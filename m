@@ -1,27 +1,51 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fastnetmon-advanced: 2.0.383 -> 2.0.284
-Date: Thu, 22 Oct 2026 17:03:36 +0000
-Message-ID: <577418.c6346508764@nixpkgs.nixlore.dev>
-In-Reply-To: <577418@nixpkgs.nixlore.dev>
-References: <577418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix exceptiongroup
+Date: Thu, 22 Oct 2026 17:04:14 +0000
+Message-ID: <577454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577418#issuecomment-6346508764
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577454
+X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Made `exceptiongroup` compatible with Python 3.15 by incorporating upstream, main-lined but unreleased PR: <https://github.com/agronholm/exceptiongroup/pull/162>.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The patch in the repo was already dead-code before this PR; it was used before the `fetchPatch`, which was used before this PR.
 
-Command: `nixpkgs-review pr 577418`
-Commit: `9a711070a3dbb0d654f6892c9ad495a97b01ddc3`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- fastnetmon-advanced
+GitHub: https://github.com/NixOS/nixpkgs/pull/577454
+base-commit: c9b055f0745ae671a514761bd69bdbef83dc0882
