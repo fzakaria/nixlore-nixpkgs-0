@@ -1,10 +1,12 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncps: 0.10.0 -> 0.10.1
-Date: Thu, 22 Oct 2026 02:23:33 +0000
-Message-ID: <577158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncps: 0.10.0 -> 0.10.1
+Date: Thu, 22 Oct 2026 02:23:34 +0000
+Message-ID: <577158.patch.1839585043f5@nixpkgs.nixlore.dev>
+In-Reply-To: <577158@nixpkgs.nixlore.dev>
+References: <577158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577158/commits/1839585043f5b3307cf3da1a0ee18980142785eb
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,48 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/kalbasit/ncps/blob/v0.10.1/CHANGELOG.md
 
-Resolves #574569
+0.10.0 fails to build on aarch64-linux because
+TestDoRequest_NoBackoffOnFinalAttempt put a wall-clock bound on a retry
+run, which loaded builders exceed. 0.10.1 makes those tests assert the
+requested backoff delays instead of elapsed time.
 
-ncps 0.10.0 fails its check phase on aarch64-linux (Hydra build 349120500): `TestDoRequest_NoBackoffOnFinalAttempt` put a 300ms wall-clock bound on a three-attempt retry run, and a loaded builder took 752ms. 0.10.1 (kalbasit/ncps#1538) makes the upstream retry-backoff tests assert the exact backoff delays requested instead of elapsed time. Runtime behaviour is unchanged.
-
-Built with checkPhase (incl. `-race`) on x86_64-linux and aarch64-linux; `ncps --version` reports `v0.10.1`. All five `passthru.tests` NixOS tests pass on x86_64-linux (`ncps`, `ncps-custom-sqlite-directory`, `ncps-custom-storage-local`, `ncps-ha-pg-redis`, `ncps-ha-pg-redis-cdc`).
-
-Also included are two Go dependency updates (`klauspost/compress` v1.20.3, `minio-go` v7.4.1), so `vendorHash` changes.
-
-**AI disclosure:** this bump and the PR description were prepared with Claude Code (claude-opus-5-5): it computed both hashes from blank values and ran the builds described above. I reviewed the diff, hashes, and build results before submitting. The commit carries an `Assisted-by:` trailer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577158
-base-commit: 2afa137d1e5bc312ddeca0b268ea6388bbb968fb
+ pkgs/by-name/nc/ncps/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/nc/ncps/package.nix b/pkgs/by-name/nc/ncps/package.nix
+index 88ad808bba53..cc085fd71b05 100644
+--- a/pkgs/by-name/nc/ncps/package.nix
++++ b/pkgs/by-name/nc/ncps/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "ncps";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "kalbasit";
+     repo = "ncps";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vVXToN08gT0qUzwfPo8s6nGstd3t9I1fi3lLT50ipLw=";
++    hash = "sha256-6TkcVn3Y7MyjiIQfZGwrGSZY1CZ5K7a1cH2kL44ij5g=";
+   };
+ 
+-  vendorHash = "sha256-IKw5st7RwQJul503QopRoc9UYKHR6tzQyXhZV6r/Lj4=";
++  vendorHash = "sha256-Jsz6P2kgc/Gw5QBsPPA4bJx2xjK6ykCX+gznEQubZPI=";
+ 
+   ldflags = [
+     "-X github.com/kalbasit/ncps/pkg/ncps.Version=v${finalAttrs.version}"
