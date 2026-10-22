@@ -1,51 +1,50 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbomnix: fix build errors with recent staging
-Date: Thu, 22 Oct 2026 07:35:52 +0000
-Message-ID: <577215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbomnix: fix build errors with recent staging
+Date: Thu, 22 Oct 2026 07:35:53 +0000
+Message-ID: <577215.patch.049cc3dc64cb@nixpkgs.nixlore.dev>
+In-Reply-To: <577215@nixpkgs.nixlore.dev>
+References: <577215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577215/commits/049cc3dc64cbfe18688d6562cb74165790bbd881
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Builder called die: makeWrapper doesn't understand the arg --prefix PATH : /nix/store/48yl3saxz7nnrkbn1ih606rm6jjv5gis->
-```
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577215
-base-commit: 6c21ae394d8839a9d4cad6e2fb2f312ebef0447b
+ pkgs/by-name/sb/sbomnix/package.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/sb/sbomnix/package.nix b/pkgs/by-name/sb/sbomnix/package.nix
+index 8180b33f1a51..77aa29beb395 100644
+--- a/pkgs/by-name/sb/sbomnix/package.nix
++++ b/pkgs/by-name/sb/sbomnix/package.nix
+@@ -27,16 +27,17 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   };
+ 
+   makeWrapperArgs = [
+-    "--prefix PATH : ${
+-      lib.makeBinPath [
+-        git
+-        nix
+-        python3.pkgs.graphviz
+-        nix-visualize
+-        vulnix
+-        grype
+-      ]
+-    }"
++    "--prefix"
++    "PATH"
++    ":"
++    "${lib.makeBinPath [
++      git
++      nix
++      python3.pkgs.graphviz
++      nix-visualize
++      vulnix
++      grype
++    ]}"
+   ];
+ 
+   build-system = [ python3.pkgs.setuptools ];
