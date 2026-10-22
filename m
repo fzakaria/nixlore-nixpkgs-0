@@ -1,16 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfontenc: enable structuredAttrs
-Date: Thu, 22 Oct 2026 20:43:06 +0000
-Message-ID: <577072.r5620601402@nixpkgs.nixlore.dev>
-In-Reply-To: <577072@nixpkgs.nixlore.dev>
-References: <577072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.shopify.ruby-lsp: 0.10.6 -> 0.10.8
+Date: Thu, 22 Oct 2026 20:43:07 +0000
+Message-ID: <577461.merged.1792701787@nixpkgs.nixlore.dev>
+In-Reply-To: <577461@nixpkgs.nixlore.dev>
+References: <577461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577072#pullrequestreview-5620601402
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577461
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rewrote '/nix/store/j90nih904zz7pah7v7bb5h37x5cdkzbk-libfontenc-1.1.9' to '/nix/store/xc75kqk9ca8ibqnljh152mj73c6kax8r-libfontenc-1.1.9'
-rewrote '/nix/store/q833mh70z0yc5jxbhxmjdcvlxbxk9iks-libfontenc-1.1.9' to '/nix/store/xc75kqk9ca8ibqnljh152mj73c6kax8r-libfontenc-1.1.9'
+Merged into master as 7aac308b3bbdaa2f118c788af89bd69076eb4105.
