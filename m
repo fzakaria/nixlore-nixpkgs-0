@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.isort: 8.0.1 -> 9.0.2
-Date: Thu, 22 Oct 2026 18:16:38 +0000
-Message-ID: <577484.r5618836822@nixpkgs.nixlore.dev>
-In-Reply-To: <577484@nixpkgs.nixlore.dev>
-References: <577484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 1.6.9 -> 1.6.10
+Date: Thu, 22 Oct 2026 18:17:41 +0000
+Message-ID: <577480.merged.1792693061@nixpkgs.nixlore.dev>
+In-Reply-To: <577480@nixpkgs.nixlore.dev>
+References: <577480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577484#pullrequestreview-5618836822
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577480
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 2759 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into staging as 30e2d0e41a22efc7ba28e8a1df0bf7cfd786c397.
