@@ -1,44 +1,21 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordcraft: 0.6.1 -> 0.9.0
-Date: Thu, 22 Oct 2026 12:44:34 +0000
-Message-ID: <575546.c6341060302@nixpkgs.nixlore.dev>
-In-Reply-To: <575546@nixpkgs.nixlore.dev>
-References: <575546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin-desktop: 2.0.0 -> 2.0.0-unstable-2026-08-31
+Date: Thu, 22 Oct 2026 15:12:29 +0000
+Message-ID: <575247.r5592138445@nixpkgs.nixlore.dev>
+In-Reply-To: <575247@nixpkgs.nixlore.dev>
+References: <575247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575546#issuecomment-6341060302
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575247#pullrequestreview-5592138445
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+First of all, thanks for your contribution!
 
-Command: `nixpkgs-review pr 575546`
-Commit: [`f30941c21949591bc58d8740d072ae738f9e5802`](https://github.com/NixOS/nixpkgs/commit/f30941c21949591bc58d8740d072ae738f9e5802) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f30941c21949591bc58d8740d072ae738f9e5802..pull/575546/head))
-Merge: [`eb3b08a3dc496f522b33d4593fe46b445ae7089f`](https://github.com/NixOS/nixpkgs/commit/eb3b08a3dc496f522b33d4593fe46b445ae7089f)
+The qtwebengine issue should be solved by: https://github.com/NixOS/nixpkgs/pull/575947
 
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/39767571646/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- wordcraft
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- wordcraft
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :x: 1 package failed to build:
-
-- wordcraft
+Rebasing to the current master seems to fix the issue.
