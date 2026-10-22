@@ -1,15 +1,17 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-panel: 0.12.1 -> 0.12.3
-Date: Thu, 22 Oct 2026 23:27:11 +0000
-Message-ID: <577090.c6353576971@nixpkgs.nixlore.dev>
-In-Reply-To: <577090@nixpkgs.nixlore.dev>
-References: <577090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxfont_2: enable structuredAttrs
+Date: Thu, 22 Oct 2026 23:27:48 +0000
+Message-ID: <577077.r5622154540@nixpkgs.nixlore.dev>
+In-Reply-To: <577077@nixpkgs.nixlore.dev>
+References: <577077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577090#issuecomment-6353576971
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577077#pullrequestreview-5622154540
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
