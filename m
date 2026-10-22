@@ -1,15 +1,17 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] xray: 26.9.9 -> 26.10.31
-Date: Thu, 22 Oct 2026 22:20:06 +0000
-Message-ID: <576986.c6352569293@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 22:22:36 +0000
+Message-ID: <576986.c6352609186@nixpkgs.nixlore.dev>
 In-Reply-To: <576986@nixpkgs.nixlore.dev>
 References: <576986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576986#issuecomment-6352569293
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576986#issuecomment-6352609186
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, you’re right—I misunderstood. I thought rebuilding with a newer Go version wouldn’t be sufficient, based on the change in [this PR](https://github.com/XTLS/Xray-core/pull/7212/files#diff-33ef32bf6c23acb95f5902d7097b7a1d5128ca061167ec0716715b0b9eeaa5f6R26), but I see now that it is. Sorry for the confusion, and thanks for clarifying!
+Yep, that just changes the fallback certificate bundle, xray *should* be using the system CA store on all Nix systems.
+
+Still good to keep packages up-to-date, but I don't think this bump is "essential security vuln fix for all cases".
