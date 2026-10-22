@@ -1,15 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu-primehack: 1.0.8 -> 1.0.9
-Date: Thu, 22 Oct 2026 13:11:37 +0000
-Message-ID: <576258.closed.1792674697@nixpkgs.nixlore.dev>
-In-Reply-To: <576258@nixpkgs.nixlore.dev>
-References: <576258@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: CA roots compiled into binaries
+Date: Thu, 22 Oct 2026 13:19:41 +0000
+Message-ID: <576544.c6341769373@nixpkgs.nixlore.dev>
+In-Reply-To: <576544@nixpkgs.nixlore.dev>
+References: <576544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576258
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576544#issuecomment-6341769373
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+frankenphp: #577351 (iiuc)
