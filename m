@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buzz-cli: fix darwin UUID reproducibility
-Date: Thu, 22 Oct 2026 21:04:19 +0000
-Message-ID: <574661.merged.1792703059@nixpkgs.nixlore.dev>
-In-Reply-To: <574661@nixpkgs.nixlore.dev>
-References: <574661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.99.0 -> 1.99.1
+Date: Thu, 22 Oct 2026 21:10:34 +0000
+Message-ID: <574572.c6351390086@nixpkgs.nixlore.dev>
+In-Reply-To: <574572@nixpkgs.nixlore.dev>
+References: <574572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574661
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574572#issuecomment-6351390086
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df4ef378bf0bfed6d2344f940d45992fbb5091a0.
+This seems to break on armv6:
+```
+error: <inline asm>:15:1: invalid instruction, any one of the following would fix this:
+bx lr
+^
+
+error: could not compile `compiler_builtins` (lib)
+```
