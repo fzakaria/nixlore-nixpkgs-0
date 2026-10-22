@@ -1,27 +1,35 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jjba23" <jjba23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntpsec: 1.2.5 -> 1.2.6
-Date: Thu, 22 Oct 2026 13:45:26 +0000
-Message-ID: <577360.c6342312315@nixpkgs.nixlore.dev>
-In-Reply-To: <577360@nixpkgs.nixlore.dev>
-References: <577360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guile-uuid: init at 0.9.1
+Date: Thu, 22 Oct 2026 13:45:41 +0000
+Message-ID: <577375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577360#issuecomment-6342312315
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577375
+X-GitHub-Login: jjba23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description of changes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Adds `guile-uuid`, the RFC 9562 UUID library for GNU Guile, which supports generating versions 1 and 3-8 and parsing any variant and version in hex-and-dash form.
 
-Command: `nixpkgs-review pr 577360 --package ntpsec`
-Commit: `26ecd1576dd95ff1422343a4ebab2c51046c4581`
+Upstream: https://codeberg.org/elb/guile-uuid
+
+
+## Things done
+
+- Built on platform: x86_64-linux (`nix build .#` on this branch)
+- [x] Tested, as applicable:
+  - `nix build .#guile-uuid` succeeds
+  - `guile -c '(use-modules (uuid generate))'` succeeds against the built package
+- [ ] Tested compilation of all packages that depend on this change
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+
+## Notes
+
+-
 
 ---
-### `loongarch64-linux`
-
-  ✅ 1 package built:
-
-- ntpsec
+GitHub: https://github.com/NixOS/nixpkgs/pull/577375
+base-commit: 06f7e8a8527ce52764ce28408ce138897641cd52
