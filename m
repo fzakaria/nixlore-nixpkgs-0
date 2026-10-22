@@ -1,26 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dux-calendar: add module
-Date: Thu, 22 Oct 2026 08:11:46 +0000
-Message-ID: <577225.r5611104444@nixpkgs.nixlore.dev>
-In-Reply-To: <577225@nixpkgs.nixlore.dev>
-References: <577225@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_dislocker:_0.7.3-unstable-2026-08-31_=E2=86=92_?= =?utf-8?q?0.7.4,_unbreak_on_Darwin?=
+Date: Thu, 22 Oct 2026 08:15:04 +0000
+Message-ID: <577186.r5611156455@nixpkgs.nixlore.dev>
+In-Reply-To: <577186@nixpkgs.nixlore.dev>
+References: <577186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577225#pullrequestreview-5611104444
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577186#pullrequestreview-5611156455
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+I actually can't believe this, the last release was on  on Nov 17, 2020 😭
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: yuannan <yuannan@users.noreply.github.com>
