@@ -1,23 +1,21 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-desktop: 2.0.0 -> 2.0.0-unstable-2026-08-31
-Date: Thu, 22 Oct 2026 16:08:20 +0000
-Message-ID: <575247.rc4350679420@nixpkgs.nixlore.dev>
-In-Reply-To: <575247.rc4330655973@nixpkgs.nixlore.dev>
-References: <575247@nixpkgs.nixlore.dev> <575247.rc4330655973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hostapd: add `interfaceName` option
+Date: Thu, 22 Oct 2026 16:19:48 +0000
+Message-ID: <575450.r5617424730@nixpkgs.nixlore.dev>
+In-Reply-To: <575450@nixpkgs.nixlore.dev>
+References: <575450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575247#discussion_r4350679420
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575450#pullrequestreview-5617424730
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jellyfin-desktop/package.nix b/pkgs/by-name/je/jellyfin-desktop/package.nix
-> @@ -15,13 +15,13 @@
->  }:
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "jellyfin-desktop";
-> -  version = "2.0.0";
-> +  version = "2.0.0-unstable-2026-08-31";
+Approved.
 
-you are right, lgtm!
+I would have like to add some tests for this (the wifi 7 stuff specifically), but unfortunately i have not found an easy way (or any way at all tbh) to do this in the VM tests.
+
+Changes look good to me, thank you!
+
+Reviewed-by: oddlama <oddlama@users.noreply.github.com>
