@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thunder-coding" <thunder-coding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openthread-border-router: 2026.09.0 -> 2026.10.0
-Date: Thu, 22 Oct 2026 00:49:46 +0000
-Message-ID: <576866.merged.1792630186@nixpkgs.nixlore.dev>
-In-Reply-To: <576866@nixpkgs.nixlore.dev>
-References: <576866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maturin: use the platform trust store for uploads
+Date: Thu, 22 Oct 2026 00:52:02 +0000
+Message-ID: <576571.c6329977747@nixpkgs.nixlore.dev>
+In-Reply-To: <576571@nixpkgs.nixlore.dev>
+References: <576571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576866
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576571#issuecomment-6329977747
+X-GitHub-Login: thunder-coding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f56a7f2956c170c6d83267f5ae04a72e91c7718.
+You might be interested in seeing this patch I independently came up with: https://github.com/termux/termux-packages/commit/1181d8a5b66bea778cc90b42b8896d035fdaabb2. Upstream might also consider accepting this patch considering distros would prefer using OS' certificates
