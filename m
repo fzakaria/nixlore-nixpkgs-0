@@ -1,85 +1,46 @@
-From: "Josep Bigorra" <jjbigorra@gmail.com>
+From: "jjba23" <jjba23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guile-dbd-postgresql: init at 2.1.8
-Date: Thu, 22 Oct 2026 13:46:28 +0000
-Message-ID: <577390.patch.2f272ae0745e@nixpkgs.nixlore.dev>
-In-Reply-To: <577390@nixpkgs.nixlore.dev>
-References: <577390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutastructura: init at 0.9.1
+Date: Thu, 22 Oct 2026 13:46:31 +0000
+Message-ID: <577391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577390/commits/2f272ae0745e04157decb67621064e578bdbe0e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577391
 X-GitHub-Login: jjba23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PostgreSQL driver for GNU Guile's database interface.
----
- .../gu/guile-dbd-postgresql/package.nix       | 59 +++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/gu/guile-dbd-postgresql/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/gu/guile-dbd-postgresql/package.nix b/pkgs/by-name/gu/guile-dbd-postgresql/package.nix
-new file mode 100644
-index 000000000000..f5520167f523
---- /dev/null
-+++ b/pkgs/by-name/gu/guile-dbd-postgresql/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+  guile,
-+  guile-dbi,
-+  libtool,
-+  perl,
-+  pkg-config,
-+  postgresql,
-+  texinfo,
-+  zlib,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "guile-dbd-postgresql";
-+  version = "2.1.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "opencog";
-+    repo = "guile-dbi";
-+    tag = "guile-dbi-${finalAttrs.version}";
-+    hash = "sha256-nB6q/BPRIvzP83dJWnn7Bq6zZCNQ3pJ20MDEJZAkdYg=";
-+  };
-+
-+  sourceRoot = "source/guile-dbd-postgresql";
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    guile
-+    libtool
-+    perl
-+    pkg-config
-+    texinfo
-+  ];
-+  buildInputs = [
-+    guile
-+    guile-dbi
-+    postgresql
-+    zlib
-+  ];
-+
-+  postPatch = ''
-+    # PostgreSQL installs libpq's headers at the top of its include directory.
-+    substituteInPlace src/guile-dbd-postgresql.c \
-+      --replace-fail 'postgresql/libpq-fe.h' 'libpq-fe.h'
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/opencog/guile-dbi";
-+    description = "PostgreSQL driver for GNU Guile's database interface";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ lib.maintainers.jjba23 ];
-+    platforms = guile.meta.platforms;
-+  };
-+})
+Adds `mutastructura`, a migration tool for relational database schemas written in GNU Guile, with transactional migrations and checksums recorded per migration.
+
+Upstream: https://codeberg.org/jjba23/mutastructura
+
+**Depends on the `guile-dbi` family** (`guile-dbi`, `guile-dbd-sqlite3`, `guile-dbd-mysql`, `guile-dbd-postgresql`), none of which are in nixpkgs yet.  This PR is a draft until those are merged.  The wrapper points `GUILE_DBD_PATH` at the plugins.
+
+The command is the upstream shell wrapper, installed next to the Guile modules
+it runs.  `makeWrapper` puts `bash`, `coreutils`, `util-linux` and `guile` on
+`PATH` and the Guile load paths of the propagated inputs in
+`GUILE_LOAD_PATH`, so `mutastructura --help` works out of the box.
+
+## Things done
+
+- Built on platform: x86_64-linux (`nix build .#` on this branch)
+- [x] Tested, as applicable:
+  - `nix build .#mutastructura` succeeds
+  - `./result/bin/mutastructura --help` runs and prints the upstream usage text
+- [ ] Tested compilation of all packages that depend on this change
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+
+## Notes
+
+Draft: needs the `guile-dbi` family first.
+
+
+---
+
+🤖 Generated with [ECA](https://eca.dev) (deepseek/deepseek-flash)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577391
+base-commit: 7b995718d7e1f4d52aee88f576202de9c63fa703
