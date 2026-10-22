@@ -1,26 +1,55 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc: add passthru.tests.withCheck derivation for glibc tests
-Date: Thu, 22 Oct 2026 17:06:01 +0000
-Message-ID: <565558.rc4351219582@nixpkgs.nixlore.dev>
-In-Reply-To: <565558.patch.3b9037f9f831@nixpkgs.nixlore.dev>
-References: <565558@nixpkgs.nixlore.dev> <565558.patch.3b9037f9f831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk27: init at 27.0.1.1+4
+Date: Thu, 22 Oct 2026 18:08:32 +0000
+Message-ID: <565775.c6347807551@nixpkgs.nixlore.dev>
+In-Reply-To: <565775@nixpkgs.nixlore.dev>
+References: <565775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565558#discussion_r4351219582
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565775#issuecomment-6347807551
+X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/fix-tst-ptrguard-static-dlopen.patch b/pkgs/development/libraries/glibc/fix-tst-ptrguard-static-dlopen.patch
-> @@ -0,0 +1,11 @@
-> +diff -ubr a/elf/Makefile b/elf/Makefile
-> +--- a/elf/Makefile	2026-10-14 21:26:27.744173355 +0100
-> ++++ b/elf/Makefile	2026-10-14 21:26:55.922866628 +0100
-> +@@ -3240,6 +3240,7 @@
-> + 
-> + $(objpfx)tst-ptrguard-static-dlopen.out: \
-> +   $(objpfx)tst-ptrguard-static-dlopen-mod.so
-> ++tst-ptrguard-static-dlopen-ENV = $(static-dlopen-environment)
+## :white_check_mark: `nixpkgs-review` result
 
-That sounds like a bug to me then, can we upstream this?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 565775`
+Commit: [`9a13f72fc95b5e91bb1a5c858990306f6ec1a8c8`](https://github.com/NixOS/nixpkgs/commit/9a13f72fc95b5e91bb1a5c858990306f6ec1a8c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a13f72fc95b5e91bb1a5c858990306f6ec1a8c8..pull/565775/head))
+Merge: [`f7433015941d84bad94fe2cedc8e708d801c93e8`](https://github.com/NixOS/nixpkgs/commit/f7433015941d84bad94fe2cedc8e708d801c93e8)
+
+Logs: https://github.com/definfo/nixpkgs-review-gha/actions/runs/39820084525/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- jdk27 (javaPackages.compiler.openjdk27, openjdk27)
+- jre27_minimal
+- jdk27_headless (openjdk27_headless)
+- openjfx27 (javaPackages.openjfx27)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- jdk27 (javaPackages.compiler.openjdk27, openjdk27)
+- jre27_minimal
+- jdk27_headless (openjdk27_headless)
+- openjfx27 (javaPackages.openjfx27)
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- jdk27 (javaPackages.compiler.openjdk27, jdk27_headless, openjdk27, openjdk27_headless)
+- jre27_minimal
