@@ -1,41 +1,96 @@
-From: "jjba23" <jjba23@users.noreply.github.com>
+From: "Josep Bigorra" <jjbigorra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile-bewaking: init at 0.4.2
-Date: Thu, 22 Oct 2026 13:46:14 +0000
-Message-ID: <577385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile-bewaking: init at 0.4.2
+Date: Thu, 22 Oct 2026 13:46:15 +0000
+Message-ID: <577385.patch.e0a2bee71651@nixpkgs.nixlore.dev>
+In-Reply-To: <577385@nixpkgs.nixlore.dev>
+References: <577385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577385/commits/e0a2bee71651762019722194f43ee2ddc7e99998
 X-GitHub-Login: jjba23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds `guile-bewaking`, a library that encrypts and authenticates data and provides a DSL for authentication and authorization in GNU Guile projects.
-
-Upstream: https://codeberg.org/jjba23/bewaking
-
-**Depends on `guile-uuid`, which is not in nixpkgs yet**: see the `guile-uuid: init at 0.9.1` PR.  This PR is a draft until that one is merged.  `guile-gcrypt` is already packaged.
-
-## Things done
-
-- Built on platform: x86_64-linux (`nix build .#` on this branch)
-- [x] Tested, as applicable:
-  - `nix build .#guile-bewaking` succeeds
-  - `guile -c '(use-modules (bewaking bewaking))'` succeeds against the built package
-- [ ] Tested compilation of all packages that depend on this change
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-
-## Notes
-
-Draft: needs the `guile-uuid` package first.
-
-
+Authentication and authorization library for GNU Guile.
 ---
+ pkgs/by-name/gu/guile-bewaking/package.nix | 70 ++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/gu/guile-bewaking/package.nix
 
-🤖 Generated with [ECA](https://eca.dev) (deepseek/deepseek-flash)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/577385
-base-commit: 7b995718d7e1f4d52aee88f576202de9c63fa703
+diff --git a/pkgs/by-name/gu/guile-bewaking/package.nix b/pkgs/by-name/gu/guile-bewaking/package.nix
+new file mode 100644
+index 000000000000..811a576308eb
+--- /dev/null
++++ b/pkgs/by-name/gu/guile-bewaking/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  stdenv,
++  fetchFromCodeberg,
++  guile,
++  guile-uuid,
++  guile-gcrypt,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "guile-bewaking";
++  version = "0.4.2";
++
++  src = fetchFromCodeberg {
++    owner = "jjba23";
++    repo = "bewaking";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-dSRvPeDR1luPfyjL4F1jMDkt5Dnb9HavD/km8p0qL8M=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    guile
++  ];
++  buildInputs = [
++    guile
++  ];
++
++  propagatedBuildInputs = [
++    guile-uuid
++    guile-gcrypt
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    siteDir=$out/${guile.siteDir}
++    install -d "$siteDir"
++    cp -R src/. "$siteDir"/
++
++    export GUILE_AUTO_COMPILE=0
++    export GUILE_LOAD_PATH="$siteDir''${GUILE_LOAD_PATH:+:$GUILE_LOAD_PATH}"
++
++    find src -name '*.scm' | while IFS= read -r file; do
++      rel="''${file#src/}"
++      guild compile -o "$siteDir/''${rel%.scm}.go" "$file"
++    done
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    runHook postInstall
++  '';
++
++  guileImportsCheck = [
++    "bewaking bewaking"
++  ];
++
++  meta = {
++    homepage = "https://codeberg.org/jjba23/bewaking";
++    description = "Authentication and authorization library for GNU Guile";
++    license = lib.licenses.lgpl3Plus;
++    maintainers = [ lib.maintainers.jjba23 ];
++    platforms = guile.meta.platforms;
++  };
++})
