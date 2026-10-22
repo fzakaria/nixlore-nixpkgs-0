@@ -1,76 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vitess: 24.0.3 -> 24.0.5
-Date: Thu, 22 Oct 2026 06:46:30 +0000
-Message-ID: <569124.c6334592811@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 06:46:32 +0000
+Message-ID: <569124.r5610237462@nixpkgs.nixlore.dev>
 In-Reply-To: <569124@nixpkgs.nixlore.dev>
 References: <569124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569124#issuecomment-6334592811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569124#pullrequestreview-5610237462
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`93f858e`](https://github.com/Defelo/nixpkgs-review-gha/commit/93f858e2278ab923d9f715ea7bca9cd2f5ec0cac))
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 569124`
-Commit: [`1862856dee964498ac63c71c49a28427c4579202`](https://github.com/NixOS/nixpkgs/commit/1862856dee964498ac63c71c49a28427c4579202) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1862856dee964498ac63c71c49a28427c4579202..pull/569124/head))
-Merge: [`062ef538b3097e14f3852005c9dfca9ca4218286`](https://github.com/NixOS/nixpkgs/commit/062ef538b3097e14f3852005c9dfca9ca4218286)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39626220121/attempts/2
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/k86rpl1c8pl5kyiq8p9a46a5vzhxs3rz-vitess-24.0.4
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/2a3w7mwdifm3lsffzdgfkfhf4qrdqy3j-vitess-24.0.4
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/yyib8805dmf5g7f6n3p3ygxw87s2hbhg-vitess-24.0.4
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vitess
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vitess
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vitess
+Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
