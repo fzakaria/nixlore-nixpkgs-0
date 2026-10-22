@@ -1,28 +1,49 @@
-From: "Gordon01" <Gordon01@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazarus: add darwin support
-Date: Thu, 22 Oct 2026 07:17:35 +0000
-Message-ID: <577194.rc4345545840@nixpkgs.nixlore.dev>
-In-Reply-To: <577194@nixpkgs.nixlore.dev>
-References: <577194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lsd: fix system libs
+Date: Thu, 22 Oct 2026 07:18:29 +0000
+Message-ID: <577212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577194#discussion_r4345545840
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577212
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tomboy-ng/package.nix b/pkgs/by-name/to/tomboy-ng/package.nix
-> @@ -35,9 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
->    nativeBuildInputs = [
->      fpc
->      lazarus-qt6
-> -    autoPatchelfHook
->      qt6Packages.wrapQtAppsHook
-> -  ];
-> +  ]
-> +  ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
+fix: https://github.com/NixOS/nixpkgs/pull/537108
 
-This app wasn't build previously. It works now:
+## Things done
 
-https://github.com/user-attachments/assets/64ea9c50-2b37-49b3-84d3-b10320983b5d
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577212
+base-commit: 7ea6c79c3b643ab47674e59c53bbcd4422f9e798
