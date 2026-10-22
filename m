@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "1nv0k32" <1nv0k32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netsurf: remove vendored ca bundle
-Date: Thu, 22 Oct 2026 20:58:45 +0000
-Message-ID: <576979.c6351172544@nixpkgs.nixlore.dev>
-In-Reply-To: <576979@nixpkgs.nixlore.dev>
-References: <576979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-marketplace: init at 5.1.1
+Date: Thu, 22 Oct 2026 21:04:04 +0000
+Message-ID: <576947.c6351269018@nixpkgs.nixlore.dev>
+In-Reply-To: <576947@nixpkgs.nixlore.dev>
+References: <576947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576979#issuecomment-6351172544
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576947#issuecomment-6351269018
+X-GitHub-Login: 1nv0k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576979`
-Commit: `c33aa3a53eceea4ebdd1826c159684288e18b130`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- netsurf-browser
+@NixOS/nixpkgs-merge-bot merge
