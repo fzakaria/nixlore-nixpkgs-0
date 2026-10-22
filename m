@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starlark: 0-unstable-2026-10-05 -> 0-unstable-2026-10-21
-Date: Thu, 22 Oct 2026 01:09:05 +0000
-Message-ID: <577060.merged.1792631345@nixpkgs.nixlore.dev>
-In-Reply-To: <577060@nixpkgs.nixlore.dev>
-References: <577060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 3.3.2 -> 3.3.3
+Date: Thu, 22 Oct 2026 01:19:23 +0000
+Message-ID: <577108.merged.1792631963@nixpkgs.nixlore.dev>
+In-Reply-To: <577108@nixpkgs.nixlore.dev>
+References: <577108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577060
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577108
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5dbeb6836fccb0346577121872166343eb46d5e0.
+Merged into master as 830c1784dead09572a5ff9d94112416861bb7fbb.
