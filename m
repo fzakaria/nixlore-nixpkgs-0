@@ -1,19 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] easytier: 2.6.4 -> 2.7.0
-Date: Thu, 22 Oct 2026 18:09:13 +0000
-Message-ID: <575504.r5618747546@nixpkgs.nixlore.dev>
-In-Reply-To: <575504@nixpkgs.nixlore.dev>
-References: <575504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin-desktop: 2.0.0 -> 2.0.0-unstable-2026-08-31
+Date: Thu, 22 Oct 2026 18:47:28 +0000
+Message-ID: <575247.merged.1792694848@nixpkgs.nixlore.dev>
+In-Reply-To: <575247@nixpkgs.nixlore.dev>
+References: <575247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575504#pullrequestreview-5618747546
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575247
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Overall LGTM, thank you!
-
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+Merged into master as d835104dd86e55d03d861dac3f65825e0d09657c.
