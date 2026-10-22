@@ -1,50 +1,40 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] stack: update patches for semaphore-compat >= 2.0
-Date: Thu, 22 Oct 2026 19:29:31 +0000
-Message-ID: <577504.patch.827fc1b3c7db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] stack: update cabal file for semaphore-compat >= 2.0
+Date: Thu, 22 Oct 2026 19:29:32 +0000
+Message-ID: <577504.patch.bce3e63ce7f9@nixpkgs.nixlore.dev>
 In-Reply-To: <577504@nixpkgs.nixlore.dev>
 References: <577504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577504/commits/827fc1b3c7db48feb3428ef6977cf5067010d702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577504/commits/bce3e63ce7f9276d3be6d98c4fef841fe8bf7a3a
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/commercialhaskell/stack/pull/6935 was updated after
-we fetched its patches.  This commit updates those patches.
+The cabal file update is part of semaphore-compat 2.0 support[1].  We
+include the cabal file update using substituteInPlace instead of
+fetchpatch because the hackage-revised cabal file is used in the
+build.
+
+[1]: https://github.com/commercialhaskell/stack/pull/6935
 ---
- .../haskell-modules/configuration-common.nix         | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a401088ede26..54cce44d1f89 100644
+index 54cce44d1f89..b8e19c834c77 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -179,19 +179,19 @@ with haskellLib;
-         # c.f. https://github.com/commercialhaskell/stack/issues/693
-         (pkgs.fetchpatch {
-           name = "stack-semaphore-compat-2.0.patch";
--          url = "https://github.com/commercialhaskell/stack/commit/c9e3cbc3f460de65d5abeffb583242255b41be23.patch";
-+          url = "https://github.com/commercialhaskell/stack/commit/31d28c450aac4daf26f748bf2db07237ab726d2d.patch";
-           includes = [ "src/**" ];
--          hash = "sha256-flf1f/QoBZAw9VRTzdNJQu+Zt1b+9q/pi7+1ukCad6c=";
-+          hash = "sha256-dr9HxAoc024nAHx+AbvCc0AsQlRemsto6e0q5vsQ0Yw=";
-         })
-         (pkgs.fetchpatch {
-           name = "stack-semaphore-compat-compiler-paths.patch";
--          url = "https://github.com/commercialhaskell/stack/commit/02fa193245fc7210c6ce88646b2fa94ab39b9fc4.patch";
--          hash = "sha256-oE0GfXADSYlPceurzeZbq1Ix14gOtZEBssA8ZINv2qs=";
-+          url = "https://github.com/commercialhaskell/stack/commit/26bbb59e8a6f81ba0c460c4f0a3b91be03fbbede.patch";
-+          hash = "sha256-PFHnPhq3btHJv2TNmlNQDD8JhQB5jrV52fGi01CEepc=";
-         })
-         (pkgs.fetchpatch {
-           name = "stack-semaphore-ghc-compat-map.patch";
--          url = "https://github.com/commercialhaskell/stack/commit/960e704b9cd61094b75fad4689f0034b4435a268.patch";
--          hash = "sha256-zYIsttG3z4gbpfXgQsKz0PlkAEzODlLYiYdPpfBohvM=";
-+          url = "https://github.com/commercialhaskell/stack/commit/106614b898367e551f06bd434c64bb0c0eaea3fa.patch";
-+          hash = "sha256-QnstDRRNJ4mUPOJdB3YWAM9bssIvJcJZtfMVIPOUU5M=";
-         })
-       ]
-       (
+@@ -200,6 +200,11 @@ with haskellLib;
+           prePatch = ''
+             ${drv.prePatch or ""}
+             find doc src -type f -exec sed -i -e 's/\r$//' '{}' '+'
++
++            # part of semaphore-compat 2.0 support
++            substituteInPlace stack.cabal \
++              --replace-fail 'semaphore-compat >=1.0.0 && <2' 'semaphore-compat >=2.0.1' \
++              --replace-fail 'semaphore-compat >=1.0.0 && < 2' 'semaphore-compat >=2.0.1'
+           '';
+         }) super.stack
+       );
