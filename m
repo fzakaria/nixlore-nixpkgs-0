@@ -1,38 +1,28 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Gordon01" <Gordon01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nano: 9.2 -> 9.3
-Date: Thu, 22 Oct 2026 07:17:04 +0000
-Message-ID: <577211.patch.0ec8316ed7cf@nixpkgs.nixlore.dev>
-In-Reply-To: <577211@nixpkgs.nixlore.dev>
-References: <577211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazarus: add darwin support
+Date: Thu, 22 Oct 2026 07:17:35 +0000
+Message-ID: <577194.rc4345545840@nixpkgs.nixlore.dev>
+In-Reply-To: <577194@nixpkgs.nixlore.dev>
+References: <577194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577211/commits/0ec8316ed7cf46a73ce156efc701557f6418eb37
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577194#discussion_r4345545840
+X-GitHub-Login: Gordon01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.nano-editor.org/news.php
-(cherry picked from commit 8b7c4dec8f8c14e969797166d2b698bd92d45489)
----
- pkgs/by-name/na/nano/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/to/tomboy-ng/package.nix b/pkgs/by-name/to/tomboy-ng/package.nix
+> @@ -35,9 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    nativeBuildInputs = [
+>      fpc
+>      lazarus-qt6
+> -    autoPatchelfHook
+>      qt6Packages.wrapQtAppsHook
+> -  ];
+> +  ]
+> +  ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
 
-diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
-index 69c06cece607..2221057b3b38 100644
---- a/pkgs/by-name/na/nano/package.nix
-+++ b/pkgs/by-name/na/nano/package.nix
-@@ -31,11 +31,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nano";
--  version = "9.2";
-+  version = "9.3";
- 
-   src = fetchurl {
-     url = "mirror://gnu/nano/nano-${version}.tar.xz";
--    hash = "sha256-Bey5kke3guils6Je1BAd0DSwI2kC90SbyXlbcXZC9+k=";
-+    hash = "sha256-qa/8UslZbuBoK83UzrPAsjXrIh2D1zPf2bDf9FiXyw0=";
-   };
- 
-   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
+This app wasn't build previously. It works now:
+
+https://github.com/user-attachments/assets/64ea9c50-2b37-49b3-84d3-b10320983b5d
