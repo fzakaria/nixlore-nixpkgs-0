@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: 1.84.1 -> 1.85.1
-Date: Thu, 22 Oct 2026 23:10:49 +0000
-Message-ID: <577041.c6353348001@nixpkgs.nixlore.dev>
-In-Reply-To: <577041@nixpkgs.nixlore.dev>
-References: <577041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxext: enable structuredAttrs
+Date: Thu, 22 Oct 2026 23:33:11 +0000
+Message-ID: <577042.r5622190801@nixpkgs.nixlore.dev>
+In-Reply-To: <577042@nixpkgs.nixlore.dev>
+References: <577042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577041#issuecomment-6353348001
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577042#pullrequestreview-5622190801
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #577561
+Approved.
+
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
