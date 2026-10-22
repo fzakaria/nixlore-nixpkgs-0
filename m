@@ -1,15 +1,21 @@
 From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] chromium,chromedriver: 155.0.8059.84 -> 156.0.8078.47
-Date: Thu, 22 Oct 2026 15:57:19 +0000
-Message-ID: <577342.merged.1792684639@nixpkgs.nixlore.dev>
-In-Reply-To: <577342@nixpkgs.nixlore.dev>
-References: <577342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] miniflux: 2.3.3 -> 2.3.4
+Date: Thu, 22 Oct 2026 15:59:32 +0000
+Message-ID: <577429.r5617121050@nixpkgs.nixlore.dev>
+In-Reply-To: <577429@nixpkgs.nixlore.dev>
+References: <577429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577429#pullrequestreview-5617121050
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 58f14d0de8b5203ff67becdb2169c5964515fc73.
+Approved.
+
+The failing cherry-pick check was a false positive caused by GitHub returning a http/500.
+
+VM test passes on `x86_64-linux`.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
