@@ -1,100 +1,63 @@
-From: "Stefan Haan" <stefan@kikeriki.at>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fluux-messenger: 0.17.4 -> 0.18.1
-Date: Thu, 22 Oct 2026 13:21:24 +0000
-Message-ID: <577369.patch.171fe826c9ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fluux-messenger: fix macos share extension bundling
+Date: Thu, 22 Oct 2026 13:21:25 +0000
+Message-ID: <577369.patch.81a69a71942f@nixpkgs.nixlore.dev>
 In-Reply-To: <577369@nixpkgs.nixlore.dev>
 References: <577369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577369/commits/171fe826c9ad5fd854fda520d9bd295987f3d47b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577369/commits/81a69a71942f1bac5b3e65f2cd00dbcdbe9b507f
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code:claude-opus-5-5
+Assisted-By: OpenAI GPT-6.1 Sol high in omp/18.13.1
 ---
- pkgs/by-name/fl/fluux-messenger/package.nix | 29 ++++++++++++++-------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+ pkgs/by-name/fl/fluux-messenger/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/by-name/fl/fluux-messenger/package.nix b/pkgs/by-name/fl/fluux-messenger/package.nix
-index f6792d68bc66..3f840fa2e01b 100644
+index 3f840fa2e01b..a6eff1c14cf6 100644
 --- a/pkgs/by-name/fl/fluux-messenger/package.nix
 +++ b/pkgs/by-name/fl/fluux-messenger/package.nix
-@@ -14,11 +14,12 @@
-   cacert,
+@@ -15,6 +15,7 @@
    wrapGAppsHook3,
    autoPatchelfHook,
-+  nix-update-script,
+   nix-update-script,
++  swift,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fluux-messenger";
--  version = "0.17.4";
-+  version = "0.18.1";
-   __structuredAttrs = true;
+@@ -44,6 +45,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   postPatch = ''
+     substituteInPlace ${finalAttrs.cargoRoot}/Cargo.toml \
+       --replace-fail 'swift-rs = { git = ' '# swift-rs = { git = '
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace ${finalAttrs.cargoRoot}/tauri.macos.conf.json \
++      --replace-fail 'node scripts/tauri-macos-share.mjs' 'node apps/fluux/scripts/tauri-macos-share.mjs'
++    substituteInPlace apps/fluux/scripts/tauri-macos-share.mjs \
++      --replace-fail "run('/usr/bin/xcrun', ['swiftc'," "run('swiftc', [" \
++      --replace-fail "run('/usr/bin/xcrun', ['lipo'," "run('lipo', ["
+   '';
  
-   src = fetchFromGitHub {
-@@ -26,17 +27,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "processone";
-     repo = "fluux-messenger";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HHXdWdKXf0qLKNJQEA1oPPpv4kxpfNuPH2uXEMo3DHg=";
-+    hash = "sha256-3hOe7pEs9QMuAX4K3SGrDRFIjpWK4PEsR3KuQVbGr9Y=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
--    hash = "sha256-Gy1zXHsclHo0FNfZh8v0GLfSKel4boSAKBKIYxGfSW0=";
-+    hash = "sha256-mKGzLzgMtdY09x/pHBd1R1HZbUccofl1Ho0xE1hYuMw=";
-   };
- 
-   cargoRoot = "apps/fluux/src-tauri";
--  cargoHash = "sha256-/Gx4fu9fBL8IEZqMP+ePpv5hvTwLrl2Nywf76g0d/Fw=";
-+
-+  # The swift-rs pin is a macOS-only workaround that Cargo.lock lists as
-+  # [[patch.unused]]; fetchCargoVendor does not vendor it, so the offline
-+  # build would try to fetch it.
-+  postPatch = ''
-+    substituteInPlace ${finalAttrs.cargoRoot}/Cargo.toml \
-+      --replace-fail 'swift-rs = { git = ' '# swift-rs = { git = '
-+  '';
-+
-+  cargoHash = "sha256-BEhToIykuf4ZMHlYETzZ3hdaVcjbp25FLSflLawcj6s=";
- 
-   nativeBuildInputs = [
-     cargo-tauri.hook
-@@ -45,19 +55,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-BEhToIykuf4ZMHlYETzZ3hdaVcjbp25FLSflLawcj6s=";
+@@ -54,6 +62,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     npmHooks.npmConfigHook
      pkg-config
    ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ swift ]
    ++ lib.optionals stdenv.hostPlatform.isLinux [
--    (wrapGAppsHook3.override { isGraphical = true; })
-+    wrapGAppsHook3
+     wrapGAppsHook3
      autoPatchelfHook
-   ];
- 
--  buildInputs = [
--    cacert
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     webkitgtk_4_1
-     libayatana-appindicator
-     libxscrnsaver
-   ];
- 
-+  nativeCheckInputs = [ cacert ];
-+
-   # libayatana-appindicator is not in the RUNPATH by default
-   runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [ libayatana-appindicator ];
- 
-@@ -69,6 +78,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -78,6 +87,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
    preInstall = "pushd $buildAndTestSubdir";
    postInstall = "popd";
  
-+  passthru.updateScript = nix-update-script { };
++  # Stripping the Share Extension executable invalidates its bundle signature.
++  stripExclude = lib.optionals stdenv.hostPlatform.isDarwin [ "FluuxShare" ];
 +
+   passthru.updateScript = nix-update-script { };
+ 
    meta = {
-     description = "XMPP client for communities and organizations";
-     longDescription = "A modern, Web and Desktop cross-platform XMPP client for communities and organizations, built with a reusable Typescript SDK and Tauri for desktop";
