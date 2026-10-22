@@ -1,77 +1,57 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nbconvert: File write via path traversal in cell output filenames
-Date: Thu, 22 Oct 2026 11:36:27 +0000
-Message-ID: <577304@nixpkgs.nixlore.dev>
+Subject: Openscap: openscap: arbitrary file write via path traversal in source datastream decomposition
+Date: Thu, 22 Oct 2026 11:36:29 +0000
+Message-ID: <577305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577305
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3117)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3118)
 
-## [CVE-2026-114140](https://tracker.security.nixos.org/suggestions/by-id/59855) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-114140))
+## [CVE-2026-85518](https://tracker.security.nixos.org/suggestions/by-id/59871) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-85518))
 
-**8.8 HIGH** | CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:A/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+**6.1 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): High (H)
-- Subsequent System Impact Integrity (SI): High (H)
-- Subsequent System Impact Availability (SA): High (H)
-- Modified Attack Vector (MAV): Network (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): Low (L)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): High (H)
-- Modified Subsequent System Impact Integrity (MSI): High (H)
-- Modified Subsequent System Impact Availability (MSA): High (H)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): Low (L)
 
-**nbconvert: File write via path traversal in cell output filenames**
-The nbconvert tool, jupyter nbconvert, converts Jupyter notebooks to various other formats via Jinja templates. From 5.4.0 until 7.17.2, ExtractOutputPreprocessor in nbconvert/preprocessors/extractoutput.py joins the attacker-controlled cell output metadata filename to output_files_dir without limiting the result to the intended directory. When a victim converts a malicious notebook with the markdown, LaTeX, reStructuredText, or AsciiDoc exporter, path traversal in the output filename can write attacker-controlled output data to arbitrary locations accessible to the victim. Running the notebook cell again replaces the malicious output metadata, but merely converting the supplied notebook does not. This issue is fixed in version 7.17.2.
+**Openscap: openscap: arbitrary file write via path traversal in source datastream decomposition**
+A flaw was found in OpenSCAP. When decomposing a Source DataStream (SDS) file, the application does not properly validate relative file path attributes, leading to a path traversal vulnerability. An attacker can exploit this flaw by tricking a user or automated system into decomposing a crafted datastream containing directory traversal sequences. Successful exploitation allows unauthorized file creation or modification outside the intended target directory with the permissions of the executing process.
 
 ### References
 
-- [https://github.com/jupyter/nbconvert/security/advisories/GHSA-pjvx-prjx-h659](https://github.com/jupyter/nbconvert/security/advisories/GHSA-pjvx-prjx-h659) (`x_refsource_CONFIRM`)
-- [https://github.com/jupyter/nbconvert/commit/ce4bd99aec31d81d759fa8eeb8643179392ec66f](https://github.com/jupyter/nbconvert/commit/ce4bd99aec31d81d759fa8eeb8643179392ec66f) (`x_refsource_MISC`)
-- [https://github.com/jupyter/nbconvert/releases/tag/v7.17.2](https://github.com/jupyter/nbconvert/releases/tag/v7.17.2) (`x_refsource_MISC`)
+- https://access.redhat.com/security/cve/CVE-2026-85518 (`x_refsource_REDHAT`, `vdb-entry`)
+- [RHBZ#2478522](https://bugzilla.redhat.com/show_bug.cgi?id=2478522) (`issue-tracking`, `x_refsource_REDHAT`)
 
 ## Affected packages
 
-- `python313Packages.nbconvert` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.nbconvert+in%3Atitle+-%3E+in%3Atitle))
-  - 7.17.1@master
-  - 7.16.6@release-25.05
-  - 7.17.1@release-25.11
-  - 7.17.1@release-26.05
-- `python314Packages.nbconvert` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.nbconvert+in%3Atitle+-%3E+in%3Atitle))
-  - 7.17.1@master
-  - 7.17.1@release-26.05
+- `openscap` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+openscap+in%3Atitle+-%3E+in%3Atitle))
+  - 1.4.2@master
+  - 1.4.2@release-25.05
+  - 1.4.2@release-25.11
+  - 1.4.2@release-26.05
 
 ## Affected package maintainers
 
-@GaetanLepage, @natsukium, @haansn08, @thomasjm
+@Tochiaha
 
 # Next steps
 
@@ -79,4 +59,4 @@ The nbconvert tool, jupyter nbconvert, converts Jupyter notebooks to various oth
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/577304
+GitHub: https://github.com/NixOS/nixpkgs/issues/577305
