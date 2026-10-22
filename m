@@ -1,15 +1,15 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riven: init at 1.3.2
-Date: Thu, 22 Oct 2026 14:05:35 +0000
-Message-ID: <574363.r5615494854@nixpkgs.nixlore.dev>
-In-Reply-To: <574363@nixpkgs.nixlore.dev>
-References: <574363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/tests/strings.sh: accept Nix and Lix error wording
+Date: Thu, 22 Oct 2026 15:53:11 +0000
+Message-ID: <574183.c6345085474@nixpkgs.nixlore.dev>
+In-Reply-To: <574183@nixpkgs.nixlore.dev>
+References: <574183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574363#pullrequestreview-5615494854
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574183#issuecomment-6345085474
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'm coming late here, but strongly support a more general assertion instead of a tight one. We have no need to Hyrum's law our way into ossification.
