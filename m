@@ -1,19 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 5.5.1 -> 5.6.0
-Date: Thu, 22 Oct 2026 06:24:09 +0000
-Message-ID: <572080.r5610056617@nixpkgs.nixlore.dev>
-In-Reply-To: <572080@nixpkgs.nixlore.dev>
-References: <572080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plink2: 2.0.0-a.7.9 -> 2.0.0-b.1.0
+Date: Thu, 22 Oct 2026 08:18:50 +0000
+Message-ID: <572283.r5611206494@nixpkgs.nixlore.dev>
+In-Reply-To: <572283@nixpkgs.nixlore.dev>
+References: <572283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572080#pullrequestreview-5610056617
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572283#pullrequestreview-5611206494
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
