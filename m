@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextvi: 7.8 -> 7.9
-Date: Thu, 22 Oct 2026 17:34:55 +0000
-Message-ID: <577471.patch.7f67e703ff5f@nixpkgs.nixlore.dev>
-In-Reply-To: <577471@nixpkgs.nixlore.dev>
-References: <577471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replaceDependencies: only resolve newDependency if drv depends on it
+Date: Thu, 22 Oct 2026 17:34:56 +0000
+Message-ID: <577272.r5618336494@nixpkgs.nixlore.dev>
+In-Reply-To: <577272@nixpkgs.nixlore.dev>
+References: <577272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577471/commits/7f67e703ff5fe80faad4a2b7073e890632f19c59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577272#pullrequestreview-5618336494
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextvi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ne/nextvi/package.nix b/pkgs/by-name/ne/nextvi/package.nix
-index 6bf93eb8f063..7df947f61c3c 100644
---- a/pkgs/by-name/ne/nextvi/package.nix
-+++ b/pkgs/by-name/ne/nextvi/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nextvi";
--  version = "7.8";
-+  version = "7.9";
- 
-   src = fetchFromGitHub {
-     owner = "kyx0r";
-     repo = "nextvi";
-     tag = finalAttrs.version;
--    hash = "sha256-heIsBDxCx+DKft6slKDw2YG8AdK887e27WlqrUV87bM=";
-+    hash = "sha256-MOZTgdfSHYGsrM0QU61dOTHjm4o3zx/PTJkuS9Q6ENY=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
