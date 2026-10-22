@@ -1,17 +1,31 @@
-From: "wscott" <wscott@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop wscott
-Date: Thu, 22 Oct 2026 09:51:45 +0000
-Message-ID: <577252.r5612337594@nixpkgs.nixlore.dev>
-In-Reply-To: <577252@nixpkgs.nixlore.dev>
-References: <577252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pocket-id: 2.18.0 -> 2.19.1
+Date: Thu, 22 Oct 2026 09:56:06 +0000
+Message-ID: <577240.c6337952688@nixpkgs.nixlore.dev>
+In-Reply-To: <577240@nixpkgs.nixlore.dev>
+References: <577240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577252#pullrequestreview-5612337594
-X-GitHub-Login: wscott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577240#issuecomment-6337952688
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: wscott <wscott@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577240 --tests`
+Commit: `bf154f2430cc0b7f495b501b47daa7dd5ff7f0ef`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- pocket-id.tests.pocket-id
+
+  ✅ 1 package built:
+
+- pocket-id
