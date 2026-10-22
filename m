@@ -1,15 +1,32 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bobby: 50.0.2 -> 51.0.2
-Date: Thu, 22 Oct 2026 15:12:02 +0000
-Message-ID: <573337.merged.1792681922@nixpkgs.nixlore.dev>
-In-Reply-To: <573337@nixpkgs.nixlore.dev>
-References: <573337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] somewm, nixos/somewm: init
+Date: Thu, 22 Oct 2026 15:25:46 +0000
+Message-ID: <573086.c6344488304@nixpkgs.nixlore.dev>
+In-Reply-To: <573086@nixpkgs.nixlore.dev>
+References: <573086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573337
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573086#issuecomment-6344488304
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bede31b833329b99c714a68a542d71495395cba8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573086`
+Commit: `cc7066e95b96eae0418a553d5ceeba47322e3c2e`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- somewm
