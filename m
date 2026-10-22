@@ -1,12 +1,12 @@
-From: "Joshua Cold" <joshzcold@gmail.com>
+From: "Joshua Cold" <joshua.cold@securitymetrics.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add joshzcold
-Date: Thu, 22 Oct 2026 17:33:13 +0000
-Message-ID: <577470.patch.8fa8168277b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] riptide: init at 0.7.0
+Date: Thu, 22 Oct 2026 17:33:14 +0000
+Message-ID: <577470.patch.5bb91c839cc6@nixpkgs.nixlore.dev>
 In-Reply-To: <577470@nixpkgs.nixlore.dev>
 References: <577470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577470/commits/8fa8168277b03f997f95020be60bc304746dcfe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577470/commits/5bb91c839cc66dadc22e9527a21ecc3ceac374d8
 X-GitHub-Login: joshzcold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,166 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ri/riptide/package.nix | 153 ++++++++++++++++++++++++++++
+ 1 file changed, 153 insertions(+)
+ create mode 100644 pkgs/by-name/ri/riptide/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1f9d1a43848a..c8c6b768dbb9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14368,6 +14368,11 @@
-     githubId = 15893072;
-     name = "Josh van Leeuwen";
-   };
-+  joshzcold = {
-+    name = "Joshua Cold";
-+    github = "joshzcold";
-+    githubId = 36175703;
+diff --git a/pkgs/by-name/ri/riptide/package.nix b/pkgs/by-name/ri/riptide/package.nix
+new file mode 100644
+index 000000000000..bd2d78cdd759
+--- /dev/null
++++ b/pkgs/by-name/ri/riptide/package.nix
+@@ -0,0 +1,153 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  cef-binary,
++  runCommand,
++  cmake,
++  git,
++  ninja,
++  makeWrapper,
++  gtk3,
++  libGL,
++  vulkan-loader,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++let
++  # The CEF build for the pinned cef crate (154.5.0+154.0.34 is CEF 154.0.34).
++  # On a CEF upgrade, take these from https://cef-builds.spotifycdn.com/index.json.
++  cefVersion = "154.0.34";
++  cefGitRevision = "14c5a08";
++  cefChromiumVersion = "154.0.8037.98";
++  cefSha1 = "15c91ad767097217b2e82ba8b933fe30b134be69";
++  cef =
++    (cef-binary.override {
++      version = cefVersion;
++      gitRevision = cefGitRevision;
++      chromiumVersion = cefChromiumVersion;
++      srcHashes.x86_64-linux = "sha256-6H4sdjBDct0ouJnOtu+ks1P1JwBZTdw1ioI37AfsZJI=";
++    }).overrideAttrs
++      (old: {
++        # CEF 154 no longer ships libEGL.so and libGLESv2.so, which nixpkgs'
++        # cef-binary (151) patches.
++        installPhase = lib.concatStringsSep "\n" (
++          lib.filter (line: !(lib.hasInfix "libEGL.so" line || lib.hasInfix "libGLESv2.so" line)) (
++            lib.splitString "\n" old.installPhase
++          )
++        );
++      });
++
++  # The layout the cef-dll-sys build script expects in CEF_PATH.
++  cefPath = runCommand "riptide-cef-path" { } ''
++    mkdir $out
++    ln -s ${cef}/Release/* ${cef}/Resources/* $out/
++    ln -s ${cef}/{CMakeLists.txt,cmake,include,libcef_dll,CREDITS.html} $out/
++    echo '{"type":"minimal","name":"cef_binary_${cefVersion}+g${cefGitRevision}+chromium-${cefChromiumVersion}_linux64_minimal.tar.bz2","sha1":"${cefSha1}"}' > $out/archive.json
++  '';
++
++  # Chromium's runtime files, which the build copies next to the binary.
++  runtimeFiles = [
++    "libcef.so"
++    "libvk_swiftshader.so"
++    "libvulkan.so.1"
++    "vk_swiftshader_icd.json"
++    "icudtl.dat"
++    "v8_context_snapshot.bin"
++    "resources.pak"
++    "chrome_100_percent.pak"
++    "chrome_200_percent.pak"
++    "CREDITS.html"
++    "locales"
++  ];
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "riptide";
++  version = "0.7.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "joshzcold";
++    repo = "riptide";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-goNiCePu/H9AgWaRTpxl61L+re0T2Sa/qB/JSzbwWWs=";
 +  };
-   jovandeginste = {
-     email = "jo.vandeginste@gmail.com";
-     github = "jovandeginste";
++
++  cargoHash = "sha256-v3YWbtozZGi7aPZsN3XbHrVtCZi+MmuqK4mC9LSkDyQ=";
++  cargoBuildFlags = [
++    "--bin"
++    "riptide"
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    makeWrapper
++  ];
++  # cmake and ninja build CEF's C++ wrapper from the cef-dll-sys build script, not here.
++  dontUseCmakeConfigure = true;
++  dontUseNinjaBuild = true;
++  dontUseNinjaInstall = true;
++  dontUseNinjaCheck = true;
++
++  env = {
++    CEF_PATH = cefPath;
++    RT_GIT_COMMIT = finalAttrs.src.tag;
++  };
++
++  # The plugin tests install from local git repositories.
++  nativeCheckInputs = [ git ];
++  # The unit tests of the CEF-free crates; the rest need a display.
++  cargoTestFlags = [
++    "-p"
++    "rt-core"
++    "-p"
++    "rt-config"
++    "-p"
++    "rt-storage"
++  ];
++
++  # Chromium opens these at run time rather than linking them.
++  runtimeLibraries = lib.makeLibraryPath [
++    gtk3
++    libGL
++    vulkan-loader
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    release=target/${stdenv.hostPlatform.rust.rustcTarget}/release
++    mkdir -p $out/lib/riptide $out/bin
++    cp "$release/riptide" $out/lib/riptide/
++    for f in ${lib.escapeShellArgs runtimeFiles}; do
++      cp -rL "$release/$f" $out/lib/riptide/
++    done
++    chmod -R u+w $out/lib/riptide
++    # The Nix store can't hold a setuid sandbox helper, so there is none; the
++    # sandbox uses user namespaces instead, which NixOS allows by default.
++    makeWrapper $out/lib/riptide/riptide $out/bin/riptide \
++      --prefix LD_LIBRARY_PATH : "$runtimeLibraries"
++    install -Dm644 packaging/riptide.desktop $out/share/applications/riptide.desktop
++    install -Dm644 packaging/riptide.svg $out/share/icons/hicolor/scalable/apps/riptide.svg
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  # nix-update bumps the version and hashes; a CEF upgrade in Cargo.lock also
++  # needs the cef* values above.
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Keyboard-driven web browser with vim-like bindings, built on CEF";
++    homepage = "https://joshzcold.github.io/riptide/";
++    changelog = "https://github.com/joshzcold/riptide/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "riptide";
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ joshzcold ];
++  };
++})
