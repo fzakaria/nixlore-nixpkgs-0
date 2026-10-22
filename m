@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.free-proxy: 1.2.3 -> 1.3.1
-Date: Thu, 22 Oct 2026 18:01:49 +0000
-Message-ID: <563036.c6347670943@nixpkgs.nixlore.dev>
-In-Reply-To: <563036@nixpkgs.nixlore.dev>
-References: <563036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.discordpy: 2.6.4 -> 2.7.1
+Date: Thu, 22 Oct 2026 18:01:50 +0000
+Message-ID: <563007.c6347671246@nixpkgs.nixlore.dev>
+In-Reply-To: <563007@nixpkgs.nixlore.dev>
+References: <563007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563036#issuecomment-6347670943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563007#issuecomment-6347671246
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 563036`
-Commit: [`f36224f4f79ce0f8534cd08e5ee8f416fd32e881`](https://github.com/NixOS/nixpkgs/commit/f36224f4f79ce0f8534cd08e5ee8f416fd32e881) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f36224f4f79ce0f8534cd08e5ee8f416fd32e881..pull/563036/head))
-Merge: [`95fb2693116439af33cc5c18463fdbeec0bba1ed`](https://github.com/NixOS/nixpkgs/commit/95fb2693116439af33cc5c18463fdbeec0bba1ed)
+Command: `nixpkgs-review pr 563007`
+Commit: [`687f408c6c4b5083e63a5b4483b85a01cf0a0919`](https://github.com/NixOS/nixpkgs/commit/687f408c6c4b5083e63a5b4483b85a01cf0a0919) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/687f408c6c4b5083e63a5b4483b85a01cf0a0919..pull/563007/head))
+Merge: [`8985b8e3dc307cd5b4a3544359faba6ab5743c2d`](https://github.com/NixOS/nixpkgs/commit/8985b8e3dc307cd5b4a3544359faba6ab5743c2d)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39826275146/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39826483781/attempts/1
 
 Download packages from cache:
 
@@ -32,16 +32,18 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/3jlqcz7kj6hd8by9i7pg0kwhpakbsfmm-python3.14-free-proxy-1.3.0-dist \
-  /nix/store/cjjnrxh40hz5v9dzgbxzm3rd6b1gc4m0-python3.14-free-proxy-1.3.0 \
-  /nix/store/vnygk7359lwhx7mbqr9fkk636kjf5vlw-python3.13-free-proxy-1.3.0 \
-  /nix/store/l53kw41xrwql2w4m52bxpbf6gimmi4vf-calibre-web-0.6.27 \
-  /nix/store/wk86xi8hvv7dpqq2zvkgmyilnz1057p4-python3.14-scholarly-1.7.11-dist \
-  /nix/store/wk667wa7l2z95zg03j4zlqn37a4jlly1-python3.13-free-proxy-1.3.0-dist \
-  /nix/store/ggr8j6v3gjrwy6ivr99xfnvr10nfb78v-python3.13-scholarly-1.7.11-dist \
-  /nix/store/0krqd51hlpapi1x3l6g0l8q3yagyh94r-python3.13-scholarly-1.7.11 \
-  /nix/store/a3xgrf622zdn3ypfyxxx4gl1fjsqp4s9-python3.14-scholarly-1.7.11 \
-  /nix/store/rfyv231vv3fgzj13j2yn76h1iy6yhnvl-calibre-web-0.6.27-dist
+  /nix/store/4xjavakdbdjxhnxdmhl664x3jvka1ra3-python3.14-reactionmenu-3.1.7-dist \
+  /nix/store/n59xzmxcziq3gbzqw7wv00icg520sh0v-python3.13-reactionmenu-3.1.7-dist \
+  /nix/store/716yva1l466qk30s1gp0w64nn9ndnhd0-python3.13-discord.py-2.7.1 \
+  /nix/store/9myjcv2al9bbap2aamyljnv6qkn9jfxz-python3.13-reactionmenu-3.1.7 \
+  /nix/store/zxbhnqav3sx3x0n0l6k76mh8y1kq4xli-python3.14-jishaku-2.6.3-dist \
+  /nix/store/0nwphq87xxvqs9xps5zjqchmvmzvy4d2-python3.14-jishaku-2.6.3 \
+  /nix/store/9iavapql1gd2dkks9v4ys604gd7w8kb3-python3.13-jishaku-2.6.3-dist \
+  /nix/store/7f7n0fn8i4kbr8w7d8ylj72n1aajw4hp-python3.13-jishaku-2.6.3 \
+  /nix/store/vazagd8lmdi9yf6xvkdnn711v988gs57-python3.14-discord.py-2.7.1-dist \
+  /nix/store/4z11p47i6f4w1spn67mgxs01kw6w020m-python3.14-discord.py-2.7.1 \
+  /nix/store/rw8j54g22knf7912w2h705j3c3jc9qcs-python3.14-reactionmenu-3.1.7 \
+  /nix/store/whwmx2v53llw3zbnsnldb7hvg5244sj7-python3.13-discord.py-2.7.1-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -51,16 +53,18 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/v5qqpkyw5h59k10vdzhrrlayczl0nz95-python3.14-scholarly-1.7.11 \
-  /nix/store/4pgzhd0v5f5xb6nznh96biach3hpxb6k-calibre-web-0.6.27-dist \
-  /nix/store/4llypw29kzjr4b36siy073mz22cz8p49-python3.14-free-proxy-1.3.0-dist \
-  /nix/store/qzr6nghzm5jilmb160ln7x9kkvrgj4cp-python3.14-free-proxy-1.3.0 \
-  /nix/store/znkip12gm8hawpbhrm9vf6dav0bm7a6c-calibre-web-0.6.27 \
-  /nix/store/pwblq0ayzbhqpnw2b5xs81nv8kssr8is-python3.13-scholarly-1.7.11 \
-  /nix/store/kpyf7mzfkvby1ipqycnl426ax46lf357-python3.14-scholarly-1.7.11-dist \
-  /nix/store/pbflmab4fwh0wr4qajmxza3b9nr9fpgx-python3.13-free-proxy-1.3.0-dist \
-  /nix/store/phnx4fk18b1dbbwgqyri5gnahl1w1fgx-python3.13-scholarly-1.7.11-dist \
-  /nix/store/hy1gmkk6g1c3s82g3pryppz38zymp3ji-python3.13-free-proxy-1.3.0
+  /nix/store/vi7qv1pad8yk0k1k4fannlhjqj1mry54-python3.13-discord.py-2.7.1-dist \
+  /nix/store/a73dqkpvkhx0jxq67arr0dyv6skxx1hd-python3.13-reactionmenu-3.1.7 \
+  /nix/store/20pp2g70q17j5jmlmdb8lbvx5flxxapj-python3.13-jishaku-2.6.3 \
+  /nix/store/7y6smaaf2ya4agsnn4y32azlvijlsnfa-python3.13-jishaku-2.6.3-dist \
+  /nix/store/094cndawbizgp721mli9b6z6fs4qfs7p-python3.14-discord.py-2.7.1-dist \
+  /nix/store/g7xvghyydkyi0fdmqv6lqxwjdjfy3lab-python3.13-reactionmenu-3.1.7-dist \
+  /nix/store/4as7lgsf7cmyc5rg46irw5ggiv3726j1-python3.14-reactionmenu-3.1.7-dist \
+  /nix/store/zxac04g651s4psgwh1qnal1dxdb9vyac-python3.14-jishaku-2.6.3 \
+  /nix/store/s8b537masvhs1lb4ncpbf891zxryh7z4-python3.14-reactionmenu-3.1.7 \
+  /nix/store/mq7grrxhbq4aiqvwi0b702n8qw812gj1-python3.14-discord.py-2.7.1 \
+  /nix/store/5cfqq2399rkf4xj0vj9nv9brd85h9l1m-python3.14-jishaku-2.6.3-dist \
+  /nix/store/dg003zpzyimp6961mwrzdpnph34mvnq2-python3.13-discord.py-2.7.1
 ```
 - `aarch64-darwin`
 ```shell
@@ -70,43 +74,51 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/06rcm0bv7rzac607pk7k71l4in4gknaj-python3.14-free-proxy-1.3.0-dist \
-  /nix/store/4k8n9n7a7w2a9ikai012s91hnbm9k6c1-python3.13-free-proxy-1.3.0 \
-  /nix/store/yq0bc1xk8naphq5a1lvska97qmlm5f2a-python3.13-free-proxy-1.3.0-dist \
-  /nix/store/21zhdxm8x3s3inxmcm6abfqplncfcic0-python3.14-free-proxy-1.3.0
+  /nix/store/xczi2q7p8mfwwqbjm08k366ws3qnxnik-python3.14-discord.py-2.7.1 \
+  /nix/store/vfgz3s5npzqx7i3l2s0f4bi2ikkdqxwx-python3.14-reactionmenu-3.1.7-dist \
+  /nix/store/cdgm2dbb66nsm013ws0r8fp7qn61imjl-python3.13-reactionmenu-3.1.7-dist \
+  /nix/store/9nqxd63askxc1ysyw6i2kf7b9bhqqllf-python3.13-discord.py-2.7.1 \
+  /nix/store/zl71brmn674wqhhsdbqzsbnmkjlxmiwy-python3.14-reactionmenu-3.1.7 \
+  /nix/store/nl60kqf22vji63i9vhfqp9jjaq12mq7y-python3.14-jishaku-2.6.3-dist \
+  /nix/store/2mvgnjg5kk16qr9p9qkxvdn1ivqqp44r-python3.13-discord.py-2.7.1-dist \
+  /nix/store/b4xn0f5k4r196y2p90xnj9xhqh5gsxa6-python3.13-jishaku-2.6.3 \
+  /nix/store/yrm3k0kjlp2z264hrnizsnvh0ic243s7-python3.14-discord.py-2.7.1-dist \
+  /nix/store/vk4wlpn93n8mh4fd2d7y8y4ggjqyrlja-python3.13-reactionmenu-3.1.7 \
+  /nix/store/dp4h1smsxy1l8picbj424rlxd79437b3-python3.13-jishaku-2.6.3-dist \
+  /nix/store/fjwdwps91klrsvzr8r45pkrp2fvxar29-python3.14-jishaku-2.6.3
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 6 packages built:
 
-- python313Packages.free-proxy
-- python314Packages.free-proxy
-- python314Packages.scholarly
-- python313Packages.scholarly
-- calibre-web
+- python313Packages.discordpy
+- python313Packages.jishaku
+- python313Packages.reactionmenu
+- python314Packages.discordpy
+- python314Packages.reactionmenu
+- python314Packages.jishaku
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 6 packages built:
 
-- python313Packages.free-proxy
-- python314Packages.free-proxy
-- python314Packages.scholarly
-- python313Packages.scholarly
-- calibre-web
+- python313Packages.discordpy
+- python313Packages.jishaku
+- python313Packages.reactionmenu
+- python314Packages.discordpy
+- python314Packages.reactionmenu
+- python314Packages.jishaku
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 3 packages failed to build:
+  :white_check_mark: 6 packages built:
 
-- calibre-web
-- python313Packages.scholarly
-- python314Packages.scholarly
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.free-proxy
-- python314Packages.free-proxy
+- python313Packages.discordpy
+- python313Packages.jishaku
+- python313Packages.reactionmenu
+- python314Packages.discordpy
+- python314Packages.jishaku
+- python314Packages.reactionmenu
