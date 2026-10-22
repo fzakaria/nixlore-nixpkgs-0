@@ -1,15 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet: October 2026 SDK channel updates (8.0, 9.0, 10.0, 11.0)
-Date: Thu, 22 Oct 2026 19:34:31 +0000
-Message-ID: <574338.c6349550328@nixpkgs.nixlore.dev>
-In-Reply-To: <574338@nixpkgs.nixlore.dev>
-References: <574338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vorssaint: init at 3.4.1
+Date: Thu, 22 Oct 2026 21:43:37 +0000
+Message-ID: <574546.r5621244717@nixpkgs.nixlore.dev>
+In-Reply-To: <574546@nixpkgs.nixlore.dev>
+References: <574546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574338#issuecomment-6349550328
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574546#pullrequestreview-5621244717
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope #576897 will fix the patchelf failures and make this easier to test.
+Approved.
+
+LGTM in terms of code, don't have a darwin box to build with
+
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
