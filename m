@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rocqPackages.vsrocq-language-server: 2.4.3 -> 2.5.0
-Date: Thu, 22 Oct 2026 14:31:10 +0000
-Message-ID: <573940.c6343291996@nixpkgs.nixlore.dev>
-In-Reply-To: <573940@nixpkgs.nixlore.dev>
-References: <573940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkly: 0.5.39 -> 0.5.41
+Date: Thu, 22 Oct 2026 15:09:54 +0000
+Message-ID: <573566.merged.1792681794@nixpkgs.nixlore.dev>
+In-Reply-To: <573566@nixpkgs.nixlore.dev>
+References: <573566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573940#issuecomment-6343291996
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573566
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I had missed this part of the request. Fixed, and even bumped to 9.3 (tested that it builds).
+Merged into master as d65513cce9df1e57de3c9a9f1b626143795ce484.
