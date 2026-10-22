@@ -1,10 +1,12 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_dislocker:_0.7.3-unstable-2026-08-31_=E2=86=92_0.7.?= =?utf-8?q?4,_unbreak_on_Darwin?=
-Date: Thu, 22 Oct 2026 04:54:57 +0000
-Message-ID: <577186@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_dislocker:_0.7.3-unstable-2026-08-31_=E2=86=92_0.7.?= =?utf-8?q?4?=
+Date: Thu, 22 Oct 2026 04:54:58 +0000
+Message-ID: <577186.patch.3143826d3bda@nixpkgs.nixlore.dev>
+In-Reply-To: <577186@nixpkgs.nixlore.dev>
+References: <577186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577186/commits/3143826d3bdac82c61d0a35b653959029cbf0d00
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Aorimn/dislocker/blob/master/CHANGELOG.md#v074
 Diff: https://github.com/Aorimn/dislocker/compare/0706462db88efe8df88150e4c3e4332b808f4581...v0.7.4
-
-The CMake configuration was updated for Darwin in https://github.com/Aorimn/dislocker/commit/25111444206a70e7b9f02499b825f067663f7438.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577186
-base-commit: 13aacc037030987355eb6cc77daf49c6a0d63118
+ pkgs/by-name/di/dislocker/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/di/dislocker/package.nix b/pkgs/by-name/di/dislocker/package.nix
+index 345e8d2b1a6b..12f5f3e72531 100644
+--- a/pkgs/by-name/di/dislocker/package.nix
++++ b/pkgs/by-name/di/dislocker/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dislocker";
+-  version = "0.7.3-unstable-2026-08-31";
++  version = "0.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "Aorimn";
+     repo = "dislocker";
+-    rev = "0706462db88efe8df88150e4c3e4332b808f4581";
+-    hash = "sha256-lH2BdMcseZDw5gtzY5V0Gyy4MS0I8Vlyb0uZkkZdcbM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+T+B8pJDvL8sa2zCVl43RMw7M3i2mRD8+vFbEILL0Io=";
+   };
+ 
+   nativeBuildInputs = [
