@@ -1,15 +1,15 @@
-From: "HeeL" <HeeL@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop heel
-Date: Thu, 22 Oct 2026 09:45:16 +0000
-Message-ID: <577050.c6337752304@nixpkgs.nixlore.dev>
-In-Reply-To: <577050@nixpkgs.nixlore.dev>
-References: <577050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pizauth: backport platform-verifier support commit and bump webpki
+Date: Thu, 22 Oct 2026 09:50:28 +0000
+Message-ID: <576950.merged.1792662628@nixpkgs.nixlore.dev>
+In-Reply-To: <576950@nixpkgs.nixlore.dev>
+References: <576950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577050#issuecomment-6337752304
-X-GitHub-Login: HeeL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576950
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done https://github.com/NixOS/rfc39-record/pull/25
+Merged into master as 152460ceae389e8675b55c21cc059101413d6f58.
