@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "regarager" <regarager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: remove nasirhm
-Date: Thu, 22 Oct 2026 21:50:22 +0000
-Message-ID: <575101.merged.1792705822@nixpkgs.nixlore.dev>
-In-Reply-To: <575101@nixpkgs.nixlore.dev>
-References: <575101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] openvpn: 2.6.23 -> 2.7.8
+Date: Thu, 22 Oct 2026 23:33:34 +0000
+Message-ID: <575129.closed.1792712014@nixpkgs.nixlore.dev>
+In-Reply-To: <575129@nixpkgs.nixlore.dev>
+References: <575129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575101
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575129
+X-GitHub-Login: regarager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 499f3fd03fc3eb53be18867ab8213aa11ffd4f05.
+Closed without merging.
