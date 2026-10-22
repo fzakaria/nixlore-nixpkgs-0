@@ -1,19 +1,19 @@
-From: "burgerdev" <burgerdev@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] composefs: fix check with restricted listxattr
-Date: Thu, 22 Oct 2026 15:58:56 +0000
-Message-ID: <573977.r5617111642@nixpkgs.nixlore.dev>
-In-Reply-To: <573977@nixpkgs.nixlore.dev>
-References: <573977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nzbhydra2: 8.9.0 -> 9.1.1
+Date: Thu, 22 Oct 2026 16:08:45 +0000
+Message-ID: <574030.r5617260663@nixpkgs.nixlore.dev>
+In-Reply-To: <574030@nixpkgs.nixlore.dev>
+References: <574030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573977#pullrequestreview-5617111642
-X-GitHub-Login: burgerdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574030#pullrequestreview-5617260663
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks for sending the fix, and sorry for not getting back earlier. I tested it locally, works like a charm!
+To be honest, I'm not the biggest fan of this particular structure (I think it's preferable to have the src definition directly in the derivation and inherit it using finalAttrs), but this way works as well.
 
-Reviewed-by: burgerdev <burgerdev@users.noreply.github.com>
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
