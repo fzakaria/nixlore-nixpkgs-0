@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2590 -> 2.0.2601
-Date: Thu, 22 Oct 2026 20:55:45 +0000
-Message-ID: <577347.merged.1792702545@nixpkgs.nixlore.dev>
-In-Reply-To: <577347@nixpkgs.nixlore.dev>
-References: <577347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evtx: 0.12.3 -> 0.13.0
+Date: Thu, 22 Oct 2026 20:57:27 +0000
+Message-ID: <577492.r5620759683@nixpkgs.nixlore.dev>
+In-Reply-To: <577492@nixpkgs.nixlore.dev>
+References: <577492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577347
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577492#pullrequestreview-5620759683
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fad74ced7aaaeb4bda271b7c2a686a0ca82ea257.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
