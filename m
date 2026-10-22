@@ -1,45 +1,31 @@
-From: "blenderfreaky" <blenderfreaky@mailbox.org>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] ivpn-ui: 3.15.13 -> 3.15.15
-Date: Thu, 22 Oct 2026 22:07:28 +0000
-Message-ID: <577550.patch.6ff77b8bf1de@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] ivpn-service: remove redundant strictDeps
+Date: Thu, 22 Oct 2026 22:07:29 +0000
+Message-ID: <577550.patch.c7653d4e3ead@nixpkgs.nixlore.dev>
 In-Reply-To: <577550@nixpkgs.nixlore.dev>
 References: <577550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577550/commits/6ff77b8bf1de0e542b9b52c2a46b7d2785d93bbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577550/commits/c7653d4e3ead79b4c0cad6460140a6a18ec0b305
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b99b8ad312d09376c054259597c63003d91bc99d)
+(cherry picked from commit 0b540821c1ea1cc00c4e0264c1287d607e808467)
 ---
- pkgs/by-name/iv/ivpn-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/iv/ivpn-service/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/iv/ivpn-ui/package.nix b/pkgs/by-name/iv/ivpn-ui/package.nix
-index 0b15ed6ce53b..ddefb629d48e 100644
---- a/pkgs/by-name/iv/ivpn-ui/package.nix
-+++ b/pkgs/by-name/iv/ivpn-ui/package.nix
-@@ -11,18 +11,18 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "ivpn-ui";
--  version = "3.15.13";
-+  version = "3.15.15";
- 
-   src = fetchFromGitHub {
-     owner = "ivpn";
-     repo = "desktop-app";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F5MhJ09ioqL4Xf4r2cdXUKmkK8ebj/qRFWfxKuodH3k=";
-+    hash = "sha256-CQOmVVTegOZVwWjGzSek6BehdJCQ5ddOR6M9seWqZRw=";
+diff --git a/pkgs/by-name/iv/ivpn-service/package.nix b/pkgs/by-name/iv/ivpn-service/package.nix
+index 981f995bab70..2a6699b37630 100644
+--- a/pkgs/by-name/iv/ivpn-service/package.nix
++++ b/pkgs/by-name/iv/ivpn-service/package.nix
+@@ -32,7 +32,6 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-CQOmVVTegOZVwWjGzSek6BehdJCQ5ddOR6M9seWqZRw=";
    };
  
-   sourceRoot = "source/ui";
+-  strictDeps = true;
+   __structuredAttrs = true;
  
--  npmDepsHash = "sha256-Q8qrAo7+GrbUUx33t89/N4WHnJLbdpMSpBm5rLclJC0=";
-+  npmDepsHash = "sha256-n6O8yNGeYApew694jA26EGil9qdnwSd2ymfo2fIIrxU=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+   modRoot = "daemon";
