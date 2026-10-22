@@ -1,29 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libstrophe through 0.14.0 Stack-Based Buffer Overflow via SCRAM Salt in SCRAM_Hi
-Date: Thu, 22 Oct 2026 11:39:48 +0000
-Message-ID: <577322@nixpkgs.nixlore.dev>
+Subject: AIOHTTP: Cookie from subdomain can remove Host-Only Scope from existing cookies
+Date: Thu, 22 Oct 2026 11:39:53 +0000
+Message-ID: <577323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577323
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3135)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3136)
 
-## [CVE-2026-112063](https://tracker.security.nixos.org/suggestions/by-id/56611) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-112063))
+## [CVE-2026-111749](https://tracker.security.nixos.org/suggestions/by-id/57453) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-111749))
 
-**6.0 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
+**2.3 LOW** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
 - Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
@@ -32,9 +32,9 @@ Content-Transfer-Encoding: 8bit
 - Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
 - Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,26 +49,28 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**libstrophe through 0.14.0 Stack-Based Buffer Overflow via SCRAM Salt in SCRAM_Hi**
-libstrophe through 0.14.0 contains a stack-based buffer overflow vulnerability in SCRAM_Hi that allows malicious XMPP servers to overflow a 128-byte stack buffer by sending an oversized SCRAM salt. Attackers can send a server-first-message whose s= attribute decodes to more than 124 bytes, aborting the client or overwriting stack memory in NDEBUG builds.
+**AIOHTTP: Cookie from subdomain can remove Host-Only Scope from existing cookies**
+AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python. Prior to 3.14.4, Host-Only scope on an existing parent-domain cookie can be removed by a subdomain. A user who accesses an untrusted subdomain can consequently have host-only protections stripped from cookies, although impact is limited when applications do not reflect those cookies to a browser. This issue is fixed in version 3.14.4.
 
 ### References
 
-- https://hackmd.io/@haindpwn/libstrophe-scram-salt-stack-overflow (`third-party-advisory`)
-- https://github.com/strophe/libstrophe/blob/0.14.0/src/scram.c (`technical-description`)
-- https://github.com/strophe/libstrophe/blob/0.14.0/src/sasl.c (`technical-description`)
-- [VulnCheck Advisory: libstrophe through 0.14.0 Stack-Based Buffer Overflow via SCRAM Salt in SCRAM_Hi](https://www.vulncheck.com/advisories/libstrophe-through-0.14.0-stack-based-buffer-overflow-via-scram-salt-in-scram-hi) (`third-party-advisory`)
+- [https://github.com/aio-libs/aiohttp/security/advisories/GHSA-gx76-c99x-2c96](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-gx76-c99x-2c96) (`x_refsource_CONFIRM`)
+- [https://github.com/aio-libs/aiohttp/commit/6a07c171ef9f3be583e2907dcd1931372efca8d6](https://github.com/aio-libs/aiohttp/commit/6a07c171ef9f3be583e2907dcd1931372efca8d6) (`x_refsource_MISC`)
+- [https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4](https://github.com/aio-libs/aiohttp/releases/tag/v3.14.4) (`x_refsource_MISC`)
 
 ## Affected packages
 
-- `libstrophe` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libstrophe+in%3Atitle+-%3E+in%3Atitle))
-  - 0.14.0@master
-  - 0.14.0@release-25.11
-  - 0.14.0@release-26.05
+- `python313Packages.aiohttp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.aiohttp+in%3Atitle+-%3E+in%3Atitle))
+  - 3.14.3@master
+  - 3.13.4@release-25.11
+  - 3.13.5@release-26.05
+- `python314Packages.aiohttp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.aiohttp+in%3Atitle+-%3E+in%3Atitle))
+  - 3.14.3@master
+  - 3.13.5@release-26.05
 
 ## Affected package maintainers
 
-@devhell, @flosse
+@dotlambda
 
 # Next steps
 
@@ -76,4 +78,4 @@ libstrophe through 0.14.0 contains a stack-based buffer overflow vulnerability i
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/577322
+GitHub: https://github.com/NixOS/nixpkgs/issues/577323
