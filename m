@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vacuum-tube: 2.0.0 -> 2.0.1
-Date: Thu, 22 Oct 2026 19:36:43 +0000
-Message-ID: <577506.patch.c49f4e40944b@nixpkgs.nixlore.dev>
-In-Reply-To: <577506@nixpkgs.nixlore.dev>
-References: <577506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 1.20.0 -> 1.22.1
+Date: Thu, 22 Oct 2026 19:37:32 +0000
+Message-ID: <577502.c6349608178@nixpkgs.nixlore.dev>
+In-Reply-To: <577502@nixpkgs.nixlore.dev>
+References: <577502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577506/commits/c49f4e40944bd88b5d3f2149ddc4392b4e310af0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577502#issuecomment-6349608178
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vacuum-tube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/vacuum-tube/package.nix b/pkgs/by-name/va/vacuum-tube/package.nix
-index dc6b74df3c2c..222219e48f4a 100644
---- a/pkgs/by-name/va/vacuum-tube/package.nix
-+++ b/pkgs/by-name/va/vacuum-tube/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "vacuum-tube";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "shy1132";
-     repo = "VacuumTube";
-     tag = "v${version}";
--    hash = "sha256-OA3UjqJTELqe2nn2y2/ztQxipENt873Iw5WDsjyjjRc=";
-+    hash = "sha256-OgPdTTwJJwru9A9y8V930vRx5/+TdPDKALp0UXlGj7I=";
-   };
- 
--  npmDepsHash = "sha256-kKyOjpl6LwUOdWP5+AN8m2RxMcDhzov3YLw1rhUna3k=";
-+  npmDepsHash = "sha256-8aUqQlaVydd4gJbo4HT4vjJYYXG2iTbV6h7yFzX+Gts=";
-   makeCacheWritable = true;
- 
-   env = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 577502`
+Commit: [`6e43f7c785eceb4b598e7de0918d40228ec1be80`](https://github.com/NixOS/nixpkgs/commit/6e43f7c785eceb4b598e7de0918d40228ec1be80) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e43f7c785eceb4b598e7de0918d40228ec1be80..pull/577502/head))
+Merge: [`4c4d0898f4190c37754d828a3043a87593459529`](https://github.com/NixOS/nixpkgs/commit/4c4d0898f4190c37754d828a3043a87593459529)
+
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/39840856632/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- databricks-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- databricks-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- databricks-cli
