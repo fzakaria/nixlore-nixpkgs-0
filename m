@@ -1,15 +1,15 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lixPackageSets.git.lix: 2.96.0-pre-20260408_bc9fb560ac2d -> 2.97.0-pre-20261014_3c5f629014e9, set updateScript
-Date: Thu, 22 Oct 2026 02:08:59 +0000
-Message-ID: <575023.c6330977074@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 02:15:02 +0000
+Message-ID: <575023.merged.1792635302@nixpkgs.nixlore.dev>
 In-Reply-To: <575023@nixpkgs.nixlore.dev>
 References: <575023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575023#issuecomment-6330977074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575023
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies, things were hectic. Thanks!
+Merged into master as 2afa137d1e5bc312ddeca0b268ea6388bbb968fb.
