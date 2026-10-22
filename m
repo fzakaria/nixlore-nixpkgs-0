@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gperf: enable strictDeps, enable structuredAttrs
-Date: Thu, 22 Oct 2026 20:36:32 +0000
-Message-ID: <577040.merged.1792701392@nixpkgs.nixlore.dev>
-In-Reply-To: <577040@nixpkgs.nixlore.dev>
-References: <577040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libansilove: 1.4.2 -> 1.4.3
+Date: Thu, 22 Oct 2026 20:37:28 +0000
+Message-ID: <576989.merged.1792701448@nixpkgs.nixlore.dev>
+In-Reply-To: <576989@nixpkgs.nixlore.dev>
+References: <576989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577040
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576989
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 979096dfc61b4a1f7920c8497ec901871e19e502.
+Merged into master as ee1b6cdbbb3c0df2251ceb6362204718a517e8be.
