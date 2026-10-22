@@ -1,27 +1,24 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ddcci-driver: Use kernel make rules
-Date: Thu, 22 Oct 2026 08:29:39 +0000
-Message-ID: <577222.rc4346156398@nixpkgs.nixlore.dev>
-In-Reply-To: <577222.rc4346058541@nixpkgs.nixlore.dev>
-References: <577222@nixpkgs.nixlore.dev> <577222.rc4346058541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ena: Use kernel make rules
+Date: Thu, 22 Oct 2026 08:30:05 +0000
+Message-ID: <577223.rc4346159824@nixpkgs.nixlore.dev>
+In-Reply-To: <577223.rc4346065599@nixpkgs.nixlore.dev>
+References: <577223@nixpkgs.nixlore.dev> <577223.rc4346065599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577222#discussion_r4346156398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577223#discussion_r4346159824
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ddcci/default.nix b/pkgs/os-specific/linux/ddcci/default.nix
-> @@ -22,26 +25,35 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "KVER=${kernel.modDirVersion}"
-> -    "KERNEL_MODLIB=$(out)/lib/modules/${kernel.modDirVersion}"
-> -    "INCLUDEDIR=$(out)/include"
-> +    "KERNELRELEASE=${kernel.modDirVersion}"
-> +  ];
-> +
-> +  installFlags = [
-> +    "DEPMOD=true"
+> diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+> @@ -15,6 +15,10 @@ stdenv.mkDerivation (finalAttrs: {
+>    pname = "ena";
+>    name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
+>  
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +  enableParallelBuilding = true;
 
-ah right
+I believe it is not the default in the normal stdenv `make` builder.
