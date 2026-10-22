@@ -1,19 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Th1nkK1D" <Th1nkK1D@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxglove-studio: remove hydraPlatforms to fix the merge bot
-Date: Thu, 22 Oct 2026 08:48:21 +0000
-Message-ID: <576723.c6336680455@nixpkgs.nixlore.dev>
-In-Reply-To: <576723@nixpkgs.nixlore.dev>
-References: <576723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Dux Labs suite: rename from Dank Linux, update packages to 2.0.0, rename packages
+Date: Thu, 22 Oct 2026 08:53:29 +0000
+Message-ID: <576876.c6336774201@nixpkgs.nixlore.dev>
+In-Reply-To: <576876@nixpkgs.nixlore.dev>
+References: <576876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576723#issuecomment-6336680455
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576876#issuecomment-6336774201
+X-GitHub-Login: Th1nkK1D
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the unfree/proprietary license, its very likely that we are not allowed to re-distribute the package.
-
-If there isn't a written statement that re-distribution of the binaries and data of the package is allowed, we cannot build it on Hydra.
-
-(Also, other reasons include not making much sense to build on Hydra, since it's a cheap derivation, so it would only occupy space without any user-beneficial gains.)
+I did a build and manual test Dux Calendar yesterday from this PR, everything is working as expected. Have a question on a decision to use `buildGo127Module` over `buildGoLatestModule` . I understand that upstreams now requires go 1.27 and `buildGoModule` is still on 1.26, but according to [Go toolchain/builder upgrade policy](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/go/README.md#go-toolchainbuilder-upgrade-policy) doesn't it more preferable to use `buildGoLatestModule` until the build is broken then we pin the version?
