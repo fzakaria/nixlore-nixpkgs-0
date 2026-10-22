@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiSawa" <MiSawa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 19.4.3 -> 19.5.1
-Date: Thu, 22 Oct 2026 08:29:55 +0000
-Message-ID: <575955.c6336344551@nixpkgs.nixlore.dev>
-In-Reply-To: <575955@nixpkgs.nixlore.dev>
-References: <575955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paseo: 0.11.4 -> 0.12.0
+Date: Thu, 22 Oct 2026 08:40:16 +0000
+Message-ID: <576010.c6336533488@nixpkgs.nixlore.dev>
+In-Reply-To: <576010@nixpkgs.nixlore.dev>
+References: <576010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575955#issuecomment-6336344551
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576010#issuecomment-6336533488
+X-GitHub-Login: MiSawa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-575955-to-release-26.05 origin/release-26.05
-cd .worktree/backport-575955-to-release-26.05
-git switch --create backport-575955-to-release-26.05
-git cherry-pick -x 17c14f0a15e6eae05ab1d88c08fde1e68ef229f0
-```
+@adamcstephens Hi, thanks for updating the package! It looks like it now requires  `npm run postinstall`, which [applies patches to the dependencies](https://github.com/getpaseo/paseo/blob/main/scripts/postinstall-patches.mjs) (nixpkgs installs with `--ignore-scripts`, so it is skipped). Without that step, paseo crashes in the workspace views in mobile mode (i.e. when the browser width is narrow).
