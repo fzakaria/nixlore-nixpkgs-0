@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.filelock: 3.32.4 -> 4.1.2
-Date: Thu, 22 Oct 2026 01:46:48 +0000
-Message-ID: <574125.c6330695103@nixpkgs.nixlore.dev>
-In-Reply-To: <574125@nixpkgs.nixlore.dev>
-References: <574125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shairport-sync: 5.5.2 -> 5.6, nqptp: 1.2.8 -> 1.2.9
+Date: Thu, 22 Oct 2026 01:47:43 +0000
+Message-ID: <574221.c6330707276@nixpkgs.nixlore.dev>
+In-Reply-To: <574221@nixpkgs.nixlore.dev>
+References: <574221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574125#issuecomment-6330695103
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574221#issuecomment-6330707276
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce that. If it still happens for you can you check if https://github.com/NixOS/nixpkgs/pull/577152 fixes it?
+> I'm not sure we really have a way to orchestrate this order.
+
+With proper systemd unit dependencies, I think yes.
