@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SullivanNagler" <SullivanNagler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus-prime: fixes for emulation under Rosetta2
-Date: Thu, 22 Oct 2026 09:25:26 +0000
-Message-ID: <576729.c6337388029@nixpkgs.nixlore.dev>
-In-Reply-To: <576729@nixpkgs.nixlore.dev>
-References: <576729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] php: 8.3.35 -> 8.3.36, 8.4.26 -> 8.4.27, 8.5.11 -> 8.5.12
+Date: Thu, 22 Oct 2026 09:47:14 +0000
+Message-ID: <576853.c6337787782@nixpkgs.nixlore.dev>
+In-Reply-To: <576853@nixpkgs.nixlore.dev>
+References: <576853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576729#issuecomment-6337388029
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576853#issuecomment-6337787782
+X-GitHub-Login: SullivanNagler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, thanks for explaining. I'm just barely familiar with rosetta emulation. I'm putting this on draft mode so we can focus on https://github.com/NixOS/nixpkgs/pull/575988 by @Mop-u , please `git checkout master && git pull && git checkout quartus-pro && git rebase master` when https://github.com/NixOS/nixpkgs/pull/575988 is merged.
+Hello ! new to nix, i’ve seen the php message pop on my nextcloud server : [https://cert.europa.eu/publications/security-advisories/2026-018](https://cert.europa.eu/publications/security-advisories/2026-018) 
+So i’ve tried an update : after nix flake update unstable and a rebuild, my nextcloud is still on 8.4.26 and not 8.4.27. 
+Any idea if it’s my fault ? Thx for your time and effort. Sullivan (idkn if i’m in the good place for this message)
