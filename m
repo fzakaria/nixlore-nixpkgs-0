@@ -1,12 +1,12 @@
 From: "Alexander Sergeev" <etc9053@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lazarus: add darwin support
-Date: Thu, 22 Oct 2026 08:19:55 +0000
-Message-ID: <577231.patch.31ae80bee9df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lazarus: fix tomboy-ng and ultrastardx builds
+Date: Thu, 22 Oct 2026 08:19:56 +0000
+Message-ID: <577231.patch.76390bb2d75d@nixpkgs.nixlore.dev>
 In-Reply-To: <577231@nixpkgs.nixlore.dev>
 References: <577231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577231/commits/31ae80bee9dfaef1f904177a9cefc54c7202be4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577231/commits/76390bb2d75d0c46f60a1850eb5885e306d629ad
 X-GitHub-Login: Gordon01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,192 +15,116 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: Copilot SDK in VS Code (GPT 6.1 Sol)
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 ---
- pkgs/development/compilers/fpc/default.nix  |  11 +++
- pkgs/development/compilers/fpc/lazarus.nix  | 103 +++++++++++---------
- pkgs/development/compilers/fpc/libqtpas.nix |   3 +
- 3 files changed, 72 insertions(+), 45 deletions(-)
+ pkgs/by-name/to/tomboy-ng/package.nix      | 19 ++++++++++++++++---
+ pkgs/by-name/ul/ultrastardx/package.nix    |  4 ++--
+ pkgs/development/compilers/fpc/default.nix | 17 ++++++++---------
+ pkgs/development/compilers/fpc/lazarus.nix |  1 +
+ 4 files changed, 27 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/compilers/fpc/default.nix b/pkgs/development/compilers/fpc/default.nix
-index 4d7b8870b576..17af57796c4a 100644
---- a/pkgs/development/compilers/fpc/default.nix
-+++ b/pkgs/development/compilers/fpc/default.nix
-@@ -93,6 +93,17 @@ stdenv.mkDerivation rec {
-     # to resolve the location of /etc
-     mkdir -p $out/etc
-     $out/lib/fpc/*/samplecfg $out/lib/fpc/${version} $out/etc
+diff --git a/pkgs/by-name/to/tomboy-ng/package.nix b/pkgs/by-name/to/tomboy-ng/package.nix
+index 443e09461e45..aa26752bf8ed 100644
+--- a/pkgs/by-name/to/tomboy-ng/package.nix
++++ b/pkgs/by-name/to/tomboy-ng/package.nix
+@@ -35,9 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     fpc
+     lazarus-qt6
+-    autoPatchelfHook
+     qt6Packages.wrapQtAppsHook
+-  ];
++  ]
++  ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
+ 
+   buildInputs = [
+     cairo
+@@ -50,7 +50,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [ ./simplify-build-script.patch ];
+ 
+-  postPatch = "ln -s ${finalAttrs.kcontrols} kcontrols";
++  postPatch = ''
++    ln -s ${finalAttrs.kcontrols} kcontrols
 +  ''
 +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    for cfg in $out/lib/fpc/etc/fpc.cfg $out/etc/fpc.cfg; do
-+      # Replace the Command Line Tools SDK path with the Nix SDK.
-+      # Remove the Command Line Tools binary search path (-FD) to use PATH.
-+      # Remove the Xcode binary search path (-FD) to use PATH.
-+      substituteInPlace "$cfg" \
-+        --replace-fail "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk" "$SDKROOT" \
-+        --replace-fail "-FD/Library/Developer/CommandLineTools/usr/bin" "" \
-+        --replace-fail "-FD/Applications/Xcode.app/Contents/Developer/usr/bin" ""
-+    done
++    substituteInPlace buildit.bash \
++      --replace-fail 'OS="linux"' 'OS="darwin"' \
++      --replace-fail 'FPCKOPT=" -B' 'FPCKOPT=" -dLCL -dLCL$WIDGET -B' \
++      --replace-fail '-Fi$LAZ_DIR/components/printers/unix ' \
++        '-Fi$LAZ_DIR/components/printers/unix -Fi$LAZ_DIR/components/printers/qt '
++  '';
+ 
+   # The build script checks for magic files like `Qt5` or `Qt6`
+   # in order to determine which graphical toolkit tomboy-ng will
+@@ -58,6 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # https://github.com/tomboy-notes/tomboy-ng/blob/619da85e4e11a7d20cd7f050b6b9d960a0e11a38/scripts/PKGBUILD.Qt6#L74
+   preBuild = ''
+     touch Qt6
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # Set here rather than in `env` so the shell expands `$SDKROOT`.
++    export NIX_LDFLAGS+=" -F${lib.getLib qt6Packages.libqtpas}/lib -syslibroot $SDKROOT"
+   '';
+ 
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+diff --git a/pkgs/by-name/ul/ultrastardx/package.nix b/pkgs/by-name/ul/ultrastardx/package.nix
+index 18627d72622a..3cf371aeb273 100644
+--- a/pkgs/by-name/ul/ultrastardx/package.nix
++++ b/pkgs/by-name/ul/ultrastardx/package.nix
+@@ -85,8 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     make macos-app
+     mkdir -p "$out/Applications" "$out/bin"
+-    cp -R UltraStarDeluxe.app "$out/Applications/"
+-    ln -s "$out/Applications/UltraStarDeluxe.app/Contents/MacOS/ultrastardx" \
++    cp -R "UltraStar Deluxe.app" "$out/Applications/"
++    ln -s "$out/Applications/UltraStar Deluxe.app/Contents/MacOS/ultrastardx" \
+           "$out/bin/ultrastardx"
+   ''
+   + lib.optionalString stdenv.hostPlatform.isLinux ''
+diff --git a/pkgs/development/compilers/fpc/default.nix b/pkgs/development/compilers/fpc/default.nix
+index 17af57796c4a..7a502b24582e 100644
+--- a/pkgs/development/compilers/fpc/default.nix
++++ b/pkgs/development/compilers/fpc/default.nix
+@@ -39,6 +39,11 @@ stdenv.mkDerivation rec {
+ 
+   glibc = stdenv.cc.libc.out;
+ 
++  # fpc only uses clang to assemble and link, so every cc-wrapper flag is reported as unused
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    NIX_CFLAGS_COMPILE = "-Wno-unused-command-line-argument";
++  };
++
+   # Patch paths for linux systems. Other platforms will need their own patches.
+   patches = [
+     ./mark-paths.patch # mark paths for later substitution in postPatch
+@@ -95,15 +100,9 @@ stdenv.mkDerivation rec {
+     $out/lib/fpc/*/samplecfg $out/lib/fpc/${version} $out/etc
+   ''
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    for cfg in $out/lib/fpc/etc/fpc.cfg $out/etc/fpc.cfg; do
+-      # Replace the Command Line Tools SDK path with the Nix SDK.
+-      # Remove the Command Line Tools binary search path (-FD) to use PATH.
+-      # Remove the Xcode binary search path (-FD) to use PATH.
+-      substituteInPlace "$cfg" \
+-        --replace-fail "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk" "$SDKROOT" \
+-        --replace-fail "-FD/Library/Developer/CommandLineTools/usr/bin" "" \
+-        --replace-fail "-FD/Applications/Xcode.app/Contents/Developer/usr/bin" ""
+-    done
++    # Remove the Xcode binary search path.
++    substituteInPlace "$out/etc/fpc.cfg" \
++      --replace-fail "-FD/Applications/Xcode.app/Contents/Developer/usr/bin" ""
    '';
  
    passthru = {
 diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
-index 6b13bd280e21..2d5daf437d23 100644
+index 2d5daf437d23..423a8304f0a0 100644
 --- a/pkgs/development/compilers/fpc/lazarus.nix
 +++ b/pkgs/development/compilers/fpc/lazarus.nix
-@@ -40,9 +40,54 @@ let
-     )
-   );
- 
--  LCL_PLATFORM = if withQt then "qt${qtVersion}" else "gtk3";
-+  LCL_PLATFORM =
-+    if withQt then
-+      "qt${qtVersion}"
-+    else if stdenv.hostPlatform.isDarwin then
-+      "cocoa"
-+    else
-+      "gtk3";
- 
-   qtVersion = lib.versions.major qtbase.version;
-+  linuxBuildInputs = [
-+    # GTK is required on Linux even when building the Qt variant.
-+    gtk3
-+    glib
-+    libxi
-+    xorgproto
-+    libx11
-+    libxext
-+    pango
-+    atk
-+    gdk-pixbuf
-+    harfbuzz
-+  ];
-+
-+  linkerFlags =
-+    if stdenv.hostPlatform.isDarwin then
-+      [ "-syslibroot $SDKROOT" ] ++ lib.optional withQt "-F${lib.getLib libqtpas}/lib"
-+    else
-+      [
-+        "-L${lib.getLib stdenv.cc.cc}/lib"
-+        "-lX11"
-+        "-lXext"
-+        "-lXi"
-+        "-latk-1.0"
-+        "-lc"
-+        "-lcairo"
-+        "-lgcc_s"
-+        "-lgdk-3"
-+        "-lgdk_pixbuf-2.0"
-+        "-lglib-2.0"
-+        "-lgtk-3"
-+        "-lpango-1.0"
-+        "-lharfbuzz"
-+        "-lharfbuzz-gobject"
-+      ]
-+      ++ lib.optionals withQt [
-+        "-L${lib.getLib libqtpas}/lib"
-+        "-lQt${qtVersion}Pas"
-+      ];
- in
- stdenv.mkDerivation rec {
-   pname = "lazarus-${LCL_PLATFORM}";
-@@ -58,20 +103,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [
--    # we need gtk unconditionally as that is the default target when building applications with lazarus
-     fpc
--    gtk3
--    glib
--    libxi
--    xorgproto
--    libx11
--    libxext
--    pango
--    atk
-     stdenv.cc
--    gdk-pixbuf
--    harfbuzz
-   ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux linuxBuildInputs
-   ++ lib.optionals withQt [
-     libqtpas
-     qtbase
-@@ -95,34 +130,10 @@ stdenv.mkDerivation rec {
-     "bigide"
-   ];
- 
--  env = {
--    inherit LCL_PLATFORM;
--    NIX_LDFLAGS = toString (
--      [
--        "-L${lib.getLib stdenv.cc.cc}/lib"
--        "-lX11"
--        "-lXext"
--        "-lXi"
--        "-latk-1.0"
--        "-lc"
--        "-lcairo"
--        "-lgcc_s"
--        "-lgdk-3"
--        "-lgdk_pixbuf-2.0"
--        "-lglib-2.0"
--        "-lgtk-3"
--        "-lpango-1.0"
--        "-lharfbuzz"
--        "-lharfbuzz-gobject"
--      ]
--      ++ lib.optionals withQt [
--        "-L${lib.getLib libqtpas}/lib"
--        "-lQt${qtVersion}Pas"
--      ]
--    );
--  };
-+  env = { inherit LCL_PLATFORM; };
+@@ -133,6 +133,7 @@ stdenv.mkDerivation rec {
+   env = { inherit LCL_PLATFORM; };
  
    preBuild = ''
-+    export NIX_LDFLAGS="${toString linkerFlags}"
++    # Set here rather than in `env` so the shell expands `$SDKROOT`.
+     export NIX_LDFLAGS="${toString linkerFlags}"
      mkdir -p $out/share "$out/lazarus"
      tar xf ${fpc.src} --strip-components=1 -C $out/share -m
-     substituteInPlace ide/packages/ideconfig/include/unix/lazbaseconf.inc \
-@@ -139,12 +150,14 @@ stdenv.mkDerivation rec {
-         --prefix NIX_LDFLAGS_${binutils.suffixSalt} ' ' "${ldFlags}" \
-         --prefix LCL_PLATFORM ' ' "$LCL_PLATFORM" \
-         --prefix PATH ':' "${
--          lib.makeBinPath [
--            fpc
--            gdb
--            gnumake
--            binutils
--          ]
-+          lib.makeBinPath (
-+            [
-+              fpc
-+              gnumake
-+              binutils
-+            ]
-+            ++ lib.optional stdenv.hostPlatform.isLinux gdb
-+          )
-         }"
-     '';
- 
-@@ -153,6 +166,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.lazarus.freepascal.org";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ raskin ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ [ "aarch64-darwin" ];
-   };
- }
-diff --git a/pkgs/development/compilers/fpc/libqtpas.nix b/pkgs/development/compilers/fpc/libqtpas.nix
-index 19b561de532c..32307b1cf1d9 100644
---- a/pkgs/development/compilers/fpc/libqtpas.nix
-+++ b/pkgs/development/compilers/fpc/libqtpas.nix
-@@ -24,6 +24,9 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [ qmake ];
- 
-+  # Tell qmake to embed an absolute library path on macOS.
-+  qmakeFlags = lib.optional stdenv.hostPlatform.isDarwin "QMAKE_SONAME_PREFIX=${placeholder "out"}/lib";
-+
-   buildInputs = [
-     qtbase
-   ]
