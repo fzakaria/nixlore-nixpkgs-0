@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mmdbctl: 1.5.0 -> 1.5.1
-Date: Thu, 22 Oct 2026 06:15:41 +0000
-Message-ID: <577200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mmdbctl: 1.5.0 -> 1.5.1
+Date: Thu, 22 Oct 2026 06:15:42 +0000
+Message-ID: <577200.patch.13e0446cd399@nixpkgs.nixlore.dev>
+In-Reply-To: <577200@nixpkgs.nixlore.dev>
+References: <577200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577200/commits/13e0446cd3998328e5fbb6a8d4417575bf24bfad
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #576609.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5a89e9449a097b67b7f9d3e8b9ded67620bba220)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577200
-base-commit: 1943587ff52137aafc0868160ac0c442fe8d5de1
+ pkgs/by-name/mm/mmdbctl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mm/mmdbctl/package.nix b/pkgs/by-name/mm/mmdbctl/package.nix
+index 5e24fa92c581..3a60b7ceefeb 100644
+--- a/pkgs/by-name/mm/mmdbctl/package.nix
++++ b/pkgs/by-name/mm/mmdbctl/package.nix
+@@ -11,13 +11,13 @@
+ 
+ buildGoModule rec {
+   pname = "mmdbctl";
+-  version = "1.5.0";
++  version = "1.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ipinfo";
+     repo = "mmdbctl";
+     tag = "mmdbctl-${version}";
+-    hash = "sha256-trKOMoTZqzzwiFjxM0l7+/IZucTyESi2RQ7EmsPjlvE=";
++    hash = "sha256-5b7iHeR93afErMZLKbHVgDGVNHjK/QoUDhsX4v1vl8A=";
+   };
+ 
+   vendorHash = "sha256-vWb0K79p6F2r/qUgVDh9BBaKix2VM6hv4sK9oHIrHT4=";
