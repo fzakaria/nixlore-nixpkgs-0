@@ -1,73 +1,84 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pizauth: update webpki
-Date: Thu, 22 Oct 2026 11:36:21 +0000
-Message-ID: <577301.patch.b6e0b4e47c0e@nixpkgs.nixlore.dev>
-In-Reply-To: <577301@nixpkgs.nixlore.dev>
-References: <577301@nixpkgs.nixlore.dev>
+Subject: Dulwich before 1.2.9 Infinite Loop DoS via Pack.resolve_object
+Date: Thu, 22 Oct 2026 11:36:22 +0000
+Message-ID: <577302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577301/commits/b6e0b4e47c0e8f3f7336bd421eee10dcfb6f89d7
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577302
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pizauth/package.nix         |  8 +++++-
- pkgs/by-name/pi/pizauth/update-webpki.patch | 28 +++++++++++++++++++++
- 2 files changed, 35 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/pi/pizauth/update-webpki.patch
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3115)
 
-diff --git a/pkgs/by-name/pi/pizauth/package.nix b/pkgs/by-name/pi/pizauth/package.nix
-index ce5309a303f0..666c982a4812 100644
---- a/pkgs/by-name/pi/pizauth/package.nix
-+++ b/pkgs/by-name/pi/pizauth/package.nix
-@@ -17,7 +17,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-e9YBeYMC9tfxZoXZi/QBW3FO5V6BAe7RSvVWs7rv0PI=";
-   };
- 
--  cargoHash = "sha256-9cDVbDCb8vY6KxreyiMX3gp13bXZpxTQOwYbk6TEVpc=";
-+  cargoPatches = [
-+    # rustls-webpki 0.103.8 -> 0.103.16
-+    # webpki-roots 1.0.4 -> 1.0.10
-+    ./update-webpki.patch
-+  ];
-+
-+  cargoHash = "sha256-6keatpdXyRql9wvYep7eBHzMJZlkoDbGakoBV52gRAE=";
- 
-   preConfigure = ''
-     substituteInPlace lib/systemd/user/pizauth.service \
-diff --git a/pkgs/by-name/pi/pizauth/update-webpki.patch b/pkgs/by-name/pi/pizauth/update-webpki.patch
-new file mode 100644
-index 000000000000..8885d7671cd4
---- /dev/null
-+++ b/pkgs/by-name/pi/pizauth/update-webpki.patch
-@@ -0,0 +1,28 @@
-+diff --git a/Cargo.lock b/Cargo.lock
-+index e26e8e5..44ca41a 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -1057,9 +1057,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "rustls-webpki"
-+-version = "0.103.8"
-++version = "0.103.16"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "2ffdfa2f5286e2247234e03f680868ac2815974dc39e00ea15adc445d0aafe52"
-++checksum = "4443b1b6d39d7c663139942cc4558262562d2c84123bb6282ef177009ca8b281"
-+ dependencies = [
-+  "ring",
-+  "rustls-pki-types",
-+@@ -1539,9 +1539,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "webpki-roots"
-+-version = "1.0.4"
-++version = "1.0.10"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "b2878ef029c47c6e8cf779119f20fcf52bde7ad42a731b2a304bc221df17571e"
-++checksum = "1c1c8e20c8a38fc7d65abfe74eb7280e4aa667e8eec8bc84996d2874810748d9"
-+ dependencies = [
-+  "rustls-pki-types",
-+ ]
+## [CVE-2026-114095](https://tracker.security.nixos.org/suggestions/by-id/59598) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-114095))
+
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**Dulwich before 1.2.9 Infinite Loop DoS via Pack.resolve_object**
+Dulwich before 1.2.9 contains a denial of service vulnerability in Pack.resolve_object that allows attackers to cause infinite recursion via self-referential OFS_DELTA objects. Attackers can supply a malicious packfile with an OFS_DELTA delta_offset of 0 to exhaust CPU during clone, fetch, or cat-file operations.
+
+### References
+
+- [GitHub Security Advisory (GHSA-35mr-4567-66vg)](https://github.com/jelmer/dulwich/security/advisories/GHSA-35mr-4567-66vg) (`vendor-advisory`)
+- [VulnCheck Advisory: Dulwich before 1.2.9 Infinite Loop DoS via Pack.resolve_object](https://www.vulncheck.com/advisories/dulwich-before-1.2.9-infinite-loop-dos-via-pack-resolve-object) (`third-party-advisory`)
+
+### Additional comment
+```
+Needs some backports on 26.05
+```
+## Affected packages
+
+- `python313Packages.dulwich` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.dulwich+in%3Atitle+-%3E+in%3Atitle))
+  - 1.2.17@master
+  - 0.24.1@release-25.11
+  - 1.2.6@release-26.05
+- `python314Packages.dulwich` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.dulwich+in%3Atitle+-%3E+in%3Atitle))
+  - 1.2.17@master
+  - 1.2.6@release-26.05
+
+## Affected package maintainers
+
+@k0ral, @sarahec
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/577302
