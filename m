@@ -1,13 +1,13 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chipwhisperer: 5.7.0 -> 6.1.0
-Date: Thu, 22 Oct 2026 21:16:19 +0000
-Message-ID: <577408.c6351495589@nixpkgs.nixlore.dev>
-In-Reply-To: <577408@nixpkgs.nixlore.dev>
-References: <577408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.17.1 -> 0.17.2
+Date: Thu, 22 Oct 2026 21:17:25 +0000
+Message-ID: <577529.c6351515276@nixpkgs.nixlore.dev>
+In-Reply-To: <577529@nixpkgs.nixlore.dev>
+References: <577529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577408#issuecomment-6351495589
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577529#issuecomment-6351515276
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,34 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 577408`
-Commit: `45c07a2e1c22c2b39690eba932c3bb73f4e8a69d`
+Command: `nixpkgs-review pr 577529 --package ruff.tests --package ruff`
+Commit: `13c88f9f2b9ba649cb92ef71b9e434d805ccfaf1`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 1 test built:
 
-- python314Packages.chipwhisperer
-- python313Packages.chipwhisperer
+- ruff.tests.nixos-test-driver-busybox
+
+  ✅ 1 package built:
+
+- ruff
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- ruff.tests.nixos-test-driver-busybox
+
+  ✅ 1 package built:
+
+- ruff
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- ruff
