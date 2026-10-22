@@ -1,32 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fangfrisch: 1.9.2 -> 1.9.3
-Date: Thu, 22 Oct 2026 13:00:07 +0000
-Message-ID: <577361.c6341367131@nixpkgs.nixlore.dev>
-In-Reply-To: <577361@nixpkgs.nixlore.dev>
-References: <577361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-roborock: 7.12.2 -> 7.13.0
+Date: Thu, 22 Oct 2026 13:00:25 +0000
+Message-ID: <577353.r5614565123@nixpkgs.nixlore.dev>
+In-Reply-To: <577353@nixpkgs.nixlore.dev>
+References: <577353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577361#issuecomment-6341367131
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577353#pullrequestreview-5614565123
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 577361`
-Commit: `e41e0b796a52dc24d209633f765349cde7d62e89`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 1 package built:
-
-- fangfrisch
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
