@@ -1,49 +1,103 @@
-From: "LazyStability" <LazyStability@users.noreply.github.com>
+From: "LazyStability" <LazilyStable@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pass-checkup: drop
-Date: Thu, 22 Oct 2026 20:46:09 +0000
-Message-ID: <577530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pass-checkup: drop
+Date: Thu, 22 Oct 2026 20:46:10 +0000
+Message-ID: <577530.patch.4310adbc120c@nixpkgs.nixlore.dev>
+In-Reply-To: <577530@nixpkgs.nixlore.dev>
+References: <577530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577530/commits/4310adbc120cbae85531209b97add83eace3bd3b
 X-GitHub-Login: LazyStability
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package status is unmaintained as by the readme and the project is archived since November of 2024. There also exists the already packaged [pass audit](https://github.com/roddhjav/pass-audit) as an alternative.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577530
-base-commit: 9765c0d28c11ec7aa10f43577928dde13b7deed4
+ pkgs/by-name/pa/pass/extensions/checkup.nix | 51 ---------------------
+ pkgs/by-name/pa/pass/extensions/default.nix |  2 +-
+ pkgs/by-name/pa/passage/package.nix         |  1 -
+ 3 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/by-name/pa/pass/extensions/checkup.nix
+
+diff --git a/pkgs/by-name/pa/pass/extensions/checkup.nix b/pkgs/by-name/pa/pass/extensions/checkup.nix
+deleted file mode 100644
+index 689525089b89..000000000000
+--- a/pkgs/by-name/pa/pass/extensions/checkup.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  curl,
+-  findutils,
+-  gnugrep,
+-  gnused,
+-  shellcheck,
+-}:
+-
+-let
+-  pname = "pass-checkup";
+-  version = "0.2.2";
+-in
+-stdenv.mkDerivation {
+-  inherit pname version;
+-
+-  src = fetchFromGitHub {
+-    owner = "etu";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "1p65yxr00k35g4bnagszp8i03pmhnrcmipgrdsawps2ba8faqp6r";
+-  };
+-
+-  nativeBuildInputs = [ shellcheck ];
+-
+-  postPatch = ''
+-    substituteInPlace checkup.bash \
+-      --replace curl ${curl}/bin/curl \
+-      --replace find ${findutils}/bin/find \
+-      --replace grep ${gnugrep}/bin/grep \
+-      --replace sed ${gnused}/bin/sed
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -D -m755 checkup.bash $out/lib/password-store/extensions/checkup.bash
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Pass extension to check against the Have I been pwned API to see if your passwords are publicly leaked or not";
+-    homepage = "https://github.com/etu/pass-checkup";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ etu ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/by-name/pa/pass/extensions/default.nix b/pkgs/by-name/pa/pass/extensions/default.nix
+index 63eb93a890fc..2e635a782254 100644
+--- a/pkgs/by-name/pa/pass/extensions/default.nix
++++ b/pkgs/by-name/pa/pass/extensions/default.nix
+@@ -6,7 +6,7 @@ in
+ 
+ {
+   pass-audit = callPackage ./audit { };
+-  pass-checkup = callPackage ./checkup.nix { };
++  pass-checkup = throw "'pass-checkup' has been removed as it is archived upstream; use pass audit instead."; # Added 2026-10-19
+   pass-import = callPackage ./import.nix { };
+   pass-otp = callPackage ./otp.nix { };
+   pass-tomb = callPackage ./tomb.nix { };
+diff --git a/pkgs/by-name/pa/passage/package.nix b/pkgs/by-name/pa/passage/package.nix
+index e12e50544994..feb6df4279be 100644
+--- a/pkgs/by-name/pa/passage/package.nix
++++ b/pkgs/by-name/pa/passage/package.nix
+@@ -23,7 +23,6 @@
+ let
+   extensionsNotSupportinPassage = [
+     "pass-audit"
+-    "pass-checkup"
+     "pass-import"
+     "pass-tomb"
+     "pass-update"
