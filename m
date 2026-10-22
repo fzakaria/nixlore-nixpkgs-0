@@ -1,34 +1,47 @@
 From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] source-code-pro: add maintainer
-Date: Thu, 22 Oct 2026 19:16:55 +0000
-Message-ID: <577497.patch.64891e5f1ea6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] source-code-pro: use installFontsHook
+Date: Thu, 22 Oct 2026 19:16:56 +0000
+Message-ID: <577497.patch.bcea6d83389c@nixpkgs.nixlore.dev>
 In-Reply-To: <577497@nixpkgs.nixlore.dev>
 References: <577497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577497/commits/64891e5f1ea69a4c363f134f0a1924faf35d3d44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577497/commits/bcea6d83389c7b2d15d9e584e3971820673973f4
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/source-code-pro/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/so/source-code-pro/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/so/source-code-pro/package.nix b/pkgs/by-name/so/source-code-pro/package.nix
-index dd6b4130afa6..5bfc8aafd2a0 100644
+index 5bfc8aafd2a0..9e505598ae4a 100644
 --- a/pkgs/by-name/so/source-code-pro/package.nix
 +++ b/pkgs/by-name/so/source-code-pro/package.nix
-@@ -24,7 +24,10 @@ stdenvNoCC.mkDerivation rec {
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchzip,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+@@ -14,13 +15,9 @@ stdenvNoCC.mkDerivation rec {
+     hash = "sha256-+BnfmD+AjObSoVxPvFAqbnMD2j5qf2YmbXGQtXoaiy0=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm644 OTF/*.otf -t $out/share/fonts/opentype
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [
++    installFonts
++  ];
  
    meta = {
      description = "Monospaced font family for user interface and coding environments";
--    maintainers = with lib.maintainers; [ relrod ];
-+    maintainers = with lib.maintainers; [
-+      relrod
-+      coolcuber
-+    ];
-     platforms = with lib.platforms; all;
-     homepage = "https://adobe-fonts.github.io/source-code-pro/";
-     license = lib.licenses.ofl;
