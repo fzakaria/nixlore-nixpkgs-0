@@ -1,17 +1,15 @@
-From: "xhalo32" <xhalo32@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] make lean4 the canonical lean
-Date: Thu, 22 Oct 2026 19:17:25 +0000
-Message-ID: <575317.r5619608142@nixpkgs.nixlore.dev>
-In-Reply-To: <575317@nixpkgs.nixlore.dev>
-References: <575317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partclone: 0.3.48 -> 0.3.50, adopt
+Date: Thu, 22 Oct 2026 21:04:19 +0000
+Message-ID: <575269.merged.1792703059@nixpkgs.nixlore.dev>
+In-Reply-To: <575269@nixpkgs.nixlore.dev>
+References: <575269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575317#pullrequestreview-5619608142
-X-GitHub-Login: xhalo32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575269
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xhalo32 <xhalo32@users.noreply.github.com>
+Merged into master as ea114808339444e2d08181c0844db5167dc1bb41.
