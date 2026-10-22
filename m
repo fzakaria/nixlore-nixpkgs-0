@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] dprint: 0.56.1 -> 0.57.4
-Date: Thu, 22 Oct 2026 13:51:22 +0000
-Message-ID: <577393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dprint: 0.56.1 -> 0.57.4
+Date: Thu, 22 Oct 2026 13:51:23 +0000
+Message-ID: <577393.patch.8ef486a781a1@nixpkgs.nixlore.dev>
+In-Reply-To: <577393@nixpkgs.nixlore.dev>
+References: <577393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577393/commits/8ef486a781a12a2b85cfd38d60dd0fa5b6d7d287
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #561485.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cc3066d2cfd9ffe3134301e06503f760f4b7e9ec)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577393
-base-commit: 7bf2586eb0e1d732785a9e7afd650ed961786911
+ pkgs/by-name/dp/dprint/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
+index 36ca3736ca46..7eb0d438d877 100644
+--- a/pkgs/by-name/dp/dprint/package.nix
++++ b/pkgs/by-name/dp/dprint/package.nix
+@@ -12,7 +12,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "dprint";
+-  version = "0.56.1";
++  version = "0.57.4";
+ 
+   # Prefer repository rather than crate here
+   #   - They have Cargo.lock in the repository
+@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "dprint";
+     repo = "dprint";
+     tag = finalAttrs.version;
+-    hash = "sha256-jvNI9GgRzVASaMYlQhCdhsK+4WdDEAgjBPaGpT/5ux4=";
++    hash = "sha256-x746fFULv8/Na9JXbpDWbXXqONyQhcg5wOMJ6ntt73Y=";
+   };
+ 
+-  cargoHash = "sha256-Z6IC/nQ3A0E8tFtldMnNuoWpLZwBz0lxRAF6L5vwfUo=";
++  cargoHash = "sha256-8H+znlW7tr59SLcQoh1cA6Bm38ouQ3JJQJffi7Kfj1w=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
