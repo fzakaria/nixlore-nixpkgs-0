@@ -1,26 +1,19 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "Tomuus" <Tomuus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/treewide: reword meta prose
-Date: Thu, 22 Oct 2026 19:53:11 +0000
-Message-ID: <576829.rc4352853008@nixpkgs.nixlore.dev>
-In-Reply-To: <576829.patch.213dd7975641@nixpkgs.nixlore.dev>
-References: <576829@nixpkgs.nixlore.dev> <576829.patch.213dd7975641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2pd: 2.61.0 -> 3.0.0
+Date: Thu, 22 Oct 2026 20:03:29 +0000
+Message-ID: <576614.r5620142158@nixpkgs.nixlore.dev>
+In-Reply-To: <576614@nixpkgs.nixlore.dev>
+References: <576614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576829#discussion_r4352853008
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576614#pullrequestreview-5620142158
+X-GitHub-Login: Tomuus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/images/makediskimage.section.md b/doc/build-helpers/images/makediskimage.section.md
-> @@ -15,7 +15,7 @@ NixOS tests also use this function when preparing the VM. The `cptofs` method is
->  ## Features {#sec-make-disk-image-features}
-> 
->  For reference, read the function signature source code for documentation on arguments: <https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/make-disk-image.nix>.
-> -Features are separated in various sections depending on if you opt for a Nix-store only image or a full NixOS image.
-> +Some features apply only to a Nix-store only image, others only to a full NixOS image.
+Approved.
 
-"apply only to a Nix-store only image" reads strange with the repeated "only", perhaps if "Nix-store-only" were hyphenated it would read better? Or
-```suggestion
-Some features only apply to a Nix-store–only image, while others only apply to a full NixOS image.
-```
+Built and tested on aarch64-linux (Asahi kernel)
+
+Reviewed-by: Tomuus <Tomuus@users.noreply.github.com>
