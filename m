@@ -1,37 +1,17 @@
-From: "Gordon01" <Gordon01@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazarus: add darwin support
-Date: Thu, 22 Oct 2026 09:21:47 +0000
-Message-ID: <577231.c6337318144@nixpkgs.nixlore.dev>
-In-Reply-To: <577231@nixpkgs.nixlore.dev>
-References: <577231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: 2.7.12 -> 2.8.0
+Date: Thu, 22 Oct 2026 09:25:23 +0000
+Message-ID: <577117.rc4346653202@nixpkgs.nixlore.dev>
+In-Reply-To: <577117.rc4346364768@nixpkgs.nixlore.dev>
+References: <577117@nixpkgs.nixlore.dev> <577117.rc4346364768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577231#issuecomment-6337318144
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577117#discussion_r4346653202
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ke/keepassxc/package.nix b/pkgs/by-name/ke/keepassxc/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 577231`
-Commit: `11645b4f55322b41d73175890c21c592dfb854c8`
-
----
-### `aarch64-darwin`
-
-  ✅ 11 packages built:
-
-- fpc
-- lazarus
-- libsForQt5.libqtpas
-- dolbybcsoftwaredecode
-- kdePackages.libqtpas (qt6Packages.libqtpas)
-- lazarus-qt5
-- xidel
-- ultrastardx
-- lazarus-qt6
-- tomboy-ng
-- diffoscope
+Done, added minimal flag as well.
