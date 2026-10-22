@@ -1,71 +1,53 @@
-From: "Defelo" <mail@defelo.de>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anyzig: 2026_03_26 -> 2026_10_20
-Date: Thu, 22 Oct 2026 12:07:13 +0000
-Message-ID: <577341.patch.f1a99c414383@nixpkgs.nixlore.dev>
-In-Reply-To: <577341@nixpkgs.nixlore.dev>
-References: <577341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] chromium,chromedriver: 155.0.8059.84 -> 156.0.8078.47
+Date: Thu, 22 Oct 2026 12:08:29 +0000
+Message-ID: <577342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577341/commits/f1a99c4143832d10e7a7445e215a250984afe703
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577342
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/marler8997/anyzig/releases/tag/v2026_10_20
-Diff: https://github.com/marler8997/anyzig/compare/v2026_03_26...v2026_10_20
----
- pkgs/by-name/an/anyzig/package.nix | 20 +++++++-------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+Manual backport of #576960 because of a merge-conflict caused by #573848
 
-diff --git a/pkgs/by-name/an/anyzig/package.nix b/pkgs/by-name/an/anyzig/package.nix
-index 8be841607ffe..44c8ca521ff5 100644
---- a/pkgs/by-name/an/anyzig/package.nix
-+++ b/pkgs/by-name/an/anyzig/package.nix
-@@ -1,18 +1,18 @@
- {
-   lib,
--  stdenvNoCC,
-+  stdenv,
-   fetchFromGitHub,
--  zig_0_14,
-+  zig_0_17,
-   nix-update-script,
- }:
- 
- let
--  zig = zig_0_14;
-+  zig = zig_0_17;
- in
- 
--stdenvNoCC.mkDerivation (finalAttrs: {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "anyzig";
--  version = "2026_03_26";
-+  version = "2026_10_20";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -21,20 +21,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "marler8997";
-     repo = "anyzig";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MQWFKVXsJdv/kV9Kn0GexiSLNDJdd9IGN9rQa2lhF6k=";
-+    hash = "sha256-pQbMU7fR5bVT4Tgxq6kR0/uRgW0EpSkyWyZVTUXsHgM=";
-   };
- 
--  postPatch = ''
--    substituteInPlace build.zig.zon --replace-fail \
--      '12201a08d7eff7619c8eb8284691a3ff959861b4bdd87216f180ed136672fb4ea26f' \
--      'zipcmdline-0.0.0-AAAAAKBaAAAaCNfv92GcjrgoRpGj_5WYYbS92HIW8YDt'
--  '';
--
-   nativeBuildInputs = [ zig ];
- 
-   zigDeps = zig.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-BeCa4IrFbb/bsz+ZuhKRUb9wV8a+JV/11FOBt8JJOKA=";
-+    hash = "sha256-UHKvzdYb7akR87WucYdCa/hlfo+KQxV8BSug7BbIkHk=";
-   };
- 
-   postConfigure = ''
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+	  - [x] chromium
+	  - [x] chromedriver
+  - [x] aarch64-linux
+	  - [x] chromium
+	  - [x] chromedriver
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests] (`nixosTests.chromium`).
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577342
+base-commit: 9b41269a647062b646a63ec20c1d6ae20bd74c5a
