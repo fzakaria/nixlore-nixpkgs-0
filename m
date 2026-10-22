@@ -1,95 +1,15 @@
-From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] nixos/tests/wanderer: init
-Date: Thu, 22 Oct 2026 11:20:34 +0000
-Message-ID: <577289.patch.4a681bb09098@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] gitlab: 19.4.2 -> 19.4.3 (#576978)
+Date: Thu, 22 Oct 2026 11:20:35 +0000
+Message-ID: <577289.patch.11383b1b5cda@nixpkgs.nixlore.dev>
 In-Reply-To: <577289@nixpkgs.nixlore.dev>
 References: <577289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/4a681bb09098cbab468a909e8007bd6287c44853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/11383b1b5cda303b06466971aca3015ced7d5df1
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on the test from #552684.
-
-Co-authored-by: Maarten Behn <nixpkgs@stroby.org>
----
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/wanderer.nix  | 54 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 55 insertions(+)
- create mode 100644 nixos/tests/wanderer.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 89399caf861c..38c82878339c 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -2015,6 +2015,7 @@ in
-   vsftpd = runTest ./vsftpd.nix;
-   waagent = runTest ./waagent.nix;
-   wakapi = runTest ./wakapi.nix;
-+  wanderer = runTest ./wanderer.nix;
-   warpgate = runTest ./warpgate.nix;
-   warzone2100 = runTest ./warzone2100.nix;
-   wastebin = runTest ./wastebin.nix;
-diff --git a/nixos/tests/wanderer.nix b/nixos/tests/wanderer.nix
-new file mode 100644
-index 000000000000..75e98dde558e
---- /dev/null
-+++ b/nixos/tests/wanderer.nix
-@@ -0,0 +1,54 @@
-+{ pkgs, lib, ... }:
-+{
-+  name = "wanderer";
-+  meta.maintainers = with lib.maintainers; [ charludo ];
-+
-+  nodes.machine = {
-+    services.meilisearch.masterKeyFile = pkgs.writeText "meili-master-key" "a-very-secret-meili-master-key-123456789";
-+
-+    services.wanderer = {
-+      enable = true;
-+      settings.ORIGIN = "http://localhost:3000";
-+      secrets = {
-+        POCKETBASE_ENCRYPTION_KEY = pkgs.writeText "encryption-key" "12345678901234567890123456789012";
-+        POCKETBASE_PROXY_SECRET = pkgs.writeText "proxy-secret" "proxy-secret";
-+      };
-+      plugins = [ pkgs.wanderer.plugins.komoot ];
-+      about = ''
-+        # Welcome to the NixOS test instance
-+
-+        nixos-about-marker
-+      '';
-+    };
-+  };
-+
-+  testScript =
-+    #python
-+    ''
-+      import json
-+
-+      machine.wait_for_unit("meilisearch.service")
-+      machine.wait_for_unit("wanderer.service")
-+      machine.wait_for_unit("wanderer-web.service")
-+      machine.wait_for_open_port(8090)
-+      machine.wait_for_open_port(3000)
-+
-+      machine.succeed("curl -fsS http://127.0.0.1:8090/api/health")
-+      machine.succeed("curl -fsS http://localhost:3000/ | grep -i wanderer")
-+
-+      with subtest("about section is overridden"):
-+          for encoding in ["br", "gzip", "identity"]:
-+              headers = machine.succeed(f"curl -fsS -o /dev/null -D - -H 'Accept-Encoding: {encoding}' http://localhost:3000/md/about.md")
-+              if encoding != "identity":
-+                  assert f"content-encoding: {encoding}" in headers.lower(), headers
-+              machine.succeed(f"curl -fsS --compressed -H 'Accept-Encoding: {encoding}' http://localhost:3000/md/about.md | grep -x nixos-about-marker")
-+
-+      with subtest("plugins are discovered"):
-+          credentials = json.dumps({"username": "test", "email": "test@example.com", "password": "password1234", "passwordConfirm": "password1234"})
-+          machine.succeed(f"curl -fsS -H 'Content-Type: application/json' -d '{credentials}' http://127.0.0.1:8090/api/collections/users/records")
-+          login = json.dumps({"identity": "test@example.com", "password": "password1234"})
-+          token = json.loads(machine.succeed(f"curl -fsS -H 'Content-Type: application/json' -d '{login}' http://127.0.0.1:8090/api/collections/users/auth-with-password"))["token"]
-+          plugins = json.loads(machine.succeed(f"curl -fsS -H 'Authorization: {token}' http://127.0.0.1:8090/plugins"))["items"]
-+          assert [p["id"] for p in plugins] == ["komoot"], plugins
-+    '';
-+}
+[nixlore: commit 11383b1b5cda303b06466971aca3015ced7d5df1 is a merge and has no patch of its own.]
