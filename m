@@ -1,72 +1,62 @@
-From: "Josep Bigorra" <jjbigorra@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lambdock: 0.6.7 -> 0.7.5
-Date: Thu, 22 Oct 2026 13:46:39 +0000
-Message-ID: <577392.patch.4179caf6f91e@nixpkgs.nixlore.dev>
-In-Reply-To: <577392@nixpkgs.nixlore.dev>
-References: <577392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntpsec: 1.2.5 -> 1.2.6
+Date: Thu, 22 Oct 2026 13:49:04 +0000
+Message-ID: <577360.c6342388656@nixpkgs.nixlore.dev>
+In-Reply-To: <577360@nixpkgs.nixlore.dev>
+References: <577360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577392/commits/4179caf6f91e88af9d1c5bf629812dcb7449a3b6
-X-GitHub-Login: jjba23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577360#issuecomment-6342388656
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new release adds pure-Scheme and expanded C test suites and fixes an
-out-of-bounds read when scoping short CSS selectors.
+## :white_check_mark: `nixpkgs-review` result
 
-The tests now resolve icons through the GTK icon theme, so run them with
-hicolor and adwaita in XDG_DATA_DIRS instead of aborting on the missing
-theme.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 577360`
+Commit: [`26ecd1576dd95ff1422343a4ebab2c51046c4581`](https://github.com/NixOS/nixpkgs/commit/26ecd1576dd95ff1422343a4ebab2c51046c4581) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26ecd1576dd95ff1422343a4ebab2c51046c4581..pull/577360/head))
+Merge: [`2cbcf2c9919ddbd49fc690d77fab46f072843be7`](https://github.com/NixOS/nixpkgs/commit/2cbcf2c9919ddbd49fc690d77fab46f072843be7)
+
+Triggered by @wegank (9713184)
+Logs: https://github.com/wegank/nixpkgs-review-gha/actions/runs/39789741982/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
+  ' \
+  /nix/store/mscdgy9yhwsprzp5k85qpagd5vj9x58w-ntpsec-1.2.6-doc \
+  /nix/store/db7jap6lgp5yz7z28swrf91bvi40q7ik-ntpsec-1.2.6-man \
+  /nix/store/qcvlw33hdv5dviwya9b2lv8cjhipjplb-ntpsec-1.2.6
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
+  ' \
+  /nix/store/vsd3gb1xh7rps4lbziwcqyfj5ixs7n5r-ntpsec-1.2.6-man \
+  /nix/store/8f6qz5abp3i65d0crmadvwd6m86lhq5b-ntpsec-1.2.6 \
+  /nix/store/l5xsfl869k8hwv4sh5x10cw2sm0rgqrg-ntpsec-1.2.6-doc
+```
 ---
- pkgs/by-name/la/lambdock/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/la/lambdock/package.nix b/pkgs/by-name/la/lambdock/package.nix
-index 4081dfd58f4a..d214e2e38f91 100644
---- a/pkgs/by-name/la/lambdock/package.nix
-+++ b/pkgs/by-name/la/lambdock/package.nix
-@@ -11,6 +11,8 @@
-   xvfb-run,
-   dbus,
-   fontconfig,
-+  hicolor-icon-theme,
-+  adwaita-icon-theme,
-   gtk4,
-   gtk4-layer-shell,
-   guile,
-@@ -21,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lambdock";
--  version = "0.6.7";
-+  version = "0.7.5";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -30,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "jjba23";
-     repo = "lambdock";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0Ca2twkV6lKdqlw5jp8/bzE5lBoGhR8zaECRRg2wWrY=";
-+    hash = "sha256-C+t8rbv/2sfAyO0cLWi+ydWBNZhilFPERkZhwoe0mUo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -57,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
-     xvfb-run
-     dbus
-     fontconfig
-+    hicolor-icon-theme
-+    adwaita-icon-theme
-   ];
- 
-   checkPhase = ''
-@@ -66,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-     export HOME=$TMPDIR
-     export XDG_RUNTIME_DIR=$TMPDIR
-     export FONTCONFIG_FILE=${fontconfig.out}/etc/fonts/fonts.conf
-+    export XDG_DATA_DIRS=${hicolor-icon-theme}/share:${adwaita-icon-theme}/share
- 
-     # Disable accessibility bus queries and force GTK to use X11 under Xvfb
-     export GTK_A11Y=none
+- ntpsec
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ntpsec
