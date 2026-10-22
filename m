@@ -1,15 +1,15 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] wealthfolio: use system CA certificates (#576820)
-Date: Thu, 22 Oct 2026 11:21:49 +0000
-Message-ID: <577289.patch.e041c11787c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] pbm: 1.5.1 -> 1.5.2 (#573171)
+Date: Thu, 22 Oct 2026 11:21:50 +0000
+Message-ID: <577289.patch.98d24fce945f@nixpkgs.nixlore.dev>
 In-Reply-To: <577289@nixpkgs.nixlore.dev>
 References: <577289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/e041c11787c1ed653bf28cc0101aeb9c27321e19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577289/commits/98d24fce945f3e31a4ad30e21cb8de824fba9868
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e041c11787c1ed653bf28cc0101aeb9c27321e19 is a merge and has no patch of its own.]
+[nixlore: commit 98d24fce945f3e31a4ad30e21cb8de824fba9868 is a merge and has no patch of its own.]
