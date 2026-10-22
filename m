@@ -1,27 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ijq: 1.4.0 -> 1.4.2
-Date: Thu, 22 Oct 2026 01:49:25 +0000
-Message-ID: <576878.c6330729405@nixpkgs.nixlore.dev>
-In-Reply-To: <576878@nixpkgs.nixlore.dev>
-References: <576878@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_dms-shell_1.6.2_=E2=86=92_2.0.0?=
+Date: Thu, 22 Oct 2026 01:53:05 +0000
+Message-ID: <576590.closed.1792633985@nixpkgs.nixlore.dev>
+In-Reply-To: <576590@nixpkgs.nixlore.dev>
+References: <576590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576878#issuecomment-6330729405
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576590
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576878`
-Commit: `269edff9ceea2be35713e6926cc4ee64ced0d6c3`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ijq
+Closed.
