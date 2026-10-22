@@ -1,142 +1,80 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ntpsec: security issues < 1.26
-Date: Thu, 22 Oct 2026 11:36:14 +0000
-Message-ID: <577299@nixpkgs.nixlore.dev>
+Subject: Vyper 0.3.8 through 0.5.0b1 Memory Misread via Ternary Nested Array Selection
+Date: Thu, 22 Oct 2026 11:36:19 +0000
+Message-ID: <577300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577300
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3113)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3114)
 
-## [CVE-2026-102486](https://tracker.security.nixos.org/suggestions/by-id/59873) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102486))
+## [CVE-2026-114115](https://tracker.security.nixos.org/suggestions/by-id/59538) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-114115))
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
+**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Out-of-bounds Read in ntpsec**
-Out-of-bounds read in NTS extension field parsing in NTPsec ntpd 1.1.4 through 1.2.5 allows a remote attacker to crash the daemon via an NTS Authenticator and Encrypted Extension Fields (AEEF) field with an oversized nonce length.
+**Vyper 0.3.8 through 0.5.0b1 Memory Misread via Ternary Nested Array Selection**
+Vyper 0.3.8 through 0.5.0b1 contains a compiler miscompilation vulnerability in parse_IfExp that reads nested arrays with narrower inner bounds using the wider result type's memory layout. When a ternary selects the narrower array, inner arrays after the first are read at wrong offsets, causing contracts to silently store corrupted values or revert.
 
 ### References
 
-- https://gitlab.com/NTPsec/ntpsec/-/work_items/891
-- https://gitlab.com/NTPsec/ntpsec/-/work_items/895
-- https://gitlab.com/NTPsec/ntpsec/-/commit/7cc079387
-
-## [CVE-2026-102485](https://tracker.security.nixos.org/suggestions/by-id/59548) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102485))
-
-**5.2 MEDIUM** | CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Physical (P)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Physical (P)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**Out-of-bounds Read in ntpsec**
-Out-of-bounds read in the Motorola Oncore refclock driver in NTPsec ntpd before 1.2.6 allows an attacker who controls the GPS receiver's serial data to crash ntpd or disclose memory via a PPS Control (@@Gc) reply with an out-of-range mode byte.
-
-### References
-
-- https://gitlab.com/NTPsec/ntpsec/-/work_items/895
-- https://gitlab.com/NTPsec/ntpsec/-/commit/22a09b3aec58831a9e4a008f3f22caa155f969c2
-
-## [CVE-2026-102484](https://tracker.security.nixos.org/suggestions/by-id/59849) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102484))
-
-**6.4 MEDIUM** | CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Physical (P)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Physical (P)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
-
-**Heap-based Buffer Overflow in ntpsec**
-Heap-based buffer overflow in the JJY refclock driver in NTPsec ntpd before 1.2.6 allows an attacker who controls the Telephone JJY time source to corrupt memory or crash ntpd via more than six time replies.
-
-### References
-
-- https://gitlab.com/NTPsec/ntpsec/-/work_items/895
-- https://gitlab.com/NTPsec/ntpsec/-/commit/62a454f6fcb6f2dcc8d5866f6558905ebdb7dd69
-
-## [CVE-2026-102483](https://tracker.security.nixos.org/suggestions/by-id/59546) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102483))
-
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**Reachable Assertion in ntpsec**
-Reachable exit in NTPsec ntpd 1.1.4 through 1.2.5 allows a remote attacker to terminate the daemon via an NTS request with excess NTS Cookie Placeholder extension fields.
-
-### References
-
-- https://gitlab.com/NTPsec/ntpsec/-/work_items/899
-- https://gitlab.com/NTPsec/ntpsec/-/commit/df83f3c4f
+- [GitHub Security Advisory (GHSA-cw3h-xwxq-8cx2)](https://github.com/vyperlang/vyper/security/advisories/GHSA-cw3h-xwxq-8cx2) (`vendor-advisory`)
+- [Patch Commit](https://github.com/vyperlang/vyper/commit/1fb7dfe2) (`patch`)
+- [VulnCheck Advisory: Vyper 0.3.8 through 0.5.0b1 Memory Misread via Ternary Nested Array Selection](https://www.vulncheck.com/advisories/vyper-0.3.8-through-0.5-0b1-memory-misread-via-ternary-nested-array-selection) (`third-party-advisory`)
 
 ## Affected packages
 
-- `ntpsec` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ntpsec+in%3Atitle+-%3E+in%3Atitle))
-  - 1.2.5@master
+- `vyper` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vyper+in%3Atitle+-%3E+in%3Atitle))
+  - 0.4.3@master
+  - 0.4.3@release-25.11
+  - 0.4.3@release-26.05
+- `python313Packages.vyper` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.vyper+in%3Atitle+-%3E+in%3Atitle))
+  - 0.4.3@master
+  - 0.4.3@release-25.11
+  - 0.4.3@release-26.05
+- `python314Packages.vyper` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.vyper+in%3Atitle+-%3E+in%3Atitle))
+  - 0.4.3@master
+  - 0.4.3@release-26.05
 
 ## Affected package maintainers
 
-@liberodark
+@siraben
 
 # Next steps
 
@@ -144,4 +82,4 @@ Reachable exit in NTPsec ntpd 1.1.4 through 1.2.5 allows a remote attacker to te
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/577299
+GitHub: https://github.com/NixOS/nixpkgs/issues/577300
