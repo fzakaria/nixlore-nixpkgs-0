@@ -1,36 +1,37 @@
-From: "ann9cht" <90591960+ann9cht@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sunshine: migrate avahi publish options to settings
-Date: Thu, 22 Oct 2026 10:27:53 +0000
-Message-ID: <577274.patch.f5350d8e949c@nixpkgs.nixlore.dev>
-In-Reply-To: <577274@nixpkgs.nixlore.dev>
-References: <577274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-lfs-transfer: 0.1.0-unstable-2024-10-07 -> 0.1.0-unstable-2026-08-12
+Date: Thu, 22 Oct 2026 10:29:29 +0000
+Message-ID: <577265.c6338565217@nixpkgs.nixlore.dev>
+In-Reply-To: <577265@nixpkgs.nixlore.dev>
+References: <577265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577274/commits/f5350d8e949c2c42d34ad6555fb2bbfdc9cd4a74
-X-GitHub-Login: ann9cht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577265#issuecomment-6338565217
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/sunshine.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · 5adc50831c259f87faeb09ddf930d43597197473 → fd27d2d88e9d2e44aa3b7e9856a705418bb45272
 
-diff --git a/nixos/modules/services/networking/sunshine.nix b/nixos/modules/services/networking/sunshine.nix
-index 50060d314a86..3dbb30863cc0 100644
---- a/nixos/modules/services/networking/sunshine.nix
-+++ b/nixos/modules/services/networking/sunshine.nix
-@@ -153,9 +153,10 @@ in
- 
-     services.avahi = {
-       enable = mkDefault true;
--      publish = {
--        enable = mkDefault true;
--        userServices = mkDefault true;
-+      settings.publish = {
-+        disable-publishing = mkDefault false;
-+        disable-user-service-publishing = mkDefault false;
-+        publish-addresses = mkDefault true;
-       };
-     };
- 
+Expand this for a reproducible command.
+```sh
+npb --base 5adc50831c259f87faeb09ddf930d43597197473 --head fd27d2d88e9d2e44aa3b7e9856a705418bb45272 -s x86_64-linux -s aarch64-linux
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `git-lfs-transfer`
+
+### `aarch64-linux`
+
+✅ → ✅ · 1 package
+- `git-lfs-transfer`
