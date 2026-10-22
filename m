@@ -1,152 +1,49 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "wthueb" <wthueb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fooyin: 0.13.1 -> 0.14.0
-Date: Thu, 22 Oct 2026 01:19:42 +0000
-Message-ID: <577141.c6330342825@nixpkgs.nixlore.dev>
-In-Reply-To: <577141@nixpkgs.nixlore.dev>
-References: <577141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plezy: 2.23.0 -> 2.24.0
+Date: Thu, 22 Oct 2026 01:24:08 +0000
+Message-ID: <577148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577141#issuecomment-6330342825
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577148
+X-GitHub-Login: wthueb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this so quickly. I was also working on an update with a bunch of modernization changes.
+Changelog: https://github.com/edde746/plezy/releases/tag/2.24.0
 
-If you want to include the changes, here's a patch:
+## Things done
 
-  ```diff
-  diff --git a/pkgs/by-name/fo/fooyin/package.nix b/pkgs/by-name/fo/fooyin/package.nix
-  index 68d7ae2caa37..d4f938ac8880 100644
-  --- a/pkgs/by-name/fo/fooyin/package.nix
-  +++ b/pkgs/by-name/fo/fooyin/package.nix
-  @@ -1,34 +1,37 @@
-   {
-  -  stdenv,
-     lib,
-  +  stdenv,
-     fetchFromGitHub,
-  -  cmake,
-  -  pkg-config,
-  +  SDL2,
-     alsa-lib,
-  +  cmake,
-     ffmpeg,
-  +  flac,
-  +  game-music-emu,
-  +  gtest,
-  +  icu,
-  +  jack2,
-     kdePackages,
-     kdsingleapplication,
-  -  pipewire,
-  -  taglib,
-  -  libebur128,
-  -  libsndfile,
-     libarchive,
-  -  libopenmpt,
-  -  soundtouch,
-  -  soxr,
-  -  libpulseaudio,
-  -  libprojectm,
-     libcdio,
-     libcdio-paranoia,
-  -  game-music-emu,
-  -  SDL2,
-  -  icu,
-  -  zlib,
-  -  jack2,
-  -  flac,
-  +  libebur128,
-  +  libopenmpt,
-  +  libprojectm,
-  +  libpulseaudio,
-  +  libsndfile,
-  +  libvorbis,
-     mpg123,
-  +  nix-update-script,
-     opusfile,
-  -  libvorbis,
-  +  pipewire,
-  +  pkg-config,
-  +  soundtouch,
-  +  soxr,
-  +  taglib,
-  +  versionCheckHook,
-  +  zlib,
-     # Select bundled plugins to build. Leave empty for the default set, use none for no plugins, or use a semicolon/comma-separated list of plugin names to include or -name entries to exclude
-     pluginSelection ? "",
-   }:
-  @@ -37,8 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
-     pname = "fooyin";
-     version = "0.14.0";
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-  -  __structuredAttrs = true;
-  -
-     src = fetchFromGitHub {
-       owner = "fooyin";
-       repo = "fooyin";
-  @@ -46,6 +47,16 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-z1EtohIftZ7GN+uu28QrD2Ya8lfzE1TtreWh6dfEoI0=";
-     };
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  +  __structuredAttrs = true;
-  +  strictDeps = true;
-  +
-  +  nativeBuildInputs = [
-  +    cmake
-  +    pkg-config
-  +    kdePackages.qttools
-  +    kdePackages.wrapQtAppsHook
-  +  ];
-  +
-     buildInputs = [
-       # list from fooyin's BUILD.md
-       kdePackages.qcoro
-  @@ -80,13 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
-       libprojectm
-     ];
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-  -  nativeBuildInputs = [
-  -    cmake
-  -    pkg-config
-  -    kdePackages.qttools
-  -    kdePackages.wrapQtAppsHook
-  -  ];
-  -
-     cmakeFlags = [
-       (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
-       # we need INSTALL_FHS to be true as the various artifacts are otherwise just dumped in the root
-  @@ -97,12 +101,18 @@ stdenv.mkDerivation (finalAttrs: {
-
-     env.LANG = "C.UTF-8";
-
-  +  doCheck = true;
-  +  checkInputs = [ gtest ];
-  +
-  +  doInstallCheck = true;
-  +  nativeInstallCheckInputs = [ versionCheckHook ];
-  +
-  +  passthru.updateScript = nix-update-script { };
-  +
-     meta = {
-       description = "Customisable music player";
-       homepage = "https://www.fooyin.org/";
-       changelog = "https://github.com/fooyin/fooyin/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-  -    downloadPage = "https://github.com/fooyin/fooyin";
-  -    mainProgram = "fooyin";
-       license = lib.licenses.gpl3Only;
-       maintainers = with lib.maintainers; [
-         peterhoeg
-  @@ -110,5 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
-         keenanweaver
-       ];
-       platforms = lib.platforms.linux;
-  +    mainProgram = "fooyin";
-  +    downloadPage = "https://github.com/fooyin/fooyin";
-     };
-   })
-  ```
-
-We'll probably want to look into getting Darwin support added as well, and a longer-term thing I want to figure out is a `mkFooyinPlugin` builder, similar to Yazi or Deadbeef. Luke recently added per my request an env. var we can use to allow plugins to exist in the nix store.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577148
+base-commit: ec23913a092c95110ec438796c55c30e7c4ec022
