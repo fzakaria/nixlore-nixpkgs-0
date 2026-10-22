@@ -1,63 +1,83 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] f3d: 3.5.0 -> 4.0.0
-Date: Thu, 22 Oct 2026 18:20:26 +0000
-Message-ID: <577488.patch.ba03ae2dd951@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] f3d: sort inputs
+Date: Thu, 22 Oct 2026 18:20:27 +0000
+Message-ID: <577488.patch.5e9fa1d2659d@nixpkgs.nixlore.dev>
 In-Reply-To: <577488@nixpkgs.nixlore.dev>
 References: <577488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577488/commits/ba03ae2dd951e51e0ea38577731eb8bef83fce99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577488/commits/5e9fa1d2659d4d4bf591f3ca00dcb1c96161bc8c
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/f3d-app/f3d/compare/v3.5.0...v4.0.0
-
-Changelog: https://github.com/f3d-app/f3d/releases/tag/v4.0.0
 ---
- pkgs/by-name/f3/f3d/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/f3/f3d/package.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/by-name/f3/f3d/package.nix b/pkgs/by-name/f3/f3d/package.nix
-index b11b24646f65..30fc75864293 100644
+index 30fc75864293..3d5d0726e410 100644
 --- a/pkgs/by-name/f3/f3d/package.nix
 +++ b/pkgs/by-name/f3/f3d/package.nix
-@@ -2,10 +2,10 @@
+@@ -2,19 +2,19 @@
    lib,
    stdenv,
    fetchFromGitHub,
--  fetchpatch,
++  assimp,
++  autoPatchelfHook,
    cmake,
-   help2man,
+-  help2man,
++  fontconfig,
    gzip,
-+  libxcb,
++  help2man,
+   libxcb,
    libxt,
-   openusd,
+-  openusd,
    onetbb,
-@@ -22,7 +22,7 @@
+-  vtk,
+-  autoPatchelfHook,
+-  python3Packages,
+   opencascade-occt,
+-  assimp,
+-  fontconfig,
++  openusd,
++  python3Packages,
++  vtk,
+   withManual ? !stdenv.hostPlatform.isDarwin,
+   withPythonBinding ? false,
+   withUsd ? openusd.meta.available,
+@@ -39,8 +39,8 @@ stdenv.mkDerivation rec {
+   ]
+   ++ lib.optionals withManual [
+     # manpage
+-    help2man
+     gzip
++    help2man
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isElf [
+     # https://github.com/f3d-app/f3d/pull/1217
+@@ -48,11 +48,11 @@ stdenv.mkDerivation rec {
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "f3d";
--  version = "3.5.0";
-+  version = "4.0.0";
- 
-   outputs = [ "out" ] ++ lib.optionals withManual [ "man" ];
- 
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     owner = "f3d-app";
-     repo = "f3d";
-     tag = "v${version}";
--    hash = "sha256-j8OSG3MNWAlCIZcjhWCMeskbcv+4pTn4ktRZXKYmBkc=";
-+    hash = "sha256-C58+KnwfWBv+2m6b1f0Sg47kId6OKczRVW3FRUWZlEE=";
-     fetchLFS = true;
-   };
- 
-@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
-     opencascade-occt
+   buildInputs = [
+-    vtk
+-    opencascade-occt
      assimp
      fontconfig
-+    libxcb
+     libxcb
++    opencascade-occt
++    vtk
    ]
    ++ lib.optionals withPythonBinding [
      python3Packages.python
+@@ -61,8 +61,8 @@ stdenv.mkDerivation rec {
+   ]
+   ++ lib.optionals withUsd [
+     libxt
+-    openusd
+     onetbb
++    openusd
+   ];
+ 
+   cmakeFlags = [
