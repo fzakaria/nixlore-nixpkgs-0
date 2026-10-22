@@ -1,27 +1,27 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] rauthy: 0.36.2 -> 0.37.1
-Date: Thu, 22 Oct 2026 21:36:19 +0000
-Message-ID: <562580.rc4353792420@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 21:36:43 +0000
+Message-ID: <562580.rc4353795805@nixpkgs.nixlore.dev>
 In-Reply-To: <562580.patch.43f4b34b4150@nixpkgs.nixlore.dev>
 References: <562580@nixpkgs.nixlore.dev> <562580.patch.43f4b34b4150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562580#discussion_r4353792420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562580#discussion_r4353795805
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ra/rauthy/package.nix b/pkgs/by-name/ra/rauthy/package.nix
-> @@ -1,27 +1,28 @@
+> @@ -40,10 +41,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
 > [...]
-> +  version = "0.37.1";
+> -    hash = "sha256-mDJMETAasMXIH9yCh2zfeaPNQUaYlHjxz8jDf7LySaY=";
+> +    hash = "sha256-BDXHpgQ0IXo+6EZv8AkclXOtwgYZl5F2u9xaHIrbc8s=";
+>    };
 >  
->    src = fetchFromGitHub {
->      owner = "sebadob";
->      repo = "rauthy";
-> -    tag = "v${finalAttrs.version}";
-> -    hash = "sha256-G+7fCkG1omdFgbmZDYGPiQTWCvcHtui+Fv0dXXzuJ08=";
-> +    rev = "v${finalAttrs.version}";
+> -  cargoHash = "sha256-VPavc79U8AFhctktJ2Z2M75zguTGz7fhJGtMPXLqIgQ=";
+> +  cargoHash = "sha256-uqJAfYL62R4GaDszaNloP3h1FNXZkxZfLAGBJk5zLmE=";
+> +
+> +  fidoMdsBlob = fetchurl {
 
-Don't change this.
+I wasn't able to eval but apparently the hash for this has already changed. We need a solution that doesn't use a constantly-changing url.
