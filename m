@@ -1,30 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] dprint: use system zstd, enable __structuredAttrs
-Date: Thu, 22 Oct 2026 15:41:43 +0000
-Message-ID: <577407.c6344835500@nixpkgs.nixlore.dev>
-In-Reply-To: <577407@nixpkgs.nixlore.dev>
-References: <577407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pizauth: 1.1.0 -> 1.1.1
+Date: Thu, 22 Oct 2026 15:41:59 +0000
+Message-ID: <577425.c6344841166@nixpkgs.nixlore.dev>
+In-Reply-To: <577425@nixpkgs.nixlore.dev>
+References: <577425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577407#issuecomment-6344835500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577425#issuecomment-6344841166
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: kachick is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 577425`
+Commit: [`5e3cf3652e7c661a5583a3b1520e09eede4db984`](https://github.com/NixOS/nixpkgs/commit/5e3cf3652e7c661a5583a3b1520e09eede4db984) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e3cf3652e7c661a5583a3b1520e09eede4db984..pull/577425/head))
+Merge: [`19c3904c0049238fc7ad5d9802d361997075c53b`](https://github.com/NixOS/nixpkgs/commit/19c3904c0049238fc7ad5d9802d361997075c53b)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/39805341226/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pizauth
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- pizauth
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package still failing to build (also failed on master):
+
+- pizauth
