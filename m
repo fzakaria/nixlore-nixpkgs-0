@@ -1,48 +1,34 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] source-code-pro: add maintainer, modernize
-Date: Thu, 22 Oct 2026 19:16:54 +0000
-Message-ID: <577497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] source-code-pro: add maintainer
+Date: Thu, 22 Oct 2026 19:16:55 +0000
+Message-ID: <577497.patch.64891e5f1ea6@nixpkgs.nixlore.dev>
+In-Reply-To: <577497@nixpkgs.nixlore.dev>
+References: <577497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577497/commits/64891e5f1ea69a4c363f134f0a1924faf35d3d44
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576945.
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577497
-base-commit: e50c5d7e2b4cd90020e0cdb608021bc520f621bd
+ pkgs/by-name/so/source-code-pro/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/so/source-code-pro/package.nix b/pkgs/by-name/so/source-code-pro/package.nix
+index dd6b4130afa6..5bfc8aafd2a0 100644
+--- a/pkgs/by-name/so/source-code-pro/package.nix
++++ b/pkgs/by-name/so/source-code-pro/package.nix
+@@ -24,7 +24,10 @@ stdenvNoCC.mkDerivation rec {
+ 
+   meta = {
+     description = "Monospaced font family for user interface and coding environments";
+-    maintainers = with lib.maintainers; [ relrod ];
++    maintainers = with lib.maintainers; [
++      relrod
++      coolcuber
++    ];
+     platforms = with lib.platforms; all;
+     homepage = "https://adobe-fonts.github.io/source-code-pro/";
+     license = lib.licenses.ofl;
