@@ -1,37 +1,15 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] f3d: simplify thumbnailer patching
-Date: Thu, 22 Oct 2026 18:20:28 +0000
-Message-ID: <577488.patch.da32a7486e9e@nixpkgs.nixlore.dev>
-In-Reply-To: <577488@nixpkgs.nixlore.dev>
-References: <577488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruqola: 2.8.1 -> 2.9.0
+Date: Thu, 22 Oct 2026 18:20:53 +0000
+Message-ID: <577466.merged.1792693253@nixpkgs.nixlore.dev>
+In-Reply-To: <577466@nixpkgs.nixlore.dev>
+References: <577466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577488/commits/da32a7486e9e3f0f507eb779627e4842436d0793
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577466
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/f3/f3d/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/f3/f3d/package.nix b/pkgs/by-name/f3/f3d/package.nix
-index 3d5d0726e410..335b5d70bceb 100644
---- a/pkgs/by-name/f3/f3d/package.nix
-+++ b/pkgs/by-name/f3/f3d/package.nix
-@@ -86,11 +86,9 @@ stdenv.mkDerivation rec {
-   ];
- 
-   postInstall = ''
--    for thumbnailer in $out/share/thumbnailers/f3d-plugin-*.thumbnailer; do
--      substituteInPlace $thumbnailer \
--        --replace-fail "TryExec=f3d" "TryExec=$out/bin/f3d" \
--        --replace-fail "Exec=f3d" "Exec=$out/bin/f3d"
--    done
-+    substituteInPlace $out/share/thumbnailers/f3d-plugin-*.thumbnailer \
-+      --replace-fail "TryExec=f3d" "TryExec=$out/bin/f3d" \
-+      --replace-fail "Exec=f3d" "Exec=$out/bin/f3d"
-   '';
- 
-   meta = {
+Merged into master as 2ad3230702684f175603f2fc304ac47aa84cc2a1.
