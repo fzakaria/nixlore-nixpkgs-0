@@ -1,27 +1,24 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.12.7 -> 1.13.2
-Date: Thu, 22 Oct 2026 13:03:58 +0000
-Message-ID: <577351.c6341445603@nixpkgs.nixlore.dev>
-In-Reply-To: <577351@nixpkgs.nixlore.dev>
-References: <577351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] dprint: 0.55.1 -> 0.55.2
+Date: Thu, 22 Oct 2026 13:04:34 +0000
+Message-ID: <577366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577351#issuecomment-6341445603
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577366
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #542055.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 577351`
-Commit: `345db5e67dd5d01f3d27806e6c5ef1580ab653d6`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- frankenphp
+GitHub: https://github.com/NixOS/nixpkgs/pull/577366
+base-commit: 853e91842aa63926f777ddd38234fee15d1a4ecc
