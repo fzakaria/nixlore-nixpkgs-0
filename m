@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "gruvery-systems" <gruvery-systems@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openshell: 0.0.116 -> 0.1.7
-Date: Thu, 22 Oct 2026 13:26:48 +0000
-Message-ID: <569334.c6341916704@nixpkgs.nixlore.dev>
-In-Reply-To: <569334@nixpkgs.nixlore.dev>
-References: <569334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: add stable current-system entry
+Date: Thu, 22 Oct 2026 14:11:34 +0000
+Message-ID: <569250.c6342869746@nixpkgs.nixlore.dev>
+In-Reply-To: <569250@nixpkgs.nixlore.dev>
+References: <569250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569334#issuecomment-6341916704
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569250#issuecomment-6342869746
+X-GitHub-Login: gruvery-systems
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@glmlm if you can also take the update to https://github.com/NVIDIA/OpenShell/releases/tag/v0.1.5 and add the release note entry I think we can merge these
+@JohnRTitor @lzcunt Could either of you provide a second opinion on the remaining timestamp question? The proposed stable entry omits the generation date, while historical entries retain it. I’ve explained the reasoning in the review thread and would appreciate guidance on which approach is preferred. Thanks!
