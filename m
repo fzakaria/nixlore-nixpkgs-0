@@ -1,42 +1,35 @@
 From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dislocker: fix build on Darwin
-Date: Thu, 22 Oct 2026 04:54:59 +0000
-Message-ID: <577186.patch.f28f0780fc71@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dislocker: update `passthru.updateScript`
+Date: Thu, 22 Oct 2026 04:55:00 +0000
+Message-ID: <577186.patch.3baf808366b4@nixpkgs.nixlore.dev>
 In-Reply-To: <577186@nixpkgs.nixlore.dev>
 References: <577186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577186/commits/f28f0780fc71f8c0444c8e0ab53c3617d9ee3bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577186/commits/3baf808366b4810c42351c29e384e1922173b9aa
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream now uses the extended macFUSE function signatures on macOS [1],
-so stop setting `FUSE_DARWIN_ENABLE_EXTENSIONS`.
-
-[1]: https://github.com/Aorimn/dislocker/commit/aafbdfb549b2f977fab799e4d3bdfc4be31dc1c7
+Upstream started tagging new releases recently, so stop updating to the
+latest commit.
 ---
- pkgs/by-name/di/dislocker/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/di/dislocker/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/di/dislocker/package.nix b/pkgs/by-name/di/dislocker/package.nix
-index 12f5f3e72531..b2e06ca3a448 100644
+index b2e06ca3a448..ae69d537814e 100644
 --- a/pkgs/by-name/di/dislocker/package.nix
 +++ b/pkgs/by-name/di/dislocker/package.nix
-@@ -36,8 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -36,9 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    doCheck = true; # runs some sanity checks against crypto library bindings
  
--  env.CFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-DFUSE_DARWIN_ENABLE_EXTENSIONS=0";
--
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version=branch" ];
-   };
-@@ -51,6 +49,5 @@ stdenv.mkDerivation (finalAttrs: {
-       yuannan
-     ];
-     platforms = lib.platforms.unix;
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [ "--version=branch" ];
+-  };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Read BitLocker encrypted partitions in Linux";
