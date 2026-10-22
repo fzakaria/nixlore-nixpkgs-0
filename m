@@ -1,15 +1,16 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stable-diffusion-cpp-vulkan: master-951-f89d9b1 -> master-982-0518b34
-Date: Thu, 22 Oct 2026 11:48:44 +0000
-Message-ID: <557730.closed.1792669724@nixpkgs.nixlore.dev>
-In-Reply-To: <557730@nixpkgs.nixlore.dev>
-References: <557730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.55.2 -> 0.56.1
+Date: Thu, 22 Oct 2026 13:17:52 +0000
+Message-ID: <557771.c6341732076@nixpkgs.nixlore.dev>
+In-Reply-To: <557771@nixpkgs.nixlore.dev>
+References: <557771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557730
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557771#issuecomment-6341732076
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #577367
