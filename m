@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3Packages.litellm: 1.102.1 -> 1.106.2
-Date: Thu, 22 Oct 2026 20:02:00 +0000
-Message-ID: <568832.merged.1792699320@nixpkgs.nixlore.dev>
-In-Reply-To: <568832@nixpkgs.nixlore.dev>
-References: <568832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.numba: 0.67.0 -> 0.68.1
+Date: Thu, 22 Oct 2026 22:28:25 +0000
+Message-ID: <568729.r5621636345@nixpkgs.nixlore.dev>
+In-Reply-To: <568729@nixpkgs.nixlore.dev>
+References: <568729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568729#pullrequestreview-5621636345
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1d85832b03a600fc7a2746e7f96161e8c434816.
+Changes requested.
+
+The PR's base branch is set to `master`, and this PR causes 605 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
