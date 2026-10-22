@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.asvetliakov.vscode-neovim: 1.20.0 -> 1.20.1
+Subject: Re: [PATCH 0/1] python3Packages.rucio: 41.5.0 -> 41.5.1
 Date: Thu, 22 Oct 2026 20:43:29 +0000
-Message-ID: <577477.merged.1792701809@nixpkgs.nixlore.dev>
-In-Reply-To: <577477@nixpkgs.nixlore.dev>
-References: <577477@nixpkgs.nixlore.dev>
+Message-ID: <577489.merged.1792701809@nixpkgs.nixlore.dev>
+In-Reply-To: <577489@nixpkgs.nixlore.dev>
+References: <577489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577489
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cc2c3a961fb8f2b1c0e2af48548f59246b62db7.
+Merged into master as 9765c0d28c11ec7aa10f43577928dde13b7deed4.
