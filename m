@@ -1,15 +1,16 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipe-it: 8.4.1 -> 8.7.2
-Date: Wed, 21 Oct 2026 09:43:44 +0000
-Message-ID: <525170.closed.1792575824@nixpkgs.nixlore.dev>
-In-Reply-To: <525170@nixpkgs.nixlore.dev>
-References: <525170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3Packages.unittestCheckHook: add some structural flag support
+Date: Thu, 22 Oct 2026 09:01:14 +0000
+Message-ID: <525430.c6336916491@nixpkgs.nixlore.dev>
+In-Reply-To: <525430@nixpkgs.nixlore.dev>
+References: <525430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525170
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430#issuecomment-6336916491
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The difference between 8c10098 and 86843cb is declaring an internal variable `_enabledTestsPath_Expanded` to be `local`.
+Their build results are most likely equivalent.
