@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop otwieracz
-Date: Thu, 22 Oct 2026 07:39:44 +0000
-Message-ID: <577110.c6335448804@nixpkgs.nixlore.dev>
-In-Reply-To: <577110@nixpkgs.nixlore.dev>
-References: <577110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazarus: add darwin support
+Date: Thu, 22 Oct 2026 07:40:13 +0000
+Message-ID: <577194.rc4345720925@nixpkgs.nixlore.dev>
+In-Reply-To: <577194.rc4345714317@nixpkgs.nixlore.dev>
+References: <577194@nixpkgs.nixlore.dev> <577194.rc4345714317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577110#issuecomment-6335448804
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577194#discussion_r4345720925
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the headsup.
+> diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
+> @@ -40,9 +40,54 @@ let
+> [...]
+> +        "-lgdk-3"
+> +        "-lgdk_pixbuf-2.0"
+> +        "-lglib-2.0"
+> +        "-lgtk-3"
+> +        "-lpango-1.0"
+> +        "-lharfbuzz"
+> +        "-lharfbuzz-gobject"
+> +      ]
+
+I think I see more context but still needs more context on the move from env
