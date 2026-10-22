@@ -1,19 +1,27 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.9.18 -> 26.10.15
-Date: Thu, 22 Oct 2026 13:35:31 +0000
-Message-ID: <577373.r5615073841@nixpkgs.nixlore.dev>
-In-Reply-To: <577373@nixpkgs.nixlore.dev>
-References: <577373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] premake5: add riscv64-linux support
+Date: Thu, 22 Oct 2026 13:35:47 +0000
+Message-ID: <577352.c6342105929@nixpkgs.nixlore.dev>
+In-Reply-To: <577352@nixpkgs.nixlore.dev>
+References: <577352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577373#pullrequestreview-5615073841
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577352#issuecomment-6342105929
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Parth <Parth@users.noreply.github.com>
+Command: `nixpkgs-review pr 577352 --package premake5`
+Commit: `159484d9b45465c86f11078873c3126741d5690e`
+
+---
+### `loongarch64-linux`
+
+  ✅ 1 package built:
+
+- premake5
