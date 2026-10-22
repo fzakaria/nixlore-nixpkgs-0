@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pyopenweathermap: 0.2.2 -> 0.3.0
-Date: Thu, 22 Oct 2026 16:31:30 +0000
-Message-ID: <577443.patch.2a01deaf3665@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pyopenweathermap: migrate to finalAttrs
+Date: Thu, 22 Oct 2026 16:31:31 +0000
+Message-ID: <577443.patch.05e68a73378b@nixpkgs.nixlore.dev>
 In-Reply-To: <577443@nixpkgs.nixlore.dev>
 References: <577443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577443/commits/2a01deaf3665d372b9ceb8a7977e7bf0f6729d63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577443/commits/05e68a73378bc1d4580be5a32ed561fcef927e84
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyopenweathermap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/pyopenweathermap/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyopenweathermap/default.nix b/pkgs/development/python-modules/pyopenweathermap/default.nix
-index 7db1b5118f5f..d8dc20f563a4 100644
+index d8dc20f563a4..fd86cf1c11d1 100644
 --- a/pkgs/development/python-modules/pyopenweathermap/default.nix
 +++ b/pkgs/development/python-modules/pyopenweathermap/default.nix
-@@ -16,7 +16,7 @@
+@@ -14,7 +14,7 @@
+   pytestCheckHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pyopenweathermap";
--  version = "0.2.2";
-+  version = "0.3.0";
+   version = "0.3.0";
    pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "freekode";
      repo = "pyopenweathermap";
      # https://github.com/freekode/pyopenweathermap/issues/2
-     tag = "v${version}";
--    hash = "sha256-i/oqjrViATNR+HuG72ZdPMJF9TJf7B1pi+wqCth34OU=";
-+    hash = "sha256-RdzIfiCFMPmaX6tV66JGDELzaHDIYoZBsMKlEfjZWoI=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-RdzIfiCFMPmaX6tV66JGDELzaHDIYoZBsMKlEfjZWoI=";
    };
  
-   build-system = [ poetry-core ];
+@@ -48,4 +48,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ hexa ];
+   };
+-}
++})
