@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Miniflux 2.3.0 through 2.3.3 SSRF via Per-Feed Proxy URL
-Date: Thu, 22 Oct 2026 16:08:05 +0000
-Message-ID: <573234.closed.1792685285@nixpkgs.nixlore.dev>
-In-Reply-To: <573234@nixpkgs.nixlore.dev>
-References: <573234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gershwin-system: remove from nixpkgs
+Date: Thu, 22 Oct 2026 21:58:50 +0000
+Message-ID: <573368.merged.1792706330@nixpkgs.nixlore.dev>
+In-Reply-To: <573368@nixpkgs.nixlore.dev>
+References: <573368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573234
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573368
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 05a974261cd84335f41f24fff93bbee6c601d748.
