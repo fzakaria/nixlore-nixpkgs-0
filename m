@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-nixos-26.05] nano: 9.2 -> 9.3
-Date: Thu, 22 Oct 2026 07:17:03 +0000
-Message-ID: <577211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nano: 9.2 -> 9.3
+Date: Thu, 22 Oct 2026 07:17:04 +0000
+Message-ID: <577211.patch.0ec8316ed7cf@nixpkgs.nixlore.dev>
+In-Reply-To: <577211@nixpkgs.nixlore.dev>
+References: <577211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577211/commits/0ec8316ed7cf46a73ce156efc701557f6418eb37
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.05`, triggered by a label in #576988.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://www.nano-editor.org/news.php
+(cherry picked from commit 8b7c4dec8f8c14e969797166d2b698bd92d45489)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577211
-base-commit: 43998a7dcaddef9d0a5127e98ec2baf29a5e9c0d
+ pkgs/by-name/na/nano/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
+index 69c06cece607..2221057b3b38 100644
+--- a/pkgs/by-name/na/nano/package.nix
++++ b/pkgs/by-name/na/nano/package.nix
+@@ -31,11 +31,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "nano";
+-  version = "9.2";
++  version = "9.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/nano/nano-${version}.tar.xz";
+-    hash = "sha256-Bey5kke3guils6Je1BAd0DSwI2kC90SbyXlbcXZC9+k=";
++    hash = "sha256-qa/8UslZbuBoK83UzrPAsjXrIh2D1zPf2bDf9FiXyw0=";
+   };
+ 
+   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
