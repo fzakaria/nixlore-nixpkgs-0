@@ -1,15 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sameboy: 1.0.2 -> 1.0.5, modernize, add darwin support
-Date: Thu, 22 Oct 2026 00:18:43 +0000
-Message-ID: <577087.c6329538013@nixpkgs.nixlore.dev>
-In-Reply-To: <577087@nixpkgs.nixlore.dev>
-References: <577087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant: use mcp_1
+Date: Thu, 22 Oct 2026 00:20:22 +0000
+Message-ID: <577124.c6329559878@nixpkgs.nixlore.dev>
+In-Reply-To: <577124@nixpkgs.nixlore.dev>
+References: <577124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577087#issuecomment-6329538013
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577124#issuecomment-6329559878
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. Everything should be resolved now. I also looked at the AUR package and they set `DESTDIR`, so I don't think we need the patch. Dropped it and it's seemingly all good, unless I'm missing something.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577124`
+Commit: `429e178ef32d81f4de7a41adf562e0ed2fc7a430`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- music-assistant
