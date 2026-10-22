@@ -1,19 +1,27 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvd: add maintainer iedame
-Date: Thu, 22 Oct 2026 08:53:54 +0000
-Message-ID: <576953.r5611615249@nixpkgs.nixlore.dev>
-In-Reply-To: <576953@nixpkgs.nixlore.dev>
-References: <576953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pizauth: backport platform-verifier support commit and bump webpki
+Date: Thu, 22 Oct 2026 09:02:54 +0000
+Message-ID: <576950.rc4346448483@nixpkgs.nixlore.dev>
+In-Reply-To: <576950.patch.782a21d6eeae@nixpkgs.nixlore.dev>
+References: <576950@nixpkgs.nixlore.dev> <576950.patch.782a21d6eeae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576953#pullrequestreview-5611615249
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576950#discussion_r4346448483
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/pizauth/package.nix b/pkgs/by-name/pi/pizauth/package.nix
+> @@ -18,7 +19,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>  
+> -  cargoHash = "sha256-pxzPcieUXE3VOyGNDaeDHUQPayRDZXpW57VWMejlZ4k=";
+> +  cargoPatches = [
+> +    # TODO: remove once upstream publishes a new release
+> +    (fetchpatch2 {
+> +      name = "platform-verifier-support.patch";
+> +      url = "https://github.com/ltratt/pizauth/commit/7baf8abd94c66a102ad2a5e587b1e46dcf48ec5c.patch?full_index=1";
+> +      # excludes = [ "Cargo.lock" ];
 
-LGTM
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+?
