@@ -1,32 +1,24 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntpsec: 1.2.5 -> 1.2.6
+Subject: [PATCH 0/1] fangfrisch: 1.9.2 -> 1.9.3
 Date: Thu, 22 Oct 2026 12:54:04 +0000
-Message-ID: <577360@nixpkgs.nixlore.dev>
+Message-ID: <577361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577360
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577361
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ntpsec/ntpsec/compare/NTPsec_1_2_5...NTPsec_1_2_6
-Changelog: https://gitlab.com/NTPsec/ntpsec/-/releases/NTPsec_1_2_6
-Fix : https://github.com/NixOS/nixpkgs/issues/577299
-
-CVE :
-
-- [CVE-2026-102486](https://tracker.security.nixos.org/suggestions/by-id/59873)
-- [CVE-2026-102485](https://tracker.security.nixos.org/suggestions/by-id/59548)
-- [CVE-2026-102484](https://tracker.security.nixos.org/suggestions/by-id/59849)
-- [CVE-2026-102483](https://tracker.security.nixos.org/suggestions/by-id/59546)
+Contains a breaking change to the urlhaus. It was enabled by default but now requires a api key to work. The module has been changed accordingly.
+Python tests have been enabled in the package.
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -54,5 +46,5 @@ CVE :
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577360
-base-commit: e71c01254600b4e737cf862173dbfd4ffd3d9fc9
+GitHub: https://github.com/NixOS/nixpkgs/pull/577361
+base-commit: 76986a7b1a34a995c9860dfaf233322da85d3ff1
