@@ -1,24 +1,71 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kea: 3.2.0 -> 3.2.1
-Date: Thu, 22 Oct 2026 07:54:24 +0000
-Message-ID: <568842.c6335703754@nixpkgs.nixlore.dev>
-In-Reply-To: <568842@nixpkgs.nixlore.dev>
-References: <568842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghq: 1.10.1 -> 1.11.2
+Date: Thu, 22 Oct 2026 07:59:10 +0000
+Message-ID: <568562.c6335785177@nixpkgs.nixlore.dev>
+In-Reply-To: <568562@nixpkgs.nixlore.dev>
+References: <568562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568842#issuecomment-6335703754
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568562#issuecomment-6335785177
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`93f858e`](https://github.com/Defelo/nixpkgs-review-gha/commit/93f858e2278ab923d9f715ea7bca9cd2f5ec0cac))
+
+Command: `nixpkgs-review pr 568562`
+Commit: [`da9c1918bb2e6322ee57f03a257133d8cfc0a9be`](https://github.com/NixOS/nixpkgs/commit/da9c1918bb2e6322ee57f03a257133d8cfc0a9be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da9c1918bb2e6322ee57f03a257133d8cfc0a9be..pull/568562/head))
+Merge: [`91099041689818b399453c3189e2b49321fa0401`](https://github.com/NixOS/nixpkgs/commit/91099041689818b399453c3189e2b49321fa0401)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39647836554/attempts/2
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/5ms7dj9ya21gh1vax4rl958nlnfnh4v6-ghq-1.11.2 \
+  /nix/store/8a29h6afxh96gwgpjk44kq58qbs55k74-gst-5.0.5
 ```
-/nix/store/kw5bpxsw95ihyy7wkzd3kzz0pw1s8iri-container-test-run-kea
-/nix/store/37y0x97rd0ngff2kfnfv7g5g4gfbi6hy-vm-test-run-useDHCP-by-default-Networking-Networkd
-/nix/store/rljhxcciynd6xizna4pp37x0mzs7vmw4-vm-test-run-OneInterfaceDHCP-Networking-Networkd
-/nix/store/9aqzr01dlxh8j305g39y7zl415h45adh-vm-test-run-SimpleDHCP-Networking-Networkd
-/nix/store/a1c1hmqwxna7j1d8gkvl2cv5djg67pxa-vm-test-run-useDHCP-by-default-Networking-Scripted
-/nix/store/pfgp67xwy9p1vc6m7v5v1nd9cf9gmjy9-vm-test-run-OneInterfaceDHCP-Networking-Scripted
-/nix/store/s8w827yg3ja7klbk962rlqm0lqn31z5k-vm-test-run-SimpleDHCP-Networking-Scripted
-/nix/store/5av4hb2q8h0w4xcpiysx8hjbbf09mawb-container-test-run-systemd-networkd-ipv6-prefix-delegation
-/nix/store/d0v78i3vxb17243ga74yjxm0q9zz4zj5-kea-3.2.1-test-version
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/k90hm883yffyd56xpk2qfgi8m457mxdy-ghq-1.11.2 \
+  /nix/store/1wqdgxwnxd3ljf970b3phw2889mgvcdm-gst-5.0.5
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ghq
+- gst
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ghq
+- gst
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- ghq
+- gst
