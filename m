@@ -1,40 +1,160 @@
-From: "jjba23" <jjba23@users.noreply.github.com>
+From: "Josep Bigorra" <jjbigorra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maak: init at 0.12.0
-Date: Thu, 22 Oct 2026 13:01:48 +0000
-Message-ID: <577365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maak: init at 0.12.0
+Date: Thu, 22 Oct 2026 13:01:49 +0000
+Message-ID: <577365.patch.014e299e1558@nixpkgs.nixlore.dev>
+In-Reply-To: <577365@nixpkgs.nixlore.dev>
+References: <577365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577365/commits/014e299e1558b3a74b6e8487cea3e0c6450cbb78
 X-GitHub-Login: jjba23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Maak is a command runner and control plane for projects in the spirit
+of GNU Make, using Guile Scheme to define tasks.  This adds the CLI and
+its library, with shell completions and the manual page.
 
-Adds [maak](https://codeberg.org/jjba23/maak), a command runner à la Make written in Guile Scheme, at version 0.12.0.
-
-- New package under `pkgs/by-name/ma/maak`
-- Installs the CLI, the byte-compiled Guile library, bash/fish/zsh completions and the manual page
-- The launcher is wrapped with the Guile interpreter and the core utilities it shells out to (`coreutils`, `util-linux`, `bash`)
-- `gitUpdater` enabled
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (not applicable)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
-
-`nix-build -A maak` succeeds, the `installCheck` phase runs `maak --version` and reports `0.12.0`, and `./ci/nixpkgs-vet.sh master` passes.
+The version is byte-compiled at build time and the launcher is wrapped
+with the interpreter and core utilities it shells out to.
 
 🤖 Generated with [ECA](https://eca.dev) (deepseek/deepseek-flash)
 
 Co-Authored-By: eca-agent <git@eca.dev>
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577365
-base-commit: e71c01254600b4e737cf862173dbfd4ffd3d9fc9
+ pkgs/by-name/ma/maak/package.nix | 125 +++++++++++++++++++++++++++++++
+ 1 file changed, 125 insertions(+)
+ create mode 100644 pkgs/by-name/ma/maak/package.nix
+
+diff --git a/pkgs/by-name/ma/maak/package.nix b/pkgs/by-name/ma/maak/package.nix
+new file mode 100644
+index 000000000000..3dc66a6209e9
+--- /dev/null
++++ b/pkgs/by-name/ma/maak/package.nix
+@@ -0,0 +1,125 @@
++{
++  lib,
++  stdenv,
++  fetchFromCodeberg,
++  gitUpdater,
++  bash,
++  coreutils,
++  guile,
++  makeWrapper,
++  util-linux,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "maak";
++  version = "0.12.0";
++
++  src = fetchFromCodeberg {
++    owner = "jjba23";
++    repo = "maak";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-6DkGYK0p2nRHqggRy9sBcYD42yS+ZiyKihDciPLnxvs=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    guile
++    makeWrapper
++  ];
++
++  buildInputs = [
++    guile
++    coreutils
++    util-linux
++    bash
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    siteDir="$out/${guile.siteDir}"
++    ccacheDir="$out/${guile.siteCcacheDir}"
++    mkdir -p "$siteDir" "$ccacheDir"
++
++    # Install the library sources, then byte-compile every module so that a
++    # consumer does not pay for it at run time.
++    cp -r src/maak "$siteDir/"
++
++    export GUILE_AUTO_COMPILE=0
++    export GUILE_LOAD_PATH="$siteDir:$GUILE_LOAD_PATH"
++    export GUILE_LOAD_COMPILED_PATH="$ccacheDir:$GUILE_LOAD_COMPILED_PATH"
++
++    pushd "$siteDir"
++    while IFS= read -r scmFile; do
++      goFile="$ccacheDir/''${scmFile%.scm}.go"
++      mkdir -p "$(dirname "$goFile")"
++      guild compile -L "$siteDir" -o "$goFile" "$scmFile"
++    done < <(find maak -name '*.scm')
++    popd
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 scripts/maak "$out/bin/maak"
++    install -Dm644 resources/help.txt "$out/share/resources/help.txt"
++    install -Dm644 man/maak.1 "$out/share/man/man1/maak.1"
++
++    install -Dm644 scripts/maak-completion.bash \
++      "$out/share/bash-completion/completions/maak"
++    install -Dm644 scripts/maak-completion.fish \
++      "$out/share/fish/vendor_completions.d/maak.fish"
++    install -Dm644 scripts/maak-completion.zsh \
++      "$out/share/zsh/site-functions/_maak"
++
++    wrapProgram "$out/bin/maak" \
++      --prefix PATH : "${
++        lib.makeBinPath [
++          guile
++          coreutils
++          util-linux
++          bash
++        ]
++      }" \
++      --prefix GUILE_LOAD_PATH : "$out/${guile.siteDir}" \
++      --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}"
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    # `maak --version' resolves a Maak file before it prints anything, so it has
++    # to run inside the checkout rather than in an empty directory.
++    $out/bin/maak --version | grep -F 'maak ${finalAttrs.version}'
++
++    runHook postInstallCheck
++  '';
++
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
++  meta = {
++    description = "Command runner à la Make using Guile Scheme";
++    longDescription = ''
++      Maak is a command runner and control plane for your projects.  It allows
++      you to use the power of Lisp (Guile Scheme) to define your tasks, build
++      steps, repetitive tasks or other automation.
++
++      With Maak you can easily call external shell commands and integrate with
++      your existing scripts and tools.  It is inspired by the GNU Make utility
++      but it does away with a lot of the complexity that comes with its
++      history.
++    '';
++    homepage = "https://codeberg.org/jjba23/maak";
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ lib.maintainers.jjba23 ];
++    mainProgram = "maak";
++    platforms = lib.platforms.linux;
++  };
++})
