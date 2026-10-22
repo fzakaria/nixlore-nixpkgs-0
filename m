@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goffice: 0.10.61 -> 0.10.62
-Date: Thu, 22 Oct 2026 04:17:08 +0000
-Message-ID: <566093.c6332565366@nixpkgs.nixlore.dev>
-In-Reply-To: <566093@nixpkgs.nixlore.dev>
-References: <566093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastcrc: 0.3.6 -> 0.5.0
+Date: Thu, 22 Oct 2026 05:00:12 +0000
+Message-ID: <566096.c6333116466@nixpkgs.nixlore.dev>
+In-Reply-To: <566096@nixpkgs.nixlore.dev>
+References: <566096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566093#issuecomment-6332565366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566096#issuecomment-6333116466
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`93f858e`](https://github.com/Defelo/nixpkgs-review-gha/commit/93f858e2278ab923d9f715ea7bca9cd2f5ec0cac))
 
-Command: `nixpkgs-review pr 566093`
-Commit: [`5b29da56e81c03b153d1d82ae73ef766a981cd2b`](https://github.com/NixOS/nixpkgs/commit/5b29da56e81c03b153d1d82ae73ef766a981cd2b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5b29da56e81c03b153d1d82ae73ef766a981cd2b..pull/566093/head))
-Merge: [`2f47ea12c96d57561d7888bb8aa5ef212991fa64`](https://github.com/NixOS/nixpkgs/commit/2f47ea12c96d57561d7888bb8aa5ef212991fa64)
+Command: `nixpkgs-review pr 566096`
+Commit: [`afea9d9982a7c47983f0d8186e2c0a6b2b9e8824`](https://github.com/NixOS/nixpkgs/commit/afea9d9982a7c47983f0d8186e2c0a6b2b9e8824) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/afea9d9982a7c47983f0d8186e2c0a6b2b9e8824..pull/566096/head))
+Merge: [`1edc8b4810a8736128866cc5fccf07613a692ebb`](https://github.com/NixOS/nixpkgs/commit/1edc8b4810a8736128866cc5fccf07613a692ebb)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39720199865/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39719371888/attempts/1
 
 Download packages from cache:
 
@@ -32,15 +32,22 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/f3g88my7r7jnc2ij9xazlqhw922dnh4r-goffice-0.10.62 \
-  /nix/store/kmjdadsb8y30z2a2cg08lkw8gzggipr5-abiword-3.0.8 \
-  /nix/store/40scyx2r02i1fasfrmav3rngcpkdwyaf-fzf-preview-0-unstable-2026-02-22 \
-  /nix/store/8gazbx4z16q6wk6ylq2hcn4vf480acng-goffice-0.10.62-dev \
-  /nix/store/zw4smwvvafi8q9prl8ykadpzg8lpa4n5-diffoscope-333-man \
-  /nix/store/nqd2b99jy1fzj03ifdc09yjdsq88b7vy-diffoscope-333-dist \
-  /nix/store/m2j5pgz254hjfh8mapnpy77v1lz3dwaa-gnumeric-1.12.62 \
-  /nix/store/lq81i69rsy98cm7hk3bml9v73dd8lqyr-diffoscope-333 \
-  /nix/store/138nzip9yn4dh3bhxpgmgljldx91syr7-goffice-0.10.62-devdoc
+  /nix/store/n9mssgg0hijfzpqvidp35lfyiahaazw9-python3.13-pymavlink-2.4.50-dist \
+  /nix/store/czfvix6g4pk99bnzy4ajwsjjy9yi5fs1-python3.14-pymavlink-2.4.50-dist \
+  /nix/store/831qcfyn624zpaf5yk836s0vdiqbnzyi-python3.14-pymavlink-2.4.50 \
+  /nix/store/xyrbq2fkg7laay4h80qs7848s19l32ff-python3.14-fastcrc-0.5.0 \
+  /nix/store/2blc6jjd91banr3kilr1zmlza0169046-python3.14-fastcrc-0.5.0-dist \
+  /nix/store/0997zacgq3amp0dm8wmd31rwhdcrhsw6-nextpnr-0.11.1 \
+  /nix/store/7lamng1yihalwbpvwiy1sjd8as1hl7rl-python3.14-apycula-0.34-dist \
+  /nix/store/6cvap2nq5aa2lgpdk36w9zk7in075hwh-python3.14-apycula-0.34 \
+  /nix/store/65icp7kzdgw13gzswv9y61b956a21g4f-python3.13-apycula-0.34-dist \
+  /nix/store/h3dcdbjfda20y5kjk8cj54f6sj4fm3y3-python3.13-apycula-0.34 \
+  /nix/store/pq0ps1b01vm9aaa9f8i5rjgk88h8axwl-python3.13-pymavlink-2.4.50 \
+  /nix/store/l5cc8sr3kmanhkkr027c2164y85r0jq0-nextpnr-0.11.1 \
+  /nix/store/13ag9hgsbk6jdwf1izmbhi4sdn1ynz1i-python3.13-fastcrc-0.5.0 \
+  /nix/store/d2q72j2j2lpc43kqhi99rlqj989dgdwb-python3.13-fastcrc-0.5.0-dist \
+  /nix/store/9imjyzs7ni6hm0y5gy37kspwsi9h0c5w-MAVProxy-1.8.74 \
+  /nix/store/7w885231in7gz8zdkksim08xxh93qs08-MAVProxy-1.8.74-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -50,15 +57,22 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/cjvch93k51ykyhd9p6hjbw6ziq4wcrd8-gnumeric-1.12.62 \
-  /nix/store/ynnfjrkp61pjsjg70npifi528jilfdd4-goffice-0.10.62-devdoc \
-  /nix/store/yl0rmmqyvr6fywyfgpfssbj3amb7nshw-fzf-preview-0-unstable-2026-02-22 \
-  /nix/store/m54ckjx5vazijg3avbrn0v05vz9fxs5s-goffice-0.10.62-dev \
-  /nix/store/qk95zcrxqb340aaz06kzbqg9a23lvh64-diffoscope-333 \
-  /nix/store/562kal1fgls8bd6388b3q1fgv27gss6y-diffoscope-333-man \
-  /nix/store/z36ry127znqgyc2iy7l134g88jk3vaiy-goffice-0.10.62 \
-  /nix/store/mnd2v2iqzm6imhszc9iwlf4grhg6jfw8-abiword-3.0.8 \
-  /nix/store/m77912srdjzd2fhkplyhhalzda6grm0d-diffoscope-333-dist
+  /nix/store/m2v0bsm0awkdw9j10iniggcykxwpi4wj-python3.13-fastcrc-0.5.0 \
+  /nix/store/y4v5x1pb0vydpnjgjb7a89x5fpn0vbvb-python3.13-pymavlink-2.4.50 \
+  /nix/store/4pbx55shb0sn5p4bm8p2l97hs6fbbr8x-nextpnr-0.11.1 \
+  /nix/store/hqhsig9nn9vllq92186qc55npaahxkvf-python3.13-apycula-0.34-dist \
+  /nix/store/xglfqycvsy2cb8hiij4634ibkbhfqn9s-python3.14-apycula-0.34 \
+  /nix/store/gbpahh6xg21gxwvajpmy4xw1rdybdspf-python3.14-pymavlink-2.4.50 \
+  /nix/store/flp3dazgbl9gqlm1zcc7wv83712h7mwh-MAVProxy-1.8.74-dist \
+  /nix/store/c8n27wh23yyrrvsf5bn3k7ryxghhcajp-python3.14-fastcrc-0.5.0 \
+  /nix/store/dwcrxihbmfbm2wm644g37s4qslwq4gx5-python3.13-apycula-0.34 \
+  /nix/store/3lfv2sfr977mzb5dbw7br19m9apx96m6-python3.14-apycula-0.34-dist \
+  /nix/store/q8ss1hmwkab46cdjfl0npdf6j91qvhhz-nextpnr-0.11.1 \
+  /nix/store/3wbrw0qgvb9yal602caxdh4627fs8r54-python3.13-pymavlink-2.4.50-dist \
+  /nix/store/lqh3qva9gn2a914kjx4pmxd6krkfsy3l-python3.14-fastcrc-0.5.0-dist \
+  /nix/store/rwx7ly3rx4mspwvq3gs4588zzwzqj8b2-MAVProxy-1.8.74 \
+  /nix/store/7n4vifvfccvgg4bya8kczlqr9v6619p6-python3.13-fastcrc-0.5.0-dist \
+  /nix/store/d4hp3v1brs4dyz94l94dzdl06gw0081y-python3.14-pymavlink-2.4.50-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -68,43 +82,82 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/8pvi9yzp340yyngwx4ix9anll5h34vv1-fzf-preview-0-unstable-2026-02-22 \
-  /nix/store/r71wp96dzd437f2yl5ps1qwdldpx4hnv-goffice-0.10.62-devdoc \
-  /nix/store/cfiw82z39fwkyhvi4s7hxk785rpw0nxx-goffice-0.10.62 \
-  /nix/store/26d0g30hfg7lci1xz0vlcpzfsgqmpanm-goffice-0.10.62-dev \
-  /nix/store/wiygv0ssl1ipvjx1cm8sfx9ap8191cdm-gnumeric-1.12.62
+  /nix/store/h3p88h36zggjw45gzl3wrx9xs75pjx4x-python3.14-apycula-0.34 \
+  /nix/store/8nss9dwqbli6hq4g9y2wygb23f2pzipl-python3.14-apycula-0.34-dist \
+  /nix/store/yn899g5b7bb17268mi6izy9kshx06d8j-python3.13-fastcrc-0.5.0-dist \
+  /nix/store/fx16jlkjfjmzm5fl93f6gv3a7mghwdh8-python3.13-apycula-0.34 \
+  /nix/store/ayzfb9r85601h96vxm8ri2w5xcsb9acf-nextpnr-0.11.1 \
+  /nix/store/j68ybr8s8njhd8bz946298adn7nb3rbd-python3.14-fastcrc-0.5.0-dist \
+  /nix/store/4c27sd0d2ggxhl3va976kd7wb9gkizvy-python3.13-pymavlink-2.4.50 \
+  /nix/store/30ncpnap6ki0zabnsdzkmh0c55d90i31-python3.14-fastcrc-0.5.0 \
+  /nix/store/n4ln402njxk9cr77s347ha9ib5dymwxa-python3.14-pymavlink-2.4.50 \
+  /nix/store/hvv01bsbyv3236ddjy2hmf0kdivrcmqq-python3.14-pymavlink-2.4.50-dist \
+  /nix/store/34747jcm6g14xg9l37i41zpc3vc0fn3x-python3.13-pymavlink-2.4.50-dist \
+  /nix/store/j0jifl28dcbzicc33iiyxvrlsd0q1pkl-python3.13-apycula-0.34-dist \
+  /nix/store/k6ssyk5a6zisxrfgb46k30srs3557p4i-python3.13-fastcrc-0.5.0
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :x: 5 packages failed to build:
 
-- abiword
-- gnumeric
-- goffice
-- fzf-preview
-- diffoscope
+- glasgow
+- cynthion
+- nzportable
+- python313Packages.cynthion
+- python314Packages.cynthion
+
+  :white_check_mark: 9 packages built:
+
+- nextpnr
+- nextpnrWithGui
+- python313Packages.apycula
+- python313Packages.fastcrc
+- python313Packages.pymavlink
+- python314Packages.apycula
+- python314Packages.fastcrc
+- python314Packages.pymavlink
+- mavproxy
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 5 packages built:
+  :x: 5 packages failed to build:
 
-- abiword
-- gnumeric
-- goffice
-- fzf-preview
-- diffoscope
+- glasgow
+- cynthion
+- nzportable
+- python314Packages.cynthion
+- python313Packages.cynthion
+
+  :white_check_mark: 9 packages built:
+
+- nextpnr
+- nextpnrWithGui
+- mavproxy
+- python313Packages.fastcrc
+- python313Packages.apycula
+- python314Packages.apycula
+- python313Packages.pymavlink
+- python314Packages.fastcrc
+- python314Packages.pymavlink
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :x: 4 packages failed to build:
 
-- diffoscope
+- cynthion
+- glasgow
+- python313Packages.cynthion
+- python314Packages.cynthion
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 7 packages built:
 
-- fzf-preview
-- gnumeric
-- goffice
+- nextpnr
+- python313Packages.apycula
+- python313Packages.fastcrc
+- python313Packages.pymavlink
+- python314Packages.apycula
+- python314Packages.fastcrc
+- python314Packages.pymavlink
