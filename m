@@ -1,15 +1,28 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfold: 2026.3.0 -> 2026.9.0
-Date: Thu, 22 Oct 2026 06:15:19 +0000
-Message-ID: <563245.merged.1792649719@nixpkgs.nixlore.dev>
-In-Reply-To: <563245@nixpkgs.nixlore.dev>
-References: <563245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolprop: init at 8.0.0
+Date: Thu, 22 Oct 2026 12:46:29 +0000
+Message-ID: <563143.rc4348469736@nixpkgs.nixlore.dev>
+In-Reply-To: <563143.rc4169233818@nixpkgs.nixlore.dev>
+References: <563143@nixpkgs.nixlore.dev> <563143.rc4169233818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563245
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563143#discussion_r4348469736
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c14cbff268d283c832376d29547453f40de4c3f.
+> diff --git a/pkgs/by-name/co/coolprop/package.nix b/pkgs/by-name/co/coolprop/package.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +    "-DCPM_REFPROP_headers_SOURCE=${refprop_headers_src}"
+> +    "-DCPM_multicomplex_SOURCE=${multicomplex_src}"
+> +  ];
+> +
+> +  postInstall = ''
+> +        mkdir -p $out/lib $out/include $out/lib/pkgconfig
+> +
+> +        if [ -d $out/shared_library ]; then
+
+The attributes are overridable, so the user could override e.g. if shared libraries are built.
+So this makes it robust and checks for existence.
