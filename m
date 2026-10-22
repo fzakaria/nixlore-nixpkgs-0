@@ -1,38 +1,49 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] victoriametrics: restore pure Go builds on other platforms
-Date: Thu, 22 Oct 2026 13:18:42 +0000
-Message-ID: <577275.c6341749490@nixpkgs.nixlore.dev>
-In-Reply-To: <577275@nixpkgs.nixlore.dev>
-References: <577275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fcitx5-rose-pine: add `ulic-youthlic` as maintainer, add update script and update
+Date: Thu, 22 Oct 2026 13:19:08 +0000
+Message-ID: <577368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577275#issuecomment-6341749490
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577368
+X-GitHub-Login: ulic-youthlic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Tracks https://github.com/NixOS/nixpkgs/issues/576595, https://github.com/NixOS/nixpkgs/issues/576945
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+## Things done
 
-Command: `nixpkgs-review pr 577275`
-Commit: [`43a5358e4598509c5f16394f458321eae14e3537`](https://github.com/NixOS/nixpkgs/commit/43a5358e4598509c5f16394f458321eae14e3537) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43a5358e4598509c5f16394f458321eae14e3537..pull/577275/head))
-Merge: [`fcfb550b430468c39ef7aa7d998c9a431df16785`](https://github.com/NixOS/nixpkgs/commit/fcfb550b430468c39ef7aa7d998c9a431df16785)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/39784151747/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- victoriametrics
-- vmagent
+GitHub: https://github.com/NixOS/nixpkgs/pull/577368
+base-commit: 5cf1ba568dd5c875ad16fc959e5df930085be1d1
