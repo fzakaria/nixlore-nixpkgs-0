@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-feature-combinations: 0.7.0 -> 0.8.0
-Date: Thu, 22 Oct 2026 18:56:05 +0000
-Message-ID: <576877.merged.1792695365@nixpkgs.nixlore.dev>
-In-Reply-To: <576877@nixpkgs.nixlore.dev>
-References: <576877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aio-pika: 10.0.1 -> 10.1.1
+Date: Thu, 22 Oct 2026 18:56:33 +0000
+Message-ID: <576859.r5619354757@nixpkgs.nixlore.dev>
+In-Reply-To: <576859@nixpkgs.nixlore.dev>
+References: <576859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576859#pullrequestreview-5619354757
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3440e5a4d954aa9dfea7cf659d053037656baff4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
