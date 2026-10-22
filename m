@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] wordpressPackages.plugins.{hcaptcha-for-forms-and-more,wpforms-lite}: use cacert bundle instead of vendored bundle
-Date: Thu, 22 Oct 2026 21:49:09 +0000
-Message-ID: <577543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wordpressPackages.plugins.hcaptcha-for-forms-and-more: use cacert bundle instead of vendored bundle
+Date: Thu, 22 Oct 2026 21:49:10 +0000
+Message-ID: <577543.patch.40c255317a74@nixpkgs.nixlore.dev>
+In-Reply-To: <577543@nixpkgs.nixlore.dev>
+References: <577543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577543/commits/40c255317a74d128887b042a7a644b0d5a9ab3ca
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #576579.
+Part of: https://github.com/NixOS/nixpkgs/issues/576541
+Similar to: https://github.com/NixOS/nixpkgs/pull/576572
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 360807075e17588f3c2bb21afeaed9b8ba6fd26b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577543
-base-commit: 5e8923bbd98534f767af2f88125e5eb936c64730
+ .../web-apps/wordpress/packages/default.nix     | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/wordpress/packages/default.nix b/pkgs/servers/web-apps/wordpress/packages/default.nix
+index c7630cbeb1a5..d4ba03cbcf14 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/default.nix
++++ b/pkgs/servers/web-apps/wordpress/packages/default.nix
+@@ -9,6 +9,7 @@
+   themes,
+   languages,
+   callPackage,
++  cacert,
+ }:
+ 
+ let
+@@ -200,8 +201,18 @@ let
+       )
+     ) generatedJson;
+ 
++  overrides = _final: prev: {
++    plugins = prev.plugins // {
++      hcaptcha-for-forms-and-more = prev.plugins.hcaptcha-for-forms-and-more.overrideAttrs {
++        postInstall = ''
++          rm $out/vendor/composer/ca-bundle/res/cacert.pem
++          ln -s ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt $out/vendor/composer/ca-bundle/res/cacert.pem
++        '';
++      };
++    };
++  };
+ in
+ # This creates an extensible scope.
+-lib.recursiveUpdate ((lib.makeExtensible (_: (lib.makeScope newScope packages))).extend (
+-  selfWP: superWP: { }
+-)) (callPackage ./thirdparty.nix { })
++lib.recursiveUpdate ((lib.makeExtensible (_: (lib.makeScope newScope packages))).extend overrides) (
++  callPackage ./thirdparty.nix { }
++)
