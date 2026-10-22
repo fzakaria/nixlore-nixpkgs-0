@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiocomelit: 2.0.7 -> 3.0.0
-Date: Thu, 22 Oct 2026 17:00:47 +0000
-Message-ID: <564276.r5617905105@nixpkgs.nixlore.dev>
-In-Reply-To: <564276@nixpkgs.nixlore.dev>
-References: <564276@nixpkgs.nixlore.dev>
+Subject: Re: unbound: security issues < 1.26.1
+Date: Thu, 22 Oct 2026 18:15:06 +0000
+Message-ID: <564154.closed.1792692906@nixpkgs.nixlore.dev>
+In-Reply-To: <564154@nixpkgs.nixlore.dev>
+References: <564154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564276#pullrequestreview-5617905105
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564154
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Closed.
