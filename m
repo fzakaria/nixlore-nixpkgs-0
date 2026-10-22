@@ -1,30 +1,17 @@
-From: "scarlet-storm" <scarlet-storm@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins: Fix build for plugins built from nushell src
-Date: Thu, 22 Oct 2026 05:17:59 +0000
-Message-ID: <577187.c6333346350@nixpkgs.nixlore.dev>
-In-Reply-To: <577187@nixpkgs.nixlore.dev>
-References: <577187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] clash-verge-rev: update webpki
+Date: Thu, 22 Oct 2026 05:18:54 +0000
+Message-ID: <577188.r5609586886@nixpkgs.nixlore.dev>
+In-Reply-To: <577188@nixpkgs.nixlore.dev>
+References: <577188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577187#issuecomment-6333346350
-X-GitHub-Login: scarlet-storm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577188#pullrequestreview-5609586886
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 577187`
-Commit: `ba6cffde365131319124f7c05fe8106b4b5e2644`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- nushellPlugins.formats
-- nushellPlugins.polars
-- nushellPlugins.gstat
-- nushellPlugins.query
+Reviewed-by: HHR2020 <HHR2020@users.noreply.github.com>
