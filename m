@@ -1,31 +1,27 @@
-From: "Gordon01" <Gordon01@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazarus: add darwin support
-Date: Thu, 22 Oct 2026 08:27:48 +0000
-Message-ID: <577231.rc4346140436@nixpkgs.nixlore.dev>
-In-Reply-To: <577231.patch.76390bb2d75d@nixpkgs.nixlore.dev>
-References: <577231@nixpkgs.nixlore.dev> <577231.patch.76390bb2d75d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ddcci-driver: Use kernel make rules
+Date: Thu, 22 Oct 2026 08:29:39 +0000
+Message-ID: <577222.rc4346156398@nixpkgs.nixlore.dev>
+In-Reply-To: <577222.rc4346058541@nixpkgs.nixlore.dev>
+References: <577222@nixpkgs.nixlore.dev> <577222.rc4346058541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577231#discussion_r4346140436
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577222#discussion_r4346156398
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/fpc/default.nix b/pkgs/development/compilers/fpc/default.nix
-> @@ -93,6 +93,17 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/os-specific/linux/ddcci/default.nix b/pkgs/os-specific/linux/ddcci/default.nix
+> @@ -22,26 +25,35 @@ stdenv.mkDerivation rec {
 > [...]
-> +      # Replace the Command Line Tools SDK path with the Nix SDK.
-> +      # Remove the Command Line Tools binary search path (-FD) to use PATH.
-> +      # Remove the Xcode binary search path (-FD) to use PATH.
-> +      substituteInPlace "$cfg" \
-> +        --replace-fail "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk" "$SDKROOT" \
-> +        --replace-fail "-FD/Library/Developer/CommandLineTools/usr/bin" "" \
-> +        --replace-fail "-FD/Applications/Xcode.app/Contents/Developer/usr/bin" ""
-> +    done
+> -    "KVER=${kernel.modDirVersion}"
+> -    "KERNEL_MODLIB=$(out)/lib/modules/${kernel.modDirVersion}"
+> -    "INCLUDEDIR=$(out)/include"
+> +    "KERNELRELEASE=${kernel.modDirVersion}"
+> +  ];
+> +
+> +  installFlags = [
+> +    "DEPMOD=true"
 
-@philocalyst from https://github.com/NixOS/nixpkgs/pull/577194#discussion_r4345708321
-
-Changed to fail instead of warning. 
-
-As for me it's not so clear what this code does and that's why I've added comments.
+ah right
