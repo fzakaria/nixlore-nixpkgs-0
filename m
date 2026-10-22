@@ -1,8 +1,8 @@
 From: "flashonfire" <flashonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] redis: fix cross compilation
-Date: Thu, 22 Oct 2026 20:07:39 +0000
-Message-ID: <577514.closed.1792699659@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 20:07:44 +0000
+Message-ID: <577514.reopened.1792699664@nixpkgs.nixlore.dev>
 In-Reply-To: <577514@nixpkgs.nixlore.dev>
 References: <577514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
