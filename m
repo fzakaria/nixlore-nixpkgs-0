@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] favirecon: 1.0.4 -> 1.1.0
-Date: Thu, 22 Oct 2026 13:40:46 +0000
-Message-ID: <577358.merged.1792676446@nixpkgs.nixlore.dev>
-In-Reply-To: <577358@nixpkgs.nixlore.dev>
-References: <577358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mmdbctl: 1.5.0 -> 1.5.1
+Date: Thu, 22 Oct 2026 13:40:48 +0000
+Message-ID: <577200.r5615146544@nixpkgs.nixlore.dev>
+In-Reply-To: <577200@nixpkgs.nixlore.dev>
+References: <577200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577358
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577200#pullrequestreview-5615146544
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32246d5c92e8ed94a7af4b964af15a592b57c317.
+Approved.
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
