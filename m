@@ -1,15 +1,19 @@
-From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
-Date: Thu, 22 Oct 2026 13:27:36 +0000
-Message-ID: <577286.c6341933787@nixpkgs.nixlore.dev>
-In-Reply-To: <577286@nixpkgs.nixlore.dev>
-References: <577286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "ld-wrapper.sh: Fix the fix for #454199 & add a fast path to symlink resolution"
+Date: Thu, 22 Oct 2026 13:29:47 +0000
+Message-ID: <577372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#issuecomment-6341933787
-X-GitHub-Login: LashaKamadadze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577372
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for checking on macOS! Until #565315 lands, should I mark darwin as a bad platform with a comment pointing to it, so this isn't blocked on it? Then I'd switch to `fetcherVersion = 5` once it's merged.
+Reverts NixOS/nixpkgs#566486
+
+See https://github.com/NixOS/nixpkgs/pull/566486#issuecomment-6341499689
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577372
+base-commit: 239069074d1cfb3785b30a68f1d8324928ea0766
