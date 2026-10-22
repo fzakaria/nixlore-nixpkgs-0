@@ -1,19 +1,47 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] php: 8.3.35 -> 8.3.36, 8.4.26 -> 8.4.27, 8.5.11 -> 8.5.12
-Date: Thu, 22 Oct 2026 09:57:29 +0000
-Message-ID: <576853.c6337978309@nixpkgs.nixlore.dev>
-In-Reply-To: <576853@nixpkgs.nixlore.dev>
-References: <576853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jaq: generate manpage
+Date: Thu, 22 Oct 2026 09:59:07 +0000
+Message-ID: <576922.c6338008260@nixpkgs.nixlore.dev>
+In-Reply-To: <576922@nixpkgs.nixlore.dev>
+References: <576922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576853#issuecomment-6337978309
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576922#issuecomment-6338008260
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-This PR has been merged to the git branch master.
-However, the patch is not yet available in nixos-unstable.
-You can use : https://track.nix.ee/?pr=576853 to follow the PR and see easily when it will be available on nixos-unstable.
-CF: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#flow-of-merged-pull-requests
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 576922`
+Commit: [`e33bd3ea5106ab51e5a75218684d06b299af0436`](https://github.com/NixOS/nixpkgs/commit/e33bd3ea5106ab51e5a75218684d06b299af0436) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e33bd3ea5106ab51e5a75218684d06b299af0436..pull/576922/head))
+Merge: [`b1a355ca3c609f850e71fd03abda4cc0c56f8cd7`](https://github.com/NixOS/nixpkgs/commit/b1a355ca3c609f850e71fd03abda4cc0c56f8cd7)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/39758687972/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- jaq
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- jaq
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- jaq
+- vscode-extensions.oxc.oxc-vscode
