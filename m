@@ -1,15 +1,30 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: CA roots compiled into binaries
-Date: Thu, 22 Oct 2026 13:19:41 +0000
-Message-ID: <576544.c6341769373@nixpkgs.nixlore.dev>
-In-Reply-To: <576544@nixpkgs.nixlore.dev>
-References: <576544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: 26.9.18 -> 26.10.15
+Date: Thu, 22 Oct 2026 13:27:19 +0000
+Message-ID: <576212.c6341927590@nixpkgs.nixlore.dev>
+In-Reply-To: <576212@nixpkgs.nixlore.dev>
+References: <576212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576544#issuecomment-6341769373
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576212#issuecomment-6341927590
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-frankenphp: #577351 (iiuc)
+@Parth wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Parth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Parth is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
