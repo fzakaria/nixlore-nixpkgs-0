@@ -1,15 +1,16 @@
-From: "Borgvall" <Borgvall@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vkd3d-proton: 3.0.1 -> 3.2, add derivation with DLLs
-Date: Tue, 20 Oct 2026 11:21:46 +0000
-Message-ID: <541792.c6289715810@nixpkgs.nixlore.dev>
-In-Reply-To: <541792@nixpkgs.nixlore.dev>
-References: <541792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.55.1 -> 0.55.2
+Date: Thu, 22 Oct 2026 13:04:36 +0000
+Message-ID: <542055.c6341458611@nixpkgs.nixlore.dev>
+In-Reply-To: <542055@nixpkgs.nixlore.dev>
+References: <542055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541792#issuecomment-6289715810
-X-GitHub-Login: Borgvall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542055#issuecomment-6341458611
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on nixos-unstable.
+Successfully created backport PR for `release-26.05`:
+- #577366
