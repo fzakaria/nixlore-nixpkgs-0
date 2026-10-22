@@ -1,26 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeberg-pages: drop
-Date: Thu, 22 Oct 2026 16:28:38 +0000
-Message-ID: <577442.r5617542301@nixpkgs.nixlore.dev>
-In-Reply-To: <577442@nixpkgs.nixlore.dev>
-References: <577442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fx: 40.0.0 -> 40.0.1
+Date: Thu, 22 Oct 2026 16:28:42 +0000
+Message-ID: <577410.c6345829349@nixpkgs.nixlore.dev>
+In-Reply-To: <577410@nixpkgs.nixlore.dev>
+References: <577410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577442#pullrequestreview-5617542301
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577410#issuecomment-6345829349
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 577410`
+Commit: [`ffdfbfb0725093fcd64ea695912aefe34f6a4af0`](https://github.com/NixOS/nixpkgs/commit/ffdfbfb0725093fcd64ea695912aefe34f6a4af0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffdfbfb0725093fcd64ea695912aefe34f6a4af0..pull/577410/head))
+Merge: [`d568b1771a640e666a0022e45cd2ba33cc635dc6`](https://github.com/NixOS/nixpkgs/commit/d568b1771a640e666a0022e45cd2ba33cc635dc6)
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/39813234265/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fx
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- fx
