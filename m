@@ -1,15 +1,18 @@
-From: "miangraham" <miangraham@users.noreply.github.com>
+From: "feathecutie" <feathecutie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miri: init at 0.1.3
-Date: Thu, 22 Oct 2026 22:10:57 +0000
-Message-ID: <576598.c6352423481@nixpkgs.nixlore.dev>
-In-Reply-To: <576598@nixpkgs.nixlore.dev>
-References: <576598@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cutter
+Date: Thu, 22 Oct 2026 22:41:18 +0000
+Message-ID: <576576.c6352901321@nixpkgs.nixlore.dev>
+In-Reply-To: <576576@nixpkgs.nixlore.dev>
+References: <576576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576598#issuecomment-6352423481
-X-GitHub-Login: miangraham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576576#issuecomment-6352901321
+X-GitHub-Login: feathecutie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been thinking about possible module additions but I'm not sure there's a system/nixos level change that works smoothly, with the caveat that I'm new to Niri. I think it's all user config, so probably home-manager level enhancements. Give me a shout if you see an insertion point that makes sense though, would be keen to prototype something.
+For reference, `iaito` has the same build failure (since `cutter` is a fork of `iaito` as I undestand): https://hydra.nixos.org/build/349674298
+This seems to be caused by the update from Qt 6.11 to 6.12.
+Upstream cutter issue: https://github.com/rizinorg/cutter/issues/3668
+Upstream cutter PR: https://github.com/rizinorg/cutter/pull/3670
