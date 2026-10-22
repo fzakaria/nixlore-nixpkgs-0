@@ -1,39 +1,48 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "STRUCTiX" <STRUCTiX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wordpressPackages.plugins.wpforms-lite: use cacert bundle instead of vendored bundle
-Date: Thu, 22 Oct 2026 21:49:11 +0000
-Message-ID: <577543.patch.f8224a839d9e@nixpkgs.nixlore.dev>
-In-Reply-To: <577543@nixpkgs.nixlore.dev>
-References: <577543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: disable updater
+Date: Thu, 22 Oct 2026 21:49:57 +0000
+Message-ID: <577324.c6352082011@nixpkgs.nixlore.dev>
+In-Reply-To: <577324@nixpkgs.nixlore.dev>
+References: <577324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577543/commits/f8224a839d9e9aa19f79b2daae97961e42faa24d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577324#issuecomment-6352082011
+X-GitHub-Login: STRUCTiX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of: https://github.com/NixOS/nixpkgs/issues/576541
-Similar to: https://github.com/NixOS/nixpkgs/pull/576572
+## :white_check_mark: `nixpkgs-review` result
 
-(cherry picked from commit fd80e2c8002fd311e612c97faef447e466ab40cb)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 577324`
+Commit: [`6a06ca06d7361c1ebdec9a0d6372147d06fb25a0`](https://github.com/NixOS/nixpkgs/commit/6a06ca06d7361c1ebdec9a0d6372147d06fb25a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a06ca06d7361c1ebdec9a0d6372147d06fb25a0..pull/577324/head))
+Merge: [`aba6fa92de0ee0a6217bbd185d64b99ab7e18c83`](https://github.com/NixOS/nixpkgs/commit/aba6fa92de0ee0a6217bbd185d64b99ab7e18c83)
+
+Logs: https://github.com/STRUCTiX/nixpkgs-review-gha/actions/runs/39855071742/attempts/1
+
 ---
- pkgs/servers/web-apps/wordpress/packages/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/web-apps/wordpress/packages/default.nix b/pkgs/servers/web-apps/wordpress/packages/default.nix
-index d4ba03cbcf14..7319042fc37f 100644
---- a/pkgs/servers/web-apps/wordpress/packages/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/packages/default.nix
-@@ -209,6 +209,12 @@ let
-           ln -s ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt $out/vendor/composer/ca-bundle/res/cacert.pem
-         '';
-       };
-+      wpforms-lite = prev.plugins.wpforms-lite.overrideAttrs {
-+        postInstall = ''
-+          rm $out/vendor_prefixed/stripe/stripe-php/data/ca-certificates.crt
-+          ln -s ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt $out/vendor_prefixed/stripe/stripe-php/data/ca-certificates.crt
-+        '';
-+      };
-     };
-   };
- in
+  :white_check_mark: 1 package built:
+
+- handy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- handy
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- handy
