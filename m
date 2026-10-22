@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jaq: generate manpage
-Date: Wed, 21 Oct 2026 16:49:39 +0000
-Message-ID: <549456.c6321494298@nixpkgs.nixlore.dev>
-In-Reply-To: <549456@nixpkgs.nixlore.dev>
-References: <549456@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Tracking:_End=E2=80=90to=E2=80=90end_NixOS_boot_security?=
+Date: Thu, 22 Oct 2026 06:02:34 +0000
+Message-ID: <549372.c6333946516@nixpkgs.nixlore.dev>
+In-Reply-To: <549372@nixpkgs.nixlore.dev>
+References: <549372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549456#issuecomment-6321494298
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549372#issuecomment-6333946516
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #576922
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/psa-systemd-is-becoming-kernel-bound/80676/2
