@@ -1,67 +1,151 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cudaPackages.nvimgcodec, cudaPackages.dali, python3Packages.nvidia-dali: init at 0.9.0, 2.4.0, 2.4.0
-Date: Thu, 22 Oct 2026 06:14:20 +0000
-Message-ID: <577197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cudaPackages.nvimgcodec: init at 0.9.0
+Date: Thu, 22 Oct 2026 06:14:21 +0000
+Message-ID: <577197.patch.a3ff8d106401@nixpkgs.nixlore.dev>
+In-Reply-To: <577197@nixpkgs.nixlore.dev>
+References: <577197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577197/commits/a3ff8d10640151113664bd973a2552d31e75da93
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages NVIDIA DALI 2.4.0 from source:
-
-- `cudaPackages.nvimgcodec`: init at 0.9.0 (DALI 2.4.0 requires `>= 0.9.0, < 0.10.0`).
-- `cudaPackages.dali`: init at 2.4.0, the C++ libraries, so the heavy build isn't repeated per Python version.
-- `python3Packages.nvidia-dali`: init at 2.4.0, the Python bindings, built against `cudaPackages.dali`. Its version and source are `cudaPackages.dali`'s, so its update script is dali's, run on `cudaPackages.dali` (`attrPath`): updating either updates both.
-
-Upstream changes applied, all vendored except the merged NVIDIA/DALI#6550, which is fetched with `fetchpatch2` (provenance in `package.nix`):
-- nvCOMP 6 support, from https://github.com/NVIDIA/DALI/pull/6530 (open, draft): Nixpkgs has nvCOMP 6, DALI 2.4.0 expects 5.
-- CUDA library header lookup, from https://github.com/NVIDIA/DALI/pull/6550 (merged after 2.4.0).
-- Warn instead of failing when the decoder's thread pool can't set CPU affinity (no `/sys` in the sandbox), from https://github.com/NVIDIA/DALI/pull/6552 (open).
-- CV-CUDA links cuSOLVER/cuBLAS only for FindHomography, which DALI doesn't build (https://github.com/CVCUDA/CV-CUDA/issues/302); CV-CUDA takes no outside contributions, so the fix is a commit on my fork.
-
-Header-only libraries come from Nixpkgs instead of the submodule copies: Boost.Preprocessor, CUTLASS (4.8.1; DALI pins 4.7.1), DLPack and RapidJSON for DALI, and NVTX and Boost.Preprocessor for nvImageCodec. Only the CV-CUDA, FFTS fork and COCO API submodules, which Nixpkgs doesn't have, are fetched; the replaced and unused ones, and any that a later version adds at another path, aren't (the source's NAR shrinks from 489 MB to 279 MB).
-
-For review: the distribution is `nvidia-dali`, not `nvidia-dali-cuda130`, since `cudaPackages` selects the CUDA version; GCS support is off because it needs google-cloud-cpp >= 3.0.
-
-Testing: all three build on x86_64-linux (CUDA 13.4, Python 3.14, `cudaCapabilities = [ "8.9" ]`), and `passthru.gpuCheck` passes on an RTX 4090: GPU JPEG decode, resize, a CV-CUDA blur and nvCOMP LZ4 inflate. With CUTLASS 4.8.1, DALI's GPU Gaussian blur (a CUTLASS GEMM) matches the CPU one. The update scripts change nothing at 0.9.0 and 2.4.0 (DALI's `-dev` tags are skipped). Not tested: aarch64, CUDA 12, video.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577197
-base-commit: 847a58f3686a3d14dffc9b8f04a8b411fb7ea729
+ .../cuda-modules/packages/nvimgcodec.nix      | 125 ++++++++++++++++++
+ 1 file changed, 125 insertions(+)
+ create mode 100644 pkgs/development/cuda-modules/packages/nvimgcodec.nix
+
+diff --git a/pkgs/development/cuda-modules/packages/nvimgcodec.nix b/pkgs/development/cuda-modules/packages/nvimgcodec.nix
+new file mode 100644
+index 000000000000..b9516817231f
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/nvimgcodec.nix
+@@ -0,0 +1,125 @@
++{
++  backendStdenv,
++  boost,
++  cmake,
++  cuda_cudart,
++  cuda_culibos ? null,
++  cuda_nvcc,
++  cudaAtLeast,
++  cudaNamePrefix,
++  fetchFromGitHub,
++  flags,
++  gitUpdater,
++  lib,
++  libjpeg_turbo,
++  libnvjpeg,
++  libnvjpeg_2k,
++  libnvtiff,
++  libtiff,
++  ninja,
++  nvtx,
++  opencv4WithoutCuda,
++  python3,
++  zlib,
++  zstd,
++}:
++backendStdenv.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  # NOTE: Depends on the CUDA package set, so use cudaNamePrefix.
++  name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
++  pname = "nvimgcodec";
++  version = "0.9.0";
++
++  src = fetchFromGitHub {
++    owner = "NVIDIA";
++    repo = "nvImageCodec";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-25IlghY8r2ZyUSwptJrwFp+8WluLdZr6P3AgR5FY3xw=";
++  };
++
++  # Use the NVTX and Boost.Preprocessor headers of Nixpkgs instead of the submodules (external/NVTX and
++  # external/boost/preprocessor), which aren't fetched. The DLPack submodule (external/dlpack) is used only by the Python
++  # bindings, which aren't built.
++  postPatch = ''
++    substituteInPlace cmake/Dependencies.cmake \
++      --replace-fail \
++        "\''${PROJECT_SOURCE_DIR}/external/NVTX/c/include" \
++        "${lib.getInclude nvtx}/include" \
++      --replace-fail \
++        "\''${PROJECT_SOURCE_DIR}/external/boost/preprocessor/include" \
++        "${lib.getDev boost}/include"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    cuda_nvcc
++    ninja
++    # Generates the stubs for the CUDA driver API (loaded with dlopen) from cuda.h with libclang.
++    (python3.pythonOnBuildForHost.withPackages (ps: [ ps.clang ]))
++  ];
++
++  buildInputs = [
++    # Replaces the Boost.Preprocessor submodule (external/boost/preprocessor)
++    boost
++    cuda_cudart
++    libjpeg_turbo
++    libnvjpeg
++    libnvjpeg_2k
++    libnvtiff
++    libtiff
++    # Replaces the NVTX submodule (external/NVTX)
++    nvtx
++    # The OpenCV extension only uses the CPU codecs (imgcodecs).
++    opencv4WithoutCuda
++    zlib
++    zstd
++  ]
++  # The nvJPEG and nvTIFF extensions link CUDA::culibos, a separate redistributable since CUDA 13.
++  ++ lib.optionals (cudaAtLeast "13.0") [ cuda_culibos ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "CUDA_TARGET_ARCHS" flags.cmakeCudaArchitecturesString)
++    # The directory of cuda.h, from which the stubs for the CUDA driver API are generated, is looked for only in the
++    # CUDA toolkit include directories (cuda_nvcc and cccl).
++    (lib.cmakeFeature "CUDA_MAIN_INCLUDE_DIR" "${lib.getOutput "include" cuda_cudart}/include")
++    (lib.cmakeBool "BUILD_SAMPLES" false)
++    (lib.cmakeBool "BUILD_TEST" false)
++    (lib.cmakeBool "BUILD_PYTHON" false)
++
++    # Link nvJPEG, nvJPEG2000 and nvTIFF instead of loading them with dlopen. The CUDA driver is still loaded with
++    # dlopen (WITH_DYNAMIC_CUDA), so the library can be loaded on machines without a GPU.
++    (lib.cmakeBool "WITH_DYNAMIC_NVJPEG" false)
++    (lib.cmakeBool "WITH_DYNAMIC_NVJPEG2K" false)
++    (lib.cmakeBool "WITH_DYNAMIC_NVTIFF" false)
++    (lib.cmakeBool "WITH_SHARED_CUDA_LIBS" true)
++
++    # Upstream defaults to lib64/libnvimgcodec/<CUDA major>; the extensions are looked up next to the library, in
++    # <libdir>/extensions.
++    (lib.cmakeFeature "NVIMGCODEC_INSTALL_LIBDIR" "lib")
++    (lib.cmakeFeature "NVIMGCODEC_INSTALL_BINDIR" "bin")
++    (lib.cmakeFeature "NVIMGCODEC_INSTALL_EXTENSIONS_DIR" "lib/extensions")
++    (lib.cmakeFeature "NVIMGCODEC_INSTALL_EXTENSION_LIBDIR" "lib/extensions")
++    # Would install /etc/ld.so.conf.d/nvimgcodec-<CUDA major>.conf
++    (lib.cmakeBool "NVIMGCODEC_INSTALL_LD_SO_CONF" false)
++  ];
++
++  passthru.updateScript = gitUpdater {
++    inherit (finalAttrs) pname version;
++    rev-prefix = "v";
++  };
++
++  meta = {
++    description = "Library of GPU- and CPU-accelerated image codecs with a unified interface";
++    homepage = "https://github.com/NVIDIA/nvImageCodec";
++    changelog = "https://github.com/NVIDIA/nvImageCodec/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++    maintainers = with lib.maintainers; [ connorbaker ];
++    teams = [ lib.teams.cuda ];
++  };
++})
