@@ -1,21 +1,15 @@
-From: "avlnoir" <avlnoir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: fix build with rustc 1.99
-Date: Thu, 22 Oct 2026 13:57:14 +0000
-Message-ID: <577348.r5615378561@nixpkgs.nixlore.dev>
-In-Reply-To: <577348@nixpkgs.nixlore.dev>
-References: <577348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pspg: 5.8.16 -> 5.9.0
+Date: Thu, 22 Oct 2026 14:00:31 +0000
+Message-ID: <577357.merged.1792677631@nixpkgs.nixlore.dev>
+In-Reply-To: <577357@nixpkgs.nixlore.dev>
+References: <577357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577348#pullrequestreview-5615378561
-X-GitHub-Login: avlnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577357
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Make sense to me .
-
-Thanks :)
-
-Reviewed-by: avlnoir <avlnoir@users.noreply.github.com>
+Merged into master as 40bfa3449625318cf4c0ab2655e44843acd736d1.
