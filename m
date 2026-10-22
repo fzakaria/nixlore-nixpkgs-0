@@ -1,27 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inotify-tools: 4.25.9.0 -> 4.26.270
-Date: Thu, 22 Oct 2026 22:59:40 +0000
-Message-ID: <573758.rc4354414059@nixpkgs.nixlore.dev>
-In-Reply-To: <573758.patch.f7fd92f68d63@nixpkgs.nixlore.dev>
-References: <573758@nixpkgs.nixlore.dev> <573758.patch.f7fd92f68d63@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convco: 0.6.3 -> 0.7.2
+Date: Thu, 22 Oct 2026 23:10:22 +0000
+Message-ID: <573931.merged.1792710622@nixpkgs.nixlore.dev>
+In-Reply-To: <573931@nixpkgs.nixlore.dev>
+References: <573931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573758#discussion_r4354414059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573931
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inotify-tools/package.nix b/pkgs/by-name/in/inotify-tools/package.nix
-> @@ -1,28 +1,23 @@
->  {
->    lib,
-> -  stdenv,
-> -  autoreconfHook,
-> +  rustPlatform,
->    fetchFromGitHub,
->    nix-update-script,
->    fanotifySupport ? true,
-
-```suggestion
-```
+Merged into master as ef6e9be23c13fbfdfdd4583ef7231b02c312a62c.
