@@ -1,27 +1,27 @@
-From: "Mop-u" <Mop-u@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] quartus-prime-{standard,pro}: init
-Date: Thu, 22 Oct 2026 13:47:27 +0000
-Message-ID: <575988.rc4349105477@nixpkgs.nixlore.dev>
-In-Reply-To: <575988.rc4349061988@nixpkgs.nixlore.dev>
-References: <575988@nixpkgs.nixlore.dev> <575988.rc4349061988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lix: support experimental RPC
+Date: Thu, 22 Oct 2026 14:09:48 +0000
+Message-ID: <575698.rc4349351185@nixpkgs.nixlore.dev>
+In-Reply-To: <575698.patch.e73ab0e9a1c6@nixpkgs.nixlore.dev>
+References: <575698@nixpkgs.nixlore.dev> <575698.patch.e73ab0e9a1c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575988#discussion_r4349105477
-X-GitHub-Login: Mop-u
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575698#discussion_r4349351185
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quartus-prime/package.nix b/pkgs/by-name/qu/quartus-prime/package.nix
-> @@ -24,16 +24,18 @@
+> diff --git a/nixos/modules/programs/lix.nix b/nixos/modules/programs/lix.nix
+> @@ -101,6 +110,19 @@ in
 > [...]
-> +    variant = if variant == "variant-unselected" then "lite" else variant;
->    },
->    extraProfile ? "",
->  }:
->  
->  let
-> +  configured = variant != "variant-unselected";
-> +  variant' = if configured then variant else "lite";
+> +      cfg.envVars
+> +      // lib.optionalAttrs enableExperimentalRpc {
+> +        NIX_REMOTE = "daemon?protocol=any";
+> +      };
+> +
+> +    systemd.sockets."lix-daemon-xp1".wantedBy = lib.mkIf enableExperimentalRpc [ "sockets.target" ];
+> +
+> +    systemd.services."lix-daemon-xp1@" = lib.mkIf enableExperimentalRpc {
 
-sounds good, I'll leave you to it :+1:
+that's not called for here. we already have `commonDaemonConfig` for most of this, and the nix-daemon settings [here](https://github.com/Ma27/nixpkgs/blob/3a91c3650c12a1dbab726a104dc701bf36573b70/nixos/modules/programs/lix.nix#L71) could be let-bound and reused.
