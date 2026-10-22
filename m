@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rdesktop through 1.9.0 Heap Out-of-Bounds Read via process_raw_bmpcache
-Date: Thu, 22 Oct 2026 11:38:44 +0000
-Message-ID: <577312@nixpkgs.nixlore.dev>
+Subject: rdesktop through 1.9.0 Heap Out-of-Bounds Read via process_bmpcache2
+Date: Thu, 22 Oct 2026 11:38:46 +0000
+Message-ID: <577313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577313
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3125)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3126)
 
-## [CVE-2026-112278](https://tracker.security.nixos.org/suggestions/by-id/57370) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-112278))
+## [CVE-2026-112279](https://tracker.security.nixos.org/suggestions/by-id/57373) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-112279))
 
 **7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
@@ -49,15 +49,16 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**rdesktop through 1.9.0 Heap Out-of-Bounds Read via process_raw_bmpcache**
-rdesktop through 1.9.0 contains a heap out-of-bounds read vulnerability in process_raw_bmpcache() in orders.c that allows malicious RDP servers to crash clients. Attackers can send a raw bitmap cache order declaring large width, height, and bpp values with a tiny payload, causing memcpy() to read past the receive buffer and crash the client.
+**rdesktop through 1.9.0 Heap Out-of-Bounds Read via process_bmpcache2**
+rdesktop through 1.9.0 contains a heap out-of-bounds read vulnerability in process_bmpcache2() in orders.c that allows malicious RDP servers to crash clients via crafted revision-2 bitmap cache orders. Attackers can send an uncompressed order with large width/height or an underflowing mode nibble and short payload, causing memcpy() reads past the receive buffer and denial of service.
 
 ### References
 
-- https://hackmd.io/@haindpwn/rdesktop-bitmap-decompress-oob-read (`third-party-advisory`)
-- https://github.com/rdesktop/rdesktop/pull/437 (`issue-tracking`, `patch`)
+- https://hackmd.io/@haindpwn/rdesktop-bitmap-decompress-oob-read (`third-party-advisory`, `exploit`)
+- https://github.com/rdesktop/rdesktop/issues/436 (`issue-tracking`)
+- https://github.com/rdesktop/rdesktop/pull/437 (`patch`, `issue-tracking`)
 - https://github.com/rdesktop/rdesktop/blob/v1.9.0/orders.c (`technical-description`)
-- [VulnCheck Advisory: rdesktop through 1.9.0 Heap Out-of-Bounds Read via process_raw_bmpcache](https://www.vulncheck.com/advisories/rdesktop-through-1.9.0-heap-out-of-bounds-read-via-process-raw-bmpcache) (`third-party-advisory`)
+- [VulnCheck Advisory: rdesktop through 1.9.0 Heap Out-of-Bounds Read via process_bmpcache2](https://www.vulncheck.com/advisories/rdesktop-through-1.9.0-heap-out-of-bounds-read-via-process-bmpcache2) (`third-party-advisory`)
 
 ## Affected packages
 
@@ -72,4 +73,4 @@ rdesktop through 1.9.0 contains a heap out-of-bounds read vulnerability in proce
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/577312
+GitHub: https://github.com/NixOS/nixpkgs/issues/577313
