@@ -1,34 +1,39 @@
 From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] perseus: add maintainer
-Date: Thu, 22 Oct 2026 19:06:43 +0000
-Message-ID: <577493.patch.d16f834dcc01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] perseus: add hooks to build phases
+Date: Thu, 22 Oct 2026 19:06:44 +0000
+Message-ID: <577493.patch.85f168d19485@nixpkgs.nixlore.dev>
 In-Reply-To: <577493@nixpkgs.nixlore.dev>
 References: <577493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577493/commits/d16f834dcc01c7957f15e0ef21a34a3485d637cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577493/commits/85f168d19485dc01e7d503af407991fca0950c00
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pe/perseus/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/pe/perseus/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/pe/perseus/package.nix b/pkgs/by-name/pe/perseus/package.nix
-index 08f7e562c039..25279e640223 100644
+index 25279e640223..c508aec4ca8a 100644
 --- a/pkgs/by-name/pe/perseus/package.nix
 +++ b/pkgs/by-name/pe/perseus/package.nix
-@@ -45,7 +45,10 @@ stdenv.mkDerivation {
-     '';
-     homepage = "https://people.maths.ox.ac.uk/nanda/perseus/index.html";
-     license = lib.licenses.gpl3;
--    maintainers = with lib.maintainers; [ erikryb ];
-+    maintainers = with lib.maintainers; [
-+      erikryb
-+      coolcuber
-+    ];
-     platforms = lib.platforms.linux;
-   };
- }
+@@ -25,12 +25,16 @@ stdenv.mkDerivation {
+ 
+   env.NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
+   buildPhase = ''
++    runHook preBuild
+     g++ Pers.cpp -O3 -fpermissive -o perseus
++    runHook postBuild
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/bin
+     cp perseus $out/bin
++    runHook postInstall
+   '';
+ 
+   meta = {
