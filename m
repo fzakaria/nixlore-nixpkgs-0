@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pizauth: backport platform-verifier support commit and bump webpki
-Date: Thu, 22 Oct 2026 09:14:16 +0000
-Message-ID: <576950.rc4346553343@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 09:16:27 +0000
+Message-ID: <576950.rc4346573116@nixpkgs.nixlore.dev>
 In-Reply-To: <576950.rc4346455897@nixpkgs.nixlore.dev>
 References: <576950@nixpkgs.nixlore.dev> <576950.rc4346455897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576950#discussion_r4346553343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576950#discussion_r4346573116
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    })
 > +    ./update-webpki.patch
 
-> I will open an issue to report this problem.
+> No, I didn't found it. And as I mentioned in my reply to NickCao, pizauth explicitly uses `platform-verifier` after that commit. I updated `webpki` here just want to ensure that no distrusted roots are included in the binary.
 
-please cc me to that issue.
+OK, I'm not sure I understand (perhaps because I'm not a Rust developer). The point of such a comment is to help maintainers (me included), to be able to decide what to do on the next release regarding this patch.
