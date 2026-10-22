@@ -1,53 +1,34 @@
-From: "EnovaMaker" <EnovaMaker@users.noreply.github.com>
+From: "EnovaMaker" <enovamaker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dsvpn: add enovamaker as maintainer
-Date: Thu, 22 Oct 2026 11:54:40 +0000
-Message-ID: <577328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dsvpn: add enovamaker as maintainer
+Date: Thu, 22 Oct 2026 11:54:41 +0000
+Message-ID: <577328.patch.f669a76366b5@nixpkgs.nixlore.dev>
+In-Reply-To: <577328@nixpkgs.nixlore.dev>
+References: <577328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577328/commits/f669a76366b5a3442174d43d46e72f003b7a54a5
 X-GitHub-Login: EnovaMaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adopting the orphaned `dsvpn` package (`maintainers = [ ]` on master). One-line change in `meta.maintainers`; no version or build change. I'm already a nixpkgs maintainer (mscp, #570478; nyx, #575746) and a member of nixpkgs-maintainers.
+dsvpn has maintainers = [ ] on master. I'm adopting it.
 
-Tested on x86_64-linux (Nix on Ubuntu/WSL): `nix-build -A dsvpn` builds, `dsvpn` prints its usage (`DSVPN 0.1.5 usage:`), and a local `--check` rebuild passes. I did not run nixpkgs-review (no dependents change).
-
-Disclosure: this description was drafted with LLM assistance (Claude, via Claude Code). The build and run checks above were done locally by me and I'm accountable for the claims in it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Sonnet 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577328
-base-commit: fb265e56afcb2bca344c8d2080bab767563b33c9
+ pkgs/by-name/ds/dsvpn/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ds/dsvpn/package.nix b/pkgs/by-name/ds/dsvpn/package.nix
+index 497d4a1c8360..ca8f70192b3d 100644
+--- a/pkgs/by-name/ds/dsvpn/package.nix
++++ b/pkgs/by-name/ds/dsvpn/package.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Dead Simple VPN";
+     homepage = "https://github.com/jedisct1/dsvpn";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ enovamaker ];
+     platforms = lib.platforms.unix;
+     mainProgram = "dsvpn";
+   };
