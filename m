@@ -1,16 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] min-ed-launcher: 0.13.0 -> 0.14.0
-Date: Thu, 22 Oct 2026 21:35:40 +0000
-Message-ID: <576431.r5621165860@nixpkgs.nixlore.dev>
-In-Reply-To: <576431@nixpkgs.nixlore.dev>
-References: <576431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decent-sampler: 1.18.1 -> 1.38.0
+Date: Thu, 22 Oct 2026 21:38:08 +0000
+Message-ID: <576313.c6351883119@nixpkgs.nixlore.dev>
+In-Reply-To: <576313@nixpkgs.nixlore.dev>
+References: <576313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576431#pullrequestreview-5621165860
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576313#issuecomment-6351883119
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* please follow our commit title conventions reguarding bumps
-* please at least update the hash
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576313`
+Commit: `ec37d721dda801353389ed668c802c202938c8b7`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- decent-sampler
