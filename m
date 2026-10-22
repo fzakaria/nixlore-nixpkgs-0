@@ -1,45 +1,76 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peertube: expose JSON Schema describing configuration format
-Date: Mon, 19 Oct 2026 08:38:47 +0000
-Message-ID: <565211.r5568906701@nixpkgs.nixlore.dev>
-In-Reply-To: <565211@nixpkgs.nixlore.dev>
-References: <565211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tkrzw: 1.0.32 -> 1.0.34
+Date: Thu, 22 Oct 2026 11:22:21 +0000
+Message-ID: <565225.c6339518714@nixpkgs.nixlore.dev>
+In-Reply-To: <565225@nixpkgs.nixlore.dev>
+References: <565225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565211#pullrequestreview-5568906701
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565225#issuecomment-6339518714
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-## `nixpkgs-review` result for [#565211](https://github.com/NixOS/nixpkgs/pull/565211)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Command: `nixpkgs-review pr 565225`
+Commit: [`14888f03fd45684e6efd5d9248189023332df239`](https://github.com/NixOS/nixpkgs/commit/14888f03fd45684e6efd5d9248189023332df239) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14888f03fd45684e6efd5d9248189023332df239..pull/565225/head))
+Merge: [`4b50785c1ee6aecef459798d0f84b1385d89d3af`](https://github.com/NixOS/nixpkgs/commit/4b50785c1ee6aecef459798d0f84b1385d89d3af)
 
-Command: `nixpkgs-review pr 565211`
-Commit: [`9d2f8439e23d40a96b0b2df54d6b538d94fa2425`](https://github.com/NixOS/nixpkgs/commit/9d2f8439e23d40a96b0b2df54d6b538d94fa2425) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d2f8439e23d40a96b0b2df54d6b538d94fa2425..pull/565211/head))
-Merge: [`5d3e9c7a462fd54d323e587d84c312803c4e3dbc`](https://github.com/NixOS/nixpkgs/commit/5d3e9c7a462fd54d323e587d84c312803c4e3dbc)
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39768259211/attempts/1
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/39221782443
+Download packages from cache:
 
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/gs6iahfhrxq23s0rf98ds6sidq0kk453-tkrzw-1.0.34
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/1qs0l7jsn7c7vzn20bgwfdidwr7wy15y-tkrzw-1.0.34
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/jg1zi4vqlr4a37lghywq0kzrx33lafbq-tkrzw-1.0.34
+```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- peertube
-- peertube.cli
-- peertube.runner
+- tkrzw
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- peertube
-- peertube.cli
-- peertube.runner
+- tkrzw
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tkrzw
