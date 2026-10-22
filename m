@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg-server: enable structuredAttrs
-Date: Thu, 22 Oct 2026 08:55:17 +0000
-Message-ID: <575634.reopened.1792659317@nixpkgs.nixlore.dev>
-In-Reply-To: <575634@nixpkgs.nixlore.dev>
-References: <575634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: fix darwin build with Swift compilation
+Date: Thu, 22 Oct 2026 09:32:26 +0000
+Message-ID: <575618.closed.1792661546@nixpkgs.nixlore.dev>
+In-Reply-To: <575618@nixpkgs.nixlore.dev>
+References: <575618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575634
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575618
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
