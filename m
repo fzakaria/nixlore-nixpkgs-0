@@ -1,17 +1,22 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_zeal:_0.8.1_=E2=86=92_?= =?utf-8?q?0.9.1?=
-Date: Thu, 22 Oct 2026 01:47:17 +0000
-Message-ID: <577142.r5608333120@nixpkgs.nixlore.dev>
-In-Reply-To: <577142@nixpkgs.nixlore.dev>
-References: <577142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia-bin: use cacert bundle instead of vendored CA bundle
+Date: Thu, 22 Oct 2026 01:49:39 +0000
+Message-ID: <577130.rc4343780689@nixpkgs.nixlore.dev>
+In-Reply-To: <577130.rc4343561285@nixpkgs.nixlore.dev>
+References: <577130@nixpkgs.nixlore.dev> <577130.rc4343561285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577142#pullrequestreview-5608333120
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577130#discussion_r4343780689
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/julia/generic-bin.nix b/pkgs/development/compilers/julia/generic-bin.nix
+> @@ -104,6 +105,7 @@ stdenv.mkDerivation {
+>    installPhase = ''
+>      runHook preInstall
+>      cp -r . $out
+> +    ln -sf ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt $out/share/julia/cert.pem
 
-Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
+I mean since it searches `SSL_CERT_FILE` first, which on most systems points to the regular variant, it would have to be able to read that?
