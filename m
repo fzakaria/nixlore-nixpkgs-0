@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vortriz" <Vortriz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmdbctl: 1.5.0 -> 1.5.1
-Date: Thu, 22 Oct 2026 06:15:43 +0000
-Message-ID: <576609.c6334140642@nixpkgs.nixlore.dev>
-In-Reply-To: <576609@nixpkgs.nixlore.dev>
-References: <576609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brotli: fix out-of-bound write
+Date: Thu, 22 Oct 2026 06:19:10 +0000
+Message-ID: <576792.c6334189859@nixpkgs.nixlore.dev>
+In-Reply-To: <576792@nixpkgs.nixlore.dev>
+References: <576792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576609#issuecomment-6334140642
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576792#issuecomment-6334189859
+X-GitHub-Login: Vortriz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #577200
+brotli has cut a new release: https://github.com/google/brotli/releases#release-v1.2.1
+
+perhaps both the patches can be removed now
