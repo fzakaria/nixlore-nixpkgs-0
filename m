@@ -1,53 +1,76 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open62541: 1.4.22 -> 1.5.10, open62541pp: mark broken
-Date: Thu, 22 Oct 2026 20:06:41 +0000
-Message-ID: <561440.c6350167958@nixpkgs.nixlore.dev>
-In-Reply-To: <561440@nixpkgs.nixlore.dev>
-References: <561440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neocities: 0.0.20 -> 0.2.1
+Date: Thu, 22 Oct 2026 22:45:08 +0000
+Message-ID: <561514.c6352962547@nixpkgs.nixlore.dev>
+In-Reply-To: <561514@nixpkgs.nixlore.dev>
+References: <561514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561440#issuecomment-6350167958
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561514#issuecomment-6352962547
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result for [#561440](https://github.com/NixOS/nixpkgs/pull/561440)
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 561440`
-Commit: [`fce2e7f565d0e8497851945d2f23b52f792d1a5a`](https://github.com/NixOS/nixpkgs/commit/fce2e7f565d0e8497851945d2f23b52f792d1a5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fce2e7f565d0e8497851945d2f23b52f792d1a5a..pull/561440/head))
-Merge: [`5d7e021ca6b7a75a3a3c8c57e7d6568236aa1340`](https://github.com/NixOS/nixpkgs/commit/5d7e021ca6b7a75a3a3c8c57e7d6568236aa1340)
+Command: `nixpkgs-review pr 561514`
+Commit: [`c2f5e3d8cd6a593bf66de305573d04dbb2a371bf`](https://github.com/NixOS/nixpkgs/commit/c2f5e3d8cd6a593bf66de305573d04dbb2a371bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2f5e3d8cd6a593bf66de305573d04dbb2a371bf..pull/561514/head))
+Merge: [`4efbe593461fa423da26857c4fc3e1fbf1af0b00`](https://github.com/NixOS/nixpkgs/commit/4efbe593461fa423da26857c4fc3e1fbf1af0b00)
 
-Logs: https://github.com/returntoreality/nixpkgs-review-gha/actions/runs/39835511014/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39861653946/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/87jzdap8slrckxkz2hbs1gnvxkj5pq5s-neocities-0.2.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/zdayzbyc98srk3lmnvlr7iq0d40v9k3g-neocities-0.2.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/d8fg0w5hj87qmqx0hz5m7kj2l59m3gfi-neocities-0.2.1
+```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- open62541_1_4
-- open62541pp
-- open62541
+- neocities
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- open62541_1_4
-- open62541pp
-- open62541
+- neocities
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- open62541
-
-  :white_check_mark: 2 packages built:
-
-- open62541_1_4
-- open62541pp
+- neocities
