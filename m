@@ -1,39 +1,38 @@
 From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] perseus: add hooks to build phases
-Date: Thu, 22 Oct 2026 19:06:44 +0000
-Message-ID: <577493.patch.85f168d19485@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] perseus: modernize
+Date: Thu, 22 Oct 2026 19:06:45 +0000
+Message-ID: <577493.patch.43fe5f15cb3a@nixpkgs.nixlore.dev>
 In-Reply-To: <577493@nixpkgs.nixlore.dev>
 References: <577493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577493/commits/85f168d19485dc01e7d503af407991fca0950c00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577493/commits/43fe5f15cb3a0635a508f8b08ad36a7425f9e935
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pe/perseus/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/pe/perseus/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/pe/perseus/package.nix b/pkgs/by-name/pe/perseus/package.nix
-index 25279e640223..c508aec4ca8a 100644
+index c508aec4ca8a..1ae0d30828ec 100644
 --- a/pkgs/by-name/pe/perseus/package.nix
 +++ b/pkgs/by-name/pe/perseus/package.nix
-@@ -25,12 +25,16 @@ stdenv.mkDerivation {
+@@ -10,11 +10,14 @@ stdenv.mkDerivation {
+   version = "4-beta";
+   nativeBuildInputs = [ unzip ];
  
-   env.NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
-   buildPhase = ''
-+    runHook preBuild
-     g++ Pers.cpp -O3 -fpermissive -o perseus
-+    runHook postBuild
-   '';
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   hardeningDisable = [ "stackprotector" ];
  
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/bin
-     cp perseus $out/bin
-+    runHook postInstall
-   '';
+   src = fetchurl {
+     url = "https://people.maths.ox.ac.uk/nanda/source/perseus_4_beta.zip";
+-    sha256 = "sha256-cnkJEIC4tu+Ni7z0cKdjmLdS8QLe8iKpdA8uha2MeSU=";
++    hash = "sha256-cnkJEIC4tu+Ni7z0cKdjmLdS8QLe8iKpdA8uha2MeSU=";
+   };
  
-   meta = {
+   sourceRoot = ".";
