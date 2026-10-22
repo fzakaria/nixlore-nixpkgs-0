@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EnovaMaker" <EnovaMaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-sort-derives: 0.14.0 -> 0.14.1
-Date: Thu, 22 Oct 2026 12:04:48 +0000
-Message-ID: <577338.patch.c24c63a1760c@nixpkgs.nixlore.dev>
-In-Reply-To: <577338@nixpkgs.nixlore.dev>
-References: <577338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xxhash: add enovamaker as maintainer
+Date: Thu, 22 Oct 2026 12:05:28 +0000
+Message-ID: <577339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577338/commits/c24c63a1760cb08c19a1f688fd56554ec3da38b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577339
+X-GitHub-Login: EnovaMaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-sort-derives/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adopting the orphaned `xxhash` package (`maintainers = [ ]` on master). One-line change in `meta.maintainers`; no version or build change. I'm already a nixpkgs maintainer (mscp, #570478; nyx, #575746) and a member of nixpkgs-maintainers.
 
-diff --git a/pkgs/by-name/ca/cargo-sort-derives/package.nix b/pkgs/by-name/ca/cargo-sort-derives/package.nix
-index a11702ffd9a7..251e96bbb123 100644
---- a/pkgs/by-name/ca/cargo-sort-derives/package.nix
-+++ b/pkgs/by-name/ca/cargo-sort-derives/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-sort-derives";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "lusingander";
-     repo = "cargo-sort-derives";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AOoltabANFWxaI0jeAR+XNk4qn6y2UujGWNFbNakfoo=";
-+    hash = "sha256-BFIsgoAierFgcwtXeeapZLZ/Ujc4xiEBf064qP+MKgc=";
-   };
- 
--  cargoHash = "sha256-Mwgscv6VrrVBArV05V+xGmaWuWqvr3kG8QZYO5S+vOE=";
-+  cargoHash = "sha256-5w5en18/Yyd+ZwB3tLTPZdylSL95MyxvNC3doT2lDB0=";
- 
-   meta = {
-     description = "Cargo subcommand to sort derive attributes";
+Tested on x86_64-linux (Nix on Ubuntu/WSL): `nix-build -A xxhash` builds, `xxhsum --version` prints `0.8.3`, `libxxhash.so.0.8.3` is installed, and a local `--check` rebuild passes. This does not touch the version: #573820 (0.8.3 -> 0.8.4) is separate. I did not run nixpkgs-review (the change is `meta` only).
+
+Disclosure: this description was drafted with LLM assistance (Claude, via Claude Code). The build and run checks above were done locally by me and I'm accountable for the claims in it.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577339
+base-commit: f3af85907833d923380e988e9f5cc0ebcd43a875
