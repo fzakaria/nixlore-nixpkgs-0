@@ -1,21 +1,20 @@
-From: "conao3" <conao3@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosense-cli: init at 1.10.0
-Date: Sun, 18 Oct 2026 07:46:02 +0000
-Message-ID: <542818.c6247284397@nixpkgs.nixlore.dev>
-In-Reply-To: <542818@nixpkgs.nixlore.dev>
-References: <542818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypresence: 4.6.1 -> 4.6.2
+Date: Thu, 22 Oct 2026 00:21:50 +0000
+Message-ID: <542575.c6329579085@nixpkgs.nixlore.dev>
+In-Reply-To: <542575@nixpkgs.nixlore.dev>
+References: <542575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542818#issuecomment-6247284397
-X-GitHub-Login: conao3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542575#issuecomment-6329579085
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[claude] Updated per review:
-- Split `maintainers: add conao3` into its own commit.
-- Bumped to 1.17.0 (the latest upstream) and rebased onto current master.
+> can someone update this?
 
-Built on x86_64-linux and checked with nixfmt. I have not built on other platforms.
+I can't personally test this (I help maintain tauon, which uses pypresence), and it doesn't currently have a maintainer.
 
-Note: #559590 also adds the same maintainer entry, so whichever merges second will need to drop that commit.
+If you test it yourself, you can give the PR an approval, which makes it possible a committer will drive-by merge it (you do not need to be specifically requested for it).
+If you want to make merges like this faster in the future, you may also want to consider adding yourself as a maintainer for it.
