@@ -1,28 +1,19 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "paotsaq" <paotsaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bumblebee-status: fix build with setuptools 82+
-Date: Thu, 22 Oct 2026 12:02:26 +0000
-Message-ID: <576929.c6340247112@nixpkgs.nixlore.dev>
-In-Reply-To: <576929@nixpkgs.nixlore.dev>
-References: <576929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/treewide: reword meta prose
+Date: Thu, 22 Oct 2026 12:03:44 +0000
+Message-ID: <576829.c6340270738@nixpkgs.nixlore.dev>
+In-Reply-To: <576829@nixpkgs.nixlore.dev>
+References: <576829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576929#issuecomment-6340247112
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576829#issuecomment-6340270738
+X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is a big PR! 😄
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm afraid this is not something I (alone) can review in a reasonable time; but this is going in the right direction of making the `nixpkgs` manual coherent with the style guide.
 
-Command: `nixpkgs-review pr 576929`
-Commit: `0577d812e798c1fef99c6eb1e6cee6680ed88ff9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- bumblebee-status
-- bumblebee-status.dist
+I am happy to go through all changes and assess them in the very narrow context of GitHub's change interface. But I feel like we will have to revisit these files soon: whether because of broken style (still so many instances of `One sentence per line` to fix!) or general structure of the chapters.
