@@ -1,19 +1,21 @@
-From: "Alexander Sergeev" <etc9053@gmail.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazarus: fix downstream packages
-Date: Thu, 22 Oct 2026 06:03:00 +0000
-Message-ID: <577194.patch.66dffbea9f8e@nixpkgs.nixlore.dev>
-In-Reply-To: <577194@nixpkgs.nixlore.dev>
-References: <577194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] boxflat: 1.35.5 -> 1.37.1; python3Packages.trayer: init at 0.1.1
+Date: Thu, 22 Oct 2026 06:03:13 +0000
+Message-ID: <577096.r5609887218@nixpkgs.nixlore.dev>
+In-Reply-To: <577096@nixpkgs.nixlore.dev>
+References: <577096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577194/commits/66dffbea9f8e458dd302d01449184f8fd4dc7c62
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577096#pullrequestreview-5609887218
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
----
-[nixlore: this commit changes 55217 files, too many to show as a patch.]
+Tested out with my wheel, all seems good.
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/66dffbea9f8e458dd302d01449184f8fd4dc7c62.patch
+Thanks for the update @8Vinso8!
+
+Reviewed-by: DaRacci <DaRacci@users.noreply.github.com>
