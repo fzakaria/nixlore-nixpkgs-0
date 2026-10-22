@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "joshzcold" <joshzcold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ha-mcp: 8.6.0 -> 8.7.0
-Date: Thu, 22 Oct 2026 18:02:17 +0000
-Message-ID: <577370.r5618657776@nixpkgs.nixlore.dev>
-In-Reply-To: <577370@nixpkgs.nixlore.dev>
-References: <577370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] riptide: init at 0.7.0
+Date: Thu, 22 Oct 2026 18:04:38 +0000
+Message-ID: <577470.c6347726958@nixpkgs.nixlore.dev>
+In-Reply-To: <577470@nixpkgs.nixlore.dev>
+References: <577470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577370#pullrequestreview-5618657776
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577470#issuecomment-6347726958
+X-GitHub-Login: joshzcold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix the commit message.
+Added `update.sh` as `passthru.updateScript`, so a riptide release that moves to a new CEF can be updated automatically too. It runs `nix-update` for the version and hashes, then reads the `cef` crate from the release's `Cargo.lock`. When CEF changed, it takes the new build's pins from https://cef-builds.spotifycdn.com/index.json, checks the tarball against the index's SHA-1, and writes the pins and hash into `package.nix`.
+
+Tested with `maintainers/scripts/update.nix` from a rollback to 0.4.0 (CEF 154.0.33): one run reproduces this PR's `package.nix` exactly. On the current package it changes nothing. The package output is unchanged. I'll squash it into the init commit before merge if you prefer.
