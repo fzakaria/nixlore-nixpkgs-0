@@ -1,15 +1,17 @@
-From: "FPtje" <FPtje@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi-ffmpeg-codecs: remove FPtje as maintainer
-Date: Thu, 22 Oct 2026 15:54:55 +0000
-Message-ID: <575559.c6345123560@nixpkgs.nixlore.dev>
-In-Reply-To: <575559@nixpkgs.nixlore.dev>
-References: <575559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: add release notes entry
+Date: Thu, 22 Oct 2026 16:52:14 +0000
+Message-ID: <576038.r5617805427@nixpkgs.nixlore.dev>
+In-Reply-To: <576038@nixpkgs.nixlore.dev>
+References: <576038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575559#issuecomment-6345123560
-X-GitHub-Login: FPtje
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576038#pullrequestreview-5617805427
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion! I do still use nix and nixpkgs, and I thought I read somewhere in the policy that maintainers should not just be deleted. I have no strong opinion though.
+Approved.
+
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
