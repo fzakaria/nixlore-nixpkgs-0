@@ -1,17 +1,36 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crossmacro: 1.3.1 -> 1.5.0
-Date: Thu, 22 Oct 2026 02:18:51 +0000
-Message-ID: <565380.c6331102027@nixpkgs.nixlore.dev>
-In-Reply-To: <565380@nixpkgs.nixlore.dev>
-References: <565380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchPnpmDeps: add fetcherVersion 5
+Date: Thu, 22 Oct 2026 11:03:53 +0000
+Message-ID: <565315.rc4347539689@nixpkgs.nixlore.dev>
+In-Reply-To: <565315.patch.6692f1219c57@nixpkgs.nixlore.dev>
+References: <565315@nixpkgs.nixlore.dev> <565315.patch.6692f1219c57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565380#issuecomment-6331102027
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565315#discussion_r4347539689
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+> @@ -138,6 +139,17 @@ in
+> [...]
+> +              # The virtual store is a derived installation artifact. Keep it
+> +              # outside the content-addressable store archived by this fetcher.
+> +              virtualStorePath=$(mktemp -d)
+> +              # pnpm 10 and pnpm >= 11 use different configuration prefixes.
+> +              export npm_config_virtual_store_dir="$virtualStorePath"
+> +              export npm_config_global_virtual_store_dir="$virtualStorePath"
+> +              export pnpm_config_virtual_store_dir="$virtualStorePath"
+> +              export pnpm_config_global_virtual_store_dir="$virtualStorePath"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7826
+This comment could be codified, it will be easier to clean up when removing old versions.
+```suggestion
+              if versionAtLeast "$pnpmVersion" "11"; then
+                export pnpm_config_virtual_store_dir="$virtualStorePath"
+                export pnpm_config_global_virtual_store_dir="$virtualStorePath"
+              else
+                export npm_config_virtual_store_dir="$virtualStorePath"
+                export npm_config_global_virtual_store_dir="$virtualStorePath"
+              fi
+```
