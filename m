@@ -1,17 +1,26 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intellij-idea: Fix profiler attach not working
-Date: Thu, 22 Oct 2026 09:08:36 +0000
-Message-ID: <556887.r5611694447@nixpkgs.nixlore.dev>
-In-Reply-To: <556887@nixpkgs.nixlore.dev>
-References: <556887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pgbackrest: share access to lock files with postgres user
+Date: Thu, 22 Oct 2026 09:20:50 +0000
+Message-ID: <556692.r5611958376@nixpkgs.nixlore.dev>
+In-Reply-To: <556692@nixpkgs.nixlore.dev>
+References: <556692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556887#pullrequestreview-5611694447
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556692#pullrequestreview-5611958376
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a Java programmer and I don't use IntelliJ IDEA but I wanted to test this since it's been open for a while.
+Thanks for contributing to the documentation.
 
-However I can't reproduce the issue, the profiler attaches just fine for me on unstable (even without this PR).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
