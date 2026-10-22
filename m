@@ -1,17 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxglove-studio: remove hydraPlatforms to fix the merge bot
-Date: Thu, 22 Oct 2026 11:09:29 +0000
-Message-ID: <576723.c6339282357@nixpkgs.nixlore.dev>
-In-Reply-To: <576723@nixpkgs.nixlore.dev>
-References: <576723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: 0.11.5 -> 0.12.0
+Date: Thu, 22 Oct 2026 11:09:33 +0000
+Message-ID: <576592.merged.1792667373@nixpkgs.nixlore.dev>
+In-Reply-To: <576592@nixpkgs.nixlore.dev>
+References: <576592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576723#issuecomment-6339282357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576592
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it being `unfree` will make it not build on hydra anyway, but that is unrelated to the merge bot. The merge bot should allow merging bumps to unfree packages.
-
-But since this is already `unfree`, the hydraPlatforms is a no-op anyway. LGTM
+Merged into master as aea7e43bb81d51933cd1ebb022a1940a50277c2e.
