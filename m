@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] kin-openapi: 0.138.0 -> 0.151.0
-Date: Thu, 22 Oct 2026 02:00:40 +0000
-Message-ID: <576009.merged.1792634440@nixpkgs.nixlore.dev>
-In-Reply-To: <576009@nixpkgs.nixlore.dev>
-References: <576009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] bruno-cli: remove canvas buildtime dependencies
+Date: Thu, 22 Oct 2026 02:05:21 +0000
+Message-ID: <575866.merged.1792634721@nixpkgs.nixlore.dev>
+In-Reply-To: <575866@nixpkgs.nixlore.dev>
+References: <575866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576009
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575866
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6b9dfa51084923f33313feb813eeca718bf93f36.
+Merged into release-26.05 as f6587c4e25df2155cdf274967ae1f0825f442cb7.
