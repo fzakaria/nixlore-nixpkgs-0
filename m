@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stunnel: 5.80 -> 5.82
-Date: Thu, 22 Oct 2026 11:38:43 +0000
-Message-ID: <564801.c6339815713@nixpkgs.nixlore.dev>
-In-Reply-To: <564801@nixpkgs.nixlore.dev>
-References: <564801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libphidget22: 1.25.20260512 -> 1.27.20261112
+Date: Thu, 22 Oct 2026 11:42:19 +0000
+Message-ID: <564800.c6339880704@nixpkgs.nixlore.dev>
+In-Reply-To: <564800@nixpkgs.nixlore.dev>
+References: <564800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564801#issuecomment-6339815713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564800#issuecomment-6339880704
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 564801`
-Commit: [`9bda7ebb6c3a0a3b29aa9c94c0c2c42f53e17a9a`](https://github.com/NixOS/nixpkgs/commit/9bda7ebb6c3a0a3b29aa9c94c0c2c42f53e17a9a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9bda7ebb6c3a0a3b29aa9c94c0c2c42f53e17a9a..pull/564801/head))
-Merge: [`da83e3f377eff8c39b206c44a4186f88d8741fa0`](https://github.com/NixOS/nixpkgs/commit/da83e3f377eff8c39b206c44a4186f88d8741fa0)
+Command: `nixpkgs-review pr 564800`
+Commit: [`a6028620b5bf45cb9bf353aad1bf4dd0aa291da6`](https://github.com/NixOS/nixpkgs/commit/a6028620b5bf45cb9bf353aad1bf4dd0aa291da6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a6028620b5bf45cb9bf353aad1bf4dd0aa291da6..pull/564800/head))
+Merge: [`9c2cde5ed9cea9d8ba1f4987ac3e49a0df5cd678`](https://github.com/NixOS/nixpkgs/commit/9c2cde5ed9cea9d8ba1f4987ac3e49a0df5cd678)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39770692030/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39770875877/attempts/1
 
 Download packages from cache:
 
@@ -32,9 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/wkbimvkyngdgvwnryyqw34w8qqsf3pzi-stunnel-5.82 \
-  /nix/store/7c3a7khksn0ypg1qci455y7xwz2jydc3-stunnel-5.82-doc \
-  /nix/store/vq6ddrqylslb3jqrpawfh3yqskdfxlab-stunnel-5.82-man
+  /nix/store/b3039i86cm951arilg5jplr1cjp6zp8d-libphidget22extra-1.25.20260512 \
+  /nix/store/661j08d6zpkg7742ngfcfnpffxkscpmb-libphidget22-1.26.20260821
 ```
 - `aarch64-linux`
 ```shell
@@ -44,47 +43,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/3ilzdai3043s7m23lylnn2pymmgchrv8-stunnel-5.82-doc \
-  /nix/store/1q632vl7a1wad01s51wyb9k53vz5c65v-stunnel-5.82 \
-  /nix/store/5jw519csj4m02fzh69zvff6vf68k6lzq-stunnel-5.82-man
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/n2arqxlb179xbwqrcswqmsns1ih23y1c-stunnel-5.82-man \
-  /nix/store/ca1bhs2zjmnz0mg76gcljy5fj0g93kq0-stunnel-5.82-doc \
-  /nix/store/vf0im9jy82vaivn6ddqb1z481zr71rqx-stunnel-5.82
+  /nix/store/wir304b23g0gnzcpypd6d04mawihdqii-libphidget22-1.26.20260821 \
+  /nix/store/m4idb5m2qdxnkm3cpmhcmy9q7yx2gqp4-libphidget22extra-1.25.20260512
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 2 packages built:
 
-- eddie
-
-  :white_check_mark: 1 package built:
-
-- stunnel
+- libphidget22
+- libphidget22extra
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 2 packages built:
 
-- eddie
-
-  :white_check_mark: 1 package built:
-
-- stunnel
+- libphidget22
+- libphidget22extra
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- stunnel
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
