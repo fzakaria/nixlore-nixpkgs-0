@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix exceptiongroup
-Date: Thu, 22 Oct 2026 17:14:29 +0000
-Message-ID: <577454.closed.1792689269@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 17:14:31 +0000
+Message-ID: <577454.reopened.1792689271@nixpkgs.nixlore.dev>
 In-Reply-To: <577454@nixpkgs.nixlore.dev>
 References: <577454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
