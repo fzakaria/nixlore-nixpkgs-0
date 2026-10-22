@@ -1,55 +1,53 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] mongodb-compass: 1.49.12 -> 1.53.1
-Date: Thu, 22 Oct 2026 03:29:44 +0000
-Message-ID: <577173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mongodb-compass: 1.49.12 -> 1.49.15
+Date: Thu, 22 Oct 2026 03:29:45 +0000
+Message-ID: <577173.patch.f545a8f06d03@nixpkgs.nixlore.dev>
+In-Reply-To: <577173@nixpkgs.nixlore.dev>
+References: <577173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577173/commits/f545a8f06d031aa7c372ceb810cd8ef4b494d85b
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting mongodb-compass 1.53.1 to 26.05 to fix:
-- [CVE-2026-113870](https://www.cve.org/CVERecord?id=CVE-2026-113870), reported in [security tracker suggestion 59450](https://tracker.security.nixos.org/suggestions/by-id/59450)
-- [CVE-2026-115929](https://www.cve.org/CVERecord?id=CVE-2026-115929), reported in [security tracker suggestion 60911](https://tracker.security.nixos.org/suggestions/by-id/60911).
+Fix CVE-2026-113870 on release-26.05. Versions before 1.49.15
+improperly escape BSON values when opening stored views for editing.
 
-Backport of #557540 and #579340. [Changelog](https://github.com/mongodb-js/compass/releases/tag/v1.53.1).
+Adapt the backport to the release branch's 1.49.12 baseline and retain
+x86_64-darwin support with the upstream 1.49.15 binary and hash.
 
-_Assisted by Codex (GPT-6-Astra)_
+(cherry picked from commit 8f294b5c3d9fecace00498ddf4970b50c04373cb)
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (GPT-6-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577173
-base-commit: 1943587ff52137aafc0868160ac0c442fe8d5de1
+ pkgs/by-name/mo/mongodb-compass/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/mo/mongodb-compass/package.nix b/pkgs/by-name/mo/mongodb-compass/package.nix
+index e58c680447d7..7125484509e7 100644
+--- a/pkgs/by-name/mo/mongodb-compass/package.nix
++++ b/pkgs/by-name/mo/mongodb-compass/package.nix
+@@ -52,7 +52,7 @@
+ 
+ let
+   pname = "mongodb-compass";
+-  version = "1.49.12";
++  version = "1.49.15";
+ 
+   selectSystem =
+     attrs:
+@@ -67,9 +67,9 @@ let
+       }
+     }";
+     hash = selectSystem {
+-      x86_64-linux = "sha256-syuoNZ2MmPHgTi55HioqkYQzS1LsbzcgdWoFeM+z2Rg=";
+-      x86_64-darwin = "sha256-UZbekew0ZDif+Y/Z7Pi9azrezW17gnRSHBqA4XoOhXc=";
+-      aarch64-darwin = "sha256-BY5EUWJdPg4OJ7+ehCb/H8dIAoJVYlJnNcSPp0r/XfA=";
++      x86_64-linux = "sha256-dYZHCW4wMCZ08vmlnOEx3MKy4XDomnSO7UCiNU5a2Vs=";
++      x86_64-darwin = "sha256-/NUh4dIyrLgVP/ZqmFMXAMFR5SXsxHUaHBTO4jaqu7I=";
++      aarch64-darwin = "sha256-8kT0gmUrf8QGpKsKXOqJLU3yKPWmLsrKjkrOnM2knJo=";
+     };
+   };
+ 
