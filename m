@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swt: 4.34 -> 4.41
-Date: Thu, 22 Oct 2026 09:37:53 +0000
-Message-ID: <482179.merged.1792661873@nixpkgs.nixlore.dev>
-In-Reply-To: <482179@nixpkgs.nixlore.dev>
-References: <482179@nixpkgs.nixlore.dev>
+Subject: Re: swt 4.34 -> 4.38
+Date: Thu, 22 Oct 2026 09:37:55 +0000
+Message-ID: <482155.closed.1792661875@nixpkgs.nixlore.dev>
+In-Reply-To: <482155@nixpkgs.nixlore.dev>
+References: <482155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482155
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd48d87c50e892d099645f48e702dda37a101513.
+Closed.
