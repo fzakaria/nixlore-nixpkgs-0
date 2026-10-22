@@ -1,15 +1,15 @@
-From: "jodizzle" <jodizzle@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passage: signal pass.withExtensions that we don't have passmenu to wrap
-Date: Thu, 22 Oct 2026 04:03:58 +0000
-Message-ID: <576816.r5609117738@nixpkgs.nixlore.dev>
-In-Reply-To: <576816@nixpkgs.nixlore.dev>
-References: <576816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dolphin-emu-primehack: 1.0.8 -> 1.0.9, fix darwin build
+Date: Thu, 22 Oct 2026 04:18:46 +0000
+Message-ID: <576892.c6332586640@nixpkgs.nixlore.dev>
+In-Reply-To: <576892@nixpkgs.nixlore.dev>
+References: <576892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576816#pullrequestreview-5609117738
-X-GitHub-Login: jodizzle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576892#issuecomment-6332586640
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should update the [commit message](https://github.com/NixOS/nixpkgs/pull/576816/commits/0f0417baa3124bcc0a7357f09556d81d78f09329) now that the diff is totally different, but otherwise this seems to work.  Thanks!
+This is a much cleaner way to do this, thanks for the effort you put in. Also very nicely lets us add future variants
