@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordpressPackages.plugins.{hcaptcha-for-forms-and-more,wpforms-lite}: use cacert bundle instead of vendored bundle
-Date: Thu, 22 Oct 2026 21:42:14 +0000
-Message-ID: <576579.c6351952948@nixpkgs.nixlore.dev>
-In-Reply-To: <576579@nixpkgs.nixlore.dev>
-References: <576579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nrm: prune deps before installing
+Date: Thu, 22 Oct 2026 21:45:02 +0000
+Message-ID: <576682.c6351999999@nixpkgs.nixlore.dev>
+In-Reply-To: <576682@nixpkgs.nixlore.dev>
+References: <576682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576579#issuecomment-6351952948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576682#issuecomment-6351999999
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 576579`
-Commit: `fd80e2c8002fd311e612c97faef447e466ab40cb`
+Command: `nixpkgs-review pr 576682`
+Commit: `452f1ca3cb638e9c7f89714af92067a4978e3488`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 1 package built:
 
-- wordpressPackages.plugins.hcaptcha-for-forms-and-more
-- wordpressPackages.plugins.wpforms-lite
+- nrm
