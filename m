@@ -1,8 +1,8 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: perlPackages.CpanelJSONXS: security issues < 4.80
-Date: Thu, 22 Oct 2026 19:14:43 +0000
-Message-ID: <576457.closed.1792696483@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 19:14:46 +0000
+Message-ID: <576457.reopened.1792696486@nixpkgs.nixlore.dev>
 In-Reply-To: <576457@nixpkgs.nixlore.dev>
 References: <576457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
