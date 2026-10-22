@@ -1,36 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: fix errors in watcher backend
-Date: Thu, 22 Oct 2026 08:41:04 +0000
-Message-ID: <577232.c6336548388@nixpkgs.nixlore.dev>
-In-Reply-To: <577232@nixpkgs.nixlore.dev>
-References: <577232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pocket-id: 2.18.0 -> 2.19.1
+Date: Thu, 22 Oct 2026 08:41:07 +0000
+Message-ID: <577240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577232#issuecomment-6336548388
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577240
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #576932.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 577232`
-Commit: `e3ffb782f4e36e0765671e0552efc81043b72d61`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- opencode
-- opencode-desktop
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- opencode
-- opencode-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/577240
+base-commit: 899b01c7f8991296b16b7d9b752555a600727a28
