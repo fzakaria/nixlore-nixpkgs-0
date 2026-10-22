@@ -1,12 +1,12 @@
 From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/treewide: reword meta prose
-Date: Thu, 22 Oct 2026 20:36:38 +0000
-Message-ID: <576829.rc4353261135@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 20:37:59 +0000
+Message-ID: <576829.rc4353273794@nixpkgs.nixlore.dev>
 In-Reply-To: <576829.patch.213dd7975641@nixpkgs.nixlore.dev>
 References: <576829@nixpkgs.nixlore.dev> <576829.patch.213dd7975641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576829#discussion_r4353261135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576829#discussion_r4353273794
 X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,11 +19,9 @@ Content-Transfer-Encoding: 8bit
 >  
 > -Many `passthru` attributes are situational, so this section only lists recurring patterns.
 > +Many `passthru` attributes are situational, so only recurring patterns are listed here.
+>  They fall in one of these categories:
 
+… or:
 ```suggestion
-Many `passthru` attributes are situational; the following are recurring patterns.
-```
-or
-```suggestion
-Many `passthru` attributes are situational — the following are recurring patterns.
+Many `passthru` attributes are situational. The recurring patterns fall into one of these categories:
 ```
