@@ -1,26 +1,15 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/treewide: reword meta prose
-Date: Thu, 22 Oct 2026 20:10:18 +0000
-Message-ID: <576829.rc4353014531@nixpkgs.nixlore.dev>
-In-Reply-To: <576829.patch.213dd7975641@nixpkgs.nixlore.dev>
-References: <576829@nixpkgs.nixlore.dev> <576829.patch.213dd7975641@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.14-deal-4.24.6
+Date: Thu, 22 Oct 2026 20:15:25 +0000
+Message-ID: <576908.c6350338336@nixpkgs.nixlore.dev>
+In-Reply-To: <576908@nixpkgs.nixlore.dev>
+References: <576908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576829#discussion_r4353014531
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576908#issuecomment-6350338336
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/lisp.section.md b/doc/languages-frameworks/lisp.section.md
-> @@ -1,8 +1,8 @@
->  # lisp-modules {#lisp}
->  
-> -This document describes the Nixpkgs infrastructure for building Common Lisp
-> -systems that use [ASDF](https://asdf.common-lisp.dev/) (Another System
-> -Definition Facility). It lives in `pkgs/development/lisp-modules`.
-> +Nixpkgs builds Common Lisp systems that use [ASDF](https://asdf.common-lisp.dev/)
-
-```suggestion
-Nixpkgs provides tools to build Common Lisp systems that use [ASDF](https://asdf.common-lisp.dev/)
-```
+...apparently https://github.com/NixOS/nixpkgs/pull/576491 was merged yesterday to patch the tests in nixpkgs too, so that should reach channels soon regardless of what upstream does.
