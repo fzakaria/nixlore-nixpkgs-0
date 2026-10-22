@@ -1,27 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entire: 0.11.5 -> 0.12.0
-Date: Thu, 22 Oct 2026 11:02:53 +0000
-Message-ID: <576592.c6339162698@nixpkgs.nixlore.dev>
-In-Reply-To: <576592@nixpkgs.nixlore.dev>
-References: <576592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxglove-studio: remove hydraPlatforms to fix the merge bot
+Date: Thu, 22 Oct 2026 11:09:29 +0000
+Message-ID: <576723.c6339282357@nixpkgs.nixlore.dev>
+In-Reply-To: <576723@nixpkgs.nixlore.dev>
+References: <576723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576592#issuecomment-6339162698
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576723#issuecomment-6339282357
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+it being `unfree` will make it not build on hydra anyway, but that is unrelated to the merge bot. The merge bot should allow merging bumps to unfree packages.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576592`
-Commit: `ae661bdcff2fdaf3d8ced45c91e5aef3b5ed7c0e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- entire
+But since this is already `unfree`, the hydraPlatforms is a no-op anyway. LGTM
