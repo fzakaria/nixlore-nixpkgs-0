@@ -1,53 +1,78 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "Otto Sabart" <seberm@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trustedcoin: init at 0.8.7
-Date: Thu, 22 Oct 2026 22:03:37 +0000
-Message-ID: <577548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trustedcoin: init at 0.8.7
+Date: Thu, 22 Oct 2026 22:03:38 +0000
+Message-ID: <577548.patch.bf58ccd9305a@nixpkgs.nixlore.dev>
+In-Reply-To: <577548@nixpkgs.nixlore.dev>
+References: <577548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577548/commits/bf58ccd9305afda085248bba55855c76ad2b4613
 X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [trustedcoin](https://github.com/nbd-wtf/trustedcoin), a Core Lightning plugin that replaces `bitcoind` (bcli) with trusted public block explorers.
-
-Part of bitcoinix/bitcoinix#7 (upstreaming bitcoinix packages to nixpkgs).
-
-@prusnak – added you as co-maintainer since you maintain `clightning`; let me know if you'd rather not.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577548
-base-commit: d7ea13f23fc533b193f411b68083c18aa109d068
+ pkgs/by-name/tr/trustedcoin/package.nix | 53 +++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trustedcoin/package.nix
+
+diff --git a/pkgs/by-name/tr/trustedcoin/package.nix b/pkgs/by-name/tr/trustedcoin/package.nix
+new file mode 100644
+index 000000000000..4682c6fc5ff6
+--- /dev/null
++++ b/pkgs/by-name/tr/trustedcoin/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "trustedcoin";
++  version = "0.8.7";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "nbd-wtf";
++    repo = "trustedcoin";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mi+sri+N/EFXGm5JwNIAV+oXS0joOY5vef8FrKPmn7A=";
++  };
++
++  vendorHash = "sha256-fW+EoNPC0mH8C06Q6GXNwFdzE7oQT+qd+B7hGGml+hc=";
++
++  # Not needed on any particular platform; trustedcoin has no cgo code. Matches
++  # upstream's Makefile and gives a static binary without glibc in its closure.
++  env.CGO_ENABLED = 0;
++
++  # Drop the Go symbol table and DWARF info (~0.7 MB smaller), which the
++  # default strip -S in fixupPhase leaves in place.
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  # main_test.go spawns ./trustedcoin and speaks the plugin JSON-RPC over stdio
++  preCheck = ''
++    ln -s "$GOPATH/bin/trustedcoin" .
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Core Lightning plugin that replaces bitcoind with trusted public explorers";
++    homepage = "https://github.com/nbd-wtf/trustedcoin";
++    changelog = "https://github.com/nbd-wtf/trustedcoin/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      prusnak
++      seberm
++    ];
++    mainProgram = "trustedcoin";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
