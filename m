@@ -1,19 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kernel: add uas to default initrd modules
-Date: Thu, 22 Oct 2026 18:40:40 +0000
-Message-ID: <577490.r5619142137@nixpkgs.nixlore.dev>
-In-Reply-To: <577490@nixpkgs.nixlore.dev>
-References: <577490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.virtualenv: 21.6.1 -> 21.14.12, python3Packages.python-discovery: 1.4.2 -> 1.6.4
+Date: Thu, 22 Oct 2026 18:42:25 +0000
+Message-ID: <577206.rc4352173718@nixpkgs.nixlore.dev>
+In-Reply-To: <577206.rc4351739810@nixpkgs.nixlore.dev>
+References: <577206@nixpkgs.nixlore.dev> <577206.rc4351739810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577490#pullrequestreview-5619142137
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577206#discussion_r4352173718
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+> @@ -18,16 +19,21 @@
+> [...]
+>      tag = version;
+> -    hash = "sha256-8LOmA1Mhfqbl3hsGZa8tQutjfjEVeDlpOKyVut5rDVI=";
+> +    hash = "sha256-Lkjhcs1Bj/ObaTyqVL2wGUvwxTkzL0pX8Ii5hSHdrSA=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace tests/unit/activation/test_bash.py \
+> +      --replace-fail '"/bin/bash"' '"${lib.getExe bashNonInteractive}"'
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+@FliegendeWurst Would you mind proposing this change upstream?
