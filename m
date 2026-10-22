@@ -1,47 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtubedr: fix hash mismatch
-Date: Thu, 22 Oct 2026 20:28:23 +0000
-Message-ID: <577523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtubedr: fix hash mismatch
+Date: Thu, 22 Oct 2026 20:28:24 +0000
+Message-ID: <577523.patch.7d7197845cf2@nixpkgs.nixlore.dev>
+In-Reply-To: <577523@nixpkgs.nixlore.dev>
+References: <577523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577523/commits/7d7197845cf26afccecf330782a3f7df9817fb21
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577523
-base-commit: d5e982b727a64262826e251936618f972ccf3b85
+ pkgs/by-name/yo/youtubedr/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/yo/youtubedr/package.nix b/pkgs/by-name/yo/youtubedr/package.nix
+index cdb3023f698f..4ca409d82166 100644
+--- a/pkgs/by-name/yo/youtubedr/package.nix
++++ b/pkgs/by-name/yo/youtubedr/package.nix
+@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
+     owner = "kkdai";
+     repo = "youtube";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rkkqLBH4P5DMrbfsZwVgBjnQG1/fHdjVL4mU6amYUxM=";
++    hash = "sha256-Qqsib2VyiWywzSXdmvBmEUDJQkc5JuAIseItekwcYcI";
+   };
+ 
+   __structuredAttrs = true;
