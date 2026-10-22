@@ -1,44 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tgrep: 1.1.0 -> 1.2.4
-Date: Thu, 22 Oct 2026 21:07:43 +0000
-Message-ID: <575734.c6351336304@nixpkgs.nixlore.dev>
-In-Reply-To: <575734@nixpkgs.nixlore.dev>
-References: <575734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lix: support experimental RPC
+Date: Thu, 22 Oct 2026 21:27:26 +0000
+Message-ID: <575698.rc4353715313@nixpkgs.nixlore.dev>
+In-Reply-To: <575698.rc4349351185@nixpkgs.nixlore.dev>
+References: <575698@nixpkgs.nixlore.dev> <575698.rc4349351185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575734#issuecomment-6351336304
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575698#discussion_r4353715313
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/nixos/modules/programs/lix.nix b/nixos/modules/programs/lix.nix
+> @@ -101,6 +110,19 @@ in
+> [...]
+> +      cfg.envVars
+> +      // lib.optionalAttrs enableExperimentalRpc {
+> +        NIX_REMOTE = "daemon?protocol=any";
+> +      };
+> +
+> +    systemd.sockets."lix-daemon-xp1".wantedBy = lib.mkIf enableExperimentalRpc [ "sockets.target" ];
+> +
+> +    systemd.services."lix-daemon-xp1@" = lib.mkIf enableExperimentalRpc {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
-
-Command: `nixpkgs-review pr 575734`
-Commit: [`983e2f8f33c479658fea58aa570ee6e49bb6a4af`](https://github.com/NixOS/nixpkgs/commit/983e2f8f33c479658fea58aa570ee6e49bb6a4af) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/983e2f8f33c479658fea58aa570ee6e49bb6a4af..pull/575734/head))
-Merge: [`5b1cbd89878ef81f05f6e29741c897b3599ce003`](https://github.com/NixOS/nixpkgs/commit/5b1cbd89878ef81f05f6e29741c897b3599ce003)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/39852458421/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- tgrep
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- tgrep
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- tgrep
+Fixed.
