@@ -1,43 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: 6.21.1 -> 6.21.2
-Date: Thu, 22 Oct 2026 18:00:38 +0000
-Message-ID: <577481.patch.1ee0e36335da@nixpkgs.nixlore.dev>
-In-Reply-To: <577481@nixpkgs.nixlore.dev>
-References: <577481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ha-mcp: 8.6.0 -> 8.7.0
+Date: Thu, 22 Oct 2026 18:02:17 +0000
+Message-ID: <577370.r5618657776@nixpkgs.nixlore.dev>
+In-Reply-To: <577370@nixpkgs.nixlore.dev>
+References: <577370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577481/commits/1ee0e36335da89546e3b5074df82f8f7958219ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577370#pullrequestreview-5618657776
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/6.21.1...6.21.2
-
-Changelog: https://github.com/py-pdf/pypdf/blob/6.21.2/CHANGELOG.md
----
- pkgs/development/python-modules/pypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index 473f362e09c3..0395c09927cd 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pypdf";
--  version = "6.21.1";
-+  version = "6.21.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
-     tag = finalAttrs.version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-NMt59slIF74Ml+j1TTXAXMQ3RNsAGb2HSK6mZNadTew=";
-+    hash = "sha256-fbalE7me0sLhwDnl8iM7w/ghVBKuyj8L/fp5TP99w4g=";
-   };
- 
-   outputs = [
+Please fix the commit message.
