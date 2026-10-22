@@ -1,15 +1,15 @@
-From: "PharosFox" <PharosFox@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtubedr: fix hash mismatch
-Date: Thu, 22 Oct 2026 21:59:32 +0000
-Message-ID: <577523.c6352237514@nixpkgs.nixlore.dev>
-In-Reply-To: <577523@nixpkgs.nixlore.dev>
-References: <577523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fable: 5.20.0 -> 5.23.0
+Date: Thu, 22 Oct 2026 21:59:52 +0000
+Message-ID: <577508.c6352242903@nixpkgs.nixlore.dev>
+In-Reply-To: <577508@nixpkgs.nixlore.dev>
+References: <577508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577523#issuecomment-6352237514
-X-GitHub-Login: PharosFox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577508#issuecomment-6352242903
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good from me, thank you
+@NixOS/nixpkgs-merge-bot merge
