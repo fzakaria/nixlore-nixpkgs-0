@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanopbMalloc: 0.4.9.1 -> 0.4.9.3
-Date: Fri, 23 Oct 2026 07:14:16 +0000
-Message-ID: <556419.c6359599262@nixpkgs.nixlore.dev>
-In-Reply-To: <556419@nixpkgs.nixlore.dev>
-References: <556419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanopb: 0.4.9.1 -> 0.4.9.3
+Date: Fri, 23 Oct 2026 07:45:51 +0000
+Message-ID: <556414.c6360092854@nixpkgs.nixlore.dev>
+In-Reply-To: <556414@nixpkgs.nixlore.dev>
+References: <556414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556419#issuecomment-6359599262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556414#issuecomment-6360092854
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 556419`
-Commit: [`835cc0642c41c009e628e2415fc55caac367eaf6`](https://github.com/NixOS/nixpkgs/commit/835cc0642c41c009e628e2415fc55caac367eaf6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/835cc0642c41c009e628e2415fc55caac367eaf6..pull/556419/head))
-Merge: [`35ab3a5ed460dcd8a524c81157eb6f96a6ce6973`](https://github.com/NixOS/nixpkgs/commit/35ab3a5ed460dcd8a524c81157eb6f96a6ce6973)
+Command: `nixpkgs-review pr 556414`
+Commit: [`d54c3fed7c23b6bdc50bf102f6d823493ce69e08`](https://github.com/NixOS/nixpkgs/commit/d54c3fed7c23b6bdc50bf102f6d823493ce69e08) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d54c3fed7c23b6bdc50bf102f6d823493ce69e08..pull/556414/head))
+Merge: [`c4baeceecfcf96503e8129d2887202e0262f28f7`](https://github.com/NixOS/nixpkgs/commit/c4baeceecfcf96503e8129d2887202e0262f28f7)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39910568547/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39910710071/attempts/1
 
 Download packages from cache:
 
@@ -89,14 +89,14 @@ nix-store -r \
 - hyperhdr
 - nanopb
 - nanopbMalloc
-- chiaki-ng
+- chiaki
 - python313Packages.ortools
 - scipopt-gcg
 - scipopt-scip
-- scipopt-ug
-- chiaki
 - python313Packages.slothy
+- scipopt-ug
 - siril
+- chiaki-ng
 
 ---
 ### `aarch64-linux`
@@ -107,14 +107,14 @@ nix-store -r \
 - hyperhdr
 - nanopb
 - nanopbMalloc
-- chiaki
 - python313Packages.ortools
 - python313Packages.slothy
+- scipopt-gcg
 - scipopt-scip
 - scipopt-ug
-- scipopt-gcg
-- chiaki-ng
+- chiaki
 - siril
+- chiaki-ng
 
 ---
 ### `aarch64-darwin` (sandbox = true)
