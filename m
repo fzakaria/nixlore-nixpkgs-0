@@ -1,49 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firecrawl-cli: 1.26.3 -> 1.30.0
-Date: Fri, 23 Oct 2026 03:29:47 +0000
-Message-ID: <577642.patch.17424c335be8@nixpkgs.nixlore.dev>
-In-Reply-To: <577642@nixpkgs.nixlore.dev>
-References: <577642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsshub: prune deps before installation
+Date: Fri, 23 Oct 2026 03:31:09 +0000
+Message-ID: <577566.c6356703125@nixpkgs.nixlore.dev>
+In-Reply-To: <577566@nixpkgs.nixlore.dev>
+References: <577566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577642/commits/17424c335be83e43d41f60a184073e24c7422417
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577566#issuecomment-6356703125
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firecrawl-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/firecrawl-cli/package.nix b/pkgs/by-name/fi/firecrawl-cli/package.nix
-index 83e952428283..3b9529c67adb 100644
---- a/pkgs/by-name/fi/firecrawl-cli/package.nix
-+++ b/pkgs/by-name/fi/firecrawl-cli/package.nix
-@@ -15,7 +15,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "firecrawl-cli";
--  version = "1.26.3";
-+  version = "1.30.0";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "firecrawl";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FY/nYMohh4CEcd7OpGEyO5lHCwdm9SkziNQylzb9eps=";
-+    hash = "sha256-WIICx/oyhRD76kI6uUiSIwpVs1YH6HBPMGWuVcxVr54=";
-   };
- 
-   patches = [
-@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-keD3uhO0nBODJTN2L3luIhKUK4vTd2fxoEI8d8ihlog=";
-+    hash = "sha256-kVAdTfkVOCkGTLU+ssclV4RilvbDjc4XK8kI5BRJ/aI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 577566`
+Commit: [`c84e479df03d7f765260c484356ebc7a5da32315`](https://github.com/NixOS/nixpkgs/commit/c84e479df03d7f765260c484356ebc7a5da32315) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c84e479df03d7f765260c484356ebc7a5da32315..pull/577566/head))
+Merge: [`f9c1cb053a5bb930e6cfa1ba5096ad209c5be417`](https://github.com/NixOS/nixpkgs/commit/f9c1cb053a5bb930e6cfa1ba5096ad209c5be417)
+
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/39894432224/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rsshub
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rsshub
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- rsshub
