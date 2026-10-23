@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radicle-httpd: 0.28.0 -> 0.30.0; radicle-explorer: 0-unstable-2026-10-16 -> 0-unstable-2026-10-23
+Subject: [PATCH 1/7] radicle-explorer: 0-unstable-2026-08-28 -> 0-unstable-2026-09-03
 Date: Fri, 23 Oct 2026 13:28:54 +0000
-Message-ID: <577844.c6366012530@nixpkgs.nixlore.dev>
-In-Reply-To: <577844@nixpkgs.nixlore.dev>
-References: <577844@nixpkgs.nixlore.dev>
+Message-ID: <577860.patch.f892572007c0@nixpkgs.nixlore.dev>
+In-Reply-To: <577860@nixpkgs.nixlore.dev>
+References: <577860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577844#issuecomment-6366012530
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577860/commits/f892572007c0e7f6916f5567fca61ba9fc93da72
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+(cherry picked from commit 18739ac34f519073ad7f76af23eff54ea42e7bea)
+---
+ pkgs/by-name/ra/radicle-explorer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-577844-to-release-26.05 origin/release-26.05
-cd .worktree/backport-577844-to-release-26.05
-git switch --create backport-577844-to-release-26.05
-git cherry-pick -x da7761a757cadb1f8145223b03a90aaeaa621f57 cd678a0b41a645a9c0b3b07eba6182ec665976ac
-```
+diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
+index 6119e25766b0..ee5db482ec2d 100644
+--- a/pkgs/by-name/ra/radicle-explorer/package.nix
++++ b/pkgs/by-name/ra/radicle-explorer/package.nix
+@@ -10,13 +10,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "radicle-explorer";
+-  version = "0-unstable-2026-08-28";
++  version = "0-unstable-2026-09-03";
+ 
+   src = fetchFromRadicle {
+     seed = "seed.radicle.dev";
+     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
+-    rev = "60fd9a12880c35b4feda9e25528e9822e2a35829";
+-    hash = "sha256-R8rnVh/NVdt1AB6SXKsYYtVPqV4AgRqiEtP4Ti2xwXY=";
++    rev = "fb11e4d9c2c758468b9dca5c615f2392fb011c6e";
++    hash = "sha256-X8YRmyK8VyhmRMnKEiIhbiNyQ/fy4U9FgcIARDz+MfI=";
+   };
+ 
+   npmDepsHash = "sha256-m+md3XIjn4SpZ3vp5STDFAKU3QSs0maFUm3Ll5DLghc=";
