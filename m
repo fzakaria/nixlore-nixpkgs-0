@@ -1,74 +1,64 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python-registry
-Date: Fri, 23 Oct 2026 03:40:15 +0000
-Message-ID: <577645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.tkinter-gl: build tkgl against correct tcl/tk version
+Date: Fri, 23 Oct 2026 03:41:50 +0000
+Message-ID: <577646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577645
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577646
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Since https://github.com/NixOS/nixpkgs/pull/550836 got merged `tkinter-gl` has been broken (and hence so too large parts of SnapPy) on Python 3.14.
 
-- Unstable (26.11)
+The reason is simply that [TkGL](https://github.com/NixOS/nixpkgs/blob/3a740d481af408c8a587d626516e1a96e80d0375/pkgs/by-name/tk/tkgl/package.nix#L1) is being built against Nixpkgs' default `tcl`/`tk` (i.e. version 8.6) while `tkinter` is being built against `tcl-9_0`/`tk-9_0`.
 
-### Steps to reproduce
+To fix this I put the `tcl`/`tk` packages used to build `tkinter` under `tkinter.passthru`, and referenced those when defining `tkinter-gl`. I ended up moving `tkgl` under `tclPackages` to help with this.
 
-`nix build github:nixos/nixpkgs/f324bcfb496deb48d1cb1e679b87f82037e0b72f#python3Packages.python-registry`
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/349583480
-
-### Relevant log output
-
-```console
-The 'python-registry' derivation has version '1.4' but .dist-info/METADATA specifies version '1.3.1'.
-This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
-Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation's version.
+I added a test that exercises `tkinter-gl` properly and fails without the fix, e.g. on 7d8a79676b7881468c1c4481dcff869cad5857ce:
 ```
+> Running phase: installCheckPhase
+> Traceback (most recent call last):
+>   File "/nix/store/29nv55mb5mxgdw7ddqqrjhqdx6i8ha4c-square.py", line 19, in <module>
+>     surface = SquareWidget(root)
+>   File "/nix/store/6zpkhbd60najhc4rinycj6wwfg5ii2ly-python3.14-tkinter-gl-1.1/lib/python3.14/site-packages/tkinter_gl/__init__.py", line 46, in __init__
+>     parent.tk.call('package', 'require', 'Tkgl')
+>     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> _tkinter.TclError: couldn't load file "/nix/store/6zpkhbd60najhc4rinycj6wwfg5ii2ly-python3.14-tkinter-gl-1.1/lib/python3.14/site-packages/tkinter_gl/tk/Tkgl1.2.1/libtcl9Tkgl1.2.1.so": /nix/store/6zpk…
+```
+## Things done
 
-### Additional context
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-similar failure on all platforms (x86_64-linux, aarch64-linux, aarch64-darwin)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 25.6.0, macOS 26.7.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.34.9`
- - nixpkgs: `/nix/store/czb28i7a1wgf8bhd94yrv6ljlmqv8c03-source`
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/577645
+GitHub: https://github.com/NixOS/nixpkgs/pull/577646
+base-commit: 7acaf3803f5c0b35613861aab5e604168a3b20ca
