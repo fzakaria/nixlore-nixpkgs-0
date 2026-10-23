@@ -1,26 +1,24 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] libpng12: drop
-Date: Fri, 23 Oct 2026 17:12:18 +0000
-Message-ID: <577920.rc4362249956@nixpkgs.nixlore.dev>
-In-Reply-To: <577920.patch.db8a46eec9ff@nixpkgs.nixlore.dev>
-References: <577920@nixpkgs.nixlore.dev> <577920.patch.db8a46eec9ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] uptime-kuma: 2.5.5 -> 2.5.6
+Date: Fri, 23 Oct 2026 17:12:21 +0000
+Message-ID: <577953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577920#discussion_r4362249956
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577953
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-> @@ -209,7 +209,6 @@ rec {
->          flac
->          libglut
->          libjpeg
-> -        libpng12
+Bot-based backport to `release-26.05`, triggered by a label in #572194.
 
-Are we sure this is okay?
-I found this in the linked repository:
-https://github.com/AppImageCommunity/pkg2appimage/issues/410
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I also stumbled onto this when I saw that appimage has libgcrypt as a dependency and I am still not sure if it can be removed without issues
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577953
+base-commit: 1fa383609f934223c9f7d9e20b00e04e4a4135ab
