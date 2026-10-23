@@ -1,19 +1,17 @@
-From: "wormt" <wormt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-java: 1.37.3 -> 1.39.0
-Date: Fri, 23 Oct 2026 04:55:24 +0000
-Message-ID: <572673.r5624054307@nixpkgs.nixlore.dev>
-In-Reply-To: <572673@nixpkgs.nixlore.dev>
-References: <572673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fceux: 2.6.6-unstable-2026-05-30 -> 2.7.0
+Date: Fri, 23 Oct 2026 08:48:24 +0000
+Message-ID: <572743.c6361123974@nixpkgs.nixlore.dev>
+In-Reply-To: <572743@nixpkgs.nixlore.dev>
+References: <572743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572673#pullrequestreview-5624054307
-X-GitHub-Login: wormt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572743#issuecomment-6361123974
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: wormt <wormt@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3432
