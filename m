@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyx: 0.17 -> 0.18
-Date: Fri, 23 Oct 2026 10:09:32 +0000
-Message-ID: <577744.patch.7b87465fa1d6@nixpkgs.nixlore.dev>
-In-Reply-To: <577744@nixpkgs.nixlore.dev>
-References: <577744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everest: 6623 -> 6642
+Date: Fri, 23 Oct 2026 10:11:10 +0000
+Message-ID: <577734.c6362544979@nixpkgs.nixlore.dev>
+In-Reply-To: <577734@nixpkgs.nixlore.dev>
+References: <577734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577744/commits/7b87465fa1d6f27468a07087877475d21e97b605
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577734#issuecomment-6362544979
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@UlyssesZh wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pyx/default.nix b/pkgs/development/python-modules/pyx/default.nix
-index 958cc1c2e6e0..4a9c17e72a6e 100644
---- a/pkgs/development/python-modules/pyx/default.nix
-+++ b/pkgs/development/python-modules/pyx/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "pyx";
--  version = "0.17";
-+  version = "0.18";
-   format = "setuptools";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-O8iqgJExVZ96XA4fESm0LHGt423wMyET9cV3k4SjmvE=";
-+    hash = "sha256-lm2mtRhuBv04ScIQ2uksiOEgJ5wLvs/gO9o/dj6S18w=";
-   };
- 
-   # No tests in archive
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
