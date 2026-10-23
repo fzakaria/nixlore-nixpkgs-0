@@ -1,33 +1,63 @@
-From: "L14m" <liamthexpl0rer@l14mx.de>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] maintainers: update liamthexpl0rer
-Date: Fri, 23 Oct 2026 07:23:50 +0000
-Message-ID: <577695.patch.1a35c1a05aef@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] f3d: 3.5.0 -> 4.0.0
+Date: Fri, 23 Oct 2026 07:23:51 +0000
+Message-ID: <577695.patch.ba03ae2dd951@nixpkgs.nixlore.dev>
 In-Reply-To: <577695@nixpkgs.nixlore.dev>
 References: <577695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/1a35c1a05aefe82f26d65360d0ebfce892d723ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/ba03ae2dd951e51e0ea38577731eb8bef83fce99
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/f3d-app/f3d/compare/v3.5.0...v4.0.0
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1f9d1a43848a..c779240fbdc5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16720,9 +16720,9 @@
+Changelog: https://github.com/f3d-app/f3d/releases/tag/v4.0.0
+---
+ pkgs/by-name/f3/f3d/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/f3/f3d/package.nix b/pkgs/by-name/f3/f3d/package.nix
+index b11b24646f65..30fc75864293 100644
+--- a/pkgs/by-name/f3/f3d/package.nix
++++ b/pkgs/by-name/f3/f3d/package.nix
+@@ -2,10 +2,10 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   help2man,
+   gzip,
++  libxcb,
+   libxt,
+   openusd,
+   onetbb,
+@@ -22,7 +22,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "f3d";
+-  version = "3.5.0";
++  version = "4.0.0";
+ 
+   outputs = [ "out" ] ++ lib.optionals withManual [ "man" ];
+ 
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     owner = "f3d-app";
+     repo = "f3d";
+     tag = "v${version}";
+-    hash = "sha256-j8OSG3MNWAlCIZcjhWCMeskbcv+4pTn4ktRZXKYmBkc=";
++    hash = "sha256-C58+KnwfWBv+2m6b1f0Sg47kId6OKczRVW3FRUWZlEE=";
+     fetchLFS = true;
    };
-   liamthexpl0rer = {
-     name = "Liam";
-+    email = "liamthexpl0rer@l14mx.de";
-     matrix = "@liamthexpl0rer:l14mx.de";
-     keys = [
--      { fingerprint = "3C0A 0FC8 E406 E602 50F3  FCFD 7633 7F2C A1CB 537D"; }
-       { fingerprint = "CC53 895B 3CC7 7B29 AA46  55EF 6DF0 2F41 092A 9B30"; }
-     ];
-     github = "liamthexpl0rer";
+ 
+@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
+     opencascade-occt
+     assimp
+     fontconfig
++    libxcb
+   ]
+   ++ lib.optionals withPythonBinding [
+     python3Packages.python
