@@ -1,63 +1,69 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/58] linuxPackages.nxp-pn5xx: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:19 +0000
-Message-ID: <578004.patch.20ec7debeba1@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/58] linuxPackages.openrazer: install kernel modules via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:20 +0000
+Message-ID: <578004.patch.1b72d196ce2b@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/20ec7debeba11e8754d64d11fd71799de761b5fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/1b72d196ce2baf6d87a2a2366071b21611449d0c
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing the module manually bypasses scripts/Makefile.modinst, so
-it was neither stripped and compressed nor signed with the
-deterministic kmodigest that the kernel uses since PR #571181, and no
-per-module certificate was emitted. The kmod aggregator requires a
-<module>.ko.cer next to every external module, breaking the module
-closure of hosts using it.
-
-Install through the new linuxPackages.kernelModuleInstallHook, so the
-kernel's `modules_install` strips, signs and compresses the module and
-emits the certificate.
+Replace the installFlags/installTargets boilerplate with the new
+linuxPackages.kernelModuleInstallHook, which runs the kernel's
+`modules_install` so the module is stripped, signed with kmodigest
+and compressed, and its certificate is emitted next to it. No
+functional change.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/nxp-pn5xx/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/openrazer/driver.nix | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nxp-pn5xx/default.nix b/pkgs/os-specific/linux/nxp-pn5xx/default.nix
-index db9eaf0111b8..662bbac8bef4 100644
---- a/pkgs/os-specific/linux/nxp-pn5xx/default.nix
-+++ b/pkgs/os-specific/linux/nxp-pn5xx/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
+diff --git a/pkgs/os-specific/linux/openrazer/driver.nix b/pkgs/os-specific/linux/openrazer/driver.nix
+index 2eb6ec19b70b..a87baaecc3f5 100644
+--- a/pkgs/os-specific/linux/openrazer/driver.nix
++++ b/pkgs/os-specific/linux/openrazer/driver.nix
+@@ -2,6 +2,7 @@
+   coreutils,
    fetchFromGitHub,
    kernel,
 +  kernelModuleInstallHook,
    kernelModuleMakeFlags,
-   udevCheckHook,
- }:
-@@ -18,14 +19,18 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-rll9NyWZaHFTUIR/jnzZtO3D0Za/i1O+qT6fyvKcYTc=";
-   };
+   stdenv,
+   lib,
+@@ -20,25 +21,19 @@ stdenv.mkDerivation (
+     pname = "openrazer";
+     version = "${common.version}-${kernel.version}";
  
--  nativeBuildInputs = [ udevCheckHook ] ++ kernel.moduleBuildDependencies;
-+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
-+    kernelModuleInstallHook
-+    udevCheckHook
-+  ];
+-    nativeBuildInputs = [ udevCheckHook ] ++ kernel.moduleBuildDependencies;
++    nativeBuildInputs = kernel.moduleBuildDependencies ++ [
++      kernelModuleInstallHook
++      udevCheckHook
++    ];
  
-   makeFlags = kernelModuleMakeFlags ++ [
-     "KERNELRELEASE=${kernel.modDirVersion}"
-     "BUILD_KERNEL_PATH=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
--    "INSTALL_MOD_PATH=$(out)/lib/modules/${kernel.modDirVersion}"
-   ];
+     makeFlags = kernelModuleMakeFlags ++ [
+       "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+-      "INSTALL_MOD_PATH=${placeholder "out"}"
+-      "INSTALL_MOD_DIR=kernel/drivers/hid"
+-      "INSTALL_MOD_STRIP=1"
+-      "DEPMOD=true"
+     ];
  
-+  kernelModuleInstallDir = "kernel/drivers/nfc";
-+
-   doInstallCheck = true;
+     doInstallCheck = true;
  
-   postInstall = ''
+-    installTargets = [ "modules_install" ];
+-
+-    installFlags = [
+-      "-C"
+-      "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+-      "M=$(PWD)/driver"
+-    ];
++    kernelModuleDirs = [ "driver" ];
++    kernelModuleInstallDir = "kernel/drivers/hid";
+ 
+     postInstall = ''
+       RAZER_MOUNT_OUT="$out/bin/razer_mount"
