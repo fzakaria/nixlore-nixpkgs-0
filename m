@@ -1,59 +1,68 @@
-From: "kirasok" <kirasok@users.noreply.github.com>
+From: "Kira Sokolova" <Kyra256@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] default-crate-overrides: aws-lc-sys: link aws-lc via pkg-config
-Date: Fri, 23 Oct 2026 06:10:02 +0000
-Message-ID: <577681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] default-crate-overrides: aws-lc-sys: link aws-lc via pkg-config
+Date: Fri, 23 Oct 2026 06:10:03 +0000
+Message-ID: <577681.patch.9a0649ceaef8@nixpkgs.nixlore.dev>
+In-Reply-To: <577681@nixpkgs.nixlore.dev>
+References: <577681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577681/commits/9a0649ceaef8124dac92057434a782b2f1a766f8
 X-GitHub-Login: kirasok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- This PR makes `aws-lc-sys` crate to be linked to nixpkgs version of `aws-lc` when using [`buildRustCrate`][5]
 - `aws-lc-sys` [supports][3] discovering system library via `pkg-config`
-- Sets env variable [`AWS_LC_SYS_USE_SYSTEM`][1] to `1` to require `aws-lc-sys` to use system library
-- Latest `aws-lc-sys` requires `aws-lc` to be [at least v5.7.0][2]. Version in nixpkgs is v5.11.0
+  since v0.42.0
+- Sets env variable [`AWS_LC_SYS_USE_SYSTEM`][1] to `1` to require `aws-lc-sys` to be build
+with system library
+- Latest `aws-lc-sys` requires `aws-lc` to be [at least v5.7.0][2]. Version in nixpkgs
+  is v5.11.0
 - Solves some of [#570938][4] issue
 
 [1]: https://github.com/aws/aws-lc-rs/tree/aws-lc-sys/v0.46.0/aws-lc-sys#:~:text=Use%20AWS%5FLC%5FSYS%5FUSE%5FSYSTEM%20to%20control
 [2]: https://github.com/aws/aws-lc-rs/tree/aws-lc-sys/v0.46.0/aws-lc-sys#version-compatibility
 [3]: https://github.com/aws/aws-lc-rs/tree/aws-lc-sys/v0.46.0/aws-lc-sys#version-compatibility:~:text=pkg%2Dconfig%20%28Unix%20only%29%20%E2%80%94%20probes
 [4]: https://github.com/NixOS/nixpkgs/issues/570938
-[5]: https://nixos.org/manual/nixpkgs/stable/#compiling-rust-crates-using-nix-instead-of-cargo
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577681
-base-commit: 901c54c08bdc20e00c2b3c73716b97497b1b3c74
+ .../rust/default-crate-overrides.nix          | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+index c05eda18e983..bd7f36d12a48 100644
+--- a/pkgs/build-support/rust/default-crate-overrides.nix
++++ b/pkgs/build-support/rust/default-crate-overrides.nix
+@@ -5,6 +5,7 @@
+   atk,
+   autoconf,
+   automake,
++  aws-lc,
+   cairo,
+   capnproto,
+   clang,
+@@ -55,11 +56,20 @@
+     buildInputs = [ alsa-lib ];
+   };
+ 
+-  # Force using the cmake backend. At least on Darwin, the build else gets confused and fails.
+-  aws-lc-sys = prev: {
+-    nativeBuildInputs = [ cmake ];
+-    env.AWS_LC_SYS_CMAKE_BUILDER = 1;
+-  };
++  aws-lc-sys =
++    attrs:
++    if lib.versionAtLeast attrs.version "0.42.0" then
++      {
++        nativeBuildInputs = [ pkg-config ];
++        buildInputs = [ aws-lc ];
++        env.AWS_LC_SYS_USE_SYSTEM = 1;
++      }
++    else
++      {
++        # Force using the cmake backend. At least on Darwin, the build else gets confused and fails.
++        nativeBuildInputs = [ cmake ];
++        env.AWS_LC_SYS_CMAKE_BUILDER = 1;
++      };
+ 
+   cairo-rs = attrs: {
+     buildInputs = [ cairo ];
