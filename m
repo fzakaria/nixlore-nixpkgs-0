@@ -1,17 +1,17 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.163.0 -> 0.164.0
-Date: Fri, 23 Oct 2026 20:13:59 +0000
-Message-ID: <577857.r5633912923@nixpkgs.nixlore.dev>
-In-Reply-To: <577857@nixpkgs.nixlore.dev>
-References: <577857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.icoextract: 0.3.0 -> 0.3.1
+Date: Fri, 23 Oct 2026 20:14:16 +0000
+Message-ID: <577850.r5633915669@nixpkgs.nixlore.dev>
+In-Reply-To: <577850@nixpkgs.nixlore.dev>
+References: <577850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577857#pullrequestreview-5633912923
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577850#pullrequestreview-5633915669
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jeafleohj <jeafleohj@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
