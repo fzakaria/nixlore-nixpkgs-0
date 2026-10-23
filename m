@@ -1,44 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hayabusa-sec: 4.1.0 -> 4.2.0
-Date: Fri, 23 Oct 2026 03:46:08 +0000
-Message-ID: <577650.patch.afc308070822@nixpkgs.nixlore.dev>
-In-Reply-To: <577650@nixpkgs.nixlore.dev>
-References: <577650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svgo: prune deps before install
+Date: Fri, 23 Oct 2026 03:46:34 +0000
+Message-ID: <577651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577650/commits/afc30807082253ec244fc3e81c4817020d83cbfd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577651
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hayabusa-sec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Saves ~130mb on install
 
-diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
-index 0d83e1bf6810..2205aad56c50 100644
---- a/pkgs/by-name/ha/hayabusa-sec/package.nix
-+++ b/pkgs/by-name/ha/hayabusa-sec/package.nix
-@@ -11,18 +11,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hayabusa-sec";
--  version = "4.1.0";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Yamato-Security";
-     repo = "hayabusa";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-k4t0DY0EkSU8jTzUwkBynopLcI/ZxaShrLVg7x1pN+U=";
-+    hash = "sha256-MaYD3Za0o1bb1SyGRsOLXny0jJfAO16y2VVg6MrjeQI=";
-     # Include the hayabusa-rules
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-fADma0ssh5t6A1gKd5yyy6DTqjYUvqQNaHT+McKRShU=";
-+  cargoHash = "sha256-br9gLdVSTL6MoCiRi/TiagzOkangTrCdyRkYrQxKvgw=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Diff:
+https://github.com/user-attachments/assets/a4437d55-4623-49a0-a03b-7d717a5ffb20
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577651
+base-commit: 3e311762a51255658d08e5cc88f3afa390bf5ee6
