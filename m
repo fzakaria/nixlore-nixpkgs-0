@@ -1,19 +1,21 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-eventhub: 11.2.0 -> 12.0.0
-Date: Fri, 23 Oct 2026 14:44:11 +0000
-Message-ID: <548148.r5629910913@nixpkgs.nixlore.dev>
-In-Reply-To: <548148@nixpkgs.nixlore.dev>
-References: <548148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xtool: init at 1.24.0
+Date: Fri, 23 Oct 2026 16:31:13 +0000
+Message-ID: <548520.rc4361868659@nixpkgs.nixlore.dev>
+In-Reply-To: <548520.patch.3f59d3e721f7@nixpkgs.nixlore.dev>
+References: <548520@nixpkgs.nixlore.dev> <548520.patch.3f59d3e721f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548148#pullrequestreview-5629910913
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548520#discussion_r4361868659
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/hooks/xtool-build-hook.section.md b/doc/hooks/xtool-build-hook.section.md
+> @@ -0,0 +1,68 @@
+> +# xtoolBuildHook {#xtool-build-hook}
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+```suggestion
+# `xtoolBuildHook` {#xtool-build-hook}
+```
