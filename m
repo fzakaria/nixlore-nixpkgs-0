@@ -1,85 +1,90 @@
-From: "pyuzerika" <pyuzerika@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dart: 3.13.0 -> 3.13.7, update depot_tools to fix pipes module removal
-Date: Fri, 23 Oct 2026 13:18:46 +0000
-Message-ID: <577856.patch.dc7fa544776b@nixpkgs.nixlore.dev>
-In-Reply-To: <577856@nixpkgs.nixlore.dev>
-References: <577856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radicle-httpd: 0.28.0 -> 0.30.0; radicle-explorer: 0-unstable-2026-10-16 -> 0-unstable-2026-10-23
+Date: Fri, 23 Oct 2026 13:19:42 +0000
+Message-ID: <577844.c6365830953@nixpkgs.nixlore.dev>
+In-Reply-To: <577844@nixpkgs.nixlore.dev>
+References: <577844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577856/commits/dc7fa544776b7b1d516266cd21084cc23d8b41fc
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577844#issuecomment-6365830953
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dart/default.nix         | 10 +++++-----
- pkgs/development/compilers/dart/source/default.nix  |  4 ++--
- pkgs/development/compilers/flutter/engine/tools.nix |  4 ++--
- 3 files changed, 9 insertions(+), 9 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/dart/default.nix b/pkgs/development/compilers/dart/default.nix
-index 033da4699ddf..7f3796bdac6a 100644
---- a/pkgs/development/compilers/dart/default.nix
-+++ b/pkgs/development/compilers/dart/default.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dart";
--  version = "3.13.0";
-+  version = "3.13.7";
- 
-   src =
-     let
-@@ -25,10 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
-         aarch64-darwin = "macos-arm64";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-h5Alc/rNisrKx+4f5z+o0GaOBgZQFgaOLtbFyZxrHuA=";
--        aarch64-linux = "sha256-IBQaBlMyeTm7IMS4eyMSJr66ESjYqa7bswy1rxonkNQ=";
--        riscv64-linux = "sha256-VmvqaHCVsXv9W8+YdgnWAaW+THuDcc851O/6czx7WFE=";
--        aarch64-darwin = "sha256-GBLWAq7Qqc9ygck/UUoeGuz2DcNFxDN9uk/yj6jTmMo=";
-+        x86_64-linux = "sha256-65mu0mbvvLYVxq4hwS9Sz+k1ufIIvMxf6n9kwh6Gcik=";
-+        aarch64-linux = "sha256-iHy7djvEodbz18NKbqCPDwUhGAer+YwG1uQmOQfMrBo=";
-+        riscv64-linux = "sha256-5pK43tSa0afzbDSXOyCGCFcEweTCzPqU+10ZcloW0Eg=";
-+        aarch64-darwin = "sha256-n5cu4eETnLT4RfNcfHe+8mndLscnsjn7F6Lry2bQ+y8=";
-       };
-     in
-     fetchurl {
-diff --git a/pkgs/development/compilers/dart/source/default.nix b/pkgs/development/compilers/dart/source/default.nix
-index 2345180b7590..da2202c8ae46 100644
---- a/pkgs/development/compilers/dart/source/default.nix
-+++ b/pkgs/development/compilers/dart/source/default.nix
-@@ -25,7 +25,7 @@
- }:
- 
- let
--  version = "3.13.0";
-+  version = "3.13.7";
- 
-   tools = callPackage ../../flutter/engine/tools.nix { inherit (stdenv) hostPlatform buildPlatform; };
- 
-@@ -76,7 +76,7 @@ let
- 
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "sha256-kw6bygtcy+yAPLX61CYzcA9l0GRZaI70hB5oY0xJEjU=";
-+    outputHash = "sha256-KGTRx3z3FLivb+GdKHhlHJiA62jho2bBT0kJBOk3aA8=";
- 
-     buildCommand = ''
-       mkdir source
-diff --git a/pkgs/development/compilers/flutter/engine/tools.nix b/pkgs/development/compilers/flutter/engine/tools.nix
-index 0076fab49667..4716324fe59b 100644
---- a/pkgs/development/compilers/flutter/engine/tools.nix
-+++ b/pkgs/development/compilers/flutter/engine/tools.nix
-@@ -9,8 +9,8 @@
-   runCommand,
-   darwin,
-   writeShellScriptBin,
--  depot_toolsCommit ? "580b4ff3f5cd0dcaa2eacda28cefe0f45320e8f7",
--  depot_toolsHash ? "sha256-k+XQSYJQYc9vAUjwrRxaAlX/sK74W45m5byS31hSpwc=",
-+  depot_toolsCommit ? "4be4e4628e093c4ad50210db5dcfa05a88280bda",
-+  depot_toolsHash ? "sha256-OcqlbkciC0J8ShQqI5lMK/TeqNr9AkCjjckfmfIBvWA=",
-   cipdCommit ? "7120a6a515089a3ff5d1f61ff4ee17750dc038af",
-   cipdHashes ? {
-     "linux-386" = "sha256-CshLfw49uglvWNwWE4K7ucBUF+IZlXDaIQsTXtFEJ8U=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`378ad17`](https://github.com/Defelo/nixpkgs-review-gha/commit/378ad1712f446612811cfc50993139ee5c9bf10e))
+
+Command: `nixpkgs-review pr 577844 --tests`
+Commit: [`cd678a0b41a645a9c0b3b07eba6182ec665976ac`](https://github.com/NixOS/nixpkgs/commit/cd678a0b41a645a9c0b3b07eba6182ec665976ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd678a0b41a645a9c0b3b07eba6182ec665976ac..pull/577844/head))
+Merge: [`1afe06fb1500a300213981da4f644509728fcd4a`](https://github.com/NixOS/nixpkgs/commit/1afe06fb1500a300213981da4f644509728fcd4a)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/39957116646/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/7rnnlfwilxysvc5jbxw4vhsxdgvifxfl-radicle-explorer-0-unstable-2026-10-23 \
+  /nix/store/hmpdvsnfwaj19bynccjhxkamav3v51zi-vm-test-run-radicle \
+  /nix/store/b9bf8akqmgdcsz7w93lqnmmfkjh1flg0-radicle-httpd-0.30.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/jyhg3gqc3jg2fzbqfdp0xqgk79vnz1yi-radicle-explorer-0-unstable-2026-10-23 \
+  /nix/store/i0frwzwaa4q540qwfb6hr9jm1fy2rr84-radicle-httpd-0.30.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/m1372q6751idz986l9h9k0kd78myplvs-radicle-explorer-0-unstable-2026-10-23 \
+  /nix/store/lph48gbx1zckmg4ap842w7djg2v358l3-radicle-httpd-0.30.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
+
+- radicle-httpd.tests.radicle
+:white_check_mark: 2 packages built:
+
+- radicle-explorer
+- radicle-httpd
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- radicle-explorer
+- radicle-httpd
+:grey_question: 1 package not supported on this runner:
+
+- radicle-httpd.tests.radicle
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- radicle-explorer
+- radicle-httpd
+:grey_question: 1 package not supported on this runner:
+
+- radicle-httpd.tests.radicle
