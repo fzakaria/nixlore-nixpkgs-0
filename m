@@ -1,15 +1,19 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazaar: 0.9.1 -> 0.9.9
-Date: Thu, 22 Oct 2026 22:29:14 +0000
-Message-ID: <563589.merged.1792708154@nixpkgs.nixlore.dev>
-In-Reply-To: <563589@nixpkgs.nixlore.dev>
-References: <563589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rhine: init at 0.4.1, river-channel: init at 0.4.1
+Date: Fri, 23 Oct 2026 01:06:56 +0000
+Message-ID: <563730.c6354908535@nixpkgs.nixlore.dev>
+In-Reply-To: <563730@nixpkgs.nixlore.dev>
+References: <563730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563589
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563730#issuecomment-6354908535
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 19863af46f1cfd429ed0fc4065f3d74441009ee0.
+> optionals is unused.
+
+Done! And thanks @Atemu for spot checking the build. LGTM. 
+
+@SuperSandro2000 Could you take a final look at this?
