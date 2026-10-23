@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwe: 0.19.1 -> 0.20.1
-Date: Fri, 23 Oct 2026 06:34:46 +0000
-Message-ID: <556353.c6359018865@nixpkgs.nixlore.dev>
-In-Reply-To: <556353@nixpkgs.nixlore.dev>
-References: <556353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polyphone: 2.5.1 -> 2.6.0
+Date: Fri, 23 Oct 2026 06:44:22 +0000
+Message-ID: <556261.c6359157981@nixpkgs.nixlore.dev>
+In-Reply-To: <556261@nixpkgs.nixlore.dev>
+References: <556261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556353#issuecomment-6359018865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556261#issuecomment-6359157981
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 556353`
-Commit: [`3fd1cadf889d1de0a6a2a64d6c0dac9e068470fc`](https://github.com/NixOS/nixpkgs/commit/3fd1cadf889d1de0a6a2a64d6c0dac9e068470fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fd1cadf889d1de0a6a2a64d6c0dac9e068470fc..pull/556353/head))
-Merge: [`28dccc9603f5dc60ad6f13fd3a9eaefc62e8dde9`](https://github.com/NixOS/nixpkgs/commit/28dccc9603f5dc60ad6f13fd3a9eaefc62e8dde9)
+Command: `nixpkgs-review pr 556261`
+Commit: [`f96e8cc61102b55cf0df00277927a88dd0b034ed`](https://github.com/NixOS/nixpkgs/commit/f96e8cc61102b55cf0df00277927a88dd0b034ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f96e8cc61102b55cf0df00277927a88dd0b034ed..pull/556261/head))
+Merge: [`08edb25484eff6e5dc7de18929725e1f2d6f12fd`](https://github.com/NixOS/nixpkgs/commit/08edb25484eff6e5dc7de18929725e1f2d6f12fd)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39910850905/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39911284736/attempts/1
 
 Download packages from cache:
 
@@ -32,35 +32,19 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/lbzpak1ngqmapmrkb2gb22wf94gf27yb-iwe-0.20.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/1agsqxv9yyv66kvpys0xnqnlq3hw815a-iwe-0.20.1
+  /nix/store/5sz2amsym54wjnd5h3jwqx34wgv0xzxy-polyphone-2.6.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- iwe
+- polyphone
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- iwe
+:white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- iwe
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
