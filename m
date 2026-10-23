@@ -1,43 +1,26 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] shadowsocks-rust: update webpki-roots
-Date: Fri, 23 Oct 2026 21:20:15 +0000
-Message-ID: <578046.c6374961215@nixpkgs.nixlore.dev>
-In-Reply-To: <578046@nixpkgs.nixlore.dev>
-References: <578046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 0.6.0 -> 0.7.0
+Date: Fri, 23 Oct 2026 21:21:07 +0000
+Message-ID: <577927.rc4364336592@nixpkgs.nixlore.dev>
+In-Reply-To: <577927.rc4363926055@nixpkgs.nixlore.dev>
+References: <577927@nixpkgs.nixlore.dev> <577927.rc4363926055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578046#issuecomment-6374961215
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577927#discussion_r4364336592
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -117,16 +117,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>      owner = "ggml-org";
+>      repo = "llama.cpp";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-l6l6JIlIVTaVC6xh5M4fRHFtXsweQuugtkNTWHcZZF4=";
+> +    hash = "sha256-pEDYgI3AMTU+cekvRX7NNt5wddznydQSNuerswvEpsA=";
+>    };
+>  
+>    patches = [
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
-
-Command: `nixpkgs-review pr 578046`
-Commit: [`90cfebc99075bf0a1e008ff3a6fb715859dcc2cd`](https://github.com/NixOS/nixpkgs/commit/90cfebc99075bf0a1e008ff3a6fb715859dcc2cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90cfebc99075bf0a1e008ff3a6fb715859dcc2cd..pull/578046/head))
-Merge: [`13e66638359d3a0a0a2b72c933851c17d773db37`](https://github.com/NixOS/nixpkgs/commit/13e66638359d3a0a0a2b72c933851c17d773db37)
-
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/40023183006/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- shadowsocks-rust
-- amnezia-vpn
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- shadowsocks-rust
-- amnezia-vpn
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- shadowsocks-rust
+No, why would you add such noise to the diffs and the blame graphs?
