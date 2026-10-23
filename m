@@ -1,37 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "eana" <eana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strace: 7.2 -> 7.3
-Date: Fri, 23 Oct 2026 06:45:07 +0000
-Message-ID: <577686.patch.72c32e1f38b5@nixpkgs.nixlore.dev>
-In-Reply-To: <577686@nixpkgs.nixlore.dev>
-References: <577686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu-mcp-server: prune deps before installing
+Date: Fri, 23 Oct 2026 06:47:51 +0000
+Message-ID: <577641.r5624868410@nixpkgs.nixlore.dev>
+In-Reply-To: <577641@nixpkgs.nixlore.dev>
+References: <577641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577686/commits/72c32e1f38b5eef7269599df080c4aa1f04f755b
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577641#pullrequestreview-5624868410
+X-GitHub-Login: eana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/strace/strace/releases/tag/v7.3
----
- pkgs/by-name/st/strace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/st/strace/package.nix b/pkgs/by-name/st/strace/package.nix
-index f825aa67d9c5..f91eeead8f5a 100644
---- a/pkgs/by-name/st/strace/package.nix
-+++ b/pkgs/by-name/st/strace/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "strace";
--  version = "7.2";
-+  version = "7.3";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${finalAttrs.version}/strace-${finalAttrs.version}.tar.xz";
--    hash = "sha256-S95iRpJokNzugk9uasQqBnUvR9d+UJfYbjwNbUtwn+U=";
-+    hash = "sha256-UpY0xAkQiVqaHzxcHmXaLKntcvsVjfxLzInv3wXjm3I=";
-   };
- 
-   separateDebugInfo = true;
+Reviewed-by: eana <eana@users.noreply.github.com>
