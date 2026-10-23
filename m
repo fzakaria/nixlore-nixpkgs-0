@@ -1,50 +1,36 @@
 From: "dfdgsdfg" <dfdgsdfg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rustPlatform.cargoSetupHook: limit Cargo jobs to NIX_BUILD_CORES
-Date: Fri, 23 Oct 2026 02:29:54 +0000
-Message-ID: <577631.patch.967015d0138e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kime: drop CARGO_BUILD_JOBS override
+Date: Fri, 23 Oct 2026 02:29:55 +0000
+Message-ID: <577631.patch.8fc343ed6c36@nixpkgs.nixlore.dev>
 In-Reply-To: <577631@nixpkgs.nixlore.dev>
 References: <577631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577631/commits/967015d0138e6455c4812fff23e27b490d830b8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577631/commits/8fc343ed6c3656e1d925c87016d6b48c0e040a9f
 X-GitHub-Login: dfdgsdfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cargoBuildHook and cargoCheckHook pass `-j $NIX_BUILD_CORES`, but builds
-that run Cargo through another build system (Meson, Make, CMake) fall
-back to Cargo's default of one job per host CPU. Export CARGO_BUILD_JOBS
-from cargoSetupHook so these builds respect the configured core count,
-while keeping any value a package sets itself.
-
-The export runs as a postUnpack hook because stdenv normalizes
-NIX_BUILD_CORES (0 means all cores) only after sourcing setup hooks, and
-Cargo rejects `jobs = 0`.
+cargoSetupHook now exports CARGO_BUILD_JOBS.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- pkgs/build-support/rust/hooks/cargo-setup-hook.sh | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/ki/kime/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-index 862646b9d972..b4c9e13b526c 100644
---- a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-@@ -143,6 +143,16 @@ cargoUseSystemLibs() {
-   export JEMALLOC_OVERRIDE="${JEMALLOC_OVERRIDE:-"$sentinel_dir/lib/libjemalloc"}"
- }
+diff --git a/pkgs/by-name/ki/kime/package.nix b/pkgs/by-name/ki/kime/package.nix
+index ca1cf7d2c3fb..f2af6c2b68a2 100644
+--- a/pkgs/by-name/ki/kime/package.nix
++++ b/pkgs/by-name/ki/kime/package.nix
+@@ -95,10 +95,6 @@ stdenv.mkDerivation (finalAttrs: {
+     export PKG_CONFIG_PATH="${qt6.qtbase}/lib/pkgconfig''${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+   '';
  
-+# Cargo defaults to one job per host CPU. Limit builds that invoke Cargo
-+# directly (e.g. through Meson or Make) to NIX_BUILD_CORES, like cargoBuildHook.
-+# This runs in a phase because stdenv normalizes NIX_BUILD_CORES after
-+# sourcing setup hooks.
-+cargoSetupBuildJobs() {
-+  export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-$NIX_BUILD_CORES}"
-+}
-+
-+postUnpackHooks+=(cargoSetupBuildJobs)
-+
- if [[ -z "${dontCargoUseSystemLibs-}" ]]; then
-   preConfigureHooks+=(cargoUseSystemLibs)
- fi
+-  preBuild = ''
+-    export CARGO_BUILD_JOBS="$NIX_BUILD_CORES"
+-  '';
+-
+   doCheck = true;
+   checkPhase = ''
+     runHook preCheck
