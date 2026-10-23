@@ -1,19 +1,37 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "StrongSand94191" <StrongSand94191@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 8.2.4133.87 -> 8.2.4133.94
-Date: Fri, 23 Oct 2026 15:56:27 +0000
-Message-ID: <577873.c6369026481@nixpkgs.nixlore.dev>
-In-Reply-To: <577873@nixpkgs.nixlore.dev>
-References: <577873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.64.0 -> 2.65.0
+Date: Fri, 23 Oct 2026 15:57:58 +0000
+Message-ID: <577679.c6369056079@nixpkgs.nixlore.dev>
+In-Reply-To: <577679@nixpkgs.nixlore.dev>
+References: <577679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577873#issuecomment-6369026481
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577679#issuecomment-6369056079
+X-GitHub-Login: StrongSand94191
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ThePhoenix44 Sorry if I sounded too annoyed in my first reply - contributions are of course appreciated and welcome, thank you for that!
+## `nixpkgs-review` result
 
-I've tried to raise the issue with the core maintainers but without success. In the end I'm just good enough to approve automated PRs that could as well be auto-merged on build-success. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The bot actually runs quite regularly. I guess this time the delay was caused by the actual open PRs - there's no reason for the bot to open a second one for the same version. But yeah - I already thought of putting all the browsers into a separate flake with optimized workflows for higher check frequencies and merges.
+Command: `nixpkgs-review pr 577679`
+Commit: `b69019b22b47131f8ba8d8043d11a8f94e1629f5`
+
+---
+### `x86_64-linux`
+
+  ✅ 11 packages built:
+
+- libdeltachat
+- deltachat-rpc-server
+- python314Packages.deltachat-rpc-client
+- python313Packages.deltachat-rpc-client
+- python314Packages.deltachat2
+- python313Packages.deltachat
+- python314Packages.deltachat
+- deltachat-repl
+- python313Packages.deltachat2
+- parla
+- arcanechat-tui
