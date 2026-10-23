@@ -1,31 +1,52 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.tkinter-gl: build tkgl against correct version of tcl/tk
-Date: Fri, 23 Oct 2026 03:41:54 +0000
-Message-ID: <577646.patch.5db7abf0e86c@nixpkgs.nixlore.dev>
-In-Reply-To: <577646@nixpkgs.nixlore.dev>
-References: <577646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svelte-check: prune deps before install
+Date: Fri, 23 Oct 2026 03:42:10 +0000
+Message-ID: <577647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577646/commits/5db7abf0e86ce5fb82ef3031a26526cdbdb788d8
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577647
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Saves ~230mb on installation
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 34ac405567a5..e8f91343bc29 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20932,7 +20932,7 @@ self: super: with self; {
- 
-   tkinter-gl = callPackage ../development/python-modules/tkinter-gl {
-     inherit (pkgs) mesa;
--    inherit (pkgs.tclPackages) tkgl;
-+    inherit (pkgs.tclPackages.override { inherit (tkinter) tcl tk; }) tkgl;
-   };
- 
-   tld = callPackage ../development/python-modules/tld { };
+Diff:
+https://github.com/user-attachments/assets/db1a5a98-8bbc-48bf-8289-1723ce16bef8
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577647
+base-commit: 0c9580f583a5beb2f0fd6049530b5f46b0808b40
