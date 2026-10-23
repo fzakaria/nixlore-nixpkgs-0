@@ -1,57 +1,75 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GraphQL-core: Denial of service via comment tokens bypassing the parser's max_tokens limit
-Date: Fri, 23 Oct 2026 11:33:07 +0000
-Message-ID: <577794@nixpkgs.nixlore.dev>
+Subject: Pylint: Arbitrary code execution via pickle deserialization of the stats cache in PYLINT_HOME
+Date: Fri, 23 Oct 2026 11:33:08 +0000
+Message-ID: <577795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577795
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3160)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3161)
 
-## [CVE-2026-75508](https://tracker.security.nixos.org/suggestions/by-id/60269) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-75508))
+## [CVE-2026-114608](https://tracker.security.nixos.org/suggestions/by-id/60290) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-114608))
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+**5.4 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**GraphQL-core: Denial of service via comment tokens bypassing the parser's max_tokens limit**
-GraphQL-core is a Python port of the GraphQL.js reference implementation. From 3.2.3 until 3.2.12 and 3.3.0rc1, the parser's max_tokens limit in Parser.advance_lexer counts only non-comment tokens returned after Lexer.lookahead skips comments. Each skipped comment is still allocated as a Token and retained through token.next and token.prev, allowing a highly compressible comment-padded GraphQL document to pass a low token limit while consuming memory. An unauthenticated remote attacker can exhaust worker memory before AST-based depth or complexity controls run. This issue is fixed in versions 3.2.12 and 3.3.0rc1.
+**Pylint: Arbitrary code execution via pickle deserialization of the stats cache in PYLINT_HOME**
+Pylint is a static code analyser for Python. From 0.15.2 until 4.0.9, Pylint stores module statistics in predictable files under PYLINT_HOME and loads those files with pickle.load on a later run. An attacker who can write to a shared, group-writable, or otherwise untrusted cache directory can replace a stats cache with crafted serialized data, causing arbitrary code to execute with the privileges of the user who next runs Pylint. The default per-user cache is not normally writable by another user. This issue is fixed in version 4.0.9.
 
 ### References
 
-- [https://github.com/graphql-python/graphql-core/security/advisories/GHSA-r77w-qph3-7vf8](https://github.com/graphql-python/graphql-core/security/advisories/GHSA-r77w-qph3-7vf8) (`x_refsource_CONFIRM`)
-- [https://github.com/graphql-python/graphql-core/commit/437dea102e92fdf05a2971ca76787c5a5bad875a](https://github.com/graphql-python/graphql-core/commit/437dea102e92fdf05a2971ca76787c5a5bad875a) (`x_refsource_MISC`)
-- [https://github.com/graphql-python/graphql-core/commit/80ef435a1808fbbcc4aaac63ae76771a1c91002d](https://github.com/graphql-python/graphql-core/commit/80ef435a1808fbbcc4aaac63ae76771a1c91002d) (`x_refsource_MISC`)
-- [https://github.com/graphql-python/graphql-core/releases/tag/v3.2.12](https://github.com/graphql-python/graphql-core/releases/tag/v3.2.12) (`x_refsource_MISC`)
-- [https://github.com/graphql-python/graphql-core/releases/tag/v3.3.0rc1](https://github.com/graphql-python/graphql-core/releases/tag/v3.3.0rc1) (`x_refsource_MISC`)
+- [https://github.com/pylint-dev/pylint/security/advisories/GHSA-22qq-2fwx-7p67](https://github.com/pylint-dev/pylint/security/advisories/GHSA-22qq-2fwx-7p67) (`x_refsource_CONFIRM`)
+- [https://github.com/pylint-dev/pylint/commit/58c87cffca9de2b3e89aa07b89686cbc90cfea2d](https://github.com/pylint-dev/pylint/commit/58c87cffca9de2b3e89aa07b89686cbc90cfea2d) (`x_refsource_MISC`)
+- [https://github.com/pylint-dev/pylint/commit/5b241f66318220e9ba7b21ca631fbfe8e77682ca](https://github.com/pylint-dev/pylint/commit/5b241f66318220e9ba7b21ca631fbfe8e77682ca) (`x_refsource_MISC`)
+- [https://github.com/pylint-dev/pylint/releases/tag/v4.0.9](https://github.com/pylint-dev/pylint/releases/tag/v4.0.9) (`x_refsource_MISC`)
 
 ## Affected packages
 
-- `python313Packages.graphql-core` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.graphql-core+in%3Atitle+-%3E+in%3Atitle))
-  - 3.2.7@master
-  - 3.2.7@release-26.05
-- `python314Packages.graphql-core` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.graphql-core+in%3Atitle+-%3E+in%3Atitle))
-  - 3.2.7@master
-  - 3.2.7@release-26.05
+- `pylint` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pylint+in%3Atitle+-%3E+in%3Atitle))
+  - 4.0.7@master
+  - 4.0.5@release-26.05
+- `python313Packages.pylint` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.pylint+in%3Atitle+-%3E+in%3Atitle))
+  - 4.0.7@master
+  - 4.0.5@release-26.05
+- `python314Packages.pylint` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.pylint+in%3Atitle+-%3E+in%3Atitle))
+  - 4.0.7@master
+  - 4.0.5@release-26.05
 
 # Next steps
 
@@ -59,4 +77,4 @@ GraphQL-core is a Python port of the GraphQL.js reference implementation. From 3
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/577794
+GitHub: https://github.com/NixOS/nixpkgs/issues/577795
