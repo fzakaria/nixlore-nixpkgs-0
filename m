@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uptime-kuma: 2.5.6 -> 2.5.7
-Date: Fri, 23 Oct 2026 17:28:09 +0000
-Message-ID: <577706.c6370792300@nixpkgs.nixlore.dev>
-In-Reply-To: <577706@nixpkgs.nixlore.dev>
-References: <577706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum: fix build without Qt
+Date: Fri, 23 Oct 2026 17:28:46 +0000
+Message-ID: <577931.merged.1792776526@nixpkgs.nixlore.dev>
+In-Reply-To: <577931@nixpkgs.nixlore.dev>
+References: <577931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577706#issuecomment-6370792300
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577931
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 19e463157af4081eaaf984e0bbca82850d24cc66.
