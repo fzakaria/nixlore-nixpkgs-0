@@ -1,15 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/40] Merge master into staging-nixos
-Date: Fri, 23 Oct 2026 05:35:18 +0000
-Message-ID: <577672.patch.2badf798bbf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/40] bind: 9.20.29 -> 9.20.30
+Date: Fri, 23 Oct 2026 05:35:19 +0000
+Message-ID: <577672.patch.620ddff3025b@nixpkgs.nixlore.dev>
 In-Reply-To: <577672@nixpkgs.nixlore.dev>
 References: <577672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577672/commits/2badf798bbf480aec50788d675ac8954839cd4a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577672/commits/620ddff3025b3b071a37b9f850206b8a6f93b3d6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2badf798bbf480aec50788d675ac8954839cd4a7 is a merge and has no patch of its own.]
+Changelog: https://downloads.isc.org/isc/bind9/cur/9.20/doc/arm/html/notes.html#notes-for-bind-9-20-30
+Diff: https://gitlab.isc.org/isc-projects/bind9/-/compare/v9.20.29...v9.20.30
+---
+ pkgs/by-name/bi/bind/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
+index 3f0529b79dfa..bfdc26b7ef63 100644
+--- a/pkgs/by-name/bi/bind/package.nix
++++ b/pkgs/by-name/bi/bind/package.nix
+@@ -30,11 +30,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bind";
+-  version = "9.20.29";
++  version = "9.20.30";
+ 
+   src = fetchurl {
+     url = "https://downloads.isc.org/isc/bind9/${finalAttrs.version}/bind-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-WHApUIs7G0Min65BbJflVDq6RYCc76ypilAEoCpXNsE=";
++    hash = "sha256-nhRDpApyowJyy8MZbQIKay4mk3ERyD5Z4QHoLh47T+8=";
+   };
+ 
+   outputs = [
