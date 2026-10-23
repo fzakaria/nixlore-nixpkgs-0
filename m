@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.nestopia: 0-unstable-2026-10-11 -> 0-unstable-2026-10-14
-Date: Fri, 23 Oct 2026 13:37:31 +0000
-Message-ID: <577869.patch.1e6361e12454@nixpkgs.nixlore.dev>
-In-Reply-To: <577869@nixpkgs.nixlore.dev>
-References: <577869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [release-26.05]: python3Packages.authlib: 1.7.2 -> 1.8.0, modernize
+Date: Fri, 23 Oct 2026 13:37:50 +0000
+Message-ID: <577870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577869/commits/1e6361e124546337cd9a98c678d2215bb30e2bde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577870
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/nestopia.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/nestopia.nix b/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
-index 1f141dd07fb3..4bf8f1a267f9 100644
---- a/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "nestopia";
--  version = "0-unstable-2026-10-11";
-+  version = "0-unstable-2026-10-14";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "nestopia";
--    rev = "135dfa6dfda5e7603d61e751b9ddd0cc42546bc3";
--    hash = "sha256-cBowNS0fYJhwcJ0dpNnAYJ9qPt1xLWiGnPgQYpVSPyM=";
-+    rev = "06a8949e0b3cf60e3a38a374b1426bf40fccb9a0";
-+    hash = "sha256-vh7voFaYu1KVCDKIiUEMKTc1aVmD6XVU/YvkWQKknsk=";
-   };
- 
-   makefile = "Makefile";
+backports of https://github.com/NixOS/nixpkgs/pull/568038 and https://github.com/NixOS/nixpkgs/commit/25d23589a3061c84386c5959625bb54925cd11bd
+
+https://github.com/lepture/authlib/blob/v1.8.0/docs/upgrades/changelog.rst
+https://kb.cert.org/vuls/id/762428
+
+Fixes: https://github.com/advisories/GHSA-6m87-8wg6-hh8w
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577870
+base-commit: af36f8494309722805d4e44a670f1db85f791739
