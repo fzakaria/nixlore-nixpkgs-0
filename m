@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/58] linuxPackages.msi-ec: install kernel modules via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:15 +0000
-Message-ID: <578004.patch.1b44d0ed17fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/58] linuxPackages.mstflint_access: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:16 +0000
+Message-ID: <578004.patch.5a77f30193aa@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/1b44d0ed17fc9b7163d76485500105e2191ed8f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/5a77f30193aaaaaf464bc8ebb02cc33b53007613
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,35 +20,48 @@ functional change.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/msi-ec/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../linux/mstflint_access/default.nix           | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/msi-ec/default.nix b/pkgs/os-specific/linux/msi-ec/default.nix
-index a2f7b226389b..bb827dae80bb 100644
---- a/pkgs/os-specific/linux/msi-ec/default.nix
-+++ b/pkgs/os-specific/linux/msi-ec/default.nix
-@@ -6,6 +6,7 @@
-   git,
-   kernel ? linuxPackages.kernel,
+diff --git a/pkgs/os-specific/linux/mstflint_access/default.nix b/pkgs/os-specific/linux/mstflint_access/default.nix
+index b2c6a3c87831..98e3a6d81f40 100644
+--- a/pkgs/os-specific/linux/mstflint_access/default.nix
++++ b/pkgs/os-specific/linux/mstflint_access/default.nix
+@@ -6,15 +6,19 @@
+   kmod,
+   mstflint,
    kernelModuleMakeFlags,
 +  kernelModuleInstallHook,
  }:
- stdenv.mkDerivation {
-   pname = "msi-ec-kmods";
-@@ -29,12 +30,12 @@ stdenv.mkDerivation {
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "mstflint_access";
+   inherit (mstflint) version src;
+ 
+   sourceRoot = "source/kernel";
+ 
+-  nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
++  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
++    kernelModuleInstallHook
++    kmod
++  ];
  
    makeFlags = kernelModuleMakeFlags ++ [
-     "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
--    "INSTALL_MOD_PATH=$(out)"
-   ];
- 
--  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ git ];
--
--  installTargets = [ "modules_install" ];
-+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
-+    git
-+    kernelModuleInstallHook
-+  ];
+     "KVER=${kernel.modDirVersion}"
+@@ -23,15 +27,6 @@ stdenv.mkDerivation rec {
  
    enableParallelBuilding = true;
  
+-  installTargets = [ "modules_install" ];
+-  installFlags = [
+-    "-C"
+-    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+-    "INSTALL_MOD_PATH=${placeholder "out"}"
+-    "M=$(PWD)"
+-  ]
+-  ++ makeFlags;
+-
+   meta = {
+     description = "Kernel module for Nvidia NIC firmware update";
+     homepage = "https://github.com/Mellanox/mstflint";
