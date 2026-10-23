@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeberg-cli: drop
-Date: Fri, 23 Oct 2026 04:40:56 +0000
-Message-ID: <576997.r5623966065@nixpkgs.nixlore.dev>
-In-Reply-To: <576997@nixpkgs.nixlore.dev>
-References: <576997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easytier: backport platform-verifier
+Date: Fri, 23 Oct 2026 05:49:00 +0000
+Message-ID: <576942.c6358386652@nixpkgs.nixlore.dev>
+In-Reply-To: <576942@nixpkgs.nixlore.dev>
+References: <576942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576997#pullrequestreview-5623966065
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576942#issuecomment-6358386652
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+~~We might want to wait for https://github.com/EasyTier/EasyTier/issues/2748 to be resolved and then backport the fix.~~
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+This PR now backports the upstream fix for EasyTier/EasyTier#2748.
