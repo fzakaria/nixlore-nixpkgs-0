@@ -1,104 +1,40 @@
-From: "irgolic" <irgolic@users.noreply.github.com>
+From: "Rafael Irgolic" <hello@irgolic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autenticacao-gov-pt-bin: use cacert bundle instead of vendored CA bundle
-Date: Fri, 23 Oct 2026 11:39:13 +0000
-Message-ID: <577806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autenticacao-gov-pt-bin: use cacert bundle instead of vendored CA bundle
+Date: Fri, 23 Oct 2026 11:39:14 +0000
+Message-ID: <577806.patch.d3ce351d55a3@nixpkgs.nixlore.dev>
+In-Reply-To: <577806@nixpkgs.nixlore.dev>
+References: <577806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577806/commits/d3ce351d55a304a90b0ff5757eaf8f8c6664e6ee
 X-GitHub-Login: irgolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #576541.
-
-The software for the Portuguese citizen card, `autenticacao-gov-pt-bin`, has a bundled CA file, `app/share/certs/cacerts.pem`. `libpteidapplayer.so` gives this file to `SSL_CTX_load_verify_locations` for its HTTPS connections with libcurl. The wrapper starts the software with `proot`, which puts `$out/app` at `/app`. This change replaces the file with a symlink to the `ca-bundle.crt` file of `cacert` in `preInstall`.
-
-> [!WARNING]
-> **AI Disclosure**: Claude Code made the code change, the commit message and the first version of this pull request description. Claude Code used Claude Fable 5.1 and Claude Opus 5.5. I examined all of this work. Claude Code also wrote all of [nix-cacert-harness](https://github.com/irgolic/nix-cacert-harness). This pull request description is written in ASD-STE100 (Simplified Technical English), examined with [memelint](https://github.com/antimemes/memelint) in `strict` mode.
-
-### Test
-
-[nix-cacert-harness](https://github.com/irgolic/nix-cacert-harness) examines the package before and after this change. A local copy of nixpkgs is not necessary.
-```sh
-nix run github:irgolic/nix-cacert-harness -- autenticacao-gov-pt-bin --pr 577806 --emudhra
-```
-Harness output: autenticacao-gov-pt-bin
-```console
-$ nix run github:irgolic/nix-cacert-harness -- autenticacao-gov-pt-bin --base 8915027df75d0403ef013dd0cbf09ff3c602fd03 --after github:irgolic/nixpkgs/d3ce351d55a304a90b0ff5757eaf8f8c6664e6ee --emudhra
-[1/2] static check + eMudhra chains: offline, reproducible
-base (before) = 8915027df75d0403ef013dd0cbf09ff3c602fd03
-reference: fprs4zi8r6227x12qbsd1grvfrpz6201-nss-cacert-3.131.1 TLS roots=118 all=169
-==================================================================
-ATTR autenticacao-gov-pt-bin
-before: 8915027df75d0403ef013dd0cbf09ff3c602fd03   after: github:irgolic/nixpkgs/d3ce351d55a304a90b0ff5757eaf8f8c6664e6ee
-before ok (0 built, 2s)
-        drv /nix/store/…-autenticacao-gov-pt-bin-3.15.0.drv
-after  ok (1 built, 33s)
-        drv /nix/store/…-autenticacao-gov-pt-bin-3.15.0.drv
-
-| output:path | before | after |
-|---|---|---|
-| out:/app/share/certs/cacerts.pem | pem 144 certs: 19 not in cacert, 12 in cacert but not for TLS, 5 cacert TLS roots missing; scanner: ECC G3 | symlink->cacert:ca-bundle.crt pem 169 certs (118 TLS roots + 51 non-TLS, i.e. cacert's own trust-rules bundle) |
-
-cacert in runtime closure (before): no
-cacert in runtime closure (after): yes
-CAs trusted before but not trusted for TLS by cacert (31 total), e.g.:
-  - C=IN, OU=emSign PKI, O=eMudhra Technologies Limited, CN=emSign ECC Root CA - G3
-  - C=US, OU=emSign PKI, O=eMudhra Inc, CN=emSign ECC Root CA - C3
-  - C=US, OU=emSign PKI, O=eMudhra Inc, CN=emSign Root CA - C1
-  - C=AT, O=e-commerce monitoring GmbH, CN=GLOBALTRUST 2020
-  - C=BM, O=QuoVadis Limited, CN=QuoVadis Root CA 2
-  - C=BM, O=QuoVadis Limited, CN=QuoVadis Root CA 3
-  - C=CH, O=SwissSign AG, CN=SwissSign Gold CA - G2
-  - C=ES, O=Firmaprofesional SA, CN=FIRMAPROFESIONAL CA ROOT-A WEB
-  - C=FR, O=Dhimyotis, CN=Certigna
-VERDICT autenticacao-gov-pt-bin: FIXED: before trusted CAs outside cacert; after: 1 store(s) == cacert, none with extra CAs
-
-eMudhra chains (--emudhra; offline and reproducible): the 14 chains in fixtures/emudhra,
-each leaf verified against each store (openssl verify -purpose sslserver, at 2026-10-23):
-| output:path | before | after |
-|---|---|---|
-| out:/app/share/certs/cacerts.pem | pem: accepted 7/14 (g3: 7/7, aaa: 0/7, noct: 1/2) | symlink->cacert:ca-bundle.crt pem: accepted 0/14 |
-VERDICT autenticacao-gov-pt-bin emudhra: FIXED: before accepted 7/14 compromised eMudhra chains (g3: 7/7, aaa: 0/7, noct: 1/2); after 0/14
-
-[2/2] live eMudhra test hosts: needs network, NOT reproducible offline
-(no shims/autenticacao-gov-pt-bin.{nix,sh} or shims/live/autenticacao-gov-pt-bin.{nix,sh}: live check skipped)
-```
-The harness tests the package with the certificate chains of the eMudhra incident, from https://emudhra.we-have-a-problem.com/ (only the certificates, not the keys). Before this change, the bundled file accepts 7 of the 14 chains (`accepted 7/14`). Thus, the file accepts the eMudhra intermediate certificates through `emSign ECC Root CA - G3`. After this change, the file accepts no chain (`accepted 0/14`). The output has no second part, because the software has only a GUI. For most of its functions, a citizen card in a card reader is necessary.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Fable 5.1)
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577806
-base-commit: e62424e612316b0f9125a2277665edf0a1329105
+ pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix b/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix
+index ed7904ffd45f..53efe829cc61 100644
+--- a/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix
++++ b/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix
+@@ -1,5 +1,6 @@
+ {
+   autoPatchelfHook,
++  cacert,
+   ccid,
+   cjson,
+   copyDesktopItems,
+@@ -119,6 +120,8 @@ stdenv.mkDerivation (finalAttrs: {
+     cp -r pteid_out/files/bin $out/app
+     cp -r pteid_out/files/lib/lib{pteid,CMD}* $out/app/lib/
+     cp -r pteid_out/files/share/certs $out/app/share
++    rm $out/app/share/certs/cacerts.pem
++    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/app/share/certs/cacerts.pem
+     cp -r pteid_out/files/share/icons $out/share
+   '';
+ 
