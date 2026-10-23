@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.lttng-modules: 2.14.3 -> 2.16.0
-Date: Fri, 23 Oct 2026 14:57:43 +0000
-Message-ID: <577900.merged.1792767463@nixpkgs.nixlore.dev>
-In-Reply-To: <577900@nixpkgs.nixlore.dev>
-References: <577900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.25.2 -> 1.25.3
+Date: Fri, 23 Oct 2026 14:57:55 +0000
+Message-ID: <577902.c6367836590@nixpkgs.nixlore.dev>
+In-Reply-To: <577902@nixpkgs.nixlore.dev>
+References: <577902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577900
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577902#issuecomment-6367836590
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cac5bade5adc3f4ea6f30dff81bb5c2fbaf61117.
+I guess that means we backport the current Zed version to 26.05
