@@ -1,299 +1,131 @@
-From: "Bryan Fordney" <126733+bryab@users.noreply.github.com>
+From: "joshperry" <joshperry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] blackmagic-fusion-studio: init at 21.1.1
-Date: Fri, 23 Oct 2026 16:40:12 +0000
-Message-ID: <577939.patch.c4f6fff4fc38@nixpkgs.nixlore.dev>
-In-Reply-To: <577939@nixpkgs.nixlore.dev>
-References: <577939@nixpkgs.nixlore.dev>
+Subject: perlPackages.BerkeleyDB: db4 pin (26.05) breaks existing db-5.3 data on Linux, e.g. postgrey fails to start
+Date: Fri, 23 Oct 2026 16:40:24 +0000
+Message-ID: <577940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577939/commits/c4f6fff4fc38bb04dac66e11bf1ae0eebdc34abe
-X-GitHub-Login: bryab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577940
+X-GitHub-Login: joshperry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bl/blackmagic-fusion-studio/package.nix   | 274 ++++++++++++++++++
- 1 file changed, 274 insertions(+)
- create mode 100644 pkgs/by-name/bl/blackmagic-fusion-studio/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/bl/blackmagic-fusion-studio/package.nix b/pkgs/by-name/bl/blackmagic-fusion-studio/package.nix
-new file mode 100644
-index 000000000000..0fb2d54a780d
---- /dev/null
-+++ b/pkgs/by-name/bl/blackmagic-fusion-studio/package.nix
-@@ -0,0 +1,274 @@
-+# Note, this package is based on the 'davinci-resolve-studio' package.
-+{
-+  stdenv,
-+  lib,
-+  appimageTools,
-+  buildFHSEnv,
-+  bash,
-+  writeText,
-+  xkeyboard_config,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  prelink,
-+  curl,
-+  jq,
-+  cacert,
-+  unzip,
-+  runCommandLocal,
-+  writeShellScript,
-+  writeShellApplication,
-+  common-updater-scripts,
-+}:
-+
-+let
-+  fusion = (
-+    stdenv.mkDerivation rec {
-+      pname = "blackmagic-fusion-studio";
-+      version = "21.1.1";
-+
-+      nativeBuildInputs = [
-+        appimageTools.appimage-exec
-+        copyDesktopItems
-+        unzip
-+      ];
-+
-+      src =
-+        runCommandLocal "${pname}-src.zip"
-+          rec {
-+            outputHashMode = "recursive";
-+            outputHashAlgo = "sha256";
-+            outputHash = "sha256-M14oFyeBN0YWXVC1SST49GIcDniEzXzFk00p+ln9JJE=";
-+
-+            impureEnvVars = lib.fetchers.proxyImpureEnvVars;
-+
-+            nativeBuildInputs = [
-+              curl
-+              jq
-+            ];
-+
-+            # ENV VARS
-+            SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-+
-+            # Get linux.downloadId from HTTP response on https://www.blackmagicdesign.com/products/davinciresolve
-+            REFERID = "263d62f31cbb49e0868005059abcb0c9";
-+            DOWNLOADSURL = "https://www.blackmagicdesign.com/api/support/us/downloads.json";
-+            SITEURL = "https://www.blackmagicdesign.com/api/register/us/download";
-+            PRODUCT = "Fusion Studio";
-+            VERSION = version;
-+
-+            USERAGENT = builtins.concatStringsSep " " [
-+              "User-Agent: Mozilla/5.0 (X11; Linux ${stdenv.hostPlatform.linuxArch})"
-+              "AppleWebKit/537.36 (KHTML, like Gecko)"
-+              "Chrome/77.0.3865.75"
-+              "Safari/537.36"
-+            ];
-+
-+            REQJSON = builtins.toJSON {
-+              "firstname" = "NixOS";
-+              "lastname" = "Linux";
-+              "email" = "someone@nixos.org";
-+              "phone" = "+31 71 452 5670";
-+              "country" = "nl";
-+              "street" = "-";
-+              "state" = "Province of Utrecht";
-+              "city" = "Utrecht";
-+              "product" = PRODUCT;
-+            };
-+
-+          }
-+          ''
-+            DOWNLOADID=$(
-+              curl --silent --compressed "$DOWNLOADSURL" \
-+                | jq --raw-output '.downloads[] | .urls.Linux?[]? | select(.downloadTitle | test("^'"$PRODUCT $VERSION"'( Update)?$")) | .downloadId'
-+            )
-+            echo "downloadid is $DOWNLOADID"
-+            test -n "$DOWNLOADID"
-+            RESOLVEURL=$(curl \
-+              --silent \
-+              --header 'Host: www.blackmagicdesign.com' \
-+              --header 'Accept: application/json, text/plain, */*' \
-+              --header 'Origin: https://www.blackmagicdesign.com' \
-+              --header "$USERAGENT" \
-+              --header 'Content-Type: application/json;charset=UTF-8' \
-+              --header "Referer: https://www.blackmagicdesign.com/support/download/$REFERID/Linux" \
-+              --header 'Accept-Encoding: gzip, deflate, br' \
-+              --header 'Accept-Language: en-US,en;q=0.9' \
-+              --header 'Authority: www.blackmagicdesign.com' \
-+              --header 'Cookie: _ga=GA1.2.1849503966.1518103294; _gid=GA1.2.953840595.1518103294' \
-+              --data-ascii "$REQJSON" \
-+              --compressed \
-+              "$SITEURL/$DOWNLOADID")
-+            echo "resolveurl is $RESOLVEURL"
-+
-+            curl \
-+              --retry 3 --retry-delay 3 \
-+              --header "Upgrade-Insecure-Requests: 1" \
-+              --header "$USERAGENT" \
-+              --header "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8" \
-+              --header "Accept-Language: en-US,en;q=0.9" \
-+              --compressed \
-+              "$RESOLVEURL" \
-+              > $out
-+          '';
-+
-+      # The unpack phase won't generate a directory
-+      sourceRoot = ".";
-+
-+      installPhase =
-+        let
-+          appimageName = "Blackmagic_Fusion_Studio_Linux_${version}_installer.run";
-+        in
-+        ''
-+          runHook preInstall
-+
-+          export HOME=$PWD/home
-+          mkdir -p $HOME
-+
-+          mkdir -p $out
-+          test -e ${lib.escapeShellArg appimageName}
-+          appimage-exec.sh -x $out ${lib.escapeShellArg appimageName}
-+
-+
-+          # Install udev rules for Fusion license dongle
-+          mkdir -p $out/lib/udev/rules.d
-+          # Generate catch-all rules for Blackmagic Design vendor ID (096e)
-+          # USB device access (color panels, general hardware)
-+          echo 'SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="096e", MODE="0666"' \
-+            > $out/lib/udev/rules.d/99-BlackmagicDongle.rules
-+          echo 'SUBSYSTEMS=="usb", ATTRS{idVendor}=="1edb", MODE="0666"' \
-+          > $out/lib/udev/rules.d/99-BlackmagicHardware.rules
-+          test -f $out/lib/udev/rules.d/99-BlackmagicDongle.rules
-+          test -f $out/lib/udev/rules.d/99-BlackmagicHardware.rules
-+          runHook postInstall
-+        '';
-+
-+      dontStrip = true;
-+
-+      desktopItems = [
-+        (makeDesktopItem {
-+          name = "blackmagic-fusion-studio";
-+          desktopName = "Blackmagic Fusion Studio";
-+          genericName = "Video Editor";
-+          exec = "blackmagic-fusion-studio";
-+          icon = "blackmagic-fusion-studio";
-+          comment = "Professional 2D compositing suite";
-+          categories = [
-+            "AudioVideo"
-+            "AudioVideoEditing"
-+            "Video"
-+            "Graphics"
-+          ];
-+          startupWMClass = "Fusion";
-+        })
-+      ];
-+    }
-+  );
-+in
-+buildFHSEnv {
-+  inherit (fusion) pname version;
-+
-+  targetPkgs =
-+    pkgs: with pkgs; [
-+      alsa-lib
-+      bzip2
-+      fusion
-+      dbus
-+      fontconfig
-+      freetype
-+      glib
-+      libGL
-+      libGLU
-+      libuuid
-+      libice
-+      libsm
-+      libxcb
-+      libxcb-util
-+      libxcb-wm
-+      libxcb-render-util
-+      libxcb-keysyms
-+      libxcb-image
-+      libxkbcommon
-+      libxt
-+      libxtst
-+      libxrender
-+      libxrandr
-+      libxi
-+      libxinerama
-+      libxfixes
-+      libxext
-+      libxdamage
-+      libxcursor
-+      libxcomposite
-+      libx11
-+      libsm
-+      libice
-+      ocl-icd
-+      python3
-+      stdenv.cc.cc.lib
-+      xkeyboard-config
-+      zlib
-+      curl # Needed for Reactor (community add-on manager)
-+    ];
-+
-+  runScript = "${bash}/bin/bash ${writeText "fusion-wrapper" ''
-+    export QT_XKB_CONFIG_ROOT="${xkeyboard_config}/share/X11/xkb"
-+    export QT_PLUGIN_PATH="${fusion}/libs/plugins:$QT_PLUGIN_PATH"
-+    export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/lib:/usr/lib32:${fusion}:${fusion}/Frameworks/lib:${fusion}/Frameworks/platforms"
-+    exec ${fusion}/Fusion "$@"
-+  ''}";
-+
-+  extraInstallCommands =
-+    let
-+      majorVersion = builtins.elemAt (lib.strings.splitString "." fusion.version) 0;
-+    in
-+    ''
-+      # Desktop files
-+      mkdir -p $out/share/applications
-+      cat ${fusion}/Fusion.desktop \
-+      | sed -e "s|/opt/BlackmagicDesign/Fusion${majorVersion}/Fusion|blackmagic-fusion-studio|" \
-+      | sed -e "s|Path=/opt/BlackmagicDesign/Fusion${majorVersion}|Path=|" \
-+      > $out/share/applications/blackmagic-fusion-studio.desktop
-+
-+      # Icons
-+      mkdir -p $out/share/icons/hicolor/{128x128,256x256}/apps
-+      ln -s ${fusion}/blackmagic-Fusion${majorVersion}.png $out/share/icons/hicolor/128x128/apps/blackmagic-Fusion${majorVersion}.png
-+
-+      # MIME type definition for .comp
-+      mkdir -p $out/share/mime/packages
-+      ln -s ${fusion}/fusion.xml $out/share/mime/packages/fusion-studio.xml
-+
-+      # Expose udev rules so NixOS can aggregate them from environment.systemPackages
-+      mkdir -p $out/lib/udev/rules.d
-+      ln -s ${fusion}/lib/udev/rules.d/99-BlackmagicDongle.rules $out/lib/udev/rules.d/
-+      ln -s ${fusion}/lib/udev/rules.d/99-BlackmagicHardware.rules $out/lib/udev/rules.d/
-+    '';
-+
-+  passthru = {
-+    inherit fusion;
-+  };
-+
-+  updateScript = lib.getExe (writeShellApplication {
-+    name = "update-blackmagic-fusion-studio";
-+    runtimeInputs = [
-+      curl
-+      jq
-+      common-updater-scripts
-+    ];
-+    text = ''
-+      set -o errexit
-+      downloadsJSON="$(curl --fail --silent https://www.blackmagicdesign.com/api/support/us/downloads.json)"
-+      latestLinuxVersion="$(echo "$downloadsJSON" | jq '[.downloads[] | select(.urls.Linux) | .urls.Linux[] | select(.downloadTitle | test("Fusion Studio")) | .downloadTitle]' | grep -oP 'Fusion Studio \K\d+\.\d+(\.\d+)?' | sort | tail -n 1)"
-+      update-source-version blackmagic-fusion-studio "$latestLinuxVersion" --source-key=fusion.src
-+    '';
-+  });
-+
-+  meta = {
-+    description = "Post-production image compositing software";
-+    homepage = "https://www.blackmagicdesign.com/products/fusion";
-+    license = lib.licenses.unfree;
-+    maintainers = [ lib.maintainers.bryab ];
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "blackmagic-fusion-studio";
-+  };
-+}
+- Stable (26.05)
+
+### Describe the bug
+
+ec077bf10c0e ("perlPackages.BerkeleyDB: fix build by pinning to db4", #517349, part of ZHF #516381) switched `perlPackages.BerkeleyDB` from `pkgs.db` (5.3) to `pkgs.db4` (4.8) on **all** platforms. This shipped in 26.05.
+
+The Hydra failure it fixed was aarch64-darwin only (https://hydra.nixos.org/build/327065767):
+
+```
+# : BDB2029 TAS: mutex initialize: No such file or directory
+t/btree.t ...... Dubious, test returned 255
+```
+
+On x86_64-linux, BerkeleyDB 0.65 built against `pkgs.db` (db 5.3.28, perl 5.42.3, current release-26.05) passes the full test suite (`Files=35, Tests=1871 ... Result: PASS`).
+
+Because db4 can't open environments written by db 5.3, the pin is effectively an on-disk format downgrade for existing Linux users, with no release note. After upgrading 25.11 → 26.05, `services.postgrey` crash-loops:
+
+```
+postgrey[359262]: ERROR: can't create DB environment: No such file or directory (dbdir: /var/postgrey uid/gid: 258,258)
+systemd[1]: postgrey.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+```
+
+With postgrey down, postfix's `check_policy_service unix:postgrey/socket` defers all inbound mail. Anything else that uses `perlPackages.BerkeleyDB` with persistent data is presumably affected the same way.
+
+### Workaround
+
+```nix
+nixpkgs.overlays = [ (final: prev: {
+  postgrey = prev.postgrey.override {
+    perlPackages = prev.perlPackages // {
+      BerkeleyDB = prev.perlPackages.BerkeleyDB.overrideAttrs {
+        preConfigure = ''
+          echo "LIB = ${final.db.out}/lib" > config.in
+          echo "INCLUDE = ${final.db.dev}/include" >> config.in
+        '';
+      };
+    };
+  };
+}) ];
+```
+
+
+### Steps to reproduce
+
+1. Run `services.postgrey` on 25.11 so `/var/postgrey` gets populated (db 5.3).
+2. Upgrade to 26.05.
+3. `postgrey.service` fails as above. With an empty `/var/postgrey` it starts fine.
+
+### Minimal reproducer
+
+```nix
+
+```
+
+### Expected behaviour
+
+Existing database files written in 25.11 should load on 26.05.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Oct 23 10:07:02 liver systemd[1]: Starting Postfix Greylisting Service...                                                                                                                
+  Oct 23 10:07:02 liver systemd[1]: Started Postfix Greylisting Service.                                                                                                                   
+  Oct 23 10:07:02 liver postgrey[359262]: Attempt to call undefined import method with arguments ("1.05") via package "IO::Multiplex" (Perhaps you forgot to load the package?) at         
+  /nix/store/aglv1w2xs11hxysxqbkq293di22q8cya-perl5.42.3-Net-Server-2.014/lib/perl5/site_perl/5.42.3/Net/Server/Multiplex.pm line 26.                                                      
+  Oct 23 10:07:02 liver postgrey[359262]: Possible precedence problem between ! and string eq at                                                                                           
+  /nix/store/6vncjqmhdy5xx7qj9vabw0p9241dyjz5-perl5.42.3-BerkeleyDB-0.65/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi/BerkeleyDB.pm line 829.                                      
+  Oct 23 10:07:02 liver postgrey[359262]: Possible precedence problem between ! and string eq at                                                                                           
+  /nix/store/6vncjqmhdy5xx7qj9vabw0p9241dyjz5-perl5.42.3-BerkeleyDB-0.65/lib/perl5/site_perl/5.42.3/x86_64-linux-thread-multi/BerkeleyDB.pm line 997.                                      
+  Oct 23 10:07:02 liver postgrey[359262]: 2026/10/23-10:07:02 postgrey (type Net::Server::Multiplex) starting! pid(359262)                                                                 
+  Oct 23 10:07:02 liver postgrey[359262]: Binding to UNIX socket file "/var/lib/postfix/queue/postgrey/socket"                                                                             
+  Oct 23 10:07:02 liver postgrey[359262]: Setting gid to "258 258"                                                                                                                         
+  Oct 23 10:07:02 liver postgrey[359262]: Setting uid to "258"                                                                                                                             
+  Oct 23 10:07:02 liver postgrey[359262]: ERROR: can't create DB environment: No such file or directory (dbdir: /var/postgrey uid/gid: 258,258)
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.57, NixOS, 26.05 (Yarara), 26.05.20261020.cd4ea8d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - nixpkgs: `/nix/store/x605rbj3d9bjxd3zdnqy0iphq7g6ly50-source`
+
+### Notify maintainers
+
+@iamanaws  (author of #517349)
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/577940
