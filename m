@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/31] python3Packages.opower: 0.22.2 -> 0.22.3
-Date: Fri, 23 Oct 2026 20:24:17 +0000
-Message-ID: <578029.patch.29da0911bce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/31] python3Packages.pyhive-integration: 1.0.9 -> 1.0.10
+Date: Fri, 23 Oct 2026 20:24:18 +0000
+Message-ID: <578029.patch.187779fbe2bd@nixpkgs.nixlore.dev>
 In-Reply-To: <578029@nixpkgs.nixlore.dev>
 References: <578029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578029/commits/29da0911bce2da3d1b27f9943bcc5da7db901f01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578029/commits/187779fbe2bd48bd413f86cce8b13973084e2776
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tronikos/opower/compare/v0.22.2...v0.22.3
+Diff: https://github.com/Pyhass/Pyhiveapi/compare/v1.0.9...v1.0.10
 
-Changelog: https://github.com/tronikos/opower/releases/tag/v0.22.3
+Changelog: https://github.com/Pyhass/Pyhiveapi/releases/tag/v1.0.10
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
+ .../development/python-modules/pyhive-integration/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index 906da3c45afe..2701c38e138e 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/pyhive-integration/default.nix b/pkgs/development/python-modules/pyhive-integration/default.nix
+index c90f570d9ab2..d6ef2c20300f 100644
+--- a/pkgs/development/python-modules/pyhive-integration/default.nix
++++ b/pkgs/development/python-modules/pyhive-integration/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "opower";
--  version = "0.22.2";
-+  version = "0.22.3";
+   pname = "pyhive-integration";
+-  version = "1.0.9";
++  version = "1.0.10";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "tronikos";
-     repo = "opower";
+     owner = "Pyhass";
+     repo = "Pyhiveapi";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-JqCKQSMzrShQkpkeNROm9oRVw4xuAZ83YmBSn6Nb00I=";
-+    hash = "sha256-L33vLQh0zvQq2k46mzlLAYtZ4ntmOaOZkAu7+QEbY0E=";
+-    hash = "sha256-8Lv41xgkwVpisdJpzhhBxdAG3VdKYazmbvl3V7lAjYA=";
++    hash = "sha256-WGEwmvoUWo3T0A5QBkmomAMMfAEkGOtMZ2938GeOw1Y=";
    };
  
-   build-system = [ setuptools ];
+   pythonRemoveDeps = [ "pre-commit" ];
