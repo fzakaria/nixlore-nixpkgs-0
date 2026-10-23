@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.nspawn-interactive: fix ty check failure
-Date: Fri, 23 Oct 2026 07:46:26 +0000
-Message-ID: <577562.merged.1792741586@nixpkgs.nixlore.dev>
-In-Reply-To: <577562@nixpkgs.nixlore.dev>
-References: <577562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] protoc-gen-grpc-java: 1.84.1 -> 1.85.1
+Date: Fri, 23 Oct 2026 07:47:56 +0000
+Message-ID: <577561.c6360125435@nixpkgs.nixlore.dev>
+In-Reply-To: <577561@nixpkgs.nixlore.dev>
+References: <577561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577562
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577561#issuecomment-6360125435
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 6510ac0c3e38762a194979c7406336598395e59d.
+@NixOS/nixpkgs-merge-bot merge
