@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/58] linuxPackages.openafs: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:21:54 +0000
-Message-ID: <578004.patch.547ddf7c39c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/58] linuxPackages.rr-zen_workaround: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:21:55 +0000
+Message-ID: <578004.patch.315fbf63a809@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/547ddf7c39c70187995fe6fdfc9daff055497de8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/315fbf63a8098910219916d6946673039cd8a6a4
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,65 +25,46 @@ emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/by-name/op/openafs/module.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ .../tools/analysis/rr/zen_workaround.nix          | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/op/openafs/module.nix b/pkgs/by-name/op/openafs/module.nix
-index 1873acf72e99..eb8450e9a87b 100644
---- a/pkgs/by-name/op/openafs/module.nix
-+++ b/pkgs/by-name/op/openafs/module.nix
+diff --git a/pkgs/development/tools/analysis/rr/zen_workaround.nix b/pkgs/development/tools/analysis/rr/zen_workaround.nix
+index 91b5036d82f2..4e47898c83d1 100644
+--- a/pkgs/development/tools/analysis/rr/zen_workaround.nix
++++ b/pkgs/development/tools/analysis/rr/zen_workaround.nix
 @@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
+   lib,
    fetchpatch,
+   kernel,
 +  kernelModuleInstallHook,
-   which,
-   autoconf,
-   automake,
-@@ -18,7 +19,6 @@
- let
-   inherit (import ./srcs.nix { inherit fetchurl; }) src version;
+   rr,
+ }:
  
--  modDestDir = "$out/lib/modules/${kernel.modDirVersion}/extra/openafs";
-   kernelBuildDir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
- 
- in
-@@ -42,16 +42,16 @@ stdenv.mkDerivation {
-     })
+@@ -26,7 +27,7 @@ stdenv.mkDerivation {
    ];
  
--  nativeBuildInputs = [
-+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
-     autoconf
-     automake
-     flex
-+    kernelModuleInstallHook
-     libtool_2
-     perl
-     which
-     bison
--  ]
--  ++ kernel.moduleBuildDependencies;
-+  ];
+   hardeningDisable = [ "pic" ];
+-  nativeBuildInputs = kernel.moduleBuildDependencies;
++  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
  
-   buildInputs = [ libkrb5 ];
- 
-@@ -80,12 +80,14 @@ stdenv.mkDerivation {
-     make V=1 only_libafs
+   makeFlags = [
+     "-C${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+@@ -36,17 +37,7 @@ stdenv.mkDerivation {
    '';
+   buildFlags = [ "modules" ];
  
--  installPhase = ''
--    mkdir -p ${modDestDir}
--    cp src/libafs/MODLOAD-*/libafs-${kernel.modDirVersion}.* ${modDestDir}/libafs.ko
--    xz -f ${modDestDir}/libafs.ko
-+  # OpenAFS names the directory MODLOAD-<version>-MP or -SP depending on its
-+  # SMP probe. Resolve it at build time; the hook fails if nothing matches.
-+  preInstall = ''
-+    kernelModuleDirs=(src/libafs/MODLOAD-*)
-   '';
+-  installPhase =
+-    let
+-      modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel"; # TODO: longer path?
+-    in
+-    ''
+-      runHook preInstall
+-      mkdir -p "${modDestDir}"
+-      cp *.ko "${modDestDir}/"
+-      find ${modDestDir} -name '*.ko' -exec xz -f '{}' \;
+-      runHook postInstall
+-    '';
++  kernelModuleInstallDir = "kernel";
  
-+  kernelModuleInstallDir = "extra/openafs";
-+
    meta = {
-     description = "Open AFS client kernel module";
-     homepage = "https://www.openafs.org";
+     description = "Kernel module supporting the rr debugger on (some) AMD Zen-based CPUs";
