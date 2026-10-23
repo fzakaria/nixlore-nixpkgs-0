@@ -1,15 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f2: 2.2.2 -> 2.2.3
-Date: Fri, 23 Oct 2026 01:34:55 +0000
-Message-ID: <561310.closed.1792719295@nixpkgs.nixlore.dev>
-In-Reply-To: <561310@nixpkgs.nixlore.dev>
-References: <561310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlights: 2026.16 -> 2026.18
+Date: Fri, 23 Oct 2026 01:53:02 +0000
+Message-ID: <561364.c6355489263@nixpkgs.nixlore.dev>
+In-Reply-To: <561364@nixpkgs.nixlore.dev>
+References: <561364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561310
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561364#issuecomment-6355489263
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
