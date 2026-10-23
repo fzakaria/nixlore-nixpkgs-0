@@ -1,19 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-ssh-client-config: 2026.8.20 -> 2026.11.26
-Date: Fri, 23 Oct 2026 01:29:53 +0000
-Message-ID: <560158.r5622896018@nixpkgs.nixlore.dev>
-In-Reply-To: <560158@nixpkgs.nixlore.dev>
-References: <560158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mypy: 2.1.0 -> 2.3.1
+Date: Fri, 23 Oct 2026 18:20:40 +0000
+Message-ID: <560110.r5632707756@nixpkgs.nixlore.dev>
+In-Reply-To: <560110@nixpkgs.nixlore.dev>
+References: <560110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560158#pullrequestreview-5622896018
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560110#pullrequestreview-5632707756
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+You need to remove the `patches` list added in staging
