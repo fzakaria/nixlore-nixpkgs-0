@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "javaguirre" <javaguirre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freetype: enable strictDeps, enable structuredAttrs
-Date: Fri, 23 Oct 2026 08:41:56 +0000
-Message-ID: <577053.merged.1792744916@nixpkgs.nixlore.dev>
-In-Reply-To: <577053@nixpkgs.nixlore.dev>
-References: <577053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop javaguirre
+Date: Fri, 23 Oct 2026 09:52:49 +0000
+Message-ID: <576968.r5626642529@nixpkgs.nixlore.dev>
+In-Reply-To: <576968@nixpkgs.nixlore.dev>
+References: <576968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577053
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576968#pullrequestreview-5626642529
+X-GitHub-Login: javaguirre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4a51f147ec8c80c5cf17a4b59edf33360162d429.
+Approved.
+
+Reviewed-by: javaguirre <javaguirre@users.noreply.github.com>
