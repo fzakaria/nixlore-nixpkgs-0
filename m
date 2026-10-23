@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkeyboard-config: enable structuredAttrs
-Date: Fri, 23 Oct 2026 11:17:01 +0000
-Message-ID: <577067.merged.1792754221@nixpkgs.nixlore.dev>
-In-Reply-To: <577067@nixpkgs.nixlore.dev>
-References: <577067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 2.0.2 -> 2.0.3
+Date: Fri, 23 Oct 2026 11:17:17 +0000
+Message-ID: <577097.merged.1792754237@nixpkgs.nixlore.dev>
+In-Reply-To: <577097@nixpkgs.nixlore.dev>
+References: <577097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577067
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577097
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ba77ae9e161c6d51b3879e3abddc2081a319c250.
+Merged into master as a45e24362e7dbd3911d5eefb90586ade3fb1e7ef.
