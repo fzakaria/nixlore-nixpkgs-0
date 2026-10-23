@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/58] linuxPackages.rust-out-of-tree-module: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:29 +0000
-Message-ID: <578004.patch.2592a10150b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/58] linuxPackages.ryzen-smu: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:30 +0000
+Message-ID: <578004.patch.e1a056cecc6d@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/2592a10150b03e954672391ff73841dc40633ceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/e1a056cecc6de0a978d104bb586bc5caa69c5cf2
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,34 +20,49 @@ functional change.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/rust-out-of-tree-module/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/ryzen-smu/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix b/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
-index 7b9f00fd6215..fffcb73fcfbc 100644
---- a/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
-+++ b/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
-@@ -2,6 +2,7 @@
-   lib,
+diff --git a/pkgs/os-specific/linux/ryzen-smu/default.nix b/pkgs/os-specific/linux/ryzen-smu/default.nix
+index 55c7ce472857..ff3d2167e120 100644
+--- a/pkgs/os-specific/linux/ryzen-smu/default.nix
++++ b/pkgs/os-specific/linux/ryzen-smu/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
    fetchFromGitHub,
    kernel,
 +  kernelModuleInstallHook,
    kernelModuleMakeFlags,
-   unstableGitUpdater,
  }:
-@@ -17,14 +18,11 @@ kernel.stdenv.mkDerivation {
-     hash = "sha256-CZw4OZZVHMnN6eHHwLqbEJKhFd0iNa5bgyYArzLPHuI=";
-   };
+ let
+@@ -43,28 +44,19 @@ stdenv.mkDerivation {
+ 
+   hardeningDisable = [ "pic" ];
  
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
+ 
    makeFlags = kernelModuleMakeFlags ++ [
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     "TARGET=${kernel.modDirVersion}"
+     "KERNEL_BUILD=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     "CC=${stdenv.cc.targetPrefix}cc"
+-    "INSTALL_MOD_PATH=${placeholder "out"}"
+-    "INSTALL_MOD_DIR=kernel/drivers/ryzen_smu"
+-    "DEPMOD=true"
    ];
  
--  installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
+   postInstall = ''
+     install ${monitor-cpu}/bin/monitor_cpu -Dm755 -t $out/bin
+   '';
+ 
 -  installTargets = [ "modules_install" ];
 -
-   passthru.updateScript = unstableGitUpdater { };
+-  installFlags = [
+-    "-C"
+-    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+-    "M=$(PWD)"
+-  ];
++  kernelModuleInstallDir = "kernel/drivers/ryzen_smu";
  
    meta = {
+     description = "Linux kernel driver that exposes access to the SMU (System Management Unit) for certain AMD Ryzen Processors";
