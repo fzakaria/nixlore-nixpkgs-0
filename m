@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "VarNepvius" <VarNepvius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtype: 0.4 -> 0.5
-Date: Fri, 23 Oct 2026 22:04:27 +0000
-Message-ID: <576608.c6375654823@nixpkgs.nixlore.dev>
-In-Reply-To: <576608@nixpkgs.nixlore.dev>
-References: <576608@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Maintainers inactive for over a year
+Date: Fri, 23 Oct 2026 22:07:58 +0000
+Message-ID: <576595.c6375706579@nixpkgs.nixlore.dev>
+In-Reply-To: <576595@nixpkgs.nixlore.dev>
+References: <576595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576608#issuecomment-6375654823
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576595#issuecomment-6375706579
+X-GitHub-Login: VarNepvius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@justinlovinger wants to merge this PR.
+@iedame Apparently [i mistyped my username when adding myself to the maintainers list (PR #578065)](https://github.com/NixOS/nixpkgs/pull/578065). 🤦 Without this issue here i guess i would have never found out about that.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: justinlovinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: justinlovinger is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I guess this answers both the absence of an invite to organisation as well as me being listed with “contributed: never“.
