@@ -1,17 +1,29 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.python-ldap: fix build failure `aarch64-darwin`; python3Packages.ldappool: fix build on aarch64-darwin
-Date: Fri, 23 Oct 2026 21:02:10 +0000
-Message-ID: <577659.c6374668772@nixpkgs.nixlore.dev>
-In-Reply-To: <577659@nixpkgs.nixlore.dev>
-References: <577659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bloodyad: 2.5.4 -> 2.5.5
+Date: Fri, 23 Oct 2026 21:02:18 +0000
+Message-ID: <578043.c6374671006@nixpkgs.nixlore.dev>
+In-Reply-To: <578043@nixpkgs.nixlore.dev>
+References: <578043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577659#issuecomment-6374668772
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578043#issuecomment-6374671006
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re: `canaille` build failure 
+## `nixpkgs-review` result
 
-after rebase, this package failed to build locally. I also observe the same test failures on unstable in hydra -- https://hydra.nixos.org/build/350552263. So failure is not related to this change request
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578043`
+Commit: `dd61892d6755e86f80a841e8569c9b228d67d3f6`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.bloodyad
+- autobloody
+- python313Packages.bloodyad
