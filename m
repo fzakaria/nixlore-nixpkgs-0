@@ -1,41 +1,71 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/31] home-assistant-custom-lovelace-modules.versatile-thermostat-ui-card: 3.4.0 -> 3.5.1
-Date: Fri, 23 Oct 2026 20:24:43 +0000
-Message-ID: <578029.patch.9ecf849f4622@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/31] python3Packages.peblar: fix build with typer 0.26
+Date: Fri, 23 Oct 2026 20:24:44 +0000
+Message-ID: <578029.patch.d27bf8b0601f@nixpkgs.nixlore.dev>
 In-Reply-To: <578029@nixpkgs.nixlore.dev>
 References: <578029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578029/commits/9ecf849f4622e8807c65fddbbe03073cc4cea079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578029/commits/d27bf8b0601fa323ac079bb705f2fc1d32ec1fe1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jmcollin78/versatile-thermostat-ui-card/compare/3.4.0...3.5.1
-
-Changelog: https://github.com/jmcollin78/versatile-thermostat-ui-card/releases/tag/3.5.1
 ---
- .../versatile-thermostat-ui-card/package.nix                  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/peblar/default.nix         |  4 +++
+ .../python-modules/peblar/typer-0.26.patch    | 30 +++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/peblar/typer-0.26.patch
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/versatile-thermostat-ui-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/versatile-thermostat-ui-card/package.nix
-index 1f825f37fe79..2fa496a969a5 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/versatile-thermostat-ui-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/versatile-thermostat-ui-card/package.nix
-@@ -6,13 +6,13 @@
- 
- buildNpmPackage rec {
-   pname = "versatile-thermostat-ui-card";
--  version = "3.4.0";
-+  version = "3.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "jmcollin78";
-     repo = "versatile-thermostat-ui-card";
-     rev = "${version}";
--    hash = "sha256-N3v5VD0XdvKlMyMvyJ4gXB2yRt3qfJpngbzLdTGy5Ec=";
-+    hash = "sha256-NpuDBj0HHq1XG6xZr8HiFdr7VZK/oA2QknXKzUfq4Ds=";
+diff --git a/pkgs/development/python-modules/peblar/default.nix b/pkgs/development/python-modules/peblar/default.nix
+index 8c288c19b869..7bc4e92ca9c9 100644
+--- a/pkgs/development/python-modules/peblar/default.nix
++++ b/pkgs/development/python-modules/peblar/default.nix
+@@ -31,6 +31,10 @@ buildPythonPackage rec {
+     hash = "sha256-co3440R9OVEdcLPNsBu1jz6WzZTz746IEFcyTlzNkc0=";
    };
  
-   npmFlags = [ "--legacy-peer-deps" ];
++  patches = [
++    ./typer-0.26.patch
++  ];
++
+   postPatch = ''
+     # Upstream doesn't set a version for GitHub releases
+     substituteInPlace pyproject.toml \
+diff --git a/pkgs/development/python-modules/peblar/typer-0.26.patch b/pkgs/development/python-modules/peblar/typer-0.26.patch
+new file mode 100644
+index 000000000000..f3ac8fcad799
+--- /dev/null
++++ b/pkgs/development/python-modules/peblar/typer-0.26.patch
+@@ -0,0 +1,30 @@
++commit b5660786c0f054db557e8941a5ad857b54d0dbf8
++Author: Sandro Jäckel <sandro.jaeckel@gmail.com>
++Date:   Sat, 24 Oct 2026 01:49:59 +0200
++
++    Fix CLI structure test with typer 0.26
++
++diff --git a/tests/cli/test_cli.py b/tests/cli/test_cli.py
++index b9d8b42..cd8a4c5 100644
++--- a/tests/cli/test_cli.py
+++++ b/tests/cli/test_cli.py
++@@ -6,9 +6,9 @@
++ from typing import TYPE_CHECKING
++ from unittest.mock import AsyncMock, MagicMock, patch
++ 
++-import click
++ import orjson
++ import pytest
+++from typer.core import TyperGroup
++ from typer.main import get_command
++ from typer.testing import CliRunner
++ 
++@@ -114,7 +114,7 @@ def _invoke(
++ def test_cli_structure(snapshot: SnapshotAssertion) -> None:
++     """The CLI exposes the expected commands and options."""
++     group = get_command(cli)
++-    assert isinstance(group, click.Group)
+++    assert isinstance(group, TyperGroup)
++     structure = {
++         name: sorted(param.name for param in subcommand.params)
++         for name, subcommand in sorted(group.commands.items())
