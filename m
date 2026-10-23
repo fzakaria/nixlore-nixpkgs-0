@@ -1,19 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] dprint: cherry-pick webpki-roots 0.26.7 -> 1.0.10
-Date: Fri, 23 Oct 2026 03:57:17 +0000
-Message-ID: <577636.r5623706388@nixpkgs.nixlore.dev>
-In-Reply-To: <577636@nixpkgs.nixlore.dev>
-References: <577636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsshub: 2026.10.15-8431.b4a7c36 -> 2026.10.22-8467.7aaf947
+Date: Fri, 23 Oct 2026 04:00:04 +0000
+Message-ID: <577559.c6357043407@nixpkgs.nixlore.dev>
+In-Reply-To: <577559@nixpkgs.nixlore.dev>
+References: <577559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577636#pullrequestreview-5623706388
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577559#issuecomment-6357043407
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@DaVinci42 wants to merge this PR.
 
-LGTM, great work @kachick.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: DaVinci42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: DaVinci42 is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
