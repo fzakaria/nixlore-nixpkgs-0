@@ -1,15 +1,15 @@
-From: "yeldiRium" <yeldiRium@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ijq: 1.4.0 -> 1.4.2
-Date: Fri, 23 Oct 2026 06:10:27 +0000
-Message-ID: <576878.c6358675178@nixpkgs.nixlore.dev>
-In-Reply-To: <576878@nixpkgs.nixlore.dev>
-References: <576878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno: 1.19.1 -> 1.19.2
+Date: Fri, 23 Oct 2026 06:28:55 +0000
+Message-ID: <576612.c6358935212@nixpkgs.nixlore.dev>
+In-Reply-To: <576612@nixpkgs.nixlore.dev>
+References: <576612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576878#issuecomment-6358675178
-X-GitHub-Login: yeldiRium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576612#issuecomment-6358935212
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mattpolzin done
+@NixOS/nixpkgs-merge-bot merge
