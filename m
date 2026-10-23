@@ -2,14 +2,25 @@ From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nordvpn: 5.4.1 -> 6.0.1
 Date: Fri, 23 Oct 2026 06:48:36 +0000
-Message-ID: <577673.r5624874271@nixpkgs.nixlore.dev>
-In-Reply-To: <577673@nixpkgs.nixlore.dev>
-References: <577673@nixpkgs.nixlore.dev>
+Message-ID: <577673.rc4356895905@nixpkgs.nixlore.dev>
+In-Reply-To: <577673.patch.8716ce3ee9fb@nixpkgs.nixlore.dev>
+References: <577673@nixpkgs.nixlore.dev> <577673.patch.8716ce3ee9fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577673#pullrequestreview-5624874271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577673#discussion_r4356895905
 X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Live-tested on hardware, upgrading an existing 5.4.1 install: settings migrate fine (Technology → Protocol NordLynx), NordLynx and openvpn_udp connect with the unpatched openvpn, GUI and tray work. Since the major-change box is ticked, could you add an rl-2611 entry noting the removed CLI commands and that open-source builds silently turn `obfuscate` into plain OpenVPN (`daemon/migrations.go`)?
+> diff --git a/pkgs/by-name/no/nordvpn/cli.nix b/pkgs/by-name/no/nordvpn/cli.nix
+> @@ -4,10 +4,9 @@
+>    src,
+>    version,
+>  
+> -  buildGoModule,
+> +  buildGo127Module, # 6.0.1's go.mod requires go >= 1.26.10
+
+`go_1_26` is 1.26.10 on master since #576200, so plain `buildGoModule` works after a rebase (built it here with the same vendorHash).
+```suggestion
+  buildGoModule,
+```
