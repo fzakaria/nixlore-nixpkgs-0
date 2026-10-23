@@ -1,19 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ha-mcp: 8.6.0 -> 8.7.0
-Date: Fri, 23 Oct 2026 05:51:33 +0000
-Message-ID: <577370.r5624441245@nixpkgs.nixlore.dev>
-In-Reply-To: <577370@nixpkgs.nixlore.dev>
-References: <577370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.virtualenv: 21.6.1 -> 21.14.12, python3Packages.python-discovery: 1.4.2 -> 1.6.4
+Date: Fri, 23 Oct 2026 05:53:28 +0000
+Message-ID: <577206.merged.1792734808@nixpkgs.nixlore.dev>
+In-Reply-To: <577206@nixpkgs.nixlore.dev>
+References: <577206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577370#pullrequestreview-5624441245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577206
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Merged into staging as 15b831341bcb82abf9a1fc88eab2d7744f1b2f9b.
