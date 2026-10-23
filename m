@@ -1,13 +1,13 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/printers: make ensure-printers partOf cups
-Date: Tue, 20 Oct 2026 21:28:02 +0000
-Message-ID: <525012.closed.1792531682@nixpkgs.nixlore.dev>
-In-Reply-To: <525012@nixpkgs.nixlore.dev>
-References: <525012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] various: migrate to finalAttrs pattern
+Date: Fri, 23 Oct 2026 20:08:44 +0000
+Message-ID: <524874.closed.1792786124@nixpkgs.nixlore.dev>
+In-Reply-To: <524874@nixpkgs.nixlore.dev>
+References: <524874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525012
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
