@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] python3Packages.mypy-boto3-*: updates
-Date: Fri, 23 Oct 2026 15:28:44 +0000
-Message-ID: <576752.merged.1792769324@nixpkgs.nixlore.dev>
-In-Reply-To: <576752@nixpkgs.nixlore.dev>
-References: <576752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ijq: 1.4.0 -> 1.4.2
+Date: Fri, 23 Oct 2026 15:43:43 +0000
+Message-ID: <576878.r5630739585@nixpkgs.nixlore.dev>
+In-Reply-To: <576878@nixpkgs.nixlore.dev>
+References: <576878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576752
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576878#pullrequestreview-5630739585
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18ce27ee707dce28956ac383b489792ad173cb46.
+Approved.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
