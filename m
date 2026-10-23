@@ -1,56 +1,52 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svelte-check: prune deps before install
-Date: Fri, 23 Oct 2026 03:42:11 +0000
-Message-ID: <577647.patch.75e59da7c449@nixpkgs.nixlore.dev>
-In-Reply-To: <577647@nixpkgs.nixlore.dev>
-References: <577647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python-registry: fix build failure; python-registry: adopt package
+Date: Fri, 23 Oct 2026 03:44:00 +0000
+Message-ID: <577648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577647/commits/75e59da7c449d4aaf71650db1ef84830a96888c5
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577648
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Saves ~230mb on installation
----
- pkgs/by-name/sv/svelte-check/package.nix | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+* upstream hardcodes incorrect version in releases, simply patch this line -- https://github.com/williballenthin/python-registry/blob/master/Registry/__init__.py#L18 -- with `version`
+* adopt package as maintainer
 
-diff --git a/pkgs/by-name/sv/svelte-check/package.nix b/pkgs/by-name/sv/svelte-check/package.nix
-index 848a88af2b6d..597781e222da 100644
---- a/pkgs/by-name/sv/svelte-check/package.nix
-+++ b/pkgs/by-name/sv/svelte-check/package.nix
-@@ -53,19 +53,23 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   installPhase = ''
--    runHook preInstall
-+        runHook preInstall
- 
--    pnpm install --filter=svelte-check... --frozen-lockfile --offline --force --ignore-scripts
--    mkdir -p $out/lib/node_modules/svelte-check/
--    mkdir -p $out/bin
-+    cp -rL packages/svelte-check/node_modules/svelte "$TMPDIR/svelte"
-+        rm -rf node_modules packages/*/node_modules
-+        pnpm install --filter=svelte-check... --prod --frozen-lockfile --offline --force --ignore-scripts
-+        cp -r "$TMPDIR/svelte" packages/svelte-check/node_modules/svelte
- 
--    mv {packages,node_modules} $out/lib/node_modules/svelte-check/
-+        mkdir -p $out/lib/node_modules/svelte-check/
-+        mkdir -p $out/bin
- 
--    makeWrapper ${lib.getExe nodejs} $out/bin/svelte-check \
--      --add-flags "$out/lib/node_modules/svelte-check/packages/svelte-check/bin/svelte-check" \
--      --set NODE_PATH "$out/lib/node_modules/svelte-check/packages/svelte-check/node_modules/"
-+        mv {packages,node_modules} $out/lib/node_modules/svelte-check/
- 
--    runHook postInstall
-+        makeWrapper ${lib.getExe nodejs} $out/bin/svelte-check \
-+          --add-flags "$out/lib/node_modules/svelte-check/packages/svelte-check/bin/svelte-check" \
-+          --set NODE_PATH "$out/lib/node_modules/svelte-check/packages/svelte-check/node_modules/"
-+
-+        runHook postInstall
-   '';
- 
-   passthru.updateScript = nix-update-script {
+Resolves: #577645
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577648
+base-commit: 3848cc73df978a4184d147b0f80102145b240204
