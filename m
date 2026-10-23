@@ -1,170 +1,141 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tkgl: rename to tclPackages.tkgl
-Date: Fri, 23 Oct 2026 03:41:51 +0000
-Message-ID: <577646.patch.f318e6d3a0b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.tkinter-gl: add GUI test, switch to finalAttrs
+Date: Fri, 23 Oct 2026 03:41:52 +0000
+Message-ID: <577646.patch.b59f70d5fbff@nixpkgs.nixlore.dev>
 In-Reply-To: <577646@nixpkgs.nixlore.dev>
 References: <577646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577646/commits/f318e6d3a0b4464e6a757d2cb8b31397a4e56ea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577646/commits/b59f70d5fbff3439ddc070e957e7042756f30d4d
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tk/tkgl/package.nix              | 54 -------------------
- .../tcl-modules/by-name/tk/tkgl/package.nix   | 54 +++++++++++++++++++
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/python-packages.nix            |  4 +-
- 4 files changed, 58 insertions(+), 55 deletions(-)
- delete mode 100644 pkgs/by-name/tk/tkgl/package.nix
- create mode 100644 pkgs/development/tcl-modules/by-name/tk/tkgl/package.nix
+ .../python-modules/tkinter-gl/default.nix     | 30 ++++++++++++++++---
+ .../python-modules/tkinter-gl/square.py       | 29 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 3 files changed, 56 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/python-modules/tkinter-gl/square.py
 
-diff --git a/pkgs/by-name/tk/tkgl/package.nix b/pkgs/by-name/tk/tkgl/package.nix
-deleted file mode 100644
-index 915df735331b..000000000000
---- a/pkgs/by-name/tk/tkgl/package.nix
-+++ /dev/null
-@@ -1,54 +0,0 @@
--{
--  lib,
--  stdenv,
--  tcl,
--  fetchFromGitHub,
--  autoreconfHook,
--  tk,
--  libGL,
--}:
--
--tcl.mkTclDerivation {
--  pname = "tkgl";
--  version = "1.2.1-unstable-2026-01-07";
--
--  src = fetchFromGitHub {
--    owner = "3-manifolds";
--    repo = "TkGL";
--    rev = "e47636bc56f02ddca503f98abc65e31a0f0f0a7c";
--    hash = "sha256-Y5NIKWUjbtVn9qiVzc8TsKCm4M3KbNPiBjVTBWf7ALA=";
--  };
--
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    substituteInPlace configure.ac \
--      --replace-fail "-arch x86_64 -arch arm64" ""
--  '';
--
--  configureFlags = [
--    "--with-tk=${lib.getLib tk}/lib"
--    "--with-tkinclude=${lib.getDev tk}/include"
--  ];
--
--  installTargets = [
--    "install-lib-binaries"
--  ];
--
--  nativeBuildInputs = [
--    autoreconfHook
--  ];
--
--  buildInputs = [
--    tk
--    libGL
--  ];
--
--  meta = {
--    description = "OpenGL drawing surface for Tk 8 and 9";
--    homepage = "https://github.com/3-manifolds/TkGL";
--    license = lib.licenses.tcltk;
--    maintainers = with lib.maintainers; [
--      noiioiu
--      alejo7797
--    ];
--  };
--}
-diff --git a/pkgs/development/tcl-modules/by-name/tk/tkgl/package.nix b/pkgs/development/tcl-modules/by-name/tk/tkgl/package.nix
-new file mode 100644
-index 000000000000..43b4b7c29fe2
---- /dev/null
-+++ b/pkgs/development/tcl-modules/by-name/tk/tkgl/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
+diff --git a/pkgs/development/python-modules/tkinter-gl/default.nix b/pkgs/development/python-modules/tkinter-gl/default.nix
+index 8a4787f025fb..1ecd475152bd 100644
+--- a/pkgs/development/python-modules/tkinter-gl/default.nix
++++ b/pkgs/development/python-modules/tkinter-gl/default.nix
+@@ -1,4 +1,5 @@
+ {
 +  stdenv,
-+  tcl,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+  tk,
-+  libGL,
-+}:
+   lib,
+   fetchFromGitHub,
+   python,
+@@ -8,9 +9,13 @@
+   tkgl,
+   tkinter,
+   nix-update-script,
 +
-+tcl.mkTclDerivation {
-+  pname = "tkgl";
-+  version = "1.2.1-unstable-2026-01-07";
++  mesa,
++  pyopengl,
++  xvfb-run,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "tkinter-gl";
+   version = "1.1";
+   pyproject = true;
+@@ -18,7 +23,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "3-manifolds";
+     repo = "tkinter_gl";
+-    tag = "v${version}_as_released";
++    tag = "v${finalAttrs.version}_as_released";
+     hash = "sha256-PNxxjyVGoMw4J/SXWvVITuGMq/HypxUwDkSxeFy2Vag=";
+   };
+ 
+@@ -47,6 +52,23 @@ buildPythonPackage rec {
+       ln -s ${tkgl}/lib/Tkgl* ${pkgDir}
+     '';
+ 
++  doCheck = stdenv.hostPlatform.isLinux;
 +
-+  src = fetchFromGitHub {
-+    owner = "3-manifolds";
-+    repo = "TkGL";
-+    rev = "e47636bc56f02ddca503f98abc65e31a0f0f0a7c";
-+    hash = "sha256-Y5NIKWUjbtVn9qiVzc8TsKCm4M3KbNPiBjVTBWf7ALA=";
-+  };
++  nativeCheckInputs = [
++    xvfb-run
++    pyopengl
++    mesa.llvmpipeHook
++  ];
 +
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace configure.ac \
-+      --replace-fail "-arch x86_64 -arch arm64" ""
++  checkPhase = ''
++    runHook preCheck
++
++    export HOME=$TMPDIR
++    xvfb-run --auto-display ${python.interpreter} ${./square.py}
++
++    runHook postCheck
 +  '';
 +
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
+   pythonImportsCheck = [ "tkinter_gl" ];
+ 
+   passthru.updateScript = nix-update-script {
+@@ -58,7 +80,7 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Base class for GL rendering surfaces in tkinter";
+-    changelog = "https://github.com/3-manifolds/tkinter_gl/releases/tag/${src.tag}";
++    changelog = "https://github.com/3-manifolds/tkinter_gl/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/3-manifolds/tkinter_gl";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [
+@@ -66,4 +88,4 @@ buildPythonPackage rec {
+       alejo7797
+     ];
+   };
+-}
++})
+diff --git a/pkgs/development/python-modules/tkinter-gl/square.py b/pkgs/development/python-modules/tkinter-gl/square.py
+new file mode 100644
+index 000000000000..5869bf4f06fc
+--- /dev/null
++++ b/pkgs/development/python-modules/tkinter-gl/square.py
+@@ -0,0 +1,29 @@
++import tkinter
++from tkinter_gl import GLCanvas
++from OpenGL import GL
 +
-+  buildInputs = [
-+    tk
-+    libGL
-+  ];
 +
-+  configureFlags = [
-+    "--with-tk=${lib.getLib tk}/lib"
-+    "--with-tkinclude=${lib.getDev tk}/include"
-+  ];
++class SquareWidget(GLCanvas):
++    profile = "legacy"
 +
-+  installTargets = [
-+    "install-lib-binaries"
-+  ];
++    def draw(self):
++        self.make_current()
++        GL.glClearColor(0, 1, 0, 1)
++        GL.glClear(GL.GL_COLOR_BUFFER_BIT)
++        self.swap_buffers()
++        self.after(500, self.quit)
 +
-+  meta = {
-+    description = "OpenGL drawing surface for Tk 8 and 9";
-+    homepage = "https://github.com/3-manifolds/TkGL";
-+    license = lib.licenses.tcltk;
-+    maintainers = with lib.maintainers; [
-+      noiioiu
-+      alejo7797
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 37d941d71e0d..b9e05eecbfdc 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2656,6 +2656,7 @@ mapAliases {
-   tk-8_5 = throw "'tk-8_5' has been removed, as Tk 8.5 is end-of-life and nothing needed it any more"; # Added 2026-08-22
-   tkcvs = throw "'tkcvs' has been renamed to/replaced by 'tkrev'"; # Converted to throw 2025-10-27
-   tkgate = throw "'tkgate' has been removed as it is unmaintained"; # Added 2025-05-17
-+  tkgl = warnAlias "'tkgl' has been renamed to/replaced by 'tclPackages.tkgl'" tclPackages.tkgl; # Added 2026-10-24
-   tkimg = throw "'tkimg' has been renamed to/replaced by 'tclPackages.tkimg'"; # Converted to throw 2025-10-27
-   tla = throw "'tla' has been removed as it is broken and unmaintained. Please use 'breezy' instead"; # Added 2026-04-23
-   tlaplusToolbox = tlaplus-toolbox; # Added 2025-08-21
++
++if __name__ == "__main__":
++    root = tkinter.Tk()
++    surface = SquareWidget(root)
++    print("Using OpenGL", surface.gl_version())
++
++    surface.pack(
++        expand=True,
++        fill="both",
++        padx=50,
++        pady=50,
++    )
++
++    root.mainloop()
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 533643d23947..45935c6f300b 100644
+index 45935c6f300b..34ac405567a5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20930,7 +20930,9 @@ self: super: with self; {
-         tk = if pythonAtLeast "3.14" then pkgs.tk-9_0 else pkgs.tk-8_6;
+@@ -20931,6 +20931,7 @@ self: super: with self; {
        };
  
--  tkinter-gl = callPackage ../development/python-modules/tkinter-gl { };
-+  tkinter-gl = callPackage ../development/python-modules/tkinter-gl {
-+    inherit (pkgs.tclPackages) tkgl;
-+  };
- 
-   tld = callPackage ../development/python-modules/tld { };
+   tkinter-gl = callPackage ../development/python-modules/tkinter-gl {
++    inherit (pkgs) mesa;
+     inherit (pkgs.tclPackages) tkgl;
+   };
  
