@@ -1,51 +1,39 @@
-From: "daimond113" <daimond113@users.noreply.github.com>
+From: "daimond113" <contact@daimond113.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] go-httpbin: 2.23.1 -> 2.26.0
-Date: Fri, 23 Oct 2026 20:51:22 +0000
-Message-ID: <578044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-httpbin: 2.23.1 -> 2.26.0
+Date: Fri, 23 Oct 2026 20:51:23 +0000
+Message-ID: <578044.patch.0517065daf1f@nixpkgs.nixlore.dev>
+In-Reply-To: <578044@nixpkgs.nixlore.dev>
+References: <578044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578044/commits/0517065daf1f9dae0540f6dd8a8f1e39e6482ef9
 X-GitHub-Login: daimond113
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/578022
-
-https://github.com/mccutchen/go-httpbin/releases/tag/v2.26.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit d09f5d9aaf3a9896aa86e421b5c0a82f025b3edb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578044
-base-commit: 2c4343780a5045e399abb1752ef4793d880d17d1
+ pkgs/by-name/go/go-httpbin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/go/go-httpbin/package.nix b/pkgs/by-name/go/go-httpbin/package.nix
+index 9cf6540a13ce..c51d5e462ccc 100644
+--- a/pkgs/by-name/go/go-httpbin/package.nix
++++ b/pkgs/by-name/go/go-httpbin/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "go-httpbin";
+-  version = "2.23.1";
++  version = "2.26.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mccutchen";
+     repo = "go-httpbin";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IB+uqCt5kb08z2O8ex/npMjXIpUX8BQoME57Dd1b/9w=";
++    hash = "sha256-c1j7DtWCxHZjtwcqzjjad0LreCBbCg/iZYBjh3uFn/4=";
+   };
+ 
+   vendorHash = null;
