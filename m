@@ -1,34 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.leonardssh.vscord: 5.3.9 -> 5.3.10
-Date: Fri, 23 Oct 2026 19:58:23 +0000
-Message-ID: <578019.patch.ec7cfa706c37@nixpkgs.nixlore.dev>
-In-Reply-To: <578019@nixpkgs.nixlore.dev>
-References: <578019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.labelbox: 7.12.0 -> 7.17.0
+Date: Fri, 23 Oct 2026 19:59:32 +0000
+Message-ID: <577575.r5633767375@nixpkgs.nixlore.dev>
+In-Reply-To: <577575@nixpkgs.nixlore.dev>
+References: <577575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578019/commits/ec7cfa706c37fedb87f48879767d35bcb0eac14c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577575#pullrequestreview-5633767375
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5187a24234fe2fa7411b397bc73e5d7b1079f927)
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 06621e605ba0..1df6a06909b9 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2835,8 +2835,8 @@ let
-         mktplcRef = {
-           name = "vscord";
-           publisher = "leonardssh";
--          version = "5.3.9";
--          hash = "sha256-DZlIlxFEI4h5304771yZgQt6FiNVCqgzlH2qe1B1Riw=";
-+          version = "5.3.10";
-+          hash = "sha256-+4/Qdc/CulyuqqvYZgcE8Dw+gZ5snYpEBLZjFx6z3xM=";
-         };
-         meta = {
-           description = "Highly customizable Discord Rich Presence extension for Visual Studio Code";
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
