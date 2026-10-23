@@ -1,19 +1,34 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factor-lang: 0.101 -> 0.102; Switch to pcre2; mark old versions for removal
-Date: Fri, 23 Oct 2026 09:18:05 +0000
-Message-ID: <573955.c6361633968@nixpkgs.nixlore.dev>
-In-Reply-To: <573955@nixpkgs.nixlore.dev>
-References: <573955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] rocmPackages: 7.2.3 -> 10.1.0
+Date: Fri, 23 Oct 2026 09:32:44 +0000
+Message-ID: <573885.rc4358117342@nixpkgs.nixlore.dev>
+In-Reply-To: <573885.rc4277911097@nixpkgs.nixlore.dev>
+References: <573885@nixpkgs.nixlore.dev> <573885.rc4277911097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573955#issuecomment-6361633968
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573885#discussion_r4358117342
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a distribution, we have to think differently than an individual developer.
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -261,11 +261,27 @@ goBuild (finalAttrs: {
+> [...]
+> +      # preset (llama/server/CMakePresets.json) + local.cmake branch, then drop
+> +      # this remap.
+> +      rocmLinuxBackend =
+> +        if lib.versionAtLeast rocmMajorVersion "8" then
+> +          "rocm_v7_2"
+> +        else
+> +          "rocm_v${rocmMajorVersion}_${rocmMinorVersion}";
+>        llamaBackend =
 
-From a developer's perspective, it is perfectly fine to let Factor write to XDG_CACHE_HOME on occasion. As a distribution, we have to observe build hygiene. We can neither trust data we have not verifiably built ourselves, nor can we put data at users' places, because we cannot imply what users have to do with it. So, we are stuck with our own paths.
+```
+ > CMake Error at cmake/local.cmake:819 (message):
+┃        >   Unknown OLLAMA_LLAMA_BACKENDS entry 'rocm_v10_0'
+┃        > Call Stack (most recent call first):
+┃        >   CMakeLists.txt:70 (include)
+```
 
-Building and caching all staging images is the best thing to do, because it only has to be done once and can be cached across systems. So, effectively, nobody will ever have to do that locally. They will just download the ready-made build product from the nix cache.
+https://github.com/ollama/ollama/issues/18435. It may build but it's not clear if that means supported.
