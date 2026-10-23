@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] [Backport staging-26.05] cpython: 3.11.16 -> 3.11.17, 3.12.14 -> 3.12.15, 3.13.15 -> 3.13.16, 3.14.7 -> 3.14.8
-Date: Fri, 23 Oct 2026 07:11:23 +0000
-Message-ID: <569137.closed.1792739483@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 07:11:25 +0000
+Message-ID: <569137.reopened.1792739485@nixpkgs.nixlore.dev>
 In-Reply-To: <569137@nixpkgs.nixlore.dev>
 References: <569137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
