@@ -1,15 +1,28 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-26.05]: python3Packages.authlib: 1.7.2 -> 1.8.0, modernize
-Date: Fri, 23 Oct 2026 16:16:37 +0000
-Message-ID: <577870.merged.1792772197@nixpkgs.nixlore.dev>
-In-Reply-To: <577870@nixpkgs.nixlore.dev>
-References: <577870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.agentic-threat-hunting-framework: 0.23.0 -> 0.24.0
+Date: Fri, 23 Oct 2026 16:17:26 +0000
+Message-ID: <577933.c6369451242@nixpkgs.nixlore.dev>
+In-Reply-To: <577933@nixpkgs.nixlore.dev>
+References: <577933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577870
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577933#issuecomment-6369451242
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1fa383609f934223c9f7d9e20b00e04e4a4135ab.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577933`
+Commit: `b38383b0546a2ba91161b1da53670d7196cd3f7f`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.agentic-threat-hunting-framework
+- python314Packages.agentic-threat-hunting-framework
