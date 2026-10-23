@@ -1,97 +1,120 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] nixos/sympa: use `pkgs.generatedFiles` for `settingsFile`
-Date: Fri, 23 Oct 2026 14:13:13 +0000
-Message-ID: <577887.patch.f032c0b8e646@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] nixos/neovim: use `pkgs.generatedFiles` for `runtime`
+Date: Fri, 23 Oct 2026 14:13:14 +0000
+Message-ID: <577887.patch.c2dc645149dc@nixpkgs.nixlore.dev>
 In-Reply-To: <577887@nixpkgs.nixlore.dev>
 References: <577887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577887/commits/f032c0b8e646036f885e6a6b5e98f0b65fb53e54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577887/commits/c2dc645149dc06cea24c316c871a2ef5742de830
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The entries keep the `enable`, `text` and `source` options, and gain
-`target`, which the module honors when it installs the files. The content
-and the installed location of each file stay the same. The name of the
-derivation of a generated file is now `sympa-<attribute name>`, with `/`
-replaced by `-`, where it was `sympa-<base name>` before.
+The entries keep the `enable`, `target`, `text` and `source` options,
+which now come from `pkgs.generatedFiles`. The content and the installed location of
+each file stay the same.
 
-The module installs each file with a tmpfiles copy rule, because sympa does
-not accept a symlink here, thus it does not use `toDirectory`.
-
-`source` now takes the priority of `text`, through `mkDerivedConfig`,
-where it took `mkDefault` before. A `text` that the user gives for a file
-that this module defines thus replaces the default content, where the two
-definitions conflicted before.
+The module maps each file into `environment.etc`, so that other modules are
+able to add files to the same directory, thus it does not use
+`toDirectory`.
 
 Assisted-by: Claude:claude-fable-5-1
 ---
- nixos/modules/services/mail/sympa.nix | 37 +++++----------------------
- 1 file changed, 7 insertions(+), 30 deletions(-)
+ nixos/modules/programs/neovim.nix | 68 +++++--------------------------
+ 1 file changed, 11 insertions(+), 57 deletions(-)
 
-diff --git a/nixos/modules/services/mail/sympa.nix b/nixos/modules/services/mail/sympa.nix
-index bf3af5af97ed..f8f4c50274e6 100644
---- a/nixos/modules/services/mail/sympa.nix
-+++ b/nixos/modules/services/mail/sympa.nix
-@@ -84,6 +84,9 @@ let
-     [% list.name %][% return_path_suffix %]@[% list.domain %] sympabounce:[% list.name %]@[% list.domain %]
-   '';
+diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
+index 30e0d828ae7d..7a439bab7d53 100644
+--- a/nixos/modules/programs/neovim.nix
++++ b/nixos/modules/programs/neovim.nix
+@@ -7,6 +7,9 @@
  
-+  settingsFiles = pkgs.generatedFiles {
-+    namePrefix = "sympa";
+ let
+   cfg = config.programs.neovim;
++  runtimeFiles = pkgs.generatedFiles {
++    namePrefix = "nvim-runtime";
 +  };
-   enabledFiles = lib.filterAttrs (n: v: v.enable) cfg.settingsFile;
  in
  {
-@@ -327,33 +330,7 @@ in
-     };
+   options.programs.neovim = {
+@@ -110,50 +113,7 @@ in
+         Set of files that have to be linked in {file}`runtime`.
+       '';
  
-     settingsFile = lib.mkOption {
--      type = attrsOf (
--        submodule (
--          { name, config, ... }:
--          {
--            options = {
--              enable = lib.mkOption {
--                type = bool;
--                default = true;
--                description = "Whether this file should be generated. This option allows specific files to be disabled.";
--              };
--              text = lib.mkOption {
--                default = null;
--                type = nullOr lines;
--                description = "Text of the file.";
--              };
--              source = lib.mkOption {
--                type = path;
--                description = "Path of the source file.";
--              };
--            };
+-      type =
+-        with lib.types;
+-        attrsOf (
+-          submodule (
+-            { name, config, ... }:
+-            {
+-              options = {
 -
--            config.source = lib.mkIf (config.text != null) (
--              lib.mkDefault (pkgs.writeText "sympa-${baseNameOf name}" config.text)
--            );
--          }
--        )
--      );
-+      type = attrsOf settingsFiles.type;
-       default = { };
-       example = lib.literalExpression ''
-         {
-@@ -473,11 +450,11 @@ in
-     #))
-     ++ (lib.concatLists (
-       lib.flip lib.mapAttrsToList enabledFiles (
--        k: v: [
-+        _k: v: [
-           # sympa doesn't handle symlinks well (e.g. fails to create locks)
-           # force-copy instead
--          "R ${dataDir}/${k}              -    -       -        - -"
--          "C ${dataDir}/${k}              0700 ${user}  ${group} - ${v.source}"
-+          "R ${dataDir}/${v.target}              -    -       -        - -"
-+          "C ${dataDir}/${v.target}              0700 ${user}  ${group} - ${v.source}"
-         ]
-       )
-     ));
+-                enable = lib.mkOption {
+-                  type = lib.types.bool;
+-                  default = true;
+-                  description = ''
+-                    Whether this runtime directory should be generated.  This
+-                    option allows specific runtime files to be disabled.
+-                  '';
+-                };
+-
+-                target = lib.mkOption {
+-                  type = lib.types.str;
+-                  description = ''
+-                    Name of symlink.  Defaults to the attribute
+-                    name.
+-                  '';
+-                };
+-
+-                text = lib.mkOption {
+-                  default = null;
+-                  type = lib.types.nullOr lib.types.lines;
+-                  description = "Text of the file.";
+-                };
+-
+-                source = lib.mkOption {
+-                  default = null;
+-                  type = lib.types.nullOr lib.types.path;
+-                  description = "Path of the source file.";
+-                };
+-
+-              };
+-
+-              config.target = lib.mkDefault name;
+-            }
+-          )
+-        );
+-
++      type = lib.types.attrsOf runtimeFiles.type;
+     };
+   };
+ 
+@@ -167,19 +127,13 @@ in
+     # from other packages will be used by neovim.
+     environment.pathsToLink = [ "/share/nvim" ];
+ 
+-    environment.etc = builtins.listToAttrs (
+-      builtins.attrValues (
+-        builtins.mapAttrs (name: value: {
+-          name = "xdg/nvim/${name}";
+-          value = removeAttrs (
+-            value
+-            // {
+-              target = "xdg/nvim/${value.target}";
+-            }
+-          ) (lib.optionals (isNull value.source) [ "source" ]);
+-        }) cfg.runtime
+-      )
+-    );
++    environment.etc = lib.mapAttrs' (name: value: {
++      name = "xdg/nvim/${name}";
++      value = {
++        inherit (value) enable source;
++        target = "xdg/nvim/${value.target}";
++      };
++    }) cfg.runtime;
+ 
+     programs.neovim.finalPackage = pkgs.wrapNeovim cfg.package {
+       inherit (cfg)
