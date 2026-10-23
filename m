@@ -1,17 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syrics: drop
-Date: Fri, 23 Oct 2026 16:54:07 +0000
-Message-ID: <577732.r5631673317@nixpkgs.nixlore.dev>
-In-Reply-To: <577732@nixpkgs.nixlore.dev>
-References: <577732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldendict-ng: 26.8.0 -> 26.11.0
+Date: Fri, 23 Oct 2026 16:55:03 +0000
+Message-ID: <577904.merged.1792774503@nixpkgs.nixlore.dev>
+In-Reply-To: <577904@nixpkgs.nixlore.dev>
+References: <577904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577732#pullrequestreview-5631673317
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577904
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Merged into master as 791d2b07147876457e96d556a3079f820c29aa0c.
