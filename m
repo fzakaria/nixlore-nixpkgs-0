@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/58] linuxPackages.gcadapter-oc-kmod: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:06 +0000
-Message-ID: <578004.patch.7c4bde68f23b@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/58] linuxPackages.hid-fanatecff: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:07 +0000
+Message-ID: <578004.patch.a1c037a934ba@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/7c4bde68f23b8e1624e1c945967c3ce25ccd1345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/a1c037a934baf83ba0a27ad886c5b90089a27491
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,43 +25,46 @@ emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- .../linux/gcadapter-oc-kmod/default.nix            | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/os-specific/linux/hid-fanatecff/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/gcadapter-oc-kmod/default.nix b/pkgs/os-specific/linux/gcadapter-oc-kmod/default.nix
-index 57c26231b51c..d166361cbfa6 100644
---- a/pkgs/os-specific/linux/gcadapter-oc-kmod/default.nix
-+++ b/pkgs/os-specific/linux/gcadapter-oc-kmod/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
+diff --git a/pkgs/os-specific/linux/hid-fanatecff/default.nix b/pkgs/os-specific/linux/hid-fanatecff/default.nix
+index d368e6954102..834225a2b068 100644
+--- a/pkgs/os-specific/linux/hid-fanatecff/default.nix
++++ b/pkgs/os-specific/linux/hid-fanatecff/default.nix
+@@ -4,6 +4,7 @@
    fetchFromGitHub,
    kernel,
-+  kernelModuleInstallHook,
    kernelModuleMakeFlags,
- }:
- 
-@@ -20,22 +21,13 @@ stdenv.mkDerivation {
-     sha256 = "sha256-bHA1611rcO8/d48b1CHsiurEt3/n+5WErtHXAU7Eh1o=";
++  kernelModuleInstallHook,
+   bashNonInteractive,
+   linuxConsoleTools,
+   nix-update-script,
+@@ -23,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-lJ+Pn1OLgZK+T1dsV1mwzAwJJgsouFFwDH7bFUD1SGI=";
    };
  
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
  
+   postInstall = ''
+     install -Dm644 fanatec.rules \
+@@ -39,17 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
    makeFlags = kernelModuleMakeFlags ++ [
-     "KERNEL_SOURCE_DIR=${kernel.dev}/${kerneldir}/build"
+     "KVERSION=${kernel.modDirVersion}"
+     "KERNEL_SRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
 -    "INSTALL_MOD_PATH=${placeholder "out"}"
--    "INSTALL_MOD_DIR=extra"
--    "INSTALL_MOD_STRIP=1"
--    "DEPMOD=true"
+-    "INSTALL_MOD_DIR=kernel/drivers/hid"
    ];
  
 -  installTargets = [ "modules_install" ];
+-
 -  installFlags = [
 -    "-C"
 -    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
 -    "M=$(PWD)"
 -  ];
-+  kernelModuleInstallDir = "extra";
++  kernelModuleInstallDir = "kernel/drivers/hid";
  
-   meta = {
-     description = "Kernel module for overclocking the Nintendo Wii U/Mayflash GameCube adapter";
+   passthru.updateScript = nix-update-script { };
+ 
