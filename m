@@ -1,21 +1,36 @@
-From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] athas: 0.7.2 -> 0.17.0
-Date: Fri, 23 Oct 2026 13:43:06 +0000
-Message-ID: <577692.rc4360176512@nixpkgs.nixlore.dev>
-In-Reply-To: <577692.rc4359313117@nixpkgs.nixlore.dev>
-References: <577692@nixpkgs.nixlore.dev> <577692.rc4359313117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stripe: use cacert bundle instead of vendored CA file
+Date: Fri, 23 Oct 2026 13:43:17 +0000
+Message-ID: <577579.r5629081954@nixpkgs.nixlore.dev>
+In-Reply-To: <577579@nixpkgs.nixlore.dev>
+References: <577579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577692#discussion_r4360176512
-X-GitHub-Login: 0x4bs3nt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577579#pullrequestreview-5629081954
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/athas/package.nix b/pkgs/by-name/at/athas/package.nix
+Approved.
 
-Thanks for the updates! The updater marker, restored platform list, and removal of --ignore-version-mismatches look good.
+Looks OK, merging.
 
-Adding `--cpu="*" --os="*"` looks reasonable for including both architectures’ dependencies with a shared hash, as described in the [Bun documentation](https://bun.sh/docs/pm/cli/install#platform-specific-dependencies). Could you also verify an aarch64-linux build of the latest revision to confirm the dependency output works on ARM? That verification was part of my original request, and I don’t see a build result reported yet.
+## `nixpkgs-review` result
 
-One small correction: doCheck here controls Cargo tests, not frontend tests. Could you adjust the comment to explain which Rust tests require a display/WebKitGTK environment, or the actual reason they’re disabled?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577579`
+Commit: `d5057d1c98cec94c78f568f628238af4d6630108`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.stripe
+- python313Packages.stripe
+- gigalixir
+- pretix
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
