@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "myypo" <myypo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-language-server: 1.61.0 -> 1.62.0
-Date: Fri, 23 Oct 2026 12:21:52 +0000
-Message-ID: <574513.closed.1792758112@nixpkgs.nixlore.dev>
-In-Reply-To: <574513@nixpkgs.nixlore.dev>
-References: <574513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: fix build with glibc 2.44 and on darwin
+Date: Fri, 23 Oct 2026 12:40:29 +0000
+Message-ID: <574205.r5628331938@nixpkgs.nixlore.dev>
+In-Reply-To: <574205@nixpkgs.nixlore.dev>
+References: <574205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574513
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574205#pullrequestreview-5628331938
+X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: myypo <myypo@users.noreply.github.com>
