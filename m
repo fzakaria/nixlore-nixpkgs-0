@@ -1,18 +1,16 @@
 From: "robbevp" <robbevp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.7 -> 4.0.9
-Date: Fri, 23 Oct 2026 07:44:11 +0000
-Message-ID: <577241.c6360066035@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 07:45:02 +0000
+Message-ID: <577241.c6360079559@nixpkgs.nixlore.dev>
 In-Reply-To: <577241@nixpkgs.nixlore.dev>
 References: <577241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577241#issuecomment-6360066035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577241#issuecomment-6360079559
 X-GitHub-Login: robbevp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-New review for 4.0.9:
 
 ## `nixpkgs-review` result
 
@@ -22,39 +20,52 @@ Command: `nixpkgs-review pr 577241`
 Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  ✅ 420 packages built:
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
 
+- rubyPackages_4_0.http_parser.rb
+
+  ❌ 1 package failed to build:
+
+- rubyPackages_4_0.zookeeper
+
+  ✅ 424 packages built:
+
+- redmine
 - rubyPackages_4_0.CFPropertyList
+- rubyPackages_4_0.actioncable
+- docuseal
+- rubyPackages_4_0.actionmailer
 - rubyPackages_4_0.actionpack
+- rubyPackages_4_0.actiontext
 - rubyPackages_4_0.actionview
 - rubyPackages_4_0.activejob
-- rubyPackages_4_0.actionmailer
 - rubyPackages_4_0.activemodel
 - rubyPackages_4_0.activerecord
+- rubyPackages_4_0.activestorage
 - rubyPackages_4_0.activesupport
 - rubyPackages_4_0.addressable
-- rubyPackages_4_0.algoliasearch
+- rubyPackages_4_0.actionmailbox
 - rubyPackages_4_0.ansi
 - rubyPackages_4_0.ast
-- rubyPackages_4_0.actioncable
+- rubyPackages_4_0.algoliasearch
 - rubyPackages_4_0.atomos
 - rubyPackages_4_0.awesome_print
-- rubyPackages_4_0.activestorage
-- rubyPackages_4_0.actiontext
+- rubyPackages_4_0.backport
+- rubyPackages_4_0.bacon
 - rubyPackages_4_0.base64
 - rubyPackages_4_0.benchmark
 - rubyPackages_4_0.bigdecimal
-- rubyPackages_4_0.bacon
-- rubyPackages_4_0.builder
 - rubyPackages_4_0.bindata
-- rubyPackages_4_0.backport
+- rubyPackages_4_0.builder
 - rubyPackages_4_0.byebug
+- rubyPackages_4_0.cairo
+- rubyPackages_4_0.cairo-gobject
 - rubyPackages_4_0.camping
 - rubyPackages_4_0.certified
 - rubyPackages_4_0.cf-uaa-lib
-- rubyPackages_4_0.actionmailbox
+- rubyPackages_4_0.atk
 - rubyPackages_4_0.cgi
 - rubyPackages_4_0.charlock_holmes
 - rubyPackages_4_0.childprocess
@@ -70,11 +81,11 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.cocoapods-core
 - rubyPackages_4_0.cocoapods-coverage
 - rubyPackages_4_0.cocoapods-deintegrate
-- rubyPackages_4_0.cairo
+- rubyPackages_4_0.cocoapods-dependencies
 - rubyPackages_4_0.cocoapods-art
 - rubyPackages_4_0.cocoapods-disable-podfile-validations
 - rubyPackages_4_0.cocoapods-downloader
-- rubyPackages_4_0.cocoapods-deploy
+- rubyPackages_4_0.cocoapods-expert-difficulty
 - rubyPackages_4_0.cocoapods-fix-react-native
 - rubyPackages_4_0.cocoapods-generate
 - rubyPackages_4_0.cocoapods-git_url_rewriter
@@ -85,12 +96,12 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.cocoapods-testing
 - rubyPackages_4_0.cocoapods-trunk
 - rubyPackages_4_0.cocoapods-try
-- rubyPackages_4_0.cocoapods-expert-difficulty
+- rubyPackages_4_0.cocoapods-try-release-fix
 - rubyPackages_4_0.cocoapods-update-if-you-dare
 - rubyPackages_4_0.cocoapods-whitelist
 - rubyPackages_4_0.cocoapods-wholemodule
 - rubyPackages_4_0.coderay
-- rubyPackages_4_0.cocoapods-dependencies
+- rubyPackages_4_0.coffee-script
 - rubyPackages_4_0.coffee-script-source
 - rubyPackages_4_0.colorator
 - rubyPackages_4_0.colored2
@@ -101,18 +112,18 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.crabstone
 - rubyPackages_4_0.crass
 - rubyPackages_4_0.csv
-- rubyPackages_4_0.coffee-script
+- rubyPackages_4_0.curb
 - rubyPackages_4_0.curses
 - rubyPackages_4_0.daemons
-- rubyPackages_4_0.cocoapods-try-release-fix
-- rubyPackages_4_0.date
 - rubyPackages_4_0.data_objects
+- rubyPackages_4_0.date
 - rubyPackages_4_0.debug
+- rubyPackages_4_0.dentaku
 - rubyPackages_4_0.dep-selector-libgecode
-- rubyPackages_4_0.cairo-gobject
+- rubyPackages_4_0.diff-lcs
 - rubyPackages_4_0.differ
 - rubyPackages_4_0.digest-sha3
-- rubyPackages_4_0.dip
+- rubyPackages_4_0.cocoapods-deploy
 - rubyPackages_4_0.dnsruby
 - rubyPackages_4_0.do_sqlite3
 - rubyPackages_4_0.docile
@@ -130,42 +141,42 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.ethon
 - rubyPackages_4_0.eventmachine
 - rubyPackages_4_0.excon
-- rubyPackages_4_0.diff-lcs
 - rubyPackages_4_0.execjs
+- rubyPackages_4_0.dip
 - rubyPackages_4_0.faraday-net_http
 - rubyPackages_4_0.ffi
-- rubyPackages_4_0.faraday
+- rubyPackages_4_0.ffi-compiler
 - rubyPackages_4_0.ffi-rzmq-core
 - rubyPackages_4_0.fiddle
-- rubyPackages_4_0.curb
 - rubyPackages_4_0.fog-core
+- rubyPackages_4_0.fog-dnsimple
 - rubyPackages_4_0.fog-json
 - rubyPackages_4_0.formatador
 - rubyPackages_4_0.forwardable
 - rubyPackages_4_0.forwardable-extended
 - rubyPackages_4_0.fourflusher
 - rubyPackages_4_0.fuzzy_match
-- rubyPackages_4_0.dentaku
-- rubyPackages_4_0.ffi-compiler
+- rubyPackages_4_0.gdk3
+- rubyPackages_4_0.gdk_pixbuf2
 - rubyPackages_4_0.gemoji
 - rubyPackages_4_0.gettext
 - rubyPackages_4_0.gh_inspector
-- rubyPackages_4_0.atk
-- rubyPackages_4_0.fog-dnsimple
 - rubyPackages_4_0.gio2
+- rubyPackages_4_0.git
+- rubyPackages_4_0.github-pages
 - rubyPackages_4_0.github-pages-health-check
 - rubyPackages_4_0.gitlab-markup
 - rubyPackages_4_0.glib2
 - rubyPackages_4_0.globalid
 - rubyPackages_4_0.gobject-introspection
-- rubyPackages_4_0.git
-- rubyPackages_4_0.gdk_pixbuf2
-- rubyPackages_4_0.gdk3
+- rubyPackages_4_0.faraday
+- rubyPackages_4_0.gpgme
+- rubyPackages_4_0.haml
 - rubyPackages_4_0.hashie
 - rubyPackages_4_0.highline
-- rubyPackages_4_0.github-pages
-- rubyPackages_4_0.hitimes
 - rubyPackages_4_0.hike
+- rubyPackages_4_0.hitimes
+- rubyPackages_4_0.hpricot
 - rubyPackages_4_0.html-pipeline
 - rubyPackages_4_0.htmlbeautifier
 - rubyPackages_4_0.http
@@ -184,12 +195,12 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.jekyll
 - rubyPackages_4_0.jekyll-archives
 - rubyPackages_4_0.jekyll-avatar
-- rubyPackages_4_0.hpricot
+- rubyPackages_4_0.jekyll-coffeescript
 - rubyPackages_4_0.jekyll-commonmark
 - rubyPackages_4_0.jekyll-commonmark-ghpages
 - rubyPackages_4_0.jekyll-default-layout
-- rubyPackages_4_0.haml
-- rubyPackages_4_0.jekyll-coffeescript
+- rubyPackages_4_0.jekyll-favicon
+- rubyPackages_4_0.jekyll-feed
 - rubyPackages_4_0.jekyll-gist
 - rubyPackages_4_0.jekyll-github-metadata
 - rubyPackages_4_0.jekyll-include-cache
@@ -197,13 +208,13 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.jekyll-optional-front-matter
 - rubyPackages_4_0.jekyll-paginate
 - rubyPackages_4_0.jekyll-readme-index
-- rubyPackages_4_0.gpgme
 - rubyPackages_4_0.jekyll-redirect-from
+- rubyPackages_4_0.jekyll-relative-links
 - rubyPackages_4_0.jekyll-remote-theme
 - rubyPackages_4_0.jekyll-sass-converter
 - rubyPackages_4_0.jekyll-seo-tag
-- rubyPackages_4_0.jekyll-feed
 - rubyPackages_4_0.jekyll-sitemap
+- rubyPackages_4_0.jekyll-spaceship
 - rubyPackages_4_0.jekyll-swiss
 - rubyPackages_4_0.jekyll-theme-architect
 - rubyPackages_4_0.jekyll-theme-cayman
@@ -213,16 +224,16 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.jekyll-theme-merlot
 - rubyPackages_4_0.jekyll-theme-midnight
 - rubyPackages_4_0.jekyll-theme-minimal
-- rubyPackages_4_0.jekyll-relative-links
 - rubyPackages_4_0.jekyll-theme-modernist
-- rubyPackages_4_0.jekyll-theme-slate
-- rubyPackages_4_0.gtk3
-- rubyPackages_4_0.jekyll-theme-tactile
 - rubyPackages_4_0.jekyll-theme-primer
-- rubyPackages_4_0.jekyll-watch
-- rubyPackages_4_0.jekyll-titles-from-headings
-- rubyPackages_4_0.jemoji
+- rubyPackages_4_0.jekyll-theme-slate
+- rubyPackages_4_0.jekyll-theme-tactile
 - rubyPackages_4_0.jekyll-theme-time-machine
+- rubyPackages_4_0.jekyll-titles-from-headings
+- rubyPackages_4_0.jekyll-watch
+- rubyPackages_4_0.jekyll-webmention_io
+- rubyPackages_4_0.jemoji
+- rubyPackages_4_0.jmespath
 - rubyPackages_4_0.json
 - rubyPackages_4_0.json-schema
 - rubyPackages_4_0.json_pure
@@ -253,7 +264,7 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.method_source
 - rubyPackages_4_0.mime-types
 - rubyPackages_4_0.mime-types-data
-- rubyPackages_4_0.jekyll-spaceship
+- rubyPackages_4_0.mini_magick
 - rubyPackages_4_0.mini_mime
 - rubyPackages_4_0.mini_portile2
 - rubyPackages_4_0.minima
@@ -261,7 +272,7 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.molinillo
 - rubyPackages_4_0.msgpack
 - rubyPackages_4_0.multi_json
-- rubyPackages_4_0.jmespath
+- rubyPackages_4_0.gtk3
 - rubyPackages_4_0.mutex_m
 - rubyPackages_4_0.mysql2
 - rubyPackages_4_0.nanaimo
@@ -279,27 +290,28 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.netrc
 - rubyPackages_4_0.nio4r
 - rubyPackages_4_0.nokogiri
-- rubyPackages_4_0.mustermann
+- rubyPackages_4_0.observer
 - rubyPackages_4_0.octokit
 - rubyPackages_4_0.og-corefoundation
-- rubyPackages_4_0.jekyll-webmention_io
+- rubyPackages_4_0.one_gadget
 - rubyPackages_4_0.openssl
 - rubyPackages_4_0.optimist
 - rubyPackages_4_0.opus-ruby
 - rubyPackages_4_0.os
 - rubyPackages_4_0.ostruct
+- rubyPackages_4_0.ovirt-engine-sdk
 - rubyPackages_4_0.pandocomatic
 - rubyPackages_4_0.pango
-- rubyPackages_4_0.one_gadget
 - rubyPackages_4_0.parallel
-- rubyPackages_4_0.paru
 - rubyPackages_4_0.parser
-- rubyPackages_4_0.pathutil
-- rubyPackages_4_0.patron
+- rubyPackages_4_0.paru
 - rubyPackages_4_0.pastel
+- rubyPackages_4_0.pathutil
+- rubyPackages_4_0.mustermann
 - rubyPackages_4_0.pcaprub
-- rubyPackages_4_0.pkg-config
 - rubyPackages_4_0.pg
+- rubyPackages_4_0.pkg-config
+- rubyPackages_4_0.polyglot
 - rubyPackages_4_0.pp
 - rubyPackages_4_0.prettier
 - rubyPackages_4_0.prettier_print
@@ -319,17 +331,17 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.rack-protection
 - rubyPackages_4_0.rack-session
 - rubyPackages_4_0.rack-test
-- rubyPackages_4_0.polyglot
-- rubyPackages_4_0.observer
+- rubyPackages_4_0.rackup
+- rubyPackages_4_0.rails
 - rubyPackages_4_0.rails-dom-testing
 - rubyPackages_4_0.rails-html-sanitizer
-- rubyPackages_4_0.rackup
+- rubyPackages_4_0.railties
 - rubyPackages_4_0.rainbow
 - rubyPackages_4_0.rake
 - rubyPackages_4_0.rb-fsevent
 - rubyPackages_4_0.rb-inotify
-- rubyPackages_4_0.railties
-- rubyPackages_4_0.rails
+- rubyPackages_4_0.rb-readline
+- rubyPackages_4_0.rbnacl
 - rubyPackages_4_0.rbs
 - rubyPackages_4_0.rchardet
 - rubyPackages_4_0.rdoc
@@ -343,27 +355,29 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.regexp_parser
 - rubyPackages_4_0.reline
 - rubyPackages_4_0.rest-client
-- rubyPackages_4_0.rbnacl
+- rubyPackages_4_0.patron
 - rubyPackages_4_0.rexml
-- rubyPackages_4_0.reverse_markdown
+- rubyPackages_4_0.rmagick
 - rubyPackages_4_0.rmate
 - rubyPackages_4_0.rouge
+- rubyPackages_4_0.rpam2
 - rubyPackages_4_0.rspec
 - rubyPackages_4_0.rspec-core
 - rubyPackages_4_0.rspec-expectations
 - rubyPackages_4_0.rspec-mocks
 - rubyPackages_4_0.rspec-support
-- rubyPackages_4_0.rubocop
+- rubyPackages_4_0.reverse_markdown
 - rubyPackages_4_0.rubocop-ast
-- rubyPackages_4_0.rubocop-performance
+- rubyPackages_4_0.rubocop
 - rubyPackages_4_0.ruby-graphviz
 - rubyPackages_4_0.ruby-keychain
-- rubyPackages_4_0.rb-readline
+- rubyPackages_4_0.rubocop-performance
 - rubyPackages_4_0.ruby-lsp
+- rubyPackages_4_0.ruby-lxc
 - rubyPackages_4_0.ruby-macho
 - rubyPackages_4_0.ruby-progressbar
 - rubyPackages_4_0.ruby-terminfo
-- rubyPackages_4_0.rmagick
+- rubyPackages_4_0.ruby-vips
 - rubyPackages_4_0.ruby2_keywords
 - rubyPackages_4_0.ruby2ruby
 - rubyPackages_4_0.ruby_parser
@@ -394,24 +408,24 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.snmp
 - rubyPackages_4_0.solargraph
 - rubyPackages_4_0.sqlite3
-- rubyPackages_4_0.mini_magick
-- rubyPackages_4_0.jekyll-favicon
+- rubyPackages_4_0.standard
+- rubyPackages_4_0.standard-custom
 - rubyPackages_4_0.standard-performance
 - rubyPackages_4_0.stringio
 - rubyPackages_4_0.syntax_tree
 - rubyPackages_4_0.syntax_tree-haml
 - rubyPackages_4_0.syntax_tree-rbs
-- rubyPackages_4_0.standard-custom
+- rubyPackages_4_0.taglib-ruby
 - rubyPackages_4_0.temple
 - rubyPackages_4_0.terminal-table
 - rubyPackages_4_0.text
 - rubyPackages_4_0.thor
-- rubyPackages_4_0.standard
+- rubyPackages_4_0.thrift
 - rubyPackages_4_0.tilt
 - rubyPackages_4_0.timeout
-- rubyPackages_4_0.thrift
-- rubyPackages_4_0.track_open_instances
 - rubyPackages_4_0.tiny_tds
+- rubyPackages_4_0.track_open_instances
+- rubyPackages_4_0.treetop
 - rubyPackages_4_0.tsort
 - rubyPackages_4_0.tty-color
 - rubyPackages_4_0.tty-command
@@ -440,9 +454,29 @@ Commit: `13e9a147e7b7999cdfedc031db4d9cabd41f3e5b`
 - rubyPackages_4_0.yard-activesupport-concern
 - rubyPackages_4_0.yard-solargraph
 - rubyPackages_4_0.zeitwerk
-- rubyPackages_4_0.zookeeper
 - ruby_4_0
-- rubyPackages_4_0.treetop
 - rubyPackages_4_0.ruby-libvirt
-- rubyPackages_4_0.taglib-ruby
-- rubyPackages_4_0.ruby-vips
+
+---
+
+rubyPackages_4_0.zookeeper
+<pre>	--with-opt-include=${opt-dir}/include
+	--without-opt-include
+	--with-opt-lib=${opt-dir}/lib
+	--without-opt-lib
+	--with-make-prog
+	--without-make-prog
+	--srcdir=.
+	--curdir
+	--ruby=/nix/store/spl83aywni82vk48lkxkanqnq5sj58g8-ruby-4.0.9/bin/$(RUBY_BASE_NAME)
+extconf.rb:51:in &#x27;Object#safe_sh&#x27;: command failed! make  2&gt;&amp;1 (RuntimeError)
+	from extconf.rb:76:in &#x27;block (2 levels) in &lt;main&gt;&#x27;
+	from extconf.rb:71:in &#x27;Dir.chdir&#x27;
+	from extconf.rb:71:in &#x27;block in &lt;main&gt;&#x27;
+	from extconf.rb:55:in &#x27;Dir.chdir&#x27;
+	from extconf.rb:55:in &#x27;&lt;main&gt;&#x27;
+
+extconf failed, exit code 1
+
+Gem files will remain installed in /nix/store/hkrdf21n52hmrj7cj52cy3wfx8kk6nnm-ruby4.0-zookeeper-1.5.5/lib/ruby/gems/4.0.0/gems/zookeeper-1.5.5 for inspection.
+Results logged to /nix/store/hkrdf21n52hmrj7cj52cy3wfx8kk6nnm-ruby4.0-zookeeper-1.5.5/lib/ruby/gems/4.0.0/extensions/x86_64-linux/4.0.0/zookeeper-1.5.5/gem_make.out</pre>
