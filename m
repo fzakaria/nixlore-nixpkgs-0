@@ -1,26 +1,15 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainerr: init at 3.31.0
-Date: Fri, 23 Oct 2026 20:55:34 +0000
-Message-ID: <577983.rc4364154164@nixpkgs.nixlore.dev>
-In-Reply-To: <577983.patch.2179decf01a9@nixpkgs.nixlore.dev>
-References: <577983@nixpkgs.nixlore.dev> <577983.patch.2179decf01a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-sed: 0.2.0 -> 0.3.0
+Date: Fri, 23 Oct 2026 20:56:12 +0000
+Message-ID: <577961.merged.1792788972@nixpkgs.nixlore.dev>
+In-Reply-To: <577961@nixpkgs.nixlore.dev>
+References: <577961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577983#discussion_r4364154164
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577961
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15448,6 +15448,12 @@
->      githubId = 12160;
->      name = "Kirill Radzikhovskyy";
->    };
-> +  kiriwalawren = {
-> +    email = "kiri@walawren.com";
-> +    github = "kiriwalawren";
-> +    githubId = 6665964;
-> +    name = "Kiri Dillman";
-
-If you are unaware, your git-config's name gives a different last name.
+Merged into master as 1f37570233cc9bdac54a58054daccee1e91d989d.
