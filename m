@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.7 -> 4.0.9
-Date: Fri, 23 Oct 2026 07:51:25 +0000
-Message-ID: <577241.merged.1792741885@nixpkgs.nixlore.dev>
-In-Reply-To: <577241@nixpkgs.nixlore.dev>
-References: <577241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: disable updater
+Date: Fri, 23 Oct 2026 07:56:52 +0000
+Message-ID: <577324.r5625466567@nixpkgs.nixlore.dev>
+In-Reply-To: <577324@nixpkgs.nixlore.dev>
+References: <577324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577241
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577324#pullrequestreview-5625466567
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d5c823545af164789f60c9cefa6c6371a580495.
+Approved.
+
+Reviewed-by: faukah <faukah@users.noreply.github.com>
