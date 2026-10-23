@@ -1,15 +1,15 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-26.05] ruby_3_3: 3.3.12 -> 3.3.13
-Date: Fri, 23 Oct 2026 19:40:38 +0000
-Message-ID: <577967.c6373258204@nixpkgs.nixlore.dev>
-In-Reply-To: <577967@nixpkgs.nixlore.dev>
-References: <577967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam-art-manager: 3.23.0 -> 3.23.2
+Date: Fri, 23 Oct 2026 19:40:42 +0000
+Message-ID: <577664.merged.1792784442@nixpkgs.nixlore.dev>
+In-Reply-To: <577664@nixpkgs.nixlore.dev>
+References: <577664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577967#issuecomment-6373258204
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577664
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-release-26.05 is on 3.3.10 though, the update to 3.3.12 is in staging.
+Merged into master as e318578f49e684f6847a6b5748b6364c346079fb.
