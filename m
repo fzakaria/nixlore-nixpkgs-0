@@ -1,52 +1,132 @@
-From: "scarlet-storm" <scarlet-storm@users.noreply.github.com>
+From: "scarlet-storm" <12461256+scarlet-storm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushellPlugins: Fix cargoHash mismatch
-Date: Fri, 23 Oct 2026 18:48:34 +0000
-Message-ID: <577982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushellPlugins: Fix cargoHash mismatch
+Date: Fri, 23 Oct 2026 18:48:35 +0000
+Message-ID: <577982.patch.3c2f9c7dfa32@nixpkgs.nixlore.dev>
+In-Reply-To: <577982@nixpkgs.nixlore.dev>
+References: <577982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577982/commits/3c2f9c7dfa320137cc2f4142478393dc1d8b0076
 X-GitHub-Login: scarlet-storm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-patches is not applied during cargo deps fetch, so inherit cargoPatches from nushell which is applied both during vendor fetch & build.
-Hydra logs: https://hydra.nixos.org/eval/1830599?filter=nushellPlugins&compare=1830588&full=
-Fixup of PR #577187
-The vendor derivation was cached, which was causing the build to succeed. Removing the vendor store paths and rebuilding causes the vendor-staging fetch to fail with cargoHash mismatch.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+patches is not applied during cargo deps fetch, so inherit cargoPatches
+from nushell which is applied both during vendor fetch & build
+fixup f3af85907833d923380e988e9f5cc0ebcd43a875
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577982
-base-commit: 6d5533f82f8e17f53209f256ad44515ed950c8ef
+ pkgs/by-name/nu/nushell/plugins/formats/package.nix | 9 +++++++--
+ pkgs/by-name/nu/nushell/plugins/gstat/package.nix   | 9 ++++++---
+ pkgs/by-name/nu/nushell/plugins/polars/package.nix  | 9 +++++++--
+ pkgs/by-name/nu/nushell/plugins/query/package.nix   | 9 ++++++---
+ 4 files changed, 26 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/nu/nushell/plugins/formats/package.nix b/pkgs/by-name/nu/nushell/plugins/formats/package.nix
+index 56e11744aec8..6c94fb13c5f3 100644
+--- a/pkgs/by-name/nu/nushell/plugins/formats/package.nix
++++ b/pkgs/by-name/nu/nushell/plugins/formats/package.nix
+@@ -9,7 +9,12 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nu_plugin_formats";
+-  inherit (nushell) version src cargoHash;
++  inherit (nushell)
++    version
++    src
++    cargoPatches
++    cargoHash
++    ;
+ 
+   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+ 
+@@ -20,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     extraArgs = [ "--version=skip" ];
+   };
+ 
+-  patches = nushell.patches or [ ] ++ [ ../plugin-engine-default-features.patch ];
++  patches = [ ../plugin-engine-default-features.patch ];
+ 
+   meta = {
+     description = "Formats plugin for Nushell";
+diff --git a/pkgs/by-name/nu/nushell/plugins/gstat/package.nix b/pkgs/by-name/nu/nushell/plugins/gstat/package.nix
+index 36aa2cbdc802..150a0baaa849 100644
+--- a/pkgs/by-name/nu/nushell/plugins/gstat/package.nix
++++ b/pkgs/by-name/nu/nushell/plugins/gstat/package.nix
+@@ -10,7 +10,12 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nu_plugin_gstat";
+-  inherit (nushell) version src cargoHash;
++  inherit (nushell)
++    version
++    src
++    cargoPatches
++    cargoHash
++    ;
+ 
+   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+   buildInputs = [ openssl ];
+@@ -22,8 +27,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     extraArgs = [ "--version=skip" ];
+   };
+ 
+-  patches = nushell.patches or [ ];
+-
+   meta = {
+     description = "Git status plugin for Nushell";
+     mainProgram = "nu_plugin_gstat";
+diff --git a/pkgs/by-name/nu/nushell/plugins/polars/package.nix b/pkgs/by-name/nu/nushell/plugins/polars/package.nix
+index 4c8df80e88ae..316db038fd16 100644
+--- a/pkgs/by-name/nu/nushell/plugins/polars/package.nix
++++ b/pkgs/by-name/nu/nushell/plugins/polars/package.nix
+@@ -10,7 +10,12 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nu_plugin_polars";
+-  inherit (nushell) version src cargoHash;
++  inherit (nushell)
++    version
++    src
++    cargoPatches
++    cargoHash
++    ;
+ 
+   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+   buildInputs = [ openssl ];
+@@ -19,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   checkFlags = [ "--skip=dataframe::command::core::to_repr::test::test_examples" ];
+ 
+-  patches = nushell.patches or [ ] ++ [ ../plugin-engine-default-features.patch ];
++  patches = [ ../plugin-engine-default-features.patch ];
+ 
+   passthru.updateScript = nix-update-script {
+     # Skip the version check and only check the hash because we inherit version from nushell.
+diff --git a/pkgs/by-name/nu/nushell/plugins/query/package.nix b/pkgs/by-name/nu/nushell/plugins/query/package.nix
+index 332ec7b05c33..7a9fe0d277f0 100644
+--- a/pkgs/by-name/nu/nushell/plugins/query/package.nix
++++ b/pkgs/by-name/nu/nushell/plugins/query/package.nix
+@@ -11,7 +11,12 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nu_plugin_query";
+-  inherit (nushell) version src cargoHash;
++  inherit (nushell)
++    version
++    src
++    cargoPatches
++    cargoHash
++    ;
+ 
+   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+   buildInputs = [
+@@ -21,8 +26,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildAndTestSubdir = "crates/nu_plugin_query";
+ 
+-  patches = nushell.patches or [ ];
+-
+   passthru.updateScript = nix-update-script {
+     # Skip the version check and only check the hash because we inherit version from nushell.
+     extraArgs = [ "--version=skip" ];
