@@ -1,33 +1,15 @@
-From: "Rafael Irgolic" <hello@irgolic.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] olvid: drop stale CA keystore of unused bundled runtime
-Date: Fri, 23 Oct 2026 11:40:51 +0000
-Message-ID: <577809.patch.886fb4aa01b7@nixpkgs.nixlore.dev>
-In-Reply-To: <577809@nixpkgs.nixlore.dev>
-References: <577809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syrics: drop
+Date: Fri, 23 Oct 2026 11:41:54 +0000
+Message-ID: <577732.c6364063177@nixpkgs.nixlore.dev>
+In-Reply-To: <577732@nixpkgs.nixlore.dev>
+References: <577732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577809/commits/886fb4aa01b710c8ca4a9e941b32077d0f64b1b8
-X-GitHub-Login: irgolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577732#issuecomment-6364063177
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Fable 5.1)
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/ol/olvid/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/ol/olvid/package.nix b/pkgs/by-name/ol/olvid/package.nix
-index 6d38d72ff70e..0f3bfd798174 100644
---- a/pkgs/by-name/ol/olvid/package.nix
-+++ b/pkgs/by-name/ol/olvid/package.nix
-@@ -97,6 +97,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     install -dm755 "$out/lib"
-     tar -xf "$src" -C "$out/lib" --strip-components 4 olvid/lib/runtime/lib/
-+    # The app runs on jdk21, not this bundled runtime; drop its stale CA keystore
-+    rm "$out/lib/security/cacerts"
- 
-     install -dm755 "$out/bin"
-     makeBinaryWrapper ${jdk21}/bin/java $out/bin/${repo} \
+@GrimmTheShrimp I have a bunch of packages to drop, because of the upstream being archived. I'll just PR two a day at max. Mind if ping you for them again?
