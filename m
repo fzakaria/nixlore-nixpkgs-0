@@ -1,188 +1,53 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pyhwloc: init at 3.0.1
-Date: Fri, 23 Oct 2026 15:36:52 +0000
-Message-ID: <577922.patch.eeb5f759f7a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] voicevox-core: 0.16.2 -> 0.17.0
+Date: Fri, 23 Oct 2026 15:36:53 +0000
+Message-ID: <577922.patch.1fe33549391b@nixpkgs.nixlore.dev>
 In-Reply-To: <577922@nixpkgs.nixlore.dev>
 References: <577922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577922/commits/eeb5f759f7a6d647a1ebeecdcad99e9801b54367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577922/commits/1fe33549391bfac0eda8442324cf6dde990fff32
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyhwloc/dedup-libs.patch   |  17 +++
- .../python-modules/pyhwloc/default.nix        | 124 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 3 files changed, 143 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyhwloc/dedup-libs.patch
- create mode 100644 pkgs/development/python-modules/pyhwloc/default.nix
+ pkgs/by-name/vo/voicevox-core/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhwloc/dedup-libs.patch b/pkgs/development/python-modules/pyhwloc/dedup-libs.patch
-new file mode 100644
-index 000000000000..63cf5eefd44c
---- /dev/null
-+++ b/pkgs/development/python-modules/pyhwloc/dedup-libs.patch
-@@ -0,0 +1,17 @@
-+diff --git a/pyproject.toml b/pyproject.toml
-+index 7cb4132..d174534 100644
-+--- a/pyproject.toml
-++++ b/pyproject.toml
-+@@ -38,12 +38,6 @@ documentation = "https://pyhwloc.readthedocs.io/"
-+ [tool.hatch.version]
-+ path = "src/pyhwloc/hwloc/__init__.py"
-+ 
-+-[tool.hatch.build.targets.wheel.force-include]
-+-"src/pyhwloc/_lib" = "pyhwloc/_lib"
-+-
-+-[tool.hatch.build.targets.wheel.shared-data]
-+-"src/pyhwloc/_lib" = "pyhwloc/_lib"
-+-
-+ [tool.hatch.build.targets.wheel.hooks.custom]
-+ path = "hatch/hook.py"
-+ 
-diff --git a/pkgs/development/python-modules/pyhwloc/default.nix b/pkgs/development/python-modules/pyhwloc/default.nix
-new file mode 100644
-index 000000000000..c6083fd01870
---- /dev/null
-+++ b/pkgs/development/python-modules/pyhwloc/default.nix
-@@ -0,0 +1,124 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  autoconf,
-+  automake,
-+  libtool,
-+
-+  cmake,
-+  hatchling,
-+  packaging,
-+
-+  pytestCheckHook,
-+
-+  config,
-+  enableCuda ? config.cudaSupport,
-+  cudaPackages,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pyhwloc";
-+  version = "3.0.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "open-mpi";
-+    repo = "pyhwloc";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-aGtwPIOISmx5KHKc40FTQvS0PbIvsYSiqdOxZgrJ+xc=";
-+  };
-+
-+  hwloc_3_src = fetchFromGitHub {
-+    owner = "open-mpi";
-+    repo = "hwloc";
-+    rev = "a8102be90a41b84eee07783b8687098653842894";
-+    hash = "sha256-vFsPzTfcr2BeVSrvp1mqg42nm8l7MlmytvvlU5TGQes=";
-+  };
-+
-+  patches = [
-+    # the config wants to install pyhwloc.so multiple times and to the wrong location
-+    ./dedup-libs.patch
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  env = {
-+    PYHWLOC_FETCH_HWLOC = "True";
-+    PYHWLOC_WITH_CUDA = if enableCuda then "True" else "False";
-+  };
-+
-+  preConfigure = ''
-+    used_rev="${finalAttrs.hwloc_3_src.rev}"
-+    expected_rev="$(cat dev/hwloc_version)"
-+    if [ "$used_rev" != "$expected_rev" ]; then
-+      echo "hwloc src revision is out of date! Should be '$expected_rev'"
-+      exit 1
-+    fi
-+
-+    # the directory needs to be writable and autogen.sh needs to be runnable via a shebang
-+    cp -r "$hwloc_3_src" ./hwloc-src
-+    chmod -R +w ./hwloc-src
-+    patchShebangs hwloc-src/autogen.sh
-+    export PYHWLOC_HWLOC_SRC_DIR="$(pwd)/hwloc-src"
-+  '';
-+
-+  # Note:
-+  # Some features are only present when compiling with hwloc 3.x.x
-+  # At the point of packaging hwloc has not made an actual 3.x.x release
-+  # Once it's released and the hwloc package inside nixpkgs is updated,
-+  # we can use that instead of rebuilding hwloc inside this derivation
-+  # The following patch will be needed for a prebuilt hwloc to work properly with pyhwloc:
-+  /*
-+    postPatch = ''
-+      substituteInPlace src/pyhwloc/hwloc/lib.py --replace-fail \
-+        'find_library(_get_libname("hwloc"))' \
-+        'os.path.join("${lib.getLib hwloc}", "lib", _get_libname("hwloc"))'
-+    '';
-+  */
-+
-+  nativeBuildInputs = [
-+    # needed for running hwloc-src/autogen.sh
-+    autoconf
-+    automake
-+    libtool
-+  ]
-+  ++ lib.optionals enableCuda [
-+    cudaPackages.cuda_nvcc
-+  ];
-+
-+  build-system = [
-+    cmake
-+    hatchling
-+    packaging
-+  ];
-+
-+  buildInputs = lib.optionals enableCuda [
-+    cudaPackages.cuda_cudart
-+    cudaPackages.cuda_nvml_dev
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
-+    "tests/test_topology.py::test_get_nbobjs_by_type_with_filter"
-+    "tests/test_hwloc/test_core.py::test_get_root_obj"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pyhwloc"
-+  ];
-+
-+  meta = {
-+    description = "Python bindings for hwloc";
-+    homepage = "https://github.com/open-mpi/pyhwloc";
-+    changelog = "https://github.com/open-mpi/pyhwloc/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ tomasajt ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02eeba3d28cf..b24198c4f4fb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15275,6 +15275,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/vo/voicevox-core/package.nix b/pkgs/by-name/vo/voicevox-core/package.nix
+index 424e95571834..dc2c1c8b8757 100644
+--- a/pkgs/by-name/vo/voicevox-core/package.nix
++++ b/pkgs/by-name/vo/voicevox-core/package.nix
+@@ -24,17 +24,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   pyhumps = callPackage ../development/python-modules/pyhumps { };
+   # Update only together with voicevox and voicevox-engine
+   # nixpkgs-update: no auto update
+-  version = "0.16.2";
+-  passthru.modelVersion = "0.16.4";
++  version = "0.17.0";
++  passthru.modelVersion = "0.17.0";
  
-+  pyhwloc = callPackage ../development/python-modules/pyhwloc { };
-+
-   pyi2cflash = callPackage ../development/python-modules/pyi2cflash { };
+   src = fetchFromGitHub {
+     owner = "VOICEVOX";
+     repo = "voicevox_core";
+     tag = finalAttrs.version;
+-    hash = "sha256-aRy9x6IzFDwL4HjhCW705LpkZ13/SJ25h45XbbXciy0=";
++    hash = "sha256-I3GIvksXYMcSFjmPzTvRCLjVEbbcSvYMhGoN4k/vhRA=";
+   };
  
-   pyialarm = callPackage ../development/python-modules/pyialarm { };
+-  cargoHash = "sha256-8udiXUZGn3ZT7RvmZd/F5tLsCKi5QLPG3pzv7LFyLvQ=";
++  cargoHash = "sha256-gSPnZuUHPZrjSck38OdD0oU3Rvvv+iSe7vwHrlk9SSk=";
+ 
+   postPatch = ''
+     cp -r --no-preserve=all ${openjtalk-src} ./openjtalk
+@@ -70,7 +70,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       owner = "VOICEVOX";
+       repo = "voicevox_vvm";
+       tag = finalAttrs.passthru.modelVersion;
+-      hash = "sha256-/NU9CZcb+gHXHeno3NLF0EgPLw+6f8XyiAE2b9XJmuE=";
++      hash = "sha256-GmXsBiUsdVSenSR02gP9ouDM3FAdrt+fYTUbVZmcPLI=";
+     };
+ 
+     nativeBuildInputs = [ python3 ];
