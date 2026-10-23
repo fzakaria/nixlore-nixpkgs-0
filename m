@@ -1,38 +1,50 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl5Packages.PDL: 2.100 -> 2.106, fix non-reproducible build
-Date: Fri, 23 Oct 2026 14:33:55 +0000
-Message-ID: <577899.patch.0861930d42bc@nixpkgs.nixlore.dev>
-In-Reply-To: <577899@nixpkgs.nixlore.dev>
-References: <577899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.lttng-modules: 2.14.3 -> 2.16.0
+Date: Fri, 23 Oct 2026 14:34:37 +0000
+Message-ID: <577900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577899/commits/0861930d42bc85174bcf5ce7cc047055a05b7c3c
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577900
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 2.101 makes the build reproducible:
-https://metacpan.org/release/ETJ/PDL-2.106/source/Changes
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4ef3f4317f05..1badf6173cc3 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -27972,10 +27972,10 @@ with self;
- 
-   PDL = buildPerlPackage {
-     pname = "PDL";
--    version = "2.100";
-+    version = "2.106";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/E/ET/ETJ/PDL-2.100.tar.gz";
--      hash = "sha256-iqpu35AlWj0LTQBH1icOESS/HhrNJBSATocxC2s5vkA=";
-+      url = "mirror://cpan/authors/id/E/ET/ETJ/PDL-2.106.tar.gz";
-+      hash = "sha256-9QDnQNMn4iGYWsNfOPXh5Cvy46aQwO2SesntF9nYJBs=";
-     };
- 
-     # FIXME: Why are these libraries in `nativeBuildInputs`?
+## Things done
+
+Update to latest release. Fixes the build against newer Linux versions.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577900
+base-commit: 7b0a85e43cca43f13deace821d3c1c22ee28403d
