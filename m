@@ -1,31 +1,51 @@
-From: "Aveline Noir" <jm5905938@gmail.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] perf-tools: add jm5905938 as maintainer
-Date: Fri, 23 Oct 2026 10:48:47 +0000
-Message-ID: <577754.patch.95ff0978ee72@nixpkgs.nixlore.dev>
-In-Reply-To: <577754@nixpkgs.nixlore.dev>
-References: <577754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lunar-client: fix update script, 3.7.17 -> 3.7.25
+Date: Fri, 23 Oct 2026 10:50:01 +0000
+Message-ID: <577755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577754/commits/95ff0978ee7255176cabc8b90cd4d5ead9b98e7c
-X-GitHub-Login: avlnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577755
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/perf-tools/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+yaml files over at `https://launcherupdates.lunarclientcdn.com` are no longer updated.
 
-diff --git a/pkgs/by-name/pe/perf-tools/package.nix b/pkgs/by-name/pe/perf-tools/package.nix
-index 0730170ac50e..1ae913a49824 100644
---- a/pkgs/by-name/pe/perf-tools/package.nix
-+++ b/pkgs/by-name/pe/perf-tools/package.nix
-@@ -42,7 +42,7 @@ stdenv.mkDerivation {
-     platforms = lib.platforms.linux;
-     homepage = "https://github.com/brendangregg/perf-tools";
-     description = "Performance analysis tools based on Linux perf_events (aka perf) and ftrace";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.jm5905938 ];
-     license = lib.licenses.gpl2Plus;
-   };
- }
+Assisted-by: OpenCode:muse-spark-1.3-contributor
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577755
+base-commit: 75ba83324cc35b3e156ac46ee379f38e8f0b1808
