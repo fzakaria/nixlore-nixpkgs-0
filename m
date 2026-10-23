@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lincity: use libpng instead of libpng12
-Date: Fri, 23 Oct 2026 09:39:07 +0000
-Message-ID: <577728.r5626499581@nixpkgs.nixlore.dev>
-In-Reply-To: <577728@nixpkgs.nixlore.dev>
-References: <577728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm: fix display detection bug on Wayland
+Date: Fri, 23 Oct 2026 09:42:04 +0000
+Message-ID: <577710.merged.1792748524@nixpkgs.nixlore.dev>
+In-Reply-To: <577710@nixpkgs.nixlore.dev>
+References: <577710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577728#pullrequestreview-5626499581
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577710
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-did the same patch locally, seems to work, ty
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Merged into master as 8e22aec24d4780569062db1ffd18a0ac69219b21.
