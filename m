@@ -1,24 +1,22 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide: remove obsolete x86_64-darwin code
-Date: Fri, 23 Oct 2026 18:42:13 +0000
-Message-ID: <572291.rc4363079567@nixpkgs.nixlore.dev>
-In-Reply-To: <572291.patch.dabcce9f7228@nixpkgs.nixlore.dev>
-References: <572291@nixpkgs.nixlore.dev> <572291.patch.dabcce9f7228@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 23:10:52 +0000
+Message-ID: <572291.rc4364973284@nixpkgs.nixlore.dev>
+In-Reply-To: <572291.rc4362601178@nixpkgs.nixlore.dev>
+References: <572291@nixpkgs.nixlore.dev> <572291.rc4362601178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572291#discussion_r4363079567
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572291#discussion_r4364973284
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inform7/package.nix b/pkgs/by-name/in/inform7/package.nix
-> @@ -44,7 +44,6 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/by-name/bi/bigloo/package.nix b/pkgs/by-name/bi/bigloo/package.nix
+> @@ -71,7 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      license = lib.licenses.gpl2Plus;
 >      platforms = lib.platforms.unix;
->      # never built on aarch64-darwin since first introduction in nixpkgs
->      broken =
-> -      (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)
-> -      || (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
-> +      stdenv.hostPlatform.isDarwin || (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+>      maintainers = with lib.maintainers; [ thoughtpolice ];
+> -    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64; # segfault during build
 
-This should probably be updated to package the GPLv3 releases at https://github.com/ganelson/inform.
+? It's already removed.
