@@ -1,24 +1,49 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "daimond113" <daimond113@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.python-ldap: fix build failure `aarch64-darwin`; python3Packages.ldappool: fix build on aarch64-darwin
-Date: Fri, 23 Oct 2026 20:09:59 +0000
-Message-ID: <577659.rc4363788280@nixpkgs.nixlore.dev>
-In-Reply-To: <577659.rc4363487083@nixpkgs.nixlore.dev>
-References: <577659@nixpkgs.nixlore.dev> <577659.rc4363487083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-httpbin: 2.25.0 -> 2.26.0
+Date: Fri, 23 Oct 2026 20:10:00 +0000
+Message-ID: <578022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577659#discussion_r4363788280
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578022
+X-GitHub-Login: daimond113
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
-> @@ -71,7 +72,12 @@ buildPythonPackage (finalAttrs: {
->      downloadPage = "https://github.com/python-ldap/python-ldap";
->      homepage = "https://www.python-ldap.org/";
->      changelog = "https://github.com/python-ldap/python-ldap/releases/tag/${finalAttrs.src.tag}";
-> -    license = lib.licenses.psfl;
-> -    maintainers = [ ];
-> +    license = lib.licenses.OR [
+https://github.com/mccutchen/go-httpbin/releases/tag/v2.26.0
 
-Fixed, thanks!
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578022
+base-commit: fb84148b183ab21e23cd92792def3aca05a9f539
