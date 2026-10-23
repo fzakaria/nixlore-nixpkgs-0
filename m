@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkbcomp: enable structuredAttrs
-Date: Fri, 23 Oct 2026 11:11:14 +0000
-Message-ID: <577070.merged.1792753874@nixpkgs.nixlore.dev>
-In-Reply-To: <577070@nixpkgs.nixlore.dev>
-References: <577070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 2.0.2 -> 2.0.3
+Date: Fri, 23 Oct 2026 11:11:19 +0000
+Message-ID: <577097.r5627424002@nixpkgs.nixlore.dev>
+In-Reply-To: <577097@nixpkgs.nixlore.dev>
+References: <577097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577070
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577097#pullrequestreview-5627424002
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ef881d6ebe21b548f0d3cfff11208fdf48b500af.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
