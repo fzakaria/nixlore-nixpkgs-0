@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] protoc-gen-grpc-java: 1.84.1 -> 1.85.1
-Date: Fri, 23 Oct 2026 07:55:13 +0000
-Message-ID: <577561.merged.1792742113@nixpkgs.nixlore.dev>
-In-Reply-To: <577561@nixpkgs.nixlore.dev>
-References: <577561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svelte-language-server: prune deps before install
+Date: Fri, 23 Oct 2026 07:56:48 +0000
+Message-ID: <577649.c6360266104@nixpkgs.nixlore.dev>
+In-Reply-To: <577649@nixpkgs.nixlore.dev>
+References: <577649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577561
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577649#issuecomment-6360266104
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9560fc12b56d5a1d2136c50e804865d1358d14e8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577649`
+Commit: `7dc26f6835bd7ec6aceb72cdcdc8066a06fb54b5`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- svelte-language-server
