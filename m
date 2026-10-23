@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libaom: 3.15.1 -> 3.15.2
-Date: Fri, 23 Oct 2026 23:14:45 +0000
-Message-ID: <578083.patch.b9a04271edbd@nixpkgs.nixlore.dev>
-In-Reply-To: <578083@nixpkgs.nixlore.dev>
-References: <578083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: enable `RTC_INTF_DEV_UIE_EMUL`
+Date: Fri, 23 Oct 2026 23:15:04 +0000
+Message-ID: <578082.r5635419102@nixpkgs.nixlore.dev>
+In-Reply-To: <578082@nixpkgs.nixlore.dev>
+References: <578082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578083/commits/b9a04271edbdbbbbc70bc792850c65af08d91642
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578082#pullrequestreview-5635419102
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libaom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libaom/package.nix b/pkgs/by-name/li/libaom/package.nix
-index fb5976f23267..15a5afaaa49f 100644
---- a/pkgs/by-name/li/libaom/package.nix
-+++ b/pkgs/by-name/li/libaom/package.nix
-@@ -23,11 +23,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libaom";
--  version = "3.15.1";
-+  version = "3.15.2";
- 
-   src = fetchzip {
-     url = "https://aomedia.googlesource.com/aom/+archive/v${finalAttrs.version}.tar.gz";
--    hash = "sha256-TlAgiu+vv2DkxVYvnPyX4UqYFyewkSuNB73gZCifCYM=";
-+    hash = "sha256-RjAg0vm4uPQPiM48pObD6A87HMhBiwyV9CZ3a3qeJCo=";
-     stripRoot = false;
-   };
- 
+The PR's base branch is set to `master`, but this PR causes 1840 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
