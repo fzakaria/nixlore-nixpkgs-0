@@ -1,42 +1,107 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwx: 4.5.0 -> 4.6.0
-Date: Fri, 23 Oct 2026 14:30:01 +0000
-Message-ID: <577898.patch.a29f70f4c886@nixpkgs.nixlore.dev>
-In-Reply-To: <577898@nixpkgs.nixlore.dev>
-References: <577898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.fetchNupkg: add libxcursor to Avalonia.X11 runtime deps
+Date: Fri, 23 Oct 2026 14:31:06 +0000
+Message-ID: <577560.c6367293276@nixpkgs.nixlore.dev>
+In-Reply-To: <577560@nixpkgs.nixlore.dev>
+References: <577560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577898/commits/a29f70f4c886036b877ff27117ca68e37fa10571
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577560#issuecomment-6367293276
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jw/jwx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/jw/jwx/package.nix b/pkgs/by-name/jw/jwx/package.nix
-index 189676173517..529bb47c88b9 100644
---- a/pkgs/by-name/jw/jwx/package.nix
-+++ b/pkgs/by-name/jw/jwx/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "jwx";
--  version = "4.5.0";
-+  version = "4.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "lestrrat-go";
-     repo = "jwx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yP6XUGgcjyAEoUMOIknwgsI4MRqhJ74zEbIMtqIauFE=";
-+    hash = "sha256-/BIpIv5lwOzgaIgQDEod65Jsd0B9ZO4RxGI9PnFKqSs=";
-   };
- 
--  vendorHash = "sha256-r/CDxn57GfajCI2m1XAj17KowJIohutBZBdxt3YZ7H8=";
-+  vendorHash = "sha256-p3D0Wt39d9WeOyynSyJC9m20ovSTCRIvjppkIGTzAUE=";
- 
-   sourceRoot = "${finalAttrs.src.name}/cmd/jwx";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 577560`
+Commit: [`e7a2a944a039097784aa95bb12a0498c3971907b`](https://github.com/NixOS/nixpkgs/commit/e7a2a944a039097784aa95bb12a0498c3971907b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7a2a944a039097784aa95bb12a0498c3971907b..pull/577560/head))
+Merge: [`ef091a516cc565fabb4d17f3ece5a57b5e35af27`](https://github.com/NixOS/nixpkgs/commit/ef091a516cc565fabb4d17f3ece5a57b5e35af27)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/39959062833/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 35 packages built:
+
+- apps2samsung
+- avalonia-ilspy
+- alttpr-opentracker
+- discordchatexporter-desktop
+- crossmacro
+- downkyicore
+- galaxy-buds-client
+- blendfarm
+- git-credential-manager
+- hedgemodmanager
+- duplicati
+- knossosnet
+- lumafly
+- melonloader-installer
+- mesen
+- libation
+- mqttmultimeter
+- msbuild-structured-log-viewer
+- openutau
+- nexusmods-app-unfree
+- ps3-disc-dumper
+- retrospy
+- nexusmods-app
+- pixieditor
+- scarab
+- skeditor
+- sourcegit
+- ss14-launcher
+- ryubing
+- stelliberty
+- v2rayn
+- tkmm
+- wheelwizard
+- uvtools
+- vrcvideocacher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- apps2samsung
+- avalonia-ilspy
+- discordchatexporter-desktop
+- duplicati
+- galaxy-buds-client
+- git-credential-manager
+- hedgemodmanager
+- crossmacro
+- knossosnet
+- lumafly
+- libation
+- blendfarm
+- msbuild-structured-log-viewer
+- mqttmultimeter
+- mesen
+- openutau
+- pixieditor
+- retrospy
+- ryubing
+- scarab
+- skeditor
+- nexusmods-app
+- nexusmods-app-unfree
+- stelliberty
+- sourcegit
+- tkmm
+- wheelwizard
+- v2rayn
+- uvtools
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
