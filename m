@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cguentherTUChemnitz" <cguentherTUChemnitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jazz2: 3.8.0 -> 3.9.0
-Date: Fri, 23 Oct 2026 10:11:09 +0000
-Message-ID: <576410.c6362544684@nixpkgs.nixlore.dev>
-In-Reply-To: <576410@nixpkgs.nixlore.dev>
-References: <576410@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_latest.tuxedo-drivers: build failure
+Date: Fri, 23 Oct 2026 10:14:16 +0000
+Message-ID: <576266.c6362597600@nixpkgs.nixlore.dev>
+In-Reply-To: <576266@nixpkgs.nixlore.dev>
+References: <576266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576410#issuecomment-6362544684
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576266#issuecomment-6362597600
+X-GitHub-Login: cguentherTUChemnitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@surfaceflinger wants to merge this PR.
+@mserajnik , slightly of topic
+Since we are here deeply on fan in combination with the InfinityBook Pro AMD Gen10:
+https://github.com/AaronErhardt/tuxedo-rs/commit/03e810ede483e432b542572673f23273a7921d8a
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: surfaceflinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: surfaceflinger is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I needed to patch tuxedo-rs for this running currently on a flake build from source for this. Main problem i discovered back than was that this device has two fans and one is registered as cpu and one is registered as gpu fan, when not running tcc or tuxedo-rs. So when doing sustained load on just cpu, only one fan gets spun up to do the cooling load and the other one idles. MAybe also check on your side for that effect. With the linked change i was properly able to switch the device into overboost mode (65W TDP) and get propper sustained load with not too high temperatures. You can easily check with you hand if the airflow is present for both.
