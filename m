@@ -1,49 +1,73 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "Nivalux" <nivalux@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apacheHttpdPackages.mod_tile: modernize and adopt
-Date: Fri, 23 Oct 2026 09:30:56 +0000
-Message-ID: <577731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apacheHttpdPackages.mod_tile: modernize and adopt
+Date: Fri, 23 Oct 2026 09:30:57 +0000
+Message-ID: <577731.patch.fe1e1d78aa74@nixpkgs.nixlore.dev>
+In-Reply-To: <577731@nixpkgs.nixlore.dev>
+References: <577731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577731/commits/fe1e1d78aa74fcc31a70cccbb098de65afeb2e84
 X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modernizing the package and adding myself as maintainer according to https://github.com/NixOS/nixpkgs/issues/576945
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577731
-base-commit: 2ae0829398a14aa86866b25b659befc73513b567
+ .../http/apache-modules/mod_tile/default.nix  | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/http/apache-modules/mod_tile/default.nix b/pkgs/servers/http/apache-modules/mod_tile/default.nix
+index 9733faa9168f..cdc8368c8456 100644
+--- a/pkgs/servers/http/apache-modules/mod_tile/default.nix
++++ b/pkgs/servers/http/apache-modules/mod_tile/default.nix
+@@ -22,21 +22,25 @@
+   iana-etc,
+   nix-update-script,
+ }:
+-
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "mod_tile";
+   version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "openstreetmap";
+     repo = "mod_tile";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-zDe+pFzK16K+8I0v1Z7p83PIgQlVDbjcnD4vzwdB1Oo=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
++    apacheHttpd
++    curl
+   ];
+ 
+   buildInputs = [
+@@ -62,7 +66,7 @@ stdenv.mkDerivation rec {
+     (lib.cmakeFeature "CMAKE_INSTALL_MANDIR" "share/man")
+     (lib.cmakeFeature "CMAKE_INSTALL_MODULESDIR" "modules")
+     (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "")
+-    (lib.cmakeBool "ENABLE_TESTS" doCheck)
++    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
+   ];
+ 
+   # And use DESTDIR to define the install destination
+@@ -87,7 +91,10 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/openstreetmap/mod_tile";
+     description = "Efficiently render and serve OpenStreetMap tiles using Apache and Mapnik";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ jglukasik ];
++    maintainers = with lib.maintainers; [
++      jglukasik
++      nivalux
++    ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
