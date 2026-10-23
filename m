@@ -1,40 +1,49 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] man-pages: 6.19 -> 6.20
-Date: Fri, 23 Oct 2026 01:31:00 +0000
-Message-ID: <577610.patch.87babc3eca03@nixpkgs.nixlore.dev>
-In-Reply-To: <577610@nixpkgs.nixlore.dev>
-References: <577610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pipdeptree: 4.2.8 -> 4.2.9
+Date: Fri, 23 Oct 2026 01:37:51 +0000
+Message-ID: <577611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577610/commits/87babc3eca037541e327ec14e54b2f15df4c3120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577611
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/man-pages/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/tox-dev/pipdeptree/blob/refs/tags/4.2.9/docs/changelog.rst
 
-diff --git a/pkgs/by-name/ma/man-pages/package.nix b/pkgs/by-name/ma/man-pages/package.nix
-index fb856e97c0c9..b0a0c8bcdf82 100644
---- a/pkgs/by-name/ma/man-pages/package.nix
-+++ b/pkgs/by-name/ma/man-pages/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "man-pages";
--  version = "6.19";
-+  version = "6.20";
- 
-   # `man` is first: most people installing `man-pages` want man pages.
-   # The binaries could be split to a separate package (as upstream suggests),
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/docs/man-pages/man-pages-${finalAttrs.version}.tar.xz";
--    hash = "sha256-iKfEKtLgPYuW3HLZXkUfLYdf8PQxA6jrisgkITO9ywU=";
-+    hash = "sha256-GA8NFqIULdlnF2CsCv6tzCXoYfaV60ICk+EgaofKCD8=";
-   };
- 
-   # See https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man7/man.7,
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577611
+base-commit: 42cd13af76c2a1506818356acb7f4954ca8fec9c
