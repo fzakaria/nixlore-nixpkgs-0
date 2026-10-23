@@ -1,33 +1,29 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix updatectl <-> systemd-updated communication
-Date: Fri, 23 Oct 2026 09:32:15 +0000
-Message-ID: <563894.rc4358113226@nixpkgs.nixlore.dev>
-In-Reply-To: <563894.patch.1c2970c1926d@nixpkgs.nixlore.dev>
-References: <563894@nixpkgs.nixlore.dev> <563894.patch.1c2970c1926d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zotero-mcp: init at 0.15.1
+Date: Fri, 23 Oct 2026 12:29:01 +0000
+Message-ID: <563759.rc4359507474@nixpkgs.nixlore.dev>
+In-Reply-To: <563759.patch.0ebed8dae6c9@nixpkgs.nixlore.dev>
+References: <563759@nixpkgs.nixlore.dev> <563759.patch.0ebed8dae6c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563894#discussion_r4358113226
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563759#discussion_r4359507474
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -237,6 +238,15 @@ stdenv.mkDerivation (finalAttrs: {
->      ./0003-add-rootprefix-to-lookup-dir-paths.patch
->      ./0004-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
->      ./0005-core-don-t-taint-on-unmerged-usr.patch
-> +
+> diff --git a/pkgs/development/python-modules/pyzotero/default.nix b/pkgs/development/python-modules/pyzotero/default.nix
 
-```suggestion
+this should not be removed, but instead updated to what is currently in the pyproject.toml for version 1.14.0.
 
-    # [PATCH] sysupdate: Emit READY=1 status when installing
-    #
-    # `READY=1` is already correctly emitted when acquiring an update, but was
-    # forgotten to be emitted when subsequently installing that update.
-    #
-    # That meant that the state tracking code in `sysupdated` and hence
-    # `updatectl` could not properly report the progress of the install
-    # operation, and hence printed “Already up-to-date” after a successful
-    # update installation, rather than “Done”.
+And that would be:
+```
+"uv_build>=0.8.14,<0.12.0"
+```
+otherwise building fails as soon as uv_build gets updated in nixpkgs, which currently is the case: pyzotero of this PR does not build because it fails with:
+```
+┃        > ERROR Unmet dependencies (checked against /nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3.14):
+┃        >      uv_build<0.12.0,>=0.8.14
+┃        >              wanted: <0.12.0,>=0.8.14
+┃        >              found: 0.12.5
 ```
