@@ -1,15 +1,16 @@
-From: "amaidurova" <amaidurova@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgfmt: init at 2.3.1
-Date: Fri, 23 Oct 2026 08:10:40 +0000
-Message-ID: <572165.c6360494442@nixpkgs.nixlore.dev>
-In-Reply-To: <572165@nixpkgs.nixlore.dev>
-References: <572165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.5.5 -> 2.5.6
+Date: Fri, 23 Oct 2026 17:12:23 +0000
+Message-ID: <572194.c6370501084@nixpkgs.nixlore.dev>
+In-Reply-To: <572194@nixpkgs.nixlore.dev>
+References: <572194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572165#issuecomment-6360494442
-X-GitHub-Login: amaidurova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572194#issuecomment-6370501084
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@friedow Could you have a look, please?
+Successfully created backport PR for `release-26.05`:
+- #577953
