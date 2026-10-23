@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nox: 2026.08.17 -> 2026.10.20
-Date: Fri, 23 Oct 2026 21:30:29 +0000
-Message-ID: <578035.merged.1792791029@nixpkgs.nixlore.dev>
-In-Reply-To: <578035@nixpkgs.nixlore.dev>
-References: <578035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gh: 2.103.0 -> 2.103.2
+Date: Fri, 23 Oct 2026 21:31:06 +0000
+Message-ID: <577942.c6375133002@nixpkgs.nixlore.dev>
+In-Reply-To: <577942@nixpkgs.nixlore.dev>
+References: <577942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578035
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577942#issuecomment-6375133002
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b78582c85b77971bbc2769c04c5d4d0886a065e.
+Fixes GHSA-3xqc-rpq8-wgp9 in a dependency.
