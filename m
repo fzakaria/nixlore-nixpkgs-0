@@ -1,34 +1,50 @@
-From: "Rafael Irgolic" <hello@irgolic.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frostwire-bin: drop unused bundled JRE
-Date: Fri, 23 Oct 2026 11:42:06 +0000
-Message-ID: <577810.patch.0e9b68bb85af@nixpkgs.nixlore.dev>
-In-Reply-To: <577810@nixpkgs.nixlore.dev>
-References: <577810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.amaranth: relax pyvcd dep
+Date: Fri, 23 Oct 2026 11:42:28 +0000
+Message-ID: <577811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577810/commits/0e9b68bb85afb62d52cbed083978adcaa537c966
-X-GitHub-Login: irgolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577811
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Fable 5.1)
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/fr/frostwire-bin/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+- https://hydra.nixos.org/build/350412617, https://hydra.nixos.org/build/350316797
+- https://hydra.nixos.org/build/350396434, https://hydra.nixos.org/build/350316221
 
-diff --git a/pkgs/by-name/fr/frostwire-bin/package.nix b/pkgs/by-name/fr/frostwire-bin/package.nix
-index 168a9525ae60..f00f0c45dc6d 100644
---- a/pkgs/by-name/fr/frostwire-bin/package.nix
-+++ b/pkgs/by-name/fr/frostwire-bin/package.nix
-@@ -23,6 +23,9 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/share/java
-     mv $(ls */*.jar) $out/share/java
- 
-+    # The launcher runs the nixpkgs jre, so drop the unused bundled JRE and its stale CA keystore
-+    rm -r $out/share/java/jre
-+
-     makeWrapper $out/share/java/frostwire $out/bin/frostwire \
-       --prefix PATH : ${jre}/bin \
-       --prefix LD_LIBRARY_PATH : $out/share/java \
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577811
+base-commit: 2a9edc5db4cc06c3b32cd72d50e8e46647f0df43
