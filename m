@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 155.0.8059.84-1 -> 156.0.8078.47-1
-Date: Fri, 23 Oct 2026 06:21:48 +0000
-Message-ID: <577629.c6358833418@nixpkgs.nixlore.dev>
-In-Reply-To: <577629@nixpkgs.nixlore.dev>
-References: <577629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-next-26.05] cacert: 3.126 -> 3.131.1
+Date: Fri, 23 Oct 2026 06:28:18 +0000
+Message-ID: <577683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577629#issuecomment-6358833418
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, discussed at https://github.com/NixOS/nixpkgs/pull/576960#issuecomment-6355360111
+Bot-based backport to `staging-next-26.05`, triggered by a label in #576347.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577683
+base-commit: 5e314a7e6c31a6a7e3415b789cb98ae292d95792
