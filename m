@@ -1,51 +1,55 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidenv.cmake: use patchelf 0.15.2 to fix bundled ninja
-Date: Fri, 23 Oct 2026 16:57:23 +0000
-Message-ID: <577949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidenv.cmake: use patchelf 0.15.2 to fix bundled ninja
+Date: Fri, 23 Oct 2026 16:57:24 +0000
+Message-ID: <577949.patch.a5a6ed318377@nixpkgs.nixlore.dev>
+In-Reply-To: <577949@nixpkgs.nixlore.dev>
+References: <577949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577949/commits/a5a6ed318377d5626871844cfccc18fb13f5bc70
 X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A couple days ago, an automated job I run to ensure that Nixpkgs' flutter can build an example flutter project started failing (see https://github.com/limwa/nix-registry/actions/runs/39950983412/job/120405086177).
-
-The job fails when executing `ninja --version`, with a SEGFAULT. This appears to be related to https://github.com/NixOS/nixpkgs/commit/dcd39b08ff0d6319b0cdc69dbab3df2d32213cc0. A tracking issue for related failures is available at https://github.com/NixOS/nixpkgs/issues/577387. Follows the pattern in #574271.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenCode 2 (DeepSeek V4.1 Flash Free)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577949
-base-commit: 133964a8647bbec58e9e3dc07e82b1bc8a9a3145
+ pkgs/development/mobile/androidenv/cmake.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/mobile/androidenv/cmake.nix b/pkgs/development/mobile/androidenv/cmake.nix
+index d5f54ac4d102..1c2c7a8cb436 100644
+--- a/pkgs/development/mobile/androidenv/cmake.nix
++++ b/pkgs/development/mobile/androidenv/cmake.nix
+@@ -5,6 +5,8 @@
+   os,
+   arch,
+   autoPatchelfHook,
++  fetchurl,
++  patchelf,
+   pkgs,
+   stdenv,
+   meta,
+@@ -12,7 +14,21 @@
+ 
+ deployAndroidPackage {
+   inherit package os arch;
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    # patchelf 0.19.2 corrupts the bundled ninja binary (NixOS/nixpkgs#577387).
++    # FIXME: drop this override once a patchelf release contains
++    # https://github.com/NixOS/patchelf/pull/672.
++    (patchelf.overrideAttrs (
++      finalAttrs: _: {
++        version = "0.15.2";
++        src = fetchurl {
++          url = "https://github.com/NixOS/patchelf/releases/download/${finalAttrs.version}/patchelf-${finalAttrs.version}.tar.bz2";
++          hash = "sha256-F3RfVkFZyOIo/EEtplogSLhGxLa0Igt3y/IkFuAvLXw=";
++        };
++      }
++    ))
++    autoPatchelfHook
++  ];
+   buildInputs = lib.optionals (os == "linux") [
+     pkgs.stdenv.cc.libc
+     pkgs.stdenv.cc.cc
