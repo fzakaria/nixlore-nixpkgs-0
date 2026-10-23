@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/58] linuxPackages.zenergy: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:44 +0000
-Message-ID: <578004.patch.1b4e071d1e2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/58] linuxPackages.zenpower: install kernel modules via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:45 +0000
+Message-ID: <578004.patch.e99b3ecca9e9@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/1b4e071d1e2fb264ea2b1387544de7afa22fa4b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/e99b3ecca9e92ccbd753f7343eb478327daa5800
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,43 +20,44 @@ functional change.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/zenergy/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/zenpower/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zenergy/default.nix b/pkgs/os-specific/linux/zenergy/default.nix
-index 53b243e4e974..a170fa78d959 100644
---- a/pkgs/os-specific/linux/zenergy/default.nix
-+++ b/pkgs/os-specific/linux/zenergy/default.nix
-@@ -3,6 +3,7 @@
+diff --git a/pkgs/os-specific/linux/zenpower/default.nix b/pkgs/os-specific/linux/zenpower/default.nix
+index 5bdd75939eda..ffe274dd0b3d 100644
+--- a/pkgs/os-specific/linux/zenpower/default.nix
++++ b/pkgs/os-specific/linux/zenpower/default.nix
+@@ -2,6 +2,7 @@
+   lib,
    stdenv,
-   fetchFromGitHub,
    kernel,
 +  kernelModuleInstallHook,
    kernelModuleMakeFlags,
-   kmod,
- }:
-@@ -21,7 +22,10 @@ stdenv.mkDerivation {
-     hash = "sha256-nSkq4JuZqhuH+JGH/vr9bw/suo/2rmdbKcvYPIil9qw=";
-   };
+   fetchFromGitHub,
+   nix-update-script,
+@@ -23,23 +24,13 @@ stdenv.mkDerivation {
+     ./kernel-7.2-comp.patch
+   ];
  
--  nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
-+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
-+    kernelModuleInstallHook
-+    kmod
-+  ];
+-  nativeBuildInputs = kernel.moduleBuildDependencies;
++  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
  
-   hardeningDisable = [
-     "format"
-@@ -30,12 +34,6 @@ stdenv.mkDerivation {
- 
-   makeFlags = kernelModuleMakeFlags ++ [ "KDIR=${kernelDirectory}" ];
+   makeFlags = kernelModuleMakeFlags ++ [
+     "KERNEL_BUILD=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+-    "INSTALL_MOD_PATH=${placeholder "out"}"
+-    "INSTALL_MOD_DIR=kernel/drivers/hwmon/zenpower"
+-    "INSTALL_MOD_STRIP=1"
+-    "DEPMOD=true"
+   ];
  
 -  installTargets = [ "modules_install" ];
 -
--  preBuild = ''
--    substituteInPlace Makefile --replace-fail "PWD modules_install" "PWD INSTALL_MOD_PATH=$out modules_install"
--  '';
--
-   meta = {
-     description = "Based on AMD_ENERGY driver, but with some jiffies added so non-root users can read it safely";
-     homepage = "https://github.com/BoukeHaarsma23/zenergy";
+-  installFlags = [
+-    "-C"
+-    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+-    "M=$(PWD)"
+-  ];
++  kernelModuleInstallDir = "kernel/drivers/hwmon/zenpower";
+ 
+   passthru.updateScript = nix-update-script {
+     extraArgs = [ "--version=branch" ];
