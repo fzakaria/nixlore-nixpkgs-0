@@ -1,19 +1,67 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-c3: 0.11.0 -> 13.0.1
-Date: Fri, 23 Oct 2026 04:30:57 +0000
-Message-ID: <557892.r5623911118@nixpkgs.nixlore.dev>
-In-Reply-To: <557892@nixpkgs.nixlore.dev>
-References: <557892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uftrace: 0.19 -> 0.20
+Date: Fri, 23 Oct 2026 04:31:12 +0000
+Message-ID: <557889.c6357422256@nixpkgs.nixlore.dev>
+In-Reply-To: <557889@nixpkgs.nixlore.dev>
+References: <557889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557892#pullrequestreview-5623911118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557889#issuecomment-6357422256
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Command: `nixpkgs-review pr 557889`
+Commit: [`894d2e8172962418729378279b5977441d13359c`](https://github.com/NixOS/nixpkgs/commit/894d2e8172962418729378279b5977441d13359c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/894d2e8172962418729378279b5977441d13359c..pull/557889/head))
+Merge: [`558ce060ded65fc78e46c34e8cd04c488f88276d`](https://github.com/NixOS/nixpkgs/commit/558ce060ded65fc78e46c34e8cd04c488f88276d)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39900471675/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/iy914b562qq9dhpym7zddsyiyig7kv95-uftrace-0.20 \
+  /nix/store/h6ba17ihjdwa4cvfrryhncwhav5l3yy6-uftrace-0.20
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/dkp34px1122dwll36anx1377mg99hsgp-uftrace-0.20 \
+  /nix/store/maxqgfkfkslhi6svs1xi65kjr5lhj8f2-uftrace-0.20
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- uftraceFull
+- uftrace
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- uftraceFull
+- uftrace
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
