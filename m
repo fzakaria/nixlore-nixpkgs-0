@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mutmut: 3.2.0 -> 3.8.0
-Date: Fri, 23 Oct 2026 10:58:55 +0000
-Message-ID: <571695.closed.1792753135@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 10:58:57 +0000
+Message-ID: <571695.reopened.1792753137@nixpkgs.nixlore.dev>
 In-Reply-To: <571695@nixpkgs.nixlore.dev>
 References: <571695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
