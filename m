@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rafael Irgolic" <hello@irgolic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] blink-qt: use cacert bundle instead of vendored CA bundle
-Date: Fri, 23 Oct 2026 20:23:28 +0000
-Message-ID: <578028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blink-qt: use cacert bundle instead of vendored CA bundle
+Date: Fri, 23 Oct 2026 20:23:29 +0000
+Message-ID: <578028.patch.ab2fd332cf8e@nixpkgs.nixlore.dev>
+In-Reply-To: <578028@nixpkgs.nixlore.dev>
+References: <578028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578028/commits/ab2fd332cf8e41e83072b9fceddf686f7939f87c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #577808.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Fable 5.1)
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 99b54fc4ce941ded0d42d73495de1f7a46a5a31f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578028
-base-commit: 13e0036ac19ad5cbe7d16e8d70e62b5b1beff459
+ pkgs/by-name/bl/blink-qt/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/bl/blink-qt/package.nix b/pkgs/by-name/bl/blink-qt/package.nix
+index 395bffbe4d39..26f5841af85d 100644
+--- a/pkgs/by-name/bl/blink-qt/package.nix
++++ b/pkgs/by-name/bl/blink-qt/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  cacert,
+   fetchFromGitHub,
+   fetchpatch2,
+   python3Packages,
+@@ -70,6 +71,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+   '';
+ 
++  postFixup = ''
++    rm $out/share/blink/tls/ca.crt
++    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/blink/tls/ca.crt
++  '';
++
+   pythonImportsCheck = [ "blink" ];
+ 
+   # no upstream tests exist
