@@ -1,18 +1,21 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] speechd: build python library
-Date: Fri, 23 Oct 2026 01:22:43 +0000
-Message-ID: <577607.r5622855425@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 01:23:25 +0000
+Message-ID: <577607.r5622859321@nixpkgs.nixlore.dev>
 In-Reply-To: <577607@nixpkgs.nixlore.dev>
 References: <577607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577607#pullrequestreview-5622855425
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577607#pullrequestreview-5622859321
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 977 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Approved.
+
+can confirm this seems to properly install the python library. i think this is a good move; a screen reader such as orca is pretty critical for folks and i don't want to ship a broken one for the next 2+ weeks it takes for the merge of the next staging cycle. i think the rebuild counts are acceptable; as per [guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-causing-mass-rebuilds), this is a "consider" for sending to staging anyway.
+
+also probably fixes build failures such as #577420?
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
