@@ -1,15 +1,19 @@
-From: "rayanpiro" <rayanpiro@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-warp: 2026.8.2110.0 -> 2026.8.2115.0
-Date: Fri, 23 Oct 2026 13:11:14 +0000
-Message-ID: <577840.c6365665631@nixpkgs.nixlore.dev>
-In-Reply-To: <577840@nixpkgs.nixlore.dev>
-References: <577840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.fetchNupkg: add libxcursor to Avalonia.X11 runtime deps
+Date: Fri, 23 Oct 2026 13:11:39 +0000
+Message-ID: <577560.r5628693335@nixpkgs.nixlore.dev>
+In-Reply-To: <577560@nixpkgs.nixlore.dev>
+References: <577560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577840#issuecomment-6365665631
-X-GitHub-Login: rayanpiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577560#pullrequestreview-5628693335
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- BTW, backporting this to 26.05 needs the service changes already made for `2026.8.2110.0` around nft. I did it myself on my workstation and is working fine.
+Approved.
+
+Looks good to me.  Thanks!
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>
