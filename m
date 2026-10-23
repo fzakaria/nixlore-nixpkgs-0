@@ -1,17 +1,55 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "C1oover" <C1oover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tauon: fails to launch on x86_64-linux "Namespace Pango not available"
-Date: Fri, 23 Oct 2026 01:19:23 +0000
-Message-ID: <577587.c6355065814@nixpkgs.nixlore.dev>
-In-Reply-To: <577587@nixpkgs.nixlore.dev>
-References: <577587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] comfyui: 0.39.2 -> 0.42.4
+Date: Fri, 23 Oct 2026 01:20:11 +0000
+Message-ID: <577608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577587#issuecomment-6355065814
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577608
+X-GitHub-Login: C1oover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 3\. Okay, so its just a matter of time if I'm reading right?
+Companion packages updated together via `passthru.updateScript`
+(`nix-shell maintainers/scripts/update.nix --argstr package comfyui`):
+comfyui-frontend-package 1.53.10 -> 1.55.18, comfyui-workflow-templates
+(+ subpackages) 0.11.78 -> 0.11.94, comfyui-embedded-docs 0.5.13 -> 0.5.14,
+comfy-kitchen 0.2.37 -> 0.2.39, comfy-aimdo 0.5.5 -> 0.5.6. 
 
-It should be, yes. Hopefully someone with time to do a more thorough review sees the PR, and hopefully a comitter merges it soon after.
+Changelog: https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.42.4
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577608
+base-commit: 9ced70b05ecbc2a707ca03de0c96df9603dcbe05
