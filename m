@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.microsoft-kiota-*: 1.14.4 -> 1.15.0
+Subject: Re: [PATCH 0/1] python3Packages.bloodyad: 2.5.4 -> 2.5.5
 Date: Fri, 23 Oct 2026 21:33:18 +0000
-Message-ID: <578039.merged.1792791198@nixpkgs.nixlore.dev>
-In-Reply-To: <578039@nixpkgs.nixlore.dev>
-References: <578039@nixpkgs.nixlore.dev>
+Message-ID: <578043.merged.1792791198@nixpkgs.nixlore.dev>
+In-Reply-To: <578043@nixpkgs.nixlore.dev>
+References: <578043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578043
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08f12b03e67510152b2ce373371a21436cac0caf.
+Merged into master as b4789daaa3cf012cd16d3643e4beae5da4c145f9.
