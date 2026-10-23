@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gh: 2.103.0 -> 2.103.2
-Date: Fri, 23 Oct 2026 21:31:06 +0000
-Message-ID: <577942.c6375133002@nixpkgs.nixlore.dev>
-In-Reply-To: <577942@nixpkgs.nixlore.dev>
-References: <577942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hsluv: 5.0.4 -> 5.0.5
+Date: Fri, 23 Oct 2026 21:32:51 +0000
+Message-ID: <578037.merged.1792791171@nixpkgs.nixlore.dev>
+In-Reply-To: <578037@nixpkgs.nixlore.dev>
+References: <578037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577942#issuecomment-6375133002
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578037
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes GHSA-3xqc-rpq8-wgp9 in a dependency.
+Merged into master as 54417cdb3cac3f4fbc892fdb001160202db5ed8f.
