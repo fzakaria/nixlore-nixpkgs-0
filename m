@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] dprint: use system CA by default
-Date: Fri, 23 Oct 2026 05:51:13 +0000
-Message-ID: <577677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dprint: remove obsolete test skips
+Date: Fri, 23 Oct 2026 05:51:14 +0000
+Message-ID: <577677.patch.e30d04d81bc7@nixpkgs.nixlore.dev>
+In-Reply-To: <577677@nixpkgs.nixlore.dev>
+References: <577677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577677/commits/e30d04d81bc74fc62aab3061da7b2efcd6e6f1e5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #576933.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9191b948b02d09bdda437c9cee636445ee4f8472)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577677
-base-commit: c0ada6e47b5f00f5cb155ba9c1b78d7aeb3ebc70
+ pkgs/by-name/dp/dprint/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
+index bc9fc8918574..6f0c0e5ecd2d 100644
+--- a/pkgs/by-name/dp/dprint/package.nix
++++ b/pkgs/by-name/dp/dprint/package.nix
+@@ -59,13 +59,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   checkFlags = [
+-    # Require creating directory and network access
+-    "--skip=plugins::cache_fs_locks::test"
+-    "--skip=utils::lax_single_process_fs_flag::test"
+     # Require cargo is running
+     "--skip=utils::process::test"
+-    # Requires deno for the testing, and making unstable results on darwin
+-    "--skip=utils::url::test::unsafe_ignore_cert"
+   ];
+ 
+   postInstall =
