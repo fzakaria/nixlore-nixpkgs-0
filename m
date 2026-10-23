@@ -1,34 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] blink-qt: use cacert bundle instead of vendored CA bundle
-Date: Fri, 23 Oct 2026 20:36:28 +0000
-Message-ID: <578028.c6374234155@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 20:36:52 +0000
+Message-ID: <578028.c6374241236@nixpkgs.nixlore.dev>
 In-Reply-To: <578028@nixpkgs.nixlore.dev>
 References: <578028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578028#issuecomment-6374234155
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578028#issuecomment-6374241236
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-$ nix run github:zimbatm/nix-cacert-scan -- ./result
-patterns: 309
-files=46254 bytes=2305202666 findings=78
-qtwebengine-6.11.2      /lib/libQt6WebEngineCore.so.6.11.2      128 roots       ECC G3,AAA
-qtwebengine-6.11.2      /libexec/webenginedriver        119 roots       ECC G3
-python3.13-httplib2-0.32.0      /lib/python3.13/site-packages/httplib2/cacerts.txt      40 roots        AAA
-blink-qt-6.0.6  /share/blink/tls/ca.crt 125 roots       ECC G3,AAA
-python3-3.13.15 /lib/python3.13/ensurepip/_bundled/pip-26.2.1-py3-none-any.whl!pip/_vendor/certifi/cacert.pem   115 roots       ECC G3
-grpc-1.80.0     /share/grpc/roots.pem   126 roots       ECC G3,AAA
+@phanirithvij wants to merge this PR.
 
-$ nix run github:zimbatm/nix-cacert-scan -- ./result
-patterns: 309
-files=46253 bytes=2304927731 findings=77
-qtwebengine-6.11.2      /lib/libQt6WebEngineCore.so.6.11.2      128 roots       ECC G3,AAA
-qtwebengine-6.11.2      /libexec/webenginedriver        119 roots       ECC G3
-python3.13-httplib2-0.32.0      /lib/python3.13/site-packages/httplib2/cacerts.txt      40 roots        AAA
-python3-3.13.15 /lib/python3.13/ensurepip/_bundled/pip-26.2.1-py3-none-any.whl!pip/_vendor/certifi/cacert.pem   115 roots       ECC G3
-grpc-1.80.0     /share/grpc/roots.pem   126 roots       ECC G3,AAA
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
