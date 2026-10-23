@@ -1,106 +1,50 @@
-From: "GooseRooster" <GooseRooster@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flatpak: D-Bus .service exports hardcode /run/current-system/sw/bin/flatpak, breaking non-NixOS hosts
-Date: Fri, 23 Oct 2026 20:15:06 +0000
-Message-ID: <578024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add falco
+Date: Fri, 23 Oct 2026 20:15:18 +0000
+Message-ID: <578025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578024
-X-GitHub-Login: GooseRooster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578025
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (26.11)
+Add falco binary. 
+nixos module should be coming after that.
 
-### Describe the bug
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Hi there,
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-nixpkgs' binary-path.patch hardcodes /run/current-system/sw/bin/flatpak for .service exports in common/flatpak-dir.c. The Nix-built libflatpak bakes that literal in, so on a non-NixOS host Flatpak writes an Exec path that doesn't exist. D-Bus activation fails with 203/EXEC; flatpak run from a terminal still works.
-
-
-
-### Steps to reproduce
-
-tested rev 55bfb4d7437bd4e09ab7cba58a43bd68eb310044 (also present on stable)
-
-Steps to reproduce:
-1. On non-NixOS (e.g. Fedora Silverblue 44), install a DBusActivatable=true app using the Nix-built flatpak, e.g. nix run nixpkgs#flatpak -- --user install flathub io.gitlab.adhami3310.Impression, or via nix-flatpak's HM module.
-2. grep '^Exec=' ~/.local/share/flatpak/exports/share/dbus-1/services/io.gitlab.adhami3310.Impression.service → /run/current-system/sw/bin/flatpak run ...
-3. Launch from the desktop entry: nothing. flatpak run io.gitlab.adhami3310.Impression: works.
-
-### Minimal reproducer
-
-```nix
-{
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/55bfb4d7437bd4e09ab7cba58a43bd68eb310044";
-  outputs = { nixpkgs, ... }:
-    let
-      system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
-    in
-    { packages.${system}.default = pkgs.flatpak; };
-}
-out=$(nix build --no-link --print-out-paths .#default)
-strings "$out/lib/libflatpak.so.0" | grep /run/current-system
-# /run/current-system/sw/bin/flatpak
-```
-
-### Expected behaviour
-
-.service Exec should use a path valid on the host (the flatpak store path, or honor FLATPAK_BINARY), so D-Bus activation works off NixOS.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-dbus-:1.2-io.gitlab.adhami3310.Impression@0.service: Unable to locate executable '/run/current-system/sw/bin/flatpak': No such file or directory
-... Failed at step EXEC spawning /run/current-system/sw/bin/flatpak: No such file or directory
-... Main process exited, code=exited, status=203/EXEC
-```
-
-### Additional context
-
-Note on host os below: Custom fedora atomic image, based on Silverblue.
-
-AI tools were used for debugging/research and drafting; I reviewed and verified all claims and remain accountable for this report.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.11-200.fc44.x86_64, Fedora Atomic, 44 (silver-hour), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/z4xg2jq2qzz0cky14s0ai69n8nqqd5b5-source`
-
-### Notify maintainers
-
-@getchoo 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/578024
+GitHub: https://github.com/NixOS/nixpkgs/pull/578025
+base-commit: 1d42d0b064d20f81e13e3307197facbc63910ace
