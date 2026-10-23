@@ -1,19 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "amusingimpala75" <amusingimpala75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 4th: fix build for structuredAttrs
-Date: Wed, 21 Oct 2026 20:16:01 +0000
-Message-ID: <529404.r5605661610@nixpkgs.nixlore.dev>
-In-Reply-To: <529404@nixpkgs.nixlore.dev>
-References: <529404@nixpkgs.nixlore.dev>
+Subject: Re: libtommath: mp_set_double missing on Darwin
+Date: Fri, 23 Oct 2026 14:49:21 +0000
+Message-ID: <529388.c6367667710@nixpkgs.nixlore.dev>
+In-Reply-To: <529388@nixpkgs.nixlore.dev>
+References: <529388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529404#pullrequestreview-5605661610
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529388#issuecomment-6367667710
+X-GitHub-Login: amusingimpala75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-_7kaa builds and plays
-
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+Whoops resolved a while back with my PR
