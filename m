@@ -1,42 +1,42 @@
-From: "Rafael Irgolic" <hello@irgolic.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoneminder: use cacert bundle instead of vendored CakePHP CA bundle
-Date: Fri, 23 Oct 2026 11:38:31 +0000
-Message-ID: <577804.patch.a6e7c2334c43@nixpkgs.nixlore.dev>
-In-Reply-To: <577804@nixpkgs.nixlore.dev>
-References: <577804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunk: 0.23.0 -> 0.24.0
+Date: Fri, 23 Oct 2026 11:38:51 +0000
+Message-ID: <577760.c6364013029@nixpkgs.nixlore.dev>
+In-Reply-To: <577760@nixpkgs.nixlore.dev>
+References: <577760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577804/commits/a6e7c2334c43ba7e3e479e56df5b330aaa72c111
-X-GitHub-Login: irgolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577760#issuecomment-6364013029
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Fable 5.1)
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/zo/zoneminder/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zo/zoneminder/package.nix b/pkgs/by-name/zo/zoneminder/package.nix
-index c8ed6602fb6c..a9d4f05b095a 100644
---- a/pkgs/by-name/zo/zoneminder/package.nix
-+++ b/pkgs/by-name/zo/zoneminder/package.nix
-@@ -7,6 +7,7 @@
-   makeWrapper,
-   pkg-config,
-   arp-scan,
-+  cacert,
-   curl,
-   ffmpeg,
-   glib,
-@@ -261,6 +262,9 @@ stdenv.mkDerivation rec {
- 
-     ln -s $out/share/zoneminder/www $out/share/zoneminder/www/zm
- 
-+    rm $out/share/zoneminder/www/api/lib/Cake/Config/cacert.pem
-+    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/zoneminder/www/api/lib/Cake/Config/cacert.pem
-+
-     # Combine configs under $out/etc/zoneminder/conf.d/ into
-     # $out/etc/zoneminder/zm.conf, because we patch so that we read from
-     # /etc/zoneminder/conf.d instead of $out/zoneminder/conf.d.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 577760`
+Commit: [`8f526f5f55f59dd0eabaf89e9e893a2883d8621b`](https://github.com/NixOS/nixpkgs/commit/8f526f5f55f59dd0eabaf89e9e893a2883d8621b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f526f5f55f59dd0eabaf89e9e893a2883d8621b..pull/577760/head))
+Merge: [`89394aadeffd5d535feb8caf843d348913833d1b`](https://github.com/NixOS/nixpkgs/commit/89394aadeffd5d535feb8caf843d348913833d1b)
+
+Triggered by @kaynetik (48174247)
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/39946913899/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- hunk
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- hunk
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- hunk
