@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] percona-server: 8.4.10-10 -> 8.4.11-11
-Date: Fri, 23 Oct 2026 08:09:30 +0000
-Message-ID: <557044.c6360474270@nixpkgs.nixlore.dev>
-In-Reply-To: <557044@nixpkgs.nixlore.dev>
-References: <557044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.conan-cli: 0.0.7 -> 0.0.8
+Date: Fri, 23 Oct 2026 12:42:15 +0000
+Message-ID: <556749.r5628350619@nixpkgs.nixlore.dev>
+In-Reply-To: <556749@nixpkgs.nixlore.dev>
+References: <556749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557044#issuecomment-6360474270
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556749#pullrequestreview-5628350619
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Changes requested.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-557044-to-release-26.05 origin/release-26.05
-cd .worktree/backport-557044-to-release-26.05
-git switch --create backport-557044-to-release-26.05
-git cherry-pick -x 35fa9e2824863089c55d6358914bb54247653346
-```
+This PR is SPAM (duplicate of #556750).
