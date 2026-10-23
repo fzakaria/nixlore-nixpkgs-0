@@ -1,99 +1,57 @@
 From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] home-assistant-custom-components.uix: init
-Date: Fri, 23 Oct 2026 11:14:02 +0000
-Message-ID: <577766.patch.2e36d22db820@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant-custom-lovelace-modules: split out aliases
+Date: Fri, 23 Oct 2026 11:14:03 +0000
+Message-ID: <577766.patch.7021d3713fb1@nixpkgs.nixlore.dev>
 In-Reply-To: <577766@nixpkgs.nixlore.dev>
 References: <577766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577766/commits/2e36d22db820437542d4c04763152fa491fb6d43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577766/commits/7021d3713fb18cfb5253e6e35385c8a6394705c0
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../custom-components/uix/package.nix         | 74 +++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/uix/package.nix
+ .../custom-lovelace-modules/aliases.nix             |  7 +++++++
+ pkgs/top-level/all-packages.nix                     | 13 +++++++++----
+ 2 files changed, 16 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/aliases.nix
 
-diff --git a/pkgs/servers/home-assistant/custom-components/uix/package.nix b/pkgs/servers/home-assistant/custom-components/uix/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/aliases.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/aliases.nix
 new file mode 100644
-index 000000000000..658bbd67ba83
+index 000000000000..6d033f72a9d3
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/uix/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+  fetchNpmDeps,
-+  nodejs,
-+  npmHooks,
-+  pytestCheckHook,
-+  pyyaml,
-+  nix-update-script,
-+}:
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/aliases.nix
+@@ -0,0 +1,7 @@
++# Removed or renamed home-assistant custom lovelace modules
 +
-+buildHomeAssistantComponent (finalAttrs: {
-+  owner = "Lint-Free-Technology";
-+  domain = "uix";
-+  version = "8.4.0";
++_self: {
++  # keep-sorted start case=no numeric=yes block=yes
 +
-+  src = fetchFromGitHub {
-+    inherit (finalAttrs) owner;
-+    repo = "uix";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+JRkonJeBBY7O9rSG/HQK1+HU1lktSvUuWYWyvSv1yo=";
-+  };
++  # keep-sorted end
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2863dfb8e605..dc939510d789 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6992,10 +6992,15 @@ with pkgs;
+   home-assistant-custom-lovelace-modules = recurseIntoAttrs (
+     lib.makeExtensible (
+       self:
+-      lib.packagesFromDirectoryRecursive {
+-        inherit callPackage;
+-        directory = ../servers/home-assistant/custom-lovelace-modules;
+-      }
++      let
++        packages = lib.packagesFromDirectoryRecursive {
++          inherit callPackage;
++          directory = ../servers/home-assistant/custom-lovelace-modules;
++        };
 +
-+  npmDeps = fetchNpmDeps {
-+    inherit (finalAttrs) src;
-+    name = "uix-${finalAttrs.version}-npm-deps";
-+    hash = "sha256-lWJiCetV3oJz9EsZ7a7pFsOXdZKKOTfHyoh5emhaHK0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    npmHooks.npmConfigHook
-+    npmHooks.npmBuildHook
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pyyaml
-+  ];
-+
-+  # needs docker and a browser
-+  pytestFlags = [ "--noconftest" ];
-+
-+  disabledTestPaths = [
-+    # need playwright and a Home Assistant container
-+    "tests/test_console_debug_dom_helpers.py"
-+    "tests/test_forge_spark_form_data.py"
-+    "tests/test_forge_spark_map_positions.py"
-+    "tests/visual"
-+  ];
-+
-+  disabledTests = [
-+    # broken upstream
-+    "test_all_doc_images_are_tracked"
-+  ];
-+
-+  # drop the prebuilt bundles checked into the repo, so the build regenerates them
-+  postPatch = ''
-+    rm custom_components/uix/*.js custom_components/uix/*.js.gz
-+  '';
-+
-+  npmBuildScript = "build";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "UI eXtension for Home Assistant, the successor of card-mod";
-+    homepage = "https://github.com/Lint-Free-Technology/uix";
-+    changelog = "https://github.com/Lint-Free-Technology/uix/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ charludo ];
-+  };
-+})
++        aliases = import ../servers/home-assistant/custom-lovelace-modules/aliases.nix self;
++      in
++      packages // (lib.optionalAttrs config.allowAliases aliases)
+     )
+   );
+ 
