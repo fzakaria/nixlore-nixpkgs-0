@@ -1,19 +1,31 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_h2o:_2.3.0-rolling-2026-10-21_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-10-23?=
-Date: Fri, 23 Oct 2026 22:18:45 +0000
-Message-ID: <577831.r5635031085@nixpkgs.nixlore.dev>
-In-Reply-To: <577831@nixpkgs.nixlore.dev>
-References: <577831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] haproxy: 3.3.11 -> 3.3.17
+Date: Fri, 23 Oct 2026 22:20:00 +0000
+Message-ID: <578031.c6375876848@nixpkgs.nixlore.dev>
+In-Reply-To: <578031@nixpkgs.nixlore.dev>
+References: <578031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577831#pullrequestreview-5635031085
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578031#issuecomment-6375876848
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Command: `nixpkgs-review pr 578031 --additional-package haproxy.passthru.tests`
+Commit: `6e17f7ac46cecd5b18b85448ea5e33cfaf2740b3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- haproxy.passthru.tests.haproxy
+
+  ✅ 1 package built:
+
+- haproxy
