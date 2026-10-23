@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/58] linuxPackages.ryzen-smu: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:30 +0000
-Message-ID: <578004.patch.e1a056cecc6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/58] linuxPackages.sheep-net: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:31 +0000
+Message-ID: <578004.patch.6b6dfaf85225@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/e1a056cecc6de0a978d104bb586bc5caa69c5cf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/6b6dfaf85225dfb23211522b334b1b395887a22e
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,40 +20,34 @@ functional change.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/ryzen-smu/default.nix | 14 +++-----------
+ pkgs/os-specific/linux/sheep-net/default.nix | 14 +++-----------
  1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ryzen-smu/default.nix b/pkgs/os-specific/linux/ryzen-smu/default.nix
-index 55c7ce472857..ff3d2167e120 100644
---- a/pkgs/os-specific/linux/ryzen-smu/default.nix
-+++ b/pkgs/os-specific/linux/ryzen-smu/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
+diff --git a/pkgs/os-specific/linux/sheep-net/default.nix b/pkgs/os-specific/linux/sheep-net/default.nix
+index 1eb440d56bd1..ce834493f5dc 100644
+--- a/pkgs/os-specific/linux/sheep-net/default.nix
++++ b/pkgs/os-specific/linux/sheep-net/default.nix
+@@ -1,6 +1,7 @@
+ {
    kernel,
-+  kernelModuleInstallHook,
    kernelModuleMakeFlags,
- }:
- let
-@@ -43,28 +44,19 @@ stdenv.mkDerivation {
- 
-   hardeningDisable = [ "pic" ];
++  kernelModuleInstallHook,
+   stdenv,
+   basiliskii,
+   lib,
+@@ -12,22 +13,13 @@ stdenv.mkDerivation (finalAttrs: {
+   src = basiliskii.src;
+   sourceRoot = "${finalAttrs.src.name}/BasiliskII/src/Unix/Linux/NetDriver";
  
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
  
    makeFlags = kernelModuleMakeFlags ++ [
-     "TARGET=${kernel.modDirVersion}"
-     "KERNEL_BUILD=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-     "CC=${stdenv.cc.targetPrefix}cc"
+     "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
 -    "INSTALL_MOD_PATH=${placeholder "out"}"
--    "INSTALL_MOD_DIR=kernel/drivers/ryzen_smu"
+-    "INSTALL_MOD_DIR=drivers/net"
 -    "DEPMOD=true"
    ];
- 
-   postInstall = ''
-     install ${monitor-cpu}/bin/monitor_cpu -Dm755 -t $out/bin
-   '';
  
 -  installTargets = [ "modules_install" ];
 -
@@ -62,7 +56,7 @@ index 55c7ce472857..ff3d2167e120 100644
 -    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
 -    "M=$(PWD)"
 -  ];
-+  kernelModuleInstallDir = "kernel/drivers/ryzen_smu";
++  kernelModuleInstallDir = "drivers/net";
  
    meta = {
-     description = "Linux kernel driver that exposes access to the SMU (System Management Unit) for certain AMD Ryzen Processors";
+     homepage = "https://github.com/kanjitalk755/macemu";
