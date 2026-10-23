@@ -1,15 +1,36 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seerr: 3.5.0 -> 3.5.1
-Date: Fri, 23 Oct 2026 23:18:22 +0000
-Message-ID: <576914.c6376666086@nixpkgs.nixlore.dev>
-In-Reply-To: <576914@nixpkgs.nixlore.dev>
-References: <576914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] audiobookshelf: reduce closure size
+Date: Fri, 23 Oct 2026 23:27:00 +0000
+Message-ID: <576710.c6376770083@nixpkgs.nixlore.dev>
+In-Reply-To: <576710@nixpkgs.nixlore.dev>
+References: <576710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576914#issuecomment-6376666086
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576710#issuecomment-6376770083
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤷 I won't block it if you think it's worth it.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576710 --additional-package audiobookshelf.passthru.tests`
+Commit: `5b135e44816713193a6003cca66fe778dc9a50d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- audiobookshelf
+- audiobookshelf.passthru.tests.basic
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- audiobookshelf
+- audiobookshelf.passthru.tests.basic
