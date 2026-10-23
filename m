@@ -1,43 +1,24 @@
-From: "Rafael Irgolic" <hello@irgolic.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tautulli: use cacert bundle instead of vendored CA bundle
-Date: Fri, 23 Oct 2026 00:30:25 +0000
-Message-ID: <577581.patch.1f9a06c0cc7a@nixpkgs.nixlore.dev>
-In-Reply-To: <577581@nixpkgs.nixlore.dev>
-References: <577581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] shogihome: improve version source
+Date: Fri, 23 Oct 2026 00:32:09 +0000
+Message-ID: <577582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577581/commits/1f9a06c0cc7a8dbfb2a7e6e68683da803ceda836
-X-GitHub-Login: irgolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577582
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Fable 5.1)
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/ta/tautulli/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #546746.
 
-diff --git a/pkgs/by-name/ta/tautulli/package.nix b/pkgs/by-name/ta/tautulli/package.nix
-index e6528cca2d5d..9c8f951698a8 100644
---- a/pkgs/by-name/ta/tautulli/package.nix
-+++ b/pkgs/by-name/ta/tautulli/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  cacert,
-   fetchFromGitHub,
-   python3Packages,
-   makeWrapper,
-@@ -48,6 +49,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  postFixup = ''
-+    rm $out/libexec/tautulli/lib/certifi/cacert.pem
-+    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/libexec/tautulli/lib/certifi/cacert.pem
-+  '';
-+
-   checkPhase = ''
-     runHook preCheck
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577582
+base-commit: 735ba2d755011bf59f9bb7cca52e72fe9824a994
