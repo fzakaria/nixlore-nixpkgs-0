@@ -1,24 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/ccache: swap nix-ccache from perl script to writeCBin to avoid LPE
-Date: Fri, 23 Oct 2026 03:39:44 +0000
-Message-ID: <577644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ccache: swap nix-ccache from perl script to writeCBin to avoid LPE
+Date: Fri, 23 Oct 2026 03:39:45 +0000
+Message-ID: <577644.patch.c511d07d4c0e@nixpkgs.nixlore.dev>
+In-Reply-To: <577644@nixpkgs.nixlore.dev>
+References: <577644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577644/commits/c511d07d4c0e502659b8dd163792072ce6745e9f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #569444.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 32ed9a733d60d808805fbaf341cf7ec2ddf43d38)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577644
-base-commit: 26b6375e9578d85791c26f418287a3a74903a56c
+ nixos/modules/programs/ccache.nix | 37 ++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/programs/ccache.nix b/nixos/modules/programs/ccache.nix
+index 4f6b5259afb9..0651e37a2a36 100644
+--- a/nixos/modules/programs/ccache.nix
++++ b/nixos/modules/programs/ccache.nix
+@@ -55,20 +55,31 @@ in
+         inherit (cfg) owner group;
+         setuid = false;
+         setgid = true;
+-        source = pkgs.writeScript "nix-ccache.pl" ''
+-          #!${pkgs.perl}/bin/perl
++        source = lib.getExe (
++          (pkgs.writeCBin "nix-ccache" ''
++            #include <err.h>
++            #include <regex.h>
++            #include <unistd.h>
+ 
+-          %ENV=( CCACHE_DIR => '${cfg.cacheDir}' );
+-          sub untaint {
+-            my $v = shift;
+-            return '-C' if $v eq '-C' || $v eq '--clear';
+-            return '-V' if $v eq '-V' || $v eq '--version';
+-            return '-s' if $v eq '-s' || $v eq '--show-stats';
+-            return '-z' if $v eq '-z' || $v eq '--zero-stats';
+-            exec('${pkgs.ccache}/bin/ccache', '-h');
+-          }
+-          exec('${pkgs.ccache}/bin/ccache', map { untaint $_ } @ARGV);
+-        '';
++            #define CCACHE "${lib.getExe pkgs.ccache}"
++
++            int main(int argc, char *argv[]) {
++              regex_t allowed;
++              if (regcomp(&allowed, "^(-[CVsz]|--(clear|version|show-stats|zero-stats))$", REG_EXTENDED | REG_NOSUB))
++                err(1, "regcomp");
++
++              // if any arg isn't on the allowlist, run `ccache` w/o args
++              for (int i = 1; i < argc; i++)
++                if (regexec(&allowed, argv[i], 0, nullptr, 0))
++                  argv[1] = nullptr;
++
++              argv[0] = CCACHE;
++              execve(CCACHE, argv, (char *[]){ "CCACHE_DIR=${cfg.cacheDir}", nullptr });
++              err(127, CCACHE);
++            }
++          '').overrideAttrs
++            { env.NIX_CFLAGS_COMPILE = "-std=c23"; }
++        );
+       };
+     })
+ 
