@@ -1,66 +1,41 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] officecli: 1.0.146 -> 1.0.160
-Date: Thu, 22 Oct 2026 21:23:47 +0000
-Message-ID: <562539.c6351628239@nixpkgs.nixlore.dev>
-In-Reply-To: <562539@nixpkgs.nixlore.dev>
-References: <562539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove `rocqPackages` sub-attributes
+Date: Fri, 23 Oct 2026 10:35:07 +0000
+Message-ID: <562312.r5627064691@nixpkgs.nixlore.dev>
+In-Reply-To: <562312@nixpkgs.nixlore.dev>
+References: <562312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562539#issuecomment-6351628239
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562312#pullrequestreview-5627064691
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Agree there don't seem to be any breakages now, thank you!
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
+I'm not sufficiently familiar with how `coqPackages`/`rcoqPackages` are used in practice to know whether this might be a breaking change that needs documenting in the release notes.  That means I'm not comfortable merging this myself this close to the 26.11 release being cut. I don't think that should prevent another committer who's more confident from doing that merge.
 
-Command: `nixpkgs-review pr 562539`
-Commit: [`d2a359fa617db7fa168f5a0fede83041ef5c612d`](https://github.com/NixOS/nixpkgs/commit/d2a359fa617db7fa168f5a0fede83041ef5c612d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2a359fa617db7fa168f5a0fede83041ef5c612d..pull/562539/head))
-Merge: [`2d7e69eadb2ec658701a365fc1a83b696ad6833b`](https://github.com/NixOS/nixpkgs/commit/2d7e69eadb2ec658701a365fc1a83b696ad6833b)
+Alternatively, if there were release notes, that *might* be sufficient for me to be comfortable merging before 26.11 is branched. Or I reckon I'd be comfortable merging as-is after 26.11 is branched, on the basis that if this does introduce unexpected problems for downstream Nixpkgs users, there'll be ~six months for those problems to be raised before they impact a stable release.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39831815947/attempts/1
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · 3815ddf6123bca2f14ccdd068d57d909847a7316 → dd9bc6630f1b9d75dd47307e818fa94da7d7fb49
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/b8hcb78f42idqncnvsxyp7v8wsdfbsqj-officecli-1.0.157
+Expand this for a reproducible command.
+```sh
+npb --base 3815ddf6123bca2f14ccdd068d57d909847a7316 --head 3e51a05b6d844d33ca1b8ba1b0ad5fdae5c1b4da --patch 3e51a05b6d844d33ca1b8ba1b0ad5fdae5c1b4da...dd9bc6630f1b9d75dd47307e818fa94da7d7fb49 -s aarch64-linux -s x86_64-linux
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/1x90klkn06i8dqyx37ypgfd74dlnpiqx-officecli-1.0.157
-```
----
-### `x86_64-linux`
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-  :white_check_mark: 1 package built:
-
-- officecli
-
----
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+No changes.
 
-- officecli
+### `x86_64-linux`
 
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- officecli
+No changes.
