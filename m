@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.nestopia: 0-unstable-2026-10-11 -> 0-unstable-2026-10-14
-Date: Fri, 23 Oct 2026 14:50:32 +0000
-Message-ID: <577869.merged.1792767032@nixpkgs.nixlore.dev>
-In-Reply-To: <577869@nixpkgs.nixlore.dev>
-References: <577869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] radicle-artifact: 0.23.1 -> 0.23.3
+Date: Fri, 23 Oct 2026 14:50:50 +0000
+Message-ID: <577897.merged.1792767050@nixpkgs.nixlore.dev>
+In-Reply-To: <577897@nixpkgs.nixlore.dev>
+References: <577897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577869
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577897
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4c95973c43826511b6308682e6db12d251c4d56.
+Merged into release-26.05 as b037fdc1c9bd99042b32d228238de4fbea5de2fd.
