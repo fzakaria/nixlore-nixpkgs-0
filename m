@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] libsndfile: add patches for CVE-2024-50612, CVE-2026-37555
-Date: Fri, 23 Oct 2026 01:39:24 +0000
-Message-ID: <576771.merged.1792719564@nixpkgs.nixlore.dev>
-In-Reply-To: <576771@nixpkgs.nixlore.dev>
-References: <576771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seerr: 3.5.0 -> 3.5.1
+Date: Fri, 23 Oct 2026 01:58:29 +0000
+Message-ID: <576914.c6355555688@nixpkgs.nixlore.dev>
+In-Reply-To: <576914@nixpkgs.nixlore.dev>
+References: <576914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576771
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576914#issuecomment-6355555688
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as d45a1e64bca5b126d0c05c139b36409fd5b6478d.
+Thanks. Let's close it then.
