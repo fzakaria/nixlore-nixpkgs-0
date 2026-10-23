@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.localstack-client: 2.11 -> 2.12
-Date: Fri, 23 Oct 2026 17:04:59 +0000
-Message-ID: <546090.c6370360108@nixpkgs.nixlore.dev>
-In-Reply-To: <546090@nixpkgs.nixlore.dev>
-References: <546090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librime-octagram: 0-unstable-2026-07-11 -> 0-unstable-2026-08-31
+Date: Fri, 23 Oct 2026 17:09:41 +0000
+Message-ID: <546385.c6370452520@nixpkgs.nixlore.dev>
+In-Reply-To: <546385@nixpkgs.nixlore.dev>
+References: <546385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546090#issuecomment-6370360108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546385#issuecomment-6370452520
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 546090`
-Commit: [`b6aa8052cbb2621d6cde3b5dcdfe41adb270ca9b`](https://github.com/NixOS/nixpkgs/commit/b6aa8052cbb2621d6cde3b5dcdfe41adb270ca9b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b6aa8052cbb2621d6cde3b5dcdfe41adb270ca9b..pull/546090/head))
-Merge: [`a33e3e6e1d74e5f58f72753ccb27960080a4b579`](https://github.com/NixOS/nixpkgs/commit/a33e3e6e1d74e5f58f72753ccb27960080a4b579)
+Command: `nixpkgs-review pr 546385`
+Commit: [`9cd14246280832e4c8282864daf5463a9f00d279`](https://github.com/NixOS/nixpkgs/commit/9cd14246280832e4c8282864daf5463a9f00d279) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9cd14246280832e4c8282864daf5463a9f00d279..pull/546385/head))
+Merge: [`75aa9db3642a901bb074a84bb6427f119d22b57b`](https://github.com/NixOS/nixpkgs/commit/75aa9db3642a901bb074a84bb6427f119d22b57b)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39991328111/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39990742517/attempts/1
 
 Download packages from cache:
 
@@ -32,12 +32,12 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/azmnm47cjqarzmlxmdm6xql7zd6yaczi-terraform_local-0.25.0-dist \
-  /nix/store/kh8mc74ipmpnr4gkwhmy7597fpwcc4is-python3.13-localstack-client-2.12-dist \
-  /nix/store/3ajyp3k6qfi9cgknlq4vrh5q07ryaais-python3.14-localstack-client-2.12 \
-  /nix/store/8344mw0xah45710bwh2v38p531yh6p6m-python3.14-localstack-client-2.12-dist \
-  /nix/store/j3za0nfmszw0n673s03gjadfr3hyf5hz-terraform_local-0.25.0 \
-  /nix/store/pchadlp4x92lniah408yr32wfsi4wim9-python3.13-localstack-client-2.12
+  /nix/store/zpqc0qbpgkkry3hjs42h16pyvjr5mvhq-rime-data-0-unstable-2026-10-08 \
+  /nix/store/zjy7w01bxr044dvjcmgzp3zr77j32pbm-rime-ls-0.4.3 \
+  /nix/store/jypqf7rkcnx5jvyi0v3l90xgz9zng3dg-fcitx5-rime-5.1.16 \
+  /nix/store/6za1f4awrjpix1k6gq07a26fgrcd37qj-librime-1.17.0 \
+  /nix/store/a98ismhvcrpavf23fm8x75z700a6nlv9-ibus-rime-1.6.1 \
+  /nix/store/xx5a51wkpwx3ah03h80anjccv3ighdpj-librime-octagram-0-unstable-2026-08-31
 ```
 - `aarch64-linux`
 ```shell
@@ -47,12 +47,12 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/kmx7vkyvhq961w7smqwac79ks5f02zn0-terraform_local-0.25.0 \
-  /nix/store/rvyj6i1k2im802qx932pprvnhj22lrl8-python3.13-localstack-client-2.12 \
-  /nix/store/36s03s1k367lhbrf70krrcikip7ch7vp-python3.14-localstack-client-2.12-dist \
-  /nix/store/kzvwz9i2n4agawywnzjjq6h9a0rf0xb4-python3.14-localstack-client-2.12 \
-  /nix/store/6ckq3w2sk49n51cmhf57m932lxm4vyqx-python3.13-localstack-client-2.12-dist \
-  /nix/store/bm8rcqxh4srigsw93g8z9g1m85856gca-terraform_local-0.25.0-dist
+  /nix/store/qs8n11ib0brnqik4g4ahia6zmv3m5c0l-ibus-rime-1.6.1 \
+  /nix/store/14mmd2i84zy4krz1m5wcr544irar3v46-fcitx5-rime-5.1.16 \
+  /nix/store/g6figp5skkq2g4ih42v546b50wsrim1k-rime-ls-0.4.3 \
+  /nix/store/dp83rzhwdp5q35aim8xv7sjvgc9b7cs6-librime-octagram-0-unstable-2026-08-31 \
+  /nix/store/9hyqsfjwn12cjip149idfcr27ryxq0c7-rime-data-0-unstable-2026-10-08 \
+  /nix/store/3b50ma6j0kf6a2gh5w42wb4vqwyj9wl2-librime-1.17.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -62,48 +62,47 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/nicwyl8xgvdl5706fnmv1z5aqxh3nm6l-python3.13-localstack-client-2.12-dist \
-  /nix/store/2m3ciz1cqrhf6b4rdz6ng1v1m601pm0h-python3.14-localstack-client-2.12 \
-  /nix/store/isciphq0hl1r8ligv654pswnq31sb5xh-python3.13-localstack-client-2.12 \
-  /nix/store/7d3xgpin58g6h0nkqzlx6pvm9ix0bf47-terraform_local-0.25.0-dist \
-  /nix/store/y1m59s6g6lpgfrilny4irs1k2ipp2dyw-terraform_local-0.25.0 \
-  /nix/store/vdgp7fr47mn4ykjjwpjdxyywfp8b872z-python3.14-localstack-client-2.12-dist
+  /nix/store/rklcm5bn6gpgrnsm6cndgpljldsnjhh4-librime-1.17.0 \
+  /nix/store/kbv73gcf8pf8qvjvbvh8rm8mnd9d0m3p-rime-data-0-unstable-2026-10-08 \
+  /nix/store/8v2aphnbx1nfqjn6lj6x7laxsrn0ap4f-librime-octagram-0-unstable-2026-08-31
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
 
-- localstack
+- brise
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 6 packages built:
 
-- python313Packages.localstack-client
-- python314Packages.localstack-client
-- terraform-local
+- librime
+- librime-octagram
+- rime-data
+- rime-ls
+- fcitx5-rime
+- ibus-engines.rime
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
 
-- localstack
+- brise
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 6 packages built:
 
-- python314Packages.localstack-client
-- terraform-local
-- python313Packages.localstack-client
+- librime
+- librime-octagram
+- rime-data
+- rime-ls
+- fcitx5-rime
+- ibus-engines.rime
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
-
-- localstack
-
   :white_check_mark: 3 packages built:
 
-- python313Packages.localstack-client
-- python314Packages.localstack-client
-- terraform-local
+- librime
+- librime-octagram
+- rime-data
