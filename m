@@ -1,47 +1,63 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.js=5Fof=5Focaml:_6.4.1_=E2=86=92_6.5.?= =?utf-8?q?0?=
-Date: Fri, 23 Oct 2026 15:54:13 +0000
-Message-ID: <577926@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.js=5Fof=5Focaml:_6.4.1_=E2=86=92_6.5.?= =?utf-8?q?0?=
+Date: Fri, 23 Oct 2026 15:54:14 +0000
+Message-ID: <577926.patch.b83b69a5437a@nixpkgs.nixlore.dev>
+In-Reply-To: <577926@nixpkgs.nixlore.dev>
+References: <577926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577926/commits/b83b69a5437a4a9edbd15644c7a895ee0d3eb7e9
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577926
-base-commit: ac261610ac5e1ac8fa567c4a0a7bdd7d5ce7ff21
+ pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix | 3 ++-
+ pkgs/development/tools/ocaml/js_of_ocaml/toplevel.nix | 6 +++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
+index 49db27365957..b3c2ec45e6ee 100644
+--- a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
++++ b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
+@@ -12,7 +12,7 @@
+   sedlex,
+   version ?
+     if lib.versionAtLeast ocaml.version "4.13" then
+-      "6.4.1"
++      "6.5.0"
+     else if lib.versionAtLeast ocaml.version "4.11" then
+       "6.0.1"
+     else
+@@ -27,6 +27,7 @@ buildDunePackage {
+     url = "https://github.com/ocsigen/js_of_ocaml/releases/download/${version}/js_of_ocaml-${version}.tbz";
+     hash =
+       {
++        "6.5.0" = "sha256-qZHOJRdaWhMkDIv2Q1S4814KjXIjuQvvAboyvG+SnPQ=";
+         "6.4.1" = "sha256-5Zu//K76ujGRYgVWUUt/U7sySeP4gaBw1yckI03/2Bk=";
+         "6.3.2" = "sha256-qTr8llTsNGRwH7zg3M86i+uVCKyxLGBFd2vyzxBsq8A=";
+         "6.2.0" = "sha256-fMZBd40bFyo1KogzPuDoxiE2WgrPzZuH44v9243Spdo=";
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/toplevel.nix b/pkgs/development/tools/ocaml/js_of_ocaml/toplevel.nix
+index 4dd25479cedd..cd9f3aabe5bc 100644
+--- a/pkgs/development/tools/ocaml/js_of_ocaml/toplevel.nix
++++ b/pkgs/development/tools/ocaml/js_of_ocaml/toplevel.nix
+@@ -1,13 +1,17 @@
+ {
+   buildDunePackage,
+   js_of_ocaml-compiler,
++  js_of_ocaml,
+   ppxlib,
+ }:
+ 
+ buildDunePackage {
+   pname = "js_of_ocaml-toplevel";
+   inherit (js_of_ocaml-compiler) src version;
+-  buildInputs = [ ppxlib ];
++  buildInputs = [
++    ppxlib
++    js_of_ocaml
++  ];
+   propagatedBuildInputs = [ js_of_ocaml-compiler ];
+   meta = js_of_ocaml-compiler.meta // {
+     mainProgram = "jsoo_mktop";
