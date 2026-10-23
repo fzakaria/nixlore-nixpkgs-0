@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.amaranth: relax pyvcd dep
-Date: Fri, 23 Oct 2026 11:42:29 +0000
-Message-ID: <577811.patch.c5a135b69872@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] glasgow: relax pyvcd dep
+Date: Fri, 23 Oct 2026 11:42:30 +0000
+Message-ID: <577811.patch.7646499bf93f@nixpkgs.nixlore.dev>
 In-Reply-To: <577811@nixpkgs.nixlore.dev>
 References: <577811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577811/commits/c5a135b69872751b0d9e0498f83644e4187ec5c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577811/commits/7646499bf93fc028f5df92ded7c823ea8e971331
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,51 +16,64 @@ use finalAttrs
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- .../development/python-modules/amaranth/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/by-name/gl/glasgow/package.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/amaranth/default.nix b/pkgs/development/python-modules/amaranth/default.nix
-index 8b0eb6550eb9..edf7897d2fb9 100644
---- a/pkgs/development/python-modules/amaranth/default.nix
-+++ b/pkgs/development/python-modules/amaranth/default.nix
-@@ -15,7 +15,7 @@
-   yosys,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "amaranth";
-   version = "0.5.10";
-   pyproject = true;
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "amaranth-lang";
-     repo = "amaranth";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-AJmZBDMTGAq2i6xWpFoLjijJ+nycgJvTdNDrudjd/v0=";
-   };
- 
-@@ -64,10 +64,15 @@ buildPythonPackage rec {
-     "tests/test_lib_fifo.py"
-   ];
+diff --git a/pkgs/by-name/gl/glasgow/package.nix b/pkgs/by-name/gl/glasgow/package.nix
+index 1acfc0fe2b19..cab963d98445 100644
+--- a/pkgs/by-name/gl/glasgow/package.nix
++++ b/pkgs/by-name/gl/glasgow/package.nix
+@@ -12,14 +12,14 @@ let
+   # The firmware must match glasgow's checked-in blob byte for byte, so libfx2 needs the same sdcc.
+   fx2 = python3Packages.fx2.override { sdcc = sdcc_4_5; };
+ in
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "glasgow";
+   version = "0-unstable-2025-07-25";
+   # Similar to `pdm show`, but without the commit counter
+   pdmVersion =
+     let
+-      tag = builtins.elemAt (lib.splitString "-" version) 0;
+-      rev = lib.substring 0 7 src.rev;
++      tag = builtins.elemAt (lib.splitString "-" finalAttrs.version) 0;
++      rev = lib.substring 0 7 finalAttrs.src.rev;
+     in
+     "${tag}.1.dev0+g${rev}";
+   # Usually the latest commit ID touching the `firmware` directory. Differs from src/rev!
+@@ -60,6 +60,11 @@ python3Packages.buildPythonApplication rec {
+     tqdm
+   ]);
  
 +  pythonRelaxDeps = [
-+    # pyvcd<0.5,>=0.2.2 not satisfied by version 0.5.0
++    # pyvcd<0.5,>=0.4.1 not satisfied by version 0.5.0
 +    "pyvcd"
 +  ];
 +
-   meta = {
-     description = "Modern hardware definition language and toolchain based on Python";
-     homepage = "https://amaranth-lang.org/docs/amaranth";
--    changelog = "https://github.com/amaranth-lang/amaranth/blob/${src.tag}/docs/changes.rst";
-+    changelog = "https://github.com/amaranth-lang/amaranth/blob/${finalAttrs.src.tag}/docs/changes.rst";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [
-       thoughtpolice
-@@ -75,4 +80,4 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     # pytestCheckHook discovers way less tests
+     python3Packages.unittestCheckHook
+@@ -75,7 +80,7 @@ python3Packages.buildPythonApplication rec {
+   __darwinAllowLocalNetworking = true;
+ 
+   preBuild = ''
+-    make -C firmware/fx2 GIT_TREE_DIRTY=0 GIT_REV_SHORT=${firmwareGitRev} LIBFX2=${fx2}/share/libfx2
++    make -C firmware/fx2 GIT_TREE_DIRTY=0 GIT_REV_SHORT=${finalAttrs.firmwareGitRev} LIBFX2=${fx2}/share/libfx2
+ 
+     # Normalize the .ihex file, see ./software/deploy-firmware.sh.
+     ${python3Packages.python.withPackages (_: [ fx2 ])}/bin/python firmware/fx2/normalize.py \
+@@ -89,7 +94,7 @@ python3Packages.buildPythonApplication rec {
+     fi
+ 
+     cd software
+-    export PDM_BUILD_SCM_VERSION="${pdmVersion}"
++    export PDM_BUILD_SCM_VERSION="${finalAttrs.pdmVersion}"
+   '';
+ 
+   # installCheck tries to build_ext again
+@@ -131,4 +136,4 @@ python3Packages.buildPythonApplication rec {
      ];
-     mainProgram = "amaranth-rpc";
+     mainProgram = "glasgow";
    };
 -}
 +})
