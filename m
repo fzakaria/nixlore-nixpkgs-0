@@ -1,62 +1,95 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {rust-bindgen,rustPlatform.bindgenHook}: Reuse clangCompatibleConfig & explicitAbiValue from Clang cc-wrapper
-Date: Fri, 23 Oct 2026 20:57:40 +0000
-Message-ID: <578047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib.systems: Add attrset w/ clang information
+Date: Fri, 23 Oct 2026 20:57:41 +0000
+Message-ID: <578047.patch.807d0cc1c58f@nixpkgs.nixlore.dev>
+In-Reply-To: <578047@nixpkgs.nixlore.dev>
+References: <578047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578047/commits/807d0cc1c58f4fe394d4a558422abdcd895b55da
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #473862.
-
-Built on #577654, otherwise cross-compiling GCC is borked (needed for cross via clang).
-
-For `ppc64-elfv1` and `ppc64-elfv2`, we use the triplets `powerpc64-unknown-linux-gnuabielfv1` and `powerpc64-unknown-linux-gnuabielfv2` respectively. Clang doesn't understand those `gnuabielfv*` suffixes, so in the `cc-wrapper` for Clang, we have a check if one of the triplets would be the compilation target, and inject `--target=powerpc64-unknown-linux-gnu -mabi=elfv{1,2}` into the flags passed to clang.
-
-`rust-bindgen` is calling the unwrapped clang, so it needs to pass these flags as well, otherwise bindgen calls fail.
-
-Fixes `flaca` on powerpc64-linux, `pkgsCross.ppc64-elfv1.flaca`, and with #493084 `pkgsCross.ppc64-elfv2.flaca`. Needed to eventually get `pkgsCross.ppc64-elfv{1,2}.mesa` working (IIRC, been awhile since I tried it).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human :green_heart:, `#NoAI`
-- Built on platform:
-  - [x] x86_64-linux
-    `pkgsCross.ppc64-elfv1.flaca`, `pkgsCross.ppc64-elfv2.flaca`
-  - [ ] aarch64-linux
-  - [x] powerpc64-linux
-    `flaca` on ELFv1
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-    `flaca` built natively on powerpc64-linux ELFv1, as well as `pkgsCross.ppc64-elfv1.flaca` and `pkgsCross.ppc64-elfv2.flaca` `nix-copy-closure`'d onto the machine
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+powerpc64-linux has afew things that need to be taken into consideration w/r/t differences between GCC and Clang, both in
+the cc-wrapper and in other places that may end up calling an unwrapped Clang.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578047
-base-commit: ac245ae4f62ceed44a4ff4704d2cb24ba900c400
+ lib/systems/default.nix                   | 15 ++++++++++++++
+ pkgs/build-support/cc-wrapper/default.nix | 25 +++++++----------------
+ 2 files changed, 22 insertions(+), 18 deletions(-)
+
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index d8e0fcba1d4a..d83906ae8c99 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -5,11 +5,13 @@ let
+     any
+     foldl'
+     hasInfix
++    hasPrefix
+     isAttrs
+     isList
+     mapAttrs
+     optional
+     optionalString
++    removePrefix
+     removeSuffix
+     replaceString
+     toUpper
+@@ -442,6 +444,19 @@ let
+       // mapAttrs (n: v: v final.gcc.arch or "default") architectures.predicates
+       // args
+       // {
++        clang =
++          let
++            hasPpc64UnsupportedGnuSuffix = final.isPower64 && hasPrefix "gnuabielfv" final.parsed.abi.name;
++          in
++          {
++            target =
++              if hasPpc64UnsupportedGnuSuffix then
++                removeSuffix (removePrefix "gnu" final.parsed.abi.name) final.config
++              else
++                final.config;
++            abi = if hasPpc64UnsupportedGnuSuffix then final.parsed.abi.abi else "";
++          };
++
+         rust = rust // {
+           platform =
+             rust.platform or (
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 0dacd8b93c53..159054a0e3c4 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -995,24 +995,13 @@ stdenvNoCC.mkDerivation {
+     ## General Clang support
+     ## Needs to go after ^ because the for loop eats \n and makes this file an invalid script
+     ##
+-    + optionalString isClang (
+-      let
+-        hasUnsupportedGnuSuffix = hasPrefix "gnuabielfv" targetPlatform.parsed.abi.name;
+-        clangCompatibleConfig =
+-          if hasUnsupportedGnuSuffix then
+-            removeSuffix (removePrefix "gnu" targetPlatform.parsed.abi.name) targetPlatform.config
+-          else
+-            targetPlatform.config;
+-        explicitAbiValue = if hasUnsupportedGnuSuffix then targetPlatform.parsed.abi.abi else "";
+-      in
+-      ''
+-        # Escape twice: once for this script, once for the one it gets substituted into.
+-        export machineFlags=${escapeShellArg (escapeShellArgs machineFlags)}
+-        export defaultTarget=${clangCompatibleConfig}
+-        export explicitAbiValue=${explicitAbiValue}
+-        substituteAll ${./add-clang-cc-cflags-before.sh} $out/nix-support/add-local-cc-cflags-before.sh
+-      ''
+-    )
++    + optionalString isClang ''
++      # Escape twice: once for this script, once for the one it gets substituted into.
++      export machineFlags=${escapeShellArg (escapeShellArgs machineFlags)}
++      export defaultTarget=${targetPlatform.clang.target}
++      export explicitAbiValue=${targetPlatform.clang.abi}
++      substituteAll ${./add-clang-cc-cflags-before.sh} $out/nix-support/add-local-cc-cflags-before.sh
++    ''
+ 
+     ##
+     ## Extra custom steps
