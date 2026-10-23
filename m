@@ -1,17 +1,61 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "skiletro" <skiletro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_distro-info-data:_0.70_=E2=86=92_2026.10.12-1;_?= =?utf-8?q?python3Packages.distro-info:_1.14_=E2=86=92_1.20?=
-Date: Fri, 23 Oct 2026 10:31:28 +0000
-Message-ID: <577743.c6362888188@nixpkgs.nixlore.dev>
-In-Reply-To: <577743@nixpkgs.nixlore.dev>
-References: <577743@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_broadcast-box_0-unstable-2025-06-04_=E2=86=92_0?= =?utf-8?q?-unstable-2026-10-23?=
+Date: Fri, 23 Oct 2026 10:32:13 +0000
+Message-ID: <577751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577743#issuecomment-6362888188
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577751
+X-GitHub-Login: skiletro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+### Nixpkgs version
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7831
+- Unstable (26.11)
+
+### Package name
+
+broadcast-box
+
+### Upstream version
+
+0-unstable-2026-10-23
+
+### Nixpkgs version
+
+0-unstable-2025-06-04
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Package hasn't been updated in over a year. Last "stable" upstream release was in February
+
+### Notify maintainers
+
+@JManch
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/577751
