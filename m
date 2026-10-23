@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spaceship-prompt: 4.22.5 -> 4.22.6
-Date: Fri, 23 Oct 2026 07:37:17 +0000
-Message-ID: <576961.c6359955647@nixpkgs.nixlore.dev>
-In-Reply-To: <576961@nixpkgs.nixlore.dev>
-References: <576961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freetype: enable strictDeps, enable structuredAttrs
+Date: Fri, 23 Oct 2026 08:34:48 +0000
+Message-ID: <577053.r5625836048@nixpkgs.nixlore.dev>
+In-Reply-To: <577053@nixpkgs.nixlore.dev>
+References: <577053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576961#issuecomment-6359955647
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577053#pullrequestreview-5625836048
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #577699
+Approved.
+
+rewrote to `71b9y5rx23i1qb1wrkbxcicg04ja23yp` on master/patch
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
