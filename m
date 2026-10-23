@@ -1,17 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspellDicts.fr-{any,classique,moderne,reforme1990}: drop
-Date: Fri, 23 Oct 2026 03:58:35 +0000
-Message-ID: <566463.r5623715842@nixpkgs.nixlore.dev>
-In-Reply-To: <566463@nixpkgs.nixlore.dev>
-References: <566463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet-prosody: 1.0.9365 -> 1.0.9442
+Date: Fri, 23 Oct 2026 10:16:15 +0000
+Message-ID: <566067.merged.1792750575@nixpkgs.nixlore.dev>
+In-Reply-To: <566067@nixpkgs.nixlore.dev>
+References: <566067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566463#pullrequestreview-5623715842
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566067
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Can this PR be closed in favour of #546121?
+Merged into master as bd709201203451d20efc9c749e648aeccfe60e36.
