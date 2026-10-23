@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kyverno: 1.19.1 -> 1.19.2
-Date: Fri, 23 Oct 2026 06:50:13 +0000
-Message-ID: <576612.merged.1792738213@nixpkgs.nixlore.dev>
-In-Reply-To: <576612@nixpkgs.nixlore.dev>
-References: <576612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: 1.26.1 -> 1.26.2
+Date: Fri, 23 Oct 2026 07:05:20 +0000
+Message-ID: <576848.merged.1792739120@nixpkgs.nixlore.dev>
+In-Reply-To: <576848@nixpkgs.nixlore.dev>
+References: <576848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576612
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576848
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f90fe9c8e5f774238c31a0241d3b2d84273e9d76.
+Merged into staging as 52ad335ae5016036f4aaa32c01aa6df793700c40.
