@@ -1,46 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "MarkusKL" <MarkusKL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 4.22.8 -> 4.22.13
-Date: Fri, 23 Oct 2026 12:15:30 +0000
-Message-ID: <577825.c6364643860@nixpkgs.nixlore.dev>
-In-Reply-To: <577825@nixpkgs.nixlore.dev>
-References: <577825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocqPackages.ssprove: 0.3.1 -> 0.3.2
+Date: Fri, 23 Oct 2026 12:15:47 +0000
+Message-ID: <577826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577825#issuecomment-6364643860
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577826
+X-GitHub-Login: MarkusKL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Release changelog: https://github.com/SSProve/ssprove/releases/tag/v0.3.2
+Most important: Add support for Rocq 9.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+## Things done
 
-Command: `nixpkgs-review pr 577825`
-Commit: [`37849fdf3a41e1e8291fe5bd53bff920e9d96c2a`](https://github.com/NixOS/nixpkgs/commit/37849fdf3a41e1e8291fe5bd53bff920e9d96c2a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37849fdf3a41e1e8291fe5bd53bff920e9d96c2a..pull/577825/head))
-Merge: [`5042298d567cc7b5df8370924682843db984346c`](https://github.com/NixOS/nixpkgs/commit/5042298d567cc7b5df8370924682843db984346c)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/39951362750/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- unciv
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- unciv
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- unciv
+GitHub: https://github.com/NixOS/nixpkgs/pull/577826
+base-commit: 84c36017c890d4a51332cd4172c9be1e417c732e
