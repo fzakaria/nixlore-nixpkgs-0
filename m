@@ -1,50 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeltachat: 2.64.0 -> 2.65.0
-Date: Fri, 23 Oct 2026 06:05:06 +0000
-Message-ID: <577679.patch.b69019b22b47@nixpkgs.nixlore.dev>
-In-Reply-To: <577679@nixpkgs.nixlore.dev>
-References: <577679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.308 -> 2.1.309
+Date: Fri, 23 Oct 2026 06:06:47 +0000
+Message-ID: <577680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577679/commits/b69019b22b47131f8ba8d8043d11a8f94e1629f5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577680
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chatmail/core/compare/v2.64.0...v2.65.0
+Prepared with the assistance of Claude Code (Claude Opus 5.5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-Changelog: https://github.com/chatmail/core/blob/v2.65.0/CHANGELOG.md
+Bump claude-code and the VS Code extension to 2.1.309.
+
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
-index c2ab0efc838e..c9b51e17952b 100644
---- a/pkgs/by-name/li/libdeltachat/package.nix
-+++ b/pkgs/by-name/li/libdeltachat/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdeltachat";
--  version = "2.64.0";
-+  version = "2.65.0";
- 
-   src = fetchFromGitHub {
-     owner = "chatmail";
-     repo = "core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sTNt2Fije1dW/BJKqSwCX6KRRA5zPcgerqrpzq42rGE=";
-+    hash = "sha256-sgMXNrJ56PVcf5quMyCu1KPEzQWlosKr3Ai11uxl/Ps=";
-   };
- 
-   patches = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     pname = "chatmail-core";
-     inherit (finalAttrs) version src;
--    hash = "sha256-jHzqFyQKYCbBxhjoaYO1RqRbhyJiYkKzDvOA+y9Fr44=";
-+    hash = "sha256-iStRuwwVf6eIKuWBPbehpW//N0U+b1uc+2NRIT4LKWE=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/577680
+base-commit: 3a32588c117116d2bf0edc33915981398fab2b00
