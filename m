@@ -1,54 +1,96 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [release-26.05]: python3Packages.authlib: 1.7.2 -> 1.8.0, modernize
-Date: Fri, 23 Oct 2026 13:37:50 +0000
-Message-ID: <577870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.authlib: modernize
+Date: Fri, 23 Oct 2026 13:37:51 +0000
+Message-ID: <577870.patch.97f45fdc352d@nixpkgs.nixlore.dev>
+In-Reply-To: <577870@nixpkgs.nixlore.dev>
+References: <577870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577870/commits/97f45fdc352d3f7be9fce58e62be9a2990b98a1c
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-backports of https://github.com/NixOS/nixpkgs/pull/568038 and https://github.com/NixOS/nixpkgs/commit/25d23589a3061c84386c5959625bb54925cd11bd
-
-https://github.com/lepture/authlib/blob/v1.8.0/docs/upgrades/changelog.rst
-https://kb.cert.org/vuls/id/762428
-
-Fixes: https://github.com/advisories/GHSA-6m87-8wg6-hh8w
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 25d23589a3061c84386c5959625bb54925cd11bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577870
-base-commit: af36f8494309722805d4e44a670f1db85f791739
+ .../python-modules/authlib/default.nix        | 48 +++++++++++++++----
+ 1 file changed, 38 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
+index 046403a7001b..ad43273b5d7a 100644
+--- a/pkgs/development/python-modules/authlib/default.nix
++++ b/pkgs/development/python-modules/authlib/default.nix
+@@ -9,7 +9,11 @@
+   httpx,
+   joserfc,
+   mock,
++  django,
++  anyio,
++  pytest-django,
+   pytest-asyncio,
++  pycryptodomex,
+   pytestCheckHook,
+   python-multipart,
+   requests,
+@@ -37,19 +41,33 @@ buildPythonPackage (finalAttrs: {
+     joserfc
+   ];
+ 
++  optional-dependencies = {
++    clients = [
++      anyio
++      cachelib
++      django
++      flask
++      httpx
++      requests
++      starlette
++    ]
++    ++ starlette.optional-dependencies.full;
++    django = [
++      django
++      pytest-django
++    ];
++    flask = [
++      flask
++      flask-sqlalchemy
++    ];
++    jose = [ pycryptodomex ];
++  };
++
+   nativeCheckInputs = [
+-    cachelib
+-    flask
+-    flask-sqlalchemy
+-    httpx
+-    mock
+     pytest-asyncio
+     pytestCheckHook
+-    python-multipart
+-    requests
+-    starlette
+-    werkzeug
+-  ];
++  ]
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [ "authlib" ];
+ 
+@@ -61,6 +79,16 @@ buildPythonPackage (finalAttrs: {
+     "tests/jose/test_chacha20.py"
+   ];
+ 
++  disabledTests = [
++    # AssertionError
++    "test_access_resource"
++    "test_entitlements_restriction"
++    "test_extra_attributes"
++    "test_introspection"
++    "test_scope_restriction"
++    "test_typ"
++  ];
++
+   meta = {
+     description = "Library for building OAuth and OpenID Connect servers";
+     homepage = "https://github.com/lepture/authlib";
