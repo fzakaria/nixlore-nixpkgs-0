@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadowsocks-rust: update webpki
-Date: Fri, 23 Oct 2026 20:37:20 +0000
-Message-ID: <577835.merged.1792787840@nixpkgs.nixlore.dev>
-In-Reply-To: <577835@nixpkgs.nixlore.dev>
-References: <577835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mhcgnomes: 3.64.4 -> 3.64.6
+Date: Fri, 23 Oct 2026 20:37:30 +0000
+Message-ID: <577891.r5634175184@nixpkgs.nixlore.dev>
+In-Reply-To: <577891@nixpkgs.nixlore.dev>
+References: <577891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577891#pullrequestreview-5634175184
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 806b57d1c9f06edb93bf3f665584d9e31946e67c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
