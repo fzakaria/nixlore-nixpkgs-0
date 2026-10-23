@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aki05162525" <aki05162525@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netron: 9.0.9 -> 9.3.2
-Date: Fri, 23 Oct 2026 12:53:50 +0000
-Message-ID: <577261.c6365341158@nixpkgs.nixlore.dev>
-In-Reply-To: <577261@nixpkgs.nixlore.dev>
-References: <577261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.10.3 -> 2026.10.17
+Date: Fri, 23 Oct 2026 12:58:02 +0000
+Message-ID: <577218.c6365417302@nixpkgs.nixlore.dev>
+In-Reply-To: <577218@nixpkgs.nixlore.dev>
+References: <577218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577261#issuecomment-6365341158
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577218#issuecomment-6365417302
+X-GitHub-Login: aki05162525
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made it happy, PTAL.
+I'll look into the macOS failure on my local Mac.
