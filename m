@@ -1,27 +1,30 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.(dc|legacy)_580: 580.178.04 -> 580.196.07
-Date: Fri, 23 Oct 2026 13:22:57 +0000
-Message-ID: <577854.c6365896467@nixpkgs.nixlore.dev>
-In-Reply-To: <577854@nixpkgs.nixlore.dev>
-References: <577854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytsub: 0.11.0 -> 0.11.1
+Date: Fri, 23 Oct 2026 13:23:05 +0000
+Message-ID: <577708.c6365899175@nixpkgs.nixlore.dev>
+In-Reply-To: <577708@nixpkgs.nixlore.dev>
+References: <577708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577854#issuecomment-6365896467
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577708#issuecomment-6365899175
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@sarowish wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sarowish is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: sarowish is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 577854 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit`
-Commit: `8f8b4f4acdf2d8ebfab6eb4c0eb53ed700e6f138`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- linuxKernel.packages.linux_6_1.nvidia_dc (linuxKernel.packages.linux_6_12.nvidia_dc, linuxKernel.packages.linux_6_18.nvidia_dc, linuxKernel.packages.linux_6_6.nvidia_dc, linuxKernel.packages.linux_7_2.nvidia_dc, linuxKernel.packages.linux_7_3.nvidia_dc, linuxKernel.packages.linux_xanmod.nvidia_dc, linuxKernel.packages.linux_xanmod_latest.nvidia_dc, linuxKernel.packages.linux_xanmod_stable.nvidia_dc, linuxKernel.packages.linux_zen.nvidia_dc)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
