@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 1.171.6 -> 1.175.1
-Date: Fri, 23 Oct 2026 20:45:35 +0000
-Message-ID: <577934.merged.1792788335@nixpkgs.nixlore.dev>
-In-Reply-To: <577934@nixpkgs.nixlore.dev>
-References: <577934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.alibabacloud-cs20151215: 7.2.0 -> 7.2.2, python3Packages.alibabacloud-sas20181203: 10.3.1 -> 10.3.2
+Date: Fri, 23 Oct 2026 20:47:03 +0000
+Message-ID: <577936.merged.1792788423@nixpkgs.nixlore.dev>
+In-Reply-To: <577936@nixpkgs.nixlore.dev>
+References: <577936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577936
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9b31ce5dc2137fe2a308d1c997c79445928f91f.
+Merged into master as b6fe795a035979c50c222add2039c2a92aa4753b.
