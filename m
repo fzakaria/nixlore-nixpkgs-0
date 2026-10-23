@@ -1,39 +1,24 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313: 3.13.16 -> 3.13.17
-Date: Fri, 23 Oct 2026 07:57:49 +0000
-Message-ID: <577702.patch.0488eb972e42@nixpkgs.nixlore.dev>
-In-Reply-To: <577702@nixpkgs.nixlore.dev>
-References: <577702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ruby_4_0: 4.0.7 -> 4.0.9
+Date: Fri, 23 Oct 2026 07:58:10 +0000
+Message-ID: <577703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577702/commits/0488eb972e42824459f47efe94331db2ef6bdf55
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577703
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks trivial, single change, for security:
-https://docs.python.org/release/3.13.17/whatsnew/changelog.html
-Tested building python313 on staging-next-26.05
-(x86_64-linux; there it rebuilds stdenvs)
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #577241.
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 25c27319dc4c..96296c58a8b1 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -59,10 +59,10 @@
-       sourceVersion = {
-         major = "3";
-         minor = "13";
--        patch = "16";
-+        patch = "17";
-         suffix = "";
-       };
--      hash = "sha256-9LG/s8ebW7EbjSKKElBBY7TA2rTWeYKNj18mtstqs10==";
-+      hash = "sha256-YCC9EK/zv0ghvhbwiOuxWRvre4EdzY+rHaj3wip7J+c=";
-       inherit passthruFun;
-     };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577703
+base-commit: 9560fc12b56d5a1d2136c50e804865d1358d14e8
