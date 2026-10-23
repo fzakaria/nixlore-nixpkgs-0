@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "markus-heinrich" <markus-heinrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrok: 3.39.10 -> 3.39.12
-Date: Fri, 23 Oct 2026 18:14:02 +0000
-Message-ID: <577518.merged.1792779242@nixpkgs.nixlore.dev>
-In-Reply-To: <577518@nixpkgs.nixlore.dev>
-References: <577518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] horcrux: add maintainer, modernize
+Date: Fri, 23 Oct 2026 18:15:37 +0000
+Message-ID: <577505.r5632642692@nixpkgs.nixlore.dev>
+In-Reply-To: <577505@nixpkgs.nixlore.dev>
+References: <577505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577518
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577505#pullrequestreview-5632642692
+X-GitHub-Login: markus-heinrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1cdf6f8786fdf88871b8844cb0bfcf2a2233fa4.
+Approved.
+
+Reviewed-by: markus-heinrich <markus-heinrich@users.noreply.github.com>
