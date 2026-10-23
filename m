@@ -1,46 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harlequin: fix aarch64-darwin build, --version requiring writableTmpDirAsHomeHook
-Date: Fri, 23 Oct 2026 07:05:03 +0000
-Message-ID: <577656.c6359461170@nixpkgs.nixlore.dev>
-In-Reply-To: <577656@nixpkgs.nixlore.dev>
-References: <577656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-next-26.05] unbound: 1.26.1 -> 1.26.2
+Date: Fri, 23 Oct 2026 07:05:39 +0000
+Message-ID: <577689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577656#issuecomment-6359461170
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577689
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `staging-next-26.05`, triggered by a label in #576848.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 577656`
-Commit: [`c02c6565c52d3f193042132d7eb128d432bb5d3b`](https://github.com/NixOS/nixpkgs/commit/c02c6565c52d3f193042132d7eb128d432bb5d3b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c02c6565c52d3f193042132d7eb128d432bb5d3b..pull/577656/head))
-Merge: [`f00ca172bdc58848f39efb7f987a771d0a6ae943`](https://github.com/NixOS/nixpkgs/commit/f00ca172bdc58848f39efb7f987a771d0a6ae943)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @pcboy (943430)
-Logs: https://github.com/pcboy/nixpkgs-review-gha/actions/runs/39911047758/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- harlequin
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- harlequin
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- harlequin
+GitHub: https://github.com/NixOS/nixpkgs/pull/577689
+base-commit: 718676873705dc90ea2e0fbf91fad5da750f2d6d
