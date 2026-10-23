@@ -1,32 +1,121 @@
 From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
-Date: Fri, 23 Oct 2026 15:37:04 +0000
-Message-ID: <563157.c6368628859@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 15:37:21 +0000
+Message-ID: <563157.c6368634459@nixpkgs.nixlore.dev>
 In-Reply-To: <563157@nixpkgs.nixlore.dev>
 References: <563157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-6368628859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-6368634459
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Scout branch](https://github.com/NixOS/nixpkgs/compare/master...anund:nixpkgs:rocm10-scout) complete with a working package set. In current form the branch has to be review locally where you can tell git to try harder on the rename detection. (`git log --date-order --stat --patch -C -C`). With that you can follow per commit. Largely needed to touch each package individually as the changes from the current PR are a mix of helpful and harmful with little pattern.
-Leaves out:
-- https://github.com/NixOS/nixpkgs/pull/576039 (broken on master, 'fixed' in later release)
-- @GZGavinZhao isa compatibility patches from ~7.1.1 (some guidance on which things need rebasing in which places would be appreciated)
+Initial change list
 
-Requires:
-- https://github.com/NixOS/nixpkgs/pull/575569
-- https://github.com/NixOS/nixpkgs/pull/576039 (mostly so I can rebase over it rather than merge conflict my way along)
+## `nixpkgs-review` result
 
-It does not attempt to get get all consumers working with `rocmPackages_10`. `torch` via `rocprofiler-sdk` (see [here](https://github.com/ROCm/rocm-systems/pull/7789)) is a problematic dependent for `rocm 10.0`. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Suggestions on convincing github's diff to play along? First thing that comes to mind:
+Command: `nixpkgs-review --skip-package python314Packages.torch --skip-package-regex rocmPackages_7 --skip-package-regex python313*`
+Commit: `fd5f510ccc132532b4d266e0cf7aa5123b979854`
 
-1. Create a mess of a first PR https://github.com/NixOS/nixpkgs/compare/master...anund:nixpkgs:rocm10-init
-2. Cherry pick commits originally made against empty directories over the duplicate copies of 7 now sitting in 10
-That allows PR's like https://github.com/anund/nixpkgs/compare/rocm10-init...anund:nixpkgs:rocm10-llvm while leaving a bit of a mess in the 10 folder.
+---
+### `x86_64-linux`
 
-With the exception of an early bulk bump and `clr` most PR's can be either per package or groups of packages. Landmarks are roughly: `LLVM`, `clr`, version only, bulk package update, small change packages, `rocprfiler-sdk`, `hipblaslt`, `hipsparselt`, `composablekernel`, `miopen`, `complete package set`, out of package changes.
+  ⏩ 2 packages marked as broken and skipped:
+
+- rocmPackages.composable_kernel_base
+- rocmPackages_10.composable_kernel_base
+
+  ❌ 3 packages failed to build:
+
+- ollama-rocm
+- rocmPackages.amd-aiter (rocmPackages_10.amd-aiter)
+- opensplatWithRocm
+
+  ✅ 82 packages built:
+
+- btop-rocm
+- llvmPackages_23.openmp
+- adaptivecpp
+- adaptivecppWithRocm
+- adaptivecppWithCuda
+- magma (magma-hip)
+- rocmPackages.amdsmi (rocmPackages_10.amdsmi)
+- rocmPackages.aotriton (rocmPackages_10.aotriton)
+- rocmPackages.aqlprofile (rocmPackages_10.aqlprofile)
+- rocmPackages.ck4inductor (rocmPackages_10.ck4inductor)
+- rocmPackages.clang (rocmPackages.llvm.clang, rocmPackages.llvm.rocm-toolchain, rocmPackages.rocm-toolchain, rocmPackages_10.clang, rocmPackages_10.llvm.clang, rocmPackages_10.llvm.rocm-toolchain, rocmPackages_10.rocm-toolchain)
+- rocmPackages.clr (rocmPackages_10.clr)
+- rocmPackages.composable_kernel (rocmPackages_10.composable_kernel)
+- rocmPackages.hip-common (rocmPackages_10.hip-common)
+- rocmPackages.hipblas (rocmPackages_10.hipblas)
+- rocmPackages.half (rocmPackages_10.half)
+- rocmPackages.hipblas-common (rocmPackages_10.hipblas-common)
+- rocmPackages.hipcc (rocmPackages_10.hipcc)
+- rocmPackages.hipblaslt (rocmPackages_10.hipblaslt)
+- rocmPackages.hipcub (rocmPackages_10.hipcub)
+- rocmPackages.hipfile (rocmPackages_10.hipfile)
+- rocmPackages.hipfort (rocmPackages_10.hipfort)
+- rocmPackages.hipify (rocmPackages_10.hipify)
+- rocmPackages.hipfft (rocmPackages_10.hipfft)
+- rocmPackages.hiprand (rocmPackages_10.hiprand)
+- rocmPackages.hiprt (rocmPackages_10.hiprt)
+- rocmPackages.hipsparse (rocmPackages_10.hipsparse)
+- rocmPackages.hipsolver (rocmPackages_10.hipsolver)
+- rocmPackages.libdivide (rocmPackages_10.libdivide)
+- rocmPackages.llvm.bintools (rocmPackages_10.llvm.bintools)
+- rocmPackages.llvm.clang-unwrapped (rocmPackages_10.llvm.clang-unwrapped)
+- rocmPackages.llvm.compiler-rt (rocmPackages.llvm.compiler-rt-libc, rocmPackages_10.llvm.compiler-rt, rocmPackages_10.llvm.compiler-rt-libc)
+- rocmPackages.llvm.libcxx (rocmPackages_10.llvm.libcxx)
+- rocmPackages.llvm.lld (rocmPackages_10.llvm.lld)
+- rocmPackages.llvm.llvm (rocmPackages_10.llvm.llvm)
+- rocmPackages.openmp (rocmPackages.llvm.openmp, rocmPackages_10.llvm.openmp, rocmPackages_10.openmp)
+- rocmPackages.stdenv (rocmPackages.rocmClangStdenv, rocmPackages_10.llvm.rocmClangStdenv, rocmPackages_10.rocmClangStdenv, rocmPackages_10.stdenv)
+- rocmPackages.hipsparselt (rocmPackages_10.hipsparselt)
+- llama-cpp-rocm
+- rocmPackages.miopen (rocmPackages.miopen-hip, rocmPackages_10.miopen-hip, rocmPackages_10.miopen)
+- rocmPackages.migraphx (rocmPackages_10.migraphx)
+- rocmPackages.mpi (rocmPackages.openmpi, rocmPackages_10.mpi, rocmPackages_10.openmpi)
+- rocmPackages.rccl (rocmPackages_10.rccl)
+- rocmPackages.mivisionx-cpu (rocmPackages_10.mivisionx-cpu)
+- rocmPackages.rocalution (rocmPackages_10.rocalution)
+- rocmPackages.rocblas (rocmPackages_10.rocblas)
+- rocmPackages.rdc (rocmPackages_10.rdc)
+- rocmPackages.rocfft (rocmPackages_10.rocfft)
+- rocmPackages.rocgdb (rocmPackages_10.rocgdb)
+- rocmPackages.rocm-cmake (rocmPackages_10.rocm-cmake)
+- rocmPackages.rocm-comgr (rocmPackages_10.rocm-comgr)
+- rocmPackages.rocm-core (rocmPackages_10.rocm-core)
+- rocmPackages.rocm-device-libs (rocmPackages_10.rocm-device-libs)
+- rocmPackages.rocm-runtime (rocmPackages_10.rocm-runtime)
+- rocmPackages.rocm-smi (rocmPackages_10.rocm-smi)
+- rocmPackages.rocm-tests (rocmPackages_10.rocm-tests)
+- rocmPackages.rocminfo (rocmPackages_10.rocminfo)
+- rocmPackages.mivisionx (rocmPackages.mivisionx-hip, rocmPackages_10.mivisionx, rocmPackages_10.mivisionx-hip)
+- rocmPackages.rocmlir (rocmPackages.rocmlir-rock, rocmPackages_10.rocmlir, rocmPackages_10.rocmlir-rock)
+- rocmPackages.rocmlir-triton (rocmPackages_10.rocmlir-triton)
+- rocmPackages.rocprim (rocmPackages_10.rocprim)
+- rocmPackages.rocprof-trace-decoder (rocmPackages_10.rocprof-trace-decoder)
+- rocmPackages.rocprofiler (rocmPackages_10.rocprofiler)
+- rocmPackages.rocprof-compute-viewer (rocmPackages_10.rocprof-compute-viewer)
+- rocmPackages.rocprofiler-register (rocmPackages_10.rocprofiler-register)
+- rocmPackages.rocr-debug-agent (rocmPackages_10.rocr-debug-agent)
+- rocmPackages.rocrand (rocmPackages_10.rocrand)
+- rocmPackages.rocshmem (rocmPackages_10.rocshmem)
+- rocmPackages.rocsolver (rocmPackages_10.rocsolver)
+- rocmPackages.rocsparse (rocmPackages_10.rocsparse)
+- rocmPackages.rocthrust (rocmPackages_10.rocthrust)
+- rocmPackages.roctracer (rocmPackages_10.roctracer)
+- rocmPackages.rocwmma (rocmPackages_10.rocwmma)
+- rocmPackages.rpp (rocmPackages.rpp-hip, rocmPackages_10.rpp, rocmPackages_10.rpp-hip)
+- rocmPackages.rpp-cpu (rocmPackages_10.rpp-cpu)
+- rocmPackages.tensile (rocmPackages_10.tensile)
+- rocmPackages.rocdbgapi (rocmPackages_10.rocdbgapi)
+- rocmPackages_10.rocm-docs-core
+- rocmPackages.rocprofiler-sdk (rocmPackages_10.rocprofiler-sdk)
+- stable-diffusion-cpp-rocm
+- voxtype-hip
+- zluda
