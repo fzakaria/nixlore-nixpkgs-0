@@ -1,17 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liferea: 2.0.2 -> 2.0.3
-Date: Fri, 23 Oct 2026 11:11:19 +0000
-Message-ID: <577097.r5627424002@nixpkgs.nixlore.dev>
-In-Reply-To: <577097@nixpkgs.nixlore.dev>
-References: <577097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gscan2pdf: enable strictDeps, enable structuredAttrs
+Date: Fri, 23 Oct 2026 11:11:44 +0000
+Message-ID: <577266.merged.1792753904@nixpkgs.nixlore.dev>
+In-Reply-To: <577266@nixpkgs.nixlore.dev>
+References: <577266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577097#pullrequestreview-5627424002
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577266
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+Merged into master as 3dc567a6449c14e0b8260484009e807bc8b86dee.
