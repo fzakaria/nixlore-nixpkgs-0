@@ -1,38 +1,51 @@
-From: "TheRealGramdalf" <gramdalftech@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nixpkgs.config: fix broken `nixpkgs.overlays` example
-Date: Fri, 23 Oct 2026 18:52:13 +0000
-Message-ID: <577986.patch.e68ef624dbac@nixpkgs.nixlore.dev>
-In-Reply-To: <577986@nixpkgs.nixlore.dev>
-References: <577986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl5Packages.GooCanvas2: enable strictDeps, enable structuredAttrs
+Date: Fri, 23 Oct 2026 18:53:36 +0000
+Message-ID: <577987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577986/commits/e68ef624dbac147931f397afefb0ca0a45f4a4b7
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577987
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The example for the `nixpkgs.overlays` option has not been updated in seven years, and included attributes that `openssh` no longer accepts.
-It has also now been updated to use the newer `final: prev:` terminology.
----
- nixos/modules/misc/nixpkgs.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+No change in CA hashes of the outputs.
 
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index dcb05e349197..8fd4492913c4 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -178,10 +178,9 @@ in
-       default = [ ];
-       example = lib.literalExpression ''
-         [
--          (self: super: {
--            openssh = super.openssh.override {
--              hpnSupport = true;
--              kerberos = self.libkrb5;
-+          (final: prev: {
-+            samba4 = prev.samba4.override {
-+              enableMDNS = true;
-             };
-           })
-         ]
+Preparation for https://github.com/NixOS/nixpkgs/pull/577260
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577987
+base-commit: 60e4bb641c9d10f0f93e245692053b12f5569367
