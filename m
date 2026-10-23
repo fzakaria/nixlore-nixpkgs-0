@@ -1,49 +1,30 @@
-From: "TurnrDev" <TurnrDev@users.noreply.github.com>
+From: "Jay Turner" <jay@turnr.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitkraken: remove TurnrDev as maintainer
-Date: Fri, 23 Oct 2026 13:05:25 +0000
-Message-ID: <577852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitkraken: remove TurnrDev as maintainer
+Date: Fri, 23 Oct 2026 13:05:26 +0000
+Message-ID: <577852.patch.fc5cd5127f95@nixpkgs.nixlore.dev>
+In-Reply-To: <577852@nixpkgs.nixlore.dev>
+References: <577852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577852/commits/fc5cd5127f9524f81e2f32679129c66e119a6c78
 X-GitHub-Login: TurnrDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed myself as a marked maintainer. I have stopped using this software due to rising costs.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577852
-base-commit: 47d30a23c646bd36404d924efcec16e04d424018
+ pkgs/by-name/gi/gitkraken/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/gi/gitkraken/package.nix b/pkgs/by-name/gi/gitkraken/package.nix
+index 1c3eb5b898c6..2bd5a0732278 100644
+--- a/pkgs/by-name/gi/gitkraken/package.nix
++++ b/pkgs/by-name/gi/gitkraken/package.nix
+@@ -83,7 +83,6 @@ let
+     maintainers = with lib.maintainers; [
+       nicolas-goudry
+       Rishik-Y
+-      TurnrDev
+     ];
+     mainProgram = "gitkraken";
+   };
