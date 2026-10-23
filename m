@@ -1,33 +1,17 @@
 From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kuna: init at 1.980
-Date: Fri, 23 Oct 2026 22:32:47 +0000
-Message-ID: <569190.c6376050449@nixpkgs.nixlore.dev>
-In-Reply-To: <569190@nixpkgs.nixlore.dev>
-References: <569190@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 22:37:14 +0000
+Message-ID: <569190.rc4364795444@nixpkgs.nixlore.dev>
+In-Reply-To: <569190.patch.435922ab1d26@nixpkgs.nixlore.dev>
+References: <569190@nixpkgs.nixlore.dev> <569190.patch.435922ab1d26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569190#issuecomment-6376050449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569190#discussion_r4364795444
 X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ku/kuna/package.nix b/pkgs/by-name/ku/kuna/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 569190 --tests`
-Commit: `a3229eb77414dd2442a8b825810db43d33b35e86`
-
----
-
-### `x86_64-linux`
-
-  ✅ 2 tests built:
-
-- kuna.tests.version
-- kuna.tests.smoke
-
-  ✅ 1 package built:
-
-- kuna
+I hadn’t hit this in my initial test runs, but some tests can race over process-wide environment variables. Nextest runs each test in its own process, avoiding those races. It also sped up test execution on my machine (4m51s → 3m05s, excluding compilation).
