@@ -1,22 +1,17 @@
-From: "mserajnik" <mserajnik@users.noreply.github.com>
+From: "svistoi" <svistoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_latest.tuxedo-drivers: build failure
-Date: Fri, 23 Oct 2026 14:07:35 +0000
-Message-ID: <576266.c6366800552@nixpkgs.nixlore.dev>
-In-Reply-To: <576266@nixpkgs.nixlore.dev>
-References: <576266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvino: fixed pybind11 dependency
+Date: Fri, 23 Oct 2026 16:16:36 +0000
+Message-ID: <576186.c6369434775@nixpkgs.nixlore.dev>
+In-Reply-To: <576186@nixpkgs.nixlore.dev>
+References: <576186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576266#issuecomment-6366800552
-X-GitHub-Login: mserajnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576186#issuecomment-6369434775
+X-GitHub-Login: svistoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Exactly my thinking. That means we could already start a merge request to version-bump tuxedo-drivers for nixpkgs, right? But this still needs this postpatch makefile stuff or should we wait for something settling there on kernel depmod changes settling here?
+> Alternatively, pinning pybind11 to 3.0.4 fixes the issue with frigate as well.
 
-Yes, I think the `tuxedo-drivers` update can proceed regardless. I am not comfortable making that PR myself since I am quite new to NixOS, but from what I can tell, these changes are needed besides the version and the hash:
-
-- Remove ` $(MAKEFLAGS)` from the kernel make calls in the top-level `Makefile`, for example with `substituteInPlace Makefile --replace-fail ' $(MAKEFLAGS)' ""` in `postPatch`. That is about the `cmd_sign` flag from #571181, not about depmod.
-- Change the udev path in `postInstall` from `usr/lib/udev` to `files/usr/lib/udev`, since upstream moved it in 4.21.0.
-
-Depmod does not need any adjustments anymore: on master, `kernelModuleMakeFlags` (which the package uses) already contains `DEPMOD=true` (since b46ebdd). And the existing `no-cp-usr.patch` still applies to 4.25.0.
+True but it's not a frigate bug, it's an openvino bug
