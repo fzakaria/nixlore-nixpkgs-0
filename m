@@ -1,27 +1,31 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailwindcss-language-server: prune deps before install
+Subject: Re: [PATCH 0/2] consul: 2.0.4 -> 2.1.0, use finalAttrs, add versionCheck
 Date: Fri, 23 Oct 2026 16:00:48 +0000
-Message-ID: <577652.c6369110886@nixpkgs.nixlore.dev>
-In-Reply-To: <577652@nixpkgs.nixlore.dev>
-References: <577652@nixpkgs.nixlore.dev>
+Message-ID: <577893.rc4361543821@nixpkgs.nixlore.dev>
+In-Reply-To: <577893.rc4361076939@nixpkgs.nixlore.dev>
+References: <577893@nixpkgs.nixlore.dev> <577893.rc4361076939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577652#issuecomment-6369110886
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577893#discussion_r4361543821
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
+> @@ -32,16 +33,19 @@ buildGoModule rec {
+> [...]
+> +  vendorHash = "sha256-KPZzFrI9mhe152et9/VGamUCNMbpVlNF2c5VaPQWwz4=";
+>  
+>    doCheck = false;
+>  
+>    ldflags = [
+> -    "-X github.com/hashicorp/consul/version.GitDescribe=v${version}"
+> -    "-X github.com/hashicorp/consul/version.Version=${version}"
+> +    "-X github.com/hashicorp/consul/version.GitDescribe=${finalAttrs.src.tag}"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Regarding changelog, that is only relevant when comparing releases and a lot of other packages use `finalAttrs.src.tag` this way (I was recently criticized in a PR review by @SuperSandro2000 for not using `finalAttrs.src.tag`).
 
-Command: `nixpkgs-review pr 577652`
-Commit: `cbef213ba8b1cd98bf28b8f7f7c071df0f5b3ea4`
+But I can of course change it, I am just curious.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tailwindcss-language-server
+EDIT: I just checked. With `ldflags` gone and the `meta` part evaluated lazily, nothing breaks when overriding `src` and building (rev, tarball, local path). It only breaks if `meta` is evaluated, e.g. by `config.checkMeta = true`.
