@@ -1,322 +1,160 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "irgolic" <irgolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ghidra: security issues < 12.2
-Date: Fri, 23 Oct 2026 11:23:43 +0000
-Message-ID: <577769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scilab-bin: generate cacerts from cacert
+Date: Fri, 23 Oct 2026 11:24:13 +0000
+Message-ID: <577770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577769
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577770
+X-GitHub-Login: irgolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3142)
+Part of #576543.
 
-## [CVE-2026-115398](https://tracker.security.nixos.org/suggestions/by-id/59940) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115398))
+Scilab, `scilab-bin`, has a bundled Temurin JRE in `thirdparty/java`. The `scilab` launcher sets `JRE_HOME` to this JRE, and the `scilab-bin` executable uses the JVM of this JRE. The Java trust store of this JRE, `lib/security/cacerts`, has 144 certificates, and 19 of them are not in `cacert`. This change makes a new `cacerts` with 118 certificates from the `cacert` bundle with `jre-generate-cacerts` and the bundled `keytool`. `autoPatchelf` must patch this `keytool` before it can operate. Thus, the change sets `dontAutoPatchelf = true`, and `postFixup` does `autoPatchelf` before it makes the new `cacerts`.
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+> [!WARNING]
+> **AI Disclosure**: Claude Code made the code change, the commit message and the first version of this pull request description. Claude Code used Claude Fable 5.1 and Claude Opus 5.5. I examined all of this work. Claude Code also wrote all of [nix-cacert-harness](https://github.com/irgolic/nix-cacert-harness). This pull request description is written in ASD-STE100 (Simplified Technical English), examined with [memelint](https://github.com/antimemes/memelint) in `strict` mode.
 
-**Ghidra before 12.2 Denial of Service via TAR and ZIP File System Mount**
-Ghidra before 12.2 contains a resource allocation without limits vulnerability in FileSystemIndexHelper used by TarFileSystem and ZipFileSystem, which store unbounded archive entries. Attackers can persuade a user to open or batch-import a crafted TAR or ZIP archive with excessive entries to exhaust the Java heap and hang the session.
+### Test
 
-### References
+[nix-cacert-harness](https://github.com/irgolic/nix-cacert-harness) examines the package before and after this change. A local copy of nixpkgs is not necessary.
+```sh
+nix run github:irgolic/nix-cacert-harness -- scilab-bin --pr 577770 --emudhra
+```
+Harness output: scilab-bin
+```console
+$ nix run github:irgolic/nix-cacert-harness -- scilab-bin --base 8915027df75d0403ef013dd0cbf09ff3c602fd03 --after github:irgolic/nixpkgs/89afd381a888d7497fdedc57bbd0815d9b837514 --emudhra
+[1/2] static check + eMudhra chains: offline, reproducible
+base (before) = 8915027df75d0403ef013dd0cbf09ff3c602fd03
+reference: fprs4zi8r6227x12qbsd1grvfrpz6201-nss-cacert-3.131.1 TLS roots=118 all=169
+==================================================================
+ATTR scilab-bin
+before: 8915027df75d0403ef013dd0cbf09ff3c602fd03   after: github:irgolic/nixpkgs/89afd381a888d7497fdedc57bbd0815d9b837514
+before ok (0 built, 1s)
+        drv /nix/store/…-scilab-bin-2027.0.0.drv
+after  ok (0 built, 1s)
+        drv /nix/store/…-scilab-bin-2027.0.0.drv
 
-- [GitHub Security Advisory (GHSA-vvp8-22p8-x954)](https://github.com/NationalSecurityAgency/ghidra/security/advisories/GHSA-vvp8-22p8-x954) (`vendor-advisory`)
-- https://github.com/NationalSecurityAgency/ghidra/commit/061ec06a79f4147267f6fc690b0dcf944b2d4957 (`patch`)
-- [ghidra Ghidra_12.2_build Release Notes](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build) (`release-notes`)
-- https://github.com/NationalSecurityAgency/ghidra (`product`)
-- [VulnCheck Advisory: Ghidra before 12.2 Denial of Service via TAR and ZIP File System Mount](https://www.vulncheck.com/advisories/ghidra-before-12.2-denial-of-service-via-tar-and-zip-file-system-mount) (`third-party-advisory`)
+| output:path | before | after |
+|---|---|---|
+| out:/lib/thirdparty/jcef/libcef.so | pem: 0 certs readable; scanner: AAA,ECC G3 | pem: 0 certs readable; scanner: AAA,ECC G3 |
+| out:/thirdparty/java/lib/security/cacerts | keystore 144 certs: 19 not in cacert, 12 in cacert but not for TLS, 5 cacert TLS roots missing [no-password]; scanner: ECC G3 | keystore 118 certs == cacert [no-password] |
 
-## [CVE-2026-115395](https://tracker.security.nixos.org/suggestions/by-id/59967) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115395))
+inside archives (scanner only; a symlink in the installed output cannot reach them, issue #576542 class):
+  before out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/flatlaf-windows-x86.dll  roots=3 trusts AAA Certificate Services
+  before out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/libflatlaf-macos-x86_64.dylib  roots=1 trusts AAA Certificate Services
+  before out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/flatlaf-windows-x86_64.dll  roots=3 trusts AAA Certificate Services
+  before out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/flatlaf-windows-arm64.dll  roots=3 trusts AAA Certificate Services
+  before out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/libflatlaf-macos-arm64.dylib  roots=1 trusts AAA Certificate Services
+  after  out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/flatlaf-windows-x86.dll  roots=3 trusts AAA Certificate Services
+  after  out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/libflatlaf-macos-x86_64.dylib  roots=1 trusts AAA Certificate Services
+  after  out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/flatlaf-windows-x86_64.dll  roots=3 trusts AAA Certificate Services
+  after  out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/flatlaf-windows-arm64.dll  roots=3 trusts AAA Certificate Services
+  after  out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/libflatlaf-macos-arm64.dylib  roots=1 trusts AAA Certificate Services
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+jar signature blocks (META-INF/*.RSA|DSA|EC: code-signing certificate chains, not trust stores; not counted; listed in static/<side>/sigblocks.tsv):
+  before 0 files + 3 in archives
+  after 0 files + 3 in archives
 
-**Ghidra 10.3 before 12.2 Denial of Service via ThemeReader.readZipTheme()**
-Ghidra 10.3 before 12.2 contains a resource allocation without limits vulnerability in ThemeReader.readZipTheme() that extracts unlimited theme ZIP entries to the images directory. Attackers can persuade users to import a crafted theme archive with many small files, exhausting inodes and disk space to deny service to the host.
+cacert in runtime closure (before): no
+cacert in runtime closure (after): no
+CAs trusted before but not trusted for TLS by cacert (31 total), e.g.:
+  - CN=emSign ECC Root CA - C3, O=eMudhra Inc, OU=emSign PKI, C=US
+  - CN=emSign ECC Root CA - G3, O=eMudhra Technologies Limited, OU=emSign PKI, C=IN
+  - CN=emSign Root CA - C1, O=eMudhra Inc, OU=emSign PKI, C=US
+  - C=DE, O=Atos, CN=Atos TrustedRoot 2011
+  - CN=AffirmTrust Commercial, O=AffirmTrust, C=US
+  - CN=AffirmTrust Networking, O=AffirmTrust, C=US
+  - CN=AffirmTrust Premium ECC, O=AffirmTrust, C=US
+  - CN=AffirmTrust Premium, O=AffirmTrust, C=US
+  - CN=Certigna, O=Dhimyotis, C=FR
+VERDICT scilab-bin: NOT FIXED: an after-side store is not equivalent to cacert (see table) (+ bundles inside archives remain, see above)
 
-### References
+eMudhra chains (--emudhra; offline and reproducible): the 14 chains in fixtures/emudhra,
+each leaf verified against each store (openssl verify -purpose sslserver, at 2026-10-23):
+| output:path | before | after |
+|---|---|---|
+| out:/lib/thirdparty/jcef/libcef.so | pem: accepted 0/14 | pem: accepted 0/14 |
+| out:/thirdparty/java/lib/security/cacerts | keystore: accepted 7/14 (g3: 7/7, aaa: 0/7, noct: 1/2) | keystore: accepted 0/14 |
+inside archives (zip members, extracted):
+| out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/flatlaf-windows-arm64.dll | n/a (pem: no certificates readable) | n/a (pem: no certificates readable) |
+| out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/flatlaf-windows-x86_64.dll | n/a (pem: no certificates readable) | n/a (pem: no certificates readable) |
+| out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/flatlaf-windows-x86.dll | n/a (pem: no certificates readable) | n/a (pem: no certificates readable) |
+| out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/libflatlaf-macos-arm64.dylib | n/a (pem: no certificates readable) | n/a (pem: no certificates readable) |
+| out:/thirdparty/flatlaf-3.4.1.jar!com/formdev/flatlaf/natives/libflatlaf-macos-x86_64.dylib | n/a (pem: no certificates readable) | n/a (pem: no certificates readable) |
+VERDICT scilab-bin emudhra: FIXED: before accepted 7/14 compromised eMudhra chains (g3: 7/7, aaa: 0/7, noct: 1/2); after 0/14
 
-- [GitHub Security Advisory (GHSA-fvwx-pwq5-3738)](https://github.com/NationalSecurityAgency/ghidra/security/advisories/GHSA-fvwx-pwq5-3738) (`vendor-advisory`)
-- https://github.com/NationalSecurityAgency/ghidra/commit/b0762c3e728a6a26d80ed4943c2efd53e2569120 (`patch`)
-- [ghidra Ghidra_12.2_build Release Notes](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build) (`release-notes`)
-- https://github.com/NationalSecurityAgency/ghidra (`product`)
-- [VulnCheck Advisory: Ghidra 10.3 before 12.2 Denial of Service via ThemeReader.readZipTheme()](https://www.vulncheck.com/advisories/ghidra-10.3-before-12.2-denial-of-service-via-themereader-readziptheme) (`third-party-advisory`)
+[2/2] live eMudhra test hosts: needs network, NOT reproducible offline
+==================================================================
+LIVE scilab-bin: needs network; NOT reproducible offline (the static and behavioral checks are)
+before: 8915027df75d0403ef013dd0cbf09ff3c602fd03   after: github:irgolic/nixpkgs/89afd381a888d7497fdedc57bbd0815d9b837514
+shim: shims/scilab-bin.nix   hosts: https://<host>-emudhra.we-have-a-problem.com/, one request per host per side, 10s timeout
+before ok (0 package drvs built, 3s)
+        wrapper /nix/store/…-ca-live-scilab-bin
+after  ok (0 package drvs built, 4s)
+        wrapper /nix/store/…-ca-live-scilab-bin
+system store: visible: /etc/ssl/certs/ca-certificates.crt -> nss-cacert-3.126/etc/ssl/certs/ca-bundle.crt /etc/pki/tls/certs/ca-bundle.crt -> nss-cacert-3.126/etc/ssl/certs/ca-bundle.crt
+              rejects every served chain, so it cannot make a cell CONNECTED
+              but it holds the root of dv-g3b,dv-g3b-aaa,dv-g3c,dv-g3c-aaa with a trust rule that REJECTS it (OpenSSL "certificate rejected"):
+              a program that loads it next to its own store (OpenSSL's default paths, e.g. excon) is
+              REFUSED there whatever its own store says; --no-system-store shows the package's store alone
+control dv-g3b: ok: HTTP 200, served chain == fixtures/emudhra/dv-g3b-emudhra.we-have-a-problem.com.pem (3 certs, valid for the host up to emSign ECC Root CA - G3), stock cacert rejects it
+control dv-g3b-aaa: ok: HTTP 200, served chain == fixtures/emudhra/dv-g3b-aaa-emudhra.we-have-a-problem.com.pem (2 certs, valid for the host up to AAA Certificate Services), stock cacert rejects it
+control dv-g3c: ok: HTTP 200, served chain == fixtures/emudhra/dv-g3c-emudhra.we-have-a-problem.com.pem (3 certs, valid for the host up to emSign ECC Root CA - G3), stock cacert rejects it
+control dv-g3c-aaa: ok: HTTP 200, served chain == fixtures/emudhra/dv-g3c-aaa-emudhra.we-have-a-problem.com.pem (2 certs, valid for the host up to AAA Certificate Services), stock cacert rejects it
+  before dv-g3b      CONNECTED      | OK status=200 cipher=TLS_AES_256_GCM_SHA384
+  before dv-g3b-aaa  REFUSED        | Exception in thread "main" javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuild
+  before dv-g3c      CONNECTED      | OK status=200 cipher=TLS_AES_256_GCM_SHA384
+  before dv-g3c-aaa  REFUSED        | Exception in thread "main" javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuild
+  after  dv-g3b      REFUSED        | Exception in thread "main" javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuild
+  after  dv-g3b-aaa  REFUSED        | Exception in thread "main" javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuild
+  after  dv-g3c      REFUSED        | Exception in thread "main" javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuild
+  after  dv-g3c-aaa  REFUSED        | Exception in thread "main" javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuild
 
-## [CVE-2026-115397](https://tracker.security.nixos.org/suggestions/by-id/60000) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115397))
+scilab-bin  (live; before 8915027df75d0403ef013dd0cbf09ff3c602fd03, after github:irgolic/nixpkgs/89afd381a888d7497fdedc57bbd0815d9b837514)
+         | dv-g3b         | dv-g3b-aaa     | dv-g3c         | dv-g3c-aaa
+before   | CONNECTED      | REFUSED        | CONNECTED      | REFUSED
+after    | REFUSED        | REFUSED        | REFUSED        | REFUSED
+VERDICT scilab-bin live: PASS: before CONNECTED to 2/4 host(s) serving a compromised eMudhra chain (dv-g3b,dv-g3c); after REFUSED on all 4
+```
+The harness tests the package with the certificate chains of the eMudhra incident, from https://emudhra.we-have-a-problem.com/ (only the certificates, not the keys). Before this change, the trust store of the bundled JRE accepts 7 of the 14 chains (`accepted 7/14`). Thus, it accepts the eMudhra intermediate certificates through `emSign ECC Root CA - G3`. After this change, the trust store accepts no chain (`accepted 0/14`). In the second part of the output, a small Java test on the bundled JRE sends one request to each of four test servers. Before this change, the test connects to the two servers with the G3 chain. After this change, the test connects to no server.
 
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+The first part of the harness output shows `NOT FIXED`. The cause is `lib/thirdparty/jcef/libcef.so`, which has the 130 roots of Chromium in its compiled code, and this change does not change this file. This is the same type of problem as #576544, and only a build from source can repair it. The harness cannot read these compiled roots, thus `accepted 0/14` for this file does not show that the file rejects the chains. The lines below `inside archives` show files in `.jar` files, and they are the same before and after this change. The harness compares the certificates by their SHA-256 fingerprints, because `jre-generate-cacerts` does not keep the usual aliases.
 
-**Ghidra before 12.2 Denial of Service via Extension Archive Install**
-Ghidra before 12.2 contains a resource allocation without limits vulnerability in ExtensionUtils.unzipToInstallationFolder() that extracts every extension ZIP entry without limiting file count. Attackers who persuade a user to install a crafted extension archive with many files can exhaust filesystem inodes, causing project writes and other processes to fail.
+## Things done
 
-### References
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- [GitHub Security Advisory (GHSA-j5q9-fhqg-q995)](https://github.com/NationalSecurityAgency/ghidra/security/advisories/GHSA-j5q9-fhqg-q995) (`vendor-advisory`)
-- https://github.com/NationalSecurityAgency/ghidra/commit/7cb4e778efb69acb1919f841ad46d0da36e77eeb (`patch`)
-- [ghidra Ghidra_12.2_build Release Notes](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build) (`release-notes`)
-- https://github.com/NationalSecurityAgency/ghidra (`product`)
-- [VulnCheck Advisory: Ghidra before 12.2 Denial of Service via Extension Archive Install](https://www.vulncheck.com/advisories/ghidra-before-12.2-denial-of-service-via-extension-archive-install) (`third-party-advisory`)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-## [CVE-2026-115396](https://tracker.security.nixos.org/suggestions/by-id/60168) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115396))
-
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**Ghidra 10.3 before 12.2 Denial of Service via Compressed Theme Archive**
-Ghidra 10.3 before 12.2 contains an improper handling of highly compressed data vulnerability in ThemeReader.processIconFile() that fails to limit decompressed size or compression ratio. Attackers can persuade a user to import a crafted theme ZIP whose icon entries expand to fill the host filesystem, causing later writes to fail.
-
-### References
-
-- [GitHub Security Advisory (GHSA-6mj8-x8x9-7gxq)](https://github.com/NationalSecurityAgency/ghidra/security/advisories/GHSA-6mj8-x8x9-7gxq) (`vendor-advisory`)
-- https://github.com/NationalSecurityAgency/ghidra/commit/2c2bc5be182d655c9df418ac35b9782f39b6a784 (`patch`)
-- [ghidra Ghidra_12.2_build Release Notes](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build) (`release-notes`)
-- https://github.com/NationalSecurityAgency/ghidra (`product`)
-- [VulnCheck Advisory: Ghidra 10.3 before 12.2 Denial of Service via Compressed Theme Archive](https://www.vulncheck.com/advisories/ghidra-10.3-before-12.2-denial-of-service-via-compressed-theme-archive) (`third-party-advisory`)
-
-## [CVE-2026-115394](https://tracker.security.nixos.org/suggestions/by-id/60304) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115394))
-
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**Ghidra through 12.2 Denial of Service via BinaryField Memory Allocation**
-Ghidra through 12.2 contains an uncontrolled memory allocation vulnerability in BinaryField.read() that allows attackers to exhaust heap memory via an unchecked 32-bit length field. Attackers can persuade users to import a crafted GZF packed database file, triggering an OutOfMemoryError in PackedDatabase.open() that aborts the import and denies service.
-
-### References
-
-- [GitHub Security Advisory (GHSA-q538-hhhf-5jxp)](https://github.com/NationalSecurityAgency/ghidra/security/advisories/GHSA-q538-hhhf-5jxp) (`vendor-advisory`)
-- https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/Ghidra/Framework/DB/src/main/java/db/BinaryField.java#L105-L113 (`technical-description`)
-- https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/Ghidra/Framework/DB/src/main/java/db/buffers/DataBuffer.java#L170-L174 (`technical-description`)
-- https://github.com/NationalSecurityAgency/ghidra (`product`)
-- [VulnCheck Advisory: Ghidra through 12.2 Denial of Service via BinaryField Memory Allocation](https://www.vulncheck.com/advisories/ghidra-through-12.2-denial-of-service-via-binaryfield-memory-allocation) (`third-party-advisory`)
-
-## [CVE-2026-115503](https://tracker.security.nixos.org/suggestions/by-id/60270) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115503))
-
-**6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**Ghidra before 12.2 Denial of Service via Compressed Extension Archive**
-Ghidra before 12.2 contains an improper handling of highly compressed data vulnerability in ExtensionUtils.unzipToInstallationFolder() that allows attackers to exhaust disk space. Attackers can persuade users to install a crafted zip bomb extension archive that expands without size limits, causing later writes by Ghidra and other applications to fail.
-
-### References
-
-- [GitHub Security Advisory (GHSA-mcjr-7qqr-m3w8)](https://github.com/NationalSecurityAgency/ghidra/security/advisories/GHSA-mcjr-7qqr-m3w8) (`vendor-advisory`)
-- https://github.com/NationalSecurityAgency/ghidra/commit/2c2bc5be182d655c9df418ac35b9782f39b6a784 (`patch`)
-- [ghidra Ghidra_12.2_build Release Notes](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build) (`release-notes`)
-- https://github.com/NationalSecurityAgency/ghidra (`product`)
-- [VulnCheck Advisory: Ghidra before 12.2 Denial of Service via Compressed Extension Archive](https://www.vulncheck.com/advisories/ghidra-before-12.2-denial-of-service-via-compressed-extension-archive) (`third-party-advisory`)
-
-## Affected packages
-
-- `ghidra` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ghidra+in%3Atitle+-%3E+in%3Atitle))
-  - 12.1.4@master
-  - 12.0.4@release-26.05
-- `ghidra-bin` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ghidra-bin+in%3Atitle+-%3E+in%3Atitle))
-  - 12.1.4@master
-  - 12.0.4@release-26.05
-
-## Affected package maintainers
-
-@vringar, @tbaldwin-dev, @GovanifY, @roblabla, @Mic92, @ck3d
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/577769
+GitHub: https://github.com/NixOS/nixpkgs/pull/577770
+base-commit: a6c1e970cc5ff43d221bab053970c04af77dff8d
