@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.5.6 -> 6.5.8
-Date: Fri, 23 Oct 2026 15:29:36 +0000
-Message-ID: <577669.r5630560724@nixpkgs.nixlore.dev>
-In-Reply-To: <577669@nixpkgs.nixlore.dev>
-References: <577669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayabusa-sec: 4.1.0 -> 4.2.0
+Date: Fri, 23 Oct 2026 15:30:00 +0000
+Message-ID: <577650.merged.1792769400@nixpkgs.nixlore.dev>
+In-Reply-To: <577650@nixpkgs.nixlore.dev>
+References: <577650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577669#pullrequestreview-5630560724
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577650
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 7a1761e44294bf3a3235ae71d109d6e8e835b96b.
