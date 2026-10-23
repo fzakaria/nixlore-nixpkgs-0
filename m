@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openvfs: 0.1.0-unstable-2026-09-09 -> 0-unstable-2026-10-21
-Date: Fri, 23 Oct 2026 12:45:50 +0000
-Message-ID: <577837.patch.e28c33c7f7e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openvfs: run tests
+Date: Fri, 23 Oct 2026 12:45:51 +0000
+Message-ID: <577837.patch.27fc4c63b18e@nixpkgs.nixlore.dev>
 In-Reply-To: <577837@nixpkgs.nixlore.dev>
 References: <577837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577837/commits/e28c33c7f7e3182f4c8722b623eaf11940096d55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577837/commits/27fc4c63b18ec4a868b8ad88f8bb071ca242f389
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openvfs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/openvfs/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/op/openvfs/package.nix b/pkgs/by-name/op/openvfs/package.nix
-index 11f8d96855fd..db4dabceb0eb 100644
+index db4dabceb0eb..b6eb4fec56fa 100644
 --- a/pkgs/by-name/op/openvfs/package.nix
 +++ b/pkgs/by-name/op/openvfs/package.nix
-@@ -12,7 +12,7 @@
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   cmake,
++  ctestCheckHook,
+   fetchFromGitHub,
+   fuse3,
+   kdePackages,
+@@ -10,7 +11,7 @@
+   qt6,
+ }:
  #
- stdenv.mkDerivation {
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
    pname = "openvfs";
--  version = "0.1.0-unstable-2026-09-09";
-+  version = "0-unstable-2026-10-21";
+   version = "0-unstable-2026-10-21";
  
-   outputs = [
-     "out"
-@@ -23,8 +23,8 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "openvfs";
--    rev = "56fc0514d09875f0ab8c754d8242318ab47e584f";
--    hash = "sha256-NeIuatnvTCHakZU1JhwuX4euXevXNglmEdrH0QaYqYg=";
-+    rev = "c20c0fe4925607cb835a2d98f29632e954c558dd";
-+    hash = "sha256-e2r+L1jUV/iSVuVbf9bvgSCiyxbuUvNej+ynZre8+dM=";
+@@ -34,6 +35,13 @@ stdenv.mkDerivation {
+     cmake
+   ];
+ 
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
++  ];
++
++  doCheck = true;
++  nativeCheckInputs = [ ctestCheckHook ];
++
+   buildInputs = [
+     fuse3
+     kdePackages.extra-cmake-modules
+@@ -60,4 +68,4 @@ stdenv.mkDerivation {
+     maintainers = with lib.maintainers; [ SuperSandro2000 ];
+     platforms = lib.platforms.linux;
    };
- 
-   __structuredAttrs = true;
+-}
++})
