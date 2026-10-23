@@ -1,52 +1,54 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] libsidplayfp: Apply fix for CVE-2026-111148
-Date: Fri, 23 Oct 2026 22:17:06 +0000
-Message-ID: <578074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsidplayfp: Apply fix for CVE-2026-111148
+Date: Fri, 23 Oct 2026 22:17:07 +0000
+Message-ID: <578074.patch.93543b425ed4@nixpkgs.nixlore.dev>
+In-Reply-To: <578074@nixpkgs.nixlore.dev>
+References: <578074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578074/commits/93543b425ed44121ce856ec2fd9113a585b71a6f
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: #575910
+(cherry picked from commit 88d62ddb8c79d7601c80f0efc614a483f9e75085)
 
-Fix for unstable: #578062
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-  Everything I do is 100% Human :green_heart:, `#NoAI`
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Adjusted to older version of libsidplayfp.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578074
-base-commit: 5e5b6e1139b374cf077d085cfa79afd6e2694dd5
+ pkgs/by-name/li/libsidplayfp/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/by-name/li/libsidplayfp/package.nix b/pkgs/by-name/li/libsidplayfp/package.nix
+index dab256cfe4ad..d10822a22a7f 100644
+--- a/pkgs/by-name/li/libsidplayfp/package.nix
++++ b/pkgs/by-name/li/libsidplayfp/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   makeFontsConf,
+   gitUpdater,
+   testers,
+@@ -31,6 +32,20 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   outputs = [ "out" ] ++ lib.optionals docSupport [ "doc" ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "0001-libsidplayfp-CVE-2026-111148.patch";
++      url = "https://github.com/libsidplayfp/libsidplayfp/commit/20413d5df77bf74bbeed50b10fce19826c9d4b00.patch";
++      # Was fixed after v5 SID support was added, which can have a non-zero trailer length. For SIDs before that, always zero.
++      # Class member was renamed fileOffset -> m_fileOffset in 3.1.0
++      postFetch = ''
++        substituteInPlace $out \
++          --replace-fail '(m_fileOffset + m_trailerLen)' 'fileOffset'
++      '';
++      hash = "sha256-nQv4vDbFoLAsNshlBxN1SiAsCjee/u0doRch75HVRFA=";
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs .
+   '';
