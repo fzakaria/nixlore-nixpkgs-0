@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/58] linuxPackages.ch9344: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:02 +0000
-Message-ID: <578004.patch.ec08f682724f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/58] linuxPackages.ena: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:03 +0000
+Message-ID: <578004.patch.564c408803d8@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/ec08f682724ff55d1c62757d4bac150a1d8c7d3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/564c408803d8f5bfb5bb1115f97fe9417ac75133
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,40 +25,46 @@ emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/ch9344/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/ena/default.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ch9344/default.nix b/pkgs/os-specific/linux/ch9344/default.nix
-index 63d9223d6c9d..0d118dafe8bb 100644
---- a/pkgs/os-specific/linux/ch9344/default.nix
-+++ b/pkgs/os-specific/linux/ch9344/default.nix
-@@ -3,6 +3,7 @@
-   lib,
+diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+index 51b06b1a1336..545c084e8cbe 100644
+--- a/pkgs/os-specific/linux/ena/default.nix
++++ b/pkgs/os-specific/linux/ena/default.nix
+@@ -4,7 +4,7 @@
    fetchFromGitHub,
+   gitUpdater,
    kernel,
+-  kernelModuleMakeFlags,
 +  kernelModuleInstallHook,
-   kernelModuleMakeFlags,
  }:
+ let
+   rev-prefix = "ena_linux_";
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-@@ -25,7 +26,7 @@ stdenv.mkDerivation rec {
- 
-   sourceRoot = "${src.name}/driver";
    hardeningDisable = [ "pic" ];
+ 
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
  
-   preBuild = ''
-     substituteInPlace Makefile --replace "KERNELDIR :=" "KERNELDIR ?="
-@@ -35,11 +36,7 @@ stdenv.mkDerivation rec {
-     "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-   ];
+   env.KERNEL_BUILD_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
  
+@@ -42,17 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postConfigure
+   '';
+ 
+-  installFlags = kernelModuleMakeFlags ++ [
+-    "INSTALL_MOD_PATH=${placeholder "out"}"
+-  ];
+-
 -  installPhase = ''
 -    runHook preInstall
--    install -D ch9344.ko $out/lib/modules/${kernel.modDirVersion}/usb/serial/ch9344.ko
+-    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) modules_install \
+-      "''${makeFlags[@]}" "''${installFlags[@]}"
 -    runHook postInstall
 -  '';
-+  kernelModuleInstallDir = "usb/serial";
- 
-   meta = {
-     homepage = "https://www.wch-ic.com/";
+-
+   passthru.updateScript = gitUpdater {
+     inherit rev-prefix;
+   };
