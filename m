@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cronet-go,sing-box: remove distrust certs
-Date: Fri, 23 Oct 2026 04:09:27 +0000
-Message-ID: <576980.merged.1792728567@nixpkgs.nixlore.dev>
-In-Reply-To: <576980@nixpkgs.nixlore.dev>
-References: <576980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeberg-cli: drop
+Date: Fri, 23 Oct 2026 04:40:56 +0000
+Message-ID: <576997.r5623966065@nixpkgs.nixlore.dev>
+In-Reply-To: <576997@nixpkgs.nixlore.dev>
+References: <576997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576980
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576997#pullrequestreview-5623966065
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a6a8052f1daf58b28a9bd1eb2e80833ccb62311.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
