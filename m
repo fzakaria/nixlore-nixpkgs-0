@@ -1,26 +1,34 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 0.6.0 -> 0.7.0
-Date: Fri, 23 Oct 2026 20:26:34 +0000
-Message-ID: <577927.rc4363926055@nixpkgs.nixlore.dev>
-In-Reply-To: <577927.patch.b4e168270873@nixpkgs.nixlore.dev>
-References: <577927@nixpkgs.nixlore.dev> <577927.patch.b4e168270873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-client: bump electron to v43
+Date: Fri, 23 Oct 2026 20:26:37 +0000
+Message-ID: <578023.c6374053822@nixpkgs.nixlore.dev>
+In-Reply-To: <578023@nixpkgs.nixlore.dev>
+References: <578023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577927#discussion_r4363926055
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578023#issuecomment-6374053822
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -117,16 +117,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->      owner = "ggml-org";
->      repo = "llama.cpp";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-l6l6JIlIVTaVC6xh5M4fRHFtXsweQuugtkNTWHcZZF4=";
-> +    hash = "sha256-pEDYgI3AMTU+cekvRX7NNt5wddznydQSNuerswvEpsA=";
->    };
->  
->    patches = [
+## `nixpkgs-review` result
 
-This should have been removed?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578023`
+Commit: `aec77142681ec1a618509d91a240cd0018c8c1d1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- actual-client
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- actual-client
