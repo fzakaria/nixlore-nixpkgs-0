@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rauthy: 0.36.2 -> 0.37.2
-Date: Fri, 23 Oct 2026 05:51:39 +0000
-Message-ID: <577676.r5624441977@nixpkgs.nixlore.dev>
-In-Reply-To: <577676@nixpkgs.nixlore.dev>
-References: <577676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] staging-nixos
+Date: Fri, 23 Oct 2026 05:53:20 +0000
+Message-ID: <577672.merged.1792734800@nixpkgs.nixlore.dev>
+In-Reply-To: <577672@nixpkgs.nixlore.dev>
+References: <577672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577676#pullrequestreview-5624441977
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577672
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Merged into master as 2cf4061217c2ea1941ded0aeb285bdb8ad347c79.
