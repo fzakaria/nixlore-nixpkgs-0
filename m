@@ -1,59 +1,65 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Soner Sayakci" <github@shyim.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shopware-cli: 0.17.0 -> 0.19.5
-Date: Fri, 23 Oct 2026 09:49:24 +0000
-Message-ID: <577736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shopware-cli: 0.17.0 -> 0.19.5
+Date: Fri, 23 Oct 2026 09:49:25 +0000
+Message-ID: <577736.patch.a2ab117a9d37@nixpkgs.nixlore.dev>
+In-Reply-To: <577736@nixpkgs.nixlore.dev>
+References: <577736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577736/commits/a2ab117a9d3734a6f5f07fa2e70bc01578c044d5
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update shopware-cli from 0.17.0 to 0.19.5 and use `buildGo127Module` to meet upstream's Go 1.27 requirement. Add `maltejanz` (GitHub: MalteJanz) as a maintainer alongside `shyim` in a separate commit.
+https://github.com/shopware/shopware-cli/releases/tag/0.19.5
 
-[Upstream releases and changelogs](https://github.com/shopware/shopware-cli/releases) · [0.19.5 release](https://github.com/shopware/shopware-cli/releases/tag/0.19.5)
+Use buildGo127Module because upstream requires Go 1.27.
 
-Validated on an OrbStack NixOS aarch64-linux machine:
-- `nix-build -A shopware-cli --no-out-link` succeeded, including the upstream Go test suite.
-- The built `shopware-cli --version` reports `0.19.5`.
-- `nix-instantiate --eval --strict --json -A shopware-cli.meta.maintainers` resolves both maintainers.
-- `git diff --check` passed.
+Built and tested on aarch64-linux, including the upstream test suite and shopware-cli --version.
 
-Automation disclosure: OpenAI Codex (GPT-6) assisted with the package changes, commit messages, validation commands, and this PR description. Both commits include `Assisted-by:` trailers.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577736
-base-commit: d42b22716e908d92b6dbcbe9226a07b1e9379480
+ pkgs/by-name/sh/shopware-cli/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shopware-cli/package.nix b/pkgs/by-name/sh/shopware-cli/package.nix
+index ec23619793d1..9a430ed5151d 100644
+--- a/pkgs/by-name/sh/shopware-cli/package.nix
++++ b/pkgs/by-name/sh/shopware-cli/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  buildGoModule,
++  buildGo127Module,
+   fetchFromGitHub,
+   installShellFiles,
+   makeWrapper,
+@@ -9,14 +9,14 @@
+   git,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "shopware-cli";
+-  version = "0.17.0";
++  version = "0.19.5";
+   src = fetchFromGitHub {
+     repo = "shopware-cli";
+     owner = "shopware";
+     tag = finalAttrs.version;
+-    hash = "sha256-VEpQUHEmShrTu+SCZh32X8f2vq7irv+lUOrZ9jZpY8c=";
++    hash = "sha256-fvvGojs+NZdtz56LnIadtvQiUo8meQ72o7jytS/bnJ4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
+     dart-sass
+   ];
+ 
+-  vendorHash = "sha256-Nsvoqp+Wvf2ZCwb8C+TavpBsVrMTlGwR19fjks0Y2Gs=";
++  vendorHash = "sha256-quTZYiVyFtK0esZ2GryF9XbOXTUJ0xRXUyTM3EtFehw=";
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd shopware-cli \
