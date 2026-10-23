@@ -1,19 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 1.19.1 -> 1.21.2
-Date: Fri, 23 Oct 2026 01:43:01 +0000
-Message-ID: <560466.r5622968910@nixpkgs.nixlore.dev>
-In-Reply-To: <560466@nixpkgs.nixlore.dev>
-References: <560466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmad: 0.15.1b -> 0.16.5, switch to new upstream
+Date: Fri, 23 Oct 2026 04:07:43 +0000
+Message-ID: <560413.c6357134683@nixpkgs.nixlore.dev>
+In-Reply-To: <560413@nixpkgs.nixlore.dev>
+References: <560413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560466#pullrequestreview-5622968910
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560413#issuecomment-6357134683
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+it's been a while, and i'm happy to take responsibility for this / helping with any fallout that occurs. let's go for it.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+edit: looking back i somewhat regret this, not because it broke anything, but just because i shouldn't have. we learn, i guess.
