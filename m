@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.urllib3-future: skip tests that are incompatible with python-socks v3
-Date: Fri, 23 Oct 2026 21:40:03 +0000
-Message-ID: <575392.merged.1792791603@nixpkgs.nixlore.dev>
-In-Reply-To: <575392@nixpkgs.nixlore.dev>
-References: <575392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fluentd: add environmentFile option
+Date: Fri, 23 Oct 2026 22:18:59 +0000
+Message-ID: <575059.c6375862845@nixpkgs.nixlore.dev>
+In-Reply-To: <575059@nixpkgs.nixlore.dev>
+References: <575059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575392
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575059#issuecomment-6375862845
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed431361d2a97fdd4d48b3daf3d8564568889e5d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7833
