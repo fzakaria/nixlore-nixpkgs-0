@@ -1,49 +1,44 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] radicle-httpd: 0.28.0 -> 0.30.0; radicle-explorer: 0-unstable-2026-10-16 -> 0-unstable-2026-10-23
-Date: Fri, 23 Oct 2026 12:55:17 +0000
-Message-ID: <577844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] radicle-explorer: 0-unstable-2026-10-16 -> 0-unstable-2026-10-23
+Date: Fri, 23 Oct 2026 12:55:18 +0000
+Message-ID: <577844.patch.da7761a757ca@nixpkgs.nixlore.dev>
+In-Reply-To: <577844@nixpkgs.nixlore.dev>
+References: <577844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577844/commits/da7761a757cadb1f8145223b03a90aaeaa621f57
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/explorer/CHANGELOG.md
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577844
-base-commit: e7a39e27784618138c6c975356d115b3df4df0cf
+ pkgs/by-name/ra/radicle-explorer/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
+index be89b83023a9..43989a763a26 100644
+--- a/pkgs/by-name/ra/radicle-explorer/package.nix
++++ b/pkgs/by-name/ra/radicle-explorer/package.nix
+@@ -10,16 +10,17 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "radicle-explorer";
+-  version = "0-unstable-2026-10-16";
++  version = "0-unstable-2026-10-23";
+ 
+   src = fetchFromRadicle {
+     seed = "seed.radicle.dev";
+     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
+-    rev = "002f109b0adb5a1dca4528336e348c5f3d571771";
+-    hash = "sha256-dW3GKRKRp6U2tyGz72XDIUTEqaSZF1FUeUgPRzQj7dA=";
++    rev = "196ddbf47e20f266a4942ba817f14bea2d7d7a19";
++    rootDir = "explorer";
++    hash = "sha256-CCa4ZNSMGgk5F4wFdjxzD7WOqNA0Px3O+oAETH0Kq10=";
+   };
+ 
+-  npmDepsHash = "sha256-juF44uY1zLwajEprmMWCSyGlOTet76AcXhA+O9Em4Lg=";
++  npmDepsHash = "sha256-fwUyhjxnlW2n/HHv2KvXmkqTP+jvn+0cg52EtX2xYMU=";
+ 
+   preBuild = ''
+     if [[ $configFile ]]; then
