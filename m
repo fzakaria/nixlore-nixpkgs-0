@@ -1,33 +1,31 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.tkinter: expose tcl/tk in passthru
-Date: Fri, 23 Oct 2026 03:41:53 +0000
-Message-ID: <577646.patch.0e7ae9a18b07@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.tkinter-gl: build tkgl against correct version of tcl/tk
+Date: Fri, 23 Oct 2026 03:41:54 +0000
+Message-ID: <577646.patch.5db7abf0e86c@nixpkgs.nixlore.dev>
 In-Reply-To: <577646@nixpkgs.nixlore.dev>
 References: <577646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577646/commits/0e7ae9a18b0751e0441240acb23ac61806dc6862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577646/commits/5db7abf0e86ce5fb82ef3031a26526cdbdb788d8
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tkinter/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tkinter/default.nix b/pkgs/development/python-modules/tkinter/default.nix
-index 78cf4fae1726..18aa72705dd5 100644
---- a/pkgs/development/python-modules/tkinter/default.nix
-+++ b/pkgs/development/python-modules/tkinter/default.nix
-@@ -127,6 +127,10 @@ buildPythonPackage {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 34ac405567a5..e8f91343bc29 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20932,7 +20932,7 @@ self: super: with self; {
  
-   pythonImportsCheck = [ "tkinter" ];
+   tkinter-gl = callPackage ../development/python-modules/tkinter-gl {
+     inherit (pkgs) mesa;
+-    inherit (pkgs.tclPackages) tkgl;
++    inherit (pkgs.tclPackages.override { inherit (tkinter) tcl tk; }) tkgl;
+   };
  
-+  passthru = {
-+    inherit tcl tk;
-+  };
-+
-   meta = {
-     # Based on first sentence from https://docs.python.org/3/library/tkinter.html
-     description = "Standard Python interface to the Tcl/Tk GUI toolkit";
+   tld = callPackage ../development/python-modules/tld { };
