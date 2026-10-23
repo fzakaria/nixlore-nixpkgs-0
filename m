@@ -1,60 +1,45 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tg_owt: 0-unstable-2026-10-30 -> 0-unstable-2026-11-11
-Date: Fri, 23 Oct 2026 21:14:49 +0000
-Message-ID: <578055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tg_owt: 0-unstable-2026-10-30 -> 0-unstable-2026-11-11
+Date: Fri, 23 Oct 2026 21:14:50 +0000
+Message-ID: <578055.patch.89080113096a@nixpkgs.nixlore.dev>
+In-Reply-To: <578055@nixpkgs.nixlore.dev>
+References: <578055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578055/commits/89080113096aaba7139fe75e174bec4fdf4eaeea
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#576544
-```
-before:
-files=1393 bytes=100981319 findings=1
-tg_owt-0-unstable-2026-10-07	/lib/libtg_owt.a	33 roots	AAA
-
-after:
-files=1393 bytes=100943041 findings=0
-
-and for telegram-desktop:
-files=31633 bytes=2051846018 findings=64
-python3-3.14.8	/lib/python3.14/ensurepip/_bundled/pip-26.2.1-py3-none-any.whl!pip/_vendor/certifi/cacert.pem	115 roots	ECC G3
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578055
-base-commit: 2a165e101bbd61073867efe797480d830b943f1c
+ .../telegram/telegram-desktop/tg_owt.nix                 | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+index d663b41f7c3e..c1b7fb3d1a6c 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+@@ -33,19 +33,16 @@
+ 
+ stdenv.mkDerivation {
+   pname = "tg_owt";
+-  version = "0-unstable-2026-10-30";
++  version = "0-unstable-2026-11-11";
+ 
+   src = fetchFromGitHub {
+     owner = "desktop-app";
+     repo = "tg_owt";
+-    rev = "020feec5c040fdae2cf752c2c2be62ddde7c236d";
+-    hash = "sha256-8flLg97e24E+YBBOBZfrb5+wv7dqY2QdENqvC3ShCIo=";
++    rev = "c309069c2e70e2e149d600f72e86c37bb1f8b492";
++    hash = "sha256-uh0H9HVUuS8Lu1KQWgqSXEdcU2Rzs6beByJ14A7nOEg=";
+     fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-  ];
+-
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+     substituteInPlace src/modules/desktop_capture/linux/wayland/egl_dmabuf.cc \
+       --replace-fail '"libEGL.so.1"' '"${lib.getLib libGL}/lib/libEGL.so.1"' \
