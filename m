@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.broadcom_sta: install module through modules_install
-Date: Fri, 23 Oct 2026 10:46:43 +0000
-Message-ID: <576651.c6363139228@nixpkgs.nixlore.dev>
-In-Reply-To: <576651@nixpkgs.nixlore.dev>
-References: <576651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.mathcomp-zify: fix dependencies
+Date: Fri, 23 Oct 2026 11:13:45 +0000
+Message-ID: <576863.c6363593264@nixpkgs.nixlore.dev>
+In-Reply-To: <576863@nixpkgs.nixlore.dev>
+References: <576863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576651#issuecomment-6363139228
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576863#issuecomment-6363593264
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, I'm glad everything worked out! We use this on my family's laptops, so I really appreciate you maintaining it. :)
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/529
