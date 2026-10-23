@@ -1,41 +1,37 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadowsocks-rust: update webpki
-Date: Fri, 23 Oct 2026 20:29:50 +0000
-Message-ID: <577835.c6374110820@nixpkgs.nixlore.dev>
-In-Reply-To: <577835@nixpkgs.nixlore.dev>
-References: <577835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] blink-qt: use cacert bundle instead of vendored CA bundle
+Date: Fri, 23 Oct 2026 20:30:12 +0000
+Message-ID: <578028.c6374117944@nixpkgs.nixlore.dev>
+In-Reply-To: <578028@nixpkgs.nixlore.dev>
+References: <578028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577835#issuecomment-6374110820
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578028#issuecomment-6374117944
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Command: `nixpkgs-review pr 577835`
-Commit: [`cb0cc2bde80e3266db262a9dc2e13099fa8b97b5`](https://github.com/NixOS/nixpkgs/commit/cb0cc2bde80e3266db262a9dc2e13099fa8b97b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cb0cc2bde80e3266db262a9dc2e13099fa8b97b5..pull/577835/head))
-Merge: [`0dbe1c28392cb941e8ac7b95c84de84de06057e7`](https://github.com/NixOS/nixpkgs/commit/0dbe1c28392cb941e8ac7b95c84de84de06057e7)
+Command: `nixpkgs-review pr 578028`
+Commit: [`ab2fd332cf8e41e83072b9fceddf686f7939f87c`](https://github.com/NixOS/nixpkgs/commit/ab2fd332cf8e41e83072b9fceddf686f7939f87c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab2fd332cf8e41e83072b9fceddf686f7939f87c..pull/578028/head))
+Merge: [`3aefe22924fbb964a9e6931c7f825e32d0f56ded`](https://github.com/NixOS/nixpkgs/commit/3aefe22924fbb964a9e6931c7f825e32d0f56ded)
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/40017738633/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/40019068134/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- shadowsocks-rust
+  :white_check_mark: 1 package built:
+
+- blink-qt
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- shadowsocks-rust
+  :white_check_mark: 1 package built:
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- shadowsocks-rust
+- blink-qt
