@@ -1,37 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commons-fileupload: 1.5 -> 1.6.0
-Date: Fri, 23 Oct 2026 00:55:23 +0000
-Message-ID: <577592.patch.5f7af394fd28@nixpkgs.nixlore.dev>
-In-Reply-To: <577592@nixpkgs.nixlore.dev>
-References: <577592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: 26.1013.40934 -> 26.1016.61520
+Date: Fri, 23 Oct 2026 01:01:40 +0000
+Message-ID: <577591.c6354840735@nixpkgs.nixlore.dev>
+In-Reply-To: <577591@nixpkgs.nixlore.dev>
+References: <577591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577592/commits/5f7af394fd285cd24f9e570adfce2365e8d395c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577591#issuecomment-6354840735
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/commons-fileupload/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · 0efde09fa2afb93d2ed7e9c643b4603acee2f0ea → 42d8168647f066187728f8ea771b7e22e75ae59d
 
-diff --git a/pkgs/by-name/co/commons-fileupload/package.nix b/pkgs/by-name/co/commons-fileupload/package.nix
-index f0aaaf9a1129..ffb2831856cf 100644
---- a/pkgs/by-name/co/commons-fileupload/package.nix
-+++ b/pkgs/by-name/co/commons-fileupload/package.nix
-@@ -5,12 +5,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.5";
-+  version = "1.6.0";
-   pname = "commons-fileupload";
- 
-   src = fetchurl {
-     url = "mirror://apache/commons/fileupload/binaries/commons-fileupload-${finalAttrs.version}-bin.tar.gz";
--    sha256 = "sha256-r7EGiih4qOCbjaL7Wg+plbe0m3CuFWXs/RmbfGLmj1g=";
-+    sha256 = "sha256-e9xL9cZgke+9a6eicknAe80ngv/mOnsi4Jm9uq8jmZU=";
-   };
-   installPhase = ''
-     tar xf ${finalAttrs.src}
+Expand this for a reproducible command.
+```sh
+npb --base 0efde09fa2afb93d2ed7e9c643b4603acee2f0ea --head 0efde09fa2afb93d2ed7e9c643b4603acee2f0ea --patch 0efde09fa2afb93d2ed7e9c643b4603acee2f0ea...42d8168647f066187728f8ea771b7e22e75ae59d -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `chatgpt`
+
+### `aarch64-linux`
+
+✅ → ✅ · 1 package
+- `chatgpt`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 1 package
+- `chatgpt`
