@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gscan2pdf: enable strictDeps, enable structuredAttrs
-Date: Fri, 23 Oct 2026 11:11:44 +0000
-Message-ID: <577266.merged.1792753904@nixpkgs.nixlore.dev>
-In-Reply-To: <577266@nixpkgs.nixlore.dev>
-References: <577266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stack: support semaphore-compat >= 2.0 and ram to fix build
+Date: Fri, 23 Oct 2026 11:12:32 +0000
+Message-ID: <577504.c6363573523@nixpkgs.nixlore.dev>
+In-Reply-To: <577504@nixpkgs.nixlore.dev>
+References: <577504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577266
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577504#issuecomment-6363573523
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dc567a6449c14e0b8260484009e807bc8b86dee.
+I rebased this PR against the new `haskell-updates` branch.  This fixed a irrelevant CI error caused by #574183.
