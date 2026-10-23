@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fmi-reference-fmus: 0.0.41 -> 0.0.42
-Date: Fri, 23 Oct 2026 14:49:26 +0000
-Message-ID: <577907.patch.00ce8acabb92@nixpkgs.nixlore.dev>
-In-Reply-To: <577907@nixpkgs.nixlore.dev>
-References: <577907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liteparse: 2.15.1 -> 2.17.0
+Date: Fri, 23 Oct 2026 14:49:32 +0000
+Message-ID: <577874.c6367671553@nixpkgs.nixlore.dev>
+In-Reply-To: <577874@nixpkgs.nixlore.dev>
+References: <577874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577907/commits/00ce8acabb92d0b80be57902e38a49e5c59a5412
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577874#issuecomment-6367671553
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fm/fmi-reference-fmus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@daspk04 wants to merge this PR.
 
-diff --git a/pkgs/by-name/fm/fmi-reference-fmus/package.nix b/pkgs/by-name/fm/fmi-reference-fmus/package.nix
-index e23d33330e52..94b82f89346f 100644
---- a/pkgs/by-name/fm/fmi-reference-fmus/package.nix
-+++ b/pkgs/by-name/fm/fmi-reference-fmus/package.nix
-@@ -15,12 +15,12 @@ assert lib.asserts.assertMsg (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "reference-fmus";
--  version = "0.0.41";
-+  version = "0.0.42";
-   src = fetchFromGitHub {
-     owner = "modelica";
-     repo = "reference-fmus";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-RI57hQqoWtOwUEDfEzPk8sZZ2imiDhbKZj4FHdvOvNY=";
-+    hash = "sha256-lJODxTu346n4/BE1EYJr4vzCnAcqpEZlfHA2LZb/Lm8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: daspk04 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: daspk04 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
