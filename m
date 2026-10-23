@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/58] linuxPackages.veikk-linux-driver: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:38 +0000
-Message-ID: <578004.patch.00fca7050ebd@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/58] linuxPackages.vendor-reset: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:39 +0000
+Message-ID: <578004.patch.d1c658fd561f@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/00fca7050ebd2a22c7eb8048b96a5ec46d6790d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/d1c658fd561fab51f40a79d9862004f27417b2f3
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,43 +25,38 @@ emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- .../linux/veikk-linux-driver/default.nix            | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+ pkgs/os-specific/linux/vendor-reset/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/veikk-linux-driver/default.nix b/pkgs/os-specific/linux/veikk-linux-driver/default.nix
-index 7663707fe662..b9b217b766ea 100644
---- a/pkgs/os-specific/linux/veikk-linux-driver/default.nix
-+++ b/pkgs/os-specific/linux/veikk-linux-driver/default.nix
-@@ -3,6 +3,7 @@
+diff --git a/pkgs/os-specific/linux/vendor-reset/default.nix b/pkgs/os-specific/linux/vendor-reset/default.nix
+index bfa5cfa6c4fa..e1425eabca52 100644
+--- a/pkgs/os-specific/linux/vendor-reset/default.nix
++++ b/pkgs/os-specific/linux/vendor-reset/default.nix
+@@ -2,6 +2,7 @@
    stdenv,
    fetchFromGitHub,
    kernel,
 +  kernelModuleInstallHook,
    kernelModuleMakeFlags,
+   lib,
  }:
- 
-@@ -19,22 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [ ./fix-6.12-build.patch ];
+@@ -25,7 +26,7 @@ stdenv.mkDerivation {
+     ./fix-linux-6.12-build.patch
+   ];
  
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
  
-   buildInputs = [ kernel ];
+   hardeningDisable = [ "pic" ];
  
-   makeFlags = kernelModuleMakeFlags ++ [
-     "BUILD_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+@@ -34,9 +35,7 @@ stdenv.mkDerivation {
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
    ];
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/veikk
--    install -Dm755 veikk.ko $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/veikk
--
--    runHook postInstall
--  '';
-+  kernelModuleInstallDir = "kernel/drivers/veikk";
  
-   meta = {
-     description = "Linux driver for VEIKK-brand digitizers";
+-  installPhase = ''
+-    install -D vendor-reset.ko -t "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/misc/"
+-  '';
++  kernelModuleInstallDir = "kernel/drivers/misc";
+ 
+   enableParallelBuilding = true;
+ 
