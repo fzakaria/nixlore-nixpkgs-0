@@ -1,39 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nox: 2026.08.17 -> 2026.10.20
-Date: Fri, 23 Oct 2026 21:11:09 +0000
-Message-ID: <578035.c6374815896@nixpkgs.nixlore.dev>
-In-Reply-To: <578035@nixpkgs.nixlore.dev>
-References: <578035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] projectorrays: init at 0.2.0-unstable-2025-11-13
+Date: Fri, 23 Oct 2026 21:11:24 +0000
+Message-ID: <578005.rc4364266288@nixpkgs.nixlore.dev>
+In-Reply-To: <578005.patch.a37e0fe2d45c@nixpkgs.nixlore.dev>
+References: <578005@nixpkgs.nixlore.dev> <578005.patch.a37e0fe2d45c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578035#issuecomment-6374815896
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578005#discussion_r4364266288
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pr/projectorrays/package.nix b/pkgs/by-name/pr/projectorrays/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    description = "Decompiler for Macromedia Shockwave/Macromedia Director/Adobe Shockwave/Adobe Director";
+> +    homepage = "https://github.com/ProjectorRays/ProjectorRays";
+> +    mainProgram = "projectorrays";
+> +    license = lib.licenses.mpl20;
+> +    maintainers = [ lib.maintainers.libewa ];
+> +  };
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578035`
-Commit: `a7d596f2ab13d71c0579d34a76d0d28376b6ee74`
-
----
-### `x86_64-linux`
-
-  ✅ 13 packages built:
-
-- gcovr
-- python314Packages.nox
-- python314Packages.py-build-cmake
-- python314Packages.amazon-ion
-- python314Packages.kestra
-- python314Packages.perplexityai
-- python314Packages.langchain-perplexity
-- python313Packages.nox
-- python313Packages.py-build-cmake
-- python313Packages.amazon-ion
-- python313Packages.kestra
-- python313Packages.perplexityai
-- python313Packages.langchain-perplexity
+nit: meta is usually the very last attribute, lets put theses two above
