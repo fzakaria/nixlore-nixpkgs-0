@@ -1,48 +1,51 @@
-From: =?utf-8?q?David_S=C3=A1nchez?= <davidslt+git@pm.me>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nu_scripts: 0-unstable-2026-10-02 -> 0-unstable-2026-10-23
-Date: Fri, 23 Oct 2026 19:20:22 +0000
-Message-ID: <578002.patch.85cff5d0d74d@nixpkgs.nixlore.dev>
-In-Reply-To: <578002@nixpkgs.nixlore.dev>
-References: <578002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl5Packages.WxGLCanvas: enable strictDeps, enable structuredAttrs
+Date: Fri, 23 Oct 2026 19:21:25 +0000
+Message-ID: <578003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578002/commits/85cff5d0d74d768c5e37536656eec662bcd2bb7a
-X-GitHub-Login: DavSanchez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578003
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Brings the git abbreviations added upstream in nushell/nu_scripts#1298,
-the fix that lets them merge with user-defined abbreviations (#1296) and
-the `gcsm` alias fix (#1297), the move to 0-indexed `split column` names
-in completions and modules (#1294, #1295), and assorted completion and
-prompt fixes.
+No change in the CA hashes of the outputs.
 
-Full changelog: https://github.com/nushell/nu_scripts/compare/3ffc5aa43194bb4d5295dec9fbf0a18b3a2dddfc...ce434708a3d55a2ee0112330a191dec83a35d617
+Preparation for https://github.com/NixOS/nixpkgs/pull/577260
 
-Assisted-by: OpenCode (DeepSeek V4.1 Flash)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/nu/nu_scripts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-index c03968d36902..36241383b619 100644
---- a/pkgs/by-name/nu/nu_scripts/package.nix
-+++ b/pkgs/by-name/nu/nu_scripts/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "nu_scripts";
--  version = "0-unstable-2026-10-02";
-+  version = "0-unstable-2026-10-23";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nu_scripts";
--    rev = "3ffc5aa43194bb4d5295dec9fbf0a18b3a2dddfc";
--    hash = "sha256-/6nbTNfpkNRUJcXnQKw9yrm3UAvgfUoyKbNRUkQAfPY=";
-+    rev = "ce434708a3d55a2ee0112330a191dec83a35d617";
-+    hash = "sha256-uFddCJp620/9cKDvm6okTke5KSs6VwgduGuk1THNksA=";
-   };
- 
-   nativeBuildInputs = [ installAgentSkills ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/578003
+base-commit: c5a1f3b918cc865372c220f02e40043dd3bffb9f
