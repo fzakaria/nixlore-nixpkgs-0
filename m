@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei-templates: 10.5.0 -> 10.5.1
-Date: Fri, 23 Oct 2026 15:26:30 +0000
-Message-ID: <577881.r5630522466@nixpkgs.nixlore.dev>
-In-Reply-To: <577881@nixpkgs.nixlore.dev>
-References: <577881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 8.2.4133.87 -> 8.2.4133.94
+Date: Fri, 23 Oct 2026 15:26:42 +0000
+Message-ID: <577873.r5630525210@nixpkgs.nixlore.dev>
+In-Reply-To: <577873@nixpkgs.nixlore.dev>
+References: <577873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577881#pullrequestreview-5630522466
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577873#pullrequestreview-5630525210
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: max06 <max06@users.noreply.github.com>
