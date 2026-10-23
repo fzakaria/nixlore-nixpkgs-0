@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.fetchNupkg: add libxcursor to Avalonia.X11 runtime deps
-Date: Fri, 23 Oct 2026 15:08:33 +0000
-Message-ID: <577560.merged.1792768113@nixpkgs.nixlore.dev>
-In-Reply-To: <577560@nixpkgs.nixlore.dev>
-References: <577560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayabusa-sec: 4.1.0 -> 4.2.0
+Date: Fri, 23 Oct 2026 15:10:18 +0000
+Message-ID: <577650.r5630297354@nixpkgs.nixlore.dev>
+In-Reply-To: <577650@nixpkgs.nixlore.dev>
+References: <577650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577560
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577650#pullrequestreview-5630297354
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25cc7d43c7bb97defd2afcb7c8cf030bb50884cf.
+Approved.
+
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
