@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cogfly: init at 1.2.5
-Date: Fri, 23 Oct 2026 17:06:06 +0000
-Message-ID: <560694.c6370383125@nixpkgs.nixlore.dev>
-In-Reply-To: <560694@nixpkgs.nixlore.dev>
-References: <560694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ceph: add riscv64-linux support
+Date: Fri, 23 Oct 2026 20:28:55 +0000
+Message-ID: <560645.rc4363950539@nixpkgs.nixlore.dev>
+In-Reply-To: <560645.rc3999300036@nixpkgs.nixlore.dev>
+References: <560645@nixpkgs.nixlore.dev> <560645.rc3999300036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560694#issuecomment-6370383125
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645#discussion_r4363950539
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -64,7 +64,10 @@
+>    icu,
+>  
+>    # JIT
+> -  jitSupport ? stdenv.hostPlatform.canExecute stdenv.buildPlatform,
+> +  jitSupport ? (
+> +    # LLVM JIT crashes the backend on riscv64 (26/230 regress tests fail)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3435
+Dedicated PR : https://github.com/NixOS/nixpkgs/pull/577739
