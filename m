@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/58] linuxPackages.rtl88x2bu: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:27 +0000
-Message-ID: <578004.patch.c6d82a3af42d@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/58] linuxPackages.rtw88: install kernel modules via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:28 +0000
+Message-ID: <578004.patch.2172858e5053@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/c6d82a3af42df6cbfb9294721aa4b38cdf2cb87c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/2172858e5053b349ab66128f3eb80a32d9c59b4f
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,35 +25,43 @@ emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/rtl88x2bu/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/rtw88/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-index 93795741f147..5e9e28c0f5fa 100644
---- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
-+++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-@@ -4,6 +4,7 @@
+diff --git a/pkgs/os-specific/linux/rtw88/default.nix b/pkgs/os-specific/linux/rtw88/default.nix
+index 9ab37ecad449..3aa2d6a361a2 100644
+--- a/pkgs/os-specific/linux/rtw88/default.nix
++++ b/pkgs/os-specific/linux/rtw88/default.nix
+@@ -3,6 +3,7 @@
+   lib,
    fetchFromGitHub,
    kernel,
-   kernelModuleMakeFlags,
 +  kernelModuleInstallHook,
-   bc,
-   nix-update-script,
+   kernelModuleMakeFlags,
+   unstableGitUpdater,
  }:
-@@ -22,10 +23,13 @@ stdenv.mkDerivation {
+@@ -21,22 +22,14 @@ stdenv.mkDerivation {
+     hash = "sha256-8qDSDz6pliZMal1Nt/KufZ42TYHlQuMgZwhm23Qr9pk=";
+   };
  
-   hardeningDisable = [ "pic" ];
- 
--  nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
--  makeFlags = kernelModuleMakeFlags ++ [
--    "MODDESTDIR=$(out)/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
-+    bc
-+    kernelModuleInstallHook
+-  nativeBuildInputs = kernel.moduleBuildDependencies;
++  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
+   makeFlags = kernelModuleMakeFlags ++ [
+     "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
    ];
-+  makeFlags = kernelModuleMakeFlags;
-+
-+  kernelModuleInstallDir = "kernel/net/wireless";
  
-   prePatch = ''
-     substituteInPlace ./Makefile \
+   enableParallelBuilding = true;
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p ${modDestDir}
+-    find . -name '*.ko' -exec cp --parents {} ${modDestDir} \;
+-    find ${modDestDir} -name '*.ko' -exec xz -f {} \;
+-
+-    runHook postInstall
+-  '';
++  kernelModuleInstallDir = "kernel/drivers/net/wireless/realtek/rtw88";
+ 
+   passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+ 
