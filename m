@@ -1,147 +1,208 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] falco-plugin-container: init at 0.7.5
-Date: Fri, 23 Oct 2026 20:15:19 +0000
-Message-ID: <578025.patch.95e31efd1c38@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] falco: init at 0.45.1
+Date: Fri, 23 Oct 2026 20:15:20 +0000
+Message-ID: <578025.patch.018f3cdc6dae@nixpkgs.nixlore.dev>
 In-Reply-To: <578025@nixpkgs.nixlore.dev>
 References: <578025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578025/commits/95e31efd1c388ec7738780ad8f57f7786fc94e18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578025/commits/018f3cdc6dae453267002389be4f8d1308c6fe52
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fa/falco-plugin-container/package.nix     | 126 ++++++++++++++++++
- 1 file changed, 126 insertions(+)
- create mode 100644 pkgs/by-name/fa/falco-plugin-container/package.nix
+ pkgs/by-name/fa/falco/package.nix | 187 ++++++++++++++++++++++++++++++
+ 1 file changed, 187 insertions(+)
+ create mode 100644 pkgs/by-name/fa/falco/package.nix
 
-diff --git a/pkgs/by-name/fa/falco-plugin-container/package.nix b/pkgs/by-name/fa/falco-plugin-container/package.nix
+diff --git a/pkgs/by-name/fa/falco/package.nix b/pkgs/by-name/fa/falco/package.nix
 new file mode 100644
-index 000000000000..dbd51f1f1ab6
+index 000000000000..39d6d11d3535
 --- /dev/null
-+++ b/pkgs/by-name/fa/falco-plugin-container/package.nix
-@@ -0,0 +1,126 @@
++++ b/pkgs/by-name/fa/falco/package.nix
+@@ -0,0 +1,187 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  buildGoModule,
++  fetchurl,
 +  cmake,
-+  btrfs-progs,
++  pkg-config,
++  perl,
++  falco-plugin-container,
++  clang,
++  bpftools,
++  libbpf,
++  elfutils,
++  zlib,
++  openssl,
++  curl,
++  onetbb,
++  yaml-cpp,
++  nlohmann_json,
++  jsoncpp,
++  re2,
++  cxxopts,
++  uthash,
++  valijson,
++  httplib,
++  versionCheckHook,
 +  nix-update-script,
 +}:
 +
 +let
-+  version = "0.7.5";
-+
-+  src = fetchFromGitHub {
++  # Compare with https://github.com/falcosecurity/falco/blob/0.45.1/cmake/modules/falcosecurity-libs.cmake
++  libs = fetchFromGitHub {
 +    owner = "falcosecurity";
-+    repo = "plugins";
-+    tag = "plugins/container/v${version}";
-+    hash = "sha256-MmzIK2ttTl5CIwyr9upahZTsf4pByIDl/YqQgRsOF/k=";
++    repo = "libs";
++    tag = "0.26.1";
++    hash = "sha256-Ki+OcxdXytmPSgj2q/FFPb269ZOti1Dzcln3wmbT/SQ=";
 +  };
 +
-+  # Compare with https://github.com/falcosecurity/plugins/tree/plugins/container/v0.7.5/plugins/container/cmake/modules
-+  pluginSdkCpp = fetchFromGitHub {
-+    owner = "falcosecurity";
-+    repo = "plugin-sdk-cpp";
-+    tag = "0.3.0";
-+    hash = "sha256-Ouu0iTDuTNECvxUJhPt4UR+l5qDiTI2V34+6NuPFK7k=";
++  # Compare with https://github.com/falcosecurity/libs/blob/0.26.1/cmake/modules/bs_threadpool.cmake
++  bsThreadPool = fetchFromGitHub {
++    owner = "bshoshany";
++    repo = "thread-pool";
++    tag = "v4.1.0";
++    hash = "sha256-zhRFEmPYNFLqQCfvdAaG5VBNle9Qm8FepIIIrT9sh88=";
 +  };
 +
-+  reflex = fetchFromGitHub {
-+    owner = "Genivia";
-+    repo = "RE-flex";
-+    tag = "v5.3.0";
-+    hash = "sha256-OKBcRAAz0d0xS5UunnlE8OqYQrzyKMym/yAVxD5+hcU=";
-+  };
-+
-+  fmt = fetchFromGitHub {
-+    owner = "fmtlib";
-+    repo = "fmt";
-+    tag = "11.1.4";
-+    hash = "sha256-sUbxlYi/Aupaox3JjWFqXIjcaQa0LFjclQAOleT+FRA=";
-+  };
-+
-+  # Talks to the container runtimes' sockets; linked into the plugin as a
-+  # static archive, so this builds libworker.a and its header, not a program.
-+  worker = buildGoModule {
-+    pname = "falco-plugin-container-worker";
-+    inherit version src;
-+
-+    modRoot = "plugins/container/go-worker";
-+    vendorHash = "sha256-ahPZohkFh5yTg3hEXHgznjgVoJyv4CTJhqx7pNoBeOg=";
-+
-+    buildInputs = [ btrfs-progs ];
-+
-+    buildPhase = ''
-+      runHook preBuild
-+      go build -tags containers_image_openpgp -ldflags="-s -w" -buildmode=c-archive -o libworker.a .
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      install -Dm644 libworker.a -t $out/lib
-+      install -Dm644 libworker.h -t $out/include
-+      runHook postInstall
-+    '';
-+
-+    doCheck = false;
++  # Compare with https://github.com/falcosecurity/falco/blob/0.45.1/cmake/modules/rules.cmake
++  rules = fetchurl {
++    url = "https://download.falco.org/rules/falco-rules-5.2.0.tar.gz";
++    hash = "sha256-eiXX8eir+97JAKo7SPzIprAi6G84SXI/f+PIKqVRZBU=";
 +  };
 +in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "falco-plugin-container";
-+  inherit version src;
++  pname = "falco";
++  version = "0.45.1";
 +
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  sourceRoot = "${finalAttrs.src.name}/plugins/container";
-+
-+  postPatch = ''
-+    # The build fetches these and builds the worker itself; use the ones above.
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'include(go-worker)
-+        add_dependencies(container go-worker)' 'set(WORKER_LIB ${worker}/lib/libworker.a)
-+        set(WORKER_INCLUDE ${worker}/include)
-+        set(WORKER_DEP resolv)' \
-+      --replace-fail ' -static-libgcc -static-libstdc++' ""
-+  '';
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "ENABLE_TESTS" false)
-+    (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_PLUGIN-SDK-CPP" "${pluginSdkCpp}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_REFLEX" "${reflex}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_FMT" "${fmt}")
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 libcontainer.so -t $out/lib
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    inherit worker;
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "plugins/container/v(.*)"
-+      ];
-+    };
++  src = fetchFromGitHub {
++    owner = "falcosecurity";
++    repo = "falco";
++    tag = finalAttrs.version;
++    hash = "sha256-zLuNFJc82bfu8um+hWVss+rp46RgMeig52ykbNz4UXM=";
 +  };
 +
++  postPatch = ''
++    # Supplying the sources makes cmake report both as 0.0.0-local
++    substituteInPlace cmake/modules/falcosecurity-libs.cmake \
++      --replace-fail 'set(FALCOSECURITY_LIBS_VERSION "0.0.0-local")' 'set(FALCOSECURITY_LIBS_VERSION "0.26.1")'
++    substituteInPlace cmake/modules/driver.cmake \
++      --replace-fail 'set(DRIVER_VERSION "0.0.0-local")' 'set(DRIVER_VERSION "11.0.1+driver")'
++
++    # The build downloads the plugin; it is installed from falco-plugin-container below.
++    perl -0pi -e 's/\tset\(CONTAINER_VERSION.*?COMPONENT "\$\{FALCO_COMPONENT_NAME\}"\n\t\)\n(?=endif\(\))//s' CMakeLists.txt
++    if grep -q container_plugin CMakeLists.txt; then
++      echo "container plugin block not removed, update postPatch"
++      exit 1
++    fi
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    perl
++    # modern eBPF probe: compiled with clang, skeleton generated by bpftool
++    clang
++    bpftools
++  ];
++
++  buildInputs = [
++    libbpf
++    elfutils
++    zlib
++    openssl
++    curl
++    onetbb
++    yaml-cpp
++    nlohmann_json
++    jsoncpp
++    re2
++    cxxopts
++    uthash
++    valijson
++    httplib
++  ];
++
++  # clang's bpf target rejects these
++  hardeningDisable = [
++    "stackprotector"
++    "zerocallusedregs"
++  ];
++
++  preConfigure = ''
++    # the libs build writes into its source tree
++    cp -r ${libs} libs-src
++    chmod -R +w libs-src
++
++    mkdir falco-rules
++    tar -xzf ${rules} -C falco-rules
++
++    cmakeFlagsArray+=(
++      "-DFALCOSECURITY_LIBS_SOURCE_DIR=$(pwd)/libs-src"
++      "-DDRIVER_SOURCE_DIR=$(pwd)/libs-src/driver"
++      "-DFALCOSECURITY_RULES_FALCO_PATH=$(pwd)/falco-rules/falco_rules.yaml"
++    )
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeBool "USE_BUNDLED_DEPS" false)
++    # falco turns these on by default even without USE_BUNDLED_DEPS
++    (lib.cmakeBool "USE_BUNDLED_TBB" false)
++    (lib.cmakeBool "USE_BUNDLED_JSONCPP" false)
++    (lib.cmakeBool "USE_BUNDLED_VALIJSON" false)
++    (lib.cmakeBool "USE_BUNDLED_RE2" false)
++    (lib.cmakeBool "USE_BUNDLED_UTHASH" false)
++    (lib.cmakeBool "USE_DYNAMIC_LIBELF" true)
++    # the kernel module and legacy probe are separate; the modern eBPF probe is built in
++    (lib.cmakeBool "BUILD_DRIVER" false)
++    (lib.cmakeBool "BUILD_BPF" false)
++    (lib.cmakeBool "BUILD_FALCO_MODERN_BPF" true)
++    (lib.cmakeBool "ADD_FALCOCTL_DEPENDENCY" false)
++    (lib.cmakeBool "BUILD_WARNINGS_AS_ERRORS" false)
++    (lib.cmakeFeature "FALCO_VERSION" finalAttrs.version)
++    (lib.cmakeFeature "VALIJSON_INCLUDE" "${valijson}/include")
++    (lib.cmakeFeature "BS_THREADPOOL_INCLUDE" "${bsThreadPool}/include")
++  ];
++
++  postInstall = ''
++    # the build also installs libscap, libsinsp, libpman and the driver sources
++    rm -r $out/include $out/lib $out/src
++
++    # The stock rules need the plugin. Upstream enables it from /etc/falco/config.d, which
++    # is not where this package's configuration lives.
++    install -Dm755 ${falco-plugin-container}/lib/libcontainer.so -t $out/share/falco/plugins
++    substituteInPlace $out/etc/falco/falco.yaml \
++      --replace-fail 'load_plugins: []' 'load_plugins: [container]'
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  postInstallCheck = ''
++    $out/bin/falco -c $out/etc/falco/falco.yaml --validate $out/etc/falco/falco_rules.yaml
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
 +  meta = {
-+    description = "Falco plugin that enriches events with container metadata";
-+    homepage = "https://github.com/falcosecurity/plugins/tree/main/plugins/container";
-+    changelog = "https://github.com/falcosecurity/plugins/blob/plugins/container/v${finalAttrs.version}/plugins/container/CHANGELOG.md";
++    description = "Cloud native runtime security: detects unexpected behavior from kernel events";
++    longDescription = ''
++      Falco watches system calls through the built-in modern eBPF probe and
++      evaluates them against a rule set. This package ships the rules from
++      falcosecurity/rules, but not the container plugin (prebuilt binary
++      upstream) and not the kernel module or legacy eBPF probe.
++    '';
++    homepage = "https://falco.org";
++    changelog = "https://github.com/falcosecurity/falco/blob/${finalAttrs.version}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
++    mainProgram = "falco";
 +    platforms = [
 +      "x86_64-linux"
 +      "aarch64-linux"
