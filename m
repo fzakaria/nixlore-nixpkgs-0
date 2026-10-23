@@ -1,43 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solana-platform-tools: 1.57 -> 1.58
+Subject: [PATCH 1/1] star-history: 1.0.33 -> 1.0.34
 Date: Fri, 23 Oct 2026 08:41:07 +0000
-Message-ID: <577712.patch.a92cd2effb76@nixpkgs.nixlore.dev>
-In-Reply-To: <577712@nixpkgs.nixlore.dev>
-References: <577712@nixpkgs.nixlore.dev>
+Message-ID: <577713.patch.598bd18d0126@nixpkgs.nixlore.dev>
+In-Reply-To: <577713@nixpkgs.nixlore.dev>
+References: <577713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577712/commits/a92cd2effb76137dab4351b6ccf1a236732315d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577713/commits/598bd18d0126768d376bf9ef4d4efba82a77eaf0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/so/solana-platform-tools/package-versions.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/st/star-history/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/so/solana-platform-tools/package-versions.nix b/pkgs/by-name/so/solana-platform-tools/package-versions.nix
-index d8d540750aef..4ea493a961fe 100644
---- a/pkgs/by-name/so/solana-platform-tools/package-versions.nix
-+++ b/pkgs/by-name/so/solana-platform-tools/package-versions.nix
-@@ -19,8 +19,8 @@ let
-       osx-x86_64 = "sha256-0ctxZYkgB9Ea1y/e0Wx2km5d+p/yhv49mZRAwa80p1g=";
-       osx-aarch64 = "sha256-HIs69ehhThxFk5OpXFsZv7zI7ROCKhy1OfrmhHH5v7s=";
-     };
--    "1.57" = {
--      linux-x86_64 = "sha256-sPevEErfcm//KmoJ6i6y8tKWXJIpX01ziMCNFA4MKwA=";
-+    "1.58" = {
-+      linux-x86_64 = "sha256-e4LrQgta69HlWQ2wriXFI+ygZyTUI4rgITlpBTVjbDc=";
-       linux-aarch64 = "sha256-8vMckyXLLQAkTfI7ShoJBOUYGc7EnTkjWj7T7iMgN10=";
-       osx-x86_64 = "sha256-5vYjGxSeZK1swSYF0PmTQFzlWGKqREBsAjVjFZ+MPK8=";
-       osx-aarch64 = "sha256-SMMsLsOsNym1yvH91sQUVJYSXt8EOyZisFhr+8kys0o=";
-@@ -96,7 +96,7 @@ let
- in
- {
-   solana-platform-tools_154 = mkPlatformTools "1.54";
--  solana-platform-tools_157 = mkPlatformTools "1.57";
-+  solana-platform-tools_157 = mkPlatformTools "1.58";
+diff --git a/pkgs/by-name/st/star-history/package.nix b/pkgs/by-name/st/star-history/package.nix
+index f02a9416ae34..c6324e24b2bb 100644
+--- a/pkgs/by-name/st/star-history/package.nix
++++ b/pkgs/by-name/st/star-history/package.nix
+@@ -8,14 +8,14 @@
  
--  solana-platform-tools_latest = mkPlatformTools "1.57";
-+  solana-platform-tools_latest = mkPlatformTools "1.58";
- }
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "star-history";
+-  version = "1.0.33";
++  version = "1.0.34";
+ 
+   src = fetchCrate {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-pjUZApvjOUrX1ii07RmGI8rj8BkGHwQj2muQWPhG8k4=";
++    hash = "sha256-IySnZbB7eydt3xV0JzVPeiR/CkSYEZ0HGH7Kdmuq5rc=";
+   };
+ 
+-  cargoHash = "sha256-vSmXI/8LKu9o7O2NJChsK0Y+sy5n68/Y59tzeKJYu7c=";
++  cargoHash = "sha256-xvchzi95XCx5SIK2VYOIQFGGJ2pa2Q8RAKOAracqsuY=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
