@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: 1.15.4 -> 1.16.1
-Date: Fri, 23 Oct 2026 22:44:22 +0000
-Message-ID: <576090.r5635199654@nixpkgs.nixlore.dev>
-In-Reply-To: <576090@nixpkgs.nixlore.dev>
-References: <576090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.43.4.10903 -> 1.43.5.11029
+Date: Fri, 23 Oct 2026 23:34:27 +0000
+Message-ID: <576537.merged.1792798467@nixpkgs.nixlore.dev>
+In-Reply-To: <576537@nixpkgs.nixlore.dev>
+References: <576537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576090#pullrequestreview-5635199654
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576537
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Merged into master as a1319f2c38a63547a98bcf8c4afa4b0cd64e4a31.
