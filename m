@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/58] linuxPackages.liquidtux: install kernel modules via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:12 +0000
-Message-ID: <578004.patch.7767688f9865@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/58] linuxPackages.lkrg: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:13 +0000
+Message-ID: <578004.patch.4d438ab10264@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/7767688f9865fc9357c118aa25a43fa88979c037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/4d438ab10264513a237f4d68ab351942a7576db0
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,41 +25,40 @@ emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/liquidtux/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/lkrg/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/liquidtux/default.nix b/pkgs/os-specific/linux/liquidtux/default.nix
-index 5d017286e45b..45f34016f231 100644
---- a/pkgs/os-specific/linux/liquidtux/default.nix
-+++ b/pkgs/os-specific/linux/liquidtux/default.nix
+diff --git a/pkgs/os-specific/linux/lkrg/default.nix b/pkgs/os-specific/linux/lkrg/default.nix
+index d4f6ca01c4c8..4dd8b734a714 100644
+--- a/pkgs/os-specific/linux/lkrg/default.nix
++++ b/pkgs/os-specific/linux/lkrg/default.nix
 @@ -3,6 +3,7 @@
    stdenv,
    fetchFromGitHub,
    kernel,
 +  kernelModuleInstallHook,
    kernelModuleMakeFlags,
-   python3,
  }:
-@@ -22,6 +23,7 @@ stdenv.mkDerivation rec {
+ let
+@@ -24,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    hardeningDisable = [ "pic" ];
  
-   nativeBuildInputs = kernel.moduleBuildDependencies ++ [
-+    kernelModuleInstallHook
-     python3
-   ];
+-  nativeBuildInputs = kernel.moduleBuildDependencies;
++  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
  
-@@ -29,12 +31,8 @@ stdenv.mkDerivation rec {
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-   ];
+   makeFlags = kernelModuleMakeFlags ++ [
+     "KERNEL=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+@@ -37,11 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace Makefile --replace "KERNEL := " "KERNEL ?= "
+   '';
  
 -  installPhase = ''
 -    runHook preInstall
--    cd drivers/hwmon
--    install nzxt-grid3.ko nzxt-kraken2.ko nzxt-kraken3.ko nzxt-smart2.ko -Dm444 -t ${placeholder "out"}/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon
+-    install -D lkrg.ko $out/lib/modules/${kernel.modDirVersion}/extra/lkrg.ko
 -    runHook postInstall
 -  '';
-+  kernelModuleDirs = [ "drivers/hwmon" ];
-+  kernelModuleInstallDir = "kernel/drivers/hwmon";
++  kernelModuleInstallDir = "extra";
  
    meta = {
-     description = "Linux kernel hwmon drivers for AIO liquid coolers and other devices";
+     description = "LKRG Linux Kernel module";
