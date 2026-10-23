@@ -1,34 +1,28 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl5Packages.TermSizePerl: make reproducible
-Date: Fri, 23 Oct 2026 14:13:52 +0000
-Message-ID: <577888.patch.c495ed212502@nixpkgs.nixlore.dev>
-In-Reply-To: <577888@nixpkgs.nixlore.dev>
-References: <577888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tencentcloud-sdk-python: 3.1.192 -> 3.1.193
+Date: Fri, 23 Oct 2026 14:14:13 +0000
+Message-ID: <577753.c6366939492@nixpkgs.nixlore.dev>
+In-Reply-To: <577753@nixpkgs.nixlore.dev>
+References: <577753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577888/commits/c495ed21250263d5efb33cc29648707f3c988fb3
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577753#issuecomment-6366939492
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4ef3f4317f05..ea260fbb1268 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -33517,6 +33517,11 @@ with self;
-       url = "mirror://cpan/authors/id/F/FE/FERREIRA/Term-Size-Perl-0.031.tar.gz";
-       hash = "sha256-rppnRssbMF3cj42MpGh4VSucESNiiXHhOidRg4IvIJ4=";
-     };
-+    # Make build reproducible https://rt.cpan.org/Public/Bug/Display.html?id=127333
-+    postPatch = ''
-+      substituteInPlace inc/Probe.pm \
-+        --replace-fail 'localtime' 'gmtime($ENV{SOURCE_DATE_EPOCH})'
-+    '';
-     meta = {
-       description = "Perl extension for retrieving terminal size (Perl version)";
-       license = with lib.licenses; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577753`
+Commit: `1fe5dd7b39353622cb1d87c7ffda76a1ca7daea2`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python
