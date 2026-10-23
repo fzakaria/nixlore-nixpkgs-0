@@ -1,15 +1,27 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "Qusic" <Qusic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crossmacro: 1.3.1 -> 1.5.0
-Date: Thu, 22 Oct 2026 14:05:15 +0000
-Message-ID: <565380.r5615489563@nixpkgs.nixlore.dev>
-In-Reply-To: <565380@nixpkgs.nixlore.dev>
-References: <565380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchPnpmDeps: add fetcherVersion 5
+Date: Fri, 23 Oct 2026 00:52:37 +0000
+Message-ID: <565315.rc4355058751@nixpkgs.nixlore.dev>
+In-Reply-To: <565315.rc4347539689@nixpkgs.nixlore.dev>
+References: <565315@nixpkgs.nixlore.dev> <565315.rc4347539689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565380#pullrequestreview-5615489563
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565315#discussion_r4355058751
+X-GitHub-Login: Qusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+> @@ -138,6 +139,17 @@ in
+> [...]
+> +              # The virtual store is a derived installation artifact. Keep it
+> +              # outside the content-addressable store archived by this fetcher.
+> +              virtualStorePath=$(mktemp -d)
+> +              # pnpm 10 and pnpm >= 11 use different configuration prefixes.
+> +              export npm_config_virtual_store_dir="$virtualStorePath"
+> +              export npm_config_global_virtual_store_dir="$virtualStorePath"
+> +              export pnpm_config_virtual_store_dir="$virtualStorePath"
+> +              export pnpm_config_global_virtual_store_dir="$virtualStorePath"
+
+updated
