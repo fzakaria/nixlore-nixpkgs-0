@@ -1,32 +1,38 @@
-From: "Moraxyc" <i@qaq.li>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] pizauth: fix build on darwin
-Date: Fri, 23 Oct 2026 07:23:29 +0000
-Message-ID: <577695.patch.b11f5d6bd058@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] nextvi: 7.8 -> 7.9
+Date: Fri, 23 Oct 2026 07:23:30 +0000
+Message-ID: <577695.patch.7f67e703ff5f@nixpkgs.nixlore.dev>
 In-Reply-To: <577695@nixpkgs.nixlore.dev>
 References: <577695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/b11f5d6bd058fd19918c43a84cfb8cc315ecaca2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/7f67e703ff5fe80faad4a2b7073e890632f19c59
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pizauth/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ne/nextvi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pi/pizauth/package.nix b/pkgs/by-name/pi/pizauth/package.nix
-index 1d067cbc398f..023bbdca7da9 100644
---- a/pkgs/by-name/pi/pizauth/package.nix
-+++ b/pkgs/by-name/pi/pizauth/package.nix
-@@ -47,6 +47,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=token_renewal"
-   ];
+diff --git a/pkgs/by-name/ne/nextvi/package.nix b/pkgs/by-name/ne/nextvi/package.nix
+index 6bf93eb8f063..7df947f61c3c 100644
+--- a/pkgs/by-name/ne/nextvi/package.nix
++++ b/pkgs/by-name/ne/nextvi/package.nix
+@@ -7,13 +7,13 @@
  
-+  # Integration tests start a mock OAuth server on localhost.
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=pizauth-(.*)" ]; };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nextvi";
+-  version = "7.8";
++  version = "7.9";
  
-   meta = {
+   src = fetchFromGitHub {
+     owner = "kyx0r";
+     repo = "nextvi";
+     tag = finalAttrs.version;
+-    hash = "sha256-heIsBDxCx+DKft6slKDw2YG8AdK887e27WlqrUV87bM=";
++    hash = "sha256-MOZTgdfSHYGsrM0QU61dOTHjm4o3zx/PTJkuS9Q6ENY=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];
