@@ -1,17 +1,15 @@
-From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
+From: "irgolic" <irgolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] t3code: 0.1.0 -> 0.1.2
-Date: Fri, 23 Oct 2026 22:09:35 +0000
-Message-ID: <577858.c6375730525@nixpkgs.nixlore.dev>
-In-Reply-To: <577858@nixpkgs.nixlore.dev>
-References: <577858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoneminder: use cacert bundle instead of vendored CakePHP CA bundle
+Date: Fri, 23 Oct 2026 22:13:53 +0000
+Message-ID: <577804.c6375792228@nixpkgs.nixlore.dev>
+In-Reply-To: <577804@nixpkgs.nixlore.dev>
+References: <577804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577858#issuecomment-6375730525
-X-GitHub-Login: 0x4bs3nt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577804#issuecomment-6375792228
+X-GitHub-Login: irgolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, forgot to mention and may have jumped the gun, but I have added myself to the co-maintainers of t3code as I have been the actual code contributor and worked with Theo and the team on the product, so it seemed fitting.
-
-Of course, if this is okay with @qweered and @iamanaws who are the current maintainers.
+Should I symlink `ca-no-trust-rules-bundle.crt` instead of `ca-bundle.crt`? The former [omits the `-----BEGIN TRUSTED CERTIFICATE-----` sections](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/ca.nix#L34). Most software can read the latter just fine, and other maintainers have preferred using those, but I'm delegating to maintainer taste here; if you think it's more important to be faithful to upstream, I'll switch em.
