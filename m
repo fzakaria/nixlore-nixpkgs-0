@@ -1,20 +1,29 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "kiriwalawren" <kiriwalawren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yara: 4.5.7 -> 4.5.8
-Date: Fri, 23 Oct 2026 21:04:23 +0000
-Message-ID: <578049.r5634428852@nixpkgs.nixlore.dev>
-In-Reply-To: <578049@nixpkgs.nixlore.dev>
-References: <578049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainerr: init at 3.31.0
+Date: Fri, 23 Oct 2026 21:05:46 +0000
+Message-ID: <577983.rc4364225676@nixpkgs.nixlore.dev>
+In-Reply-To: <577983.rc4364143289@nixpkgs.nixlore.dev>
+References: <577983@nixpkgs.nixlore.dev> <577983.rc4364143289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578049#pullrequestreview-5634428852
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577983#discussion_r4364225676
+X-GitHub-Login: kiriwalawren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ma/maintainerr/package.nix b/pkgs/by-name/ma/maintainerr/package.nix
+> @@ -0,0 +1,180 @@
+> [...]
+> +  meta = {
+> +    description = "Rules-based media library maintenance tool for Plex/Jellyfin";
+> +    homepage = "https://github.com/Maintainerr/Maintainerr";
+> +    changelog = "https://github.com/Maintainerr/Maintainerr/releases/tag/${finalAttrs.src.tag}";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ kiriwalawren ];
+> +    mainProgram = "maintainerr";
+> +    platforms = lib.platforms.linux;
 
-The PR's base branch is set to `master`, and this PR causes 615 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+I have not personally tested on darwin. I do not own a Mac. But it does seem to build on darwin: https://github.com/NixOS/nixpkgs/actions/runs/40008957577/job/120604196628?pr=577983
+
+What would be the process for verifying if it works on darwin if the author does not own a Mac?
