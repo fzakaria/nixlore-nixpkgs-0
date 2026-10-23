@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.photutils: 3.1.0 -> 3.1.1
-Date: Fri, 23 Oct 2026 15:38:17 +0000
-Message-ID: <577628.merged.1792769897@nixpkgs.nixlore.dev>
-In-Reply-To: <577628@nixpkgs.nixlore.dev>
-References: <577628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses: generate the bundled JustJ JRE's cacerts from cacert
+Date: Fri, 23 Oct 2026 15:38:47 +0000
+Message-ID: <577595.r5630675650@nixpkgs.nixlore.dev>
+In-Reply-To: <577595@nixpkgs.nixlore.dev>
+References: <577595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577628
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577595#pullrequestreview-5630675650
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7d0cb870bb9a4db9bee6ad20ef1917da59fe006.
+Approved.
+
+Thanks!
+
+Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
