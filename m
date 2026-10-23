@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyrejseplan: 1.0.9 -> 1.0.10
+Subject: Re: [PATCH 0/1] python3Packages.aioindiallsky: 0.1.6 -> 0.1.7
 Date: Fri, 23 Oct 2026 20:19:20 +0000
-Message-ID: <577842.merged.1792786760@nixpkgs.nixlore.dev>
-In-Reply-To: <577842@nixpkgs.nixlore.dev>
-References: <577842@nixpkgs.nixlore.dev>
+Message-ID: <577847.merged.1792786760@nixpkgs.nixlore.dev>
+In-Reply-To: <577847@nixpkgs.nixlore.dev>
+References: <577847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577847
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a2fcb9b2bc02eebf50eb67c76034e748dc6d6b8.
+Merged into master as ab3bbb46caac24f61fc8976eb66734edfa0277c2.
