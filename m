@@ -1,12 +1,12 @@
 From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_distro-info-data:_0.70_=E2=86=92_2026.10.12-1?=
-Date: Fri, 23 Oct 2026 10:08:27 +0000
-Message-ID: <577743.patch.c586c82da017@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_python3Packages.distro-info:_1.14_=E2=86=92_1.20?=
+Date: Fri, 23 Oct 2026 10:08:28 +0000
+Message-ID: <577743.patch.2ae443049894@nixpkgs.nixlore.dev>
 In-Reply-To: <577743@nixpkgs.nixlore.dev>
 References: <577743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577743/commits/c586c82da017b491f4f4830334aea6d31d9a308e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577743/commits/2ae443049894921294736ec4efc3b3bdb38dbee7
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
- pkgs/by-name/di/distro-info-data/package.nix | 4 ++--
+ pkgs/development/python-modules/distro-info/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/di/distro-info-data/package.nix b/pkgs/by-name/di/distro-info-data/package.nix
-index b35275fab16e..7c734422bfe8 100644
---- a/pkgs/by-name/di/distro-info-data/package.nix
-+++ b/pkgs/by-name/di/distro-info-data/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/distro-info/default.nix b/pkgs/development/python-modules/distro-info/default.nix
+index debef819aef3..dbb5549e12e5 100644
+--- a/pkgs/development/python-modules/distro-info/default.nix
++++ b/pkgs/development/python-modules/distro-info/default.nix
+@@ -9,14 +9,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "distro-info-data";
--  version = "0.70";
-+  version = "2026.10.12-1";
+ buildPythonPackage rec {
+   pname = "distro-info";
+-  version = "1.14";
++  version = "1.20";
+   pyproject = true;
  
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "debian";
-     repo = "distro-info-data";
-     tag = "debian/${finalAttrs.version}";
--    hash = "sha256-aTQak1meAqj/bTcw0Ky9xtYAuDISZ14EuOxwKsJZMhw=";
-+    hash = "sha256-4/DAT+YoNpoQo+eYUHFi+5vqHFRX2DvboLL1OcISEQE=";
+   # Not using fetchFromGitLab because it incorrectly sets
+   # SOURCE_DATE_EPOCH=315619200 (1980-01-02) and breaks tests.
+   src = fetchurl {
+     url = "https://salsa.debian.org/debian/distro-info/-/archive/debian/${version}/distro-info-debian-${version}.tar.gz";
+-    hash = "sha256-nRLTlDPnll1jvwfg9FSxs9TmImvQkn9DVqSRSOKTAGI=";
++    hash = "sha256-b2vrarnSAiPCiKLymwPANpvldCHyWoh5LZJU3BzpQ60=";
    };
  
-   makeFlags = [ "PREFIX=$(out)" ];
+   postPatch = ''
