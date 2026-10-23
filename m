@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacert: 3.126 -> 3.131.1
-Date: Fri, 23 Oct 2026 06:28:21 +0000
-Message-ID: <576347.c6358927190@nixpkgs.nixlore.dev>
-In-Reply-To: <576347@nixpkgs.nixlore.dev>
-References: <576347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] game-music-emu: apply patch for CVE-2026-111152
+Date: Fri, 23 Oct 2026 07:05:20 +0000
+Message-ID: <576375.merged.1792739120@nixpkgs.nixlore.dev>
+In-Reply-To: <576375@nixpkgs.nixlore.dev>
+References: <576375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576347#issuecomment-6358927190
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576375
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-next-26.05`:
-- #577683
+Merged into staging as 71f16d18fbfe0ae01f4ae1170215ae7f8291c326.
