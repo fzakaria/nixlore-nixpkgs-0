@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.labelbox: 7.12.0 -> 7.17.0
-Date: Fri, 23 Oct 2026 00:01:02 +0000
-Message-ID: <577575.patch.29930bdc8035@nixpkgs.nixlore.dev>
-In-Reply-To: <577575@nixpkgs.nixlore.dev>
-References: <577575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 155.0.4283.62 -> 156.0.4314.42
+Date: Fri, 23 Oct 2026 00:01:44 +0000
+Message-ID: <577572.c6354040688@nixpkgs.nixlore.dev>
+In-Reply-To: <577572@nixpkgs.nixlore.dev>
+References: <577572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577575/commits/29930bdc80355ed2bd2050b8f7c7a508ec2d5b72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577572#issuecomment-6354040688
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/labelbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
-index 1eea40eb1e0e..2e1da1f5ef85 100644
---- a/pkgs/development/python-modules/labelbox/default.nix
-+++ b/pkgs/development/python-modules/labelbox/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "labelbox";
--  version = "7.12.0";
-+  version = "7.17.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Labelbox";
-     repo = "labelbox-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-a3G9Jl1IfbLyI7RZY32zZTbPg8EpSZUrNy12A01Y+Qc=";
-+    hash = "sha256-GGzB/Ik9jS1JjRXCvc3sURKnMKqwb6aqhGR6yHxnegE=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/labelbox";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577572`
+Commit: `0e83329b3d6df7311017cf23303cdbd01c2a4ebe`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- msedgedriver
+- microsoft-edge
