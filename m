@@ -1,10 +1,12 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_xkeyboard-config:_2.48_=E2=86=92_2.49?=
-Date: Fri, 23 Oct 2026 23:47:15 +0000
-Message-ID: <578094@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_xkeyboard-config:_2.48_=E2=86=92_2.49?=
+Date: Fri, 23 Oct 2026 23:47:16 +0000
+Message-ID: <578094.patch.0d1293192b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <578094@nixpkgs.nixlore.dev>
+References: <578094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578094/commits/0d1293192b7b5f244e8ced64287ba33f8ead4888
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,62 @@ Content-Transfer-Encoding: 8bit
 
 https://lists.x.org/archives/xorg-announce/2026-October/003758.html
 https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/compare/xkeyboard-config-2.48...xkeyboard-config-2.49
-
-cc @trofi
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Tested that [193cc6c8f7294976bf3b247caa434e3174e6727b](https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/commit/193cc6c8f7294976bf3b247caa434e3174e6727b) fixes the `shift`+numpad regression (the [later changes](https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/compare/193cc6c8f7294976bf3b247caa434e3174e6727b...xkeyboard-config-2.49) are inconsequential). Did not notice anything amiss when overriding it in `environment.sessionVariables.XKB_CONFIG_ROOT`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578094
-base-commit: 201efbb6e428bb606911f08f15844f822e6abc1e
+ pkgs/by-name/xk/xkeyboard-config/package.nix | 26 ++++++++------------
+ 1 file changed, 10 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/xk/xkeyboard-config/package.nix b/pkgs/by-name/xk/xkeyboard-config/package.nix
+index 685de9619f8c..cf93fe8e0946 100644
+--- a/pkgs/by-name/xk/xkeyboard-config/package.nix
++++ b/pkgs/by-name/xk/xkeyboard-config/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitLab,
+   pkg-config,
+   meson,
+   ninja,
+@@ -9,15 +9,18 @@
+   perl,
+   libxslt,
+   gettext,
+-  writeScript,
++  gitUpdater,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xkeyboard-config";
+-  version = "2.48";
++  version = "2.49";
+ 
+-  src = fetchurl {
+-    url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-t3BBMk8BCfdxYe5DdD/gS6pIWGavhGDTHkdq0/dkj9U=";
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "xkeyboard-config";
++    repo = "xkeyboard-config";
++    tag = "xkeyboard-config-${finalAttrs.version}";
++    hash = "sha256-55CigEgcPNc3YQlwFVKv+fV5W9JYwnsi9ZPgs13Z14w=";
+   };
+ 
+   strictDeps = true;
+@@ -48,16 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
+-    updateScript = writeScript "update-${finalAttrs.pname}" ''
+-      #!/usr/bin/env nix-shell
+-      #!nix-shell -i bash -p common-updater-scripts
+-
+-      version="$(list-directory-versions --pname ${finalAttrs.pname} \
+-        --url https://xorg.freedesktop.org/releases/individual/data/xkeyboard-config/ \
+-        | sort -V | tail -n1)"
+-
+-      update-source-version ${finalAttrs.pname} "$version"
+-    '';
++    updateScript = gitUpdater { };
+   };
+ 
+   meta = {
