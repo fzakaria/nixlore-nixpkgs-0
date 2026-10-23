@@ -1,19 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc: Split output derivation
-Date: Fri, 23 Oct 2026 21:22:31 +0000
-Message-ID: <577522.r5634584745@nixpkgs.nixlore.dev>
-In-Reply-To: <577522@nixpkgs.nixlore.dev>
-References: <577522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btcd: 0.26.2 -> 0.27.0
+Date: Fri, 23 Oct 2026 21:27:23 +0000
+Message-ID: <577165.merged.1792790843@nixpkgs.nixlore.dev>
+In-Reply-To: <577165@nixpkgs.nixlore.dev>
+References: <577165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577522#pullrequestreview-5634584745
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577165
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looking good now, google-cloud-cpp is building along with some other dependers such as phpExtensions.grpc and syslog-ng. CMake files seem to be fixed now, and I checked the pkgconfig files as well and they seem to refer to the correct out/dev paths.
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Merged into master as 1887892399298e6fb1bddae0f3e9bca25ea02927.
