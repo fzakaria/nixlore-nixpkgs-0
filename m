@@ -1,47 +1,51 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electrum: fix build without Qt
-Date: Fri, 23 Oct 2026 16:08:41 +0000
-Message-ID: <577931.patch.058c4102b5c2@nixpkgs.nixlore.dev>
-In-Reply-To: <577931@nixpkgs.nixlore.dev>
-References: <577931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.adext: 0.4.7 -> 0.4.8
+Date: Fri, 23 Oct 2026 16:08:50 +0000
+Message-ID: <577932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577931/commits/058c4102b5c2e6f921c3203fb553fcdad33f3078
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577932
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electrum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/ajschmidt8/adext/compare/v0.4.7...v0.4.8
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 784ef9e8be4c..176f5b4614b1 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -52,7 +52,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-       cryptography
-       dnspython
-       jsonrpclib-pelix
--      matplotlib
-       pbkdf2
-       protobuf
-       pysocks
-@@ -76,6 +75,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-       bitbox02
-     ]
-     ++ lib.optionals enableQt [
-+      matplotlib
-       pyqt6
-       qdarkstyle
-     ];
-@@ -93,7 +93,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     python3.pkgs.pyqt6
-   ];
-   disabledTestPaths = lib.optionals (!enableQt) [
--    "tests/test_qml_types.py"
-+    "tests/qml"
-   ];
- 
-   postPatch =
+Changelog: https://github.com/ajschmidt8/adext/releases/tag/v0.4.8
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577932
+base-commit: 9f32a64127b439cab210662b53997ecaa516512f
