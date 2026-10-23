@@ -1,43 +1,40 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.authlib: update gh org
-Date: Fri, 23 Oct 2026 13:30:49 +0000
-Message-ID: <577861.patch.3e50230c19af@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.authlib: 1.8.0 -> 1.9.1
+Date: Fri, 23 Oct 2026 13:30:50 +0000
+Message-ID: <577861.patch.ea47d3a7d2d8@nixpkgs.nixlore.dev>
 In-Reply-To: <577861@nixpkgs.nixlore.dev>
 References: <577861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577861/commits/3e50230c19afa4d4155744976db80cda7a96a948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577861/commits/ea47d3a7d2d83caf4a22663d0e911319ac88aa16
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has moved to authlib/authlib for a while.
+https://tracker.security.nixos.org/issues/NIXPKGS-2026-3145
 ---
- pkgs/development/python-modules/authlib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/authlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
-index a0dee56e3a0b..844681d51ddc 100644
+index 844681d51ddc..470a782b3762 100644
 --- a/pkgs/development/python-modules/authlib/default.nix
 +++ b/pkgs/development/python-modules/authlib/default.nix
-@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
+@@ -21,14 +21,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "authlib";
+-  version = "1.8.0";
++  version = "1.9.1";
    pyproject = true;
  
    src = fetchFromGitHub {
--    owner = "lepture";
-+    owner = "authlib";
+     owner = "authlib";
      repo = "authlib";
      tag = "v${finalAttrs.version}";
-     hash = "sha256-/RfE5RKzQnZRe+V3ZTBu+890tV1Ybcd8SnazKMG0jQc=";
-@@ -88,8 +88,8 @@ buildPythonPackage (finalAttrs: {
- 
-   meta = {
-     description = "Library for building OAuth and OpenID Connect servers";
--    homepage = "https://github.com/lepture/authlib";
--    changelog = "https://github.com/lepture/authlib/blob/${finalAttrs.src.tag}/docs/upgrades/changelog.rst";
-+    homepage = "https://github.com/authlib/authlib";
-+    changelog = "https://github.com/authlib/authlib/blob/${finalAttrs.src.tag}/docs/upgrades/changelog.rst";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ flokli ];
+-    hash = "sha256-/RfE5RKzQnZRe+V3ZTBu+890tV1Ybcd8SnazKMG0jQc=";
++    hash = "sha256-8n08XIR8+okoF6AEEMxYrKnfbXJCCNuRvfPR/RisRls=";
    };
+ 
+   build-system = [ setuptools ];
