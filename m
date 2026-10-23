@@ -1,19 +1,63 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debianutils: 5.23.2 -> 5.24
-Date: Fri, 23 Oct 2026 05:20:43 +0000
-Message-ID: <557210.r5624216020@nixpkgs.nixlore.dev>
-In-Reply-To: <557210@nixpkgs.nixlore.dev>
-References: <557210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musicus: 0.1.0 -> 0.2.0
+Date: Fri, 23 Oct 2026 05:23:38 +0000
+Message-ID: <557249.c6358062443@nixpkgs.nixlore.dev>
+In-Reply-To: <557249@nixpkgs.nixlore.dev>
+References: <557249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557210#pullrequestreview-5624216020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557249#issuecomment-6358062443
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Command: `nixpkgs-review pr 557249`
+Commit: [`20572f0c48021baf74dc89745a7ea3f8f9b07270`](https://github.com/NixOS/nixpkgs/commit/20572f0c48021baf74dc89745a7ea3f8f9b07270) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/20572f0c48021baf74dc89745a7ea3f8f9b07270..pull/557249/head))
+Merge: [`e752dfdc22f04d79894c585af5a571ebb58963c8`](https://github.com/NixOS/nixpkgs/commit/e752dfdc22f04d79894c585af5a571ebb58963c8)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39904543093/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/5vligz8g7bcqzh0lilhpj6apn4ip7dj4-musicus-0.2.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/wf77sfx4yvgspi9awrq1cdfmgjqvibvq-musicus-0.2.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- musicus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- musicus
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
