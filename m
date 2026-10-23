@@ -1,83 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fpdf2: 2.8.5 -> 2.8.9
-Date: Fri, 23 Oct 2026 20:30:24 +0000
-Message-ID: <578038.patch.1010a1131c46@nixpkgs.nixlore.dev>
-In-Reply-To: <578038@nixpkgs.nixlore.dev>
-References: <578038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.model-bakery: 1.24.0 -> 1.24.2
+Date: Fri, 23 Oct 2026 20:31:10 +0000
+Message-ID: <578032.r5634110405@nixpkgs.nixlore.dev>
+In-Reply-To: <578032@nixpkgs.nixlore.dev>
+References: <578032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578038/commits/1010a1131c4637b294b3a2f455c933192d35e5de
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578032#pullrequestreview-5634110405
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/fpdf2/compare/2.8.5...2.8.9
+Changes requested.
 
-Changelog: https://github.com/py-pdf/fpdf2/blob/2.8.9/CHANGELOG.md
-(cherry picked from commit 6a8fe006ddacd9b563502c764ef22ccb2cb89006)
-
-Reason: Resolves #577781 (CVE-2026-114610 CVE-2026-114609)
----
- pkgs/development/python-modules/fpdf2/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fpdf2/default.nix b/pkgs/development/python-modules/fpdf2/default.nix
-index 7bff450f4e34..888b5e0b7381 100644
---- a/pkgs/development/python-modules/fpdf2/default.nix
-+++ b/pkgs/development/python-modules/fpdf2/default.nix
-@@ -1,12 +1,12 @@
- {
-   lib,
-+  brotli,
-   buildPythonPackage,
-   camelot,
-   defusedxml,
-   fetchFromGitHub,
-   fonttools,
-   lxml,
--  pikepdf,
-   pillow,
-   pytest-cov-stub,
-   pytestCheckHook,
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "fpdf2";
--  version = "2.8.5";
-+  version = "2.8.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "py-pdf";
-     repo = "fpdf2";
-     tag = version;
--    hash = "sha256-LQZ7OMfL+PFxEc7q/dSw+YJoKr+eYEaZF8XCzd7AdBI=";
-+    hash = "sha256-bMVi0ZNV9Al9dxH8t801y4zkJpNmQUVTeMoOh+DDzFA=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -36,9 +36,9 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    brotli
-     camelot
-     lxml
--    pikepdf
-     pytest-cov-stub
-     pytestCheckHook
-     qrcode
-@@ -53,10 +53,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     "test_png_url" # tries to download file
-     "test_page_background" # tries to download file
--    "test_share_images_cache" # uses timing functions
--    "test_bidi_character" # tries to download file
--    "test_bidi_conformance" # tries to download file
--    "test_insert_jpg_jpxdecode" # JPEG2000 is broken
-+    "test_twitter_emoji_shaping" # hash mismatch
-+    "test_twitter_emoji_text" # hash mismatch
-   ];
- 
-   meta = {
+The PR's base branch is set to `master`, and this PR causes 991 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
