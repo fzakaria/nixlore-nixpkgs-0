@@ -1,186 +1,98 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/40] nixos/test-driver: test interactive nspawn X11
-Date: Fri, 23 Oct 2026 05:35:15 +0000
-Message-ID: <577672.patch.2d3192e5e50c@nixpkgs.nixlore.dev>
-In-Reply-To: <577672@nixpkgs.nixlore.dev>
-References: <577672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.5.6 -> 6.5.8
+Date: Fri, 23 Oct 2026 05:35:16 +0000
+Message-ID: <577669.c6358211832@nixpkgs.nixlore.dev>
+In-Reply-To: <577669@nixpkgs.nixlore.dev>
+References: <577669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577672/commits/2d3192e5e50c74268770629406a80cf520a66a61
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577669#issuecomment-6358211832
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Type through TigerVNC and check that closing it leaves the container
-running. Use Xvfb to exercise the viewer without a host desktop.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Codex, GPT-6.1-Sol medium
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 577669`
+Commit: [`67410e86f51acc59ef20aee882e6310cfcdc7030`](https://github.com/NixOS/nixpkgs/commit/67410e86f51acc59ef20aee882e6310cfcdc7030) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67410e86f51acc59ef20aee882e6310cfcdc7030..pull/577669/head))
+Merge: [`ae684d0c104f6cc34ba00e8d6473620b2d5d36fe`](https://github.com/NixOS/nixpkgs/commit/ae684d0c104f6cc34ba00e8d6473620b2d5d36fe)
+
+Triggered by @Misaka13514 (54669781)
+Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/39905203445/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/zmbv9qx8njd00n2sy72sgw83crl4v60z-armitage-1.0-unstable-2022-12-05 \
+  /nix/store/rbsgmqz87f0z7rdzn0km1v98gmw4bm82-nmapautomator-0-unstable-2021-04-10 \
+  /nix/store/pxcr5i7zw5464d4pslkhj2mq3afwjzcm-social-engineer-toolkit-8.0.3 \
+  /nix/store/a0mn7cl10vhb7gcq7ll269y87inh5acy-metasploit-framework-6.5.8 \
+  /nix/store/l5m2z6xdbfwrwb4gir8629p7cdnb0bk0-msfpc-1.4.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/6mvgf0cfkld5j76z24aclw0lxs9nmhgj-msfpc-1.4.5 \
+  /nix/store/y42j44lrz5696yhx0d86kmxr9md36s0b-metasploit-framework-6.5.8 \
+  /nix/store/y0q0pvkg34wsqxp4zil6wr2zsj49rab6-nmapautomator-0-unstable-2021-04-10 \
+  /nix/store/hj2n33d5w8jh9rcbs38ids1gjw16jp6q-armitage-1.0-unstable-2022-12-05 \
+  /nix/store/25yffz179pyznflr4dbwsm9ifl06gddc-social-engineer-toolkit-8.0.3
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/g1rk5q2rg0907q7xf2y7vbfk3qha69kb-metasploit-framework-6.5.8 \
+  /nix/store/djvyrbwqgczx5cjqgxpxvflp8pq3z60c-armitage-1.0-unstable-2022-12-05 \
+  /nix/store/f2xyc3wxhl04n884jf3lx25z3ywd9zx6-msfpc-1.4.5 \
+  /nix/store/nr2kr7cbk2prp7lxwhfysbj8074qzcn5-social-engineer-toolkit-8.0.3 \
+  /nix/store/lfm5h8528c57cvgdxvagcw8rsldjd4gz-nmapautomator-0-unstable-2021-04-10
+```
 ---
- nixos/lib/test-driver/default.nix             |   7 +-
- nixos/tests/all-tests.nix                     |   1 +
- .../nixos-test-driver/nspawn-interactive.nix  | 125 ++++++++++++++++++
- 3 files changed, 131 insertions(+), 2 deletions(-)
- create mode 100644 nixos/tests/nixos-test-driver/nspawn-interactive.nix
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
 
-diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
-index ad3a877e07a5..2c06392d065a 100644
---- a/nixos/lib/test-driver/default.nix
-+++ b/nixos/lib/test-driver/default.nix
-@@ -71,8 +71,11 @@ buildPythonApplication {
-     tesseract4
-   ];
- 
--  # containers test requires extra nix features that are not available in ofborg.
--  passthru.tests = removeAttrs nixosTests.nixos-test-driver [ "containers" ];
-+  # containers tests require extra nix features that are not available in ofborg.
-+  passthru.tests = removeAttrs nixosTests.nixos-test-driver [
-+    "containers"
-+    "nspawn-interactive"
-+  ];
- 
-   doCheck = true;
- 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 582c447f3f24..ba8681f63f23 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -197,6 +197,7 @@ in
-     ssh-backdoor = runTestOn [ "x86_64-linux" ] ./nixos-test-driver/ssh-backdoor.nix;
-     console-log = runTest ./nixos-test-driver/console-log.nix;
-     containers = runTest ./nixos-test-driver/containers.nix;
-+    nspawn-interactive = runTest ./nixos-test-driver/nspawn-interactive.nix;
-     nspawn-daemon-reexec-dbus = runTest ./nspawn-daemon-reexec-dbus.nix;
-     multi-arch-test = runTest ./nixos-test-driver/multi-arch-test.nix;
-     skip-typecheck = runTest ./nixos-test-driver/skip-typecheck.nix;
-diff --git a/nixos/tests/nixos-test-driver/nspawn-interactive.nix b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
-new file mode 100644
-index 000000000000..0fa23b36ec64
---- /dev/null
-+++ b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
-@@ -0,0 +1,125 @@
-+{
-+  config,
-+  hostPkgs,
-+  lib,
-+  ...
-+}:
-+let
-+  # This test script loads the nested driver's configuration.
-+  # Give that driver an empty script to avoid a circular store reference.
-+  interactiveConfig = hostPkgs.writers.writeJSON "interactive-driver-config.json" (
-+    config.interactive.driverConfiguration // { test_script = hostPkgs.emptyFile; }
-+  );
-+in
-+{
-+  name = "nspawn-interactive";
-+  meta.teams = [ lib.teams.test-driver ];
-+
-+  containers.machine = {
-+    imports = [ ../common/x11.nix ];
-+    virtualisation.vlans = [ ];
-+  };
-+
-+  # Run a nested interactive driver under Xvfb, type into the container through
-+  # TigerVNC, and check that closing the viewer leaves the container running.
-+  testScript = ''
-+    import datetime as dt
-+    import os
-+    import subprocess
-+    from collections.abc import Iterator
-+    from contextlib import contextmanager
-+
-+    from test_driver.driver import Driver, load_driver_configuration
-+
-+    def xdotool(*args: str) -> str:
-+        return subprocess.check_output(
-+            ["${lib.getExe hostPkgs.xdotool}", *args], text=True, timeout=30
-+        ).strip()
-+
-+    def wait_for_host_display() -> None:
-+        def can_connect(_last_try: bool) -> bool:
-+            return subprocess.call(
-+                ["${lib.getExe hostPkgs.xdotool}", "getdisplaygeometry"],
-+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-+            ) == 0
-+
-+        retry(can_connect, timeout=dt.timedelta(seconds=30))
-+
-+    def wait_for_viewer() -> str:
-+        return xdotool(
-+            "search", "--sync", "--onlyvisible", "--name",
-+            r"machine \(nspawn\)",
-+        )
-+
-+    def open_guest_terminal(machine: NspawnMachine) -> None:
-+        # Keep the shell prompt from replacing the terminal's window title.
-+        machine.execute("xterm -title input-test -e bash --noprofile --norc >&2 &")
-+        machine.wait_for_window("input-test", timeout=dt.timedelta(seconds=30))
-+
-+    def focus_terminal_in_viewer(machine: NspawnMachine, window: str) -> None:
-+        xdotool("windowraise", window)
-+        xdotool("windowfocus", "--sync", window)
-+        xdotool("mousemove", "--window", window, "150", "200")
-+        xdotool("click", "1")
-+
-+        machine.wait_until_succeeds(
-+            'test "$(xdotool getwindowfocus getwindowname)" = input-test',
-+            timeout=dt.timedelta(seconds=30),
-+        )
-+
-+    def run_command_in_terminal(
-+        machine: NspawnMachine, window: str, command: str
-+    ) -> None:
-+        focus_terminal_in_viewer(machine, window)
-+        xdotool("type", "--delay", "50", command)
-+        xdotool("key", "Return")
-+
-+    @contextmanager
-+    def test_display() -> Iterator[None]:
-+        # Keep the viewer visible while debugging the outer test interactively.
-+        if driver.interactive and os.environ.get("DISPLAY"):
-+            yield
-+            return
-+
-+        previous_display = os.environ.get("DISPLAY")
-+        with subprocess.Popen([
-+            "${lib.getExe' hostPkgs.xorg-server "Xvfb"}", ":99", "-screen", "0", "1280x1024x24", "-ac",
-+        ]) as display:
-+            os.environ["DISPLAY"] = ":99"
-+            try:
-+                yield
-+            finally:
-+                display.terminate()
-+                if previous_display is None:
-+                    os.environ.pop("DISPLAY", None)
-+                else:
-+                    os.environ["DISPLAY"] = previous_display
-+
-+    with test_display():
-+        wait_for_host_display()
-+
-+        with Driver(
-+            config=load_driver_configuration("${interactiveConfig}"),
-+            out_dir=driver.out_dir,
-+            logger=driver.logger,
-+            interactive=True,
-+        ) as interactive:
-+            machine = interactive.machines_nspawn[0]
-+            machine.start()
-+
-+            with subtest("type through the viewer"):
-+                window = wait_for_viewer()
-+                machine.fail("ss -H -lntp | grep -w x11vnc")
-+                open_guest_terminal(machine)
-+                run_command_in_terminal(machine, window, "echo viewer-input > /tmp/viewer-input")
-+                machine.wait_until_succeeds(
-+                    "grep -qx viewer-input /tmp/viewer-input",
-+                    timeout=dt.timedelta(seconds=30),
-+                )
-+
-+            with subtest("closing the viewer leaves the container running"):
-+                xdotool("windowclose", window)
-+                machine.wait_until_fails("pgrep -x x11vnc")
-+                machine.succeed("test -s /tmp/viewer-input")
-+  '';
-+}
+- metasploit
+- nmapautomator
+- msfpc
+- armitage
+- social-engineer-toolkit
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- metasploit
+- nmapautomator
+- msfpc
+- armitage
+- social-engineer-toolkit
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 5 packages built:
+
+- armitage
+- metasploit
+- msfpc
+- nmapautomator
+- social-engineer-toolkit
