@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umami: 3.4.0 -> 3.4.1
-Date: Fri, 23 Oct 2026 12:52:45 +0000
-Message-ID: <577748.merged.1792759965@nixpkgs.nixlore.dev>
-In-Reply-To: <577748@nixpkgs.nixlore.dev>
-References: <577748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] umami: 3.4.0 -> 3.4.1
+Date: Fri, 23 Oct 2026 12:53:17 +0000
+Message-ID: <577843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577748
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577843
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7a39e27784618138c6c975356d115b3df4df0cf.
+Bot-based backport to `release-26.05`, triggered by a label in #577748.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577843
+base-commit: 6d0b3309c5a344d5ba073e0b5d136227bb571d8b
