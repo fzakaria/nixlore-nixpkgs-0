@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libipt: enable strictDeps
-Date: Fri, 23 Oct 2026 11:57:08 +0000
-Message-ID: <577816.patch.f97cf841397f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libipt: enable structuredAttrs
+Date: Fri, 23 Oct 2026 11:57:09 +0000
+Message-ID: <577816.patch.87e5ac7ef421@nixpkgs.nixlore.dev>
 In-Reply-To: <577816@nixpkgs.nixlore.dev>
 References: <577816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577816/commits/f97cf841397face006c34b1aa4cc0c851bceb968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577816/commits/87e5ac7ef421fd54bd69a247285bec6f00b59778
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/li/libipt/package.nix b/pkgs/by-name/li/libipt/package.nix
-index aa7b8266e89a..8a1299ed83b6 100644
+index 8a1299ed83b6..c662c216cce5 100644
 --- a/pkgs/by-name/li/libipt/package.nix
 +++ b/pkgs/by-name/li/libipt/package.nix
-@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ cmake ];
-   buildInputs = lib.optional stdenv.hostPlatform.isFreeBSD freebsd.libstdthreads;
- 
-+  strictDeps = true;
-+
-   env = lib.optionalAttrs stdenv.hostPlatform.isFreeBSD {
+@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
      NIX_LDFLAGS = "-lstdthreads";
    };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     changelog = "https://github.com/intel/libipt/releases/tag/v${finalAttrs.version}";
+     description = "Intel Processor Trace decoder library";
