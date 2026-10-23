@@ -1,59 +1,272 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/40] nixos-install-tools: handle spaces in mount paths
-Date: Fri, 23 Oct 2026 05:34:59 +0000
-Message-ID: <577672.patch.ae813a00c8bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/40] nixos/test-driver: share graphical helpers
+Date: Fri, 23 Oct 2026 05:35:00 +0000
+Message-ID: <577672.patch.0ef5d5f2f089@nixpkgs.nixlore.dev>
 In-Reply-To: <577672@nixpkgs.nixlore.dev>
 References: <577672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577672/commits/ae813a00c8bc450a61c453152ed70ea165c8fb8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577672/commits/0ef5d5f2f089d8ad578fc17ff7dca4fbd2226966
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If a btrfs or bcachefs mountpoint has a space or some other special
-characters, these will mangle the command that nixos-generate-config
-runs to get information about the mount.  Avoid this by switching from
-the "magic" form of calling the `open` function to the "three-argument"
-form, where each command argument is specified separately.
+Window queries and screenshot/OCR helpers only depend on the common
+machine interface, but currently live on QemuMachine. Nspawn tests
+therefore fail type checking with errors such as:
 
-https://perldoc.perl.org/functions/open#Whitespace-and-special-characters-in-the-filename-argument
+    NspawnMachine has no attribute wait_for_window
 
-Fixes #491738
+Move the helpers to BaseMachine without changing their implementations.
+Keep a default unsupported screenshot backend so other machine types
+remain constructible until they provide one.
+
+Assisted-by: Codex gpt-5.6-sol xhigh
 ---
- nixos/modules/installer/tools/nixos-generate-config.pl | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../src/test_driver/machine/__init__.py       | 218 +++++++++---------
+ 1 file changed, 112 insertions(+), 106 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index 96d0d68e5c93..ac406d2dfce3 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -24,8 +24,7 @@ sub uniq {
- }
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index 596627a79491..dd46ca69b563 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -596,6 +596,118 @@ class BaseMachine(ABC):
+         with self.nested(f"waiting for file '{filename}'"):
+             retry(check_file, as_timedelta(timeout))
  
- sub runCommand {
--    my ($cmd) = @_;
--    open FILE, "$cmd 2>&1 |" or die "Failed to execute: $cmd\n";
-+    open FILE, "-|", @_ or die "Failed to execute: @_\n";
-     my @ret = <FILE>;
-     close FILE;
-     return ($?, @ret);
-@@ -458,7 +457,7 @@ EOF
++    def get_window_names(self) -> list[str]:
++        return self.succeed(
++            r"xwininfo -root -tree | sed 's/.*0x[0-9a-f]* \"\([^\"]*\)\".*/\1/; t; d'"
++        ).splitlines()
++
++    def wait_for_window(
++        self, regexp: str, timeout: Duration = dt.timedelta(minutes=15)
++    ) -> None:
++        """
++        Wait until an X11 window has appeared whose name matches the given
++        regular expression, e.g., `wait_for_window("Terminal")`.
++        """
++        _warn_if_numeric_duration(timeout, "wait_for_window")
++        pattern = re.compile(regexp)
++
++        def window_is_visible(last_try: bool) -> bool:
++            names = self.get_window_names()
++            if last_try:
++                self.log(
++                    f"Last chance to match {regexp} on the window list,"
++                    + " which currently contains: "
++                    + ", ".join(names)
++                )
++            return any(pattern.search(name) for name in names)
++
++        with self.nested("waiting for a window to appear"):
++            retry(window_is_visible, as_timedelta(timeout))
++
++    @contextmanager
++    def _managed_screenshot(self) -> Generator[Path]:
++        raise MachineError(f"Screenshots are not supported by {type(self).__name__}")
++        yield Path()
++
++    def screenshot(self, filename: str) -> None:
++        """
++        Take a picture of the display of the machine, in PNG format.
++        The screenshot will be available in the derivation output.
++        """
++        if "." not in filename:
++            filename += ".png"
++        if "/" not in filename:
++            filename = os.path.join(self.out_dir, filename)
++
++        with self.nested(
++            f"making screenshot {filename}",
++            {"image": os.path.basename(filename)},
++        ):
++            with self._managed_screenshot() as screenshot_path:
++                ret = subprocess.run(
++                    f"pnmtopng '{screenshot_path}' > '{filename}'", shell=True
++                )
++                if ret.returncode != 0:
++                    raise MachineError(
++                        f"Cannot convert screenshot (pnmtopng returned code {ret.returncode})"
++                    )
++
++    def get_screen_text_variants(self) -> list[str]:
++        """
++        Return a list of different interpretations of what is currently
++        visible on the machine's screen using optical character
++        recognition. The number and order of the interpretations is not
++        specified and is subject to change, but if no exception is raised at
++        least one will be returned.
++
++        ::: {.note}
++        This requires [`enableOCR`](#test-opt-enableOCR) to be set to `true`.
++        :::
++        """
++        with self._managed_screenshot() as screenshot_path:
++            return perform_ocr_variants_on_screenshot(screenshot_path)
++
++    def get_screen_text(self) -> str:
++        """
++        Return a textual representation of what is currently visible on the
++        machine's screen using optical character recognition.
++
++        ::: {.note}
++        This requires [`enableOCR`](#test-opt-enableOCR) to be set to `true`.
++        :::
++        """
++        with self._managed_screenshot() as screenshot_path:
++            return perform_ocr_on_screenshot(screenshot_path)
++
++    def wait_for_text(
++        self, regex: str, timeout: Duration = dt.timedelta(minutes=15)
++    ) -> None:
++        """
++        Wait until the supplied regular expressions matches the textual
++        contents of the screen by using optical character recognition (see
++        `get_screen_text` and `get_screen_text_variants`).
++
++        ::: {.note}
++        This requires [`enableOCR`](#test-opt-enableOCR) to be set to `true`.
++        :::
++        """
++
++        _warn_if_numeric_duration(timeout, "wait_for_text")
++
++        def screen_matches(last_try: bool) -> bool:
++            variants = self.get_screen_text_variants()
++            for text in variants:
++                if re.search(regex, text) is not None:
++                    return True
++
++            if last_try:
++                self.log(f"Last OCR attempt failed. Text was: {variants}")
++
++            return False
++
++        with self.nested(f"waiting for {regex} to appear on screen"):
++            retry(screen_matches, as_timedelta(timeout))
++
+     def wait_for_open_port(
+         self,
+         port: int,
+@@ -1199,84 +1311,6 @@ class QemuMachine(BaseMachine):
+             self.send_monitor_command(f"screendump {screenshot_path}")
+             yield screenshot_path
  
-     # Is this a btrfs filesystem?
-     if ($fsType eq "btrfs") {
--        my ($status, @info) = runCommand("@btrfs@ subvol show $rootDir$mountPoint");
-+        my ($status, @info) = runCommand("@btrfs@", "subvol", "show", "$rootDir$mountPoint");
-         if ($status != 0 || join("", @info) =~ /ERROR:/) {
-             die "Failed to retrieve subvolume info for $mountPoint\n";
-         }
-@@ -505,7 +504,7 @@ EOF
-     # This should work for single and multi-device systems.
-     # still needs subvolume support
-     if ($fsType eq "bcachefs") {
--        my ($status, @info) = runCommand("@bcachefs@ fs usage $rootDir$mountPoint");
-+        my ($status, @info) = runCommand("@bcachefs@", "fs", "usage", "$rootDir$mountPoint");
-         my $UUID = $info[0];
+-    def screenshot(self, filename: str) -> None:
+-        """
+-        Take a picture of the display of the virtual machine, in PNG format.
+-        The screenshot will be available in the derivation output.
+-        """
+-        if "." not in filename:
+-            filename += ".png"
+-        if "/" not in filename:
+-            filename = os.path.join(self.out_dir, filename)
+-
+-        with self.nested(
+-            f"making screenshot {filename}",
+-            {"image": os.path.basename(filename)},
+-        ):
+-            with self._managed_screenshot() as screenshot_path:
+-                ret = subprocess.run(
+-                    f"pnmtopng '{screenshot_path}' > '{filename}'", shell=True
+-                )
+-                if ret.returncode != 0:
+-                    raise MachineError(
+-                        f"Cannot convert screenshot (pnmtopng returned code {ret.returncode})"
+-                    )
+-
+-    def get_screen_text_variants(self) -> list[str]:
+-        """
+-        Return a list of different interpretations of what is currently
+-        visible on the machine's screen using optical character
+-        recognition. The number and order of the interpretations is not
+-        specified and is subject to change, but if no exception is raised at
+-        least one will be returned.
+-
+-        ::: {.note}
+-        This requires [`enableOCR`](#test-opt-enableOCR) to be set to `true`.
+-        :::
+-        """
+-        with self._managed_screenshot() as screenshot_path:
+-            return perform_ocr_variants_on_screenshot(screenshot_path)
+-
+-    def get_screen_text(self) -> str:
+-        """
+-        Return a textual representation of what is currently visible on the
+-        machine's screen using optical character recognition.
+-
+-        ::: {.note}
+-        This requires [`enableOCR`](#test-opt-enableOCR) to be set to `true`.
+-        :::
+-        """
+-        with self._managed_screenshot() as screenshot_path:
+-            return perform_ocr_on_screenshot(screenshot_path)
+-
+-    def wait_for_text(
+-        self, regex: str, timeout: Duration = dt.timedelta(minutes=15)
+-    ) -> None:
+-        """
+-        Wait until the supplied regular expressions matches the textual
+-        contents of the screen by using optical character recognition (see
+-        `get_screen_text` and `get_screen_text_variants`).
+-
+-        ::: {.note}
+-        This requires [`enableOCR`](#test-opt-enableOCR) to be set to `true`.
+-        :::
+-        """
+-        _warn_if_numeric_duration(timeout, "wait_for_text")
+-
+-        def screen_matches(last_try: bool) -> bool:
+-            variants = self.get_screen_text_variants()
+-            for text in variants:
+-                if re.search(regex, text) is not None:
+-                    return True
+-
+-            if last_try:
+-                self.log(f"Last OCR attempt failed. Text was: {variants}")
+-
+-            return False
+-
+-        with self.nested(f"waiting for {regex} to appear on screen"):
+-            retry(screen_matches, as_timedelta(timeout))
+-
+     def wait_for_console_text(
+         self, regex: str, timeout: Duration | None = None
+     ) -> None:
+@@ -1487,34 +1521,6 @@ class QemuMachine(BaseMachine):
+         with self.nested("waiting for the X11 server"):
+             retry(check_x, as_timedelta(timeout))
  
-         if ($status == 0 && $UUID =~ /^Filesystem:[ \t\n]*([0-9a-z-]+)/) {
+-    def get_window_names(self) -> list[str]:
+-        return self.succeed(
+-            r"xwininfo -root -tree | sed 's/.*0x[0-9a-f]* \"\([^\"]*\)\".*/\1/; t; d'"
+-        ).splitlines()
+-
+-    def wait_for_window(
+-        self, regexp: str, timeout: Duration = dt.timedelta(minutes=15)
+-    ) -> None:
+-        """
+-        Wait until an X11 window has appeared whose name matches the given
+-        regular expression, e.g., `wait_for_window("Terminal")`.
+-        """
+-        _warn_if_numeric_duration(timeout, "wait_for_window")
+-        pattern = re.compile(regexp)
+-
+-        def window_is_visible(last_try: bool) -> bool:
+-            names = self.get_window_names()
+-            if last_try:
+-                self.log(
+-                    f"Last chance to match {regexp} on the window list,"
+-                    + " which currently contains: "
+-                    + ", ".join(names)
+-                )
+-            return any(pattern.search(name) for name in names)
+-
+-        with self.nested("waiting for a window to appear"):
+-            retry(window_is_visible, as_timedelta(timeout))
+-
+     def forward_port(self, host_port: int = 8080, guest_port: int = 80) -> None:
+         """
+         Forward a TCP port on the host to a TCP port on the guest.
