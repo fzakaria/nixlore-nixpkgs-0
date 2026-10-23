@@ -1,15 +1,15 @@
-From: "joshperry" <joshperry@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.BerkeleyDB: Only downgrade libdb to db4 on darwin
-Date: Fri, 23 Oct 2026 17:14:46 +0000
-Message-ID: <577952.closed.1792775686@nixpkgs.nixlore.dev>
-In-Reply-To: <577952@nixpkgs.nixlore.dev>
-References: <577952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] uptime-kuma: 2.5.5 -> 2.5.6
+Date: Fri, 23 Oct 2026 17:19:22 +0000
+Message-ID: <577953.c6370628305@nixpkgs.nixlore.dev>
+In-Reply-To: <577953@nixpkgs.nixlore.dev>
+References: <577953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577952
-X-GitHub-Login: joshperry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577953#issuecomment-6370628305
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
