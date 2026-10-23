@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.logbook: 1.9.2 -> 1.10.1
-Date: Fri, 23 Oct 2026 12:44:53 +0000
-Message-ID: <551098.c6365175955@nixpkgs.nixlore.dev>
-In-Reply-To: <551098@nixpkgs.nixlore.dev>
-References: <551098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docling-core: 2.90.0 -> 2.92.0
+Date: Fri, 23 Oct 2026 14:31:30 +0000
+Message-ID: <551109.c6367301646@nixpkgs.nixlore.dev>
+In-Reply-To: <551109@nixpkgs.nixlore.dev>
+References: <551109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551098#issuecomment-6365175955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551109#issuecomment-6367301646
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 551098`
-Commit: [`50fb6605e4caeca17a95510546cd196f6e919059`](https://github.com/NixOS/nixpkgs/commit/50fb6605e4caeca17a95510546cd196f6e919059) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50fb6605e4caeca17a95510546cd196f6e919059..pull/551098/head))
-Merge: [`358f696a0209eb32e8e16671195102284d8f86d6`](https://github.com/NixOS/nixpkgs/commit/358f696a0209eb32e8e16671195102284d8f86d6)
+Command: `nixpkgs-review pr 551109`
+Commit: [`e3a9b824fe2878874bc57f3c06ec66ba70117e0c`](https://github.com/NixOS/nixpkgs/commit/e3a9b824fe2878874bc57f3c06ec66ba70117e0c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3a9b824fe2878874bc57f3c06ec66ba70117e0c..pull/551109/head))
+Merge: [`29b81211e6d6124e04a76fe18378b92a6eb0c26c`](https://github.com/NixOS/nixpkgs/commit/29b81211e6d6124e04a76fe18378b92a6eb0c26c)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39954728878/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39954546403/attempts/1
 
 Download packages from cache:
 
@@ -32,18 +32,26 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/1sdrl670q4mvjv7krvli42as63zsgf0n-python3.14-elastic-apm-6.26.2-dist \
-  /nix/store/vr1w80fja34clx6gj462swi20shhjdqh-pantalaimon-0.10.6-dist \
-  /nix/store/q9j8bz7w7rc8sjbfnjlrllzxf1jgkkq1-python3.14-logbook-1.10.1 \
-  /nix/store/5cb0b7w38bc5wkhrpnrcv7s48h85smn4-python3.13-elastic-apm-6.26.2 \
-  /nix/store/5rc6lyzc8cxgj5hbjfbg8650qcbh2pb9-python3.13-logbook-1.10.1-dist \
-  /nix/store/iwn5rn4fxil87nvvvlzzsarypxmgvmzx-python3.14-logbook-1.10.1-dist \
-  /nix/store/5ksyjq850g612y7laxrnvh2mm0hmas2f-pyfa-2.69.2 \
-  /nix/store/68cxwhggkmvp8k0vy3bm004n5g6bcrbc-python3.13-elastic-apm-6.26.2-dist \
-  /nix/store/408akk9bkzhrk1vrvxcylfqcnp61gr6z-cobang-2.8.0 \
-  /nix/store/r9ccj9sx27p51lzncdi4wn9wsfmnf8x9-python3.14-elastic-apm-6.26.2 \
-  /nix/store/5v0rl9dr1ilkx75cvfsk33gs828hb5mr-python3.13-logbook-1.10.1 \
-  /nix/store/a45zz4yljfzz2d5bp73mddq02nlary44-pantalaimon-0.10.6
+  /nix/store/ax7q0scypmg84glwbnhpbj185r0rrqrg-python3.14-llama-index-node-parser-docling-0.4.2 \
+  /nix/store/rb87az0nh38rcchf9vyl0dlxbfk14syf-python3.13-docling-parse-7.8.1-dist \
+  /nix/store/f7pxv6p1zcvrmjx79854zylw1m5wifdm-python3.13-llama-index-node-parser-docling-0.4.2 \
+  /nix/store/vbwa0w2sbmskihlvfl7fmddgl4y4kvmc-python3.13-docling-ibm-models-3.14.0 \
+  /nix/store/vgkwsy4ll0g2wbc2s1nn08yq8iz9qnzq-python3.14-docling-core-2.92.0-dist \
+  /nix/store/7whcgbj5c00awqnl0v7smdq6x3ahwzy4-python3.14-docling-core-2.92.0 \
+  /nix/store/xv1z1x1i0nv3hfvbyxd6chp2n1pdyn6x-python3.14-llama-index-node-parser-docling-0.4.2-dist \
+  /nix/store/33klikql8w7mdml4403zcz1lzmygpwj0-python3.13-deepsearch-toolkit-2.0.1-dist \
+  /nix/store/40z0gkffr4w0949qmz8g5kf2a5c6pyay-python3.14-docling-ibm-models-3.14.0-dist \
+  /nix/store/r87wp4b9qd5j0pdbdhg9rd9w2qf1y5d2-python3.13-docling-ibm-models-3.14.0-dist \
+  /nix/store/32qgr1q9z1gwqjp5xp2nzvadrrhgn4y0-python3.13-docling-core-2.92.0 \
+  /nix/store/mgla6xknqsjvgbpy5wxxsqawkk83f8c4-python3.13-docling-parse-7.8.1 \
+  /nix/store/jfd6cgsagr85asx2xhapza19xpj3b6yi-python3.14-docling-ibm-models-3.14.0 \
+  /nix/store/r1gim7g6ary21jpb4q3wknw59jhs8mwc-python3.13-docling-core-2.92.0-dist \
+  /nix/store/5rxazw8a2gwh4gwff90wxlb365gy83pz-python3.13-llama-index-node-parser-docling-0.4.2-dist \
+  /nix/store/zwmyvydlwz6k44ys0g0z6zc7559l4s28-python3.14-deepsearch-toolkit-2.0.1 \
+  /nix/store/yxr2q89bf52idzk5pil8fs1q1ny5jdkd-python3.14-docling-parse-7.8.1 \
+  /nix/store/5v60sdydq2zxj59y70hl3zz9n4sn29ff-python3.13-deepsearch-toolkit-2.0.1 \
+  /nix/store/ay34qnr4q7d3jlsgk1496amy2jmb4xbc-python3.14-docling-parse-7.8.1-dist \
+  /nix/store/bpmb84wyiarn11s2igfghn8k8r2cvqvv-python3.14-deepsearch-toolkit-2.0.1-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -53,18 +61,26 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/a4vc3jzh3klydprscl2nyd64c03wczl0-python3.14-elastic-apm-6.26.2-dist \
-  /nix/store/09is3ppfihdmarlhwf5q6m1ikg3j62cd-cobang-2.8.0 \
-  /nix/store/5hj2c6vrmyrcb2bzkrs77icf1frxz7jy-python3.13-elastic-apm-6.26.2 \
-  /nix/store/j7pl4591d9nmlsrwbljwczpi28kwfb2f-pantalaimon-0.10.6 \
-  /nix/store/548ffgvnhp4fa1y38z6svq6qffdjlv30-python3.13-elastic-apm-6.26.2-dist \
-  /nix/store/ls85gkjd3cj7ijxrbv29ayba0q1vjrs0-python3.13-logbook-1.10.1 \
-  /nix/store/vz1j1frrvkznssrq3bvznhp4w0vqr649-pantalaimon-0.10.6-dist \
-  /nix/store/rg2v8ivlkxi2v3l6n4sf9m91mjvwkdgq-python3.14-logbook-1.10.1 \
-  /nix/store/2vn8i8s5ajn1m75p2by5c1nqn0ykay9n-python3.14-elastic-apm-6.26.2 \
-  /nix/store/3lychs24rqgd19a74az4z7q8nacpy0jn-python3.14-logbook-1.10.1-dist \
-  /nix/store/r78vsrk1a1v12pkag8p3p729ddhnkqxy-python3.13-logbook-1.10.1-dist \
-  /nix/store/fcrajvs86j5d6xyfn2ksq8000345n2j7-pyfa-2.69.2
+  /nix/store/7cfcaynqs7zz1i74gr5fc9plaawr1j3s-python3.14-docling-parse-7.8.1 \
+  /nix/store/2z19p4m2by1qgc5wv57f8v5n5lkz3vdk-python3.13-deepsearch-toolkit-2.0.1-dist \
+  /nix/store/crkrsbmjlxfip2102apk7sjmxyyhzlws-python3.14-docling-ibm-models-3.14.0 \
+  /nix/store/9ylwirjsphq93zypbgw47z6a445xp24a-python3.13-deepsearch-toolkit-2.0.1 \
+  /nix/store/94rwm9pkvrl0k18m48wqy4mlvphnrj7v-python3.13-docling-parse-7.8.1 \
+  /nix/store/lfkc5jp9ilm2n8b54djh87n361z7c592-python3.13-llama-index-node-parser-docling-0.4.2-dist \
+  /nix/store/ylydns5yy1xdm146wfiq34cfyki9hpw7-python3.14-docling-ibm-models-3.14.0-dist \
+  /nix/store/8ci24w2r4dmzlzsw0vv0hjvyf3agya0m-python3.14-docling-core-2.92.0-dist \
+  /nix/store/8cd0ilvwrr8gxi5a59lxzi7fa1lk8icn-python3.13-docling-parse-7.8.1-dist \
+  /nix/store/dqk2q7ll28yxixsr1zq9xyjjfk303yqq-python3.13-docling-core-2.92.0 \
+  /nix/store/c9j01p6f3dha5a3xrfqvbn38z3ddif3b-python3.14-llama-index-node-parser-docling-0.4.2-dist \
+  /nix/store/164hdhjk5rb7wdharln8597k5b9jh52p-python3.14-deepsearch-toolkit-2.0.1 \
+  /nix/store/s31mlb7w8ypjif2plqgpwp5057gp64iq-python3.14-llama-index-node-parser-docling-0.4.2 \
+  /nix/store/ql5r79v49265qgb5fg3sw0j8zjqbsnyg-python3.13-docling-ibm-models-3.14.0-dist \
+  /nix/store/dr49zc1mxqsjck4xba8wk42x170ddfzs-python3.13-docling-ibm-models-3.14.0 \
+  /nix/store/nnxkxldi1bla620ji9p4ia1v86zybwzf-python3.13-docling-core-2.92.0-dist \
+  /nix/store/s8sxcz9qw2hx99dwky7w189wxghrrbhc-python3.14-deepsearch-toolkit-2.0.1-dist \
+  /nix/store/kawh5fgn0vdxi4x9jfs5lgv16gd1gap5-python3.14-docling-core-2.92.0 \
+  /nix/store/clqdphm2lv6g4p929v0d7y00vdlhmkpp-python3.13-llama-index-node-parser-docling-0.4.2 \
+  /nix/store/wgyj8gcj621y550igw596ffpp8l322d1-python3.14-docling-parse-7.8.1-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -74,73 +90,119 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/55z4b2crqrkiaql8f1m6zfzi5fkks6ac-pantalaimon-0.10.6-dist \
-  /nix/store/njwamfacxj6i9dqhx56dpa6012wl84bq-python3.13-logbook-1.10.1-dist \
-  /nix/store/hri5c2agq5hmlj1vkdsx5xdgijpxlicn-python3.14-logbook-1.10.1-dist \
-  /nix/store/0b9m405q146b2f7lrm883max40v4nybq-python3.13-logbook-1.10.1 \
-  /nix/store/lsvfr533dyaw4wblm3v6y1iqpzf7q3di-pantalaimon-0.10.6 \
-  /nix/store/m1hjss70q6w0ndldwpgqfvm6lz1hwc6s-python3.14-logbook-1.10.1
+  /nix/store/78jvgdwy2d8zs8f8mdrl701sdk2nxwnl-python3.14-docling-parse-7.8.1 \
+  /nix/store/xp2fp3g4q2w9c1p1pkb6vd5gigicfmp9-python3.13-docling-parse-7.8.1 \
+  /nix/store/dh5whxzrq73byj2rqhxl0w0yfdwi520s-python3.13-llama-index-node-parser-docling-0.4.2 \
+  /nix/store/550wvgrz3ckz9k259k4vf0jd7q9gxmqa-python3.13-llama-index-node-parser-docling-0.4.2-dist \
+  /nix/store/88kgacamqz0fc6lams47k3wryngjiqnj-python3.13-docling-core-2.92.0 \
+  /nix/store/fp4rvlfs48r5arh5x6q9bqc6myk81lgf-python3.14-docling-core-2.92.0-dist \
+  /nix/store/2vh0gkyzai80pglvr076pk1rzq92i2pj-python3.13-docling-ibm-models-3.14.0 \
+  /nix/store/r3bg4scaj1a25107qi329i184yaawp7d-python3.14-docling-ibm-models-3.14.0 \
+  /nix/store/rjbrz2d2bg3858x90zrxqvcpmf2287xk-python3.13-docling-core-2.92.0-dist \
+  /nix/store/b6ibcl2rg90m8qgmydljcm6fzwyxv816-python3.14-llama-index-node-parser-docling-0.4.2 \
+  /nix/store/plmld84a53f19fpfjcqc8nhw27i92krm-python3.14-docling-parse-7.8.1-dist \
+  /nix/store/p1f8wjka7ghd1hk03gm0albx0dqqdaqb-python3.14-deepsearch-toolkit-2.0.1-dist \
+  /nix/store/gy4lglyhzbkmw9vna27qqmrkfkz2d3n8-python3.14-docling-ibm-models-3.14.0-dist \
+  /nix/store/gp2cfw1b7cz87d66mm7fycw0293x6byh-python3.14-deepsearch-toolkit-2.0.1 \
+  /nix/store/l59w6m9z5d6js3qi7kyghah0nsqmhrjj-python3.14-llama-index-node-parser-docling-0.4.2-dist \
+  /nix/store/7djkymdx6lfb8giq4ad28faa1zbqkxmq-python3.13-docling-parse-7.8.1-dist \
+  /nix/store/l8bish9ki4167ljlvpr71nk8ww95ls79-python3.13-deepsearch-toolkit-2.0.1 \
+  /nix/store/ci4y5a2hwmwynyp0fxdsmyx3x396nlcf-python3.13-docling-ibm-models-3.14.0-dist \
+  /nix/store/xl2r6mxlz76l55l8xqx5qbvzx0lfnnkr-python3.13-deepsearch-toolkit-2.0.1-dist \
+  /nix/store/ybfq9l2jqkfngqggm7ygq9al4knga2y3-python3.14-docling-core-2.92.0
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+  :x: 14 packages failed to build:
 
-- pantalaimon
-- python313Packages.dbt-core
-- python313Packages.dbt-postgres
-- python313Packages.dbt-redshift
-- python313Packages.dbt-bigquery
-- python313Packages.dbt-snowflake
+- python313Packages.docling
+- docling-serve
+- docling
+- python313Packages.docling-mcp
+- python313Packages.docling-slim
+- python313Packages.docling-jobkit
+- python313Packages.docling-serve
+- python314Packages.docling
+- python314Packages.docling-jobkit
+- python314Packages.docling-mcp
+- python314Packages.docling-serve
+- python314Packages.docling-slim
+- python313Packages.llama-index-readers-docling
+- python314Packages.llama-index-readers-docling
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 10 packages built:
 
-- pantalaimon-headless
-- pyfa
-- cobang
-- python313Packages.logbook
-- python314Packages.logbook
-- python314Packages.elastic-apm
-- python313Packages.elastic-apm
+- python313Packages.deepsearch-toolkit
+- python313Packages.docling-core
+- python313Packages.docling-ibm-models
+- python313Packages.docling-parse
+- python314Packages.deepsearch-toolkit
+- python314Packages.docling-core
+- python314Packages.docling-ibm-models
+- python314Packages.docling-parse
+- python313Packages.llama-index-node-parser-docling
+- python314Packages.llama-index-node-parser-docling
 
 ---
 ### `aarch64-linux`
 
-  :x: 6 packages failed to build:
+  :x: 14 packages failed to build:
 
-- pantalaimon
-- python313Packages.dbt-bigquery
-- python313Packages.dbt-core
-- python313Packages.dbt-postgres
-- python313Packages.dbt-redshift
-- python313Packages.dbt-snowflake
+- docling
+- python313Packages.docling
+- docling-serve
+- python313Packages.docling-mcp
+- python313Packages.docling-slim
+- python313Packages.docling-jobkit
+- python313Packages.docling-serve
+- python314Packages.docling
+- python314Packages.docling-jobkit
+- python314Packages.docling-mcp
+- python314Packages.docling-serve
+- python314Packages.docling-slim
+- python313Packages.llama-index-readers-docling
+- python314Packages.llama-index-readers-docling
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 10 packages built:
 
-- pantalaimon-headless
-- python313Packages.elastic-apm
-- python313Packages.logbook
-- python314Packages.elastic-apm
-- python314Packages.logbook
-- pyfa
-- cobang
+- python313Packages.deepsearch-toolkit
+- python313Packages.docling-ibm-models
+- python313Packages.docling-core
+- python313Packages.docling-parse
+- python314Packages.deepsearch-toolkit
+- python314Packages.docling-core
+- python314Packages.docling-ibm-models
+- python314Packages.docling-parse
+- python314Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 8 packages failed to build:
+  :x: 11 packages failed to build:
 
-- pantalaimon
-- python313Packages.dbt-bigquery
-- python313Packages.dbt-core
-- python313Packages.dbt-postgres
-- python313Packages.dbt-redshift
-- python313Packages.dbt-snowflake
-- python313Packages.elastic-apm
-- python314Packages.elastic-apm
+- docling
+- python313Packages.docling
+- python313Packages.docling-jobkit
+- python313Packages.docling-mcp
+- python313Packages.docling-slim
+- python313Packages.llama-index-readers-docling
+- python314Packages.docling
+- python314Packages.docling-jobkit
+- python314Packages.docling-mcp
+- python314Packages.docling-slim
+- python314Packages.llama-index-readers-docling
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 10 packages built:
 
-- pantalaimon-headless
-- python313Packages.logbook
-- python314Packages.logbook
+- python313Packages.deepsearch-toolkit
+- python313Packages.docling-core
+- python313Packages.docling-ibm-models
+- python313Packages.docling-parse
+- python313Packages.llama-index-node-parser-docling
+- python314Packages.deepsearch-toolkit
+- python314Packages.docling-core
+- python314Packages.docling-ibm-models
+- python314Packages.docling-parse
+- python314Packages.llama-index-node-parser-docling
