@@ -1,42 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] knope: 0.22.4 -> 0.23.2
-Date: Fri, 23 Oct 2026 01:54:49 +0000
-Message-ID: <577609.c6355510940@nixpkgs.nixlore.dev>
-In-Reply-To: <577609@nixpkgs.nixlore.dev>
-References: <577609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] dprint: 0.61.1 -> 0.64.1
+Date: Fri, 23 Oct 2026 01:56:22 +0000
+Message-ID: <577619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577609#issuecomment-6355510940
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577619
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · 932e20e65ee54ffe26e31d9cb1601bce8e3f48e5 → ca5a0c9030cfbfb8fb42bfa7d8406959ed1c8480
+Bot-based backport to `release-26.05`, triggered by a label in #577184.
 
-Expand this for a reproducible command.
-```sh
-npb --base 932e20e65ee54ffe26e31d9cb1601bce8e3f48e5 --head 932e20e65ee54ffe26e31d9cb1601bce8e3f48e5 --patch 932e20e65ee54ffe26e31d9cb1601bce8e3f48e5...ca5a0c9030cfbfb8fb42bfa7d8406959ed1c8480 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-### `x86_64-linux`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-✅ → ✅ · 1 package
-- `knope`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-### `aarch64-linux`
-
-✅ → ✅ · 1 package
-- `knope`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 1 package
-- `knope`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577619
+base-commit: 3beaff1a1b6bb7e1a74571980a4c8f42d3a1cb67
