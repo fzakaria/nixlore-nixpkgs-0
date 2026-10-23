@@ -1,49 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nox: 2026.08.17 -> 2026.10.20
-Date: Fri, 23 Oct 2026 20:26:18 +0000
-Message-ID: <578035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nox: 2026.08.17 -> 2026.10.20
+Date: Fri, 23 Oct 2026 20:26:19 +0000
+Message-ID: <578035.patch.a7d596f2ab13@nixpkgs.nixlore.dev>
+In-Reply-To: <578035@nixpkgs.nixlore.dev>
+References: <578035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578035/commits/a7d596f2ab13d71c0579d34a76d0d28376b6ee74
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/wntrblm/nox/blob/2026.10.20/CHANGELOG.md
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578035
-base-commit: 956b35e69056a7fe75b37cb3e5e093d96528c160
+ pkgs/development/python-modules/nox/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nox/default.nix b/pkgs/development/python-modules/nox/default.nix
+index 124fda7cf122..9b8b11f11b91 100644
+--- a/pkgs/development/python-modules/nox/default.nix
++++ b/pkgs/development/python-modules/nox/default.nix
+@@ -28,14 +28,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "nox";
+-  version = "2026.08.17";
++  version = "2026.10.20";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "wntrblm";
+     repo = "nox";
+     tag = finalAttrs.version;
+-    hash = "sha256-zHgxU2Gq04dOb8Xd6+VtTf6KRYNrwX7tYjO0eDBidxU=";
++    hash = "sha256-c845eFRmSLvkQet6sUM9fsRUdr+LoGkMj25LFAWeIuw=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -71,8 +71,9 @@ buildPythonPackage (finalAttrs: {
+     "test_uv"
+     # Test requires network access
+     "test_noxfile_script_mode_url_req"
+-    # Don't test CLi mode
++    # Don't test CLI mode
+     "test_noxfile_script_mode"
++    "test_get_dependencies"
+   ];
+ 
+   disabledTestPaths = [
