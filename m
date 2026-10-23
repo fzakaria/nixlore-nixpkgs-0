@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib/test-driver: handle QEMU not connecting on initial startup better
-Date: Fri, 23 Oct 2026 08:43:40 +0000
-Message-ID: <577715.closed.1792745020@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 08:43:42 +0000
+Message-ID: <577715.reopened.1792745022@nixpkgs.nixlore.dev>
 In-Reply-To: <577715@nixpkgs.nixlore.dev>
 References: <577715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
