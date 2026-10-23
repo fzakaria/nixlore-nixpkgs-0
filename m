@@ -1,58 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.flask-swagger-ui: modernize
-Date: Fri, 23 Oct 2026 21:30:36 +0000
-Message-ID: <578058.patch.ff583290b82c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.flask-swagger-ui: migrate to finalAttrs
+Date: Fri, 23 Oct 2026 21:30:37 +0000
+Message-ID: <578058.patch.51f28be038c5@nixpkgs.nixlore.dev>
 In-Reply-To: <578058@nixpkgs.nixlore.dev>
 References: <578058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578058/commits/ff583290b82c95dd9e60a295642e89df16bee7eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578058/commits/51f28be038c54256dd3a0944d531a09c640fa33c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-swagger-ui/default.nix       | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../development/python-modules/flask-swagger-ui/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/flask-swagger-ui/default.nix b/pkgs/development/python-modules/flask-swagger-ui/default.nix
-index 1fa4b24f535d..e4cfcbfa2ce4 100644
+index e4cfcbfa2ce4..249b3145a239 100644
 --- a/pkgs/development/python-modules/flask-swagger-ui/default.nix
 +++ b/pkgs/development/python-modules/flask-swagger-ui/default.nix
-@@ -3,12 +3,13 @@
-   buildPythonPackage,
-   fetchPypi,
-   flask,
-+  setuptools,
+@@ -6,14 +6,14 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "flask-swagger-ui";
    version = "5.32.14";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
    src = fetchPypi {
      pname = "flask_swagger_ui";
-@@ -16,14 +17,18 @@ buildPythonPackage rec {
+-    inherit version;
++    inherit (finalAttrs) version;
      hash = "sha256-p3lUxjMu7Q+SaCt71+90n2MSf3NlqEqaimh+JvzEOg4=";
    };
  
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ flask ];
-+
-   doCheck = false; # there are no tests
- 
--  propagatedBuildInputs = [ flask ];
-+  pythonImportsCheck = [ "flask_swagger_ui" ];
- 
-   meta = {
-+    description = "Swagger UI blueprint for Flask";
-     homepage = "https://github.com/sveint/flask-swagger-ui";
+@@ -31,4 +31,4 @@ buildPythonPackage rec {
      license = lib.licenses.mit;
--    description = "Swagger UI blueprint for Flask";
      maintainers = with lib.maintainers; [ vanschelven ];
    };
- }
+-}
++})
