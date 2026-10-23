@@ -1,41 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/31] home-assistant-custom-components.luxer_one: 0.3.0 -> 0.3.1
+Subject: [PATCH 1/1] libargs: 6.6.0 -> 6.6.1
 Date: Fri, 23 Oct 2026 20:24:31 +0000
-Message-ID: <578029.patch.f05a62f15f6c@nixpkgs.nixlore.dev>
-In-Reply-To: <578029@nixpkgs.nixlore.dev>
-References: <578029@nixpkgs.nixlore.dev>
+Message-ID: <578030.patch.bace3788fe43@nixpkgs.nixlore.dev>
+In-Reply-To: <578030@nixpkgs.nixlore.dev>
+References: <578030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578029/commits/f05a62f15f6c03deee9044f0f5c444c9bb8ea337
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578030/commits/bace3788fe43af8488d100c19b8a140b93470d64
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tjhorner/home-assistant-luxer-one/compare/v0.3.0...v0.3.1
-
-Changelog: https://github.com/tjhorner/home-assistant-luxer-one/releases/tag/v0.3.1
 ---
- .../home-assistant/custom-components/luxer_one/package.nix    | 4 ++--
+ pkgs/by-name/li/libargs/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix b/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix
-index aca36ef8e109..4e259ff23a27 100644
---- a/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/luxer_one/package.nix
+diff --git a/pkgs/by-name/li/libargs/package.nix b/pkgs/by-name/li/libargs/package.nix
+index ddafc1b5b1a3..2abbdb726fa8 100644
+--- a/pkgs/by-name/li/libargs/package.nix
++++ b/pkgs/by-name/li/libargs/package.nix
 @@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "tjhorner";
-   domain = "luxer";
--  version = "0.3.0";
-+  version = "0.3.1";
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "args";
+-  version = "6.6.0";
++  version = "6.6.1";
  
    src = fetchFromGitHub {
-     owner = "tjhorner";
-     repo = "home-assistant-luxer-one";
-     tag = "v${version}";
--    hash = "sha256-bzAdroFE25L0gy1FURYF5p8BaTjzHKtmpKWweDAQH0s=";
-+    hash = "sha256-cm8uNebJCml5cQCw3myi9FSYPBSxGc2Wewtn2bxZPrw=";
+     owner = "Taywee";
+     repo = "args";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-S5FaAtPY/mXsQ8aYsluxwwYZ1CK20/DRew3ltRkm2z8=";
++    sha256 = "sha256-bBW4ElztuMgtgeYF3VfEBA1Lgn+c2LYyjPFAMqDJWWw=";
    };
  
-   meta = {
+   nativeBuildInputs = [ cmake ];
