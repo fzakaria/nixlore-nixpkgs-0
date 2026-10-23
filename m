@@ -1,28 +1,63 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/tests: implement X11 for nspawn; nixos/tests/firefox*: migrate to nspawn
-Date: Thu, 22 Oct 2026 13:27:29 +0000
-Message-ID: <543078.c6341931240@nixpkgs.nixlore.dev>
-In-Reply-To: <543078@nixpkgs.nixlore.dev>
-References: <543078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdiff3: 1.12.4 -> 1.12.6
+Date: Fri, 23 Oct 2026 18:44:51 +0000
+Message-ID: <543098.c6372250749@nixpkgs.nixlore.dev>
+In-Reply-To: <543098@nixpkgs.nixlore.dev>
+References: <543098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#issuecomment-6341931240
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543098#issuecomment-6372250749
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+## :white_check_mark: `nixpkgs-review` result
 
-> I also wanted to address this feedback.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Thanks for getting back to this, that's appreciated.
-To be clear, I'm not generally against long commit messages, but IMHO there's complexity where more context is warranted and sometimes less so.
+Command: `nixpkgs-review pr 543098`
+Commit: [`f82cde464b9adecebbb03a44cf70ec6f70c094d2`](https://github.com/NixOS/nixpkgs/commit/f82cde464b9adecebbb03a44cf70ec6f70c094d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f82cde464b9adecebbb03a44cf70ec6f70c094d2..pull/543098/head))
+Merge: [`3f4c522e40c25731993544e5bc92c9b311faa32d`](https://github.com/NixOS/nixpkgs/commit/3f4c522e40c25731993544e5bc92c9b311faa32d)
 
-The example I cited above about moving methods around is something I consider overly detailed for a relatively trivial change. OTOH three times the size (I'm making up numbers, please don't misread this as me imposing fixed lengths, but I hope the overall point is clear) is fine for tracing back a e.g. a nasty race condition. At the end of the day I think that "long commit message" or "long comment" is a good signal for "there's some hidden context worth knowing that isn't easily understandable from the code".
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40004611924/attempts/1
 
-ANd to be clear, I'm certainly not perfect either and I don't want to reject PRs based on that (as indicated earlier), but I see this popping up more and more which is why I decided to give this feedback to people.
+Download packages from cache:
 
-> I requested this wording, length, composition and refined it when it wasn't up to my expectations. If there's something wrong with my writing, it's on me, the author of the writing, not the tool I used.
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/r6wrg3zsvm7q5qlxg753vx0h90mpbbz9-kdiff3-1.12.6
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/q1lvab5qk3z87fj8b7n37nm3pyxpb418-kdiff3-1.12.6
+```
+---
+### `x86_64-linux`
 
-Thanks for pointing this out and apologies for the wrong assumption then. Will keep that in mind for the future.
+  :white_check_mark: 1 package built:
+
+- kdiff3
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kdiff3
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
