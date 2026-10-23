@@ -1,34 +1,52 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "scarlet-storm" <scarlet-storm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl5Packages.ExtUtilsF77: enable strictDeps, enable structuredAttrs
-Date: Fri, 23 Oct 2026 18:47:57 +0000
-Message-ID: <577981.patch.473c9ed8eb9a@nixpkgs.nixlore.dev>
-In-Reply-To: <577981@nixpkgs.nixlore.dev>
-References: <577981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nushellPlugins: Fix cargoHash mismatch
+Date: Fri, 23 Oct 2026 18:48:34 +0000
+Message-ID: <577982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577981/commits/473c9ed8eb9a4502a7803074460d1e3805642a1f
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577982
+X-GitHub-Login: scarlet-storm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+patches is not applied during cargo deps fetch, so inherit cargoPatches from nushell which is applied both during vendor fetch & build.
+Hydra logs: https://hydra.nixos.org/eval/1830599?filter=nushellPlugins&compare=1830588&full=
+Fixup of PR #577187
+The vendor derivation was cached, which was causing the build to succeed. Removing the vendor store paths and rebuilding causes the vendor-staging fetch to fail with cargoHash mismatch.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8986e0b13b67..695294f568ef 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -12923,8 +12923,10 @@ with self;
-       url = "mirror://cpan/authors/id/E/ET/ETJ/ExtUtils-F77-1.26.tar.gz";
-       hash = "sha256-q90dPuxMpPyuXxUrQLyqhi48gG4H5KqRI3V/aqSLndY=";
-     };
--    buildInputs = [ pkgs.gfortran ];
-     propagatedBuildInputs = [ FileWhich ];
-+    nativeCheckInputs = [ pkgs.gfortran ];
-+    strictDeps = true;
-+    __structuredAttrs = true;
-     meta = {
-       description = "Simple interface to F77 libs";
-       license = with lib.licenses; [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577982
+base-commit: 6d5533f82f8e17f53209f256ad44515ed950c8ef
