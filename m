@@ -1,53 +1,52 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.lxqt-about: fix missing LXQt logo
-Date: Fri, 23 Oct 2026 12:57:43 +0000
-Message-ID: <577846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.lxqt-about: fix missing LXQt logo
+Date: Fri, 23 Oct 2026 12:57:44 +0000
+Message-ID: <577846.patch.5c36c2239c77@nixpkgs.nixlore.dev>
+In-Reply-To: <577846@nixpkgs.nixlore.dev>
+References: <577846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577846/commits/5c36c2239c772488fe8eb9469d3758a65adcd3d3
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LXQT_SHARE_DIR points to lxqt-about's own output directory, but the logo is installed by lxqt-themes in a separate Nix store path.
+LXQT_SHARE_DIR points to lxqt-about's own output directory,
+but the logo is installed by lxqt-themes in a separate
+Nix store path.
 
-Reference the logo directly from lxqt-themes instead of assuming it is installed under LXQT_SHARE_DIR.
+Reference the logo directly from lxqt-themes instead of
+assuming it is installed under LXQT_SHARE_DIR.
 
 Fixes #577540
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577846
-base-commit: e7a39e27784618138c6c975356d115b3df4df0cf
+ pkgs/desktops/lxqt/lxqt-about/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/desktops/lxqt/lxqt-about/default.nix b/pkgs/desktops/lxqt/lxqt-about/default.nix
+index dd66a85c1372..8342c3f8a3a3 100644
+--- a/pkgs/desktops/lxqt/lxqt-about/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-about/default.nix
+@@ -7,6 +7,7 @@
+   liblxqt,
+   libqtxdg,
+   lxqt-build-tools,
++  lxqt-themes,
+   qtsvg,
+   qttools,
+   qtwayland,
+@@ -40,6 +41,13 @@ stdenv.mkDerivation rec {
+     qtwayland
+   ];
+ 
++  # The logo is supplied by lxqt-themes
++  postPatch = ''
++    substituteInPlace aboutdialog/lxqtaboutdialog.cpp \
++      --replace-fail 'QStringLiteral(LXQT_SHARE_DIR) + QStringLiteral("/graphics/lxqt_logo.png")' \
++                     'QStringLiteral("${lxqt-themes}/share/lxqt/graphics/lxqt_logo.png")'
++  '';
++
+   passthru.updateScript = gitUpdater { };
+ 
+   meta = {
