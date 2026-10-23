@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Makuru" <Makuru@Makuru.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] capslock: 0.3.3 -> 0.3.4
-Date: Fri, 23 Oct 2026 07:23:19 +0000
-Message-ID: <577695.patch.d59159194b96@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] linuxPackages.kvmfr: install modules through modules_install
+Date: Fri, 23 Oct 2026 07:23:20 +0000
+Message-ID: <577695.patch.242911b5af46@nixpkgs.nixlore.dev>
 In-Reply-To: <577695@nixpkgs.nixlore.dev>
 References: <577695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/d59159194b96b41f2460817b99f69fdf99db1e66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/242911b5af46e539c7d389ac301c71ce3bf0408e
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/capslock/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kvmfr/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/capslock/package.nix b/pkgs/by-name/ca/capslock/package.nix
-index a85c7624c3ea..199a67fa9ea1 100644
---- a/pkgs/by-name/ca/capslock/package.nix
-+++ b/pkgs/by-name/ca/capslock/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/os-specific/linux/kvmfr/default.nix b/pkgs/os-specific/linux/kvmfr/default.nix
+index 2fe5f55a4971..b41e3f088590 100644
+--- a/pkgs/os-specific/linux/kvmfr/default.nix
++++ b/pkgs/os-specific/linux/kvmfr/default.nix
+@@ -21,11 +21,17 @@ stdenv.mkDerivation {
+   makeFlags = kernelModuleMakeFlags ++ [
+     "KVER=${kernel.modDirVersion}"
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++    "INSTALL_MOD_DIR=kernel/drivers/misc"
+   ];
  
- buildGoModule (finalAttrs: {
-   pname = "capslock";
--  version = "0.3.3";
-+  version = "0.3.4";
+-  installPhase = ''
+-    install -D kvmfr.ko -t "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/misc/"
+-  '';
++  installFlags = [
++    "-C"
++    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "M=$(PWD)"
++  ];
++
++  installTargets = [ "modules_install" ];
  
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "capslock";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-oR5+BZ2z1wPMT7hKzLIIG7Bs/8P66aXKp5YaeYRCoCs=";
-+    hash = "sha256-wkM7FTDO0PtMcijGF2umDF1nO2Clgo9hSaE+e2q7PDw=";
-   };
- 
--  vendorHash = "sha256-CZJj86VPZV0gqqY3EMs5sEsGsQEaMPBij7tnMOp7hZc=";
-+  vendorHash = "sha256-cGQ8C8Fudto/IwYIZVcIUoVtN58M+RpD0K2Bd4cshZc=";
- 
-   subPackages = [ "cmd/capslock" ];
- 
+   meta = {
+     description = "Optional kernel module for LookingGlass";
