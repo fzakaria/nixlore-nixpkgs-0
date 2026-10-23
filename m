@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oras: 0.2.42 -> 0.2.43
-Date: Fri, 23 Oct 2026 15:40:44 +0000
-Message-ID: <555887.closed.1792770044@nixpkgs.nixlore.dev>
-In-Reply-To: <555887@nixpkgs.nixlore.dev>
-References: <555887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] source2viewer-cli: 19.2 -> 20.0
+Date: Fri, 23 Oct 2026 21:18:17 +0000
+Message-ID: <555617.c6374929861@nixpkgs.nixlore.dev>
+In-Reply-To: <555617@nixpkgs.nixlore.dev>
+References: <555617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555887
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555617#issuecomment-6374929861
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
