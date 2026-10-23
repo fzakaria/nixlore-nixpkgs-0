@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/58] linuxPackages.lttng-modules: install kernel modules via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:14 +0000
-Message-ID: <578004.patch.0cadf1b1a348@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/58] linuxPackages.msi-ec: install kernel modules via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:15 +0000
+Message-ID: <578004.patch.1b44d0ed17fc@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/0cadf1b1a348df562a62bd8e691b9c61ad6046fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/1b44d0ed17fc9b7163d76485500105e2191ed8f3
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,37 +20,35 @@ functional change.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/lttng-modules/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/msi-ec/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
-index 1f149bb068b1..45f9544164f8 100644
---- a/pkgs/os-specific/linux/lttng-modules/default.nix
-+++ b/pkgs/os-specific/linux/lttng-modules/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   kernel,
-+  kernelModuleInstallHook,
+diff --git a/pkgs/os-specific/linux/msi-ec/default.nix b/pkgs/os-specific/linux/msi-ec/default.nix
+index a2f7b226389b..bb827dae80bb 100644
+--- a/pkgs/os-specific/linux/msi-ec/default.nix
++++ b/pkgs/os-specific/linux/msi-ec/default.nix
+@@ -6,6 +6,7 @@
+   git,
+   kernel ? linuxPackages.kernel,
    kernelModuleMakeFlags,
++  kernelModuleInstallHook,
  }:
- 
-@@ -17,16 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-HAzQaMU6j/YFG1o2q88yAg8JSnzOQDykMYwYBx3JeP4=";
-   };
- 
--  nativeBuildInputs = kernel.moduleBuildDependencies;
-+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
- 
-   hardeningDisable = [ "pic" ];
+ stdenv.mkDerivation {
+   pname = "msi-ec-kmods";
+@@ -29,12 +30,12 @@ stdenv.mkDerivation {
  
    makeFlags = kernelModuleMakeFlags ++ [
      "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
--    "INSTALL_MOD_PATH=${placeholder "out"}"
+-    "INSTALL_MOD_PATH=$(out)"
    ];
  
+-  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ git ];
+-
 -  installTargets = [ "modules_install" ];
-+  kernelModuleDirs = [ "src" ];
++  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
++    git
++    kernelModuleInstallHook
++  ];
  
    enableParallelBuilding = true;
  
