@@ -1,15 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] haproxy: 3.3.11 -> 3.3.17
-Date: Fri, 23 Oct 2026 22:25:53 +0000
-Message-ID: <578031.merged.1792794353@nixpkgs.nixlore.dev>
-In-Reply-To: <578031@nixpkgs.nixlore.dev>
-References: <578031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.amaranth: relax pyvcd dep
+Date: Fri, 23 Oct 2026 22:25:54 +0000
+Message-ID: <577811.c6375958698@nixpkgs.nixlore.dev>
+In-Reply-To: <577811@nixpkgs.nixlore.dev>
+References: <577811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578031
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577811#issuecomment-6375958698
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a5505405d078f824cb3371406772c26943d9b9b7.
+https://hydra.nixos.org/job/nixpkgs/unstable/python313Packages.cynthion.aarch64-darwin/all
+https://hydra.nixos.org/build/349212212
+It was failing before the amaranth failure.
