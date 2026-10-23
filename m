@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] uptime-kuma: 2.5.6 -> 2.5.7
-Date: Fri, 23 Oct 2026 17:28:05 +0000
-Message-ID: <577960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.5.6 -> 2.5.7
+Date: Fri, 23 Oct 2026 17:28:06 +0000
+Message-ID: <577706.c6370791499@nixpkgs.nixlore.dev>
+In-Reply-To: <577706@nixpkgs.nixlore.dev>
+References: <577706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577706#issuecomment-6370791499
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #577706.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/577960
-base-commit: 1e7ecc4a264a78b8e62f1a4e59508bb53a4efdaf
+Successfully created backport PR for `release-26.05`:
+- #577960
