@@ -1,91 +1,45 @@
-From: "Anish Pallati" <i@anish.land>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.litellm: package more optional dependencies
-Date: Fri, 23 Oct 2026 07:23:58 +0000
-Message-ID: <577695.patch.9dbb550f66ff@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_042/100]_ocamlPackages.happy-eyeballs:_2.0.2_=E2=86=92_2?= =?utf-8?q?.1.0?=
+Date: Fri, 23 Oct 2026 07:23:59 +0000
+Message-ID: <577695.patch.2783e1806895@nixpkgs.nixlore.dev>
 In-Reply-To: <577695@nixpkgs.nixlore.dev>
 References: <577695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/9dbb550f66ff9f956dd2babe2e36002cde527a11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/2783e18068950f50e4b797920e7ab7d290c86761
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
 ---
- .../python-modules/litellm/default.nix           | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/development/ocaml-modules/happy-eyeballs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
-index c30574978745..8475f811496c 100644
---- a/pkgs/development/python-modules/litellm/default.nix
-+++ b/pkgs/development/python-modules/litellm/default.nix
-@@ -4,6 +4,7 @@
-   aiohttp,
-   anthropic,
-   apscheduler,
-+  azure-ai-contentsafety,
-   azure-identity,
-   azure-keyvault-secrets,
-   azure-storage-blob,
-@@ -13,6 +14,7 @@
-   buildPythonPackage,
-   click,
-   cryptography,
-+  detect-secrets,
-   expression,
-   fastapi,
-   fastapi-sso,
-@@ -33,6 +35,7 @@
-   jinja2,
-   jsonschema,
-   langfuse,
-+  llm-sandbox,
-   mcp,
-   openai,
-   opentelemetry-api,
-@@ -52,6 +55,7 @@
-   python-dotenv,
-   python-multipart,
-   pyyaml,
-+  redisvl,
-   resend,
-   restrictedpython,
-   rich,
-@@ -172,16 +176,16 @@ buildPythonPackage (finalAttrs: {
-       google-cloud-kms
-       prisma
-       psycopg
--      # FIXME package redisvl
-+      redisvl
-       resend
-     ];
+diff --git a/pkgs/development/ocaml-modules/happy-eyeballs/default.nix b/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
+index 01f3aeeb486b..8f7c5a605072 100644
+--- a/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
++++ b/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
+@@ -11,11 +11,11 @@
  
-     proxy-runtime = [
-       anthropic
--      # FIXME package azure-ai-contentsafety
-+      azure-ai-contentsafety
-       azure-storage-file-datalake
-       # FIXME package ddtrace
--      # FIXME package detect-secrets
-+      detect-secrets
-       # FIXME package google-cloud-aiplatform
-       google-cloud-speech
-       google-genai
-@@ -191,11 +195,13 @@ buildPythonPackage (finalAttrs: {
-       opentelemetry-api
-       opentelemetry-exporter-otlp
-       opentelemetry-sdk
--      # FIXME package llm-sandbox
-+      llm-sandbox
-       prometheus-client
-       pypdf
-       sentry-sdk
--    ];
-+    ]
-+    # litellm's skills executor uses the default docker backend
-+    ++ llm-sandbox.optional-dependencies.docker;
+ buildDunePackage (finalAttrs: {
+   pname = "happy-eyeballs";
+-  version = "2.0.2";
++  version = "2.1.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/roburio/happy-eyeballs/releases/download/v${finalAttrs.version}/happy-eyeballs-${finalAttrs.version}.tbz";
+-    hash = "sha256-C9yLKA8FtciilZgjgvCX1MtxP/BV9pPP1/5kqN5t3Yw=";
++    hash = "sha256-Ct4Vt44VZW0X/qk9CG5D9s7r5INjDGDM6sIIYn298ao=";
    };
  
-   pythonImportsCheck = [ "litellm" ];
+   propagatedBuildInputs = [
+@@ -29,7 +29,7 @@ buildDunePackage (finalAttrs: {
+   meta = {
+     description = "Connecting to a remote host via IP version 4 or 6";
+     homepage = "https://github.com/roburio/happy-eyeballs";
+-    license = lib.licenses.isc;
++    license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [
+       vbgl
+       ulrikstrid
