@@ -1,13 +1,13 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.lenovo-legion-module: install module through modules_install
-Date: Fri, 23 Oct 2026 11:07:26 +0000
-Message-ID: <575468.rc4358864142@nixpkgs.nixlore.dev>
-In-Reply-To: <575468.patch.288945330387@nixpkgs.nixlore.dev>
-References: <575468@nixpkgs.nixlore.dev> <575468.patch.288945330387@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 11:17:32 +0000
+Message-ID: <575468.rc4358942112@nixpkgs.nixlore.dev>
+In-Reply-To: <575468.rc4358864142@nixpkgs.nixlore.dev>
+References: <575468@nixpkgs.nixlore.dev> <575468.rc4358864142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575468#discussion_r4358864142
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575468#discussion_r4358942112
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +  installPhase = "";
 
-what for?
+Me copied from some personal config and believed `installPhase = ""` is necessary (it's actually not). 😅
