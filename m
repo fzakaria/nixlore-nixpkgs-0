@@ -1,27 +1,38 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] projectorrays: init at 0.2.0-unstable-2025-11-13
+Subject: Re: [PATCH 0/2] python3Packages.hsluv: 5.0.4 -> 5.0.5
 Date: Fri, 23 Oct 2026 21:11:24 +0000
-Message-ID: <578005.rc4364266288@nixpkgs.nixlore.dev>
-In-Reply-To: <578005.patch.a37e0fe2d45c@nixpkgs.nixlore.dev>
-References: <578005@nixpkgs.nixlore.dev> <578005.patch.a37e0fe2d45c@nixpkgs.nixlore.dev>
+Message-ID: <578037.c6374819777@nixpkgs.nixlore.dev>
+In-Reply-To: <578037@nixpkgs.nixlore.dev>
+References: <578037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578005#discussion_r4364266288
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578037#issuecomment-6374819777
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/projectorrays/package.nix b/pkgs/by-name/pr/projectorrays/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    description = "Decompiler for Macromedia Shockwave/Macromedia Director/Adobe Shockwave/Adobe Director";
-> +    homepage = "https://github.com/ProjectorRays/ProjectorRays";
-> +    mainProgram = "projectorrays";
-> +    license = lib.licenses.mpl20;
-> +    maintainers = [ lib.maintainers.libewa ];
-> +  };
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
+## `nixpkgs-review` result
 
-nit: meta is usually the very last attribute, lets put theses two above
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578037`
+Commit: `b08407b84b1db301178968972ccd1e46bb4c82de`
+
+---
+### `x86_64-linux`
+
+  ✅ 12 packages built:
+
+- python313Packages.hsluv
+- python314Packages.hsluv
+- python314Packages.vispy
+- python313Packages.vispy
+- python313Packages.nikola
+- python314Packages.nikola
+- cfclient
+- python314Packages.napari-svg
+- python313Packages.napari-svg
+- python314Packages.napari
+- napari
+- python313Packages.napari
