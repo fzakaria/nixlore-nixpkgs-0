@@ -1,21 +1,17 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "mserajnik" <mserajnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.xpad-noone: install module through modules_install
-Date: Fri, 23 Oct 2026 09:17:17 +0000
-Message-ID: <576469.c6361620590@nixpkgs.nixlore.dev>
-In-Reply-To: <576469@nixpkgs.nixlore.dev>
-References: <576469@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_latest.tuxedo-drivers: build failure
+Date: Fri, 23 Oct 2026 09:18:12 +0000
+Message-ID: <576266.c6361635972@nixpkgs.nixlore.dev>
+In-Reply-To: <576266@nixpkgs.nixlore.dev>
+References: <576266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576469#issuecomment-6361620590
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576266#issuecomment-6361635972
+X-GitHub-Login: mserajnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The change itself looks fine but also uhh what the fuck is this and why are we shipping it?
+> However, after a minute or two of sustained load, every core drops to about 610 MHz (apparently the CPU's minimum) and does not recover to normal speeds even after the load ends, until rebooting. I do not see anything in the journal relating to the clock drop.
 
-`xpad-noone` is needed for users who want to use `xone` alongside legacy Xbox and Xbox 360 controllers.
-
-The in-tree `xpad` driver supports both legacy and newer Xbox controllers, but it conflicts with `xone`, which is why `xone` blacklists `xpad`. Unfortunately, `xone` does not provide support for older Xbox and Xbox 360 controllers.
-
-`xpad-noone` solves this by providing a modified version of `xpad` with Xbox One controller support removed. This allows both drivers to coexist: `xone` handles Xbox One/Series controllers, while `xpad-noone` handles legacy controllers.
+I am debugging this further at the moment and there is definitely a bug in tuxedo-drivers 4.25.0 that seems unrelated to 7.3, since I can reproduce it under 7.2.10 too. It causes `PROCHOT` and thus throttles the CPU. Will update once I know the exact cause.
