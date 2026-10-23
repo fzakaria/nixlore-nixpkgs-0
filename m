@@ -1,33 +1,35 @@
 From: "Popax21" <popax@popax21.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] buildFHSEnv: bind /etc/egl for nvidia-x11 drivers
-Date: Fri, 23 Oct 2026 20:41:14 +0000
-Message-ID: <578041.patch.137f4550ad08@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] osu-lazer-bin: drop EGL bwrap override
+Date: Fri, 23 Oct 2026 20:41:15 +0000
+Message-ID: <578041.patch.eae1a75aee18@nixpkgs.nixlore.dev>
 In-Reply-To: <578041@nixpkgs.nixlore.dev>
 References: <578041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578041/commits/137f4550ad08c546b1bcfa0606f6a846662888cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578041/commits/eae1a75aee18235ada04893a212153fd9de40922
 X-GitHub-Login: Popax21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bind `/etc/egl` into FHS enviroments as a generic fix for #372135.\
-This is required for EGL / OpenGL-on-Wayland to work properly in such environments on NVIDIA systems, where the drivers hardcode `/etc/egl/egl_external_platform.d:/usr/share/egl/egl_external_platform.d` as the default search path.
+Reverts #462052 in favor of a more generic fix in `buildFHSEnv`.
 ---
- pkgs/build-support/build-fhsenv-bubblewrap/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/os/osu-lazer-bin/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-index efa20e5343ad..f730e517d5fd 100644
---- a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-+++ b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-@@ -129,6 +129,8 @@ lib.makeOverridable (
-               "pki"
-               # Custom dconf profiles
-               "dconf"
-+              # EGL platform definitions (required by nvidia-x11)
-+              "egl"
-             ];
-           in
-           map (path: "/etc/${path}") files;
+diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
+index 8f19305cc174..8aeda1cf114a 100644
+--- a/pkgs/by-name/os/osu-lazer-bin/package.nix
++++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
+@@ -85,11 +85,6 @@ else
+ 
+     extraPkgs = pkgs: with pkgs; [ icu ];
+ 
+-    # fix OpenGL renderer on nvidia + wayland
+-    extraBwrapArgs = [
+-      "--ro-bind-try /etc/egl/egl_external_platform.d /etc/egl/egl_external_platform.d"
+-    ];
+-
+     extraInstallCommands = ''
+       . ${makeWrapper}/nix-support/setup-hook
+       mv -v $out/bin/${pname} $out/bin/osu!
