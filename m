@@ -1,31 +1,15 @@
-From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
+From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cf: 1.0.0-beta.18 -> 1.0.0-beta.21
-Date: Fri, 23 Oct 2026 17:22:17 +0000
-Message-ID: <577955.c6370681878@nixpkgs.nixlore.dev>
-In-Reply-To: <577955@nixpkgs.nixlore.dev>
-References: <577955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] athas: 0.7.2 -> 0.17.0
+Date: Fri, 23 Oct 2026 17:23:07 +0000
+Message-ID: <577692.c6370697277@nixpkgs.nixlore.dev>
+In-Reply-To: <577692@nixpkgs.nixlore.dev>
+References: <577692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577955#issuecomment-6370681878
-X-GitHub-Login: ConnorNelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577692#issuecomment-6370697277
+X-GitHub-Login: 0x4bs3nt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 577955 --tests`
-Commit: `f86536e8e6ca85980f6353e90b25e1985016107e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- cf.tests.functional
-
-  ✅ 1 package built:
-
-- cf
+@SuperSandro2000 Could you take a look at this and see if it can be merged. Many thanks.
