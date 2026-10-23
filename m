@@ -1,15 +1,15 @@
-From: "aidandenlinger" <aidandenlinger@users.noreply.github.com>
+From: "goffrie" <goffrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghtkn: 0.4.1 -> 0.4.2
-Date: Fri, 23 Oct 2026 17:04:29 +0000
-Message-ID: <577945.c6370350161@nixpkgs.nixlore.dev>
-In-Reply-To: <577945@nixpkgs.nixlore.dev>
-References: <577945@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: audacity
+Date: Fri, 23 Oct 2026 17:05:51 +0000
+Message-ID: <577938.c6370378108@nixpkgs.nixlore.dev>
+In-Reply-To: <577938@nixpkgs.nixlore.dev>
+References: <577938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577945#issuecomment-6370350161
-X-GitHub-Login: aidandenlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577938#issuecomment-6370378108
+X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+dupe of #572942, already fixed in #577022
