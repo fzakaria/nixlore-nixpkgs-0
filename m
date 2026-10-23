@@ -1,15 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.7 -> 4.0.9
-Date: Fri, 23 Oct 2026 07:10:20 +0000
-Message-ID: <577684.c6359541174@nixpkgs.nixlore.dev>
-In-Reply-To: <577684@nixpkgs.nixlore.dev>
-References: <577684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordvpn: 5.4.1 -> 6.0.1
+Date: Fri, 23 Oct 2026 07:12:29 +0000
+Message-ID: <577673.rc4357050278@nixpkgs.nixlore.dev>
+In-Reply-To: <577673.rc4356895905@nixpkgs.nixlore.dev>
+References: <577673@nixpkgs.nixlore.dev> <577673.rc4356895905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577684#issuecomment-6359541174
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577673#discussion_r4357050278
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I might ping you and reopen if other PR doesn't get timely response
+> diff --git a/pkgs/by-name/no/nordvpn/cli.nix b/pkgs/by-name/no/nordvpn/cli.nix
+> @@ -4,10 +4,9 @@
+>    src,
+>    version,
+>  
+> -  buildGoModule,
+> +  buildGo127Module, # 6.0.1's go.mod requires go >= 1.26.10
+
+Thanks.
