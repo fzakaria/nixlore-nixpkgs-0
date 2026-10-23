@@ -1,121 +1,106 @@
 From: "different-error" <tundra.louse2584@eagereverest.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nordvpn: 5.4.1 -> 6.0.1
-Date: Fri, 23 Oct 2026 05:41:52 +0000
-Message-ID: <577673.patch.8716ce3ee9fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/nordvpn: follow the doc style guide
+Date: Fri, 23 Oct 2026 05:41:53 +0000
+Message-ID: <577673.patch.7e1487c4fadf@nixpkgs.nixlore.dev>
 In-Reply-To: <577673@nixpkgs.nixlore.dev>
 References: <577673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577673/commits/8716ce3ee9fb70a154d31e296acbf2b269e4540a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577673/commits/7e1487c4fadfd014332d74ffff1a191987a34a3f
 X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update to version 6.0.1
-- remove openvpn XOR obfuscation (upstream switched to NordWhisper)
+- lead with the minimal example, explain after the code
+- cut meta-commentary, filler adjectives and hedges
+- use imperative mood for the user and group section
+- spell killswitch as the CLI does
+- keep prose within 80 columns
+- use `protocol` instead of `technology`
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/no/nordvpn/cli.nix     | 36 ++++-------------------------
- pkgs/by-name/no/nordvpn/package.nix |  4 ++--
- 2 files changed, 6 insertions(+), 34 deletions(-)
+ nixos/modules/services/networking/nordvpn.md | 30 ++++++++++----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/no/nordvpn/cli.nix b/pkgs/by-name/no/nordvpn/cli.nix
-index d389e283e6bf..df9c85e17188 100644
---- a/pkgs/by-name/no/nordvpn/cli.nix
-+++ b/pkgs/by-name/no/nordvpn/cli.nix
-@@ -7,7 +7,6 @@
-   buildGoModule,
-   copyDesktopItems,
-   e2fsprogs,
--  fetchFromGitHub,
-   iproute2,
-   lib,
-   libxslt,
-@@ -19,33 +18,6 @@
-   systemdMinimal,
-   wireguard-tools,
- }:
--let
--  patchedOpenvpn = openvpn.overrideAttrs (old: {
--    # Apply XOR obfuscation patches to disguise OpenVPN traffic,
--    # enabling connectivity on networks that block VPN protocols via DPI.
--    patches =
--      let
--        tunnelblickSrc = fetchFromGitHub {
--          owner = "Tunnelblick";
--          repo = "Tunnelblick";
--          # https://github.com/NordSecurity/nordvpn-linux/blob/4.6.0/ci/openvpn/env.sh#L11
--          tag = "v6.0beta09";
--          hash = "sha256-uLYrBgwX3HkEV06snlIYLsgfhD5lNDVR21D56ygoStY=";
--        };
+diff --git a/nixos/modules/services/networking/nordvpn.md b/nixos/modules/services/networking/nordvpn.md
+index 2abea463e861..7a7c4b46206a 100644
+--- a/nixos/modules/services/networking/nordvpn.md
++++ b/nixos/modules/services/networking/nordvpn.md
+@@ -4,11 +4,6 @@
+ 
+ *Upstream documentation:* <https://github.com/NordSecurity/nordvpn-linux>
+ 
+-NordVPN offers a paid virtual private network (VPN) service.
+-The service operates as closed-source,
+-but the Linux client uses open-source code licensed under GPLv3.
+-A minimal configuration in NixOS appears as follows:
 -
--        pathDir = "third_party/sources/openvpn/openvpn-2.6.12/patches";
--      in
--      (old.patches or [ ])
--      ++ (map (fname: "${tunnelblickSrc}/${pathDir}/${fname}") [
--        "02-tunnelblick-openvpn_xorpatch-a.diff"
--        "03-tunnelblick-openvpn_xorpatch-b.diff"
--        "04-tunnelblick-openvpn_xorpatch-c.diff"
--        "05-tunnelblick-openvpn_xorpatch-d.diff"
--        "06-tunnelblick-openvpn_xorpatch-e.diff"
--      ]);
--  });
--
--in
- buildGoModule (finalAttrs: {
-   inherit src version;
+ ```nix
+ {
+   services.nordvpn.enable = true;
+@@ -16,9 +11,14 @@ A minimal configuration in NixOS appears as follows:
+ }
+ ```
  
-@@ -56,7 +28,7 @@ buildGoModule (finalAttrs: {
-     makeWrapper
-   ];
+-NordVPN includes a `kill-switch` feature that blocks all packets not associated with the VPN connection.
++NordVPN offers a paid virtual private network (VPN) service.
++The service operates as closed-source,
++but the Linux client uses open-source code licensed under GPLv3.
++
++NordVPN includes a `killswitch` feature,
++which blocks all packets not associated with the VPN connection.
  
--  vendorHash = "sha256-vqNxPGcxGiEtBOGr+ZJHJNts/N4RMQzAL9DOjk13v/w=";
-+  vendorHash = "sha256-dqKpsik9/wlWiJLJaB5bo6cBhkJFT1n6KDfsHq4YGx0=";
+-If you prefer to use your own user and group, you can do so using
++To use your own user and group:
  
-   preBuild = ''
-     # redirect AppDataPathStatic (/usr/lib/nordvpn) to $out/bin so that
-@@ -64,9 +36,9 @@ buildGoModule (finalAttrs: {
-     substituteInPlace internal/constants.go \
-         --replace-fail "/usr/lib/nordvpn" "$out/bin"
+ ```nix
+ {
+@@ -28,7 +28,7 @@ If you prefer to use your own user and group, you can do so using
+ ```
  
--    # hardcode the openvpn path to the patched one
-+    # hardcode the openvpn path
-     old_ovpn_path='filepath.Join(internal.AppDataPathStatic, "openvpn")'
--    new_ovpn_path='"${patchedOpenvpn}/bin/openvpn"'
-+    new_ovpn_path='"${openvpn}/bin/openvpn"'
-     substituteInPlace daemon/vpn/openvpn/config.go \
-         --replace-fail "$old_ovpn_path" "$new_ovpn_path"
-   '';
-@@ -137,7 +109,7 @@ buildGoModule (finalAttrs: {
-         iproute2
-         libxslt # xsltproc: used to populate OpenVPN configuration files from templates
-         nftables
--        patchedOpenvpn
-+        openvpn
-         procps
-         systemdMinimal
-         wireguard-tools
-diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
-index 9e350887393d..15e6445cafd9 100644
---- a/pkgs/by-name/no/nordvpn/package.nix
-+++ b/pkgs/by-name/no/nordvpn/package.nix
-@@ -7,7 +7,7 @@
-   _experimental-update-script-combinators,
- }:
- let
--  version = "5.4.1";
-+  version = "6.0.1";
+ Otherwise, the service creates a `nordvpn` user and group,
+-in which case you should add your user to the `nordvpn` group.
++in which case add your user to the `nordvpn` group.
  
-   common = {
-     inherit version;
-@@ -16,7 +16,7 @@ let
-       owner = "NordSecurity";
-       repo = "nordvpn-linux";
-       tag = version;
--      hash = "sha256-sgitiRSkqS+mWA/qqQxA810pTg8LQl+RhB2go0/HBkg=";
-+      hash = "sha256-FI65+ZrsTYAXYoK5HYFWjyGXZZaajC+HCtROtZno5CM=";
-     };
+ ```nix
+ {
+@@ -42,30 +42,30 @@ in which case you should add your user to the `nordvpn` group.
+ }
+ ```
  
-     # rec so that changelog can reference homepage
+-NordVPN provides several useful CLI commands, including:
++NordVPN provides several CLI commands, including:
+ 
+ ```bash
+ nordvpn login  # Log in using an OAuth URL
+-nordvpn login --token <token>  # Log in with a token obtained from your NordVPN account
++nordvpn login --token <token>  # Log in with a token from your account
+ nordvpn c  # Connect to the VPN
+ nordvpn c ie  # Connect to a NordVPN server in Ireland
+ nordvpn d  # Disconnect from the VPN
+-nordvpn set technology openvpn  # Switch to OpenVPN technology
+-nordvpn c  # Reconnect after changing technology
++nordvpn set protocol openvpn_tcp  # Switch to OpenVPN protocol
++nordvpn c  # Reconnect after changing protocol
+ ```
+ 
+-Additionally, if you prefer to use the friendly GUI,
++Additionally, if you prefer to use the GUI,
+ 
+ ```bash
+ nordvpn-gui
+ ```
+ 
+-Some notes on where the NixOS nordvpn service differs from upstream:
++The NixOS nordvpn service includes the following security improvements:
+ 
+ - `nordvpnd` runs as an unprivileged user
+ - `norduserd` spawns as a user service
+ - `nordvpnd`'s systemd unit applies additional sandboxing,
+ further minimizing its blast radius
+ 
+-**Disclaimer:** NixOS currently does not support meshnet.
++**Disclaimer:** NixOS does not support meshnet.
+ Contributions welcome!
