@@ -1,36 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perl5Packages.Xapian: 1.4.27 -> 1.4.31
-Date: Fri, 23 Oct 2026 19:30:32 +0000
-Message-ID: <578009.patch.2ec22bf938b8@nixpkgs.nixlore.dev>
-In-Reply-To: <578009@nixpkgs.nixlore.dev>
-References: <578009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python-ldap: fix build failure `aarch64-darwin`; python3Packages.ldappool: fix build on aarch64-darwin
+Date: Fri, 23 Oct 2026 19:32:05 +0000
+Message-ID: <577659.rc4363487083@nixpkgs.nixlore.dev>
+In-Reply-To: <577659.patch.cd236a6eb517@nixpkgs.nixlore.dev>
+References: <577659@nixpkgs.nixlore.dev> <577659.patch.cd236a6eb517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578009/commits/2ec22bf938b881b5bab2f396dfcf417ee7569da4
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577659#discussion_r4363487083
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a warning about a version mismatch with pkgs.xapian
----
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
+> @@ -71,7 +72,12 @@ buildPythonPackage (finalAttrs: {
+>      downloadPage = "https://github.com/python-ldap/python-ldap";
+>      homepage = "https://www.python-ldap.org/";
+>      changelog = "https://github.com/python-ldap/python-ldap/releases/tag/${finalAttrs.src.tag}";
+> -    license = lib.licenses.psfl;
+> -    maintainers = [ ];
+> +    license = lib.licenses.OR [
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 64e529f8962d..a36056e738f7 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -38753,10 +38753,10 @@ with self;
- 
-   Xapian = buildPerlModule rec {
-     pname = "Xapian";
--    version = "1.4.27";
-+    version = "1.4.31";
-     src = fetchurl {
-       url = "https://oligarchy.co.uk/xapian/${version}/xapian-bindings-${version}.tar.xz";
--      sha256 = "1fhq6rydjymmyn79cdza0j4rmlizrrwmf5mx276rlmwyh085wfxs";
-+      hash = "sha256-o4zHukGIzAvSfcc2nwOQZ3IEcIehxU8bkzVdXpEDwwQ=";
-     };
-     nativeBuildInputs = [ pkgs.xapian ];
-     strictDeps = true;
+This should be AND, the code is licensed under both licenses, not either of them (up to the user's choice).
