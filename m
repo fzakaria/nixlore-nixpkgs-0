@@ -1,51 +1,47 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] sing-box: remove distrust certs
-Date: Fri, 23 Oct 2026 04:37:41 +0000
-Message-ID: <577660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sing-box: remove distrust certs
+Date: Fri, 23 Oct 2026 04:37:42 +0000
+Message-ID: <577660.patch.f6740471e833@nixpkgs.nixlore.dev>
+In-Reply-To: <577660@nixpkgs.nixlore.dev>
+References: <577660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577660/commits/f6740471e833190c5469a20745c6f2da3c1567af
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit f14e20d30b97916fb6bfb867778a3fad764776e4)
-
-#576544
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577660
-base-commit: c1ff116587e6d25e9864259e7b6cdeba9c7f0fed
+ pkgs/by-name/si/sing-box/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+index 51c5643abeb2..46529617fbbd 100644
+--- a/pkgs/by-name/si/sing-box/package.nix
++++ b/pkgs/by-name/si/sing-box/package.nix
+@@ -20,6 +20,23 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-gXl4fW7iwWylxFBdipU2fKM4yYtfPjI/Hv/19XxkuXA=";
+   };
+ 
++  # Remove distrusted CA certificates from the embedded root stores.
++  # TODO: Remove once upstream updates its bundled CA certificates.
++  postPatch = ''
++    for cert in \
++      "AAA Certificate Services" \
++      "emSign ECC Root CA - G3" \
++      "emSign Root CA - C1" \
++      "emSign ECC Root CA - C3"; do
++      grep -Eq "^[[:space:]]*// $cert$" common/certificate/mozilla.go
++    done
++    grep -Fq '// CN=emSign ECC Root CA - G3;' common/certificate/chrome.go
++
++    sed -i -E \
++      '/^[[:space:]]*\/\/ (CN=)?(AAA Certificate Services|emSign ECC Root CA - G3|emSign Root CA - C1|emSign ECC Root CA - C3)(;|$)/,/^-----END CERTIFICATE-----/d' \
++      common/certificate/{mozilla,chrome}.go
++  '';
++
+   vendorHash = "sha256-nNFqDOvM8bwCRNG399dU24XO+mmal+YAE7EoPghUaZo=";
+ 
+   tags = [
