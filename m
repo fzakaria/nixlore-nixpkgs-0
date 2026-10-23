@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pnpmBuildHook: Fix pnpmFlags location, clarify argument segmentation
-Date: Fri, 23 Oct 2026 16:45:59 +0000
-Message-ID: <550875.c6369998182@nixpkgs.nixlore.dev>
-In-Reply-To: <550875@nixpkgs.nixlore.dev>
-References: <550875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwndbg: init at 2026.07.29
+Date: Fri, 23 Oct 2026 23:47:49 +0000
+Message-ID: <550965.rc4365143756@nixpkgs.nixlore.dev>
+In-Reply-To: <550965.patch.798094e57255@nixpkgs.nixlore.dev>
+References: <550965@nixpkgs.nixlore.dev> <550965.patch.798094e57255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550875#issuecomment-6369998182
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550965#discussion_r4365143756
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#567960 approaches, and since this is a breaking change (even though no one uses it) it should be merged before then. Without any dissent I will.
+> diff --git a/pkgs/by-name/pw/pwndbg/package.nix b/pkgs/by-name/pw/pwndbg/package.nix
+
+not true, pwndbg (gdb) support macOS too
