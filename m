@@ -1,15 +1,27 @@
-From: "jjba23" <jjba23@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maak: init at 0.12.2
-Date: Fri, 23 Oct 2026 21:45:39 +0000
-Message-ID: <577832.c6375372162@nixpkgs.nixlore.dev>
-In-Reply-To: <577832@nixpkgs.nixlore.dev>
-References: <577832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] portable generation of configuration files
+Date: Fri, 23 Oct 2026 21:46:23 +0000
+Message-ID: <577887.rc4364504964@nixpkgs.nixlore.dev>
+In-Reply-To: <577887.patch.126525368651@nixpkgs.nixlore.dev>
+References: <577887@nixpkgs.nixlore.dev> <577887.patch.126525368651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577832#issuecomment-6375372162
-X-GitHub-Login: jjba23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577887#discussion_r4364504964
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to 0.12.2, which fixes `maak --version` and `maak --help` failing outside a directory with a Maak file in it — the launcher used to demand `./maak.scm` before Guile ever saw the arguments. The install check now runs `maak --version` from an empty directory instead of from the unpacked source, so the property the PR relies on is the one it tests.
+> diff --git a/pkgs/pkgs-lib/config-files.nix b/pkgs/pkgs-lib/config-files.nix
+> @@ -0,0 +1,212 @@
+> [...]
+> +    extraModules = extraFileModules;
+> +  };
+> +
+> +  base =
+> +    { config, ... }:
+> +    {
+> +      options = {
+> +        files = lib.mkOption {
+
+so i think polluting arbitrary nixy namespaces with these two options is kind of gross, and maybe that's the kind of thing we might still want some better ideas on
