@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] home-assistant: 2026.10.2 -> 2026.10.3
-Date: Fri, 23 Oct 2026 23:51:32 +0000
-Message-ID: <578029.rc4365161723@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 23:55:43 +0000
+Message-ID: <578029.rc4365178576@nixpkgs.nixlore.dev>
 In-Reply-To: <578029.rc4365130270@nixpkgs.nixlore.dev>
 References: <578029@nixpkgs.nixlore.dev> <578029.rc4365130270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578029#discussion_r4365161723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578029#discussion_r4365178576
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace tests/cli/test_cli.py \
 > +      --replace-fail "assert isinstance(group, click.Group)" ""
 
-https://github.com/frenck/python-peblar/pull/469
+twentemilieu and easyenergy have the same problem
