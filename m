@@ -1,44 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mathunje" <mathunje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tgrep: 1.1.0 -> 1.2.4
-Date: Fri, 23 Oct 2026 10:03:39 +0000
-Message-ID: <575734.c6362414716@nixpkgs.nixlore.dev>
-In-Reply-To: <575734@nixpkgs.nixlore.dev>
-References: <575734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wannier90: 3.1.0 -> 4.0.3 and quantum-espresso: 7.5 -> 7.6
+Date: Fri, 23 Oct 2026 10:24:06 +0000
+Message-ID: <576015.rc4358529110@nixpkgs.nixlore.dev>
+In-Reply-To: <576015.rc4314968603@nixpkgs.nixlore.dev>
+References: <576015@nixpkgs.nixlore.dev> <576015.rc4314968603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575734#issuecomment-6362414716
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576015#discussion_r4358529110
+X-GitHub-Login: mathunje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wa/wannier90/pkgConfig.patch b/pkgs/by-name/wa/wannier90/pkgConfig.patch
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
-
-Command: `nixpkgs-review pr 575734`
-Commit: [`b661dedc341d7d15e5aca0b962ff715994a1dc3d`](https://github.com/NixOS/nixpkgs/commit/b661dedc341d7d15e5aca0b962ff715994a1dc3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b661dedc341d7d15e5aca0b962ff715994a1dc3d..pull/575734/head))
-Merge: [`fd6174c71aba3b9edb483caa85e8c4b8675e599d`](https://github.com/NixOS/nixpkgs/commit/fd6174c71aba3b9edb483caa85e8c4b8675e599d)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/39934813890/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- tgrep
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- tgrep
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tgrep
+Took upstream commit of wannier90
