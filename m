@@ -1,20 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.numba: 0.67.0 -> 0.68.1
-Date: Thu, 22 Oct 2026 22:28:25 +0000
-Message-ID: <568729.r5621636345@nixpkgs.nixlore.dev>
-In-Reply-To: <568729@nixpkgs.nixlore.dev>
-References: <568729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/television: add nushell integration
+Date: Fri, 23 Oct 2026 01:08:44 +0000
+Message-ID: <568946.merged.1792717724@nixpkgs.nixlore.dev>
+In-Reply-To: <568946@nixpkgs.nixlore.dev>
+References: <568946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568729#pullrequestreview-5621636345
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568946
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, and this PR causes 605 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as ee97fc997de7a68fd7dd013d61e1514d65ebf111.
