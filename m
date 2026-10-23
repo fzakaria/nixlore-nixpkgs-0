@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/58] linuxPackages.hid-fanatecff: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:07 +0000
-Message-ID: <578004.patch.a1c037a934ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/58] linuxPackages.hid-ite8291r3: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:08 +0000
+Message-ID: <578004.patch.e5883fb41521@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/a1c037a934baf83ba0a27ad886c5b90089a27491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/e5883fb415219e665ae1566202196a18b8331f2d
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,46 +25,39 @@ emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/hid-fanatecff/default.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+ pkgs/os-specific/linux/hid-ite8291r3/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/hid-fanatecff/default.nix b/pkgs/os-specific/linux/hid-fanatecff/default.nix
-index d368e6954102..834225a2b068 100644
---- a/pkgs/os-specific/linux/hid-fanatecff/default.nix
-+++ b/pkgs/os-specific/linux/hid-fanatecff/default.nix
-@@ -4,6 +4,7 @@
+diff --git a/pkgs/os-specific/linux/hid-ite8291r3/default.nix b/pkgs/os-specific/linux/hid-ite8291r3/default.nix
+index 69ce61bd3790..97b5c4269742 100644
+--- a/pkgs/os-specific/linux/hid-ite8291r3/default.nix
++++ b/pkgs/os-specific/linux/hid-ite8291r3/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
    fetchFromGitHub,
    kernel,
-   kernelModuleMakeFlags,
 +  kernelModuleInstallHook,
-   bashNonInteractive,
-   linuxConsoleTools,
+   kernelModuleMakeFlags,
    nix-update-script,
-@@ -23,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-lJ+Pn1OLgZK+T1dsV1mwzAwJJgsouFFwDH7bFUD1SGI=";
+ }:
+@@ -18,18 +19,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-EyBZ1qhg7ebVdkHtQD6iBQpRjPJbJLYxjfECx1EffK0=";
    };
  
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
  
-   postInstall = ''
-     install -Dm644 fanatec.rules \
-@@ -39,17 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
    makeFlags = kernelModuleMakeFlags ++ [
-     "KVERSION=${kernel.modDirVersion}"
-     "KERNEL_SRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
--    "INSTALL_MOD_PATH=${placeholder "out"}"
--    "INSTALL_MOD_DIR=kernel/drivers/hid"
+     "VERSION=${version}"
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
    ];
  
--  installTargets = [ "modules_install" ];
--
--  installFlags = [
--    "-C"
--    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
--    "M=$(PWD)"
--  ];
-+  kernelModuleInstallDir = "kernel/drivers/hid";
+-  installPhase = ''
+-    runHook preInstall
+-    install -D hid-ite8291r3.ko -t $out/lib/modules/${kernel.modDirVersion}/extra
+-    runHook postInstall
+-  '';
++  kernelModuleInstallDir = "extra";
  
-   passthru.updateScript = nix-update-script { };
- 
+   passthru.updateScript = nix-update-script {
+     extraArgs = [ "--version=branch" ];
