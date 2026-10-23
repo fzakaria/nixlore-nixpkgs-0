@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mwdblib: 4.7.0 -> 4.8.0
-Date: Fri, 23 Oct 2026 20:55:18 +0000
-Message-ID: <578033.merged.1792788918@nixpkgs.nixlore.dev>
-In-Reply-To: <578033@nixpkgs.nixlore.dev>
-References: <578033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainerr: init at 3.31.0
+Date: Fri, 23 Oct 2026 20:55:34 +0000
+Message-ID: <577983.rc4364154164@nixpkgs.nixlore.dev>
+In-Reply-To: <577983.patch.2179decf01a9@nixpkgs.nixlore.dev>
+References: <577983@nixpkgs.nixlore.dev> <577983.patch.2179decf01a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578033
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577983#discussion_r4364154164
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82de15598c73bd5c77aff348dd857aaa4496caa5.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -15448,6 +15448,12 @@
+>      githubId = 12160;
+>      name = "Kirill Radzikhovskyy";
+>    };
+> +  kiriwalawren = {
+> +    email = "kiri@walawren.com";
+> +    github = "kiriwalawren";
+> +    githubId = 6665964;
+> +    name = "Kiri Dillman";
+
+If you are unaware, your git-config's name gives a different last name.
