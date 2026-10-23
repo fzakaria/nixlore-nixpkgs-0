@@ -1,48 +1,43 @@
-From: "yvnth" <yashupress@gmail.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gh: 2.103.0 -> 2.103.1
-Date: Fri, 23 Oct 2026 16:44:59 +0000
-Message-ID: <577942.patch.24ac7b1d625d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gh: 2.103.1 -> 2.103.2
+Date: Fri, 23 Oct 2026 16:45:00 +0000
+Message-ID: <577942.patch.bae2e34fa684@nixpkgs.nixlore.dev>
 In-Reply-To: <577942@nixpkgs.nixlore.dev>
 References: <577942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577942/commits/24ac7b1d625ddf40218db316377e66111da60dca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577942/commits/bae2e34fa6840a53b9c9ed7517c75d706d1df700
 X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/cli/cli/compare/v2.103.1...v2.103.2
+
+Changelog: https://github.com/cli/cli/releases/tag/v2.103.2
 ---
- pkgs/by-name/gh/gh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gh/gh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
-index 091aceb1b8cd..1dd5e2201272 100644
+index 1dd5e2201272..d69610fc00b9 100644
 --- a/pkgs/by-name/gh/gh/package.nix
 +++ b/pkgs/by-name/gh/gh/package.nix
 @@ -14,7 +14,7 @@
  
  buildGo127Module (finalAttrs: {
    pname = "gh";
--  version = "2.103.0";
-+  version = "2.103.1";
+-  version = "2.103.1";
++  version = "2.103.2";
  
    __structuredAttrs = true;
    separateDebugInfo = true;
-@@ -23,14 +23,14 @@ buildGo127Module (finalAttrs: {
+@@ -23,7 +23,7 @@ buildGo127Module (finalAttrs: {
      owner = "cli";
      repo = "cli";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-unaFckDrXrSV/75/eUAUG4ZxMt+SgcY7GRgVwdNHARg=";
-+    hash = "sha256-pM7qOjN6wZaj17/C9uY8oiEM1zKaesMDL9AsBwvUcgo=";
+-    hash = "sha256-pM7qOjN6wZaj17/C9uY8oiEM1zKaesMDL9AsBwvUcgo=";
++    hash = "sha256-g79A0s6PZdALB9aWVZV12Om/2uKVE1Zac2aFkqwa7MQ=";
  
      postCheckout = ''
        git -C "$out" log -1 --pretty=%ct > $out/SOURCE_DATE_EPOCH
-     '';
-   };
- 
--  vendorHash = "sha256-o4p/SBVzlj+Qf3XNt5UzAbQUFrJHHOEjTCCE03+kvJs=";
-+  vendorHash = "sha256-e9E2iTwF8kYNgW7Vs5upQBD2VT2lJ4dZcUDUk+igq/Y=";
- 
-   nativeBuildInputs = [
-     installShellFiles
