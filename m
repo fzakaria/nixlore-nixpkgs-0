@@ -1,44 +1,57 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl5Packages.Alienm4: enable strictDeps, enable structuredAttrs
-Date: Fri, 23 Oct 2026 17:12:26 +0000
-Message-ID: <577954.patch.95b433a1108f@nixpkgs.nixlore.dev>
-In-Reply-To: <577954@nixpkgs.nixlore.dev>
-References: <577954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cf: 1.0.0-beta.18 -> 1.0.0-beta.21
+Date: Fri, 23 Oct 2026 17:12:49 +0000
+Message-ID: <577955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577954/commits/95b433a1108fbf95f3bb2b9b74968840bc11faae
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577955
+X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Update cf to [1.0.0-beta.21](https://github.com/cloudflare/cf/releases/tag/cf%401.0.0-beta.21) using the existing update script.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8986e0b13b67..3bead6db9308 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -624,9 +624,11 @@ with self;
-       url = "mirror://cpan/authors/id/P/PL/PLICEASE/Alien-m4-0.21.tar.gz";
-       hash = "sha256-qypAXIA5RP0BxR+h6fK+/VhxqwPxdE3sKlZonyFI02E=";
-     };
-+    nativeBuildInputs = [
-+      pkgs.gnum4
-+    ];
-     propagatedBuildInputs = [ AlienBuild ];
-     buildInputs = [
--      pkgs.gnum4
-       Alienpatch
-       IOSocketSSL
-       MojoDOM58
-@@ -635,6 +637,8 @@ with self;
-       Test2Suite
-       URI
-     ];
-+    strictDeps = true;
-+    __structuredAttrs = true;
-     meta = {
-       description = "Find or build GNU m4";
-       homepage = "https://metacpan.org/pod/Alien::m4";
+Add `cacert` to the functional test inputs so local KV and D1 commands have a CA bundle when workerd initializes TLS in the Nix sandbox.
+
+Supersedes #576618.
+
+AI disclosure: This contribution and pull request description were prepared with OpenAI Codex (GPT-6). I reviewed and tested the resulting changes and take responsibility for them.
+
+---
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577955
+base-commit: 3d3d2be7197089c0c35a5e99e92b3880c9dd78b5
