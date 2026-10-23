@@ -1,17 +1,15 @@
-From: "backspace-phill" <backspace-phill@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gram: 3.3.0 -> 3.4.0
-Date: Fri, 23 Oct 2026 20:18:40 +0000
-Message-ID: <577889.c6373913221@nixpkgs.nixlore.dev>
-In-Reply-To: <577889@nixpkgs.nixlore.dev>
-References: <577889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl: init at 0.15.15
+Date: Fri, 23 Oct 2026 20:18:57 +0000
+Message-ID: <577912.merged.1792786737@nixpkgs.nixlore.dev>
+In-Reply-To: <577912@nixpkgs.nixlore.dev>
+References: <577912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577889#issuecomment-6373913221
-X-GitHub-Login: backspace-phill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577912
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you! 3.4.1 is already out but the changes don't look relevant for nixpkgs as we don't use their Linux bundle script.
-
-No problem :)
+Merged into master as 4b03803d77f57414676c917d859beaeb4aeb7dbf.
