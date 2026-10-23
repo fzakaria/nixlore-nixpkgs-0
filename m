@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/58] linuxPackages.hpuefi-mod: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:09 +0000
-Message-ID: <578004.patch.becaff22b2ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/58] linuxPackages.it87: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:10 +0000
+Message-ID: <578004.patch.f8041e1fe4c6@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/becaff22b2fffa9dbd34f43363f7f18c19588110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/f8041e1fe4c6ea4d42fb0f3fc2d67c0f9b86c0df
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,40 +25,39 @@ emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/hpuefi-mod/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/it87/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/hpuefi-mod/default.nix b/pkgs/os-specific/linux/hpuefi-mod/default.nix
-index a2092b95f796..a3e1229ffcf3 100644
---- a/pkgs/os-specific/linux/hpuefi-mod/default.nix
-+++ b/pkgs/os-specific/linux/hpuefi-mod/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/os-specific/linux/it87/default.nix b/pkgs/os-specific/linux/it87/default.nix
+index f4c1e83d6441..07b8ee1ab3eb 100644
+--- a/pkgs/os-specific/linux/it87/default.nix
++++ b/pkgs/os-specific/linux/it87/default.nix
+@@ -3,6 +3,7 @@
    stdenv,
-   fetchzip,
+   fetchFromGitHub,
    kernel,
 +  kernelModuleInstallHook,
    kernelModuleMakeFlags,
-   lib,
  }:
-@@ -15,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
-     stripRoot = false;
-   };
+ 
+@@ -22,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "pic" ];
  
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
-   strictDeps = true;
  
+   preConfigure = ''
+     sed -i 's|depmod|#depmod|' Makefile
+@@ -31,9 +32,10 @@ stdenv.mkDerivation rec {
    makeFlags = kernelModuleMakeFlags ++ [
-@@ -24,6 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
-     "DESTDIR=$(out)"
+     "TARGET=${kernel.modDirVersion}"
+     "KERNEL_MODULES=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
+-    "MODDESTDIR=$(out)/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon"
    ];
  
-+  kernelModuleInstallDir = "kernel/drivers/hpuefi";
++  kernelModuleInstallDir = "kernel/drivers/hwmon";
 +
-+  postInstall = ''
-+    install -D -m 0744 mkdevhpuefi $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/hpuefi/mkdevhpuefi
-+  '';
-+
-   unpackPhase = ''
-     tar -xzf "$src/non-rpms/hpuefi-mod-${finalAttrs.version}.tgz"
-     cd hpuefi-mod-${finalAttrs.version}
+   meta = {
+     description = "Patched module for IT87xx superio chip sensors support";
+     homepage = "https://github.com/frankcrawford/it87";
