@@ -1,44 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libipld: 3.4.1 -> 3.5.0
-Date: Fri, 23 Oct 2026 01:54:34 +0000
-Message-ID: <577618.patch.1e99b2c5b0f6@nixpkgs.nixlore.dev>
-In-Reply-To: <577618@nixpkgs.nixlore.dev>
-References: <577618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] knope: 0.22.4 -> 0.23.2
+Date: Fri, 23 Oct 2026 01:54:49 +0000
+Message-ID: <577609.c6355510940@nixpkgs.nixlore.dev>
+In-Reply-To: <577609@nixpkgs.nixlore.dev>
+References: <577609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577618/commits/1e99b2c5b0f67f4493c76ae26b7f45ce73c6d135
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577609#issuecomment-6355510940
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libipld/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · 932e20e65ee54ffe26e31d9cb1601bce8e3f48e5 → ca5a0c9030cfbfb8fb42bfa7d8406959ed1c8480
 
-diff --git a/pkgs/development/python-modules/libipld/default.nix b/pkgs/development/python-modules/libipld/default.nix
-index c4a0c6545a0d..c2cc0a5e2227 100644
---- a/pkgs/development/python-modules/libipld/default.nix
-+++ b/pkgs/development/python-modules/libipld/default.nix
-@@ -17,18 +17,18 @@
- 
- buildPythonPackage rec {
-   pname = "libipld";
--  version = "3.4.1";
-+  version = "3.5.0";
-   pyproject = true;
- 
-   # use pypi, GitHub does not include Cargo.lock
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XTT8j5DJVDIPyn/vEg5f6a9Y+2dP9yNfJ4cDZN5sEG8=";
-+    hash = "sha256-R+Q+c4/PPMmy5X7aIK9S+P2wRCWx+mmrvXY4ZuzkFds=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
--    hash = "sha256-8DYIiX/lFGYz/4+vWgoYTsV5L3O7rulof6UomrulbeM=";
-+    hash = "sha256-phMm+booPgTNoE3kBl3WYCnVbUUo009pEE3REEXY+Zw=";
-   };
- 
-   build-system = [
+Expand this for a reproducible command.
+```sh
+npb --base 932e20e65ee54ffe26e31d9cb1601bce8e3f48e5 --head 932e20e65ee54ffe26e31d9cb1601bce8e3f48e5 --patch 932e20e65ee54ffe26e31d9cb1601bce8e3f48e5...ca5a0c9030cfbfb8fb42bfa7d8406959ed1c8480 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `knope`
+
+### `aarch64-linux`
+
+✅ → ✅ · 1 package
+- `knope`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 1 package
+- `knope`
