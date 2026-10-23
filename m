@@ -1,47 +1,51 @@
-From: "Rafael Irgolic" <hello@irgolic.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubyPackages.certified: use cacert bundle instead of vendored CA file
-Date: Fri, 23 Oct 2026 01:13:24 +0000
-Message-ID: <577602.patch.bcdd04f98bd8@nixpkgs.nixlore.dev>
-In-Reply-To: <577602@nixpkgs.nixlore.dev>
-References: <577602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brotli: 1.2.0 -> 1.2.1
+Date: Fri, 23 Oct 2026 01:13:37 +0000
+Message-ID: <577603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577602/commits/bcdd04f98bd845c5ab038c07ddc7605bcb7020a8
-X-GitHub-Login: irgolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577603
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Fable 5.1)
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/development/ruby-modules/gem-config/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Diff: https://github.com/google/brotli/compare/v1.2.0...v1.2.1
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 2851836b3ebd..b295555aeea7 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -59,6 +59,7 @@
-   pcre2,
-   gecode_3,
-   curl,
-+  cacert,
-   libsodium,
-   snappy,
-   libossp_uuid,
-@@ -200,6 +201,14 @@ in
-     ];
-   };
- 
-+  certified = attrs: {
-+    postInstall = ''
-+      installPath=$(cat $out/nix-support/gem-meta/install-path)
-+      rm $installPath/certs/ca-bundle.crt
-+      ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $installPath/certs/ca-bundle.crt
-+    '';
-+  };
-+
-   charlock_holmes = attrs: {
-     buildInputs = [
-       which
+Changelog: https://github.com/google/brotli/blob/v1.2.1/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577603
+base-commit: 5f65b1bcf243b1cd0678a441d2ae5fcb92d17ede
