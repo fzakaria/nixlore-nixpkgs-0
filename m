@@ -1,27 +1,21 @@
-From: "filipkania" <filipkania@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] limboole: init at 1.2
-Date: Fri, 23 Oct 2026 13:59:18 +0000
-Message-ID: <576007.rc4360331626@nixpkgs.nixlore.dev>
-In-Reply-To: <576007.rc4360179092@nixpkgs.nixlore.dev>
-References: <576007@nixpkgs.nixlore.dev> <576007.rc4360179092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trgui-ng: fix build on darwin
+Date: Fri, 23 Oct 2026 14:32:27 +0000
+Message-ID: <575722.c6367321067@nixpkgs.nixlore.dev>
+In-Reply-To: <575722@nixpkgs.nixlore.dev>
+References: <575722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576007#discussion_r4360331626
-X-GitHub-Login: filipkania
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575722#issuecomment-6367321067
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/limboole/package.nix b/pkgs/by-name/li/limboole/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +  dontConfigure = true;
-> +
-> +  preBuild = ''
-> +    export CFLAGS="-O3 -DNDEBUG -DVERSION=${finalAttrs.version} -DLIMBOOLE_USE_LINGELING -I${lingeling}/include -DLIMBOOLE_USE_PICOSAT -I${picosat}/include/picosat -Wall"
-> +    export LIBS="-llgl -lpicosat"
-> +  '';
-> +
+Have you [read it](https://github.com/NixOS/nixpkgs/blob/3eae6a1d68fcffcdf878a68ae7ef5bf8baa22dba/CONTRIBUTING.md#automationai-policy)?
 
-Can confirm that this now works on both Darwin and Linux, thanks!
+Not trying to sound harsh, but your commit is failing the most basic requirement in it:
+
+> In the case of LLM‐based AI tooling used for commits, this must be in the form of an Assisted-by: Git commit trailer, including at least the tool name and the primary model name and version used for the contribution. A Co-authored-by: trailer does not satisfy this policy.
+
+I'd invite you to read it thoroughly, and integrate it.
