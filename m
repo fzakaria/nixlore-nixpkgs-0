@@ -1,15 +1,27 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "StrongSand94191" <StrongSand94191@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/beszel.agent: grant journal access for systemd service logs
-Date: Fri, 23 Oct 2026 17:27:01 +0000
-Message-ID: <577045.r5632053183@nixpkgs.nixlore.dev>
-In-Reply-To: <577045@nixpkgs.nixlore.dev>
-References: <577045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trayscale: 0.19.0 -> 0.21.0
+Date: Fri, 23 Oct 2026 18:41:21 +0000
+Message-ID: <576958.c6372187822@nixpkgs.nixlore.dev>
+In-Reply-To: <576958@nixpkgs.nixlore.dev>
+References: <576958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577045#pullrequestreview-5632053183
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576958#issuecomment-6372187822
+X-GitHub-Login: StrongSand94191
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm starting to question if `DynamicUser` is a good idea for system daemon that touches A LOT of components.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576958`
+Commit: `372f1ce4f45750594d9cc55d3a1098bf3e932516`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- trayscale
