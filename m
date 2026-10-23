@@ -1,15 +1,56 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: =?utf-8?q?Ren=C3=A9_Neumann?= <necoro@necoro.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] publii: init at 0.48.1 (#576230)
-Date: Fri, 23 Oct 2026 07:24:50 +0000
-Message-ID: <577695.patch.dc26eeb29631@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] adminneo: 5.5.1 -> 5.8.0
+Date: Fri, 23 Oct 2026 07:24:51 +0000
+Message-ID: <577695.patch.c2b614f75a00@nixpkgs.nixlore.dev>
 In-Reply-To: <577695@nixpkgs.nixlore.dev>
 References: <577695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/dc26eeb29631db705097f30eb71e8a557323840c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/c2b614f75a00c4a61097284235078141c919ad82
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit dc26eeb29631db705097f30eb71e8a557323840c is a merge and has no patch of its own.]
+The Makefile has been removed. We therefore need to call `compile.php`
+directly.
+---
+ pkgs/by-name/ad/adminneo/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ad/adminneo/package.nix b/pkgs/by-name/ad/adminneo/package.nix
+index b7ee74063796..7816502f2cdc 100644
+--- a/pkgs/by-name/ad/adminneo/package.nix
++++ b/pkgs/by-name/ad/adminneo/package.nix
+@@ -8,22 +8,26 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "adminneo";
+-  version = "5.5.1";
++  version = "5.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "adminneo-org";
+     repo = "adminneo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hGRuEtOgk2EBCTBv2jMGsV3KjiHRapxDvjnFDTSnPqg=";
++    hash = "sha256-/9U8fhiJ9WykTKVLKIbyG0X5ghDeJG1xOpoIbsxO0/c=";
+   };
+ 
+   nativeBuildInputs = [
+     php
+   ];
+ 
+-  makeFlags = [
+-    "PHP=${php}/bin/php"
+-  ];
++  buildPhase = ''
++    runHook preBuild
++
++    php bin/compile.php
++
++    runHook postBuild
++  '';
+ 
+   installPhase = ''
+     runHook preInstall
