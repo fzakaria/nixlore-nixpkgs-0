@@ -1,15 +1,23 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron 42 EOL
-Date: Fri, 23 Oct 2026 20:12:00 +0000
-Message-ID: <576496.c6373799241@nixpkgs.nixlore.dev>
-In-Reply-To: <576496@nixpkgs.nixlore.dev>
-References: <576496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] generateShellCompletions: init hook
+Date: Fri, 23 Oct 2026 20:21:01 +0000
+Message-ID: <576489.rc4363875382@nixpkgs.nixlore.dev>
+In-Reply-To: <576489.patch.ad4845ec4d7e@nixpkgs.nixlore.dev>
+References: <576489@nixpkgs.nixlore.dev> <576489.patch.ad4845ec4d7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576496#issuecomment-6373799241
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576489#discussion_r4363875382
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actual-client: https://github.com/NixOS/nixpkgs/pull/578023
+> diff --git a/doc/hooks/generateShellCompletions.section.md b/doc/hooks/generateShellCompletions.section.md
+> @@ -0,0 +1,86 @@
+> +# `generateShellCompletions` {#generateshellcompletions}
+> +
+> +This hook runs a program of the package to generate its shell completion scripts.
+
+```suggestion
+Generate shell completion scripts by running a program from the package.
+```
