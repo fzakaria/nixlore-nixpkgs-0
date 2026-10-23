@@ -1,51 +1,36 @@
-From: "VarNepvius" <VarNepvius@users.noreply.github.com>
+From: "Mario Pilz" <mario.pilz@inso-world.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: fix name and GitHub username of VarNepvius
-Date: Fri, 23 Oct 2026 21:58:09 +0000
-Message-ID: <578065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: fix name and GitHub username of VarNepvius
+Date: Fri, 23 Oct 2026 21:58:10 +0000
+Message-ID: <578065.patch.792bd949e2d2@nixpkgs.nixlore.dev>
+In-Reply-To: <578065@nixpkgs.nixlore.dev>
+References: <578065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578065/commits/792bd949e2d2bf8712cccbfc0eb0b532db3edb9e
 X-GitHub-Login: VarNepvius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR fixes the name and GitHub username of maintainer myself (@VarNepvius).
-
-Apparently, i mistyped when i entered myself into the maintainers list. This commit fixes the problem. Remember to always copy-paste such stuff...
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Apparently, i mistyped when i entered myself into the maintainers
+list. This commit fixes the problem. Remember to always copy-paste
+such stuff...
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578065
-base-commit: 52589c99e74a54e0deace0684ad694419250c22e
+ maintainers/maintainer-list.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f64cc7a6f69f..6f3daf6588eb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -30924,8 +30924,8 @@
+     name = "Klaas van Schelven";
+   };
+   VarNepvius = {
+-    name = "VarNapvius";
+-    github = "VarNapvius";
++    name = "VarNepvius";
++    github = "VarNepvius";
+     githubId = 14352929;
+   };
+   varunpatro = {
