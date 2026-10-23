@@ -1,45 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vrc-get: 1.9.2 -> 1.9.3
-Date: Fri, 23 Oct 2026 12:40:55 +0000
-Message-ID: <577834.patch.1c7cfc699618@nixpkgs.nixlore.dev>
-In-Reply-To: <577834@nixpkgs.nixlore.dev>
-References: <577834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.22.8 -> 4.22.13
+Date: Fri, 23 Oct 2026 12:41:04 +0000
+Message-ID: <577825.c6365104139@nixpkgs.nixlore.dev>
+In-Reply-To: <577825@nixpkgs.nixlore.dev>
+References: <577825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577834/commits/1c7cfc699618b69874681cc8fc1dc52e764780a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577825#issuecomment-6365104139
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vr/vrc-get/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/by-name/vr/vrc-get/package.nix b/pkgs/by-name/vr/vrc-get/package.nix
-index e3403900bf75..3b8ede7fda1b 100644
---- a/pkgs/by-name/vr/vrc-get/package.nix
-+++ b/pkgs/by-name/vr/vrc-get/package.nix
-@@ -10,11 +10,11 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vrc-get";
--  version = "1.9.2";
-+  version = "1.9.3";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-7Remfn9U+yDvKuxLaeKAW+1Xqjz6dmm/nuxEIZwkZAg=";
-+    hash = "sha256-NeNl1N6YowEi1KkZcGGXNyTfpNw6VNgSxBJDWE8t02c=";
-   };
- 
-   nativeBuildInputs = [
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     pkg-config
-   ];
- 
--  cargoHash = "sha256-bU+TVVnbrhmkQ8L/u42Kkx0PCBufsjf2rN+GWnYg2h4=";
-+  cargoHash = "sha256-Yl7IM3zVZyqznXePPWZFrObky2vtZCULXaBK5ojKga4=";
- 
-   # Execute the resulting binary to generate shell completions, using emulation if necessary when cross-compiling.
-   # If no emulator is available, then give up on generating shell completions
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
