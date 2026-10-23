@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa_glu: enable strictDeps, enable structuredAttrs
-Date: Fri, 23 Oct 2026 11:18:52 +0000
-Message-ID: <577049.merged.1792754332@nixpkgs.nixlore.dev>
-In-Reply-To: <577049@nixpkgs.nixlore.dev>
-References: <577049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mayberry: init at 0.8.29
+Date: Fri, 23 Oct 2026 15:25:10 +0000
+Message-ID: <577043.rc4361195581@nixpkgs.nixlore.dev>
+In-Reply-To: <577043.rc4349302502@nixpkgs.nixlore.dev>
+References: <577043@nixpkgs.nixlore.dev> <577043.rc4349302502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577049
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577043#discussion_r4361195581
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 909d9bd7d889274a12b3dcfbb078a7d193992b8c.
+> diff --git a/pkgs/by-name/ma/mayberry/package.nix b/pkgs/by-name/ma/mayberry/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Federated library branch daemon for Mayberry";
+> +    homepage = "https://joinmayberry.com/";
+> +    changelog = "https://github.com/SoFriendly/mayberry-branch/releases/tag/v${finalAttrs.version}";
+
+Totally right! Thanks!
