@@ -1,19 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framesh: drop
-Date: Fri, 23 Oct 2026 16:35:01 +0000
-Message-ID: <577924.r5631454885@nixpkgs.nixlore.dev>
-In-Reply-To: <577924@nixpkgs.nixlore.dev>
-References: <577924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autocorrect: update webpki-roots
+Date: Fri, 23 Oct 2026 16:35:31 +0000
+Message-ID: <577882.r5631462970@nixpkgs.nixlore.dev>
+In-Reply-To: <577882@nixpkgs.nixlore.dev>
+References: <577882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577924#pullrequestreview-5631454885
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577882#pullrequestreview-5631462970
+X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-not as strong as emily insurance, but I will give you similar benefits
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Reviewed-by: definfo <definfo@users.noreply.github.com>
