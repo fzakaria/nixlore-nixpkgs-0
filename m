@@ -1,49 +1,66 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roughenough: init at 2.2.0
-Date: Fri, 23 Oct 2026 10:33:18 +0000
-Message-ID: <577752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roughenough: init at 2.2.0
+Date: Fri, 23 Oct 2026 10:33:19 +0000
+Message-ID: <577752.patch.a4d2c3c8dfed@nixpkgs.nixlore.dev>
+In-Reply-To: <577752@nixpkgs.nixlore.dev>
+References: <577752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577752/commits/a4d2c3c8dfed0690b6af8c3c12e4840dccbe5d18
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/int08h/roughenough, an implementation of [RFC 10049](https://www.rfc-editor.org/info/rfc10049/).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+RFC 10049: https://www.rfc-editor.org/rfc/rfc10049.html
+Release: https://github.com/int08h/roughenough/releases/tag/2.2.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577752
-base-commit: 392c59dc2b878a6d8d19139f1b7bbc319ec8d1cd
+ pkgs/by-name/ro/roughenough/package.nix | 39 +++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/ro/roughenough/package.nix
+
+diff --git a/pkgs/by-name/ro/roughenough/package.nix b/pkgs/by-name/ro/roughenough/package.nix
+new file mode 100644
+index 000000000000..73ee221ada29
+--- /dev/null
++++ b/pkgs/by-name/ro/roughenough/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "roughenough";
++  version = "2.2.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "int08h";
++    repo = "roughenough";
++    tag = finalAttrs.version;
++    hash = "sha256-mpCnB0dxb+Jwau28V/pFZ6OuXusNZ6Rvo+4eYpQorwo=";
++  };
++
++  cargoHash = "sha256-DxIHrN8MamZ4zq0/cSC2F64cNGQqRoIMt2jZuImlHa4=";
++
++  postInstall = ''
++    rm $out/bin/roughenough_integration_test $out/bin/roughenough_load_test
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Rugged and performant Roughtime (RFC 10049) server and client";
++    homepage = "https://github.com/int08h/roughenough";
++    changelog = "https://github.com/int08h/roughenough/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++    maintainers = [ lib.maintainers.tomfitzhenry ];
++    mainProgram = "roughenough_server";
++  };
++})
