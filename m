@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: fix riscv64-linux build
-Date: Fri, 23 Oct 2026 17:27:02 +0000
-Message-ID: <577739.c6370771574@nixpkgs.nixlore.dev>
-In-Reply-To: <577739@nixpkgs.nixlore.dev>
-References: <577739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lap: init at 0.4.0
+Date: Fri, 23 Oct 2026 17:27:19 +0000
+Message-ID: <577958.c6370776860@nixpkgs.nixlore.dev>
+In-Reply-To: <577958@nixpkgs.nixlore.dev>
+References: <577958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577739#issuecomment-6370771574
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577958#issuecomment-6370776860
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For future reference, there was a tad more info in this thread: https://github.com/NixOS/nixpkgs/pull/560645/changes/c45f8e0969c1722ffc928abef157e17f7ab078bd#r4006103823
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `1b110ad2f896f9cd5b16f101ec8a285695bf2a35`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lap
