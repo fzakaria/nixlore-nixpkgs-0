@@ -1,19 +1,15 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corretto: generate cacerts from cacert
+Subject: Re: [PATCH 0/4] [Backport release-26.05] nezha: 2.3.18 -> 2.4.1; nezha-agent: 2.3.5 -> 2.4.0
 Date: Fri, 23 Oct 2026 05:30:20 +0000
-Message-ID: <577594.r5624268469@nixpkgs.nixlore.dev>
-In-Reply-To: <577594@nixpkgs.nixlore.dev>
-References: <577594@nixpkgs.nixlore.dev>
+Message-ID: <577661.c6358149313@nixpkgs.nixlore.dev>
+In-Reply-To: <577661@nixpkgs.nixlore.dev>
+References: <577661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577594#pullrequestreview-5624268469
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577661#issuecomment-6358149313
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank for you looking into this. I am going to approve this because I don't want to further hinder merging this. However, can you please implement my suggested changes?
-
-Reviewed-by: rollf <rollf@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
