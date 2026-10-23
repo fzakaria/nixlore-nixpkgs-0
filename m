@@ -1,48 +1,59 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "HomieDerPrakti" <HomieDerPrakti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gonic: 0.22.0 -> 0.23.0
-Date: Fri, 23 Oct 2026 10:12:02 +0000
-Message-ID: <577740.c6362559465@nixpkgs.nixlore.dev>
-In-Reply-To: <577740@nixpkgs.nixlore.dev>
-References: <577740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] skwd-paper-v2: init at 1.0.0-beta.26
+Date: Fri, 23 Oct 2026 10:12:37 +0000
+Message-ID: <577745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577740#issuecomment-6362559465
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577745
+X-GitHub-Login: HomieDerPrakti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Summary
+Repository for the wayland wallpaper daemon Skwd-paper, which can be used completely standalone from the Skwd-wall suite.
+[Upstream Github](https://github.com/liixini/skwd-paper)
+[skwd-wall suite main repo](https://github.com/liixini/skwd-wall)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+This PR adds the following Packages:
+- `skwd-paper-v2`, a cli tool for rendering static, video and Wallpaper Engine scene wallpapers
 
-Command: `nixpkgs-review pr 577740`
-Commit: [`8e23b212b10b48e8274c539b0600df59d7531741`](https://github.com/NixOS/nixpkgs/commit/8e23b212b10b48e8274c539b0600df59d7531741) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e23b212b10b48e8274c539b0600df59d7531741..pull/577740/head))
-Merge: [`e9ff6cd9ed824fd3c3614c51f4c8b9ba383d4c86`](https://github.com/NixOS/nixpkgs/commit/e9ff6cd9ed824fd3c3614c51f4c8b9ba383d4c86)
+This PR includes `skwd-paper-v2` which is required for skwd-wall.
 
-Logs: https://github.com/autrimpo/nixpkgs-review-gha/actions/runs/39936397712/attempts/1
+Assisted by: Claude (Sonnet 5.5), manually reviewed by myself (@HomieDerPrakti)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gonic
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gonic
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gonic
+GitHub: https://github.com/NixOS/nixpkgs/pull/577745
+base-commit: eabd9555ef3ed0751a69172beb410d1fc418f978
