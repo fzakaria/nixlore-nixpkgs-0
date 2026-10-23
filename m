@@ -1,120 +1,121 @@
-From: "different-error" <different-error@users.noreply.github.com>
+From: "different-error" <tundra.louse2584@eagereverest.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nordvpn: 5.4.1 -> 6.0.1
-Date: Fri, 23 Oct 2026 05:41:51 +0000
-Message-ID: <577673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nordvpn: 5.4.1 -> 6.0.1
+Date: Fri, 23 Oct 2026 05:41:52 +0000
+Message-ID: <577673.patch.8716ce3ee9fb@nixpkgs.nixlore.dev>
+In-Reply-To: <577673@nixpkgs.nixlore.dev>
+References: <577673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577673/commits/8716ce3ee9fb70a154d31e296acbf2b269e4540a
 X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - update to version 6.0.1
-- remove openvpn XOR obfuscation (upstream dropped these in favor of NordWhisper)
+- remove openvpn XOR obfuscation (upstream switched to NordWhisper)
 
 Assisted-by: Claude Code (Claude Opus 5.5)
-
-## Manual Verification
-
-**configuration.nix**
-```nix
-{
-  pkgs,
-  lib,
-  ...
-}:
-
-{
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  networking.firewall.enable = true;
-
-  services.xserver.enable = true;
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.plasma6.enable = true;
-
-  services.timesyncd.enable = lib.mkForce true;
-  services.timesyncd.servers = [
-    "time.google.com"
-    "pool.ntp.org"
-  ];
-
-  services.nordvpn = {
-    enable = true;
-  };
-
-  virtualisation.vmVariant = {
-    virtualisation = {
-      memorySize = 8192;
-      cores = 3;
-    };
-  };
-  users.groups.alice = { };
-  users.users.alice = {
-    isNormalUser = true;
-    password = "alice";
-    group = "alice";
-    extraGroups = [
-      "wheel"
-      "nordvpn"
-    ];
-    shell = pkgs.bash;
-    home = "/home/alice";
-    createHome = true;
-    packages = with pkgs; [
-      dunst
-      firefox
-      libnotify
-      nftables
-      socat
-      tmux
-      tree
-      vim
-    ];
-  };
-  system.stateVersion = "24.11"; # Did you read the comment?
-}
-```
-```bash
-nixos-rebuild build-vm \
-  -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/pull/577673/head.tar.gz \
-  -I nixos-config=./path/to/configuration.nix
-```
-Verified successful connection using *cli* and *gui* for protocols `nordlynx`, `openvpn_tcp`, and `openvpn_udp`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577673
-base-commit: ba87f127ecda71547ec8066ff3d2e2c21856597f
+ pkgs/by-name/no/nordvpn/cli.nix     | 36 ++++-------------------------
+ pkgs/by-name/no/nordvpn/package.nix |  4 ++--
+ 2 files changed, 6 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/by-name/no/nordvpn/cli.nix b/pkgs/by-name/no/nordvpn/cli.nix
+index d389e283e6bf..df9c85e17188 100644
+--- a/pkgs/by-name/no/nordvpn/cli.nix
++++ b/pkgs/by-name/no/nordvpn/cli.nix
+@@ -7,7 +7,6 @@
+   buildGoModule,
+   copyDesktopItems,
+   e2fsprogs,
+-  fetchFromGitHub,
+   iproute2,
+   lib,
+   libxslt,
+@@ -19,33 +18,6 @@
+   systemdMinimal,
+   wireguard-tools,
+ }:
+-let
+-  patchedOpenvpn = openvpn.overrideAttrs (old: {
+-    # Apply XOR obfuscation patches to disguise OpenVPN traffic,
+-    # enabling connectivity on networks that block VPN protocols via DPI.
+-    patches =
+-      let
+-        tunnelblickSrc = fetchFromGitHub {
+-          owner = "Tunnelblick";
+-          repo = "Tunnelblick";
+-          # https://github.com/NordSecurity/nordvpn-linux/blob/4.6.0/ci/openvpn/env.sh#L11
+-          tag = "v6.0beta09";
+-          hash = "sha256-uLYrBgwX3HkEV06snlIYLsgfhD5lNDVR21D56ygoStY=";
+-        };
+-
+-        pathDir = "third_party/sources/openvpn/openvpn-2.6.12/patches";
+-      in
+-      (old.patches or [ ])
+-      ++ (map (fname: "${tunnelblickSrc}/${pathDir}/${fname}") [
+-        "02-tunnelblick-openvpn_xorpatch-a.diff"
+-        "03-tunnelblick-openvpn_xorpatch-b.diff"
+-        "04-tunnelblick-openvpn_xorpatch-c.diff"
+-        "05-tunnelblick-openvpn_xorpatch-d.diff"
+-        "06-tunnelblick-openvpn_xorpatch-e.diff"
+-      ]);
+-  });
+-
+-in
+ buildGoModule (finalAttrs: {
+   inherit src version;
+ 
+@@ -56,7 +28,7 @@ buildGoModule (finalAttrs: {
+     makeWrapper
+   ];
+ 
+-  vendorHash = "sha256-vqNxPGcxGiEtBOGr+ZJHJNts/N4RMQzAL9DOjk13v/w=";
++  vendorHash = "sha256-dqKpsik9/wlWiJLJaB5bo6cBhkJFT1n6KDfsHq4YGx0=";
+ 
+   preBuild = ''
+     # redirect AppDataPathStatic (/usr/lib/nordvpn) to $out/bin so that
+@@ -64,9 +36,9 @@ buildGoModule (finalAttrs: {
+     substituteInPlace internal/constants.go \
+         --replace-fail "/usr/lib/nordvpn" "$out/bin"
+ 
+-    # hardcode the openvpn path to the patched one
++    # hardcode the openvpn path
+     old_ovpn_path='filepath.Join(internal.AppDataPathStatic, "openvpn")'
+-    new_ovpn_path='"${patchedOpenvpn}/bin/openvpn"'
++    new_ovpn_path='"${openvpn}/bin/openvpn"'
+     substituteInPlace daemon/vpn/openvpn/config.go \
+         --replace-fail "$old_ovpn_path" "$new_ovpn_path"
+   '';
+@@ -137,7 +109,7 @@ buildGoModule (finalAttrs: {
+         iproute2
+         libxslt # xsltproc: used to populate OpenVPN configuration files from templates
+         nftables
+-        patchedOpenvpn
++        openvpn
+         procps
+         systemdMinimal
+         wireguard-tools
+diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
+index 9e350887393d..15e6445cafd9 100644
+--- a/pkgs/by-name/no/nordvpn/package.nix
++++ b/pkgs/by-name/no/nordvpn/package.nix
+@@ -7,7 +7,7 @@
+   _experimental-update-script-combinators,
+ }:
+ let
+-  version = "5.4.1";
++  version = "6.0.1";
+ 
+   common = {
+     inherit version;
+@@ -16,7 +16,7 @@ let
+       owner = "NordSecurity";
+       repo = "nordvpn-linux";
+       tag = version;
+-      hash = "sha256-sgitiRSkqS+mWA/qqQxA810pTg8LQl+RhB2go0/HBkg=";
++      hash = "sha256-FI65+ZrsTYAXYoK5HYFWjyGXZZaajC+HCtROtZno5CM=";
+     };
+ 
+     # rec so that changelog can reference homepage
