@@ -1,17 +1,15 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
-Date: Fri, 23 Oct 2026 16:22:30 +0000
-Message-ID: <576743.c6369546004@nixpkgs.nixlore.dev>
-In-Reply-To: <576743@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cf: 1.0.0-beta.18 -> 1.0.0-beta.20
+Date: Fri, 23 Oct 2026 17:21:37 +0000
+Message-ID: <576618.closed.1792776097@nixpkgs.nixlore.dev>
+In-Reply-To: <576618@nixpkgs.nixlore.dev>
+References: <576618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-6369546004
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576618
+X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opening this PR since I think its a good start.
-
-@aciceri & @90-008 pinging you here since I touch one of your files. Feel free to suggest some changes.
+Closed without merging.
