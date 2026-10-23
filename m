@@ -1,72 +1,42 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dnspython: 2.8.0 -> 2.9.0
-Date: Fri, 23 Oct 2026 18:50:28 +0000
-Message-ID: <577984.patch.d436275a8c01@nixpkgs.nixlore.dev>
-In-Reply-To: <577984@nixpkgs.nixlore.dev>
-References: <577984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.12.0-1.26475.2 -> 5.13.0-1.26513.11
+Date: Fri, 23 Oct 2026 18:50:44 +0000
+Message-ID: <577896.c6372355569@nixpkgs.nixlore.dev>
+In-Reply-To: <577896@nixpkgs.nixlore.dev>
+References: <577896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577984/commits/d436275a8c015cc86f383445cb3a84c55b297ead
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577896#issuecomment-6372355569
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/NixOS/nixpkgs/issues/577788
+## :white_check_mark: `nixpkgs-review` result
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 577896`
+Commit: [`31e4f3245877902c9fd290a2762f0ed8388f0315`](https://github.com/NixOS/nixpkgs/commit/31e4f3245877902c9fd290a2762f0ed8388f0315) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31e4f3245877902c9fd290a2762f0ed8388f0315..pull/577896/head))
+Merge: [`5b8f6da3b74efe49616f4da36214f5cde9f0d7a9`](https://github.com/NixOS/nixpkgs/commit/5b8f6da3b74efe49616f4da36214f5cde9f0d7a9)
+
+Triggered by @konradmalik (13033392)
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/39971631322/attempts/1
+
 ---
- .../python-modules/dnspython/default.nix        | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
-index 6204b0dd25e3..9eece529b0a5 100644
---- a/pkgs/development/python-modules/dnspython/default.nix
-+++ b/pkgs/development/python-modules/dnspython/default.nix
-@@ -6,28 +6,28 @@
-   fetchPypi,
-   h2,
-   httpcore,
--  httpx,
-+  httpx2,
-   idna,
--  hatchling,
-+  uv-build,
-   pytestCheckHook,
-   trio,
- }:
- 
- buildPythonPackage rec {
-   pname = "dnspython";
--  version = "2.8.0";
-+  version = "2.9.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-GB08aZZFLLEYnEBGxhWZuEpahuCZVi/9530mmE/ybQ8=";
-+    hash = "sha256-tE3GsY8HqLHFZnahn7/bUglBWwRqnOzihrqvqH/z9/E=";
-   };
- 
--  build-system = [ hatchling ];
-+  build-system = [ uv-build ];
- 
-   optional-dependencies = {
-     doh = [
--      httpx
-+      httpx2
-       h2
-       httpcore
-     ];
-@@ -37,7 +37,10 @@ buildPythonPackage rec {
-     doq = [ aioquic ];
-   };
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    idna
-+  ];
- 
-   disabledTests = [
-     # dns.exception.SyntaxError: protocol not found
+- roslyn-ls
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- roslyn-ls
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- roslyn-ls
