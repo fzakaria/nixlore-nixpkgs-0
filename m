@@ -1,657 +1,883 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] pkgs.configFiles: keep the modules in the directory of the package
-Date: Fri, 23 Oct 2026 14:13:20 +0000
-Message-ID: <577887.patch.126525368651@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] picom: move the configuration options to the package
+Date: Fri, 23 Oct 2026 14:13:21 +0000
+Message-ID: <577887.patch.33291aa0fcb7@nixpkgs.nixlore.dev>
 In-Reply-To: <577887@nixpkgs.nixlore.dev>
 References: <577887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577887/commits/1265253686513e34d9964706c181f8659db9b1f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577887/commits/33291aa0fcb7b1b4692606420be86d7b759ef0ea
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The modules of a package are in `pkgs/by-name`, next to `package.nix`. Thus all files of a package are in one directory, and the package does not need the `path` argument of `callPackage`.
+Keep the options that make `picom.conf` in `pkgs/by-name/pi/picom/config-module.nix`, so that NixOS and other systems share them.
 
-The sandbox that builds the option documentation does not have `pkgs/by-name`. The `configFilesPackages` list in `nixos/modules/misc/documentation.nix` names the package directories that the sandbox gets.
-
-Remove the section of the Nixpkgs manual about `modules/generic/pkgs`, because no module uses that location.
+The NixOS module gets the `extraConfig` option, because `settings` cannot express libconfig lists of groups. The generated file now has spaces around the separators and a newline at the end. These changes do not change how picom reads the file.
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- doc/modules/generic.chapter.md                | 44 ------------
- doc/redirects.json                            |  9 ---
- .../pkgs/by-name/la/lact/config-files.nix     |  6 --
- .../pkgs/by-name/la/lact/config-module.nix    | 42 -----------
- .../pkgs/by-name/li/litellm/config-files.nix  |  6 --
- .../pkgs/by-name/li/litellm/config-module.nix | 72 -------------------
- nixos/modules/misc/documentation.nix          | 38 +++++++++-
- nixos/modules/services/hardware/lact.nix      |  2 +-
- nixos/modules/services/misc/litellm.nix       |  3 +-
- pkgs/by-name/la/lact/config-files.nix         |  6 ++
- pkgs/by-name/la/lact/config-module.nix        | 42 +++++++++++
- pkgs/by-name/la/lact/package.nix              | 11 +--
- pkgs/by-name/li/litellm/config-files.nix      |  6 ++
- pkgs/by-name/li/litellm/config-module.nix     | 72 +++++++++++++++++++
- pkgs/by-name/li/litellm/package.nix           | 12 +---
- pkgs/pkgs-lib/config-files.nix                | 37 +++++-----
- 16 files changed, 184 insertions(+), 224 deletions(-)
- delete mode 100644 modules/generic/pkgs/by-name/la/lact/config-files.nix
- delete mode 100644 modules/generic/pkgs/by-name/la/lact/config-module.nix
- delete mode 100644 modules/generic/pkgs/by-name/li/litellm/config-files.nix
- delete mode 100644 modules/generic/pkgs/by-name/li/litellm/config-module.nix
- create mode 100644 pkgs/by-name/la/lact/config-files.nix
- create mode 100644 pkgs/by-name/la/lact/config-module.nix
- create mode 100644 pkgs/by-name/li/litellm/config-files.nix
- create mode 100644 pkgs/by-name/li/litellm/config-module.nix
+ nixos/modules/misc/documentation.nix    |   1 +
+ nixos/modules/services/x11/picom.nix    | 417 ++++--------------------
+ pkgs/by-name/pi/picom/config-files.nix  |   5 +
+ pkgs/by-name/pi/picom/config-module.nix | 353 ++++++++++++++++++++
+ pkgs/by-name/pi/picom/package.nix       |   3 +
+ 5 files changed, 424 insertions(+), 355 deletions(-)
+ create mode 100644 pkgs/by-name/pi/picom/config-files.nix
+ create mode 100644 pkgs/by-name/pi/picom/config-module.nix
 
-diff --git a/doc/modules/generic.chapter.md b/doc/modules/generic.chapter.md
-index 04e92918f803..2a14812160e0 100644
---- a/doc/modules/generic.chapter.md
-+++ b/doc/modules/generic.chapter.md
-@@ -13,48 +13,4 @@ list-id: configuration-variable-list
- source: ../options-modules-generic-meta-maintainers.json
- ```
- 
--## Modules of a package {#modules-generic-pkgs}
--
--`modules/generic/pkgs/by-name/<shard>/<package>` has the generic modules of a package.
--Thus NixOS, modular services and systems outside of Nixpkgs can share them, and the sandbox that builds the NixOS manual contains them.
--
--A file in `pkgs/by-name` must not refer to a path outside of its package directory (`nixpkgs-vet` check NPV-123).
--Thus a package gets its modules from the `path` argument of `callPackage`:
--
--```nix
--path + "/modules/generic/pkgs/by-name/my/my-program"
--```
--
--### Configuration files {#modules-generic-pkgs-config-files}
--
--`config-files.nix` has the inputs of `pkgs.configFiles`, and refers to `config-module.nix`, which has the options of the program.
--`pkgs.configFiles` evaluates these modules. `portable.files` has the configuration files, and `portable.directory` is a directory that holds them.
--The package exposes the result as `passthru.configFiles`, and the file of the program as `passthru.configModule`.
--
--`config-module.nix` must work where no `pkgs` module argument exists, for example in a modular service.
--Thus it is a function that takes the packages that it needs and returns a module, as `service.nix` of a modular service is:
--
--```nix
--{ formats }:
--
--{ config, lib, ... }:
--let
--  format = formats.ini { };
--in
--{
--  # ...
--}
--```
--
--`config-files.nix` puts this file in `moduleFiles`, and `pkgs.configFiles` gets the arguments from `pkgs`.
--
--A NixOS module imports `config-files.nix` by path, not from the attribute of the package, because the sandbox that builds the option documentation has no packages.
--For example, `nixos/modules/services/hardware/lact.nix` imports `la/lact/config-files.nix`.
--See `pkgs.configFiles` in `pkgs/pkgs-lib/config-files.nix`.
--
--### `settings` {#modules-generic-pkgs-settings}
--
--As [RFC 42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) specifies, an option named `settings` has the contents of a configuration file.
--For example, `services.lact.settings` has the contents of the configuration file of `lact`.
--
- [class]: https://nixos.org/manual/nixpkgs/unstable/#module-system-lib-evalModules-param-class
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 3f3068e3c7b1..198b530e723a 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -269,15 +269,6 @@
-   "modules-generic-meta-maintainers": [
-     "index.html#modules-generic-meta-maintainers"
-   ],
--  "modules-generic-pkgs": [
--    "index.html#modules-generic-pkgs"
--  ],
--  "modules-generic-pkgs-config-files": [
--    "index.html#modules-generic-pkgs-config-files"
--  ],
--  "modules-generic-pkgs-settings": [
--    "index.html#modules-generic-pkgs-settings"
--  ],
-   "neovim": [
-     "index.html#neovim"
-   ],
-diff --git a/modules/generic/pkgs/by-name/la/lact/config-files.nix b/modules/generic/pkgs/by-name/la/lact/config-files.nix
-deleted file mode 100644
-index 4eaf012d10f0..000000000000
---- a/modules/generic/pkgs/by-name/la/lact/config-files.nix
-+++ /dev/null
-@@ -1,6 +0,0 @@
--# The inputs of `pkgs.configFiles`. `nixos/modules/services/hardware/lact.nix`
--# imports this file by path.
--{
--  name = "lact";
--  moduleFiles = [ ./config-module.nix ];
--}
-diff --git a/modules/generic/pkgs/by-name/la/lact/config-module.nix b/modules/generic/pkgs/by-name/la/lact/config-module.nix
-deleted file mode 100644
-index aa58a71809b0..000000000000
---- a/modules/generic/pkgs/by-name/la/lact/config-module.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--# Configuration of LACT, as a module that maps the options to the files that
--# LACT reads. `pkgs.lact.configFiles` exposes it, so that a system that does not
--# use NixOS can also evaluate it. `pkgs.lact.configModule` exposes this file, to
--# use it in a different `pkgs.configFiles` call.
--# Non-module dependencies. `pkgs.configFiles` gives them.
--{ formats }:
--
--{
--  config,
--  lib,
--  ...
--}:
--let
--  format = formats.yaml { };
--in
--{
--  options.settings = lib.mkOption {
--    default = { };
--    type = lib.types.submodule {
--      freeformType = format.type;
--    };
--
--    description = ''
--      Settings for LACT.
--
--      The easiest method of acquiring the settings is to delete
--      {file}`/etc/lact/config.yaml`, enter your settings and look
--      at the file.
--
--      ::: {.note}
--      When `settings` is populated, the config file will be a symbolic link
--      and thus LACT daemon will not be able to modify it through the GUI.
--      :::
--    '';
--  };
--
--  config.portable.files."config.yaml" = {
--    enable = config.settings != { };
--    inherit format;
--    value = config.settings;
--  };
--}
-diff --git a/modules/generic/pkgs/by-name/li/litellm/config-files.nix b/modules/generic/pkgs/by-name/li/litellm/config-files.nix
-deleted file mode 100644
-index e9e1f3c90dd2..000000000000
---- a/modules/generic/pkgs/by-name/li/litellm/config-files.nix
-+++ /dev/null
-@@ -1,6 +0,0 @@
--# The inputs of `pkgs.configFiles`. `nixos/modules/services/misc/litellm.nix`
--# imports this file by path.
--{
--  name = "litellm";
--  moduleFiles = [ ./config-module.nix ];
--}
-diff --git a/modules/generic/pkgs/by-name/li/litellm/config-module.nix b/modules/generic/pkgs/by-name/li/litellm/config-module.nix
-deleted file mode 100644
-index 8c23afd4a5cc..000000000000
---- a/modules/generic/pkgs/by-name/li/litellm/config-module.nix
-+++ /dev/null
-@@ -1,72 +0,0 @@
--# Configuration of LiteLLM, as a module that maps the options to the file that
--# LiteLLM reads. `pkgs.litellm.configFiles` exposes it, so that a system that
--# does not use NixOS can also evaluate it. `pkgs.litellm.configModule` exposes
--# this file, to use it in a different `pkgs.configFiles` call.
--# Non-module dependencies. `pkgs.configFiles` gives them.
--{ formats }:
--
--{
--  config,
--  lib,
--  ...
--}:
--let
--  format = formats.yaml { };
--in
--{
--  options.settings = lib.mkOption {
--    type = lib.types.submodule {
--      freeformType = format.type;
--      options = {
--        model_list = lib.mkOption {
--          type = format.type;
--          description = ''
--            List of supported models on the server, with model-specific configs.
--          '';
--          default = [ ];
--        };
--        router_settings = lib.mkOption {
--          type = format.type;
--          description = ''
--            LiteLLM Router settings
--          '';
--          default = { };
--        };
--
--        litellm_settings = lib.mkOption {
--          type = format.type;
--          description = ''
--            LiteLLM Module settings
--          '';
--          default = { };
--        };
--
--        general_settings = lib.mkOption {
--          type = format.type;
--          description = ''
--            LiteLLM Server settings
--          '';
--          default = { };
--        };
--
--        environment_variables = lib.mkOption {
--          type = format.type;
--          description = ''
--            Environment variables to pass to the Lite
--          '';
--          default = { };
--        };
--      };
--    };
--    default = { };
--    description = ''
--      Configuration for LiteLLM.
--      See <https://docs.litellm.ai/docs/proxy/configs> for more.
--    '';
--  };
--
--  config.portable.files."config.yaml" = {
--    inherit format;
--    value = config.settings;
--  };
--}
 diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-index d0017d57e868..fb930accdbd1 100644
+index fb930accdbd1..29d2aba81bb1 100644
 --- a/nixos/modules/misc/documentation.nix
 +++ b/nixos/modules/misc/documentation.nix
-@@ -115,14 +115,42 @@ let
-           && (t == "directory" -> baseNameOf n != "tests")
-           && (t == "file" -> hasSuffix ".nix" n)
-         );
--        prefixRegex =
--          "^" + lib.strings.escapeRegex (toString pkgs.path) + "($|/(modules|nixos|lib)($|/.*))";
-+        # Package directories, relative to `pkgs/by-name`, that hold modules
-+        # of `pkgs.configFiles` that NixOS modules import by path. The
-+        # sandbox gets only the directories that this list names, because a
-+        # copy of all of `pkgs/by-name` costs too much evaluation time.
-+        configFilesPackages = [
-+          "la/lact"
-+          "li/litellm"
-+        ];
-+        root = toString pkgs.path;
-+        prefixRegex = "^" + lib.strings.escapeRegex root + "($|/(modules|nixos|lib)($|/.*))";
-+        # Set lookups, and not a regex alternation, keep the cost for each
-+        # entry constant when the list is long.
-+        byNamePackages = lib.genAttrs configFilesPackages (_: null);
-+        byNameShards = lib.genAttrs (map (p: lib.head (lib.splitString "/" p)) configFilesPackages) (
-+          _: null
-+        );
-+        byNameRegex = "^" + lib.strings.escapeRegex root + "/pkgs(/by-name(/([^/]+)(/([^/]+)(/.*)?)?)?)?";
-+        inByName =
-+          n:
-+          let
-+            m = builtins.match byNameRegex n;
-+            shard = lib.elemAt m 2;
-+            package = lib.elemAt m 4;
-+          in
-+          configFilesPackages != [ ]
-+          && m != null
-+          && (
-+            shard == null
-+            || byNameShards ? ${shard} && (package == null || byNamePackages ? "${shard}/${package}")
-+          );
-         filteredModules = builtins.path {
-           name = "source";
-           inherit (pkgs) path;
-           filter =
-             n: t:
--            builtins.match prefixRegex n != null
-+            (builtins.match prefixRegex n != null || inByName n)
-             && cleanSourceFilter n t
-             && (t == "directory" -> baseNameOf n != "tests")
-             && (t == "file" -> hasSuffix ".nix" n);
-@@ -173,6 +201,10 @@ let
-                 'location. Remove the references to restricted arguments (eg by escaping' \
-                 'their antiquotations or adding a `defaultText`) or disable the sandboxed' \
-                 'build for the failing module by setting `meta.buildDocsInSandbox = false`.'
-+              echo
-+              echo 'If a module imports a file from `pkgs/by-name`, and the file is not' \
-+                'found, add the directory of the package to `configFilesPackages` in' \
-+                '`nixos/modules/misc/documentation.nix`.'
-               echo -en "\e[0m"
-               exit 1
-             } >&2
-diff --git a/nixos/modules/services/hardware/lact.nix b/nixos/modules/services/hardware/lact.nix
-index 451db8e7aed0..5dd1047a0f28 100644
---- a/nixos/modules/services/hardware/lact.nix
-+++ b/nixos/modules/services/hardware/lact.nix
-@@ -22,7 +22,7 @@ in
-     # The import by path does not evaluate the package, see `pkgs.configFiles`.
-     type = lib.types.submoduleWith {
-       modules = [
--        (pkgs.configFiles (import ../../../../modules/generic/pkgs/by-name/la/lact/config-files.nix)).module
-+        (pkgs.configFiles (import ../../../../pkgs/by-name/la/lact/config-files.nix)).module
-         {
-           options = {
-             enable = lib.mkEnableOption null // {
-diff --git a/nixos/modules/services/misc/litellm.nix b/nixos/modules/services/misc/litellm.nix
-index 12faf27c2e59..6a5196e5e67e 100644
---- a/nixos/modules/services/misc/litellm.nix
-+++ b/nixos/modules/services/misc/litellm.nix
-@@ -51,8 +51,7 @@ in
-     # The import by path does not evaluate the package, see `pkgs.configFiles`.
-     type = types.submoduleWith {
-       modules = [
--        (pkgs.configFiles (import ../../../../modules/generic/pkgs/by-name/li/litellm/config-files.nix))
--        .module
-+        (pkgs.configFiles (import ../../../../pkgs/by-name/li/litellm/config-files.nix)).module
-         {
-           options = {
-             enable = lib.mkEnableOption "LiteLLM server";
-diff --git a/pkgs/by-name/la/lact/config-files.nix b/pkgs/by-name/la/lact/config-files.nix
-new file mode 100644
-index 000000000000..4eaf012d10f0
---- /dev/null
-+++ b/pkgs/by-name/la/lact/config-files.nix
-@@ -0,0 +1,6 @@
-+# The inputs of `pkgs.configFiles`. `nixos/modules/services/hardware/lact.nix`
-+# imports this file by path.
-+{
-+  name = "lact";
-+  moduleFiles = [ ./config-module.nix ];
-+}
-diff --git a/pkgs/by-name/la/lact/config-module.nix b/pkgs/by-name/la/lact/config-module.nix
-new file mode 100644
-index 000000000000..aa58a71809b0
---- /dev/null
-+++ b/pkgs/by-name/la/lact/config-module.nix
-@@ -0,0 +1,42 @@
-+# Configuration of LACT, as a module that maps the options to the files that
-+# LACT reads. `pkgs.lact.configFiles` exposes it, so that a system that does not
-+# use NixOS can also evaluate it. `pkgs.lact.configModule` exposes this file, to
-+# use it in a different `pkgs.configFiles` call.
-+# Non-module dependencies. `pkgs.configFiles` gives them.
-+{ formats }:
-+
-+{
-+  config,
-+  lib,
-+  ...
-+}:
-+let
-+  format = formats.yaml { };
-+in
-+{
-+  options.settings = lib.mkOption {
-+    default = { };
-+    type = lib.types.submodule {
-+      freeformType = format.type;
-+    };
-+
-+    description = ''
-+      Settings for LACT.
-+
-+      The easiest method of acquiring the settings is to delete
-+      {file}`/etc/lact/config.yaml`, enter your settings and look
-+      at the file.
-+
-+      ::: {.note}
-+      When `settings` is populated, the config file will be a symbolic link
-+      and thus LACT daemon will not be able to modify it through the GUI.
-+      :::
-+    '';
-+  };
-+
-+  config.portable.files."config.yaml" = {
-+    enable = config.settings != { };
-+    inherit format;
-+    value = config.settings;
-+  };
-+}
-diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
-index daa74fb91da8..40657454b5f6 100644
---- a/pkgs/by-name/la/lact/package.nix
-+++ b/pkgs/by-name/la/lact/package.nix
-@@ -23,15 +23,8 @@
-   fuse3,
-   autoAddDriverRunpath,
-   configFiles,
--  path,
+@@ -122,6 +122,7 @@ let
+         configFilesPackages = [
+           "la/lact"
+           "li/litellm"
++          "pi/picom"
+         ];
+         root = toString pkgs.path;
+         prefixRegex = "^" + lib.strings.escapeRegex root + "($|/(modules|nixos|lib)($|/.*))";
+diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
+index 33d53930dff0..ec0a57b62434 100644
+--- a/nixos/modules/services/x11/picom.nix
++++ b/nixos/modules/services/x11/picom.nix
+@@ -1,385 +1,92 @@
+ {
+   config,
+   lib,
+-  options,
+   pkgs,
+   ...
  }:
  
--let
--  # In `modules`, not in this directory, so that the sandbox that builds the
--  # option documentation contains it. See "Modules of a package" in the Nixpkgs
--  # manual.
--  genericModules = path + "/modules/generic/pkgs/by-name/la/lact";
--in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lact";
-   version = "0.10.1";
-@@ -140,8 +133,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     }
-   '';
+-with lib;
+-
+ let
+-
+   cfg = config.services.picom;
+-  opt = options.services.picom;
+-
+-  pairOf =
+-    x:
+-    with types;
+-    addCheck (listOf x) (y: length y == 2) // { description = "pair of ${x.description}"; };
+-
+-  mkDefaultAttrs = mapAttrs (n: v: mkDefault v);
+-
+-  # Basically a tinkered lib.generators.mkKeyValueDefault
+-  # It either serializes a top-level definition "key: { values };"
+-  # or an expression "key = { values };"
+-  mkAttrsString =
+-    top:
+-    mapAttrsToList (
+-      k: v:
+-      let
+-        sep = if (top && isAttrs v) then ":" else "=";
+-      in
+-      "${escape [ sep ] k}${sep}${mkValueString v};"
+-    );
  
--  passthru.configFiles = configFiles (import (genericModules + "/config-files.nix"));
--  passthru.configModule = genericModules + "/config-module.nix";
-+  passthru.configFiles = configFiles (import ./config-files.nix);
-+  passthru.configModule = ./config-module.nix;
-   passthru.updateScript = nix-update-script { };
-   passthru.tests = {
-     inherit (nixosTests) lact;
-diff --git a/pkgs/by-name/li/litellm/config-files.nix b/pkgs/by-name/li/litellm/config-files.nix
-new file mode 100644
-index 000000000000..e9e1f3c90dd2
---- /dev/null
-+++ b/pkgs/by-name/li/litellm/config-files.nix
-@@ -0,0 +1,6 @@
-+# The inputs of `pkgs.configFiles`. `nixos/modules/services/misc/litellm.nix`
-+# imports this file by path.
-+{
-+  name = "litellm";
-+  moduleFiles = [ ./config-module.nix ];
-+}
-diff --git a/pkgs/by-name/li/litellm/config-module.nix b/pkgs/by-name/li/litellm/config-module.nix
-new file mode 100644
-index 000000000000..8c23afd4a5cc
---- /dev/null
-+++ b/pkgs/by-name/li/litellm/config-module.nix
-@@ -0,0 +1,72 @@
-+# Configuration of LiteLLM, as a module that maps the options to the file that
-+# LiteLLM reads. `pkgs.litellm.configFiles` exposes it, so that a system that
-+# does not use NixOS can also evaluate it. `pkgs.litellm.configModule` exposes
-+# this file, to use it in a different `pkgs.configFiles` call.
-+# Non-module dependencies. `pkgs.configFiles` gives them.
-+{ formats }:
+-  # This serializes a Nix expression to the libconfig format.
+-  mkValueString =
+-    v:
+-    if types.bool.check v then
+-      boolToString v
+-    else if types.int.check v then
+-      toString v
+-    else if types.float.check v then
+-      toString v
+-    else if types.str.check v then
+-      "\"${escape [ "\"" ] v}\""
+-    else if builtins.isList v then
+-      "[ ${concatMapStringsSep " , " mkValueString v} ]"
+-    else if types.attrs.check v then
+-      "{ ${concatStringsSep " " (mkAttrsString false v)} }"
+-    else
+-      throw ''
+-        invalid expression used in option services.picom.settings:
+-        ${v}
+-      '';
+-
+-  toConf = attrs: concatStringsSep "\n" (mkAttrsString true cfg.settings);
++  # The options that only NixOS has.
++  nixosModule = {
++    # These are in the submodule, because a module outside it cannot declare
++    # options below the `services.picom` option.
++    imports = [
++      (lib.mkRemovedOptionModule [ "refreshRate" ] ''
++        This option corresponds to `refresh-rate`, which has been unused
++        since picom v6 and was subsequently removed by upstream.
++        See https://github.com/yshui/picom/commit/bcbc410
++      '')
++      (lib.mkRemovedOptionModule [ "experimentalBackends" ] ''
++        This option was removed by upstream since picom v10.
++      '')
++    ];
 +
++    options = {
++      # The modules above set this. The configuration of the system reads it.
++      assertions = lib.mkOption {
++        type = lib.types.listOf lib.types.unspecified;
++        default = [ ];
++        internal = true;
++      };
+ 
+-  configFile = pkgs.writeText "picom.conf" (toConf cfg.settings);
++      enable = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Whether or not to enable Picom as the X.org composite manager.
++        '';
++      };
+ 
++      package = lib.mkPackageOption pkgs "picom" { };
++    };
++  };
+ in
+ {
+-
+   imports = [
+-    (mkAliasOptionModule [ "services" "compton" ] [ "services" "picom" ])
+-    (mkRemovedOptionModule [ "services" "picom" "refreshRate" ] ''
+-      This option corresponds to `refresh-rate`, which has been unused
+-      since picom v6 and was subsequently removed by upstream.
+-      See https://github.com/yshui/picom/commit/bcbc410
+-    '')
+-    (mkRemovedOptionModule [ "services" "picom" "experimentalBackends" ] ''
+-      This option was removed by upstream since picom v10.
+-    '')
++    (lib.mkAliasOptionModule [ "services" "compton" ] [ "services" "picom" ])
+   ];
+ 
+-  options.services.picom = {
+-    enable = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = ''
+-        Whether or not to enable Picom as the X.org composite manager.
+-      '';
+-    };
+-
+-    package = mkPackageOption pkgs "picom" { };
+-
+-    fade = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = ''
+-        Fade windows in and out.
+-      '';
+-    };
+-
+-    fadeDelta = mkOption {
+-      type = types.ints.positive;
+-      default = 10;
+-      example = 5;
+-      description = ''
+-        Time between fade animation step (in ms).
+-      '';
+-    };
+-
+-    fadeSteps = mkOption {
+-      type = pairOf (types.numbers.between 0.01 1);
+-      default = [
+-        0.028
+-        0.03
+-      ];
+-      example = [
+-        0.04
+-        0.04
+-      ];
+-      description = ''
+-        Opacity change between fade steps (in and out).
+-      '';
+-    };
+-
+-    fadeExclude = mkOption {
+-      type = types.listOf types.str;
+-      default = [ ];
+-      example = [
+-        "window_type *= 'menu'"
+-        "name ~= 'Firefox$'"
+-        "focused = 1"
++  options.services.picom = lib.mkOption {
++    default = { };
++    description = "Configuration of the picom service.";
++
++    # The options that map the settings to the configuration file are next to
++    # the package, so that a system that does not use NixOS can use them too.
++    # The import by path does not evaluate the package, see `pkgs.configFiles`.
++    type = lib.types.submoduleWith {
++      modules = [
++        (pkgs.configFiles (import ../../../../pkgs/by-name/pi/picom/config-files.nix)).module
++        nixosModule
+       ];
+-      description = ''
+-        List of conditions of windows that should not be faded.
+-        See {manpage}`picom(1)` man page for more examples.
+-      '';
+-    };
+-
+-    shadow = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = ''
+-        Draw window shadows.
+-      '';
+-    };
+-
+-    shadowOffsets = mkOption {
+-      type = pairOf types.int;
+-      default = [
+-        (-15)
+-        (-15)
+-      ];
+-      example = [
+-        (-10)
+-        (-15)
+-      ];
+-      description = ''
+-        Left and right offset for shadows (in pixels).
+-      '';
+-    };
+-
+-    shadowOpacity = mkOption {
+-      type = types.numbers.between 0 1;
+-      default = 0.75;
+-      example = 0.8;
+-      description = ''
+-        Window shadows opacity.
+-      '';
+-    };
+-
+-    shadowExclude = mkOption {
+-      type = types.listOf types.str;
+-      default = [ ];
+-      example = [
+-        "window_type *= 'menu'"
+-        "name ~= 'Firefox$'"
+-        "focused = 1"
+-      ];
+-      description = ''
+-        List of conditions of windows that should have no shadow.
+-        See {manpage}`picom(1)` man page for more examples.
+-      '';
+     };
++  };
+ 
+-    activeOpacity = mkOption {
+-      type = types.numbers.between 0 1;
+-      default = 1.0;
+-      example = 0.8;
+-      description = ''
+-        Opacity of active windows.
+-      '';
+-    };
++  config = lib.mkMerge [
++    { inherit (cfg) assertions; }
+ 
+-    inactiveOpacity = mkOption {
+-      type = types.numbers.between 0.1 1;
+-      default = 1.0;
+-      example = 0.8;
+-      description = ''
+-        Opacity of inactive windows.
+-      '';
+-    };
++    (lib.mkIf cfg.enable {
++      systemd.user.services.picom = {
++        description = "Picom composite manager";
++        wantedBy = [ "graphical-session.target" ];
++        partOf = [ "graphical-session.target" ];
+ 
+-    menuOpacity = mkOption {
+-      type = types.numbers.between 0 1;
+-      default = 1.0;
+-      example = 0.8;
+-      description = ''
+-        Opacity of dropdown and popup menu.
+-      '';
+-    };
+-
+-    wintypes = mkOption {
+-      type = types.attrs;
+-      default = {
+-        popup_menu = {
+-          opacity = cfg.menuOpacity;
+-        };
+-        dropdown_menu = {
+-          opacity = cfg.menuOpacity;
++        # Temporarily fixes corrupt colours with Mesa 18
++        environment = lib.mkIf (cfg.backend == "glx") {
++          allow_rgb10_configs = "false";
+         };
+-      };
+-      defaultText = literalExpression ''
+-        {
+-          popup_menu = { opacity = config.${opt.menuOpacity}; };
+-          dropdown_menu = { opacity = config.${opt.menuOpacity}; };
+-        }
+-      '';
+-      example = { };
+-      description = ''
+-        Rules for specific window types.
+-      '';
+-    };
+ 
+-    opacityRules = mkOption {
+-      type = types.listOf types.str;
+-      default = [ ];
+-      example = [
+-        "95:class_g = 'URxvt' && !_NET_WM_STATE@:32a"
+-        "0:_NET_WM_STATE@:32a *= '_NET_WM_STATE_HIDDEN'"
+-      ];
+-      description = ''
+-        Rules that control the opacity of windows, in format PERCENT:PATTERN.
+-      '';
+-    };
+-
+-    backend = mkOption {
+-      type = types.enum [
+-        "egl"
+-        "glx"
+-        "xrender"
+-        "xr_glx_hybrid"
+-      ];
+-      default = "xrender";
+-      description = ''
+-        Backend to use: `egl`, `glx`, `xrender` or `xr_glx_hybrid`.
+-      '';
+-    };
+-
+-    vSync = mkOption {
+-      type =
+-        with types;
+-        either bool (enum [
+-          "none"
+-          "drm"
+-          "opengl"
+-          "opengl-oml"
+-          "opengl-swc"
+-          "opengl-mswc"
+-        ]);
+-      default = false;
+-      apply =
+-        x:
+-        let
+-          res = x != "none";
+-          msg =
+-            "The type of services.picom.vSync has changed to bool:"
+-            + " interpreting ${x} as ${boolToString res}";
+-        in
+-        if isBool x then x else warn msg res;
+-
+-      description = ''
+-        Enable vertical synchronization. Chooses the best method
+-        (drm, opengl, opengl-oml, opengl-swc, opengl-mswc) automatically.
+-        The bool value should be used, the others are just for backwards compatibility.
+-      '';
+-    };
+-
+-    settings =
+-      with types;
+-      let
+-        scalar =
+-          oneOf [
+-            bool
+-            int
+-            float
+-            str
+-          ]
+-          // {
+-            description = "scalar types";
+-          };
+-
+-        libConfig =
+-          oneOf [
+-            scalar
+-            (listOf libConfig)
+-            (attrsOf libConfig)
+-          ]
+-          // {
+-            description = "libconfig type";
+-          };
+-
+-        topLevel = attrsOf libConfig // {
+-          description = ''
+-            libconfig configuration. The format consists of an attributes
+-            set (called a group) of settings. Each setting can be a scalar type
+-            (boolean, integer, floating point number or string), a list of
+-            scalars or a group itself
+-          '';
++        serviceConfig = {
++          ExecStart = "${lib.getExe cfg.package} --config ${cfg.portable.files."picom.conf".source}";
++          RestartSec = 3;
++          Restart = "always";
+         };
+-
+-      in
+-      mkOption {
+-        type = topLevel;
+-        default = { };
+-        example = literalExpression ''
+-          blur =
+-            { method = "gaussian";
+-              size = 10;
+-              deviation = 5.0;
+-            };
+-        '';
+-        description = ''
+-          Picom settings. Use this option to configure Picom settings not exposed
+-          in a NixOS option or to bypass one.  For the available options see the
+-          CONFIGURATION FILES section at {manpage}`picom(1)`.
+-        '';
+-      };
+-  };
+-
+-  config = mkIf cfg.enable {
+-    services.picom.settings = mkDefaultAttrs {
+-      # fading
+-      fading = cfg.fade;
+-      fade-delta = cfg.fadeDelta;
+-      fade-in-step = elemAt cfg.fadeSteps 0;
+-      fade-out-step = elemAt cfg.fadeSteps 1;
+-      fade-exclude = cfg.fadeExclude;
+-
+-      # shadows
+-      shadow = cfg.shadow;
+-      shadow-offset-x = elemAt cfg.shadowOffsets 0;
+-      shadow-offset-y = elemAt cfg.shadowOffsets 1;
+-      shadow-opacity = cfg.shadowOpacity;
+-      shadow-exclude = cfg.shadowExclude;
+-
+-      # opacity
+-      active-opacity = cfg.activeOpacity;
+-      inactive-opacity = cfg.inactiveOpacity;
+-
+-      wintypes = cfg.wintypes;
+-
+-      opacity-rule = cfg.opacityRules;
+-
+-      # other options
+-      backend = cfg.backend;
+-      vsync = cfg.vSync;
+-    };
+-
+-    systemd.user.services.picom = {
+-      description = "Picom composite manager";
+-      wantedBy = [ "graphical-session.target" ];
+-      partOf = [ "graphical-session.target" ];
+-
+-      # Temporarily fixes corrupt colours with Mesa 18
+-      environment = mkIf (cfg.backend == "glx") {
+-        allow_rgb10_configs = "false";
+       };
+ 
+-      serviceConfig = {
+-        ExecStart = "${getExe cfg.package} --config ${configFile}";
+-        RestartSec = 3;
+-        Restart = "always";
+-      };
+-    };
+-
+-    environment.systemPackages = [ cfg.package ];
+-  };
++      environment.systemPackages = [ cfg.package ];
++    })
++  ];
+ 
+   meta.maintainers = with lib.maintainers; [ rnhmjoj ];
+-
+ }
+diff --git a/pkgs/by-name/pi/picom/config-files.nix b/pkgs/by-name/pi/picom/config-files.nix
+new file mode 100644
+index 000000000000..dc9fa4f21d8e
+--- /dev/null
++++ b/pkgs/by-name/pi/picom/config-files.nix
+@@ -0,0 +1,5 @@
++# The inputs of `pkgs.configFiles` for picom.
++{
++  name = "picom";
++  modules = [ ./config-module.nix ];
++}
+diff --git a/pkgs/by-name/pi/picom/config-module.nix b/pkgs/by-name/pi/picom/config-module.nix
+new file mode 100644
+index 000000000000..e2b23bd3e12b
+--- /dev/null
++++ b/pkgs/by-name/pi/picom/config-module.nix
+@@ -0,0 +1,353 @@
++# Configuration of picom, as a module that maps the options to the file that
++# picom reads. `pkgs.picom.configFiles` exposes it, so that a system that does
++# not use NixOS can also evaluate it. This module needs no packages, thus it is
++# a plain module.
 +{
 +  config,
 +  lib,
++  options,
 +  ...
 +}:
 +let
-+  format = formats.yaml { };
++  inherit (lib) mkOption types;
++
++  pairOf =
++    x:
++    types.addCheck (types.listOf x) (y: lib.length y == 2)
++    // {
++      description = "pair of ${x.description}";
++    };
++
++  # Basically a tinkered lib.generators.mkKeyValueDefault
++  # It either serializes a top-level definition "key: { values };"
++  # or an expression "key = { values };"
++  mkAttrsString =
++    top:
++    lib.mapAttrsToList (
++      k: v:
++      let
++        sep = if (top && lib.isAttrs v) then ": " else " = ";
++      in
++      "${lib.escape [ sep ] k}${sep}${mkValueString v};"
++    );
++
++  # This serializes a Nix expression to the libconfig format.
++  mkValueString =
++    v:
++    if types.bool.check v then
++      lib.boolToString v
++    else if types.int.check v then
++      toString v
++    else if types.float.check v then
++      toString v
++    else if types.str.check v then
++      ''"${lib.escape [ ''"'' ] v}"''
++    else if builtins.isList v then
++      "[ ${lib.concatMapStringsSep " , " mkValueString v} ]"
++    else if types.attrs.check v then
++      "{ ${lib.concatStringsSep " " (mkAttrsString false v)} }"
++    else
++      throw ''
++        invalid expression used in option ${options.settings}:
++        ${v}
++      '';
++
++  toConf = attrs: lib.concatStringsSep "\n" (mkAttrsString true attrs);
++
++  scalar =
++    types.oneOf [
++      types.bool
++      types.int
++      types.float
++      types.str
++    ]
++    // {
++      description = "scalar types";
++    };
++
++  libConfig =
++    types.oneOf [
++      scalar
++      (types.listOf libConfig)
++      (types.attrsOf libConfig)
++    ]
++    // {
++      description = "libconfig type";
++    };
++
++  topLevel = types.attrsOf libConfig // {
++    description = ''
++      libconfig configuration. The format consists of an attributes
++      set (called a group) of settings. Each setting can be a scalar type
++      (boolean, integer, floating point number or string), a list of
++      scalars or a group itself
++    '';
++  };
 +in
 +{
-+  options.settings = lib.mkOption {
-+    type = lib.types.submodule {
-+      freeformType = format.type;
-+      options = {
-+        model_list = lib.mkOption {
-+          type = format.type;
-+          description = ''
-+            List of supported models on the server, with model-specific configs.
-+          '';
-+          default = [ ];
-+        };
-+        router_settings = lib.mkOption {
-+          type = format.type;
-+          description = ''
-+            LiteLLM Router settings
-+          '';
-+          default = { };
-+        };
++  options = {
++    fade = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Fade windows in and out.
++      '';
++    };
 +
-+        litellm_settings = lib.mkOption {
-+          type = format.type;
-+          description = ''
-+            LiteLLM Module settings
-+          '';
-+          default = { };
-+        };
++    fadeDelta = mkOption {
++      type = types.ints.positive;
++      default = 10;
++      example = 5;
++      description = ''
++        Time between fade animation step (in ms).
++      '';
++    };
 +
-+        general_settings = lib.mkOption {
-+          type = format.type;
-+          description = ''
-+            LiteLLM Server settings
-+          '';
-+          default = { };
-+        };
++    fadeSteps = mkOption {
++      type = pairOf (types.numbers.between 0.01 1);
++      default = [
++        0.028
++        0.03
++      ];
++      example = [
++        0.04
++        0.04
++      ];
++      description = ''
++        Opacity change between fade steps (in and out).
++      '';
++    };
 +
-+        environment_variables = lib.mkOption {
-+          type = format.type;
-+          description = ''
-+            Environment variables to pass to the Lite
-+          '';
-+          default = { };
++    fadeExclude = mkOption {
++      type = types.listOf types.str;
++      default = [ ];
++      example = [
++        "window_type *= 'menu'"
++        "name ~= 'Firefox$'"
++        "focused = 1"
++      ];
++      description = ''
++        List of conditions of windows that should not be faded.
++        See {manpage}`picom(1)` man page for more examples.
++      '';
++    };
++
++    shadow = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Draw window shadows.
++      '';
++    };
++
++    shadowOffsets = mkOption {
++      type = pairOf types.int;
++      default = [
++        (-15)
++        (-15)
++      ];
++      example = [
++        (-10)
++        (-15)
++      ];
++      description = ''
++        Left and right offset for shadows (in pixels).
++      '';
++    };
++
++    shadowOpacity = mkOption {
++      type = types.numbers.between 0 1;
++      default = 0.75;
++      example = 0.8;
++      description = ''
++        Window shadows opacity.
++      '';
++    };
++
++    shadowExclude = mkOption {
++      type = types.listOf types.str;
++      default = [ ];
++      example = [
++        "window_type *= 'menu'"
++        "name ~= 'Firefox$'"
++        "focused = 1"
++      ];
++      description = ''
++        List of conditions of windows that should have no shadow.
++        See {manpage}`picom(1)` man page for more examples.
++      '';
++    };
++
++    activeOpacity = mkOption {
++      type = types.numbers.between 0 1;
++      default = 1.0;
++      example = 0.8;
++      description = ''
++        Opacity of active windows.
++      '';
++    };
++
++    inactiveOpacity = mkOption {
++      type = types.numbers.between 0.1 1;
++      default = 1.0;
++      example = 0.8;
++      description = ''
++        Opacity of inactive windows.
++      '';
++    };
++
++    menuOpacity = mkOption {
++      type = types.numbers.between 0 1;
++      default = 1.0;
++      example = 0.8;
++      description = ''
++        Opacity of dropdown and popup menu.
++      '';
++    };
++
++    wintypes = mkOption {
++      type = types.attrs;
++      default = {
++        popup_menu = {
++          opacity = config.menuOpacity;
++        };
++        dropdown_menu = {
++          opacity = config.menuOpacity;
 +        };
 +      };
++      defaultText = lib.literalExpression ''
++        {
++          popup_menu = { opacity = config.${options.menuOpacity}; };
++          dropdown_menu = { opacity = config.${options.menuOpacity}; };
++        }
++      '';
++      example = { };
++      description = ''
++        Rules for specific window types.
++      '';
 +    };
-+    default = { };
-+    description = ''
-+      Configuration for LiteLLM.
-+      See <https://docs.litellm.ai/docs/proxy/configs> for more.
-+    '';
++
++    opacityRules = mkOption {
++      type = types.listOf types.str;
++      default = [ ];
++      example = [
++        "95:class_g = 'URxvt' && !_NET_WM_STATE@:32a"
++        "0:_NET_WM_STATE@:32a *= '_NET_WM_STATE_HIDDEN'"
++      ];
++      description = ''
++        Rules that control the opacity of windows, in format PERCENT:PATTERN.
++      '';
++    };
++
++    backend = mkOption {
++      type = types.enum [
++        "egl"
++        "glx"
++        "xrender"
++        "xr_glx_hybrid"
++      ];
++      default = "xrender";
++      description = ''
++        Backend to use: `egl`, `glx`, `xrender` or `xr_glx_hybrid`.
++      '';
++    };
++
++    vSync = mkOption {
++      type = types.either types.bool (
++        types.enum [
++          "none"
++          "drm"
++          "opengl"
++          "opengl-oml"
++          "opengl-swc"
++          "opengl-mswc"
++        ]
++      );
++      default = false;
++      apply =
++        x:
++        let
++          res = x != "none";
++          msg =
++            "The type of ${options.vSync} has changed to bool:"
++            + " interpreting ${x} as ${lib.boolToString res}";
++        in
++        if lib.isBool x then x else lib.warn msg res;
++
++      description = ''
++        Enable vertical synchronization. Chooses the best method
++        (drm, opengl, opengl-oml, opengl-swc, opengl-mswc) automatically.
++        The bool value should be used, the others are just for backwards compatibility.
++      '';
++    };
++
++    settings = mkOption {
++      type = topLevel;
++      default = { };
++      example = lib.literalExpression ''
++        blur =
++          { method = "gaussian";
++            size = 10;
++            deviation = 5.0;
++          };
++      '';
++      description = ''
++        Picom settings. Use this option to configure Picom settings that no
++        other option exposes, or to bypass an option. For the available options
++        see the CONFIGURATION FILES section at {manpage}`picom(1)`.
++      '';
++    };
++
++    extraConfig = mkOption {
++      type = types.lines;
++      default = "";
++      example = ''
++        animations = (
++          {
++            triggers = [ "open", "show" ];
++            preset = "slide-in";
++            direction = "up";
++            duration = 0.2;
++          }
++        )
++      '';
++      description = ''
++        Extra configuration lines to append to the picom configuration file.
++        Use this for values that `settings` cannot express, such as libconfig
++        lists of groups.
++      '';
++    };
 +  };
 +
-+  config.portable.files."config.yaml" = {
-+    inherit format;
-+    value = config.settings;
++  config = {
++    settings = lib.mapAttrs (_: lib.mkDefault) {
++      # fading
++      fading = config.fade;
++      fade-delta = config.fadeDelta;
++      fade-in-step = lib.elemAt config.fadeSteps 0;
++      fade-out-step = lib.elemAt config.fadeSteps 1;
++      fade-exclude = config.fadeExclude;
++
++      # shadows
++      inherit (config) shadow;
++      shadow-offset-x = lib.elemAt config.shadowOffsets 0;
++      shadow-offset-y = lib.elemAt config.shadowOffsets 1;
++      shadow-opacity = config.shadowOpacity;
++      shadow-exclude = config.shadowExclude;
++
++      # opacity
++      active-opacity = config.activeOpacity;
++      inactive-opacity = config.inactiveOpacity;
++      opacity-rule = config.opacityRules;
++
++      # other options
++      inherit (config) backend wintypes;
++      vsync = config.vSync;
++    };
++
++    portable.files."picom.conf".text = lib.concatStringsSep "\n" [
++      (toConf config.settings)
++      config.extraConfig
++    ];
 +  };
 +}
-diff --git a/pkgs/by-name/li/litellm/package.nix b/pkgs/by-name/li/litellm/package.nix
-index 6169406e93f0..24e29ccf720f 100644
---- a/pkgs/by-name/li/litellm/package.nix
-+++ b/pkgs/by-name/li/litellm/package.nix
-@@ -1,17 +1,9 @@
+diff --git a/pkgs/by-name/pi/picom/package.nix b/pkgs/by-name/pi/picom/package.nix
+index 6eb2ec459018..0dec9186f4c3 100644
+--- a/pkgs/by-name/pi/picom/package.nix
++++ b/pkgs/by-name/pi/picom/package.nix
+@@ -1,5 +1,6 @@
  {
-   lib,
-   configFiles,
--  path,
-   python3Packages,
- }:
+   asciidoctor,
++  configFiles,
+   dbus,
+   docbook_xml_dtd_45,
+   docbook_xsl,
+@@ -108,6 +109,8 @@ stdenv.mkDerivation (finalAttrs: {
+   doInstallCheck = true;
  
--let
--  # In `modules`, not in this directory, so that the sandbox that builds the
--  # option documentation contains it. See "Modules of a package" in the Nixpkgs
--  # manual.
--  genericModules = path + "/modules/generic/pkgs/by-name/li/litellm";
--in
--
- python3Packages.toPythonApplication (
-   python3Packages.litellm.overridePythonAttrs (oldAttrs: {
-     dependencies =
-@@ -25,8 +17,8 @@ python3Packages.toPythonApplication (
-       );
+   passthru = {
++    configFiles = configFiles (import ./config-files.nix);
++    configModule = ./config-module.nix;
+     updateScript = nix-update-script { };
+   };
  
-     passthru = (oldAttrs.passthru or { }) // {
--      configFiles = configFiles (import (genericModules + "/config-files.nix"));
--      configModule = genericModules + "/config-module.nix";
-+      configFiles = configFiles (import ./config-files.nix);
-+      configModule = ./config-module.nix;
-     };
-   })
- )
-diff --git a/pkgs/pkgs-lib/config-files.nix b/pkgs/pkgs-lib/config-files.nix
-index 4a31f86f0fab..4749b1e709e5 100644
---- a/pkgs/pkgs-lib/config-files.nix
-+++ b/pkgs/pkgs-lib/config-files.nix
-@@ -10,21 +10,21 @@
-   together, and they do not depend on NixOS. This function puts that pair in a
-   module that any system is able to evaluate.
- 
--  Write the inputs of this function in a `config-files.nix` file in
--  `modules/generic/pkgs/by-name/<shard>/<package>`, and the modules in more
--  files next to it. The package gets this directory from the `path` argument of
--  `callPackage`, see "Modules of a package" in the Nixpkgs manual. The package
--  exposes the result as `passthru.configFiles`, and the file of the program as
--  `passthru.configModule`. A NixOS module imports `config-files.nix` by path,
--  puts `module` next to the options that only NixOS has, and does not repeat the
--  declarations. A system that is not NixOS calls `eval` and gets the same files.
-+  Write the inputs of this function in a `config-files.nix` file in the
-+  directory of the package, and the modules in more files next to it. The
-+  package exposes the result as `passthru.configFiles`, and the file of the
-+  program as `passthru.configModule`. A NixOS module imports `config-files.nix`
-+  by path, puts `module` next to the options that only NixOS has, and does not
-+  repeat the declarations. A system that is not NixOS calls `eval` and gets the
-+  same files.
- 
-   The NixOS module does not use the attribute of the package, because NixOS
-   evaluates the types of all options, also when the service is not enabled,
-   and the sandbox that builds the option documentation has no packages. Thus
-   an overlay that changes `passthru.configFiles` of the package does not
--  change the NixOS options. The sandbox has the files, because it has
--  `modules`.
-+  change the NixOS options. The sandbox has the files only if
-+  `configFilesPackages` in `nixos/modules/misc/documentation.nix` has the
-+  directory of the package.
- 
-   The evaluation does not give a `pkgs` module argument, because a modular
-   service must not get the complete package set from the modules that it
-@@ -115,10 +115,10 @@
-   :::{.example}
-   ## `pkgs.configFiles` usage example
- 
--  The inputs and the module are in `modules/generic/pkgs`:
-+  The inputs and the module are in the directory of the package:
- 
-   ```nix
--  # modules/generic/pkgs/by-name/my/my-program/config-files.nix
-+  # pkgs/by-name/my/my-program/config-files.nix
-   {
-     name = "my-program";
-     moduleFiles = [ ./config-module.nix ];
-@@ -126,7 +126,7 @@
-   ```
- 
-   ```nix
--  # modules/generic/pkgs/by-name/my/my-program/config-module.nix
-+  # pkgs/by-name/my/my-program/config-module.nix
-   { formats }:
- 
-   { lib, config, ... }:
-@@ -151,13 +151,10 @@
- 
-   ```nix
-   # pkgs/by-name/my/my-program/package.nix
--  { configFiles, path, stdenv }:
--  let
--    modules = path + "/modules/generic/pkgs/by-name/my/my-program";
--  in
-+  { configFiles, stdenv }:
-   stdenv.mkDerivation {
--    passthru.configFiles = configFiles (import (modules + "/config-files.nix"));
--    passthru.configModule = modules + "/config-module.nix";
-+    passthru.configFiles = configFiles (import ./config-files.nix);
-+    passthru.configModule = ./config-module.nix;
-   }
-   ```
- 
-@@ -171,7 +168,7 @@
-       description = "my-program, a program.";
-       type = lib.types.submoduleWith {
-         modules = [
--          (pkgs.configFiles (import ../../../../modules/generic/pkgs/by-name/my/my-program/config-files.nix)).module
-+          (pkgs.configFiles (import ../../../../pkgs/by-name/my/my-program/config-files.nix)).module
-           { options.enable = lib.mkEnableOption "my-program"; }
-         ];
-       };
