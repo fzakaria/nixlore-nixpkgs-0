@@ -1,52 +1,50 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zigbee2mqtt: prune deps before install
-Date: Fri, 23 Oct 2026 04:49:20 +0000
-Message-ID: <577662.patch.0415f73e848f@nixpkgs.nixlore.dev>
-In-Reply-To: <577662@nixpkgs.nixlore.dev>
-References: <577662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] nezha: 2.3.18 -> 2.4.1; nezha-agent: 2.3.5 -> 2.4.0
+Date: Fri, 23 Oct 2026 04:51:42 +0000
+Message-ID: <577661.c6357666906@nixpkgs.nixlore.dev>
+In-Reply-To: <577661@nixpkgs.nixlore.dev>
+References: <577661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577662/commits/0415f73e848f79dc0d1eb29609328882b23cea56
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577661#issuecomment-6357666906
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Saves ~125mb on install.
-Have to remove the `prepack` script since it requires dev deps
-and runs after prune, so we don't have dev deps then.
----
- pkgs/by-name/zi/zigbee2mqtt/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zi/zigbee2mqtt/package.nix b/pkgs/by-name/zi/zigbee2mqtt/package.nix
-index b64e64f6bcd4..5df1e8c28852 100644
---- a/pkgs/by-name/zi/zigbee2mqtt/package.nix
-+++ b/pkgs/by-name/zi/zigbee2mqtt/package.nix
-@@ -23,6 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-az/mbrflILDWSu3kIA280dJWqTlImh1s7FvHeu/DKe4=";
-   };
- 
-+  postPatch = ''
-+    # Fails when deps are pruned in `preInstall`.
-+    substituteInPlace package.json \
-+      --replace-fail "prepack" "dont-prepack"
-+  '';
-+
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-@@ -49,6 +55,13 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postBuild
-   '';
- 
-+  preInstall = ''
-+    CI=true pnpm prune --prod --ignore-scripts
-+    # Clean up broken symlinks left behind by `pnpm prune`
-+    # https://github.com/pnpm/pnpm/issues/3645
-+    find node_modules -xtype l -delete
-+  '';
-+
-   dontNpmPrune = true;
- 
-   passthru.tests.zigbee2mqtt = nixosTests.zigbee2mqtt;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 577661`
+Commit: [`694a0130f09fd39bb2b7a14d55fc337e3eab2654`](https://github.com/NixOS/nixpkgs/commit/694a0130f09fd39bb2b7a14d55fc337e3eab2654) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/694a0130f09fd39bb2b7a14d55fc337e3eab2654..pull/577661/head))
+Merge: [`a293b320b9a6ea2e9645c07f9f3c9b358cd94b25`](https://github.com/NixOS/nixpkgs/commit/a293b320b9a6ea2e9645c07f9f3c9b358cd94b25)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/39901621208/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- nezha-agent
+- nezha-theme-user
+- nezha-theme-admin
+- nezha
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- nezha-agent
+- nezha-theme-admin
+- nezha-theme-user
+- nezha
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 4 packages built:
+
+- nezha
+- nezha-agent
+- nezha-theme-admin
+- nezha-theme-user
