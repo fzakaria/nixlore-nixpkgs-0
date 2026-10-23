@@ -1,66 +1,40 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roughenough: init at 2.2.0
-Date: Fri, 23 Oct 2026 10:33:19 +0000
-Message-ID: <577752.patch.a4d2c3c8dfed@nixpkgs.nixlore.dev>
-In-Reply-To: <577752@nixpkgs.nixlore.dev>
-References: <577752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svelte-check: prune deps before install
+Date: Fri, 23 Oct 2026 10:40:23 +0000
+Message-ID: <577647.rc4358654149@nixpkgs.nixlore.dev>
+In-Reply-To: <577647.patch.75e59da7c449@nixpkgs.nixlore.dev>
+References: <577647@nixpkgs.nixlore.dev> <577647.patch.75e59da7c449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577752/commits/a4d2c3c8dfed0690b6af8c3c12e4840dccbe5d18
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577647#discussion_r4358654149
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RFC 10049: https://www.rfc-editor.org/rfc/rfc10049.html
-Release: https://github.com/int08h/roughenough/releases/tag/2.2.0
----
- pkgs/by-name/ro/roughenough/package.nix | 39 +++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/ro/roughenough/package.nix
+> diff --git a/pkgs/by-name/sv/svelte-check/package.nix b/pkgs/by-name/sv/svelte-check/package.nix
+> @@ -55,7 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    installPhase = ''
+>      runHook preInstall
+>  
+> -    pnpm install --filter=svelte-check... --frozen-lockfile --offline --force --ignore-scripts
+> +    rm -rf node_modules packages/*/node_modules
+> +    pnpm install --filter=svelte-check... --prod --frozen-lockfile --offline --force --ignore-scripts
 
-diff --git a/pkgs/by-name/ro/roughenough/package.nix b/pkgs/by-name/ro/roughenough/package.nix
-new file mode 100644
-index 000000000000..73ee221ada29
---- /dev/null
-+++ b/pkgs/by-name/ro/roughenough/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "roughenough";
-+  version = "2.2.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "int08h";
-+    repo = "roughenough";
-+    tag = finalAttrs.version;
-+    hash = "sha256-mpCnB0dxb+Jwau28V/pFZ6OuXusNZ6Rvo+4eYpQorwo=";
-+  };
-+
-+  cargoHash = "sha256-DxIHrN8MamZ4zq0/cSC2F64cNGQqRoIMt2jZuImlHa4=";
-+
-+  postInstall = ''
-+    rm $out/bin/roughenough_integration_test $out/bin/roughenough_load_test
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Rugged and performant Roughtime (RFC 10049) server and client";
-+    homepage = "https://github.com/int08h/roughenough";
-+    changelog = "https://github.com/int08h/roughenough/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = [ lib.maintainers.tomfitzhenry ];
-+    mainProgram = "roughenough_server";
-+  };
-+})
+This breaks svelte-check: svelte is a dev/peer dependency of svelte-check, so the --prod flag removes it, but the bundle still requires it at runtime
+
+  ```
+  $ nix run github:NixOS/nixpkgs/pull/577647/head#svelte-check -- --version
+  Error: Cannot find module 'svelte/compiler'
+  ```
+
+This fixes it for me:
+
+  ```suggestion
+      cp -rL packages/svelte-check/node_modules/svelte "$TMPDIR/svelte"
+      rm -rf node_modules packages/*/node_modules
+      pnpm install --filter=svelte-check... --prod --frozen-lockfile --offline --force --ignore-scripts
+      cp -r "$TMPDIR/svelte" packages/svelte-check/node_modules/svelte
+  ```
+
+Tested on aarch64-darwin
