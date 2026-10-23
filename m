@@ -1,70 +1,82 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LiteLLM: Privilege Escalation to Proxy Admin via Cross-Domain Reuse of the Salt Key
-Date: Fri, 23 Oct 2026 11:32:27 +0000
-Message-ID: <577786@nixpkgs.nixlore.dev>
+Subject: Netmaker through 1.7.0 Authorization Bypass via updateExtClient Unscoped Lookup
+Date: Fri, 23 Oct 2026 11:32:30 +0000
+Message-ID: <577787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577787
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3152)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3153)
 
-## [CVE-2026-114612](https://tracker.security.nixos.org/suggestions/by-id/60127) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-114612))
+## [CVE-2026-115325](https://tracker.security.nixos.org/suggestions/by-id/60154) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-115325))
 
-**9.9 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H
-- CVSS version (CVSS): 3.1
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**LiteLLM: Privilege Escalation to Proxy Admin via Cross-Domain Reuse of the Salt Key**
-LiteLLM is a proxy server (AI Gateway) to call LLM APIs in OpenAI (or native) format. From 1.87.0 until 1.100.4, 1.101.3, 1.102.2, 1.103.1, and 1.104.0-rc.2, the proxy reuses one cryptographic context for at-rest secrets and session tokens, allowing an authenticated internal user to have crafted metadata containing a forged administrator credential encrypted and returned by the API-key flow. Replaying that ciphertext as a bearer token causes the proxy to trust the forged proxy administrator identity, permitting administrative access and arbitrary commands through the MCP stdio endpoint. Versions 1.87.0 through 1.90.x require EXPERIMENTAL_UI_LOGIN to be enabled, while versions after 1.91.0 are exploitable in the default configuration. This issue was fixed in LiteLLM 1.100.4, 1.101.3, 1.102.2, 1.103.1, and 1.104.0-rc.2.
+**Netmaker through 1.7.0 Authorization Bypass via updateExtClient Unscoped Lookup**
+Netmaker through 1.7.0 contains an authorization bypass vulnerability in the updateExtClient handler that allows network-scoped users to modify external clients on other networks. Attackers with external client permissions on one network can send PUT requests to /api/extclients/{network}/{clientid} to replace public keys, disable clients, and obtain WireGuard private keys.
 
 ### References
 
-- [https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45](https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45) (`x_refsource_CONFIRM`)
-- [https://github.com/BerriAI/litellm/commit/1d5fdc87fed66b49e1df8cf7d708ad93249eb7d0](https://github.com/BerriAI/litellm/commit/1d5fdc87fed66b49e1df8cf7d708ad93249eb7d0) (`x_refsource_MISC`)
-- [https://github.com/BerriAI/litellm/commit/9161d7f9d6073603ba61ee4aa5e2c0ef5b37a81b](https://github.com/BerriAI/litellm/commit/9161d7f9d6073603ba61ee4aa5e2c0ef5b37a81b) (`x_refsource_MISC`)
-- [https://github.com/BerriAI/litellm/commit/9fa1a641119dd0d4fe43e93622eae5f482ceb63f](https://github.com/BerriAI/litellm/commit/9fa1a641119dd0d4fe43e93622eae5f482ceb63f) (`x_refsource_MISC`)
-- [https://github.com/BerriAI/litellm/commit/a80eacacee118fbed54e3d98f239d17a63fac818](https://github.com/BerriAI/litellm/commit/a80eacacee118fbed54e3d98f239d17a63fac818) (`x_refsource_MISC`)
-- [https://github.com/BerriAI/litellm/commit/f7cd90f09e9716652b38daec9f0640cdf49d582b](https://github.com/BerriAI/litellm/commit/f7cd90f09e9716652b38daec9f0640cdf49d582b) (`x_refsource_MISC`)
-- [https://github.com/BerriAI/litellm/releases/tag/v1.100.4](https://github.com/BerriAI/litellm/releases/tag/v1.100.4) (`x_refsource_MISC`)
-- [https://github.com/BerriAI/litellm/releases/tag/v1.101.3](https://github.com/BerriAI/litellm/releases/tag/v1.101.3) (`x_refsource_MISC`)
-- [https://github.com/BerriAI/litellm/releases/tag/v1.102.2](https://github.com/BerriAI/litellm/releases/tag/v1.102.2) (`x_refsource_MISC`)
-- [https://github.com/BerriAI/litellm/releases/tag/v1.103.1](https://github.com/BerriAI/litellm/releases/tag/v1.103.1) (`x_refsource_MISC`)
-- [https://github.com/BerriAI/litellm/releases/tag/v1.104.0-rc.2](https://github.com/BerriAI/litellm/releases/tag/v1.104.0-rc.2) (`x_refsource_MISC`)
+- https://github.com/gravitl/netmaker/issues/3875 (`issue-tracking`)
+- https://github.com/gravitl/netmaker/pull/4153 (`patch`, `issue-tracking`)
+- https://github.com/gravitl/netmaker/commit/332d8b9bab030ee65e78b9141259e4e0e80ac4b0 (`patch`)
+- https://github.com/gravitl/netmaker/blob/v1.7.0/controllers/ext_client.go#L879 (`technical-description`)
+- https://github.com/gravitl/netmaker (`product`)
+- [VulnCheck Advisory: Netmaker through 1.7.0 Authorization Bypass via updateExtClient Unscoped Lookup](https://www.vulncheck.com/advisories/netmaker-through-1.7.0-authorization-bypass-via-updateextclient-unscoped-lookup) (`third-party-advisory`)
 
+### Additional comment
+```
+Needs something for stable
+```
 ## Affected packages
 
-- `litellm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+litellm+in%3Atitle+-%3E+in%3Atitle))
-  - 1.102.1@master
-  - 1.86.0@release-26.05
-- `python313Packages.litellm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.litellm+in%3Atitle+-%3E+in%3Atitle))
-  - 1.102.1@master
-  - 1.86.0@release-26.05
-- `python314Packages.litellm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.litellm+in%3Atitle+-%3E+in%3Atitle))
-  - 1.102.1@master
-  - 1.86.0@release-26.05
+- `netmaker` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+netmaker+in%3Atitle+-%3E+in%3Atitle))
+  - 1.7.0@master
+  - 1.1.0@release-26.05
+- `netmaker-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+netmaker-full+in%3Atitle+-%3E+in%3Atitle))
+  - 1.7.0@master
+  - 1.1.0@release-26.05
 
 ## Affected package maintainers
 
-@happysalada
+@qjoly
 
 # Next steps
 
@@ -72,4 +84,4 @@ LiteLLM is a proxy server (AI Gateway) to call LLM APIs in OpenAI (or native) fo
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/577786
+GitHub: https://github.com/NixOS/nixpkgs/issues/577787
