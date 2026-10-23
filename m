@@ -1,68 +1,50 @@
-From: "Kira Sokolova" <Kyra256@proton.me>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] default-crate-overrides: aws-lc-sys: link aws-lc via pkg-config
-Date: Fri, 23 Oct 2026 06:10:03 +0000
-Message-ID: <577681.patch.9a0649ceaef8@nixpkgs.nixlore.dev>
-In-Reply-To: <577681@nixpkgs.nixlore.dev>
-References: <577681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.308 -> 2.1.309
+Date: Fri, 23 Oct 2026 06:13:37 +0000
+Message-ID: <577680.c6358718264@nixpkgs.nixlore.dev>
+In-Reply-To: <577680@nixpkgs.nixlore.dev>
+References: <577680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577681/commits/9a0649ceaef8124dac92057434a782b2f1a766f8
-X-GitHub-Login: kirasok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577680#issuecomment-6358718264
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `aws-lc-sys` [supports][3] discovering system library via `pkg-config`
-  since v0.42.0
-- Sets env variable [`AWS_LC_SYS_USE_SYSTEM`][1] to `1` to require `aws-lc-sys` to be build
-with system library
-- Latest `aws-lc-sys` requires `aws-lc` to be [at least v5.7.0][2]. Version in nixpkgs
-  is v5.11.0
-- Solves some of [#570938][4] issue
+## :white_check_mark: `nixpkgs-review` result
 
-[1]: https://github.com/aws/aws-lc-rs/tree/aws-lc-sys/v0.46.0/aws-lc-sys#:~:text=Use%20AWS%5FLC%5FSYS%5FUSE%5FSYSTEM%20to%20control
-[2]: https://github.com/aws/aws-lc-rs/tree/aws-lc-sys/v0.46.0/aws-lc-sys#version-compatibility
-[3]: https://github.com/aws/aws-lc-rs/tree/aws-lc-sys/v0.46.0/aws-lc-sys#version-compatibility:~:text=pkg%2Dconfig%20%28Unix%20only%29%20%E2%80%94%20probes
-[4]: https://github.com/NixOS/nixpkgs/issues/570938
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 577680`
+Commit: [`380683c7416cedd9e77cd05a5a788c63b2f7231c`](https://github.com/NixOS/nixpkgs/commit/380683c7416cedd9e77cd05a5a788c63b2f7231c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/380683c7416cedd9e77cd05a5a788c63b2f7231c..pull/577680/head))
+Merge: [`11215bf6e893aa51643eea478ac7216f52d343f3`](https://github.com/NixOS/nixpkgs/commit/11215bf6e893aa51643eea478ac7216f52d343f3)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/39909594893/attempts/1
+
 ---
- .../rust/default-crate-overrides.nix          | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-index c05eda18e983..bd7f36d12a48 100644
---- a/pkgs/build-support/rust/default-crate-overrides.nix
-+++ b/pkgs/build-support/rust/default-crate-overrides.nix
-@@ -5,6 +5,7 @@
-   atk,
-   autoconf,
-   automake,
-+  aws-lc,
-   cairo,
-   capnproto,
-   clang,
-@@ -55,11 +56,20 @@
-     buildInputs = [ alsa-lib ];
-   };
- 
--  # Force using the cmake backend. At least on Darwin, the build else gets confused and fails.
--  aws-lc-sys = prev: {
--    nativeBuildInputs = [ cmake ];
--    env.AWS_LC_SYS_CMAKE_BUILDER = 1;
--  };
-+  aws-lc-sys =
-+    attrs:
-+    if lib.versionAtLeast attrs.version "0.42.0" then
-+      {
-+        nativeBuildInputs = [ pkg-config ];
-+        buildInputs = [ aws-lc ];
-+        env.AWS_LC_SYS_USE_SYSTEM = 1;
-+      }
-+    else
-+      {
-+        # Force using the cmake backend. At least on Darwin, the build else gets confused and fails.
-+        nativeBuildInputs = [ cmake ];
-+        env.AWS_LC_SYS_CMAKE_BUILDER = 1;
-+      };
- 
-   cairo-rs = attrs: {
-     buildInputs = [ cairo ];
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
