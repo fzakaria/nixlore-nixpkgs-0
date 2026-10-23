@@ -1,17 +1,15 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.uix: init
-Date: Fri, 23 Oct 2026 12:18:19 +0000
-Message-ID: <577766.c6364693315@nixpkgs.nixlore.dev>
-In-Reply-To: <577766@nixpkgs.nixlore.dev>
-References: <577766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github: Bump cachix/install-nix-action from 31.11.1 to 31.11.2
+Date: Fri, 23 Oct 2026 12:18:56 +0000
+Message-ID: <577772.merged.1792757936@nixpkgs.nixlore.dev>
+In-Reply-To: <577772@nixpkgs.nixlore.dev>
+References: <577772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577766#issuecomment-6364693315
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577772
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OK never mind I actually got rid of it on my setup. Can we make card-mod an alias for this then?
-
-I don't think so, card-mod is a Lovelace module, but uix is an integration
+Merged into master as c34f91c71f27a077fd4cee29a735ce886c0b2317.
