@@ -1,53 +1,34 @@
-From: "mfukuba" <mfukuba@users.noreply.github.com>
+From: "mfukuba" <12195032+mfukuba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby_4_0: 4.0.7 -> 4.0.9
-Date: Fri, 23 Oct 2026 06:29:52 +0000
-Message-ID: <577684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby_4_0: 4.0.7 -> 4.0.9
+Date: Fri, 23 Oct 2026 06:29:53 +0000
+Message-ID: <577684.patch.c8e0e78ee1e3@nixpkgs.nixlore.dev>
+In-Reply-To: <577684@nixpkgs.nixlore.dev>
+References: <577684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577684/commits/c8e0e78ee1e340d8bc2986b7c10752a3024a87d8
 X-GitHub-Login: mfukuba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Ruby 4.0 to 4.0.9.
-
-Release notes: https://github.com/ruby/ruby/releases/tag/v4.0.9
-
-PR description drafted with Codex.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/ruby/ruby/releases/tag/v4.0.9
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577684
-base-commit: 9d35fe154a38528a2c38260393db015112c1fe11
+ pkgs/development/interpreters/ruby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 669e3104acee..e359b4c6fae9 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -405,8 +405,8 @@ in
+   };
+ 
+   ruby_4_0 = generic {
+-    version = rubyVersion "4" "0" "7" "";
+-    hash = "sha256-kRrOIPkNBoyg5N2m0OTw+B5S5S8t1PQATHIeJTQS6C0=";
++    version = rubyVersion "4" "0" "9" "";
++    hash = "sha256-w1NQaC/wULeXAtV63kUW5zNgY/UQFV0Z+y+1s/OQlRE=";
+     cargoHash = "sha256-z7NwWc4TaR042hNx0xgRkh/BQEpEJtE53cfrN0qNiE0=";
+   };
+ 
