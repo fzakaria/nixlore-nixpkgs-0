@@ -1,19 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weheat: 2026.4.8 -> 2026.9.3
-Date: Fri, 23 Oct 2026 02:43:00 +0000
-Message-ID: <559186.r5623300150@nixpkgs.nixlore.dev>
-In-Reply-To: <559186@nixpkgs.nixlore.dev>
-References: <559186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espanso-wayland: 2.4.0 -> 2.4.1
+Date: Fri, 23 Oct 2026 02:51:33 +0000
+Message-ID: <559286.r5623346516@nixpkgs.nixlore.dev>
+In-Reply-To: <559286@nixpkgs.nixlore.dev>
+References: <559286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559186#pullrequestreview-5623300150
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559286#pullrequestreview-5623346516
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Reviewed-by: n8henrie <n8henrie@users.noreply.github.com>
