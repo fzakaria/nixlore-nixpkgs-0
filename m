@@ -1,30 +1,76 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 5.12.0-1.26475.2 -> 5.13.0-1.26513.11
-Date: Fri, 23 Oct 2026 22:22:42 +0000
-Message-ID: <577896.c6375914047@nixpkgs.nixlore.dev>
-In-Reply-To: <577896@nixpkgs.nixlore.dev>
-References: <577896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eslint: 10.12.0 -> 10.13.0
+Date: Fri, 23 Oct 2026 22:23:03 +0000
+Message-ID: <577596.c6375918718@nixpkgs.nixlore.dev>
+In-Reply-To: <577596@nixpkgs.nixlore.dev>
+References: <577596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577896#issuecomment-6375914047
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577596#issuecomment-6375918718
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: konradmalik is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 577596`
+Commit: [`fc7fa6a3c3e9831de70760068e13346562894ff6`](https://github.com/NixOS/nixpkgs/commit/fc7fa6a3c3e9831de70760068e13346562894ff6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc7fa6a3c3e9831de70760068e13346562894ff6..pull/577596/head))
+Merge: [`363dbd00d27a2886e5148a6099dfcc9d6aa16f51`](https://github.com/NixOS/nixpkgs/commit/363dbd00d27a2886e5148a6099dfcc9d6aa16f51)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40032608434/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/szqalj9crd93b42paw4xffxiwk7lfbgk-eslint-10.13.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/wv8jqg0l1flidj8gr6zdlzk0c7khpa3w-eslint-10.13.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/8iwh9rlx854s80haslhvr0gxrzbfzv3z-eslint-10.13.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eslint
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eslint
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- eslint
