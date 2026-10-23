@@ -1,19 +1,19 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.js=5Fof=5Focaml:_6.4.1_=E2=86=92_?= =?utf-8?q?6.5.0?=
-Date: Fri, 23 Oct 2026 18:22:46 +0000
-Message-ID: <577926.r5632737519@nixpkgs.nixlore.dev>
-In-Reply-To: <577926@nixpkgs.nixlore.dev>
-References: <577926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: 0.8.5 -> 0.8.5_1
+Date: Fri, 23 Oct 2026 18:23:18 +0000
+Message-ID: <577944.r5632745591@nixpkgs.nixlore.dev>
+In-Reply-To: <577944@nixpkgs.nixlore.dev>
+References: <577944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577926#pullrequestreview-5632737519
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577944#pullrequestreview-5632745591
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-diff lgtm haven't checked build though
+@NixOS/nixpkgs-merge-bot merge
 
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
