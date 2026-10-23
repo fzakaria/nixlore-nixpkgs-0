@@ -1,21 +1,49 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "lemonsterfy" <lemonsterfy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses: generate the bundled JustJ JRE's cacerts from cacert
-Date: Fri, 23 Oct 2026 12:07:41 +0000
-Message-ID: <577595.r5627981490@nixpkgs.nixlore.dev>
-In-Reply-To: <577595@nixpkgs.nixlore.dev>
-References: <577595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pywebtransport: 0.20.1 -> 0.21.0
+Date: Fri, 23 Oct 2026 12:08:23 +0000
+Message-ID: <577824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577595#pullrequestreview-5627981490
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577824
+X-GitHub-Login: lemonsterfy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changelog: https://github.com/wtransport/pywebtransport/blob/main/CHANGELOG.md#0210---2026-10-23
 
-This bundled JRE can't run on NixOS anyway, but I suppose it's worth patching in case someone using nix-packaged eclipse outside of NixOS happens to execute it somehow.
+## Things done
 
-I confirmed this builds locally and I can still launch eclipse.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577824
+base-commit: ba87f127ecda71547ec8066ff3d2e2c21856597f
