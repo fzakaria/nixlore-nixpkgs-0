@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iroh-relay: 1.3.0 -> 1.4.0
-Date: Fri, 23 Oct 2026 18:47:54 +0000
-Message-ID: <576615.merged.1792781274@nixpkgs.nixlore.dev>
-In-Reply-To: <576615@nixpkgs.nixlore.dev>
-References: <576615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formats.yaml: prevent line folding from corrupting long values
+Date: Fri, 23 Oct 2026 19:06:55 +0000
+Message-ID: <576748.c6372650024@nixpkgs.nixlore.dev>
+In-Reply-To: <576748@nixpkgs.nixlore.dev>
+References: <576748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576615
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576748#issuecomment-6372650024
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d5533f82f8e17f53209f256ad44515ed950c8ef.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576748 --package nixosTests.dashy`
+Commit: `b485ac6947d2e10928eb8c09236cbd05aacb65e7`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.dashy
