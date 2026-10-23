@@ -1,49 +1,99 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant-custom-components.uix: init
-Date: Fri, 23 Oct 2026 11:14:01 +0000
-Message-ID: <577766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] home-assistant-custom-components.uix: init
+Date: Fri, 23 Oct 2026 11:14:02 +0000
+Message-ID: <577766.patch.2e36d22db820@nixpkgs.nixlore.dev>
+In-Reply-To: <577766@nixpkgs.nixlore.dev>
+References: <577766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577766/commits/2e36d22db820437542d4c04763152fa491fb6d43
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maintained, (drop-in) replacement for [card-mod](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/servers/home-assistant/custom-lovelace-modules/card-mod/package.nix#L32), which arguably could be removed since it's exhibiting incompatiblities with the home-assistant version in nixpkgs and won't get updates.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577766
-base-commit: 87c4351ac59c5b4436a3555c603778f51bc2f0dc
+ .../custom-components/uix/package.nix         | 74 +++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/uix/package.nix
+
+diff --git a/pkgs/servers/home-assistant/custom-components/uix/package.nix b/pkgs/servers/home-assistant/custom-components/uix/package.nix
+new file mode 100644
+index 000000000000..658bbd67ba83
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/uix/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  nodejs,
++  npmHooks,
++  pytestCheckHook,
++  pyyaml,
++  nix-update-script,
++}:
++
++buildHomeAssistantComponent (finalAttrs: {
++  owner = "Lint-Free-Technology";
++  domain = "uix";
++  version = "8.4.0";
++
++  src = fetchFromGitHub {
++    inherit (finalAttrs) owner;
++    repo = "uix";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+JRkonJeBBY7O9rSG/HQK1+HU1lktSvUuWYWyvSv1yo=";
++  };
++
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) src;
++    name = "uix-${finalAttrs.version}-npm-deps";
++    hash = "sha256-lWJiCetV3oJz9EsZ7a7pFsOXdZKKOTfHyoh5emhaHK0=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    npmHooks.npmConfigHook
++    npmHooks.npmBuildHook
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pyyaml
++  ];
++
++  # needs docker and a browser
++  pytestFlags = [ "--noconftest" ];
++
++  disabledTestPaths = [
++    # need playwright and a Home Assistant container
++    "tests/test_console_debug_dom_helpers.py"
++    "tests/test_forge_spark_form_data.py"
++    "tests/test_forge_spark_map_positions.py"
++    "tests/visual"
++  ];
++
++  disabledTests = [
++    # broken upstream
++    "test_all_doc_images_are_tracked"
++  ];
++
++  # drop the prebuilt bundles checked into the repo, so the build regenerates them
++  postPatch = ''
++    rm custom_components/uix/*.js custom_components/uix/*.js.gz
++  '';
++
++  npmBuildScript = "build";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "UI eXtension for Home Assistant, the successor of card-mod";
++    homepage = "https://github.com/Lint-Free-Technology/uix";
++    changelog = "https://github.com/Lint-Free-Technology/uix/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ charludo ];
++  };
++})
