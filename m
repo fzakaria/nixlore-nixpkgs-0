@@ -1,39 +1,46 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rundeck: 6.2.1 -> 6.3.0
-Date: Fri, 23 Oct 2026 07:04:09 +0000
-Message-ID: <577688.patch.f54345be59c8@nixpkgs.nixlore.dev>
-In-Reply-To: <577688@nixpkgs.nixlore.dev>
-References: <577688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harlequin: fix aarch64-darwin build, --version requiring writableTmpDirAsHomeHook
+Date: Fri, 23 Oct 2026 07:05:03 +0000
+Message-ID: <577656.c6359461170@nixpkgs.nixlore.dev>
+In-Reply-To: <577656@nixpkgs.nixlore.dev>
+References: <577656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577688/commits/f54345be59c8c2d2044d5e7144daa3d0ac2c128c
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577656#issuecomment-6359461170
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rundeck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rundeck/package.nix b/pkgs/by-name/ru/rundeck/package.nix
-index 83cb1f74319f..b48e3631fc8d 100644
---- a/pkgs/by-name/ru/rundeck/package.nix
-+++ b/pkgs/by-name/ru/rundeck/package.nix
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rundeck";
--  version = "6.2.1-20260909";
-+  version = "6.3.0-20261022";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://packagecloud.io/pagerduty/rundeck/packages/java/org.rundeck/rundeck-${finalAttrs.version}.war/artifacts/rundeck-${finalAttrs.version}.war/download?distro_version_id=167";
--    hash = "sha256-x0+IRTV7EQUvQFli7C59zNprOthfteNZbuEHdBz0Z+c=";
-+    hash = "sha256-VKuB3jZCxKh6o6586mSLbgGd9T5o4p1cRlOZEa84+Y8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 577656`
+Commit: [`c02c6565c52d3f193042132d7eb128d432bb5d3b`](https://github.com/NixOS/nixpkgs/commit/c02c6565c52d3f193042132d7eb128d432bb5d3b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c02c6565c52d3f193042132d7eb128d432bb5d3b..pull/577656/head))
+Merge: [`f00ca172bdc58848f39efb7f987a771d0a6ae943`](https://github.com/NixOS/nixpkgs/commit/f00ca172bdc58848f39efb7f987a771d0a6ae943)
+
+Triggered by @pcboy (943430)
+Logs: https://github.com/pcboy/nixpkgs-review-gha/actions/runs/39911047758/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- harlequin
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- harlequin
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- harlequin
