@@ -1,49 +1,31 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tuxedo-drivers: remove me from maintainers
-Date: Fri, 23 Oct 2026 17:20:22 +0000
-Message-ID: <577956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuxedo-drivers: remove me from maintainers
+Date: Fri, 23 Oct 2026 17:20:23 +0000
+Message-ID: <577956.patch.a3941bfc1532@nixpkgs.nixlore.dev>
+In-Reply-To: <577956@nixpkgs.nixlore.dev>
+References: <577956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577956/commits/a3941bfc1532e18030d86fb466a4a3565bcfe70f
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The device I used for testing this no longer exists
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577956
-base-commit: f8ca7dae3933edbe7edd162c79fa23aa7ff598ba
+ pkgs/os-specific/linux/tuxedo-drivers/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/tuxedo-drivers/default.nix b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
+index d987319d0e22..36a939f04c94 100644
+--- a/pkgs/os-specific/linux/tuxedo-drivers/default.nix
++++ b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
+@@ -69,7 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
+       aprl
+       blanky0230
+       keksgesicht
+-      xaverdh
+       XBagon
+       wetisobe
+     ];
