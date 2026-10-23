@@ -1,23 +1,17 @@
-From: "r4ppz" <r4ppz@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: aggregateModules fails when external kernel modules lack .ko.cer files
-Date: Fri, 23 Oct 2026 02:48:25 +0000
-Message-ID: <575192.c6356180593@nixpkgs.nixlore.dev>
-In-Reply-To: <575192@nixpkgs.nixlore.dev>
-References: <575192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sofka: init at 0.41.0
+Date: Fri, 23 Oct 2026 08:32:45 +0000
+Message-ID: <561890.c6360860474@nixpkgs.nixlore.dev>
+In-Reply-To: <561890@nixpkgs.nixlore.dev>
+References: <561890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575192#issuecomment-6356180593
-X-GitHub-Login: r4ppz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561890#issuecomment-6360860474
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same issue with acer-wmi-battery:
-```sh
-❯ nix log /nix/store/698hrri9i39hxjp03q6x4ynsw0q5avqr-linux-7.3-modules.drv
-structuredAttrs is enabled
-created 217 symlinks in user environment
-structuredAttrs is enabled
-kernel version is 7.3.0
-cat: kernel/drivers/platform/x86/acer-wmi-battery.ko.cer: No such file or directory
-```
+@jakuzure could you rebase to the current release 0.32?
+
+I really like the app and would like it to get included into nixpgks. How can I best support you to get this in?
