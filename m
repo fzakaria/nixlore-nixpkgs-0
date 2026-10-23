@@ -1,19 +1,100 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsnes2: 2.2.2 -> 2.2.3
-Date: Fri, 23 Oct 2026 05:58:47 +0000
-Message-ID: <556754.r5624498839@nixpkgs.nixlore.dev>
-In-Reply-To: <556754@nixpkgs.nixlore.dev>
-References: <556754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.conan-lwt: 0.0.7 -> 0.0.8
+Date: Fri, 23 Oct 2026 06:07:42 +0000
+Message-ID: <556750.c6358635023@nixpkgs.nixlore.dev>
+In-Reply-To: <556750@nixpkgs.nixlore.dev>
+References: <556750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556754#pullrequestreview-5624498839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556750#issuecomment-6358635023
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Command: `nixpkgs-review pr 556750`
+Commit: [`8cb42c01f8118d992816aa76cc25d31350728c02`](https://github.com/NixOS/nixpkgs/commit/8cb42c01f8118d992816aa76cc25d31350728c02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8cb42c01f8118d992816aa76cc25d31350728c02..pull/556750/head))
+Merge: [`7eefbe9fab7e8b71c3e71c172230fa090cc31e20`](https://github.com/NixOS/nixpkgs/commit/7eefbe9fab7e8b71c3e71c172230fa090cc31e20)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39908814943/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/cilk5aqayjc6pbybi61lb4pkrgah19r2-ocaml5.5.1-conan-lwt-0.0.8 \
+  /nix/store/y1r7hcmkc9c2gddwppd9aninc1lb0zjy-ocaml5.5.1-conan-unix-0.0.8 \
+  /nix/store/s28lhab1cqxaf8kq0z3x4i79799mfasl-ocaml5.5.1-conan-0.0.8 \
+  /nix/store/4bfr2xn0labhxfpf2mbinh59bjjnzixm-ocaml5.5.1-conan-database-0.0.8 \
+  /nix/store/acz2sx04if05rwms53za6dzni4727cpp-ocaml5.5.1-conan-cli-0.0.8
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/q7fma5x8rl5nl0vv3gdjswic15wpv18r-ocaml5.5.1-conan-database-0.0.8 \
+  /nix/store/6x0ackxmvcqpfqd0wdy3yhi325skg24a-ocaml5.5.1-conan-unix-0.0.8 \
+  /nix/store/y5lmwvy8pqmfzfd3w2q9xz6qq3pwig63-ocaml5.5.1-conan-0.0.8 \
+  /nix/store/s3igyv451ia5nz280q7sdap3kcjb5gln-ocaml5.5.1-conan-cli-0.0.8 \
+  /nix/store/14rf396rdj7ax1pkl6i54jwih18bsp45-ocaml5.5.1-conan-lwt-0.0.8
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/5k2rdh5svwszp7b4q6l1nn8vhwlgmi4f-ocaml5.5.1-conan-lwt-0.0.8 \
+  /nix/store/l94m3s4bl06jycpk1ki1cdn4hzgb3ll4-ocaml5.5.1-conan-unix-0.0.8 \
+  /nix/store/hjwxqpzl246n4q5idvhnz1r83ixhd6cx-ocaml5.5.1-conan-cli-0.0.8 \
+  /nix/store/qx9f95vkmqpkb2w1g19va2442nc1kazm-ocaml5.5.1-conan-database-0.0.8 \
+  /nix/store/blz4bm5zj66y96b9d8p9c6j5a8cnsmpk-ocaml5.5.1-conan-0.0.8
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- ocamlPackages.conan (ocamlPackages_latest.conan)
+- ocamlPackages.conan-database (ocamlPackages_latest.conan-database)
+- ocamlPackages.conan-lwt (ocamlPackages_latest.conan-lwt)
+- ocamlPackages.conan-unix (ocamlPackages_latest.conan-unix)
+- ocamlPackages.conan-cli (ocamlPackages_latest.conan-cli)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- ocamlPackages.conan (ocamlPackages_latest.conan)
+- ocamlPackages.conan-lwt (ocamlPackages_latest.conan-lwt)
+- ocamlPackages.conan-unix (ocamlPackages_latest.conan-unix)
+- ocamlPackages.conan-database (ocamlPackages_latest.conan-database)
+- ocamlPackages.conan-cli (ocamlPackages_latest.conan-cli)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- ocamlPackages.conan (ocamlPackages_latest.conan)
+- ocamlPackages.conan-cli (ocamlPackages_latest.conan-cli)
+- ocamlPackages.conan-database (ocamlPackages_latest.conan-database)
+- ocamlPackages.conan-lwt (ocamlPackages_latest.conan-lwt)
+- ocamlPackages.conan-unix (ocamlPackages_latest.conan-unix)
