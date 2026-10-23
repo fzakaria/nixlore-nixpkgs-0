@@ -1,51 +1,36 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perl5Packages.mod_perl2: enable strictDeps, enable structuredAttrs
-Date: Fri, 23 Oct 2026 19:39:11 +0000
-Message-ID: <578016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perl5Packages.mod_perl2: enable strictDeps, enable structuredAttrs
+Date: Fri, 23 Oct 2026 19:39:12 +0000
+Message-ID: <578016.patch.b028e38193a0@nixpkgs.nixlore.dev>
+In-Reply-To: <578016@nixpkgs.nixlore.dev>
+References: <578016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578016/commits/b028e38193a065ea2fe89da0d2eb49756ea312b7
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No changes in the CA hashes of the outputs.
-
-Preparation for https://github.com/NixOS/nixpkgs/pull/577260
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578016
-base-commit: 492279ce3b1fa927cfbd088f1365441b6a5d5231
+ pkgs/top-level/perl-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 8986e0b13b67..f182f8b4f4e8 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -22876,10 +22876,12 @@ with self;
+     };
+ 
+     makeMakerFlags = [ "MP_AP_DESTDIR=$out" ];
+-    buildInputs = [ pkgs.apacheHttpd ];
++    nativeBuildInputs = [ pkgs.apacheHttpd ];
++    strictDeps = true;
+     doCheck = false; # would try to start Apache HTTP server
+     passthru.tests = nixosTests.mod_perl;
+     __darwinAllowLocalNetworking = true;
++    __structuredAttrs = true;
+     meta = {
+       description = "Embed a Perl interpreter in the Apache/2.x HTTP server";
+       license = lib.licenses.asl20;
