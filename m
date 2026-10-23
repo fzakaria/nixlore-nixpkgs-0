@@ -1,18 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] release.nix: channel block for all supported systems
-Date: Thu, 22 Oct 2026 23:18:31 +0000
-Message-ID: <574420.c6353456958@nixpkgs.nixlore.dev>
-In-Reply-To: <574420@nixpkgs.nixlore.dev>
-References: <574420@nixpkgs.nixlore.dev>
+Subject: Re: util-linux mount target TOCTOU allows local privilege escalation
+Date: Fri, 23 Oct 2026 03:46:25 +0000
+Message-ID: <574389.c6356884178@nixpkgs.nixlore.dev>
+In-Reply-To: <574389@nixpkgs.nixlore.dev>
+References: <574389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574420#issuecomment-6353456958
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/574389#issuecomment-6356884178
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this would be implemented it probably also needs an adjustment in the docs:
-https://nixos.org/manual/nixpkgs/unstable/#sec-platform-breakdown
-
-Whether channel blocking for all supported systems is sensible (with the current build infra) i can't say. I'm a bit skeptical though.
+It's in unstable and staging for 26.05.
