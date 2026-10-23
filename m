@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 1.171.6 -> 1.175.1
-Date: Fri, 23 Oct 2026 16:17:28 +0000
-Message-ID: <577934.c6369452005@nixpkgs.nixlore.dev>
-In-Reply-To: <577934@nixpkgs.nixlore.dev>
-References: <577934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: 2.20260804.1 -> 2.20261022.0
+Date: Fri, 23 Oct 2026 16:18:17 +0000
+Message-ID: <577563.r5631208459@nixpkgs.nixlore.dev>
+In-Reply-To: <577563@nixpkgs.nixlore.dev>
+References: <577563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577934#issuecomment-6369452005
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577563#pullrequestreview-5631208459
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 577934`
-Commit: `d5ed31aeeb92b4f616b419c375c4a2e2b1ebaecb`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- qovery-cli
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
