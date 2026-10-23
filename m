@@ -1,15 +1,24 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
-Date: Fri, 23 Oct 2026 09:09:32 +0000
-Message-ID: <576743.c6361484673@nixpkgs.nixlore.dev>
-In-Reply-To: <576743@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.broadcom_sta: install module through modules_install
+Date: Fri, 23 Oct 2026 09:18:19 +0000
+Message-ID: <576651.rc4358000748@nixpkgs.nixlore.dev>
+In-Reply-To: <576651.patch.6f5f4edd2eb1@nixpkgs.nixlore.dev>
+References: <576651@nixpkgs.nixlore.dev> <576651.patch.6f5f4edd2eb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-6361484673
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576651#discussion_r4358000748
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, if possible, can you try using `cargo-nextest` and see if it's faster?
+> diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+> @@ -85,7 +86,9 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    patches = map (patch: "${rpmFusionPatches}/${patch}") patchset;
+>  
+> -  makeFlags = [ "KBASE=${kernel.dev}/lib/modules/${kernel.modDirVersion}" ];
+> +  makeFlags = kernelModuleMakeFlags ++ [
+> +    "KBASE=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
+
+Do you not need `INSTALL_MOD_PATH`/`INSTALL_MOD_DIR`/`DEPMOD`?
