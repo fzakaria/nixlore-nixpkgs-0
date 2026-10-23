@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iloader: 2.3.8 -> 2.3.10
-Date: Fri, 23 Oct 2026 23:59:22 +0000
-Message-ID: <576130.merged.1792799962@nixpkgs.nixlore.dev>
-In-Reply-To: <576130@nixpkgs.nixlore.dev>
-References: <576130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.triggerhappy: fix build
+Date: Fri, 23 Oct 2026 23:59:49 +0000
+Message-ID: <576337.c6377179352@nixpkgs.nixlore.dev>
+In-Reply-To: <576337@nixpkgs.nixlore.dev>
+References: <576337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576130
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576337#issuecomment-6377179352
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c91f4e03ab449b98aa48dd0d8470ec0c769a9700.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7834
