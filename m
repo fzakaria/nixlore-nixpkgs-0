@@ -1,62 +1,66 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/58] linuxPackages.sheep-net: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:31 +0000
-Message-ID: <578004.patch.6b6dfaf85225@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/58] linuxPackages.system76-acpi: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:32 +0000
+Message-ID: <578004.patch.e18e3d5bc434@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/6b6dfaf85225dfb23211522b334b1b395887a22e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/e18e3d5bc43455513c0e51650900cc01570c09e6
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace the installFlags/installTargets boilerplate with the new
-linuxPackages.kernelModuleInstallHook, which runs the kernel's
-`modules_install` so the module is stripped, signed with kmodigest
-and compressed, and its certificate is emitted next to it. No
-functional change.
+Installing the module manually bypasses scripts/Makefile.modinst, so
+it was neither stripped and compressed nor signed with the
+deterministic kmodigest that the kernel uses since PR #571181, and no
+per-module certificate was emitted. The kmod aggregator requires a
+<module>.ko.cer next to every external module, breaking the module
+closure of hosts using it.
+
+Install through the new linuxPackages.kernelModuleInstallHook, so the
+kernel's `modules_install` strips, signs and compresses the module and
+emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/sheep-net/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/os-specific/linux/system76-acpi/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/sheep-net/default.nix b/pkgs/os-specific/linux/sheep-net/default.nix
-index 1eb440d56bd1..ce834493f5dc 100644
---- a/pkgs/os-specific/linux/sheep-net/default.nix
-+++ b/pkgs/os-specific/linux/sheep-net/default.nix
-@@ -1,6 +1,7 @@
- {
-   kernel,
-   kernelModuleMakeFlags,
-+  kernelModuleInstallHook,
+diff --git a/pkgs/os-specific/linux/system76-acpi/default.nix b/pkgs/os-specific/linux/system76-acpi/default.nix
+index 1d75eca019da..e69f1272ab91 100644
+--- a/pkgs/os-specific/linux/system76-acpi/default.nix
++++ b/pkgs/os-specific/linux/system76-acpi/default.nix
+@@ -3,6 +3,7 @@
    stdenv,
-   basiliskii,
-   lib,
-@@ -12,22 +13,13 @@ stdenv.mkDerivation (finalAttrs: {
-   src = basiliskii.src;
-   sourceRoot = "${finalAttrs.src.name}/BasiliskII/src/Unix/Linux/NetDriver";
+   fetchFromGitHub,
+   kernel,
++  kernelModuleInstallHook,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
+@@ -20,20 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   hardeningDisable = [ "pic" ];
  
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
  
-   makeFlags = kernelModuleMakeFlags ++ [
-     "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
--    "INSTALL_MOD_PATH=${placeholder "out"}"
--    "INSTALL_MOD_DIR=drivers/net"
--    "DEPMOD=true"
+   buildFlags = [
+     "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
    ];
  
--  installTargets = [ "modules_install" ];
--
--  installFlags = [
--    "-C"
--    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
--    "M=$(PWD)"
--  ];
-+  kernelModuleInstallDir = "drivers/net";
+-  installPhase = ''
+-    runHook preInstall
++  kernelModuleInstallDir = "misc";
  
-   meta = {
-     homepage = "https://github.com/kanjitalk755/macemu";
+-    install -D system76_acpi.ko $out/lib/modules/${kernel.modDirVersion}/misc/system76_acpi.ko
++  postInstall = ''
+     mkdir -p $out/lib/udev/hwdb.d
+     mv lib/udev/hwdb.d/* $out/lib/udev/hwdb.d
+-
+-    runHook postInstall
+   '';
+ 
+   # GCC 14 makes this an error by default, remove when fixed upstream
