@@ -1,51 +1,80 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] libpng12: drop
-Date: Fri, 23 Oct 2026 15:32:27 +0000
-Message-ID: <577920@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] pngtools: 0-unstable-2022-03-14 -> 1.3
+Date: Fri, 23 Oct 2026 15:32:28 +0000
+Message-ID: <577920.patch.de779802a861@nixpkgs.nixlore.dev>
+In-Reply-To: <577920@nixpkgs.nixlore.dev>
+References: <577920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577920/commits/de779802a86147c48cd997882f71b7645011138e
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see individual commits for more details.
-
-Motivation are various security issues that seem to affect `libpng12`: https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:libpng:libpng:1.2.59:-:*:*:*:*:*:*&resultType=records
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- built on `x86_84-linux` and `aarch64-linux`
+- removed `libpng12` pin
+- build docs (needed some tweaks to work correctly)
+- use final attrs and fetch a tag from github
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577920
-base-commit: 1945d8502d2ce810a8306d410dedafb4c20971b5
+ pkgs/by-name/pn/pngtools/package.nix | 33 ++++++++++++++++++++++------
+ 1 file changed, 26 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/pn/pngtools/package.nix b/pkgs/by-name/pn/pngtools/package.nix
+index 308343c91daa..82a809baa5a8 100644
+--- a/pkgs/by-name/pn/pngtools/package.nix
++++ b/pkgs/by-name/pn/pngtools/package.nix
+@@ -1,22 +1,41 @@
+ {
+   lib,
+   stdenv,
+-  libpng12,
++  libpng,
++  autoreconfHook,
++  docbook2x,
++  docbook_sgml_dtd_45,
+   fetchFromGitHub,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pngtools";
+-  version = "0-unstable-2022-03-14";
++  version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "mikalstill";
+     repo = "pngtools";
+-    rev = "1ccca3a0f3f6882661bbafbfb62feb774ca195d1";
+-    sha256 = "sha256-W1XofOVTyfA7IbxOnTkWdOOZ00gZ4e0GOYl7nMtLIJk=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-2V4er/33z3rII8HdnVgaggG0aZjWlFgsRuBWzhvL8cE=";
+   };
+ 
+-  buildInputs = [ libpng12 ];
++  # we have docbook dtd 4.5 packaged, but not 4.4. 4.5 seems to work good enough.
++  postPatch = ''
++    substituteInPlace man/Makefile.am \
++      --replace-fail "docbook2man" "docbook2man --sgml"
++    sed -iE 's@DocBook V4.4@DocBook V4.5@g' man/*.sgml.in
++  '';
++
++  nativeBuildInputs = [
++    autoreconfHook
++    docbook2x
++  ];
++
++  env.SGML_CATALOG_FILES = lib.concatStringsSep ":" [
++    "${docbook_sgml_dtd_45}/sgml/dtd/docbook-4.5/docbook.cat"
++  ];
++
++  buildInputs = [ libpng ];
+ 
+   meta = {
+     homepage = "https://github.com/mikalstill/pngtools";
+@@ -25,4 +44,4 @@ stdenv.mkDerivation {
+     license = lib.licenses.gpl2Only;
+     platforms = lib.platforms.all;
+   };
+-}
++})
