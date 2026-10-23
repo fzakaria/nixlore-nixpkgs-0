@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.7 -> 4.0.9
-Date: Fri, 23 Oct 2026 07:48:25 +0000
-Message-ID: <577241.c6360132938@nixpkgs.nixlore.dev>
-In-Reply-To: <577241@nixpkgs.nixlore.dev>
-References: <577241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rectangle: 2.0.3 -> 2.0.4
+Date: Fri, 23 Oct 2026 07:48:36 +0000
+Message-ID: <577500.merged.1792741716@nixpkgs.nixlore.dev>
+In-Reply-To: <577500@nixpkgs.nixlore.dev>
+References: <577500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577241#issuecomment-6360132938
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577500
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll have a look at zookeeper failure
+Merged into master as fe234b720be19bf08a128443f5ccb433c853ca0c.
