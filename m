@@ -1,51 +1,100 @@
-From: "jaanonim" <jaanonim@users.noreply.github.com>
+From: "jaanonim" <mat8mro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svix-cli: 0.21.1 -> 2.8.0
-Date: Fri, 23 Oct 2026 10:50:39 +0000
-Message-ID: <577757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svix-cli: 0.21.1 -> 2.8.0
+Date: Fri, 23 Oct 2026 10:50:40 +0000
+Message-ID: <577757.patch.e763202294d5@nixpkgs.nixlore.dev>
+In-Reply-To: <577757@nixpkgs.nixlore.dev>
+References: <577757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577757/commits/e763202294d5e7fa887a9e1c8af65677ca30637c
 X-GitHub-Login: jaanonim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update cli to 2.8.0. The CLI moved from the now-archived svix/svix-cli Go repository into the svix/svix-webhooks monorepo and was rewritten in Rust.
+The CLI moved from the now-archived svix/svix-cli Go repository into the svix/svix-webhooks monorepo and was rewritten in Rust.
 
 Changelog: https://github.com/svix/svix-webhooks/releases/tag/v2.8.0
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: opencode (deepseek-v4.1-flash-free)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577757
-base-commit: 34be13602a541a6448b8f086b785804c2fb03707
+ pkgs/by-name/sv/svix-cli/package.nix | 53 +++++++++++++---------------
+ 1 file changed, 25 insertions(+), 28 deletions(-)
+
+diff --git a/pkgs/by-name/sv/svix-cli/package.nix b/pkgs/by-name/sv/svix-cli/package.nix
+index 8815e66b3ac7..c398e7b2852d 100644
+--- a/pkgs/by-name/sv/svix-cli/package.nix
++++ b/pkgs/by-name/sv/svix-cli/package.nix
+@@ -1,47 +1,44 @@
+ {
+   lib,
++  rustPlatform,
+   fetchFromGitHub,
+-  fetchpatch,
+-  buildGoModule,
++  pkg-config,
++  aws-lc,
++  cacert,
+ }:
+-
+-buildGoModule rec {
+-  version = "0.21.1";
++rustPlatform.buildRustPackage rec {
+   pname = "svix-cli";
+-  revision = "v${version}";
++  version = "2.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "svix";
+-    repo = "svix-cli";
+-    rev = revision;
+-    hash = "sha256-bHcxhJs4Nu/hdiftQFZMx4M5iqFtpOzrsvXOgo9NlDc=";
++    repo = "svix-webhooks";
++    rev = "v${version}";
++    hash = "sha256-uMqutf42/clBgDKb67FnSlyexH3SAe7rE1MJAKkZWZg=";
+   };
+ 
+-  vendorHash = "sha256-qSzEpxktdAV+mHa+586mKvpclCpXR6sE7HNcPZywd4s=";
++  sourceRoot = "${src.name}/svix-cli";
++
++  cargoHash = "sha256-hDRHsKMAs/5+giGJZcbgeHY2gnA8NoZZKFCcbHmz++4=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ aws-lc ];
+ 
+-  # Increase minimum go version to 1.17 as the build fails with 1.16
+-  # due to modules requiring code that was introduced in 1.17
+-  # PR submitted upstream: https://github.com/svix/svix-cli/pull/103
+-  patches = [
+-    (fetchpatch {
+-      name = "increase-minimum-go.patch";
+-      url = "https://github.com/svix/svix-cli/commit/3c6fc06f72bd7e43165c31019b206ebad175d758.patch";
+-      hash = "sha256-OwiyBZ3IZGkvo6zEZY1+XYFrqT+RseqTJ5xwCl3LtVg=";
+-    })
+-  ];
++  env.AWS_LC_SYS_USE_SYSTEM = true;
+ 
+-  subPackages = [ "." ];
++  nativeCheckInputs = [ cacert ];
+ 
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/svix/svix-cli/version.Version=v${version}"
+-  ];
++  preCheck = ''
++    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
++  '';
+ 
+   meta = {
++    mainProgram = "svix";
+     description = "CLI for interacting with the Svix API";
+-    homepage = "https://github.com/svix/svix-cli/";
+-    license = lib.licenses.gpl3;
++    homepage = "https://github.com/svix/svix-webhooks";
++    changelog = "https://github.com/svix/svix-webhooks/releases/tag/v${version}";
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ techknowlogick ];
+   };
+ }
