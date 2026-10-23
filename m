@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/58] linuxPackages.hid-ite8291r3: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:08 +0000
-Message-ID: <578004.patch.e5883fb41521@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/58] linuxPackages.hpuefi-mod: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:09 +0000
+Message-ID: <578004.patch.becaff22b2ff@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/e5883fb415219e665ae1566202196a18b8331f2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/becaff22b2fffa9dbd34f43363f7f18c19588110
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,39 +25,40 @@ emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/hid-ite8291r3/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/hpuefi-mod/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/hid-ite8291r3/default.nix b/pkgs/os-specific/linux/hid-ite8291r3/default.nix
-index 69ce61bd3790..97b5c4269742 100644
---- a/pkgs/os-specific/linux/hid-ite8291r3/default.nix
-+++ b/pkgs/os-specific/linux/hid-ite8291r3/default.nix
-@@ -3,6 +3,7 @@
+diff --git a/pkgs/os-specific/linux/hpuefi-mod/default.nix b/pkgs/os-specific/linux/hpuefi-mod/default.nix
+index a2092b95f796..a3e1229ffcf3 100644
+--- a/pkgs/os-specific/linux/hpuefi-mod/default.nix
++++ b/pkgs/os-specific/linux/hpuefi-mod/default.nix
+@@ -2,6 +2,7 @@
    stdenv,
-   fetchFromGitHub,
+   fetchzip,
    kernel,
 +  kernelModuleInstallHook,
    kernelModuleMakeFlags,
-   nix-update-script,
+   lib,
  }:
-@@ -18,18 +19,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-EyBZ1qhg7ebVdkHtQD6iBQpRjPJbJLYxjfECx1EffK0=";
+@@ -15,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
+     stripRoot = false;
    };
  
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
+   strictDeps = true;
  
    makeFlags = kernelModuleMakeFlags ++ [
-     "VERSION=${version}"
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+@@ -24,6 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "DESTDIR=$(out)"
    ];
  
--  installPhase = ''
--    runHook preInstall
--    install -D hid-ite8291r3.ko -t $out/lib/modules/${kernel.modDirVersion}/extra
--    runHook postInstall
--  '';
-+  kernelModuleInstallDir = "extra";
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version=branch" ];
++  kernelModuleInstallDir = "kernel/drivers/hpuefi";
++
++  postInstall = ''
++    install -D -m 0744 mkdevhpuefi $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/hpuefi/mkdevhpuefi
++  '';
++
+   unpackPhase = ''
+     tar -xzf "$src/non-rpms/hpuefi-mod-${finalAttrs.version}.tgz"
+     cd hpuefi-mod-${finalAttrs.version}
