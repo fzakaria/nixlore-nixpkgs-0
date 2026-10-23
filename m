@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/58] linuxPackages.framework-laptop-kmod: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:04 +0000
-Message-ID: <578004.patch.9ed91a8f4546@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/58] linuxPackages.gasket: install kernel modules via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:05 +0000
+Message-ID: <578004.patch.bc5e353e99bd@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/9ed91a8f45461a2ba3e7268b5ea395a62547594e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/bc5e353e99bd0f85ce45de488495aa88e2b17ba8
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,37 +20,34 @@ functional change.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/framework-laptop-kmod/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/gasket/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/framework-laptop-kmod/default.nix b/pkgs/os-specific/linux/framework-laptop-kmod/default.nix
-index 531b85a1e88d..f54fb6165e23 100644
---- a/pkgs/os-specific/linux/framework-laptop-kmod/default.nix
-+++ b/pkgs/os-specific/linux/framework-laptop-kmod/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
+diff --git a/pkgs/os-specific/linux/gasket/default.nix b/pkgs/os-specific/linux/gasket/default.nix
+index 223fc0e9376b..cc4cc87f907a 100644
+--- a/pkgs/os-specific/linux/gasket/default.nix
++++ b/pkgs/os-specific/linux/gasket/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   fetchpatch2,
    kernel,
 +  kernelModuleInstallHook,
    kernelModuleMakeFlags,
-   fetchFromGitHub,
-   unstableGitUpdater,
-@@ -18,16 +19,13 @@ stdenv.mkDerivation {
-     hash = "sha256-OwtXQR0H4GNlYjVZ5UU5MEM6ZOjlV3B0x2auYawbS2U=";
-   };
+ }:
  
+@@ -46,14 +47,11 @@ stdenv.mkDerivation {
+   ];
+   buildFlags = [ "modules" ];
+ 
+-  installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
+-  installTargets = [ "modules_install" ];
+-
+   hardeningDisable = [
+     "pic"
+     "format"
+   ];
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
  
-   makeFlags = kernelModuleMakeFlags ++ [
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
--    "INSTALL_MOD_PATH=${placeholder "out"}"
--    "INSTALL_MOD_DIR=extra"
--    "DEPMOD=true"
-   ];
- 
--  installTargets = [ "modules_install" ];
-+  kernelModuleInstallDir = "extra";
- 
-   passthru.updateScript = unstableGitUpdater { };
- 
+   meta = {
+     description = "Coral Gasket Driver allows usage of the Coral EdgeTPU on Linux systems";
