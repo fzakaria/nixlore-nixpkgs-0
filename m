@@ -1,19 +1,66 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs-ffmpeg-prebuilt: 0.114.2 -> 0.121.0
-Date: Fri, 23 Oct 2026 06:33:07 +0000
-Message-ID: <556091.r5624755403@nixpkgs.nixlore.dev>
-In-Reply-To: <556091@nixpkgs.nixlore.dev>
-References: <556091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwe: 0.19.1 -> 0.20.1
+Date: Fri, 23 Oct 2026 06:34:46 +0000
+Message-ID: <556353.c6359018865@nixpkgs.nixlore.dev>
+In-Reply-To: <556353@nixpkgs.nixlore.dev>
+References: <556353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556091#pullrequestreview-5624755403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556353#issuecomment-6359018865
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :x: `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Command: `nixpkgs-review pr 556353`
+Commit: [`3fd1cadf889d1de0a6a2a64d6c0dac9e068470fc`](https://github.com/NixOS/nixpkgs/commit/3fd1cadf889d1de0a6a2a64d6c0dac9e068470fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fd1cadf889d1de0a6a2a64d6c0dac9e068470fc..pull/556353/head))
+Merge: [`28dccc9603f5dc60ad6f13fd3a9eaefc62e8dde9`](https://github.com/NixOS/nixpkgs/commit/28dccc9603f5dc60ad6f13fd3a9eaefc62e8dde9)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39910850905/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/lbzpak1ngqmapmrkb2gb22wf94gf27yb-iwe-0.20.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/1agsqxv9yyv66kvpys0xnqnlq3hw815a-iwe-0.20.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iwe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iwe
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- iwe
