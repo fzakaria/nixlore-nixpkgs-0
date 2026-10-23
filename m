@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] credsweeper: 1.19.3 -> 1.19.4
-Date: Fri, 23 Oct 2026 15:26:10 +0000
-Message-ID: <577911.r5630517958@nixpkgs.nixlore.dev>
-In-Reply-To: <577911@nixpkgs.nixlore.dev>
-References: <577911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei-templates: 10.5.0 -> 10.5.1
+Date: Fri, 23 Oct 2026 15:26:30 +0000
+Message-ID: <577881.r5630522466@nixpkgs.nixlore.dev>
+In-Reply-To: <577881@nixpkgs.nixlore.dev>
+References: <577881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577911#pullrequestreview-5630517958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577881#pullrequestreview-5630522466
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
