@@ -1,42 +1,38 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/31] python3Packages.pyhive-integration: 1.0.9 -> 1.0.10
-Date: Fri, 23 Oct 2026 20:24:18 +0000
-Message-ID: <578029.patch.187779fbe2bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/31] python3Packages.pynina: 1.0.3 -> 1.0.4
+Date: Fri, 23 Oct 2026 20:24:19 +0000
+Message-ID: <578029.patch.b28c05a542e3@nixpkgs.nixlore.dev>
 In-Reply-To: <578029@nixpkgs.nixlore.dev>
 References: <578029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578029/commits/187779fbe2bd48bd413f86cce8b13973084e2776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578029/commits/b28c05a542e307fcf3dddf7a7bd3a3617d4a4bff
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Pyhass/Pyhiveapi/compare/v1.0.9...v1.0.10
-
-Changelog: https://github.com/Pyhass/Pyhiveapi/releases/tag/v1.0.10
+Changelog: https://gitlab.com/DeerMaximum/pynina/-/releases/v1.0.4
 ---
- .../development/python-modules/pyhive-integration/default.nix | 4 ++--
+ pkgs/development/python-modules/pynina/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhive-integration/default.nix b/pkgs/development/python-modules/pyhive-integration/default.nix
-index c90f570d9ab2..d6ef2c20300f 100644
---- a/pkgs/development/python-modules/pyhive-integration/default.nix
-+++ b/pkgs/development/python-modules/pyhive-integration/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/pynina/default.nix b/pkgs/development/python-modules/pynina/default.nix
+index c074d7e43cbb..e15dd22ea670 100644
+--- a/pkgs/development/python-modules/pynina/default.nix
++++ b/pkgs/development/python-modules/pynina/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pyhive-integration";
--  version = "1.0.9";
-+  version = "1.0.10";
+   pname = "pynina";
+-  version = "1.0.3";
++  version = "1.0.4";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Pyhass";
-     repo = "Pyhiveapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8Lv41xgkwVpisdJpzhhBxdAG3VdKYazmbvl3V7lAjYA=";
-+    hash = "sha256-WGEwmvoUWo3T0A5QBkmomAMMfAEkGOtMZ2938GeOw1Y=";
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-dLY+rAGN2oO7AN+Q02YYYvB9XtdtGSyNrGiJ4fe1GOc=";
++    hash = "sha256-c9J9g6oCxR7YdeGekO2fjTO/WMunPZ6rA9sX8YEpIrM=";
    };
  
-   pythonRemoveDeps = [ "pre-commit" ];
+   postPatch = ''
