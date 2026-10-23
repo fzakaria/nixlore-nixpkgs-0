@@ -1,61 +1,77 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/58] linuxPackages.asus-ec-sensors: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:21:59 +0000
-Message-ID: <578004.patch.ef637b584a82@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/58] linuxPackages.bbswitch: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:00 +0000
+Message-ID: <578004.patch.87823b6d08a0@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/ef637b584a82766b683fdc7f5876d7de683492ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/87823b6d08a064bffedd3aba9e98355e1b76a25b
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing the module manually bypasses scripts/Makefile.modinst, so
-it was neither stripped and compressed nor signed with the
-deterministic kmodigest that the kernel uses since PR #571181, and no
-per-module certificate was emitted. The kmod aggregator requires a
-<module>.ko.cer next to every external module, breaking the module
-closure of hosts using it.
-
-Install through the new linuxPackages.kernelModuleInstallHook, so the
-kernel's `modules_install` strips, signs and compresses the module and
-emits the certificate.
+Replace the installFlags/installTargets boilerplate and the
+install-only makeFlags with the new
+linuxPackages.kernelModuleInstallHook, which runs the kernel's
+`modules_install` so the module is stripped, signed with kmodigest and
+compressed, and its certificate is emitted next to it.
+No functional change: the module keeps installing to kernel/misc.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/asus-ec-sensors/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/bbswitch/default.nix | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/asus-ec-sensors/default.nix b/pkgs/os-specific/linux/asus-ec-sensors/default.nix
-index 65aad572b638..96777e9cfc57 100644
---- a/pkgs/os-specific/linux/asus-ec-sensors/default.nix
-+++ b/pkgs/os-specific/linux/asus-ec-sensors/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
+diff --git a/pkgs/os-specific/linux/bbswitch/default.nix b/pkgs/os-specific/linux/bbswitch/default.nix
+index 7e5828101ef8..d572e0e7ac36 100644
+--- a/pkgs/os-specific/linux/bbswitch/default.nix
++++ b/pkgs/os-specific/linux/bbswitch/default.nix
+@@ -4,6 +4,7 @@
    fetchFromGitHub,
+   fetchpatch,
    kernel,
 +  kernelModuleInstallHook,
    kernelModuleMakeFlags,
+   runtimeShell,
  }:
- 
-@@ -20,16 +21,14 @@ stdenv.mkDerivation rec {
- 
-   hardeningDisable = [ "pic" ];
+@@ -28,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
  
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
  
-   makeFlags = kernelModuleMakeFlags ++ [
-     "KERNELRELEASE=${kernel.modDirVersion}"
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
-   ];
+   hardeningDisable = [ "pic" ];
  
--  installPhase = ''
--    install asus-ec-sensors.ko -Dm444 -t ${placeholder "out"}/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon
--  '';
-+  kernelModuleInstallDir = "kernel/drivers/hwmon";
+@@ -37,12 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "/lib/modules" "${kernel.dev}/lib/modules"
+   '';
  
+-  makeFlags = kernelModuleMakeFlags ++ [
+-    "INSTALL_MOD_PATH=${placeholder "out"}"
+-    "INSTALL_MOD_DIR=kernel/misc"
+-    "INSTALL_MOD_STRIP=1"
+-    "DEPMOD=true"
+-  ];
++  makeFlags = kernelModuleMakeFlags;
++
++  kernelModuleInstallDir = "kernel/misc";
+ 
+   postInstall = ''
+     mkdir -p $out/bin
+@@ -59,13 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
+     chmod +x $out/bin/discrete_vga_poweroff $out/bin/discrete_vga_poweron
+   '';
+ 
+-  installFlags = [
+-    "-C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+-    "M=$(PWD)"
+-  ];
+-
+-  installTargets = [ "modules_install" ];
+-
    meta = {
-     description = "Linux HWMON sensors driver for ASUS motherboards to read sensor data from the embedded controller";
+     description = "Module for powering off hybrid GPUs";
+     platforms = [
