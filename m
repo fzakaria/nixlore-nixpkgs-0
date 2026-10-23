@@ -1,39 +1,94 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spaceship-prompt: 4.22.5 -> 4.22.6
-Date: Fri, 23 Oct 2026 07:37:16 +0000
-Message-ID: <577699.patch.ba5c3449a4d1@nixpkgs.nixlore.dev>
-In-Reply-To: <577699@nixpkgs.nixlore.dev>
-References: <577699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comfyui: 0.39.2 -> 0.42.5
+Date: Fri, 23 Oct 2026 07:37:29 +0000
+Message-ID: <577667.c6359959028@nixpkgs.nixlore.dev>
+In-Reply-To: <577667@nixpkgs.nixlore.dev>
+References: <577667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577699/commits/ba5c3449a4d10fa12508b6364a68e0a21cb0acb0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577667#issuecomment-6359959028
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ed31ad8c90df2e9116a7d4fc0803c4ce4f3c860)
----
- pkgs/by-name/sp/spaceship-prompt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spaceship-prompt/package.nix b/pkgs/by-name/sp/spaceship-prompt/package.nix
-index 2b032a466f11..6f41d842b38f 100644
---- a/pkgs/by-name/sp/spaceship-prompt/package.nix
-+++ b/pkgs/by-name/sp/spaceship-prompt/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "spaceship-prompt";
--  version = "4.22.5";
-+  version = "4.22.6";
- 
-   src = fetchFromGitHub {
-     owner = "denysdovhan";
-     repo = "spaceship-prompt";
-     rev = "v${version}";
--    sha256 = "sha256-GRFgCvOSwRYHgs7SbXJwyqpwPjD7xS4eZss3sVkBiYE=";
-+    sha256 = "sha256-j44aLORtyMx3uh2tEhnulksve/yaA1m5Zw/WWXuozrI=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 577667`
+Commit: [`5dec36955caaf74a0fea8d54512e0a86c6317dcd`](https://github.com/NixOS/nixpkgs/commit/5dec36955caaf74a0fea8d54512e0a86c6317dcd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5dec36955caaf74a0fea8d54512e0a86c6317dcd..pull/577667/head))
+Merge: [`67754c87c4a739fee47321e05fb4f894d6d752ad`](https://github.com/NixOS/nixpkgs/commit/67754c87c4a739fee47321e05fb4f894d6d752ad)
+
+Triggered by @knightfemale (124773040)
+Logs: https://github.com/knightfemale/nixpkgs-review-gha/actions/runs/39917337937/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 17 packages built:
+
+- python313Packages.comfy-aimdo
+- python313Packages.comfyui-embedded-docs
+- python313Packages.comfyui-frontend-package
+- python313Packages.comfyui-workflow-templates
+- python313Packages.comfyui-workflow-templates-core
+- python313Packages.comfyui-workflow-templates-json
+- python313Packages.comfyui-workflow-templates-media-assets-02
+- python314Packages.comfy-aimdo
+- python314Packages.comfy-kitchen
+- python314Packages.comfyui-embedded-docs
+- python314Packages.comfyui-frontend-package
+- python314Packages.comfyui-workflow-templates
+- python314Packages.comfyui-workflow-templates-core
+- python314Packages.comfyui-workflow-templates-json
+- python314Packages.comfyui-workflow-templates-media-assets-02
+- python313Packages.comfy-kitchen
+- comfyui
+
+---
+### `aarch64-linux`
+:white_check_mark: 17 packages built:
+
+- python313Packages.comfy-aimdo
+- python313Packages.comfyui-embedded-docs
+- python313Packages.comfyui-frontend-package
+- python313Packages.comfyui-workflow-templates
+- python313Packages.comfyui-workflow-templates-core
+- python313Packages.comfyui-workflow-templates-json
+- python313Packages.comfyui-workflow-templates-media-assets-02
+- python314Packages.comfy-aimdo
+- python314Packages.comfy-kitchen
+- python314Packages.comfyui-embedded-docs
+- python314Packages.comfyui-frontend-package
+- python314Packages.comfyui-workflow-templates
+- python314Packages.comfyui-workflow-templates-core
+- python314Packages.comfyui-workflow-templates-json
+- python314Packages.comfyui-workflow-templates-media-assets-02
+- python313Packages.comfy-kitchen
+- comfyui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 17 packages built:
+
+- comfyui
+- python313Packages.comfy-aimdo
+- python313Packages.comfy-kitchen
+- python313Packages.comfyui-embedded-docs
+- python313Packages.comfyui-frontend-package
+- python313Packages.comfyui-workflow-templates
+- python313Packages.comfyui-workflow-templates-core
+- python313Packages.comfyui-workflow-templates-json
+- python313Packages.comfyui-workflow-templates-media-assets-02
+- python314Packages.comfy-aimdo
+- python314Packages.comfy-kitchen
+- python314Packages.comfyui-embedded-docs
+- python314Packages.comfyui-frontend-package
+- python314Packages.comfyui-workflow-templates
+- python314Packages.comfyui-workflow-templates-core
+- python314Packages.comfyui-workflow-templates-json
+- python314Packages.comfyui-workflow-templates-media-assets-02
