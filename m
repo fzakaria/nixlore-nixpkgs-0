@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.strawberry-graphql-django: 0.86.5 -> 0.88.0
-Date: Fri, 23 Oct 2026 12:57:23 +0000
-Message-ID: <550462.c6365405229@nixpkgs.nixlore.dev>
-In-Reply-To: <550462@nixpkgs.nixlore.dev>
-References: <550462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babl: 0.1.126 -> 0.1.128
+Date: Fri, 23 Oct 2026 13:08:58 +0000
+Message-ID: <550357.c6365621969@nixpkgs.nixlore.dev>
+In-Reply-To: <550357@nixpkgs.nixlore.dev>
+References: <550357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550462#issuecomment-6365405229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550357#issuecomment-6365621969
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 550462`
-Commit: [`8293b40a8b83a4ec33e09866c4a3f38523671f52`](https://github.com/NixOS/nixpkgs/commit/8293b40a8b83a4ec33e09866c4a3f38523671f52) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8293b40a8b83a4ec33e09866c4a3f38523671f52..pull/550462/head))
-Merge: [`56e59a7bff7706ec1932692a0cb93f203277fda5`](https://github.com/NixOS/nixpkgs/commit/56e59a7bff7706ec1932692a0cb93f203277fda5)
+Command: `nixpkgs-review pr 550357`
+Commit: [`06779c063ce43b22c34e70a9660a669e07834b1d`](https://github.com/NixOS/nixpkgs/commit/06779c063ce43b22c34e70a9660a669e07834b1d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06779c063ce43b22c34e70a9660a669e07834b1d..pull/550357/head))
+Merge: [`c8bf7b4b654eda273f7a2b27b03499a9e2c97159`](https://github.com/NixOS/nixpkgs/commit/c8bf7b4b654eda273f7a2b27b03499a9e2c97159)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39955848443/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39956304510/attempts/1
 
 Download packages from cache:
 
@@ -32,51 +32,22 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/1ypviki7h1n325m8cbjpmkz7ymx7w82z-python3.14-netbox-inventory-2.7.1 \
-  /nix/store/9kanwz7mxfv19spw0v0mkgqfmkpm51np-python3.14-netbox-napalm-plugin-0.3.7-dist \
-  /nix/store/dsrdfypxz3qdhhqsm2g9cm5ch4c1n8vn-python3.14-netbox-bgp-0.20.2 \
-  /nix/store/hc8nvim6acs2cc9vr2ml9jsgcgy6g0s7-python3.14-netbox-routing-0.5.0 \
-  /nix/store/3wnm07kx0xf7a1383d8zg3dgmz0h1gg8-python3.14-netbox-documents-0.8.5 \
-  /nix/store/4akxzdqr4gnlhh6vr6r70n9fmdwp8jsg-python3.14-netbox-floorplan-plugin-0.9.2 \
-  /nix/store/7aanf9ffq3j8h98y6dk552ilgh21nn7b-python3.14-netbox-qrcode-1.0.0-dist \
-  /nix/store/9x3i7wmkwkdxph216bfkwyqbbz7vs4k3-python3.14-netbox-data-flows-1.5.4 \
-  /nix/store/4czyr6p30d0n12yj6scpq4y1jf5xlnc9-python3.14-netbox-plugin-prometheus-sd-2.2.0-dist \
-  /nix/store/r2j25y58v056b4ip2scm44xl530qb2yk-python3.14-netbox-attachments-12.0.0-dist \
-  /nix/store/a7cfkrc0pb9f6xxvnjrzfq54wbb3fj5d-python3.14-netbox-custom-objects-0.7.0 \
-  /nix/store/lcwk3xz35p7a9afvz7kcv1ncrq09grfm-python3.14-netbox-lists-4.0.4-dist \
-  /nix/store/rx86dx7mij55m5qv0bvzx6d9798lhw4x-python3.14-netbox-security-1.6.8-dist \
-  /nix/store/il9h7gs16pppab77cap9bknx9bv3nlmf-python3.14-netbox-secrets-3.1.1-dist \
-  /nix/store/yjdwm0dik5k1s34ic5y2n22fscdpgpz7-python3.14-netbox-topology-views-4.7.0 \
-  /nix/store/n6yjz76ss49qpdr2cfjn6n3x60kqsf8q-python3.14-netbox-reorder-rack-1.1.5-dist \
-  /nix/store/zyvprg9gg7vmpvnq7p48bp3hyia9ws9z-python3.13-strawberry-graphql-django-0.88.0-dist \
-  /nix/store/z6gwj3cai5pq872y319jglq7fc4fjri7-python3.14-netbox-qrcode-1.0.0 \
-  /nix/store/4yahg61sl8iib6w7pn6ws2rqjvnk5yy7-python3.14-netbox-lifecycle-1.1.10-dist \
-  /nix/store/mx9clca2q1fpphzxgfqnlzhlzz9qi5lh-python3.14-netbox-napalm-plugin-0.3.7 \
-  /nix/store/ax0lynr80zmbfmmvkam6crkbvr2iw6r1-python3.14-netbox-contract-2.5.0 \
-  /nix/store/7l08r2n5gffqm2is78g99mis4ipih9k6-python3.14-netbox-reorder-rack-1.1.5 \
-  /nix/store/51qx7pcz3wdmhcr1xy8yp1dfgwa453nx-python3.14-strawberry-graphql-django-0.88.0 \
-  /nix/store/j7585qm25hpfi5axfar8bxqmpx36ia3h-python3.14-strawberry-graphql-django-0.88.0-dist \
-  /nix/store/q22qawk8kpl674jr341mywm2zfmcq9dy-python3.14-netbox-interface-synchronization-4.5.8-dist \
-  /nix/store/bcdnvy85z2bng86kr0n0jbl75vpcfllc-python3.14-netbox-config-backup-2.2.2 \
-  /nix/store/w0kq44f8s6dsm6adsr4hchsfnm654wpi-netbox-4.7.3 \
-  /nix/store/92div7mh5hdfkvwyqmw5rl0yr17x6kyl-python3.13-strawberry-graphql-django-0.88.0 \
-  /nix/store/qfgg7qn6pyjymvhxpp4m8rclz3369l9n-python3.14-netbox-contract-2.5.0-dist \
-  /nix/store/naha2nibm2l0q6s2y04wfcfp7ip9l6z9-python3.14-netbox-documents-0.8.5-dist \
-  /nix/store/zgj43f7pvdpp2bdv8mj412vjzmd1rklv-python3.14-netbox-data-flows-1.5.4-dist \
-  /nix/store/2p0f9qwiss1kmbdgzkxiii94g4ip067s-python3.14-netbox-inventory-2.7.1-dist \
-  /nix/store/6rb4p111mjx9gxn7ahwv5gqwqck1cnn6-python3.14-netbox-lists-4.0.4 \
-  /nix/store/iqcipsx9kpp1zs8i398vs0mnl94xj37f-python3.14-netbox-config-backup-2.2.2-dist \
-  /nix/store/kdnkr7spa9dip96xqly9p53hay7h43nb-python3.14-netbox-lifecycle-1.1.10 \
-  /nix/store/j6y2ry6awrjrqvl1953zdlgn8dx81pj1-python3.14-netbox-plugin-prometheus-sd-2.2.0 \
-  /nix/store/r3zfa5mr1h5gdpikci03mg30z1mzyal7-python3.14-netbox-routing-0.5.0-dist \
-  /nix/store/rvhwz38q4s8j74vsbfp5yqjmamfmkyqx-python3.14-netbox-topology-views-4.7.0-dist \
-  /nix/store/k9y74dz5nhivbdxfc0bwmlgrx0jf60xw-python3.14-netbox-attachments-12.0.0 \
-  /nix/store/bs42pl55a925x94bv4vpkp9j2ighh67f-python3.14-netbox-secrets-3.1.1 \
-  /nix/store/f9wciwgk374nls3hk7c81i1cxyj7c30q-python3.14-netbox-floorplan-plugin-0.9.2-dist \
-  /nix/store/1y5dq8y5nhcnf70v6g4m8si7p4pz91vb-python3.14-netbox-security-1.6.8 \
-  /nix/store/ja4p6vigvigp11invc55r3m3s761iml4-python3.14-netbox-custom-objects-0.7.0-dist \
-  /nix/store/6fmcy3biz6sa6qy12gmb831znbjgm1bm-python3.14-netbox-interface-synchronization-4.5.8 \
-  /nix/store/qiba1m1n37x6n2422s3bh3jdzmglh0wj-python3.14-netbox-bgp-0.20.2-dist
+  /nix/store/qm603d0489dv3yiywnvd2prb0kz13a0y-gimp-plugin-Lightning-0-unstable-2017-08-25 \
+  /nix/store/6aqj7dy5l79w905b9a6r3ybdkm196sj1-gmic-qt-gimp-3.5.0 \
+  /nix/store/dxs8h4lvxw9wby49i6h0yvxg0x9iwqpi-gimp-3.2.6-man \
+  /nix/store/g9g9psgngn81ii0idr82vhmxj2bnrm0x-babl-0.1.128 \
+  /nix/store/sc7rdsppg4zn0gqnv5s3kc21k4q6i9p4-gegl-0.4.70 \
+  /nix/store/xglzyzqibwsvqb7jgsgp5hw2anrsrfd6-gegl-0.4.70-devdoc \
+  /nix/store/81lqvh5wx0p3rr6l5lpdzq64rnpzak2b-babl-0.1.128-dev \
+  /nix/store/hdlzg2mjiqd0jl90n31bl2xx725hm7r3-gimp-3.2.6-devdoc \
+  /nix/store/25li0vicpc9vcshhdyk5jb8wmw08lax6-gimp-plugin-resynthesizer-3.0 \
+  /nix/store/dxs8h4lvxw9wby49i6h0yvxg0x9iwqpi-gimp-3.2.6-man \
+  /nix/store/x01gsapzd13rddjb12jpvv8z5f75gll1-gimp-with-plugins-3.2.6 \
+  /nix/store/9vgzj4sk6252drq3dkiknl78p6f5kiqq-gimp-3.2.6-dev \
+  /nix/store/2jwfzdcrijlz73hlnm1v88yxfd8wx421-babl-0.1.128-devdoc \
+  /nix/store/l9sblznfn0mxchjy98p8bksi7gvw0a7d-xapp-thumbnailers-1.2.10 \
+  /nix/store/ax0mlrz3alxr3rk8sncp0q3knq66yq24-gimp-3.2.6 \
+  /nix/store/q99n12jcw43rhij59xyhaiv531pzws1p-gegl-0.4.70-dev
 ```
 - `aarch64-linux`
 ```shell
@@ -86,116 +57,109 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/h06xwwm7vlzi2hz0klc4z9vfjliq5hsg-python3.13-strawberry-graphql-django-0.88.0-dist \
-  /nix/store/8grqk62a733aa0djjjv0fp6vsb21lhhf-python3.13-strawberry-graphql-django-0.88.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/lii3iqckj5s3198w7wk7144dspjrbgkh-python3.13-strawberry-graphql-django-0.88.0 \
-  /nix/store/zqv835hnx6nhnbpr279g09rkz0ghbb1h-python3.14-strawberry-graphql-django-0.88.0-dist \
-  /nix/store/mq4ccb67v56qqmk3nnkfr01z2j8j04l5-python3.14-strawberry-graphql-django-0.88.0 \
-  /nix/store/spfds68sps1rk1qrszbgfp1w6akp1cx1-python3.13-strawberry-graphql-django-0.88.0-dist
+  /nix/store/xbd4mvhaf75r392cnlbzv0nf1402airs-babl-0.1.128 \
+  /nix/store/63qp3jk88yzwzvgrrd4fi21mph36jffy-gegl-0.4.70 \
+  /nix/store/8av1g50820gq609rlnj4ghi6xiaqlna5-babl-0.1.128-dev \
+  /nix/store/nmix7krjfgl1y0w5s194b1spwd9yqa1p-gimp-3.2.6-devdoc \
+  /nix/store/drlc663npbzmg0ydznfmk6kamwvwy096-gegl-0.4.70-devdoc \
+  /nix/store/0bbv1wr4jyc0ap2aq3h193sh51ja6h35-babl-0.1.128-devdoc \
+  /nix/store/afq0chks61prrgl6xly8l2n6hy27ni8g-gimp-3.2.6-man \
+  /nix/store/z642n5ngg0g8l6av1bndrl3fic3lk066-gmic-qt-gimp-3.5.0 \
+  /nix/store/q4q3v8ig5craih0n8sbsamf7hc8h0mh1-gimp-3.2.6 \
+  /nix/store/g8wx6qjhcz5s8z3i19wv6mjqqvdnwq6f-xapp-thumbnailers-1.2.10 \
+  /nix/store/wqma7k3nn7d8v51pi9wizslp491wnxrs-gimp-plugin-resynthesizer-3.0 \
+  /nix/store/v9scazi8i5fw08qfjrzhwng0mv4iw8ay-gimp-with-plugins-3.2.6 \
+  /nix/store/hld3pmz4xaykyr9mbjmf41zpjjyxbj5h-gimp-3.2.6-dev \
+  /nix/store/afq0chks61prrgl6xly8l2n6hy27ni8g-gimp-3.2.6-man \
+  /nix/store/rj42nx3i0gr20572z91igcni5ky0my71-gegl-0.4.70-dev \
+  /nix/store/y5q9jc2api7d8ssyp6dnj8mzspg3vkis-gimp-plugin-Lightning-0-unstable-2017-08-25
 ```
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+  :fast_forward: 16 packages present in ofBorgs evaluation, but not found in the checkout:
 
-- netbox_4_6
+- ctx
+- gimp2
+- gimp2-with-plugins
+- gimp2Plugins.bimp
+- gimp2Plugins.farbfeld
+- gimp2Plugins.fourier
+- gimp2Plugins.gimp
+- gimp2Plugins.gimplensfun
+- gimp2Plugins.gmic
+- gimp2Plugins.lightning
+- gimp2Plugins.lqrPlugin
+- gimp2Plugins.texturize
+- gimp2Plugins.waveletSharpen
+- gnome-photos
+- tests.config-nix-unit
+- toppler
 
-  :white_check_mark: 23 packages built:
+  :white_check_mark: 8 packages built:
 
-- netbox
-- netboxPlugins.netbox-attachments
-- netboxPlugins.netbox-bgp
-- netboxPlugins.netbox-custom-objects
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-contract
-- netboxPlugins.netbox-floorplan-plugin
-- netboxPlugins.netbox-interface-synchronization
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-documents
-- netboxPlugins.netbox-plugin-prometheus-sd
-- netboxPlugins.netbox-qrcode
-- netboxPlugins.netbox-reorder-rack
-- netboxPlugins.netbox-routing
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- netboxPlugins.netbox-topology-views
-- netboxPlugins.netbox-napalm-plugin
-- netboxPlugins.netbox-config-backup
-- python314Packages.strawberry-graphql-django
-- python313Packages.strawberry-graphql-django
+- babl
+- gegl
+- gimp (gimpPlugins.gimp)
+- gimpPlugins.lightning
+- gimpPlugins.resynthesizer
+- gimpPlugins.gmic
+- gimp-with-plugins
+- xapp-thumbnailers
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+  :fast_forward: 16 packages present in ofBorgs evaluation, but not found in the checkout:
 
-- netbox_4_6
+- ctx
+- gimp2
+- gimp2-with-plugins
+- gimp2Plugins.bimp
+- gimp2Plugins.farbfeld
+- gimp2Plugins.fourier
+- gimp2Plugins.gimp
+- gimp2Plugins.gimplensfun
+- gimp2Plugins.gmic
+- gimp2Plugins.lightning
+- gimp2Plugins.lqrPlugin
+- gimp2Plugins.texturize
+- gimp2Plugins.waveletSharpen
+- gnome-photos
+- tests.config-nix-unit
+- toppler
 
-  :x: 22 packages failed to build:
+  :white_check_mark: 8 packages built:
 
-- netbox
-- netboxPlugins.netbox-bgp
-- netboxPlugins.netbox-contract
-- netboxPlugins.netbox-custom-objects
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-attachments
-- netboxPlugins.netbox-floorplan-plugin
-- netboxPlugins.netbox-interface-synchronization
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-napalm-plugin
-- netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-qrcode
-- netboxPlugins.netbox-reorder-rack
-- netboxPlugins.netbox-routing
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- netboxPlugins.netbox-topology-views
-- netboxPlugins.netbox-plugin-prometheus-sd
-- netboxPlugins.netbox-documents
-- python314Packages.strawberry-graphql-django
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.strawberry-graphql-django
+- babl
+- gegl
+- gimp (gimpPlugins.gimp)
+- gimpPlugins.lightning
+- gimpPlugins.resynthesizer
+- gimpPlugins.gmic
+- gimp-with-plugins
+- xapp-thumbnailers
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :fast_forward: 14 packages marked as broken and skipped:
+  :fast_forward: 13 packages present in ofBorgs evaluation, but not found in the checkout:
 
-- netbox
-- netboxPlugins.netbox-bgp
-- netboxPlugins.netbox-custom-objects
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents
-- netboxPlugins.netbox-floorplan-plugin
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-plugin-prometheus-sd
-- netboxPlugins.netbox-reorder-rack
-- netboxPlugins.netbox-routing
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
+- gimp2
+- gimp2-with-plugins
+- gimp2Plugins.bimp
+- gimp2Plugins.farbfeld
+- gimp2Plugins.fourier
+- gimp2Plugins.gimp
+- gimp2Plugins.gimplensfun
+- gimp2Plugins.gmic
+- gimp2Plugins.lightning
+- gimp2Plugins.lqrPlugin
+- gimp2Plugins.texturize
+- gimp2Plugins.waveletSharpen
+- tests.config-nix-unit
 
-  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+  :x: 2 packages failed to build:
 
-- netbox_4_6
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.strawberry-graphql-django
-- python314Packages.strawberry-graphql-django
+- babl
+- gegl
