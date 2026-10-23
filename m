@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.TextCSV_XS: 1.62 -> 1.65
-Date: Fri, 23 Oct 2026 12:48:02 +0000
-Message-ID: <576159.c6365234347@nixpkgs.nixlore.dev>
-In-Reply-To: <576159@nixpkgs.nixlore.dev>
-References: <576159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] go_1_26: 1.26.9 -> 1.26.10
+Date: Fri, 23 Oct 2026 12:53:53 +0000
+Message-ID: <576399.c6365341942@nixpkgs.nixlore.dev>
+In-Reply-To: <576399@nixpkgs.nixlore.dev>
+References: <576399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576159#issuecomment-6365234347
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576399#issuecomment-6365341942
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #577839
+(cross-referencing: this has been included in https://github.com/NixOS/nixpkgs/pull/575490)
