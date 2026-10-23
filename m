@@ -1,49 +1,45 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicle-artifact: 0.23.1 -> 0.23.3
-Date: Fri, 23 Oct 2026 14:00:37 +0000
-Message-ID: <577883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicle-artifact: 0.23.1 -> 0.23.3
+Date: Fri, 23 Oct 2026 14:00:38 +0000
+Message-ID: <577883.patch.0ad59c08714e@nixpkgs.nixlore.dev>
+In-Reply-To: <577883@nixpkgs.nixlore.dev>
+References: <577883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577883/commits/0ad59c08714ebf0f7cbcc994e5db6530a45e86db
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://radicle.network/nodes/radicle.norman.life/rad:z4VYyJ9KuwMNkXGQnmKuGPGKw3inv/tree/CHANGELOG.md
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577883
-base-commit: 3eae6a1d68fcffcdf878a68ae7ef5bf8baa22dba
+ pkgs/by-name/ra/radicle-artifact/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-artifact/package.nix b/pkgs/by-name/ra/radicle-artifact/package.nix
+index 33e7583da32c..73e7d461b5dc 100644
+--- a/pkgs/by-name/ra/radicle-artifact/package.nix
++++ b/pkgs/by-name/ra/radicle-artifact/package.nix
+@@ -9,7 +9,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-artifact";
+-  version = "0.23.1";
++  version = "0.23.3";
+ 
+   __structuredAttrs = true;
+ 
+@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     seed = "radicle.norman.life";
+     repo = "z4VYyJ9KuwMNkXGQnmKuGPGKw3inv";
+     tag = "releases/${finalAttrs.version}";
+-    hash = "sha256-9iUkPdO6Cc861eiYmvqfoCiG2AcSBWc4hsDUxqfUKQ8=";
++    hash = "sha256-FB2VxpKXd/ZG4Ffk0IOWEi0GaURTvLGqjIQ0ipsNT84=";
+   };
+ 
+-  cargoHash = "sha256-cQqBN3Pw0tFvTRy90LHJi9yTebM0qimkJB1vz5MLo5A=";
++  cargoHash = "sha256-Kk5yKuNOEf3gu7XNzsQJ54tsCExg2uRzmp8LcVDAn0E=";
+ 
+   nativeCheckInputs = [ gitMinimal ];
+ 
