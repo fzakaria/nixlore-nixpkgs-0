@@ -1,56 +1,47 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_movim:_0.35.1_=E2=86=92_0.35.2_+_make_leaner/faster?= =?utf-8?q?/safer?=
-Date: Fri, 23 Oct 2026 16:21:26 +0000
-Message-ID: <577935@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_movim:_0.35.1_=E2=86=92_0.35.2?=
+Date: Fri, 23 Oct 2026 16:21:27 +0000
+Message-ID: <577935.patch.e92811132eeb@nixpkgs.nixlore.dev>
+In-Reply-To: <577935@nixpkgs.nixlore.dev>
+References: <577935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577935/commits/e92811132eeb373bf27696eff4105ad3c4a116e3
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Version bump (include SSRF Protection)
-* Convert Dash script to `makeBinaryWrapper`
-* Convert Bash script to Dash scripts that run shellcheck (& fixing up as a result)
-* Don’t assert a size check on scripts & styles as the tools used not just minified, but also builds in shim/fallback which can lead to a bigger file; however compatibility is a good thing (& settings could break user expectations when not applied if the size is bigger)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577935
-base-commit: b985a1440536a2685edf8f777f97b018584d0f32
+ pkgs/by-name/mo/movim/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mo/movim/package.nix b/pkgs/by-name/mo/movim/package.nix
+index cb8d4ece45bd..5952193c5c0f 100644
+--- a/pkgs/by-name/mo/movim/package.nix
++++ b/pkgs/by-name/mo/movim/package.nix
+@@ -45,13 +45,13 @@ let
+ in
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "movim";
+-  version = "0.35.1";
++  version = "0.35.2";
+ 
+   src = fetchFromGitHub {
+     owner = "movim";
+     repo = "movim";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dZCfBDFKlzai3g/XV74l9ualI+WpKXTETH/Gaek5OO8=";
++    hash = "sha256-rHPJYz8zjzUmKFEuSZU76LReZfUA1YCQL1f4fHn/2p4=";
+   };
+ 
+   php = php.buildEnv (
+@@ -108,7 +108,7 @@ php.buildComposerProject2 (finalAttrs: {
+     nativeBuildInputs = [ gitMinimal ];
+   };
+ 
+-  vendorHash = "sha256-uZONS52DLCkaxU2T5xu+sOJYgnG1oGXN9TDPe6gk9Rs=";
++  vendorHash = "sha256-K2DM+VO4mL1U4q5rv9JgAmdqmaVcFO4KBj41dNBwVME=";
+ 
+   postPatch = ''
+     # Our modules are already wrapped, removes missing *.so warnings;
