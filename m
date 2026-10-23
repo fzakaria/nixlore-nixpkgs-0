@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spotifast: 0.13.3 -> 0.14.1
-Date: Fri, 23 Oct 2026 10:58:04 +0000
-Message-ID: <577758.closed.1792753084@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 10:58:06 +0000
+Message-ID: <577758.reopened.1792753086@nixpkgs.nixlore.dev>
 In-Reply-To: <577758@nixpkgs.nixlore.dev>
 References: <577758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
