@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/58] linuxPackages.nullfsvfs: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:22:18 +0000
-Message-ID: <578004.patch.27ac15ff2f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/58] linuxPackages.nxp-pn5xx: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:22:19 +0000
+Message-ID: <578004.patch.20ec7debeba1@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/27ac15ff2f4c928af883090eac40547a1ea58d60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/20ec7debeba11e8754d64d11fd71799de761b5fc
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,41 +25,39 @@ emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/nullfsvfs/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/nxp-pn5xx/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nullfsvfs/default.nix b/pkgs/os-specific/linux/nullfsvfs/default.nix
-index 88306fb55356..3d0383b37163 100644
---- a/pkgs/os-specific/linux/nullfsvfs/default.nix
-+++ b/pkgs/os-specific/linux/nullfsvfs/default.nix
+diff --git a/pkgs/os-specific/linux/nxp-pn5xx/default.nix b/pkgs/os-specific/linux/nxp-pn5xx/default.nix
+index db9eaf0111b8..662bbac8bef4 100644
+--- a/pkgs/os-specific/linux/nxp-pn5xx/default.nix
++++ b/pkgs/os-specific/linux/nxp-pn5xx/default.nix
 @@ -3,6 +3,7 @@
-   lib,
+   stdenv,
    fetchFromGitHub,
    kernel,
 +  kernelModuleInstallHook,
    kernelModuleMakeFlags,
+   udevCheckHook,
  }:
- stdenv.mkDerivation rec {
-@@ -20,7 +21,7 @@ stdenv.mkDerivation rec {
+@@ -18,14 +19,18 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-rll9NyWZaHFTUIR/jnzZtO3D0Za/i1O+qT6fyvKcYTc=";
+   };
  
-   enableParallelBuilding = true;
- 
--  nativeBuildInputs = kernel.moduleBuildDependencies;
-+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
+-  nativeBuildInputs = [ udevCheckHook ] ++ kernel.moduleBuildDependencies;
++  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
++    kernelModuleInstallHook
++    udevCheckHook
++  ];
  
    makeFlags = kernelModuleMakeFlags ++ [
-     "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-@@ -31,12 +32,7 @@ stdenv.mkDerivation rec {
-       --replace-fail "/lib/modules/\$(shell uname -r)/build" "\$(KSRC)"
-   '';
+     "KERNELRELEASE=${kernel.modDirVersion}"
+     "BUILD_KERNEL_PATH=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+-    "INSTALL_MOD_PATH=$(out)/lib/modules/${kernel.modDirVersion}"
+   ];
  
--  installPhase = ''
--    runHook preInstall
--    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/fs/nullfsvfs/"
--    install -p -m 644 nullfsvfs.ko $out/lib/modules/${kernel.modDirVersion}/kernel/fs/nullfsvfs/
--    runHook postInstall
--  '';
-+  kernelModuleInstallDir = "kernel/fs/nullfsvfs";
++  kernelModuleInstallDir = "kernel/drivers/nfc";
++
+   doInstallCheck = true;
  
-   meta = {
-     description = "Virtual black hole file system that behaves like /dev/null";
+   postInstall = ''
