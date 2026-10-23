@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/58] linuxPackages.rr-zen_workaround: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:21:55 +0000
-Message-ID: <578004.patch.315fbf63a809@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/58] linuxPackages.ajantv2: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:21:56 +0000
+Message-ID: <578004.patch.23b673ce5810@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/315fbf63a8098910219916d6946673039cd8a6a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/23b673ce58107a6cf5b48382f30362e73b897a54
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,46 +25,39 @@ emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- .../tools/analysis/rr/zen_workaround.nix          | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ pkgs/os-specific/linux/ajantv2/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/rr/zen_workaround.nix b/pkgs/development/tools/analysis/rr/zen_workaround.nix
-index 91b5036d82f2..4e47898c83d1 100644
---- a/pkgs/development/tools/analysis/rr/zen_workaround.nix
-+++ b/pkgs/development/tools/analysis/rr/zen_workaround.nix
-@@ -3,6 +3,7 @@
-   lib,
-   fetchpatch,
+diff --git a/pkgs/os-specific/linux/ajantv2/default.nix b/pkgs/os-specific/linux/ajantv2/default.nix
+index eaaecb9eb0fc..a9d5e71b7a1f 100644
+--- a/pkgs/os-specific/linux/ajantv2/default.nix
++++ b/pkgs/os-specific/linux/ajantv2/default.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
    kernel,
 +  kernelModuleInstallHook,
-   rr,
+   kernelModuleMakeFlags,
+   libajantv2,
  }:
- 
-@@ -26,7 +27,7 @@ stdenv.mkDerivation {
-   ];
+@@ -19,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    hardeningDisable = [ "pic" ];
+ 
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
  
-   makeFlags = [
-     "-C${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-@@ -36,17 +37,7 @@ stdenv.mkDerivation {
-   '';
-   buildFlags = [ "modules" ];
+   makeFlags = kernelModuleMakeFlags;
  
--  installPhase =
--    let
--      modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel"; # TODO: longer path?
--    in
--    ''
--      runHook preInstall
--      mkdir -p "${modDestDir}"
--      cp *.ko "${modDestDir}/"
--      find ${modDestDir} -name '*.ko' -exec xz -f '{}' \;
--      runHook postInstall
--    '';
-+  kernelModuleInstallDir = "kernel";
+@@ -33,10 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+   ];
+ 
+-  installPhase = ''
+-    install -D ajantv2.ko $out/lib/modules/${kernel.modDirVersion}/misc/ajantv2.ko
+-    install -D ajardma.ko $out/lib/modules/${kernel.modDirVersion}/misc/ajardma.ko
+-  '';
++  kernelModuleInstallDir = "misc";
  
    meta = {
-     description = "Kernel module supporting the rr debugger on (some) AMD Zen-based CPUs";
+     inherit (libajantv2.meta) license homepage maintainers;
