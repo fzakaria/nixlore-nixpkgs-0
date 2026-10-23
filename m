@@ -1,39 +1,15 @@
-From: "daimond113" <contact@daimond113.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-httpbin: 2.23.1 -> 2.26.0
-Date: Fri, 23 Oct 2026 20:51:23 +0000
-Message-ID: <578044.patch.0517065daf1f@nixpkgs.nixlore.dev>
-In-Reply-To: <578044@nixpkgs.nixlore.dev>
-References: <578044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opower: 0.22.2 -> 0.22.3
+Date: Fri, 23 Oct 2026 20:51:50 +0000
+Message-ID: <578027.merged.1792788710@nixpkgs.nixlore.dev>
+In-Reply-To: <578027@nixpkgs.nixlore.dev>
+References: <578027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578044/commits/0517065daf1f9dae0540f6dd8a8f1e39e6482ef9
-X-GitHub-Login: daimond113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578027
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d09f5d9aaf3a9896aa86e421b5c0a82f025b3edb)
----
- pkgs/by-name/go/go-httpbin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/go/go-httpbin/package.nix b/pkgs/by-name/go/go-httpbin/package.nix
-index 9cf6540a13ce..c51d5e462ccc 100644
---- a/pkgs/by-name/go/go-httpbin/package.nix
-+++ b/pkgs/by-name/go/go-httpbin/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-httpbin";
--  version = "2.23.1";
-+  version = "2.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "mccutchen";
-     repo = "go-httpbin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IB+uqCt5kb08z2O8ex/npMjXIpUX8BQoME57Dd1b/9w=";
-+    hash = "sha256-c1j7DtWCxHZjtwcqzjjad0LreCBbCg/iZYBjh3uFn/4=";
-   };
- 
-   vendorHash = null;
+Merged into master as f62df1e47e66424fa1f9a9d4fe3e7d2d75dbb303.
