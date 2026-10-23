@@ -1,48 +1,30 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-mcp-server: 1.3.0 -> 1.4.0
-Date: Fri, 23 Oct 2026 19:50:24 +0000
-Message-ID: <578007.c6373430688@nixpkgs.nixlore.dev>
-In-Reply-To: <578007@nixpkgs.nixlore.dev>
-References: <578007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prototext: 0.3.3 -> 0.3.4
+Date: Fri, 23 Oct 2026 19:50:28 +0000
+Message-ID: <577946.c6373431918@nixpkgs.nixlore.dev>
+In-Reply-To: <577946@nixpkgs.nixlore.dev>
+References: <577946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578007#issuecomment-6373430688
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577946#issuecomment-6373431918
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#578007](https://github.com/NixOS/nixpkgs/pull/578007)
+@douzebis wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: douzebis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: douzebis is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 578007`
-Commit: [`e277a504294c458122624d16e942ca01f55afd2a`](https://github.com/NixOS/nixpkgs/commit/e277a504294c458122624d16e942ca01f55afd2a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e277a504294c458122624d16e942ca01f55afd2a..pull/578007/head))
-Merge: [`5c553db9dfdf347919ae9a1ae01e502a9725e2c7`](https://github.com/NixOS/nixpkgs/commit/5c553db9dfdf347919ae9a1ae01e502a9725e2c7)
-
-Logs: https://github.com/pilz0/nixpkgs-review-gha/actions/runs/40013327181
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terraform-mcp-server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terraform-mcp-server
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- terraform-mcp-server
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
