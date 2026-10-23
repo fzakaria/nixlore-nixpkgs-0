@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Tracking:_End=E2=80=90to=E2=80=90end_NixOS_boot_security?=
-Date: Thu, 22 Oct 2026 06:02:34 +0000
-Message-ID: <549372.c6333946516@nixpkgs.nixlore.dev>
-In-Reply-To: <549372@nixpkgs.nixlore.dev>
-References: <549372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 595.44.09 -> 595.44.16
+Date: Fri, 23 Oct 2026 13:05:59 +0000
+Message-ID: <549218.c6365566229@nixpkgs.nixlore.dev>
+In-Reply-To: <549218@nixpkgs.nixlore.dev>
+References: <549218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549372#issuecomment-6333946516
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549218#issuecomment-6365566229
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/psa-systemd-is-becoming-kernel-bound/80676/2
+Updated to .16
