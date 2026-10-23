@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocm-core: modernize
-Date: Fri, 23 Oct 2026 07:48:26 +0000
-Message-ID: <571991.reopened.1792741706@nixpkgs.nixlore.dev>
-In-Reply-To: <571991@nixpkgs.nixlore.dev>
-References: <571991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mutmut: 3.2.0 -> 3.8.0
+Date: Fri, 23 Oct 2026 10:58:55 +0000
+Message-ID: <571695.closed.1792753135@nixpkgs.nixlore.dev>
+In-Reply-To: <571695@nixpkgs.nixlore.dev>
+References: <571695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571991
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571695
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
