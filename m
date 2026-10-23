@@ -1,15 +1,15 @@
 From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_071/100]_slade-unstable:_3.2.12-unstable-2026-09-06_->_3?= =?utf-8?q?.2.12-unstable-2026-10=E2=80=A6?=
-Date: Fri, 23 Oct 2026 07:24:28 +0000
-Message-ID: <577695.patch.3a323ce3a43d@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.sphinx-toolbox: 4.3.0 -> 4.3.1 (#576769)
+Date: Fri, 23 Oct 2026 07:24:29 +0000
+Message-ID: <577695.patch.cdb707590e83@nixpkgs.nixlore.dev>
 In-Reply-To: <577695@nixpkgs.nixlore.dev>
 References: <577695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/3a323ce3a43dc06c0f4bd7d50336a1beab9354b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/cdb707590e8313702a90f3f62d6b57e16c771dfb
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3a323ce3a43dc06c0f4bd7d50336a1beab9354b9 is a merge and has no patch of its own.]
+[nixlore: commit cdb707590e8313702a90f3f62d6b57e16c771dfb is a merge and has no patch of its own.]
