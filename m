@@ -1,43 +1,33 @@
-From: "Makuru" <Makuru@Makuru.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] linuxPackages.kvmfr: install modules through modules_install
-Date: Fri, 23 Oct 2026 07:23:20 +0000
-Message-ID: <577695.patch.242911b5af46@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] vscode-extensions.shopify.ruby-lsp: 0.10.6 -> 0.10.8
+Date: Fri, 23 Oct 2026 07:23:21 +0000
+Message-ID: <577695.patch.6d5b7ee7e0a6@nixpkgs.nixlore.dev>
 In-Reply-To: <577695@nixpkgs.nixlore.dev>
 References: <577695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/242911b5af46e539c7d389ac301c71ce3bf0408e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/6d5b7ee7e0a6dcf198be6f47d035498d5741b994
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kvmfr/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kvmfr/default.nix b/pkgs/os-specific/linux/kvmfr/default.nix
-index 2fe5f55a4971..b41e3f088590 100644
---- a/pkgs/os-specific/linux/kvmfr/default.nix
-+++ b/pkgs/os-specific/linux/kvmfr/default.nix
-@@ -21,11 +21,17 @@ stdenv.mkDerivation {
-   makeFlags = kernelModuleMakeFlags ++ [
-     "KVER=${kernel.modDirVersion}"
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+    "INSTALL_MOD_DIR=kernel/drivers/misc"
-   ];
- 
--  installPhase = ''
--    install -D kvmfr.ko -t "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/misc/"
--  '';
-+  installFlags = [
-+    "-C"
-+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "M=$(PWD)"
-+  ];
-+
-+  installTargets = [ "modules_install" ];
- 
-   meta = {
-     description = "Optional kernel module for LookingGlass";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index cc9346e4d214..54ea3256f98f 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4330,8 +4330,8 @@ let
+         mktplcRef = {
+           publisher = "shopify";
+           name = "ruby-lsp";
+-          version = "0.10.6";
+-          hash = "sha256-5yEfTSgcSv9SQILOu7hyfNcK+m5IBHKpLDjXXwOZb/I=";
++          version = "0.10.8";
++          hash = "sha256-dEfBaXvAxI9JdAMBdZRZ1Fk/QjaSZPTs/okE8FGcQNU=";
+         };
+         meta = {
+           description = "VS Code plugin for connecting with the Ruby LSP";
