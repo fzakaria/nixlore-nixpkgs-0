@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/58] linuxPackages.ajantv2: install kernel module via kernelModuleInstallHook
-Date: Fri, 23 Oct 2026 19:21:56 +0000
-Message-ID: <578004.patch.23b673ce5810@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/58] linuxPackages.akvcam: install kernel module via kernelModuleInstallHook
+Date: Fri, 23 Oct 2026 19:21:57 +0000
+Message-ID: <578004.patch.db6b50e026ef@nixpkgs.nixlore.dev>
 In-Reply-To: <578004@nixpkgs.nixlore.dev>
 References: <578004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/23b673ce58107a6cf5b48382f30362e73b897a54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578004/commits/db6b50e026ef6a5599b53d0b814d83bcf76ac0ef
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,39 +25,35 @@ emits the certificate.
 
 Assisted-by: Kilo Code (GLM-5.3-Flash)
 ---
- pkgs/os-specific/linux/ajantv2/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/akvcam/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ajantv2/default.nix b/pkgs/os-specific/linux/ajantv2/default.nix
-index eaaecb9eb0fc..a9d5e71b7a1f 100644
---- a/pkgs/os-specific/linux/ajantv2/default.nix
-+++ b/pkgs/os-specific/linux/ajantv2/default.nix
-@@ -1,6 +1,7 @@
- {
+diff --git a/pkgs/os-specific/linux/akvcam/default.nix b/pkgs/os-specific/linux/akvcam/default.nix
+index 61b2649cd718..8c33e3fdb68c 100644
+--- a/pkgs/os-specific/linux/akvcam/default.nix
++++ b/pkgs/os-specific/linux/akvcam/default.nix
+@@ -3,6 +3,7 @@
    stdenv,
+   fetchFromGitHub,
    kernel,
 +  kernelModuleInstallHook,
    kernelModuleMakeFlags,
-   libajantv2,
  }:
-@@ -19,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   hardeningDisable = [ "pic" ];
+@@ -18,14 +19,12 @@ stdenv.mkDerivation rec {
+   };
+   sourceRoot = "${src.name}/src";
  
 -  nativeBuildInputs = kernel.moduleBuildDependencies;
 +  nativeBuildInputs = kernel.moduleBuildDependencies ++ [ kernelModuleInstallHook ];
- 
-   makeFlags = kernelModuleMakeFlags;
- 
-@@ -33,10 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+   makeFlags = kernelModuleMakeFlags ++ [
+     "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
    ];
  
 -  installPhase = ''
--    install -D ajantv2.ko $out/lib/modules/${kernel.modDirVersion}/misc/ajantv2.ko
--    install -D ajardma.ko $out/lib/modules/${kernel.modDirVersion}/misc/ajardma.ko
+-    install -m644 -b -D akvcam.ko $out/lib/modules/${kernel.modDirVersion}/akvcam.ko
 -  '';
 +  kernelModuleInstallDir = "misc";
  
-   meta = {
-     inherit (libajantv2.meta) license homepage maintainers;
+   enableParallelBuilding = true;
+ 
