@@ -1,25 +1,51 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cf: 1.0.0-beta.18 -> 1.0.0-beta.21
-Date: Fri, 23 Oct 2026 19:39:02 +0000
-Message-ID: <577955.rc4363540964@nixpkgs.nixlore.dev>
-In-Reply-To: <577955.patch.1b573fb4fa10@nixpkgs.nixlore.dev>
-References: <577955@nixpkgs.nixlore.dev> <577955.patch.1b573fb4fa10@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl5Packages.mod_perl2: enable strictDeps, enable structuredAttrs
+Date: Fri, 23 Oct 2026 19:39:11 +0000
+Message-ID: <578016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577955#discussion_r4363540964
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578016
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cf/cf/package.nix b/pkgs/by-name/cf/cf/package.nix
+No changes in the CA hashes of the outputs.
 
-`pnpmConfigHook` only runs `patchShebangs` on the root node_modules, so the vp shim in the workspace package keeps `#!/bin/sh`, which in the Darwin sandbox is macOS bash 3.2. pnpm 12's shim looks up `sed` with `command -p`, which that bash resolves to `/usr/bin/sed`, and the sandbox hides `/usr/bin`. Same problem exists on master with beta.18; the hook itself should eventually be fixed, but a one-liner unblocks this PR:
+Preparation for https://github.com/NixOS/nixpkgs/pull/577260
 
-```suggestion
+## Things done
 
-  preBuild = ''
-    patchShebangs packages/cli/node_modules/.bin
-  '';
-  
-```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578016
+base-commit: 492279ce3b1fa927cfbd088f1365441b6a5d5231
