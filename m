@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 155.0.4283.62 -> 156.0.4314.42
-Date: Fri, 23 Oct 2026 13:00:51 +0000
-Message-ID: <577848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aioindiallsky: 0.1.6 -> 0.1.7
+Date: Fri, 23 Oct 2026 13:00:52 +0000
+Message-ID: <577847.patch.6776a436dc48@nixpkgs.nixlore.dev>
+In-Reply-To: <577847@nixpkgs.nixlore.dev>
+References: <577847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577848
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577847/commits/6776a436dc48231d4f26062d15820cc8fe9f89f9
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #577572.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577848
-base-commit: 090c40f9b2e1a9e429189e79b3d803418e78a3c6
+ pkgs/development/python-modules/aioindiallsky/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioindiallsky/default.nix b/pkgs/development/python-modules/aioindiallsky/default.nix
+index c3b5e1488a00..9daef0bd5642 100644
+--- a/pkgs/development/python-modules/aioindiallsky/default.nix
++++ b/pkgs/development/python-modules/aioindiallsky/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aioindiallsky";
+-  version = "0.1.6";
++  version = "0.1.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "TN-1";
+     repo = "aioindiallsky";
+     tag = "V${finalAttrs.version}";
+-    hash = "sha256-A7TRlQNeUC+bwXeAe8AaayV33rEBSil38oOQOyMKtW8=";
++    hash = "sha256-bmib7Rimx9R/59DKed+H0l/9aeEQnP3vnuNJlqJjsZc=";
+   };
+ 
+   build-system = [ setuptools ];
