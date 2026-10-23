@@ -1,39 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/31] home-assistant-custom-components.bodymiscale: 2026.10.2 -> 2026.10.3
-Date: Fri, 23 Oct 2026 20:24:23 +0000
-Message-ID: <578029.patch.09fc33a2a836@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/31] home-assistant-custom-components.browser-mod: 3.3.0 -> 3.4.0
+Date: Fri, 23 Oct 2026 20:24:24 +0000
+Message-ID: <578029.patch.d8c677533b0f@nixpkgs.nixlore.dev>
 In-Reply-To: <578029@nixpkgs.nixlore.dev>
 References: <578029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578029/commits/09fc33a2a836fa7f21a4a8a0d5b02b3c8f407f18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578029/commits/d8c677533b0f006d6190a9a418f18311083f7cc5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dckiller51/bodymiscale/compare/2026.10.2...2026.10.3
----
- .../home-assistant/custom-components/bodymiscale/package.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/thomasloven/hass-browser_mod/compare/v3.3.0...v3.4.0
 
-diff --git a/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix b/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
-index 4778c2c0a343..7b0ce2678f8f 100644
---- a/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
-@@ -9,13 +9,13 @@
+Changelog: https://github.com/thomasloven/hass-browser_mod/blob/v3.4.0/CHANGELOG.md
+---
+ .../custom-components/browser-mod/package.nix               | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix b/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
+index 1c7276702305..ee014a1dfb3b 100644
+--- a/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
+@@ -10,13 +10,13 @@
  buildHomeAssistantComponent rec {
-   owner = "dckiller51";
-   domain = "bodymiscale";
--  version = "2026.10.2";
-+  version = "2026.10.3";
+   owner = "thomasloven";
+   domain = "browser_mod";
+-  version = "3.3.0";
++  version = "3.4.0";
  
    src = fetchFromGitHub {
      inherit owner;
-     repo = domain;
-     rev = version;
--    hash = "sha256-oj9UT05Rt0SVE5Oxbes8MRLZ7JJ7OtOtuYQx7qXg+6Y=";
-+    hash = "sha256-jy/KUSJi4jlnOXeBJVGzu6fMTugDJctC2R4uEHjLY0g=";
+     repo = "hass-browser_mod";
+     tag = "v${version}";
+-    hash = "sha256-m/HshsYiCV6+EgaUoJGWQmACQP3YA/2DKJdtvfdaFaA=";
++    hash = "sha256-hd0kqdvzzYwCZzE8lJskv68/QcWGCI3n13v8XPaBeqc=";
    };
  
-   dependencies = [
+   nativeBuildInputs = [
+@@ -27,7 +27,7 @@ buildHomeAssistantComponent rec {
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+-    hash = "sha256-Nt8W2UziZSI57W2DTBGHZWjDqhlUoPQBsSUnTgrQuj8=";
++    hash = "sha256-a/vpiyjhOzuwiANVOeHYYTVdBGW6T7H/xQMQuzQiAaU=";
+   };
+ 
+   npmBuildScript = "build";
