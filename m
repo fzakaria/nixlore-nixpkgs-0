@@ -1,15 +1,27 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] python3Packages.authlib: 1.8.0 -> 1.9.1
-Date: Fri, 23 Oct 2026 18:32:34 +0000
-Message-ID: <577964.merged.1792780354@nixpkgs.nixlore.dev>
-In-Reply-To: <577964@nixpkgs.nixlore.dev>
-References: <577964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svelte-check: prune deps before install
+Date: Fri, 23 Oct 2026 18:32:54 +0000
+Message-ID: <577647.c6372030358@nixpkgs.nixlore.dev>
+In-Reply-To: <577647@nixpkgs.nixlore.dev>
+References: <577647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577964
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577647#issuecomment-6372030358
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9c2ec63f6a3a56e0c16a8135d4a5be02e20fdc5f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577647`
+Commit: `75e59da7c449d4aaf71650db1ef84830a96888c5`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- svelte-check
