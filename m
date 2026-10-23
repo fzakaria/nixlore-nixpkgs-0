@@ -1,19 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wanderer: 0.21.0 -> 0.21.1
-Date: Fri, 23 Oct 2026 22:22:05 +0000
-Message-ID: <577709.r5635052088@nixpkgs.nixlore.dev>
-In-Reply-To: <577709@nixpkgs.nixlore.dev>
-References: <577709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] t3code: 0.1.0 -> 0.1.2
+Date: Fri, 23 Oct 2026 22:22:12 +0000
+Message-ID: <577858.c6375907178@nixpkgs.nixlore.dev>
+In-Reply-To: <577858@nixpkgs.nixlore.dev>
+References: <577858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577709#pullrequestreview-5635052088
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577858#issuecomment-6375907178
+X-GitHub-Login: 0x4bs3nt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> LGTM, maintainer addition too. Small nit: pr title should be `t3code: 0.1.0 -> 0.1.2`
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Whoops, brain fart, you're right. Thanks.
