@@ -1,43 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gh: 2.103.1 -> 2.103.2
-Date: Fri, 23 Oct 2026 16:45:00 +0000
-Message-ID: <577942.patch.bae2e34fa684@nixpkgs.nixlore.dev>
-In-Reply-To: <577942@nixpkgs.nixlore.dev>
-References: <577942@nixpkgs.nixlore.dev>
+Subject: Re: perlPackages.BerkeleyDB: db4 pin (26.05) breaks existing db-5.3 data on Linux, e.g. postgrey fails to start
+Date: Fri, 23 Oct 2026 16:45:44 +0000
+Message-ID: <577940.c6369993295@nixpkgs.nixlore.dev>
+In-Reply-To: <577940@nixpkgs.nixlore.dev>
+References: <577940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577942/commits/bae2e34fa6840a53b9c9ed7517c75d706d1df700
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577940#issuecomment-6369993295
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cli/cli/compare/v2.103.1...v2.103.2
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Changelog: https://github.com/cli/cli/releases/tag/v2.103.2
----
- pkgs/by-name/gh/gh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
-index 1dd5e2201272..d69610fc00b9 100644
---- a/pkgs/by-name/gh/gh/package.nix
-+++ b/pkgs/by-name/gh/gh/package.nix
-@@ -14,7 +14,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "gh";
--  version = "2.103.1";
-+  version = "2.103.2";
- 
-   __structuredAttrs = true;
-   separateDebugInfo = true;
-@@ -23,7 +23,7 @@ buildGo127Module (finalAttrs: {
-     owner = "cli";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pM7qOjN6wZaj17/C9uY8oiEM1zKaesMDL9AsBwvUcgo=";
-+    hash = "sha256-g79A0s6PZdALB9aWVZV12Om/2uKVE1Zac2aFkqwa7MQ=";
- 
-     postCheckout = ''
-       git -C "$out" log -1 --pretty=%ct > $out/SOURCE_DATE_EPOCH
+https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/150
