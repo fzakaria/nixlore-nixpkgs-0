@@ -1,61 +1,83 @@
-From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
+From: "0x4bs3nt" <hi@4bs3nt.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] t3code: 0.1.0 -> 0.1.2
-Date: Fri, 23 Oct 2026 13:20:27 +0000
-Message-ID: <577858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] t3code: 0.1.0 -> 0.1.2
+Date: Fri, 23 Oct 2026 13:20:28 +0000
+Message-ID: <577858.patch.9b86ae17d811@nixpkgs.nixlore.dev>
+In-Reply-To: <577858@nixpkgs.nixlore.dev>
+References: <577858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577858/commits/9b86ae17d811462d5079fe703ef64704ce985225
 X-GitHub-Login: 0x4bs3nt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates T3 Code from 0.1.0 to 0.1.2 and adds @0x4bs3nt as a co-maintainer.
-
-- Refreshes the source and pnpm dependency hashes.
-- Uses Node.js 26 and pnpm 12 to match upstream requirements.
-- Keeps Electron at 44.9.3; the resource monitor's `cargoHash` is unchanged.
-
-[Release notes](https://github.com/pingdotgg/t3code/releases/tag/v0.1.2) · [Upstream diff](https://github.com/pingdotgg/t3code/compare/v0.1.0...v0.1.2)
-
-Validated on x86_64-linux;
-- Full package build, including all 18 resource-monitor tests.
-- `nixpkgs-review wip --no-shell --print-result`: 1 package built (`t3code`), no failures.
-- `nixfmt --check` and `git diff --check`.
-
-cc @iamanaws @qweered
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577858
-base-commit: 3ec636362e1816bc2f0888fa0fa2c69f1bc9e504
+ pkgs/by-name/t3/t3code/unwrapped.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
+index 9eda7a3fe6e1..d9a8f2fa9d27 100644
+--- a/pkgs/by-name/t3/t3code/unwrapped.nix
++++ b/pkgs/by-name/t3/t3code/unwrapped.nix
+@@ -11,7 +11,7 @@
+   makeDesktopItem,
+   nix-update-script,
+   node-gyp,
+-  nodejs,
++  nodejs_26,
+   pkg-config,
+   python3,
+   spdx-license-list-data,
+@@ -19,7 +19,7 @@
+   writeDarwinBundle,
+   xcbuild,
+   fetchPnpmDeps,
+-  pnpm_11,
++  pnpm_12,
+   pnpmConfigHook,
+   pnpmBuildHook,
+   cacert,
+@@ -30,7 +30,9 @@ stdenv.mkDerivation (
+   let
+     appName = "T3 Code (Alpha)";
+     electron = electron_44;
+-    pnpm = pnpm_11;
++    # Upstream package.json requires Node.js 26; the nixpkgs default is still 24.
++    nodejs = nodejs_26;
++    pnpm = pnpm_12;
+     desktopIcon =
+       if stdenv.hostPlatform.isDarwin then
+         "assets/prod/black-macos-1024.png"
+@@ -40,7 +42,7 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "t3code-unwrapped";
+-    version = "0.1.0";
++    version = "0.1.2";
+     strictDeps = true;
+     __structuredAttrs = true;
+ 
+@@ -48,7 +50,7 @@ stdenv.mkDerivation (
+       owner = "pingdotgg";
+       repo = "t3code";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-P82DqoY1E9wtROwu5Nr7MB/I1PdmZHWXXR4nRa4GWXM=";
++      hash = "sha256-C5l7541kanlsukhswrAEu8GFpr/YpWDnofJ5dlg7+LM=";
+     };
+ 
+     postPatch = ''
+@@ -105,11 +107,11 @@ stdenv.mkDerivation (
+         ;
+ 
+       fetcherVersion = 4;
+-      hash = "sha256-oX4tOu20tYO3ci7VvSEL8eFgxAYWp5HlQFSfAWJGJmg=";
++      hash = "sha256-ghijoQR/74bSYiR8roQ3JV3sCT4WLHiuU+uY8j+1j5k=";
+     };
+ 
+     preBuild = ''
+-      # pnpm 11 otherwise detects the package version updates below as
++      # pnpm otherwise detects the package version updates below as
+       # dependency drift and runs another install, including lifecycle scripts.
+       export pnpm_config_verify_deps_before_run=false
+ 
