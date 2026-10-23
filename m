@@ -1,19 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apycula: 0.34 -> 0.35
-Date: Fri, 23 Oct 2026 01:31:03 +0000
-Message-ID: <577258.r5622902577@nixpkgs.nixlore.dev>
-In-Reply-To: <577258@nixpkgs.nixlore.dev>
-References: <577258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] dprint: 0.60.1 -> 0.61.1
+Date: Fri, 23 Oct 2026 01:31:05 +0000
+Message-ID: <577432.merged.1792719065@nixpkgs.nixlore.dev>
+In-Reply-To: <577432@nixpkgs.nixlore.dev>
+References: <577432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577258#pullrequestreview-5622902577
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577432
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The failed builds are a pre-existing problem, not related to the update.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Merged into release-26.05 as 3beaff1a1b6bb7e1a74571980a4c8f42d3a1cb67.
