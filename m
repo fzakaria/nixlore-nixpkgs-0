@@ -1,15 +1,19 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] eduvpn-client: 4.6.0 -> 4.7.2
-Date: Fri, 23 Oct 2026 15:30:18 +0000
-Message-ID: <568572.c6368491817@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 17:58:33 +0000
+Message-ID: <568572.r5632438067@nixpkgs.nixlore.dev>
 In-Reply-To: <568572@nixpkgs.nixlore.dev>
 References: <568572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568572#issuecomment-6368491817
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568572#pullrequestreview-5632438067
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, CI failed because a GitHub API request returned a 502 error. Now that I've rebased, CI is happy. As mentioned above, the standard `buildGoModule` phases don't seem to work here.
+Approved.
+
+Thanks for rebasing, as I said from my side this looks good.
+
+Reviewed-by: benneti <benneti@users.noreply.github.com>
