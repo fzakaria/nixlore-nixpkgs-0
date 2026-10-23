@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldc: 1.42.0 -> 1.43.0
-Date: Fri, 23 Oct 2026 04:20:53 +0000
-Message-ID: <558056.c6357298616@nixpkgs.nixlore.dev>
-In-Reply-To: <558056@nixpkgs.nixlore.dev>
-References: <558056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lingva: 5.0.6 -> 5.0.7
+Date: Fri, 23 Oct 2026 04:59:46 +0000
+Message-ID: <558295.c6357764176@nixpkgs.nixlore.dev>
+In-Reply-To: <558295@nixpkgs.nixlore.dev>
+References: <558295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558056#issuecomment-6357298616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558295#issuecomment-6357764176
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 558056`
-Commit: [`87e1c9b0467678d5c96a7aaa2a18c9a524594aea`](https://github.com/NixOS/nixpkgs/commit/87e1c9b0467678d5c96a7aaa2a18c9a524594aea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/87e1c9b0467678d5c96a7aaa2a18c9a524594aea..pull/558056/head))
-Merge: [`21bdbba3e6832239c52670c6ec1fd4d237b24d90`](https://github.com/NixOS/nixpkgs/commit/21bdbba3e6832239c52670c6ec1fd4d237b24d90)
+Command: `nixpkgs-review pr 558295`
+Commit: [`dbd8fef2f97665ab078131fef42c5b2e13bb2f8d`](https://github.com/NixOS/nixpkgs/commit/dbd8fef2f97665ab078131fef42c5b2e13bb2f8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dbd8fef2f97665ab078131fef42c5b2e13bb2f8d..pull/558295/head))
+Merge: [`6398744a4fefdc8748af9e58d86b38b227b23a1a`](https://github.com/NixOS/nixpkgs/commit/6398744a4fefdc8748af9e58d86b38b227b23a1a)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39898414108/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39895762593/attempts/1
 
 Download packages from cache:
 
@@ -32,34 +32,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/41v81hbhmql0vsajy98yd3r0jgc82wgz-gtkd-3.11.0 \
-  /nix/store/7f6wdw0iihiahc5zqic12dlwiafbhfr5-dub-build-hook \
-  /nix/store/4wwj01dg25la8kind1p49ck1wylax2fa-tilix-1.9.6 \
-  /nix/store/7076nlzb9b9s53gp4zggfhj76lj7s218-dub-check-hook \
-  /nix/store/ry83km8ayazj55c5gklpjbm9yj4nyny2-torus-trooper-0.22 \
-  /nix/store/d05rifvnzwxrn13hjy3ayh8az6zy02rm-literate-0-unstable-2021-01-22 \
-  /nix/store/875n3fzfbihp2s5rsk0h9k2npahb6v9q-onedrive-2.5.11-doc \
-  /nix/store/hfmbkzzhc2wmcrr5clld5bry8yc8drsy-dub-1.42.0 \
-  /nix/store/h4l5n6fxbk1jd429d7s4gzvknwy0syjz-inochi-session-0.8.7 \
-  /nix/store/8rj5jk870mwa29ddhv8304g89z3ir3k2-ldc-1.43.0 \
-  /nix/store/zhqqrcxrm4k6i41mxwqvsfary09wxlr9-onedrive-2.5.11 \
-  /nix/store/njy0n1zc23z3zjvziyjpbjzns033yl5v-dscanner-0.15.2 \
-  /nix/store/6ybkr7fwykhplk9c8mgmxyxv8wwy64bv-serve-d-0.7.6 \
-  /nix/store/j8q1p8w6fbwizyq5xnmgpqmp9f0rwnjs-cheesecutter-2.9-beta-3-unstable-2021-02-27 \
-  /nix/store/g4qxlhb4nl1cddgmpvjakg24vdv5svzy-tumiki-fighters-0.21 \
-  /nix/store/p36a59jzqvp6lzk1f75cnkkapp13djk7-onedrive-2.5.11-man \
-  /nix/store/mmzci9m7lrm6qpfwj6cnyrqwxlgr6xlb-titanion-0.3 \
-  /nix/store/jw4mpprid003liblm95grddv9jrvhj60-dstep-1.0.4 \
-  /nix/store/wp23yycwcs0cj451hsg5wf8fb97khxbq-onedrivegui-1.3.2-dist \
-  /nix/store/i3wr0klrw4c3wdp5y496vb9475pc15x6-dtools-2.113.0 \
-  /nix/store/q1hifzm1j0g0c26j6vv61limbss23350-dpp-0.6.0 \
-  /nix/store/049axx977m00vy8ddyqdkafm3hrkm79q-rund-1.0.0 \
-  /nix/store/0zghmp14rrlxicr3nxwdn26wl8dawffr-ldc-1.43.0-include \
-  /nix/store/kv1p46m5hkcfjqvbg2249rv11l5ln2vm-luneta-0.7.4 \
-  /nix/store/m9w3nc88yn6d9avn928pmlipb3jba2dr-dfmt-0.15.2 \
-  /nix/store/bd40frb4yw9i1a3nfygml1nk4q0cr7rh-sambamba-1.0.1 \
-  /nix/store/l5c8045rgp4p3j922civ9q1jam1a7l98-onedrivegui-1.3.2 \
-  /nix/store/wp0j7ym5lb3gffh7q272v2n6gsdzjczz-ddhx-0.13.0
+  /nix/store/p3gj0vgwxmg9424gnxds7bvi75yvg3ll-python3.14-lingva-5.0.7-dist \
+  /nix/store/83zjzja2j04zp3kgy6xv8pb3dxsnjjrr-homeassistant-test-workday-2026.10.2 \
+  /nix/store/ibr7d9s71mfc4lkchla6i22lgkfydavj-python3.13-lingva-5.0.7-dist \
+  /nix/store/k8i28bhv4p33x4x30dhlzkz0ffxchkcw-python3.13-prophet-1.3.0-dist \
+  /nix/store/p1mybr1s61xd9zss7z1ja1xrwhywpg7g-python3.14-arelle-2.39.10-dist \
+  /nix/store/x53499x1lkzhcj9imdnrz0aaskngxlby-python3.14-arelle-2.39.10-doc \
+  /nix/store/s2jfff5rhn7fd2xjkz9shjrgspghwkxp-python3.14-arelle-2.39.10 \
+  /nix/store/q2zkbv7dp6xzimnydcy3fly184hbqjqg-python3.13-prophet-1.3.0 \
+  /nix/store/5gk9ymy3lpqz0hnsgf5cp9rr6yf2jy3w-calcure-3.4-dist \
+  /nix/store/md1m4wb16jj9xlwf7yxzw7y3lr2xfj0d-python3.14-holidays-0.107 \
+  /nix/store/ivf9i96bpw80iadm3ssjid67laaa0sgm-calcure-3.4 \
+  /nix/store/zki0ls5ryf6hdaziszvnzdmmadsilyv8-python3.14-holidays-0.107-dist \
+  /nix/store/xd7n0408j2vhiinyh2apzsimgj854jjj-python3.13-holidays-0.107 \
+  /nix/store/2x9710072lp45lxj8802c6wxmrv7rrvk-python3.14-lingva-5.0.7 \
+  /nix/store/4dldgf8c35hknhr7dcma5swraq3chvrd-homeassistant-test-holiday-2026.10.2 \
+  /nix/store/ag3h7xkd25xig85j55mm0j1pk4c8iah4-python3.13-holidays-0.107-dist \
+  /nix/store/yah9rxm5xvrw0m0h9n6bl0n48aq09frq-python3.14-prophet-1.3.0-dist \
+  /nix/store/aafs1iyn5cimllkx1q7mmcmy4ydy33zf-python3.14-prophet-1.3.0 \
+  /nix/store/v2c8s8m4xwdf4iwk31xxc5nf0fgzb3kh-python3.13-lingva-5.0.7
 ```
 - `aarch64-linux`
 ```shell
@@ -69,32 +60,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/r6dswavcglicln8carsac9nm54rnc8ig-onedrive-2.5.11-man \
-  /nix/store/f09r076h1i2jzqbp3if7ck5m50c7xl7l-dstep-1.0.4 \
-  /nix/store/f5kvnl2ki4m855gilx61m7q38grrq9v3-dub-1.42.0 \
-  /nix/store/d7vr9qvnyrv4wa7glk6gcda4njydgi9v-dpp-0.6.0 \
-  /nix/store/z23ah1vay070gkw3z1wncim6rxwscs5q-luneta-0.7.4 \
-  /nix/store/zwnjw9qhs6bksm97q4vc9n6j7dmrxhmq-gtkd-3.11.0 \
-  /nix/store/r2gyfdswhxmhb0w8smvh3pbgzlkhdwp1-dscanner-0.15.2 \
-  /nix/store/sdynv9ssx7g3nyc9axg5jq5fq8cn5xgf-onedrive-2.5.11-doc \
-  /nix/store/5dl9r2vj8j8w849c19f72ag9za1sn761-dtools-2.113.0 \
-  /nix/store/8frn6xa4rd9n7k9cs69nv9xnws99i3ii-tumiki-fighters-0.21 \
-  /nix/store/mya8imsdna6c57hdi52vbrwqif0g3d65-ldc-1.43.0-include \
-  /nix/store/s30y64a4r47p3xr3q8208b3qhiwyz3k0-tilix-1.9.6 \
-  /nix/store/5dvi333r1qvcyd3bbrg8cs5rksgwrxp0-onedrivegui-1.3.2-dist \
-  /nix/store/3pvc54iycp6d4q4gbl4r6cp0gmlblhyf-ldc-1.43.0 \
-  /nix/store/h5sx8jmff3c3x7fqzy619zry6ryl9zrc-torus-trooper-0.22 \
-  /nix/store/ypdn2pwc730g42hb7gdjx171w0pi5wcv-onedrive-2.5.11 \
-  /nix/store/spps26903schsmzmqwzk17xcvdjaksa6-onedrivegui-1.3.2 \
-  /nix/store/v8ypwjpmgrj26vsiakki1kjp80025dhv-titanion-0.3 \
-  /nix/store/4k4iawq0l3qba4qm46349gz98zqyi97l-rund-1.0.0 \
-  /nix/store/912dg674h76isbjmj72rvv8wmc4sgw0m-dub-check-hook \
-  /nix/store/wnwrbysjfv6yx2bwvibg009g7q7knmii-dub-build-hook \
-  /nix/store/infq0qbp57501k0sr9av99dngx422wpi-serve-d-0.7.6 \
-  /nix/store/22px35m9syrnrq7xlpmqabz191pq13hn-inochi-session-0.8.7 \
-  /nix/store/jiiizwy4jcljm328hcjl3skad7jdzd39-ddhx-0.13.0 \
-  /nix/store/pb6kcbsi4cksch1xji1ja4i2ih5rzjd4-dfmt-0.15.2 \
-  /nix/store/8m1xsalrwm8vwr1baw4rqhph9fr1c25n-literate-0-unstable-2021-01-22
+  /nix/store/mvf90sg6rgqchcwkhnqnlb5myjvnjhki-python3.14-holidays-0.107 \
+  /nix/store/mrsdpnqxacsm37vyk35b4pacgjc1789s-python3.13-prophet-1.3.0-dist \
+  /nix/store/n2fs6ywm1q4q7542m494r2pfvzspbm2g-python3.14-prophet-1.3.0-dist \
+  /nix/store/j1lwczjk2hi4dpz1kdjj5kxpw6wgvjxc-calcure-3.4 \
+  /nix/store/c1icnj26p7j00xayvqv98hia4bla2al5-python3.14-lingva-5.0.7 \
+  /nix/store/mgizrm5krf12cqnd3z1fvrkk46v625ah-python3.13-prophet-1.3.0 \
+  /nix/store/ns35110p5mi8h986zjq5z13qy00rpl10-python3.14-arelle-2.39.10-doc \
+  /nix/store/g76kqv2xcs1576yy9bxjjan8rzfjhk7q-python3.14-arelle-2.39.10 \
+  /nix/store/rqnh60xqq8b4xwq9gbqq5p02bp3zi1j9-homeassistant-test-workday-2026.10.2 \
+  /nix/store/kpzvpmqrcwjzqkmx0yp81hzgzw7zwq62-python3.14-arelle-2.39.10-dist \
+  /nix/store/640ll9ng22pjqnldv35vlw74allh5yfg-python3.13-holidays-0.107 \
+  /nix/store/4c0p8nb5myzpwmknq4i4gx97k6q1ycb2-python3.13-lingva-5.0.7 \
+  /nix/store/j6yhjc6bj7zk9frsdr4rmy3zkw40czy5-homeassistant-test-holiday-2026.10.2 \
+  /nix/store/41syqkwb9h6c0jmqc7p71lrg2pnaiazg-python3.14-holidays-0.107-dist \
+  /nix/store/kz3p8ymc9w7ng5l2p683rbqpx3jf2him-python3.14-lingva-5.0.7-dist \
+  /nix/store/4vh178d2f1jgicd7pfcszc55rwf6yffv-calcure-3.4-dist \
+  /nix/store/rybz863v9x0j2am4hr57jnrdh5q3p0n1-python3.13-holidays-0.107-dist \
+  /nix/store/j7asy9zgxbizbp6ab5630n9awmv43r68-python3.14-prophet-1.3.0 \
+  /nix/store/viglp3sqfbrfvcin11iy5jgdhj7rdsmh-python3.13-lingva-5.0.7-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -104,108 +88,87 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/svnmhn8q1r70mbb64x6p5003m8jjgapj-dub-check-hook \
-  /nix/store/3qly6a49r509c0i69famc83idq4d35v4-ldc-1.43.0 \
-  /nix/store/l3zy7n86h9hb4iq9g5filv3slkj3d9s2-dub-1.42.0 \
-  /nix/store/c20g7ys9lzw4y5d7qmxbla1nb12nsywy-ddhx-0.13.0 \
-  /nix/store/ixmfbpyka3w7m8jax63l4h59jbrayspk-dscanner-0.15.2 \
-  /nix/store/cbrpnhd01v539ya7dm5dp6i5c2ay211c-rund-1.0.0 \
-  /nix/store/997wkhm222w3nhng91z6lh7g0hrng6s1-gtkd-3.11.0 \
-  /nix/store/bvnyj86bj41k6v3jb5baa0qzk4q7j10z-dub-build-hook \
-  /nix/store/4dz65w30cgqa4yzrjckcclfvrhswp2cx-dstep-1.0.4 \
-  /nix/store/csmr02imrz9w3k3bh76r2niqr4xjjx25-luneta-0.7.4 \
-  /nix/store/7x37nsvy7f2d7ynsl3i101hw6dxkp5vg-dfmt-0.15.2 \
-  /nix/store/rpr9n65rhv31gbj3shc6kb479g2p5r78-ldc-1.43.0-include \
-  /nix/store/46i4i4iq3y3ngngvfv7qr08x5d48rcbg-literate-0-unstable-2021-01-22
+  /nix/store/p8fjxqak5z8jbbp119f7jk15027pzxql-python3.14-prophet-1.3.0 \
+  /nix/store/l90fprwhkwr6gib5naxdhb4fgb7c266g-python3.13-prophet-1.3.0-dist \
+  /nix/store/7pq0kclag6ww8pcv974njln3mpmr4y49-python3.14-arelle-2.39.10-doc \
+  /nix/store/pjnibsx6fh7gp4mrpfqhd3qa1vgy974w-python3.14-holidays-0.107-dist \
+  /nix/store/mhl5d0fqwcg0g78fldcbb0d1b6ahnagw-python3.13-prophet-1.3.0 \
+  /nix/store/71qw0377baqw79s7l0gb55wxksbxg7ia-python3.13-holidays-0.107-dist \
+  /nix/store/1yg0ccq8md2a83vb1pij524csxk0xjjc-python3.13-holidays-0.107 \
+  /nix/store/vb7xsmcvriyxv7yxlyfhpyv1gkn4yr3v-python3.13-lingva-5.0.7-dist \
+  /nix/store/fjgpc4pm5jbakifrldgb0wv9685fvfy2-calcure-3.4 \
+  /nix/store/93q6s9gyxbj5zfa8y7zsxlawcfbmypbp-python3.13-lingva-5.0.7 \
+  /nix/store/pwwvsvpqly0k2gxbd0l2mq590slifjjg-python3.14-arelle-2.39.10-dist \
+  /nix/store/ywdmghiv6a6a5n2n8p3a7rlag8r4kjbi-python3.14-arelle-2.39.10 \
+  /nix/store/vq97mh9byz9dw53cc6i688a38vwa0pdj-python3.14-prophet-1.3.0-dist \
+  /nix/store/71gvd43qxzdzkn29c0asilampdvjmd7s-python3.14-holidays-0.107 \
+  /nix/store/ibss5mx9lj2qspwr5am98h2djc2yxsxj-calcure-3.4-dist \
+  /nix/store/j6libycxfsq622c89dc0b4fdqnsfc439-python3.14-lingva-5.0.7 \
+  /nix/store/74cyq7hryjbi6jpgfqvqissgk1gnmha1-python3.14-lingva-5.0.7-dist
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 4 packages failed to build:
 
-- btdu
-- inochi-creator
+- python313Packages.arelle
+- python313Packages.arelle-headless
+- python314Packages.arelle-headless
+- python314Packages.arelle
 
-  :white_check_mark: 24 packages built:
+  :white_check_mark: 10 packages built:
 
-- dformat
-- ddhx
-- dscanner
-- dstep
-- dtools
-- dub
-- dubBuildHook
-- dubCheckHook
-- dplusplus
-- gtkd
-- inochi-session
-- ldc
-- literate
-- luneta
-- onedrive
-- cheesecutter
-- rund
-- sambamba
-- serve-d
-- titanion
-- torus-trooper
-- tumiki-fighters
-- tilix
-- onedrivegui
+- calcure
+- python313Packages.holidays
+- python313Packages.lingva
+- arelle
+- python314Packages.holidays
+- python314Packages.lingva
+- tests.home-assistant-components.holiday
+- tests.home-assistant-components.workday
+- python313Packages.prophet
+- python314Packages.prophet
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 4 packages failed to build:
 
-- btdu
-- inochi-creator
+- python313Packages.arelle-headless
+- python314Packages.arelle
+- python314Packages.arelle-headless
+- python313Packages.arelle
 
-  :white_check_mark: 22 packages built:
+  :white_check_mark: 10 packages built:
 
-- dplusplus
-- dscanner
-- dstep
-- dtools
-- dub
-- dubBuildHook
-- dubCheckHook
-- dformat
-- ddhx
-- gtkd
-- ldc
-- literate
-- luneta
-- onedrive
-- onedrivegui
-- rund
-- inochi-session
-- tilix
-- serve-d
-- tumiki-fighters
-- titanion
-- torus-trooper
+- calcure
+- python313Packages.holidays
+- python313Packages.lingva
+- arelle
+- python314Packages.holidays
+- python314Packages.lingva
+- tests.home-assistant-components.holiday
+- tests.home-assistant-components.workday
+- python313Packages.prophet
+- python314Packages.prophet
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 3 packages failed to build:
+  :x: 4 packages failed to build:
 
-- dplusplus
-- dtools
-- serve-d
+- python313Packages.arelle
+- python313Packages.arelle-headless
+- python314Packages.arelle
+- python314Packages.arelle-headless
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 8 packages built:
 
-- ddhx
-- dformat
-- dscanner
-- dstep
-- dub
-- dubBuildHook
-- dubCheckHook
-- gtkd
-- ldc
-- literate
-- luneta
-- rund
+- arelle
+- calcure
+- python313Packages.holidays
+- python313Packages.lingva
+- python313Packages.prophet
+- python314Packages.holidays
+- python314Packages.lingva
+- python314Packages.prophet
