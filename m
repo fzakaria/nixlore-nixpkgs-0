@@ -1,65 +1,39 @@
-From: "blenderfreaky" <blenderfreaky@mailbox.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] ivpn-ui: update electron to 44
-Date: Fri, 23 Oct 2026 07:23:47 +0000
-Message-ID: <577695.patch.1b6a624e43ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.lg-rs232-tv: 1.3.0 -> 1.3.1
+Date: Fri, 23 Oct 2026 07:23:48 +0000
+Message-ID: <577695.patch.72f3cee6fdb9@nixpkgs.nixlore.dev>
 In-Reply-To: <577695@nixpkgs.nixlore.dev>
 References: <577695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/1b6a624e43cad2920b24a4069c6b5d3b98fa804e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577695/commits/72f3cee6fdb917da84cbeaae78a57b584e27837b
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/iv/ivpn-ui/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/lg-rs232-tv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/iv/ivpn-ui/package.nix b/pkgs/by-name/iv/ivpn-ui/package.nix
-index 07c12b3d8ef5..ae9b2213245b 100644
---- a/pkgs/by-name/iv/ivpn-ui/package.nix
-+++ b/pkgs/by-name/iv/ivpn-ui/package.nix
-@@ -2,13 +2,16 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
--  electron_42,
-+  electron_44,
-   copyDesktopItems,
-   makeDesktopItem,
-   nix-update-script,
-   makeWrapper,
-   ivpn-service,
- }:
-+let
-+  electron = electron_44;
-+in
- buildNpmPackage (finalAttrs: {
-   pname = "ivpn-ui";
-   version = "3.16.1";
-@@ -40,13 +43,13 @@ buildNpmPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/lg-rs232-tv/default.nix b/pkgs/development/python-modules/lg-rs232-tv/default.nix
+index 2d871e34cb58..69e8171271ab 100644
+--- a/pkgs/development/python-modules/lg-rs232-tv/default.nix
++++ b/pkgs/development/python-modules/lg-rs232-tv/default.nix
+@@ -13,14 +13,14 @@
  
-   postBuild = ''
-     electron_dist="$(mktemp -d)"
--    cp -r ${electron_42.dist}/. "$electron_dist"
-+    cp -r ${electron.dist}/. "$electron_dist"
-     chmod -R u+w "$electron_dist"
+ buildPythonPackage (finalAttrs: {
+   pname = "lg-rs232-tv";
+-  version = "1.3.0";
++  version = "1.3.1";
+   pyproject = true;
  
-     npm exec electron-builder -- \
-       --dir \
-       -c.electronDist="$electron_dist" \
--      -c.electronVersion=${electron_42.version} \
-+      -c.electronVersion=${electron.version} \
-       --config electron-builder.config.js
-   '';
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = "lg-rs232-tv";
+     tag = finalAttrs.version;
+-    hash = "sha256-dnXu5UVqUlKMQTBOsFDa/9Jco2OR07UDR1yhWKftQ4o=";
++    hash = "sha256-nvNEMrcg7qa5WDy90O7I2utsOOffx77sGR6scHKg8WY=";
+   };
  
-@@ -58,7 +61,7 @@ buildNpmPackage (finalAttrs: {
- 
-     install -Dm644 $src/ui/References/Linux/ui/ivpnicon.svg $out/share/icons/hicolor/scalable/apps/ivpn-ui.svg
- 
--    makeWrapper ${lib.getExe electron_42} $out/bin/ivpn-ui \
-+    makeWrapper ${lib.getExe electron} $out/bin/ivpn-ui \
-       --prefix PATH : ${lib.makeBinPath [ ivpn-service ]} \
-       --add-flags $out/share/ivpn-ui/resources/app.asar \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+   postPatch = ''
