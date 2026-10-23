@@ -1,56 +1,188 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] voicevox: 0.25.2 -> 0.26.1; python3Packages.pyhwloc: init at 3.0.1
-Date: Fri, 23 Oct 2026 15:36:51 +0000
-Message-ID: <577922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pyhwloc: init at 3.0.1
+Date: Fri, 23 Oct 2026 15:36:52 +0000
+Message-ID: <577922.patch.eeb5f759f7a6@nixpkgs.nixlore.dev>
+In-Reply-To: <577922@nixpkgs.nixlore.dev>
+References: <577922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577922/commits/eeb5f759f7a6d647a1ebeecdcad99e9801b54367
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the `voicevox` package to `0.26.1`, and bump all related packages to the version used by the `voicevox` package.
-
-Add `python3Packages.pyhwloc`, a python package needed by `voicevox-engine`.
-
-@NixOS/cuda-maintainers could I have a sanity check on the `python3Pac.pyhwloc` packaging. I have not packaged CUDA stuff before.
-CC: `hwloc` maintainers (@fpletz @markuskowa) (in case you want to help co-maintain `pyhwloc`)
-
-(Note: I have not added CUDA support to `voicevox` yet, but might try to do so after this PR is merged)
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. (No AI used)
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577922
-base-commit: c849458bf9ea0d1be5b27401d5992cdc4948a89a
+ .../python-modules/pyhwloc/dedup-libs.patch   |  17 +++
+ .../python-modules/pyhwloc/default.nix        | 124 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 143 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyhwloc/dedup-libs.patch
+ create mode 100644 pkgs/development/python-modules/pyhwloc/default.nix
+
+diff --git a/pkgs/development/python-modules/pyhwloc/dedup-libs.patch b/pkgs/development/python-modules/pyhwloc/dedup-libs.patch
+new file mode 100644
+index 000000000000..63cf5eefd44c
+--- /dev/null
++++ b/pkgs/development/python-modules/pyhwloc/dedup-libs.patch
+@@ -0,0 +1,17 @@
++diff --git a/pyproject.toml b/pyproject.toml
++index 7cb4132..d174534 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -38,12 +38,6 @@ documentation = "https://pyhwloc.readthedocs.io/"
++ [tool.hatch.version]
++ path = "src/pyhwloc/hwloc/__init__.py"
++ 
++-[tool.hatch.build.targets.wheel.force-include]
++-"src/pyhwloc/_lib" = "pyhwloc/_lib"
++-
++-[tool.hatch.build.targets.wheel.shared-data]
++-"src/pyhwloc/_lib" = "pyhwloc/_lib"
++-
++ [tool.hatch.build.targets.wheel.hooks.custom]
++ path = "hatch/hook.py"
++ 
+diff --git a/pkgs/development/python-modules/pyhwloc/default.nix b/pkgs/development/python-modules/pyhwloc/default.nix
+new file mode 100644
+index 000000000000..c6083fd01870
+--- /dev/null
++++ b/pkgs/development/python-modules/pyhwloc/default.nix
+@@ -0,0 +1,124 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  autoconf,
++  automake,
++  libtool,
++
++  cmake,
++  hatchling,
++  packaging,
++
++  pytestCheckHook,
++
++  config,
++  enableCuda ? config.cudaSupport,
++  cudaPackages,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pyhwloc";
++  version = "3.0.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "open-mpi";
++    repo = "pyhwloc";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-aGtwPIOISmx5KHKc40FTQvS0PbIvsYSiqdOxZgrJ+xc=";
++  };
++
++  hwloc_3_src = fetchFromGitHub {
++    owner = "open-mpi";
++    repo = "hwloc";
++    rev = "a8102be90a41b84eee07783b8687098653842894";
++    hash = "sha256-vFsPzTfcr2BeVSrvp1mqg42nm8l7MlmytvvlU5TGQes=";
++  };
++
++  patches = [
++    # the config wants to install pyhwloc.so multiple times and to the wrong location
++    ./dedup-libs.patch
++  ];
++
++  dontUseCmakeConfigure = true;
++
++  env = {
++    PYHWLOC_FETCH_HWLOC = "True";
++    PYHWLOC_WITH_CUDA = if enableCuda then "True" else "False";
++  };
++
++  preConfigure = ''
++    used_rev="${finalAttrs.hwloc_3_src.rev}"
++    expected_rev="$(cat dev/hwloc_version)"
++    if [ "$used_rev" != "$expected_rev" ]; then
++      echo "hwloc src revision is out of date! Should be '$expected_rev'"
++      exit 1
++    fi
++
++    # the directory needs to be writable and autogen.sh needs to be runnable via a shebang
++    cp -r "$hwloc_3_src" ./hwloc-src
++    chmod -R +w ./hwloc-src
++    patchShebangs hwloc-src/autogen.sh
++    export PYHWLOC_HWLOC_SRC_DIR="$(pwd)/hwloc-src"
++  '';
++
++  # Note:
++  # Some features are only present when compiling with hwloc 3.x.x
++  # At the point of packaging hwloc has not made an actual 3.x.x release
++  # Once it's released and the hwloc package inside nixpkgs is updated,
++  # we can use that instead of rebuilding hwloc inside this derivation
++  # The following patch will be needed for a prebuilt hwloc to work properly with pyhwloc:
++  /*
++    postPatch = ''
++      substituteInPlace src/pyhwloc/hwloc/lib.py --replace-fail \
++        'find_library(_get_libname("hwloc"))' \
++        'os.path.join("${lib.getLib hwloc}", "lib", _get_libname("hwloc"))'
++    '';
++  */
++
++  nativeBuildInputs = [
++    # needed for running hwloc-src/autogen.sh
++    autoconf
++    automake
++    libtool
++  ]
++  ++ lib.optionals enableCuda [
++    cudaPackages.cuda_nvcc
++  ];
++
++  build-system = [
++    cmake
++    hatchling
++    packaging
++  ];
++
++  buildInputs = lib.optionals enableCuda [
++    cudaPackages.cuda_cudart
++    cudaPackages.cuda_nvml_dev
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    # hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
++    "tests/test_topology.py::test_get_nbobjs_by_type_with_filter"
++    "tests/test_hwloc/test_core.py::test_get_root_obj"
++  ];
++
++  pythonImportsCheck = [
++    "pyhwloc"
++  ];
++
++  meta = {
++    description = "Python bindings for hwloc";
++    homepage = "https://github.com/open-mpi/pyhwloc";
++    changelog = "https://github.com/open-mpi/pyhwloc/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ tomasajt ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 02eeba3d28cf..b24198c4f4fb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15275,6 +15275,8 @@ self: super: with self; {
+ 
+   pyhumps = callPackage ../development/python-modules/pyhumps { };
+ 
++  pyhwloc = callPackage ../development/python-modules/pyhwloc { };
++
+   pyi2cflash = callPackage ../development/python-modules/pyi2cflash { };
+ 
+   pyialarm = callPackage ../development/python-modules/pyialarm { };
