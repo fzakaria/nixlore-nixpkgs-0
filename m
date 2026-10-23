@@ -1,37 +1,49 @@
-From: "nat" <nat@nekopon.pl>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lunar-client: 3.7.17 -> 3.7.25
-Date: Fri, 23 Oct 2026 10:50:03 +0000
-Message-ID: <577755.patch.5024fe7bcbd9@nixpkgs.nixlore.dev>
-In-Reply-To: <577755@nixpkgs.nixlore.dev>
-References: <577755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] envoy-bin: 1.40.0 -> 1.40.1
+Date: Fri, 23 Oct 2026 10:50:29 +0000
+Message-ID: <577756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577755/commits/5024fe7bcbd9c73c0af9d021c3f8afb9929892a1
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577756
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lunar-client/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes: eMudhra intermediate CA compromise
 
-diff --git a/pkgs/by-name/lu/lunar-client/package.nix b/pkgs/by-name/lu/lunar-client/package.nix
-index 4d8c80897256..41ce92dd7c63 100644
---- a/pkgs/by-name/lu/lunar-client/package.nix
-+++ b/pkgs/by-name/lu/lunar-client/package.nix
-@@ -7,11 +7,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "lunarclient";
--  version = "3.7.17";
-+  version = "3.7.25";
- 
-   src = fetchurl {
--    url = "https://launcherupdates.lunarclientcdn.com/Lunar%20Client-${version}-ow.AppImage";
--    hash = "sha512-qAiOVtqZJMRi1dWPtHhy/MeUAoGcVw+WzUM1U8sSn3Ojf+7SFJgaz451kVKPDyBT0jelwy4bZ6nmaEyiy0wZwQ==";
-+    url = "https://launcher-releases.lunarclientprod.com/master/6e18b5a4f4ebbd4c7ecff572f1700cedce1f248bcb157adce5ec49be9e081a23/Lunar%20Client-3.7.25-ow.AppImage";
-+    hash = "sha512-QNa9MMFBX4VPjsG4PaO5t8UIevwep4f9CwME6/3j/NhG3I1xbM7LSklVZEUGEX7rMy//QbcnCKyzwB7luGXH7A==";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577756
+base-commit: 75ba83324cc35b3e156ac46ee379f38e8f0b1808
