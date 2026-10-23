@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ccache: swap nix-ccache from perl script to writeCBin to avoid LPE
-Date: Fri, 23 Oct 2026 03:39:47 +0000
-Message-ID: <569444.c6356805134@nixpkgs.nixlore.dev>
-In-Reply-To: <569444@nixpkgs.nixlore.dev>
-References: <569444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [Backport staging-26.05] cpython: 3.11.16 -> 3.11.17, 3.12.14 -> 3.12.15, 3.13.15 -> 3.13.16, 3.14.7 -> 3.14.8
+Date: Fri, 23 Oct 2026 07:01:07 +0000
+Message-ID: <569137.c6359402700@nixpkgs.nixlore.dev>
+In-Reply-To: <569137@nixpkgs.nixlore.dev>
+References: <569137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569444#issuecomment-6356805134
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569137#issuecomment-6359402700
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #577644
+@mweinelt: I plan to restart `staging-next-26.05` (hopefully today).  Is this urgent-ish?  26.05 may not have another staging* iteration for a few weeks.
