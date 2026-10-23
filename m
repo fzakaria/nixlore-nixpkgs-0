@@ -1,52 +1,40 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python-registry: fix build failure; python-registry: adopt package
-Date: Fri, 23 Oct 2026 03:44:00 +0000
-Message-ID: <577648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python-registry: fix build failure
+Date: Fri, 23 Oct 2026 03:44:01 +0000
+Message-ID: <577648.patch.3fa699a83b19@nixpkgs.nixlore.dev>
+In-Reply-To: <577648@nixpkgs.nixlore.dev>
+References: <577648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577648/commits/3fa699a83b19ac5a9cfeda6b4031415edaad0c27
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* upstream hardcodes incorrect version in releases, simply patch this line -- https://github.com/williballenthin/python-registry/blob/master/Registry/__init__.py#L18 -- with `version`
-* adopt package as maintainer
+* upstream hardcodes incorrect version in releases, simply patch this
+  line --
+  https://github.com/williballenthin/python-registry/blob/master/Registry/__init__.py#L18
+  -- with `version`
 
 Resolves: #577645
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577648
-base-commit: 3848cc73df978a4184d147b0f80102145b240204
+ pkgs/development/python-modules/python-registry/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/python-registry/default.nix b/pkgs/development/python-modules/python-registry/default.nix
+index 0a4254524c74..0743166617fc 100644
+--- a/pkgs/development/python-modules/python-registry/default.nix
++++ b/pkgs/development/python-modules/python-registry/default.nix
+@@ -20,6 +20,11 @@ buildPythonPackage rec {
+     hash = "sha256-OgRPcyx+NJnbtETMakUT0p8Pb0Qfzgj+qvWtmJksnT8=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace Registry/__init__.py \
++      --replace-fail '1.3.1' '${version}'
++  '';
++
+   pythonRemoveDeps = [ "enum-compat" ];
+ 
+   build-system = [ setuptools ];
