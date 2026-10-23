@@ -1,34 +1,24 @@
-From: "Rine Amakawa" <Misaka13514@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mitmproxy: add Misaka13514 to maintainers
-Date: Fri, 23 Oct 2026 02:08:41 +0000
-Message-ID: <577623.patch.52032cdb9420@nixpkgs.nixlore.dev>
-In-Reply-To: <577623@nixpkgs.nixlore.dev>
-References: <577623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gh: 2.102.1 -> 2.103.0
+Date: Fri, 23 Oct 2026 02:08:42 +0000
+Message-ID: <577624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577623/commits/52032cdb9420d04d62d5ff593fdea0e9850247be
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577624
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mitmproxy/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #577617.
 
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index 797bc68c1a46..de4750aad546 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -159,7 +159,10 @@ buildPythonPackage rec {
-     homepage = "https://mitmproxy.org/";
-     changelog = "https://github.com/mitmproxy/mitmproxy/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ SuperSandro2000 ];
-+    maintainers = with lib.maintainers; [
-+      SuperSandro2000
-+      Misaka13514
-+    ];
-     mainProgram = "mitmproxy";
-   };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577624
+base-commit: 9ed4e5c61b77f3e68dfadfcc314f16bd6319b98f
