@@ -1,25 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "rocky-rose" <rocky-rose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sofka: init at 0.41.0
-Date: Fri, 23 Oct 2026 08:44:36 +0000
-Message-ID: <561890.c6361059950@nixpkgs.nixlore.dev>
-In-Reply-To: <561890@nixpkgs.nixlore.dev>
-References: <561890@nixpkgs.nixlore.dev>
+Subject: Re: linux: aggregateModules fails when external kernel modules lack .ko.cer files
+Date: Fri, 23 Oct 2026 08:50:51 +0000
+Message-ID: <575192.c6361165794@nixpkgs.nixlore.dev>
+In-Reply-To: <575192@nixpkgs.nixlore.dev>
+References: <575192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561890#issuecomment-6361059950
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575192#issuecomment-6361165794
+X-GitHub-Login: rocky-rose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jakuzure The current version of Sofia supports a `completions` subcommand, that would enable something like
-```nix
-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
-      --bash <($out/bin/${finalAttrs.meta.mainProgram} completions bash) \
-      --fish <($out/bin/${finalAttrs.meta.mainProgram} completions fish) \
-      --zsh <($out/bin/${finalAttrs.meta.mainProgram} completions zsh) \
-      --nushell <($out/bin/${finalAttrs.meta.mainProgram} completions nushell)
-  '';
-```
-Which would make the package much more useful.
+I have the same issue with a driver package from the `broadcom_sta` family for my 2011 macBook Pro that I need for WiFi to work. Luckily, @iedame has written a workaround that works for me.
+
+[The line of Rafael Ieda's (@iedame) pull request that worked for me](https://github.com/iedame/nixos-configs/blob/master/modules/nixos/family-laptop.nix#L264)
