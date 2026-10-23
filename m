@@ -1,30 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] everest: 6623 -> 6642
-Date: Fri, 23 Oct 2026 10:11:10 +0000
-Message-ID: <577734.c6362544979@nixpkgs.nixlore.dev>
-In-Reply-To: <577734@nixpkgs.nixlore.dev>
-References: <577734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonic: 0.22.0 -> 0.23.0
+Date: Fri, 23 Oct 2026 10:12:02 +0000
+Message-ID: <577740.c6362559465@nixpkgs.nixlore.dev>
+In-Reply-To: <577740@nixpkgs.nixlore.dev>
+References: <577740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577734#issuecomment-6362544979
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577740#issuecomment-6362559465
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@UlyssesZh wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 577740`
+Commit: [`8e23b212b10b48e8274c539b0600df59d7531741`](https://github.com/NixOS/nixpkgs/commit/8e23b212b10b48e8274c539b0600df59d7531741) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e23b212b10b48e8274c539b0600df59d7531741..pull/577740/head))
+Merge: [`e9ff6cd9ed824fd3c3614c51f4c8b9ba383d4c86`](https://github.com/NixOS/nixpkgs/commit/e9ff6cd9ed824fd3c3614c51f4c8b9ba383d4c86)
+
+Logs: https://github.com/autrimpo/nixpkgs-review-gha/actions/runs/39936397712/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gonic
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gonic
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gonic
