@@ -1,19 +1,15 @@
-From: "matt-snider" <matt-snider@users.noreply.github.com>
+From: "cguentherTUChemnitz" <cguentherTUChemnitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jdt-language-server: 1.61.0 -> 1.62.0
-Date: Fri, 23 Oct 2026 11:33:56 +0000
-Message-ID: <576409.r5627647367@nixpkgs.nixlore.dev>
-In-Reply-To: <576409@nixpkgs.nixlore.dev>
-References: <576409@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_latest.tuxedo-drivers: build failure
+Date: Fri, 23 Oct 2026 11:39:47 +0000
+Message-ID: <576266.c6364028313@nixpkgs.nixlore.dev>
+In-Reply-To: <576266@nixpkgs.nixlore.dev>
+References: <576266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576409#pullrequestreview-5627647367
-X-GitHub-Login: matt-snider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576266#issuecomment-6364028313
+X-GitHub-Login: cguentherTUChemnitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested locally and the changes work for me! :+1:
-
-Reviewed-by: matt-snider <matt-snider@users.noreply.github.com>
+So that means, we should aim for https://github.com/AaronErhardt/tuxedo-rs to make a new tag / release that we can version bump here in nixpkgs to properly solve it?
