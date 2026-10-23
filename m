@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmonad-with-packages: use haskellPackages from ghcWithPackages
-Date: Fri, 23 Oct 2026 16:50:45 +0000
-Message-ID: <577917.c6370087409@nixpkgs.nixlore.dev>
-In-Reply-To: <577917@nixpkgs.nixlore.dev>
-References: <577917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl: init at 0.15.15
+Date: Fri, 23 Oct 2026 16:51:21 +0000
+Message-ID: <577912.c6370097641@nixpkgs.nixlore.dev>
+In-Reply-To: <577912@nixpkgs.nixlore.dev>
+References: <577912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577917#issuecomment-6370087409
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577912#issuecomment-6370097641
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3434
+cc @colepearson27 if you want to review this one as well
