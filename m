@@ -1,37 +1,51 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] blink-qt: use cacert bundle instead of vendored CA bundle
+Subject: [PATCH 0/2] python3Packages.hsluv: 5.0.4 -> 5.0.5
 Date: Fri, 23 Oct 2026 20:30:12 +0000
-Message-ID: <578028.c6374117944@nixpkgs.nixlore.dev>
-In-Reply-To: <578028@nixpkgs.nixlore.dev>
-References: <578028@nixpkgs.nixlore.dev>
+Message-ID: <578037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578028#issuecomment-6374117944
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578037
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/hsluv/hsluv-python/compare/v5.0.4...v5.0.5
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Changelog: https://github.com/hsluv/hsluv-python/blob/v5.0.5/CHANGELOG.md
 
-Command: `nixpkgs-review pr 578028`
-Commit: [`ab2fd332cf8e41e83072b9fceddf686f7939f87c`](https://github.com/NixOS/nixpkgs/commit/ab2fd332cf8e41e83072b9fceddf686f7939f87c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab2fd332cf8e41e83072b9fceddf686f7939f87c..pull/578028/head))
-Merge: [`3aefe22924fbb964a9e6931c7f825e32d0f56ded`](https://github.com/NixOS/nixpkgs/commit/3aefe22924fbb964a9e6931c7f825e32d0f56ded)
+## Things done
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/40019068134/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- blink-qt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- blink-qt
+GitHub: https://github.com/NixOS/nixpkgs/pull/578037
+base-commit: aa50d60ca94cceb36247d1a6760b67b8461ec5d0
