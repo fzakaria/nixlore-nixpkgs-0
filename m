@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.39.0 -> 0.40.0
-Date: Fri, 23 Oct 2026 19:58:01 +0000
-Message-ID: <576790.c6373561813@nixpkgs.nixlore.dev>
-In-Reply-To: <576790@nixpkgs.nixlore.dev>
-References: <576790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seerr: 3.5.0 -> 3.5.1
+Date: Fri, 23 Oct 2026 20:56:36 +0000
+Message-ID: <576914.c6374578633@nixpkgs.nixlore.dev>
+In-Reply-To: <576914@nixpkgs.nixlore.dev>
+References: <576914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576790#issuecomment-6373561813
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576914#issuecomment-6374578633
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please let rryantm-bot do this, and kindly stop spamming with the nixpkgs-review noise
+Can we update it anyhow, so that people don't ask if we have that update?
