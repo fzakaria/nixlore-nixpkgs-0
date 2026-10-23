@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuclei-templates: 10.5.0 -> 10.5.1
-Date: Fri, 23 Oct 2026 13:54:24 +0000
-Message-ID: <577881.patch.595cabf16556@nixpkgs.nixlore.dev>
-In-Reply-To: <577881@nixpkgs.nixlore.dev>
-References: <577881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autocorrect: update webpki-roots
+Date: Fri, 23 Oct 2026 13:54:27 +0000
+Message-ID: <577882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577881/commits/595cabf16556876e1788139df9fbe4d774bc23f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577882
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nuclei-templates/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#576544
+```
+patterns: 309
+files=1002 bytes=79328428 findings=1
+autocorrect-2.16.3	/bin/autocorrect	115 roots
+```
+## Things done
 
-diff --git a/pkgs/by-name/nu/nuclei-templates/package.nix b/pkgs/by-name/nu/nuclei-templates/package.nix
-index 44eb8f0c2279..50b17fd65ee8 100644
---- a/pkgs/by-name/nu/nuclei-templates/package.nix
-+++ b/pkgs/by-name/nu/nuclei-templates/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "nuclei-templates";
--  version = "10.5.0";
-+  version = "10.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "nuclei-templates";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ReZpQmagyq2qu6P6yATr51eH9EsVDlVHKBlBdj6mMbM=";
-+    hash = "sha256-A7yY6FCorZq3NzqoyQv+5p8ZKrg3WEoHwKRF2+cWngY=";
-   };
- 
-   installPhase = ''
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/577882
+base-commit: 3eae6a1d68fcffcdf878a68ae7ef5bf8baa22dba
