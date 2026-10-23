@@ -1,112 +1,83 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradient: 2.0.0 -> 2.0.1, gradient-cli: 2.0.0 -> 2.0.1
-Date: Fri, 23 Oct 2026 13:36:55 +0000
-Message-ID: <576763.c6366174564@nixpkgs.nixlore.dev>
-In-Reply-To: <576763@nixpkgs.nixlore.dev>
-References: <576763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] python3Packages.mypy-boto3-*: updates
+Date: Fri, 23 Oct 2026 14:14:08 +0000
+Message-ID: <576752.c6366937616@nixpkgs.nixlore.dev>
+In-Reply-To: <576752@nixpkgs.nixlore.dev>
+References: <576752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576763#issuecomment-6366174564
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576752#issuecomment-6366937616
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[8](https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/39853992060/job/120088986761#step:6:15250)
-  gradient>   stdout ---
-  gradient> 
-  gradient>     running 1 test
-  gradient>     test database::tests::a_database_without_finish_fails_its_test - should panic ... FAILED
-  gradient> 
-  gradient>     failures:
-  gradient> 
-  gradient>     ---- database::tests::a_database_without_finish_fails_its_test stdout ----
-  gradient>     note: panic did not contain expected string
-  gradient>           panic message: "tests need a Postgres 18 behind PGHOST, PGUSER and PGDATABASE: PoolTimedOut"
-  gradient>      expected substring: "finish() did not run"
-  gradient> 
-  gradient>     failures:
-  gradient>         database::tests::a_database_without_finish_fails_its_test
-  gradient> 
-  gradient>     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 26 filtered out; finished in 5.00s
-  gradient>     
-  gradient>   stderr ---
-  gradient> 
-  gradient>     thread 'database::tests::a_database_without_finish_fails_its_test' (74071) panicked at gradient-fixtures/src/database.rs:341:10:
-  gradient>     tests need a Postgres 18 behind PGHOST, PGUSER and PGDATABASE: PoolTimedOut
-  gradient>     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-  gradient> 
-  gradient>   Cancelling due to test failure: 3 tests still running
-  gradient>         FAIL [   5.008s] gradient-fixtures database::tests::a_failing_test_keeps_its_database_without_a_second_panic
-  gradient>   stdout ---
-  gradient> 
-  gradient>     running 1 test
-  gradient>     test database::tests::a_failing_test_keeps_its_database_without_a_second_panic - should panic ... FAILED
-  gradient> 
-  gradient>     failures:
-  gradient> 
-  gradient>     ---- database::tests::a_failing_test_keeps_its_database_without_a_second_panic stdout ----
-  gradient>     note: panic did not contain expected string
-  gradient>           panic message: "tests need a Postgres 18 behind PGHOST, PGUSER and PGDATABASE: PoolTimedOut"
-  gradient>      expected substring: "the test itself failed"
-  gradient> 
-  gradient>     failures:
-  gradient>         database::tests::a_failing_test_keeps_its_database_without_a_second_panic
-  gradient> 
-  gradient>     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 26 filtered out; finished in 5.00s
-  gradient>     
-  gradient>   stderr ---
-  gradient> 
-  gradient>     thread 'database::tests::a_failing_test_keeps_its_database_without_a_second_panic' (74073) panicked at gradient-fixtures/src/database.rs:341:10:
-  gradient>     tests need a Postgres 18 behind PGHOST, PGUSER and PGDATABASE: PoolTimedOut
-  gradient>     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-  gradient> 
-  gradient>         FAIL [   5.007s] gradient-fixtures database::tests::a_finished_database_is_gone
-  gradient>   stdout ---
-  gradient> 
-  gradient>     running 1 test
-  gradient>     test database::tests::a_finished_database_is_gone ... FAILED
-  gradient> 
-  gradient>     failures:
-  gradient> 
-  gradient>     failures:
-  gradient>         database::tests::a_finished_database_is_gone
-  gradient> 
-  gradient>     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 26 filtered out; finished in 5.00s
-  gradient>     
-  gradient>   stderr ---
-  gradient> 
-  gradient>     thread 'database::tests::a_finished_database_is_gone' (74076) panicked at gradient-fixtures/src/database.rs:341:10:
-  gradient>     tests need a Postgres 18 behind PGHOST, PGUSER and PGDATABASE: PoolTimedOut
-  gradient>     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-  gradient> 
-  gradient>         FAIL [   5.006s] gradient-fixtures database::tests::a_test_database_starts_from_the_migrated_template
-  gradient>   stdout ---
-  gradient> 
-  gradient>     running 1 test
-  gradient>     test database::tests::a_test_database_starts_from_the_migrated_template ... FAILED
-  gradient> 
-  gradient>     failures:
-  gradient> 
-  gradient>     failures:
-  gradient>         database::tests::a_test_database_starts_from_the_migrated_template
-  gradient> 
-  gradient>     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 26 filtered out; finished in 5.00s
-  gradient>     
-  gradient>   stderr ---
-  gradient> 
-  gradient>     thread 'database::tests::a_test_database_starts_from_the_migrated_template' (74081) panicked at gradient-fixtures/src/database.rs:341:10:
-  gradient>     tests need a Postgres 18 behind PGHOST, PGUSER and PGDATABASE: PoolTimedOut
-  gradient>     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-  gradient> 
-  gradient> ------------
-  gradient>      Summary [   7.583s] 810/3387 tests run: 806 passed, 4 failed, 20 skipped
-  gradient>         FAIL [   5.008s] gradient-fixtures database::tests::a_database_without_finish_fails_its_test
-  gradient>         FAIL [   5.008s] gradient-fixtures database::tests::a_failing_test_keeps_its_database_without_a_second_panic
-  gradient>         FAIL [   5.007s] gradient-fixtures database::tests::a_finished_database_is_gone
-  gradient>         FAIL [   5.006s] gradient-fixtures database::tests::a_test_database_starts_from_the_migrated_template
-  gradient> warning: 2577/3387 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
-  gradient> error: test run failed
-  error: Cannot build '/nix/store/ps01yyrwscfjiamym70di2rrm5jyhk1b-gradient-2.0.1.drv'.
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576752`
+Commit: `157c0584b0a764a90a64b07cda087fb239ea6111`
+
+---
+### `x86_64-linux`
+
+  ✅ 57 packages built:
+
+- python313Packages.boto3-stubs
+- python313Packages.botocore-stubs
+- python313Packages.mypy-boto3-ecs
+- python313Packages.mypy-boto3-lightsail
+- python313Packages.mypy-boto3-marketplace-catalog
+- python313Packages.mypy-boto3-mediaconvert
+- python313Packages.mypy-boto3-network-firewall
+- python313Packages.mypy-boto3-networkmanager
+- python313Packages.mypy-boto3-opensearchserverless
+- python313Packages.mypy-boto3-polly
+- python313Packages.mypy-boto3-quicksight
+- python313Packages.mypy-boto3-rds
+- python313Packages.mypy-boto3-redshift-data
+- python313Packages.mypy-boto3-stepfunctions
+- python313Packages.types-aiobotocore
+- python314Packages.boto3-stubs
+- python314Packages.botocore-stubs
+- python313Packages.mypy-boto3-lambda
+- python313Packages.mypy-boto3-autoscaling
+- python313Packages.mypy-boto3-kafkaconnect
+- python313Packages.mypy-boto3-cloudwatch
+- python313Packages.mypy-boto3-lexv2-models
+- python314Packages.mypy-boto3-autoscaling
+- python314Packages.mypy-boto3-ecs
+- python314Packages.mypy-boto3-elasticache
+- python314Packages.mypy-boto3-glue
+- python314Packages.mypy-boto3-healthlake
+- python314Packages.mypy-boto3-ivs-realtime
+- python314Packages.mypy-boto3-cleanrooms
+- python314Packages.mypy-boto3-kafkaconnect
+- python314Packages.mypy-boto3-lexv2-models
+- python314Packages.mypy-boto3-lambda
+- python314Packages.mypy-boto3-lightsail
+- python314Packages.mypy-boto3-marketplace-catalog
+- python314Packages.mypy-boto3-mediaconvert
+- python314Packages.mypy-boto3-networkmanager
+- python314Packages.mypy-boto3-network-firewall
+- python314Packages.mypy-boto3-cloudwatch
+- python314Packages.mypy-boto3-polly
+- python314Packages.mypy-boto3-opensearchserverless
+- python314Packages.mypy-boto3-quicksight
+- python314Packages.mypy-boto3-redshift-data
+- python314Packages.mypy-boto3-rds
+- python314Packages.mypy-boto3-stepfunctions
+- python314Packages.types-aiobotocore
+- python313Packages.mypy-boto3-ivs-realtime
+- python313Packages.mypy-boto3-elasticache
+- python314Packages.mypy-boto3-dynamodb
+- python314Packages.mypy-boto3-connect
+- python313Packages.mypy-boto3-connect
+- python313Packages.mypy-boto3-healthlake
+- python314Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-cleanrooms
+- python313Packages.mypy-boto3-dynamodb
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-glue
+- aws-sam-cli
