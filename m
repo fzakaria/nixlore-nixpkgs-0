@@ -1,26 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 0.6.0 -> 0.7.0
-Date: Fri, 23 Oct 2026 21:21:07 +0000
-Message-ID: <577927.rc4364336592@nixpkgs.nixlore.dev>
-In-Reply-To: <577927.rc4363926055@nixpkgs.nixlore.dev>
-References: <577927@nixpkgs.nixlore.dev> <577927.rc4363926055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.99.3 -> 3.99.4
+Date: Fri, 23 Oct 2026 21:21:09 +0000
+Message-ID: <578050.c6374975667@nixpkgs.nixlore.dev>
+In-Reply-To: <578050@nixpkgs.nixlore.dev>
+References: <578050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577927#discussion_r4364336592
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578050#issuecomment-6374975667
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -117,16 +117,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->      owner = "ggml-org";
->      repo = "llama.cpp";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-l6l6JIlIVTaVC6xh5M4fRHFtXsweQuugtkNTWHcZZF4=";
-> +    hash = "sha256-pEDYgI3AMTU+cekvRX7NNt5wddznydQSNuerswvEpsA=";
->    };
->  
->    patches = [
+## `nixpkgs-review` result
 
-No, why would you add such noise to the diffs and the blame graphs?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578050`
+Commit: `d7cb086b569eb97a33fb9fec0638c78b5b84b6b7`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- trufflehog
