@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 26.08 -> 26.09.3
-Date: Fri, 23 Oct 2026 05:49:57 +0000
-Message-ID: <573799.merged.1792734597@nixpkgs.nixlore.dev>
-In-Reply-To: <573799@nixpkgs.nixlore.dev>
-References: <573799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inotify-tools: 4.25.9.0 -> 4.26.270
+Date: Fri, 23 Oct 2026 07:08:49 +0000
+Message-ID: <573758.rc4357025889@nixpkgs.nixlore.dev>
+In-Reply-To: <573758.rc4354414059@nixpkgs.nixlore.dev>
+References: <573758@nixpkgs.nixlore.dev> <573758.rc4354414059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573799
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573758#discussion_r4357025889
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a9b6dc51467e2cb93daf4db1ce5d8a0e88edf73.
+> diff --git a/pkgs/by-name/in/inotify-tools/package.nix b/pkgs/by-name/in/inotify-tools/package.nix
+> @@ -1,28 +1,23 @@
+>  {
+>    lib,
+> -  stdenv,
+> -  autoreconfHook,
+> +  rustPlatform,
+>    fetchFromGitHub,
+>    nix-update-script,
+>    fanotifySupport ? true,
+
+Pulled and squashed. Thank you!
