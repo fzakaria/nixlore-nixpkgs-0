@@ -1,19 +1,15 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadow-tls: update webpki-roots
-Date: Fri, 23 Oct 2026 13:29:07 +0000
-Message-ID: <577849.r5628909514@nixpkgs.nixlore.dev>
-In-Reply-To: <577849@nixpkgs.nixlore.dev>
-References: <577849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] dprint: cherry-pick webpki-roots 0.26.7 -> 1.0.10
+Date: Fri, 23 Oct 2026 13:29:30 +0000
+Message-ID: <577636.c6366024004@nixpkgs.nixlore.dev>
+In-Reply-To: <577636@nixpkgs.nixlore.dev>
+References: <577636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577849#pullrequestreview-5628909514
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577636#issuecomment-6366024004
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: oluceps <oluceps@users.noreply.github.com>
+Conflicts with https://github.com/NixOS/nixpkgs/pull/577677. I'll rebase.
