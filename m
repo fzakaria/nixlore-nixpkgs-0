@@ -1,19 +1,19 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-recoveryservices: 4.1.0 -> 4.2.0
-Date: Fri, 23 Oct 2026 10:29:28 +0000
-Message-ID: <554230.r5627011173@nixpkgs.nixlore.dev>
-In-Reply-To: <554230@nixpkgs.nixlore.dev>
-References: <554230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.facetimehd: 0.7.0.2 -> 0.7.2
+Date: Fri, 23 Oct 2026 13:37:05 +0000
+Message-ID: <554322.r5629006394@nixpkgs.nixlore.dev>
+In-Reply-To: <554322@nixpkgs.nixlore.dev>
+References: <554322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554230#pullrequestreview-5627011173
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554322#pullrequestreview-5629006394
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Tested, works on a 2015 Macbook Air.
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Reviewed-by: nullcubee <nullcubee@users.noreply.github.com>
