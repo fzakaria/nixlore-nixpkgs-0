@@ -1,29 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.flashinfer-jit-cache: init at 0.7.2
-Date: Fri, 23 Oct 2026 16:49:03 +0000
-Message-ID: <574632.c6370055699@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 16:51:39 +0000
+Message-ID: <574632.r5631645583@nixpkgs.nixlore.dev>
 In-Reply-To: <574632@nixpkgs.nixlore.dev>
 References: <574632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574632#issuecomment-6370055699
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574632#pullrequestreview-5631645583
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Good enough for now, let’s get you unblocked.
 
-Command: `nixpkgs-review pr 574632 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; cudaCapabilities = [ "8.9" ]; }' --additional-package python314Packages.flashinfer-jit-cache.gpuCheck --additional-package python313Packages.flashinfer-jit-cache.gpuCheck`
-Commit: `8e89b89ad1d0d2e59d980e13031f05ea3d8452d8`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python313Packages.flashinfer-jit-cache.gpuCheck (python314Packages.flashinfer-jit-cache.gpuCheck)
-- python314Packages.flashinfer-jit-cache
-- python313Packages.flashinfer-jit-cache
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
