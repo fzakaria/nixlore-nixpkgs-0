@@ -1,68 +1,109 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ccache: swap nix-ccache from perl script to writeCBin to avoid LPE
-Date: Fri, 23 Oct 2026 03:39:45 +0000
-Message-ID: <577644.patch.c511d07d4c0e@nixpkgs.nixlore.dev>
-In-Reply-To: <577644@nixpkgs.nixlore.dev>
-References: <577644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] dprint: cherry-pick webpki-roots 0.26.7 -> 1.0.10
+Date: Fri, 23 Oct 2026 03:40:12 +0000
+Message-ID: <577636.c6356810102@nixpkgs.nixlore.dev>
+In-Reply-To: <577636@nixpkgs.nixlore.dev>
+References: <577636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577644/commits/c511d07d4c0e502659b8dd163792072ce6745e9f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577636#issuecomment-6356810102
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 32ed9a733d60d808805fbaf341cf7ec2ddf43d38)
----
- nixos/modules/programs/ccache.nix | 37 ++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/programs/ccache.nix b/nixos/modules/programs/ccache.nix
-index 4f6b5259afb9..0651e37a2a36 100644
---- a/nixos/modules/programs/ccache.nix
-+++ b/nixos/modules/programs/ccache.nix
-@@ -55,20 +55,31 @@ in
-         inherit (cfg) owner group;
-         setuid = false;
-         setgid = true;
--        source = pkgs.writeScript "nix-ccache.pl" ''
--          #!${pkgs.perl}/bin/perl
-+        source = lib.getExe (
-+          (pkgs.writeCBin "nix-ccache" ''
-+            #include <err.h>
-+            #include <regex.h>
-+            #include <unistd.h>
- 
--          %ENV=( CCACHE_DIR => '${cfg.cacheDir}' );
--          sub untaint {
--            my $v = shift;
--            return '-C' if $v eq '-C' || $v eq '--clear';
--            return '-V' if $v eq '-V' || $v eq '--version';
--            return '-s' if $v eq '-s' || $v eq '--show-stats';
--            return '-z' if $v eq '-z' || $v eq '--zero-stats';
--            exec('${pkgs.ccache}/bin/ccache', '-h');
--          }
--          exec('${pkgs.ccache}/bin/ccache', map { untaint $_ } @ARGV);
--        '';
-+            #define CCACHE "${lib.getExe pkgs.ccache}"
-+
-+            int main(int argc, char *argv[]) {
-+              regex_t allowed;
-+              if (regcomp(&allowed, "^(-[CVsz]|--(clear|version|show-stats|zero-stats))$", REG_EXTENDED | REG_NOSUB))
-+                err(1, "regcomp");
-+
-+              // if any arg isn't on the allowlist, run `ccache` w/o args
-+              for (int i = 1; i < argc; i++)
-+                if (regexec(&allowed, argv[i], 0, nullptr, 0))
-+                  argv[1] = nullptr;
-+
-+              argv[0] = CCACHE;
-+              execve(CCACHE, argv, (char *[]){ "CCACHE_DIR=${cfg.cacheDir}", nullptr });
-+              err(127, CCACHE);
-+            }
-+          '').overrideAttrs
-+            { env.NIX_CFLAGS_COMPILE = "-std=c23"; }
-+        );
-       };
-     })
- 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 577636`
+Commit: `284106c5ed0ba57758e46f9aed06c15e40425cd6`
+
+---
+### `x86_64-linux`
+
+  ✅ 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-biome
+
+---
+### `aarch64-linux`
+
+  ✅ 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+
+---
+### `aarch64-darwin` (sandbox=true)
+
+  ✅ 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-darwin` (sandbox=false)
+
+  ✅ 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+
+[Built in this run](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/39894749342) (nixpkgs-review 4.0.0)
