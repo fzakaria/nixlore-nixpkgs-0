@@ -1,37 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.urllib3-future: skip tests that are incompatible with python-socks v3
-Date: Fri, 23 Oct 2026 06:01:38 +0000
-Message-ID: <575392.c6358552255@nixpkgs.nixlore.dev>
-In-Reply-To: <575392@nixpkgs.nixlore.dev>
-References: <575392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] easytier: 2.6.4 -> 2.7.0
+Date: Fri, 23 Oct 2026 06:29:48 +0000
+Message-ID: <575504.rc4356780584@nixpkgs.nixlore.dev>
+In-Reply-To: <575504.patch.ffa068ad2450@nixpkgs.nixlore.dev>
+References: <575504@nixpkgs.nixlore.dev> <575504.patch.ffa068ad2450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575392#issuecomment-6358552255
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575504#discussion_r4356780584
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ea/easytier/package.nix b/pkgs/by-name/ea/easytier/package.nix
+> @@ -17,16 +17,25 @@
+> [...]
+>  
+> -  cargoHash = "sha256-c+rOjokrL0U63s1CMfy6KlGI7VoSmtxuQjBNDAagSdg=";
+> +  cargoHash = "sha256-/dVCPkDGgvDEUnCb1EfH2Y0Yn48h4mYuUben0GNwvoo=";
+> +
+> +  patches = [
+> +    # `dep:` in easytier-core drops the implicit `smoltcp` feature that
+> +    # cargo-auditable expects; see rust-secure-code/cargo-auditable#124.
+> +    ./0001-restore-implicit-smoltcp-feature.patch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Please use `fetchpatch2` with the merged commit https://github.com/Tomatosky/EasyTier/commit/6d9adc4fb92329804571d5d204b916628df9b9c4
 
-Command: `nixpkgs-review pr 575392`
-Commit: `c26b61ef7a2c701817de1e3d902f86b407f60047`
 
----
-### `x86_64-linux`
-
-  ✅ 11 packages built:
-
-- calendar-cli
-- errands
-- open-web-calendar
-- gtg
-- python314Packages.caldav
-- python314Packages.niquests
-- python314Packages.urllib3-future
-- python313Packages.urllib3-future
-- python313Packages.niquests
-- python313Packages.caldav
-- tests.home-assistant-components.caldav
+```suggestion
+    # TODO: remove after next release
+    (fetchpatch2 {
+      name = "expose-smoltcp-feature.patch";
+      url = "https://github.com/EasyTier/EasyTier/commit/3a0acccf46eff19c88d372a4b06749eccc9fa708.patch?full_index=1";
+      hash = "sha256-tV7TtBF8WPmVnVYp7KiaS8Ek48Y/6BmRSICF38Q2ESc=";
+    })
+```
