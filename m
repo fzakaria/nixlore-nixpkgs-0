@@ -1,40 +1,36 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perl5Packages.Xapian: enable strictDeps, enable structuredAttrs
-Date: Fri, 23 Oct 2026 19:30:31 +0000
-Message-ID: <578009.patch.206e3ab2a07a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perl5Packages.Xapian: 1.4.27 -> 1.4.31
+Date: Fri, 23 Oct 2026 19:30:32 +0000
+Message-ID: <578009.patch.2ec22bf938b8@nixpkgs.nixlore.dev>
 In-Reply-To: <578009@nixpkgs.nixlore.dev>
 References: <578009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578009/commits/206e3ab2a07ae882cdc3a02e8a7a359b59c2b0dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578009/commits/2ec22bf938b881b5bab2f396dfcf417ee7569da4
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes a warning about a version mismatch with pkgs.xapian
 ---
- pkgs/top-level/perl-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8986e0b13b67..64e529f8962d 100644
+index 64e529f8962d..a36056e738f7 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -38758,7 +38758,8 @@ with self;
+@@ -38753,10 +38753,10 @@ with self;
+ 
+   Xapian = buildPerlModule rec {
+     pname = "Xapian";
+-    version = "1.4.27";
++    version = "1.4.31";
+     src = fetchurl {
        url = "https://oligarchy.co.uk/xapian/${version}/xapian-bindings-${version}.tar.xz";
-       sha256 = "1fhq6rydjymmyn79cdza0j4rmlizrrwmf5mx276rlmwyh085wfxs";
+-      sha256 = "1fhq6rydjymmyn79cdza0j4rmlizrrwmf5mx276rlmwyh085wfxs";
++      hash = "sha256-o4zHukGIzAvSfcc2nwOQZ3IEcIehxU8bkzVdXpEDwwQ=";
      };
--    buildInputs = [ pkgs.xapian ];
-+    nativeBuildInputs = [ pkgs.xapian ];
-+    strictDeps = true;
-     preConfigure = ''
-       # FIXME: doesn't work for cross
-       export PERL_LIB="$out/lib/perl5/site_perl/${perl.version}"
-@@ -38773,6 +38774,7 @@ with self;
-     checkPhase = null;
-     checkTarget = "check";
-     installPhase = null;
-+    __structuredAttrs = true;
-     meta = {
-       description = "Bindings allowing Xapian to be used from Perl";
-       homepage = "https://xapian.org";
+     nativeBuildInputs = [ pkgs.xapian ];
+     strictDeps = true;
