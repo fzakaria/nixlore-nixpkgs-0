@@ -1,110 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mlx-lm: 0.31.3 -> 0.32.2
-Date: Sat, 24 Oct 2026 12:07:26 +0000
-Message-ID: <578299.patch.c560c686f2cd@nixpkgs.nixlore.dev>
-In-Reply-To: <578299@nixpkgs.nixlore.dev>
-References: <578299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dpkg: handle multiple sources in unpack setup-hook
+Date: Sat, 24 Oct 2026 12:09:10 +0000
+Message-ID: <578300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578299/commits/c560c686f2cd83c38b93b281003175a254bd9315
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578300
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ml-explore/mlx-lm/compare/v0.31.3...v0.32.2
+Resolves #456643
 
-Changelog: https://github.com/ml-explore/mlx-lm/releases/tag/v0.32.2
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/mlx-lm/default.nix         | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
-index 842e5c8c6e48..873a9154ec2f 100644
---- a/pkgs/development/python-modules/mlx-lm/default.nix
-+++ b/pkgs/development/python-modules/mlx-lm/default.nix
-@@ -5,6 +5,7 @@
- 
-   # build-system
-   setuptools,
-+  setuptools-scm,
- 
-   # dependencies
-   jinja2,
-@@ -12,19 +13,22 @@
-   numpy,
-   protobuf,
-   pyyaml,
-+  sentencepiece,
-   transformers,
- 
-+  # optional-dependencies
-+  pillow,
-+
-   # tests
-   aiohttp,
-   lm-eval,
-   pytestCheckHook,
--  sentencepiece,
-   writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mlx-lm";
--  version = "0.31.3";
-+  version = "0.32.2";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -32,32 +36,37 @@ buildPythonPackage (finalAttrs: {
-     owner = "ml-explore";
-     repo = "mlx-lm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DPOJfsIucG8mWt4ZKenymCJo/i9Jw+a+iuIygIIYkA8=";
-+    hash = "sha256-xXFzkqA1++4vi5RT7TNyhSTfRzoJ+CS9l31BYZUWOPA=";
-   };
- 
-   build-system = [
-     setuptools
-+    setuptools-scm
-   ];
- 
--  pythonRelaxDeps = [
--    "transformers"
--  ];
-   dependencies = [
-     jinja2
-     mlx
-     numpy
-     protobuf
-     pyyaml
-+    sentencepiece
-     transformers
-   ];
- 
-+  optional-dependencies = {
-+    vision = [
-+      pillow
-+    ];
-+  };
-+
-   nativeCheckInputs = [
-     aiohttp
-     lm-eval
-     pytestCheckHook
--    sentencepiece
-     writableTmpDirAsHomeHook
--  ];
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   pythonImportsCheck = [ "mlx_lm" ];
- 
-@@ -74,6 +83,7 @@ buildPythonPackage (finalAttrs: {
-     # RuntimeError: [metal_kernel] No GPU back-end.
-     "tests/test_losses.py"
-     "tests/test_models.py::TestModels::test_bitnet"
-+    "tests/test_muse_spark.py::TestMuseSpark"
- 
-     # TypeError: 'NoneType' object is not callable
-     "tests/test_models.py::TestModels::test_gated_delta"
+GitHub: https://github.com/NixOS/nixpkgs/pull/578300
+base-commit: 1b8d8c98f876c8a39a799256949d7cc96f6401df
