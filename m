@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zvbi: 0.2.45 -> 0.2.46
-Date: Sat, 24 Oct 2026 14:26:42 +0000
-Message-ID: <578012.c6385381198@nixpkgs.nixlore.dev>
-In-Reply-To: <578012@nixpkgs.nixlore.dev>
-References: <578012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] invidious: 2.20260804.1 -> 2.20261022.0
+Date: Sat, 24 Oct 2026 14:31:22 +0000
+Message-ID: <577943.merged.1792852282@nixpkgs.nixlore.dev>
+In-Reply-To: <577943@nixpkgs.nixlore.dev>
+References: <577943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578012#issuecomment-6385381198
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577943
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #578334
+Merged into release-26.05 as 4dfa74da22a27d79b8921dae153b23018e94ec11.
