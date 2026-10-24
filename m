@@ -1,15 +1,15 @@
-From: "thtrf" <thtrf@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wails: 2.16.0 -> 2.17.0
-Date: Sat, 24 Oct 2026 14:19:54 +0000
-Message-ID: <577467.c6385310283@nixpkgs.nixlore.dev>
-In-Reply-To: <577467@nixpkgs.nixlore.dev>
-References: <577467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.embreex: 4.4.0 -> 4.4.0.post1
+Date: Sat, 24 Oct 2026 16:09:46 +0000
+Message-ID: <577326.merged.1792858186@nixpkgs.nixlore.dev>
+In-Reply-To: <577326@nixpkgs.nixlore.dev>
+References: <577326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577467#issuecomment-6385310283
-X-GitHub-Login: thtrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577326
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- @NixOS/nixpkgs-merge-bot merge
+Merged into master as 46adeb0841b13bb2a97ba8892489c4a7d22b1cb8.
