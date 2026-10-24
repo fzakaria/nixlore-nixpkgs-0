@@ -1,48 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.pyqwest: 0.10.0 -> 0.14.0
-Date: Sat, 24 Oct 2026 12:49:41 +0000
-Message-ID: <578312.patch.1391e9f31317@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.connectrpc: 0.12.1 -> 0.13.0
+Date: Sat, 24 Oct 2026 12:49:42 +0000
+Message-ID: <578312.patch.2a380e33261a@nixpkgs.nixlore.dev>
 In-Reply-To: <578312@nixpkgs.nixlore.dev>
 References: <578312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578312/commits/1391e9f31317b73d83406ff73e8fb145dba5d48c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578312/commits/2a380e33261a93e7a524329303219d279fe0b407
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/curioswitch/pyqwest/compare/v0.10.0...v0.14.0
-
-Changelog: https://github.com/curioswitch/pyqwest/releases/tag/v0.14.0
+Changelog: https://github.com/connectrpc/connect-py/releases/tag/v0.13.0
 ---
- pkgs/development/python-modules/pyqwest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/connectrpc/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyqwest/default.nix b/pkgs/development/python-modules/pyqwest/default.nix
-index 88e637418a62..d3ba45fca856 100644
---- a/pkgs/development/python-modules/pyqwest/default.nix
-+++ b/pkgs/development/python-modules/pyqwest/default.nix
-@@ -13,19 +13,19 @@
+diff --git a/pkgs/development/python-modules/connectrpc/default.nix b/pkgs/development/python-modules/connectrpc/default.nix
+index a0528662ed49..b0c45323abb1 100644
+--- a/pkgs/development/python-modules/connectrpc/default.nix
++++ b/pkgs/development/python-modules/connectrpc/default.nix
+@@ -22,14 +22,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pyqwest";
--  version = "0.10.0";
-+  version = "0.14.0";
+   pname = "connectrpc";
+-  version = "0.12.1";
++  version = "0.13.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "curioswitch";
-     repo = "pyqwest";
+     owner = "connectrpc";
+     repo = "connect-py";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-1TngkJkiYYgPiit+jAzFVbBcHzoRCQyODHkVWLnW5dc=";
-+    hash = "sha256-9Cqp6+mWAg0CqVPySqRqqy1/NXDHjTtzcZnts1KHoi8=";
+-    hash = "sha256-tAI5zk0yzse7463mm78B6VGVnc/WCQ06iKyovWdoRK0=";
++    hash = "sha256-/lT/u/yyLZWkU92MgLFq6v1Jh+78O2WcW9/zqLNPTrc=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-ztlUPsqEJz1WB2pXuoUyyhmUWY6MoWI/gErgg+6Fkcg=";
-+    hash = "sha256-JS/E56sIH8QvXsJu+eLXu7y4ZkFjn73SGgW04IZlX2w=";
-   };
+   postPatch = ''
+@@ -70,6 +70,11 @@ buildPythonPackage (finalAttrs: {
+     "test/test_grpc.py"
+   ];
  
-   # reqwest' http3 feature refuses to compile without these cfgs, which upstream
++  disabledTests = [
++    # importlib.metadata.PackageNotFoundError
++    "test_joint_release_package_versions_match"
++  ];
++
+   meta = {
+     description = "Server and client runtime library for Connect RPC";
+     homepage = "https://github.com/connectrpc/connect-py";
