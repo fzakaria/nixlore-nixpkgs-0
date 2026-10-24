@@ -1,64 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cudatext: 1.237.2.0 -> 1.237.3.0
-Date: Sat, 24 Oct 2026 01:28:32 +0000
-Message-ID: <578127.patch.950e0362f9bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cudatext-gtk: no auto update
+Date: Sat, 24 Oct 2026 01:28:33 +0000
+Message-ID: <578127.patch.044f00f0fc9c@nixpkgs.nixlore.dev>
 In-Reply-To: <578127@nixpkgs.nixlore.dev>
 References: <578127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578127/commits/950e0362f9bd1014e03d96c576f044a4a5305b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578127/commits/044f00f0fc9c613a2fe9e2c30772db53a828b8b4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cudatext/deps.json   | 8 ++++----
- pkgs/by-name/cu/cudatext/package.nix | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/cu/cudatext-gtk/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cu/cudatext/deps.json b/pkgs/by-name/cu/cudatext/deps.json
-index 67c0f90bf56a..067c5b7dfc15 100644
---- a/pkgs/by-name/cu/cudatext/deps.json
-+++ b/pkgs/by-name/cu/cudatext/deps.json
-@@ -16,8 +16,8 @@
-   },
-   "ATSynEdit": {
-     "owner": "Alexey-T",
--    "rev": "2026.10.05",
--    "hash": "sha256-am6sT1e7zzO7oUVNEz09I54Ee6J9p0ErJNlTTu/b/YQ="
-+    "rev": "2026.10.19",
-+    "hash": "sha256-nWSa4F8otYasAJVGSqZVgFVMLA6J2XqYxaDC0VA1hPg="
-   },
-   "ATSynEdit_Cmp": {
-     "owner": "Alexey-T",
-@@ -51,7 +51,7 @@
-   },
-   "bgrabitmap": {
-     "owner": "bgrabitmap",
--    "rev": "v11.6.8",
--    "hash": "sha256-g6ujLtG1JetOuY/bv3MIL/sDq5RIm8fvWyJBlmUwCDA="
-+    "rev": "v11.6.9",
-+    "hash": "sha256-FXD2VHnEEyfuqUNCHCbzQzb+a6zawsKVk5ORxupgqeY="
-   }
- }
-diff --git a/pkgs/by-name/cu/cudatext/package.nix b/pkgs/by-name/cu/cudatext/package.nix
-index 5cda38bdde48..c423fd5fc0f6 100644
---- a/pkgs/by-name/cu/cudatext/package.nix
-+++ b/pkgs/by-name/cu/cudatext/package.nix
-@@ -42,13 +42,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cudatext";
--  version = "1.237.2.0";
-+  version = "1.237.3.0";
+diff --git a/pkgs/by-name/cu/cudatext-gtk/package.nix b/pkgs/by-name/cu/cudatext-gtk/package.nix
+index d2afa68f07f1..18d2e4d48182 100644
+--- a/pkgs/by-name/cu/cudatext-gtk/package.nix
++++ b/pkgs/by-name/cu/cudatext-gtk/package.nix
+@@ -1,3 +1,9 @@
+ { cudatext }:
  
-   src = fetchFromGitHub {
-     owner = "Alexey-T";
-     repo = "CudaText";
-     tag = finalAttrs.version;
--    hash = "sha256-K2GGfgWyXV92s6TEWP4T2qfWFF4QRXmxaaGUoidP8oE=";
-+    hash = "sha256-17cWvMXpJC4fZ4KEBMBF0DzeLczeA8cxeMCnI6MgyN8=";
-   };
- 
-   patches = [
+-cudatext.override { widgetset = "gtk3"; }
++# nixpkgs-update: no auto update
++(cudatext.override { widgetset = "gtk3"; }).overrideAttrs (oldAttrs: {
++  meta = oldAttrs.meta // {
++    # Re-anchor meta.position here so nixpkgs-update sees the opt-out above.
++    inherit (oldAttrs.meta) description;
++  };
++})
