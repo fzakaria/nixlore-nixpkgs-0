@@ -1,52 +1,98 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fbpca: init at 1.0
-Date: Sat, 24 Oct 2026 10:07:42 +0000
-Message-ID: <578253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fbpca: init at 1.0
+Date: Sat, 24 Oct 2026 10:07:43 +0000
+Message-ID: <578253.patch.194b861d58fb@nixpkgs.nixlore.dev>
+In-Reply-To: <578253@nixpkgs.nixlore.dev>
+References: <578253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578253/commits/194b861d58fbc087f39aa4f5316524490dad5b85
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **python3Packages.fbpca: init at 1.0**
-  - Fast randomized PCA/SVD/eigendecompositions (Facebook): https://github.com/facebookarchive/fbpca
-
-_AI disclosure: the code, commit messages and this description were written with Claude Code (claude-opus-5-5); commits carry an `Assisted-by:` trailer. Opened as a draft until I have reviewed it._
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578253
-base-commit: cd4953e27c9d5edcb68dc84619847959fa50f3d7
+ .../python-modules/fbpca/default.nix          | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fbpca/default.nix
+
+diff --git a/pkgs/development/python-modules/fbpca/default.nix b/pkgs/development/python-modules/fbpca/default.nix
+new file mode 100644
+index 000000000000..667a7bb8e5fc
+--- /dev/null
++++ b/pkgs/development/python-modules/fbpca/default.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  numpy,
++  scipy,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "fbpca";
++  version = "1.0";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  # The GitHub repository (archived) has no tags
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-FQZ3ZCR5Zj8xf9u14G2rP5hyHPcDG7SoQRPXpjHEctE=";
++  };
++
++  # Recent scipy versions keep the product of dia_matrix objects as a (non-subscriptable)
++  # dia_matrix in a test helper
++  postPatch = ''
++    substituteInPlace fbpca.py \
++      --replace-fail \
++        "A = A[np.random.permutation(m), :]" \
++        "A = A.tocsr()[np.random.permutation(m), :]"
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    numpy
++    scipy
++  ];
++
++  pythonImportsCheck = [ "fbpca" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  # The unittest test cases live in the module itself
++  enabledTestPaths = [ "fbpca.py" ];
++
++  meta = {
++    description = "Fast computations of PCA/SVD/eigendecompositions via randomized methods";
++    homepage = "https://github.com/facebookarchive/fbpca";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3c5ababd40d5..638fb5101503 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6067,6 +6067,8 @@ self: super: with self; {
+ 
+   favicon = callPackage ../development/python-modules/favicon { };
+ 
++  fbpca = callPackage ../development/python-modules/fbpca { };
++
+   fe25519 = callPackage ../development/python-modules/fe25519 { };
+ 
+   feather-format = callPackage ../development/python-modules/feather-format { };
