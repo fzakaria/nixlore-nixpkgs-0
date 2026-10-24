@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-cli: 2026.9.1 -> 2026.10.0
-Date: Sat, 24 Oct 2026 23:27:46 +0000
-Message-ID: <578563.patch.b8234dd39214@nixpkgs.nixlore.dev>
-In-Reply-To: <578563@nixpkgs.nixlore.dev>
-References: <578563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.faust-cchardet: 2.2.1 -> 3.2.0
+Date: Sat, 24 Oct 2026 23:29:33 +0000
+Message-ID: <578564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578563/commits/b8234dd392144d0b19b56d5d133e2a06dd3d3e77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578564
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitwarden-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/faust-streaming/cChardet/compare/v2.2.1...v3.2.0
 
-diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-index 2f9cc1e40f71..858651920928 100644
---- a/pkgs/by-name/bi/bitwarden-cli/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
-@@ -14,13 +14,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "bitwarden-cli";
--  version = "2026.9.1";
-+  version = "2026.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     tag = "cli-v${finalAttrs.version}";
--    hash = "sha256-Ag3hTOvIRf9CwfzTvhICKV9ols+yd16rvSqC66QRbOs=";
-+    hash = "sha256-VCOX7j9XHxfYeKoIpRA9NCifm+PKfsnZzSpaA4F9bh4=";
-   };
- 
-   postPatch = ''
-@@ -31,7 +31,7 @@ buildNpmPackage (finalAttrs: {
-   nodejs = nodejs_22;
-   npmDepsFetcherVersion = 2;
- 
--  npmDepsHash = "sha256-JI5U4Q7zrF7UZXxVtsaJRJK6QAuLQuievd0z1/3GJfE=";
-+  npmDepsHash = "sha256-Ygom2n78W7voqar+i+l7dOjDIfrWMvR++oC8SiGOAS8=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     perl
+Changelog: https://github.com/faust-streaming/cChardet/blob/v3.2.0/CHANGES.rst
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578564
+base-commit: 106021b46b67c6f173760cdd6db75c54ea9dc08a
