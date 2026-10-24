@@ -1,17 +1,15 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoneminder: use cacert bundle instead of vendored CakePHP CA bundle
-Date: Sat, 24 Oct 2026 09:09:21 +0000
-Message-ID: <577804.r5637655146@nixpkgs.nixlore.dev>
-In-Reply-To: <577804@nixpkgs.nixlore.dev>
-References: <577804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybugdb: fix build with GCC 16
+Date: Sat, 24 Oct 2026 09:22:07 +0000
+Message-ID: <577903.c6382492256@nixpkgs.nixlore.dev>
+In-Reply-To: <577903@nixpkgs.nixlore.dev>
+References: <577903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577804#pullrequestreview-5637655146
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577903#issuecomment-6382492256
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: peat-psuwit <peat-psuwit@users.noreply.github.com>
+Fixes https://hydra.nixos.org/job/nixpkgs/unstable/ladybugdb.x86_64-linux
