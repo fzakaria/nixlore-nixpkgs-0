@@ -1,31 +1,49 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rom: init at 0.3.1
-Date: Sat, 24 Oct 2026 18:52:32 +0000
-Message-ID: <578391.rc4368131392@nixpkgs.nixlore.dev>
-In-Reply-To: <578391.patch.4c188743c599@nixpkgs.nixlore.dev>
-References: <578391@nixpkgs.nixlore.dev> <578391.patch.4c188743c599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.asyncwhois: 1.1.14 -> 1.1.15
+Date: Sat, 24 Oct 2026 18:52:53 +0000
+Message-ID: <578395.c6388184271@nixpkgs.nixlore.dev>
+In-Reply-To: <578395@nixpkgs.nixlore.dev>
+References: <578395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578391#discussion_r4368131392
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578395#issuecomment-6388184271
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rom/package.nix b/pkgs/by-name/ro/rom/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-92cikSkMicuSv8eK7J6J8BEnjnxKNQmKtVCS5OPGyhM=";
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "A flamboyant output monitor for the Nix build tool";
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
-    description = "Flamboyant output monitor for the Nix build tool";
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-iirc Nixpkgs guidelines state you should avoid indefinite articles.
+Command: `nixpkgs-review pr 578395`
+Commit: [`218d13c2358ebf571ee50363bb695291a0a3e533`](https://github.com/NixOS/nixpkgs/commit/218d13c2358ebf571ee50363bb695291a0a3e533) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/218d13c2358ebf571ee50363bb695291a0a3e533..pull/578395/head))
+Merge: [`d059c9f1990645bf11b8bcab0b9ab1ecf533289d`](https://github.com/NixOS/nixpkgs/commit/d059c9f1990645bf11b8bcab0b9ab1ecf533289d)
+
+Triggered by @fabaff (116184)
+Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/40122175187/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- python314Packages.asyncwhois
+- python313Packages.asyncwhois
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- python314Packages.asyncwhois
+- python313Packages.asyncwhois
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.asyncwhois
+- python314Packages.asyncwhois
