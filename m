@@ -1,52 +1,47 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gvfs: remove libgcrypt dependency
-Date: Sat, 24 Oct 2026 14:16:06 +0000
-Message-ID: <578332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gvfs: remove libgcrypt dependency
+Date: Sat, 24 Oct 2026 14:16:07 +0000
+Message-ID: <578332.patch.59a109a7a78b@nixpkgs.nixlore.dev>
+In-Reply-To: <578332@nixpkgs.nixlore.dev>
+References: <578332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578332/commits/59a109a7a78bedd25f58ce8f6b6f50e8d5ac080c
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's remove the unused libgcrypt dependency, as sourcecode grep shows that it is only used for the AFP file system:
-https://github.com/search?q=repo%3AGNOME%2Fgvfs+gcrypt&type=code
-And AFP is disabled at build-time and deprecated:
-https://github.com/GNOME/gvfs/blob/1c4508545b4814672f43c048b835136606c800cb/meson_options.txt#L9
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is doen as libgcrypt is only used fro AFP and AFP was disabled recently: https://github.com/GNOME/gvfs/blob/1c4508545b4814672f43c048b835136606c800cb/meson_options.txt#L9
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578332
-base-commit: 912e9b0bb707f5bfc824353c55ba1e004e0c0137
+ pkgs/by-name/gv/gvfs/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gv/gvfs/package.nix b/pkgs/by-name/gv/gvfs/package.nix
+index b681e59170e0..a325a1b12c83 100644
+--- a/pkgs/by-name/gv/gvfs/package.nix
++++ b/pkgs/by-name/gv/gvfs/package.nix
+@@ -12,7 +12,6 @@
+   udevSupport ? stdenv.hostPlatform.isLinux,
+   libgudev,
+   udisks,
+-  libgcrypt,
+   libcap,
+   polkit,
+   libgphoto2,
+@@ -77,7 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     glib
+-    libgcrypt
+     dbus
+     libgphoto2
+     avahi
+@@ -111,6 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
+   mesonFlags = [
+     "-Dsystemduserunitdir=${placeholder "out"}/lib/systemd/user"
+     "-Dtmpfilesdir=no"
++    "-Dgcrypt=false"
+   ]
+   ++ lib.optionals (!udevSupport) [
+     "-Dgudev=false"
