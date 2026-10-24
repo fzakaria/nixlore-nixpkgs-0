@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-26.05]_distro-info-data:_0.70?= =?utf-8?q?_=E2=86=92_2026.10.12-1;_python3Packages.distro-info:_1.14_?= =?utf-8?q?=E2=86=92_1.20?=
-Date: Sat, 24 Oct 2026 04:59:29 +0000
-Message-ID: <578171.c6380125285@nixpkgs.nixlore.dev>
-In-Reply-To: <578171@nixpkgs.nixlore.dev>
-References: <578171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ucloud_ucloud: 1.46.0 -> 1.48.0
+Date: Sat, 24 Oct 2026 05:01:46 +0000
+Message-ID: <578117.merged.1792818106@nixpkgs.nixlore.dev>
+In-Reply-To: <578117@nixpkgs.nixlore.dev>
+References: <578117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578171#issuecomment-6380125285
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578117
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andersk wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: andersk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as dcbf805c8926dab6999ffbddb767f2205c3bd912.
