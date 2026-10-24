@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.12.40 -> 8.12.42
-Date: Sat, 24 Oct 2026 00:12:57 +0000
-Message-ID: <576689.merged.1792800777@nixpkgs.nixlore.dev>
-In-Reply-To: <576689@nixpkgs.nixlore.dev>
-References: <576689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] claude-code: use only the system CA store
+Date: Sat, 24 Oct 2026 00:13:12 +0000
+Message-ID: <576578.merged.1792800792@nixpkgs.nixlore.dev>
+In-Reply-To: <576578@nixpkgs.nixlore.dev>
+References: <576578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576689
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576578
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80f17479577c9ab1a3a81f430949c4a55df07a6c.
+Merged into release-26.05 as 11982ed175d049bea674bbd2041ede467be2d80c.
