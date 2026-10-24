@@ -1,40 +1,52 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_yaziPlugins.nord:_0-unstable-2026-02-03_=E2=86=92_0?= =?utf-8?q?-unstable-2026-10-23?=
-Date: Sat, 24 Oct 2026 04:50:19 +0000
-Message-ID: <578169.patch.394c80ffb9d0@nixpkgs.nixlore.dev>
-In-Reply-To: <578169@nixpkgs.nixlore.dev>
-References: <578169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lasuite-docs-collaboration-server: prune deps before install
+Date: Sat, 24 Oct 2026 04:51:31 +0000
+Message-ID: <578170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578169/commits/394c80ffb9d0130d7f1961baf550da828a9af6e4
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578170
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare: https://github.com/stepbrobd/nord.yazi/compare/891f0b3048c21ce48cd73948971ebde7a73b7260...4712015c399cad806572661b0a07b876931e2860
----
- pkgs/by-name/ya/yazi/plugins/nord/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Saves ~1.8GB on install
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/nord/default.nix b/pkgs/by-name/ya/yazi/plugins/nord/default.nix
-index df5c757e3934..91fff6c3c7e6 100644
---- a/pkgs/by-name/ya/yazi/plugins/nord/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/nord/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "nord.yazi";
--  version = "0-unstable-2026-02-03";
-+  version = "0-unstable-2026-10-23";
- 
-   src = fetchFromGitHub {
-     owner = "stepbrobd";
-     repo = "nord.yazi";
--    rev = "891f0b3048c21ce48cd73948971ebde7a73b7260";
--    hash = "sha256-EcHFLYNfK4pOMxZ0anWSDUPmTQoYdAohnVAtn0XSoO8=";
-+    rev = "4712015c399cad806572661b0a07b876931e2860";
-+    hash = "sha256-ngCrjQg95V7T0BY0VXnASuzSZL4L0NrUlQx1tZc/RkM=";
-   };
- 
-   meta = {
+Diff:
+https://github.com/user-attachments/assets/0bb59655-0a3b-4724-8efd-c7168c94cfb2
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578170
+base-commit: 6d30dff0326bb515afa9af6cc9f7b4847cce6059
