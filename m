@@ -1,28 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tilelang: 0.1.13 -> 0.1.15
-Date: Sat, 24 Oct 2026 11:59:17 +0000
-Message-ID: <578287.c6383931680@nixpkgs.nixlore.dev>
-In-Reply-To: <578287@nixpkgs.nixlore.dev>
-References: <578287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202610201 -> 0.1.202610241
+Date: Sat, 24 Oct 2026 12:00:39 +0000
+Message-ID: <578292.merged.1792843239@nixpkgs.nixlore.dev>
+In-Reply-To: <578292@nixpkgs.nixlore.dev>
+References: <578292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578287#issuecomment-6383931680
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578292
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578287 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `4dde8564647e34e61a571ba8af3ae8cf8bb515e5`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.tilelang
-- python313Packages.tilelang
+Merged into master as 208233e50555a56ae392ba82b1e08bfde074340e.
