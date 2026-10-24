@@ -1,76 +1,145 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firm: init at 0.5.0
-Date: Tue, 20 Oct 2026 04:12:13 +0000
-Message-ID: <454086.c6283195643@nixpkgs.nixlore.dev>
-In-Reply-To: <454086@nixpkgs.nixlore.dev>
-References: <454086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrate-limiter: tests cleanup
+Date: Sat, 24 Oct 2026 14:50:50 +0000
+Message-ID: <454074.c6385629316@nixpkgs.nixlore.dev>
+In-Reply-To: <454074@nixpkgs.nixlore.dev>
+References: <454074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454086#issuecomment-6283195643
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454074#issuecomment-6385629316
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
-
-Command: `nixpkgs-review pr 454086`
-Commit: [`d1655a9e3b70c9309021a63e334b3c25d97b21b3`](https://github.com/NixOS/nixpkgs/commit/d1655a9e3b70c9309021a63e334b3c25d97b21b3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1655a9e3b70c9309021a63e334b3c25d97b21b3..pull/454086/head))
-Merge: [`1974f7303006f177c0b00c393e059cf1e16cc5a8`](https://github.com/NixOS/nixpkgs/commit/1974f7303006f177c0b00c393e059cf1e16cc5a8)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39366523364/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/7yylggb63153nrmw9hx69yb4ad6m9aiv-firm-0.5.0
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/f200bnr38fdmca8qil9b0fs7y5ma3scx-firm-0.5.0
+ython3.14-pyrate-limiter> [gw1] [100%] PASSED tests/test_multiprocessing.py::test_mp_bucket_failures
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter> =================================== FAILURES ===================================
+python3.14-pyrate-limiter> ________________________ test_limiter_async_factory_get ________________________
+python3.14-pyrate-limiter> [gw7] linux -- Python 3.14.8 /nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3.14
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter>     @pytest.mark.asyncredis
+python3.14-pyrate-limiter>     @pytest.mark.asyncio
+python3.14-pyrate-limiter>     async def test_limiter_async_factory_get(
+python3.14-pyrate-limiter>     ):
+python3.14-pyrate-limiter>         pytest.importorskip("redis")
+python3.14-pyrate-limiter>         factory = DemoAsyncGetBucketFactory()
+python3.14-pyrate-limiter>         limiter = Limiter(
+python3.14-pyrate-limiter>             factory,
+python3.14-pyrate-limiter>             buffer_ms=5
+python3.14-pyrate-limiter>         )
+python3.14-pyrate-limiter>         item = "demo"
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter> >       await prefilling_bucket(limiter, 0.3, item)
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter> tests/test_limiter.py:308:
+python3.14-pyrate-limiter> _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter> limiter = <pyrate_limiter.limiter.Limiter object at 0x750425f98640>
+python3.14-pyrate-limiter> sleep_interval = 0.3, item = 'demo'
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter>     async def prefilling_bucket(limiter: Limiter, sleep_interval: float, item: str):
+python3.14-pyrate-limiter>         """Pre-filling bucket to the limit before testing
+python3.14-pyrate-limiter>         the time cost might vary depending on the bucket's backend
+python3.14-pyrate-limiter>         - For in-memory bucket, this should be less than a 1ms
+python3.14-pyrate-limiter>         - For external bucket's source ie Redis, this mostly depends on the network latency
+python3.14-pyrate-limiter>         """
+python3.14-pyrate-limiter>         acquire_ok, cost = await async_acquire(limiter, item)
+python3.14-pyrate-limiter>         logger.info("cost = %s", cost)
+python3.14-pyrate-limiter> >       assert cost <= 50
+python3.14-pyrate-limiter>                ^^^^^^^^^^
+python3.14-pyrate-limiter> E       AssertionError
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter> tests/helpers.py:80: AssertionError
+python3.14-pyrate-limiter> ----------------------------- Captured stderr call -----------------------------
+python3.14-pyrate-limiter> INFO:pyrate_limiter:cost = 69
+python3.14-pyrate-limiter> ------------------------------ Captured log call -------------------------------
+python3.14-pyrate-limiter> INFO     pyrate_limiter:helpers.py:79 cost = 69
+python3.14-pyrate-limiter> ____________________ test_limiter_async_factory_get_weight0 ____________________
+python3.14-pyrate-limiter> [gw2] linux -- Python 3.14.8 /nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3.14
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter>     @pytest.mark.asyncredis
+python3.14-pyrate-limiter>     @pytest.mark.asyncio
+python3.14-pyrate-limiter>     async def test_limiter_async_factory_get_weight0(
+python3.14-pyrate-limiter>     ):
+python3.14-pyrate-limiter>         pytest.importorskip("redis")
+python3.14-pyrate-limiter>         factory = DemoAsyncGetBucketFactory()
+python3.14-pyrate-limiter>         limiter = Limiter(
+python3.14-pyrate-limiter>             factory,
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter>             buffer_ms=5
+python3.14-pyrate-limiter>         )
+python3.14-pyrate-limiter>         item = "demo"
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter>         logger.info("If weight = 0, it just passes thru")
+python3.14-pyrate-limiter>         acquire_ok, cost = await async_acquire(limiter, item, blocking=True, weight=0)
+python3.14-pyrate-limiter>         assert acquire_ok
+python3.14-pyrate-limiter>         assert cost <= 10
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter> >       await prefilling_bucket(limiter, 0.3, item)
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter> tests/test_limiter.py:282:
+python3.14-pyrate-limiter> _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter> limiter = <pyrate_limiter.limiter.Limiter object at 0x742e5c7a58b0>
+python3.14-pyrate-limiter> sleep_interval = 0.3, item = 'demo'
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter>     async def prefilling_bucket(limiter: Limiter, sleep_interval: float, item: str):
+python3.14-pyrate-limiter>         """Pre-filling bucket to the limit before testing
+python3.14-pyrate-limiter>         the time cost might vary depending on the bucket's backend
+python3.14-pyrate-limiter>         - For in-memory bucket, this should be less than a 1ms
+python3.14-pyrate-limiter>         - For external bucket's source ie Redis, this mostly depends on the network latency
+python3.14-pyrate-limiter>         """
+python3.14-pyrate-limiter>         acquire_ok, cost = await async_acquire(limiter, item)
+python3.14-pyrate-limiter>         logger.info("cost = %s", cost)
+python3.14-pyrate-limiter> >       assert cost <= 50
+python3.14-pyrate-limiter>                ^^^^^^^^^^
+python3.14-pyrate-limiter> E       AssertionError
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter> tests/helpers.py:80: AssertionError
+python3.14-pyrate-limiter> ----------------------------- Captured stderr call -----------------------------
+python3.14-pyrate-limiter> INFO:pyrate_limiter:If weight = 0, it just passes thru
+python3.14-pyrate-limiter> INFO:pyrate_limiter:cost = 114
+python3.14-pyrate-limiter> ------------------------------ Captured log call -------------------------------
+python3.14-pyrate-limiter> INFO     pyrate_limiter:test_limiter.py:276 If weight = 0, it just passes thru
+python3.14-pyrate-limiter> INFO     pyrate_limiter:helpers.py:79 cost = 114
+python3.14-pyrate-limiter> _____________________ test_factory_leak[create_mp_bucket] ______________________
+python3.14-pyrate-limiter> [gw3] linux -- Python 3.14.8 /nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3.14
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter> create_bucket = <function create_mp_bucket at 0x753cdd64c9e0>
+python3.14-pyrate-limiter> 
+python3.14-pyrate-limiter>     @pytest.mark.asyncio
+python3.14-pyrate-limiter>     async def test_factory_leak(create_bucket):
+python3.14-pyrate-limiter>         bucket1 = await create_bucket([DEFAULT_RATES[0]])
+python3.14-pyrate-limiter>         bucket2 = await create_bucket([DEFAULT_RATES[1]])
+python3.14-pyrate-limiter>         assert id(bucket1) != id(bucket2)
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter>         factory = DemoBucketFactory(auto_leak=True, b1=bucket1, b2=bucket2)
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter>         assert len(factory.buckets) == 2
+python3.14-pyrate-limiter>         logger.info("Factory initiated with %s buckets", len(factory.buckets))
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter>         for item_name in ["b1", "b2", "a1"]:
+python3.14-pyrate-limiter>             for _ in range(3):
+python3.14-pyrate-limiter>                 is_async = False
+python3.14-pyrate-limiter>                 item = factory.wrap_item(item_name)
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter>                 if isawaitable(item):
+python3.14-pyrate-limiter>                     is_async = True
+python3.14-pyrate-limiter>                     item = await item
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter>                 bucket = factory.get(item)
+python3.14-pyrate-limiter>                 put_ok = bucket.put(item)
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter>                 if isawaitable(put_ok):
+python3.14-pyrate-limiter>                     is_async = True
+python3.14-pyrate-limiter>                     put_ok = await put_ok
+python3.14-pyrate-limiter>     
+python3.14-pyrate-limiter>                 assert put_ok
+python3.14-pyrate-limiter>                 sleep(0.1)
 ```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/6948nsyks5d4n0kkvd7fhxww0vh0wkd4-firm-0.5.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- firm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- firm
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- firm
+It seems like this PR causes those build failures sometimes (as far as I understand because of high load), due to re-enabling those tests.
