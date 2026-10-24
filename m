@@ -1,40 +1,30 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.starlette-admin: 1.0.2 -> 1.0.3
-Date: Sat, 24 Oct 2026 15:00:45 +0000
-Message-ID: <578347.patch.62505b97de00@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.reflex: relax towncrier, unbreak
+Date: Sat, 24 Oct 2026 15:00:46 +0000
+Message-ID: <578347.patch.934357c57632@nixpkgs.nixlore.dev>
 In-Reply-To: <578347@nixpkgs.nixlore.dev>
 References: <578347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578347/commits/62505b97de00daf8815d4b01b3b6130cc03555bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578347/commits/934357c576321b0ea9c99ec3e5d72b383c2f933c
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://jowilf.github.io/starlette-admin/changelog/
 ---
- pkgs/development/python-modules/starlette-admin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/reflex/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/starlette-admin/default.nix b/pkgs/development/python-modules/starlette-admin/default.nix
-index 5285ce91eb12..3e952c4f86e1 100644
---- a/pkgs/development/python-modules/starlette-admin/default.nix
-+++ b/pkgs/development/python-modules/starlette-admin/default.nix
-@@ -42,14 +42,14 @@
+diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
+index 9c90ce1a0f8d..2167dac11878 100644
+--- a/pkgs/development/python-modules/reflex/default.nix
++++ b/pkgs/development/python-modules/reflex/default.nix
+@@ -86,6 +86,7 @@ let
  
- buildPythonPackage rec {
-   pname = "starlette-admin";
--  version = "1.0.2";
-+  version = "1.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jowilf";
-     repo = "starlette-admin";
-     tag = version;
--    hash = "sha256-7D7TQZl2edPb4W/Ix0K1qUF8GDTffiFbiPLNOAbpqI0=";
-+    hash = "sha256-eWcACxkTkYJtKuU0oXvIvnsH1DbmlWyvGjgQv/G15uc=";
-   };
- 
-   build-system = [ hatchling ];
+       postPatch = lib.optionalString (pname == "reflex-release") ''
+         substituteInPlace pyproject.toml \
++          --replace-fail '"towncrier >=24.8.0,<26"' '"towncrier"' \
+           --replace-fail '"hatchling == 1.31.0"' '"hatchling"' \
+           --replace-fail '"uv-dynamic-versioning == 0.14.0"' '"uv-dynamic-versioning"'
+       '';
