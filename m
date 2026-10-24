@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muse-code: 1.4.10 -> 1.4.12
-Date: Sat, 24 Oct 2026 14:26:08 +0000
-Message-ID: <578308.merged.1792851968@nixpkgs.nixlore.dev>
-In-Reply-To: <578308@nixpkgs.nixlore.dev>
-References: <578308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] zvbi: 0.2.45 -> 0.2.46
+Date: Sat, 24 Oct 2026 14:26:40 +0000
+Message-ID: <578334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578334
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92f8666618af8450ee49f5cba255c5695bb8ffce.
+Bot-based backport to `staging-26.05`, triggered by a label in #578012.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578334
+base-commit: 72c6c3745d3b99556575091ebba1371ebc154175
