@@ -1,42 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.waterfurnace: 1.9.7 -> 1.10.0
-Date: Sat, 24 Oct 2026 19:52:09 +0000
-Message-ID: <578473.patch.79e747f6d7d2@nixpkgs.nixlore.dev>
-In-Reply-To: <578473@nixpkgs.nixlore.dev>
-References: <578473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.whirlpool-sixth-sense: 2.1.0 -> 2.1.1
+Date: Sat, 24 Oct 2026 19:52:21 +0000
+Message-ID: <578474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578473/commits/79e747f6d7d2ac5641bff041b1a79fa8898e100d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578474
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sdague/waterfurnace/compare/v1.9.7...v1.10.0
+Diff: https://github.com/abmantis/whirlpool-sixth-sense/compare/2.1.0...2.1.1
 
-Changelog: https://github.com/sdague/waterfurnace/blob/v1.10.0/HISTORY.rst
+Changelog: https://github.com/abmantis/whirlpool-sixth-sense/releases/tag/2.1.1
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/waterfurnace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/waterfurnace/default.nix b/pkgs/development/python-modules/waterfurnace/default.nix
-index 51db12bc0d65..0bffdcfa0cd2 100644
---- a/pkgs/development/python-modules/waterfurnace/default.nix
-+++ b/pkgs/development/python-modules/waterfurnace/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "waterfurnace";
--  version = "1.9.7";
-+  version = "1.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sdague";
-     repo = "waterfurnace";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YiLdjK0c1+cx+gHy3nHZcr66q1dXoln1KSXTXvugRTI=";
-+    hash = "sha256-ETQh1aF0bD1i0is03TwsfYLsMg6MWbGNT5Qd9gZfD5U=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/578474
+base-commit: 76076d4001d304ad50c1763de12406434e420ff1
