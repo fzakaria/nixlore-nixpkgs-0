@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.embreex: 4.4.0 -> 4.4.0.post1
-Date: Sat, 24 Oct 2026 16:09:46 +0000
-Message-ID: <577326.merged.1792858186@nixpkgs.nixlore.dev>
-In-Reply-To: <577326@nixpkgs.nixlore.dev>
-References: <577326@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_zeal:_0.8.1_=E2=86=92_?= =?utf-8?q?0.9.1?=
+Date: Sat, 24 Oct 2026 16:28:15 +0000
+Message-ID: <577142.c6386653803@nixpkgs.nixlore.dev>
+In-Reply-To: <577142@nixpkgs.nixlore.dev>
+References: <577142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577326
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577142#issuecomment-6386653803
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46adeb0841b13bb2a97ba8892489c4a7d22b1cb8.
+that's a "major" change, I dont think this should be backported as per policy unless 0.8.1 is broken on 26.05).
