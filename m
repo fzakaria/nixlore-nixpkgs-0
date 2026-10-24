@@ -1,23 +1,17 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.rmlint: fix build
-Date: Sat, 24 Oct 2026 04:31:26 +0000
-Message-ID: <577125.rc4365990170@nixpkgs.nixlore.dev>
-In-Reply-To: <577125.rc4365820826@nixpkgs.nixlore.dev>
-References: <577125@nixpkgs.nixlore.dev> <577125.rc4365820826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dux-calendar: add module
+Date: Sat, 24 Oct 2026 07:06:09 +0000
+Message-ID: <577225.r5637277399@nixpkgs.nixlore.dev>
+In-Reply-To: <577225@nixpkgs.nixlore.dev>
+References: <577225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577125#discussion_r4365990170
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577225#pullrequestreview-5637277399
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rm/rmlint/package.nix b/pkgs/by-name/rm/rmlint/package.nix
-> @@ -45,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    nativeBuildInputs = [
->      pkg-config
-> -    python3.pkgs.sphinx
-> +    buildPackages.python3.pkgs.sphinx
+Approved.
 
-Yes, it does. Updated.
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
