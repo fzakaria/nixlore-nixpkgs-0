@@ -1,56 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rolldown: 1.2.9 -> 1.2.15
-Date: Sat, 24 Oct 2026 16:50:40 +0000
-Message-ID: <578384.patch.3cab2c27311c@nixpkgs.nixlore.dev>
-In-Reply-To: <578384@nixpkgs.nixlore.dev>
-References: <578384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zen-browser: init at 1.23.4b
+Date: Sat, 24 Oct 2026 16:50:42 +0000
+Message-ID: <578360.c6386915198@nixpkgs.nixlore.dev>
+In-Reply-To: <578360@nixpkgs.nixlore.dev>
+References: <578360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578384/commits/3cab2c27311cc7e8aba60bdf4a0441ec59fc5f62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578360#issuecomment-6386915198
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/rolldown/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/ro/rolldown/package.nix b/pkgs/by-name/ro/rolldown/package.nix
-index 5256136a085c..beba63595c93 100644
---- a/pkgs/by-name/ro/rolldown/package.nix
-+++ b/pkgs/by-name/ro/rolldown/package.nix
-@@ -11,7 +11,7 @@
-   rustc,
-   cmake,
-   nix-update-script,
--  version ? "1.2.9",
-+  version ? "1.2.15",
- }:
- let
-   pnpm = pnpm_10.override { nodejs-slim = nodejs-slim_24; };
-@@ -26,13 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "rolldown";
-     repo = "rolldown";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-r6O+W5oduMkLNYWc+3dHOJRM0NvPuuMvE2ddJZXOeM8=";
-+    hash = "sha256-fGPH+Fxumvw2H45VCum/tbEVf8n3bqWlxn7Iob21C3g=";
-   };
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     pname = "rolldown";
-     version = finalAttrs.version;
-     src = finalAttrs.src;
--    hash = "sha256-79cKISF/hp8ouUKap39yqhnr+tLg8QtRt0PF39zjAfs=";
-+    hash = "sha256-PrMdwMyxly/O5PQGDlP8/albwEKuaylp+UHFrSC9jpc=";
-   };
-   pnpmDeps = fetchPnpmDeps {
-     pname = "rolldown";
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-     src = finalAttrs.src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-sMMdFPLkHNNEKO1S9DoyHdpYO33XxElPBGMXXW74m2c=";
-+    hash = "sha256-2zeCf7ALI0+lDCoiOmkXVTtGjx0soMv0xb5QNOj6x4o=";
-   };
- 
-   # cmake is only needed for Rust build (mimalloc-sys), not for a top-level configure
+https://discourse.nixos.org/t/package-request-the-zen-browser/78239/8
