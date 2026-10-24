@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-hub: 2.22.0 -> 2.25.0
-Date: Sat, 24 Oct 2026 17:10:50 +0000
-Message-ID: <577738.c6387125849@nixpkgs.nixlore.dev>
-In-Reply-To: <577738@nixpkgs.nixlore.dev>
-References: <577738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpac: use cacert bundle instead of vendored CA bundle
+Date: Sat, 24 Oct 2026 17:12:10 +0000
+Message-ID: <577803.c6387140001@nixpkgs.nixlore.dev>
+In-Reply-To: <577803@nixpkgs.nixlore.dev>
+References: <577803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577738#issuecomment-6387125849
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577803#issuecomment-6387140001
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BohdanTkachenko wants to merge this PR.
+The failures of dash-mpd-cli and tdarr were already there before this PR: shaka-packager fails with gcc 16 ([NixOS/nixpkgs#571536](https://github.com/NixOS/nixpkgs/issues/571536)), and handbrake builds ffmpeg-full with a patch that no longer applies ([NixOS/nixpkgs#576333](https://github.com/NixOS/nixpkgs/issues/576333), fix in [NixOS/nixpkgs#576407](https://github.com/NixOS/nixpkgs/pull/576407)). Neither failure is related to this PR.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: BohdanTkachenko is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: BohdanTkachenko is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Approved.
