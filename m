@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?=E6=B3=A5=E9=B0=8D?= <Holiu618@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] pywal16: fix build, modernize
-Date: Sat, 24 Oct 2026 11:20:28 +0000
-Message-ID: <578289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pywal16: fix build
+Date: Sat, 24 Oct 2026 11:20:29 +0000
+Message-ID: <578289.patch.7fdd479ad8ea@nixpkgs.nixlore.dev>
+In-Reply-To: <578289@nixpkgs.nixlore.dev>
+References: <578289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578289/commits/7fdd479ad8ea39dd243c315cb52e9145459bca91
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #578146.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f03a7b7435fd70fa4e13f46378f0d2b5c3d0b4dc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578289
-base-commit: d592aacecd3575d7e11de963d9b20dd2ef4db603
+ pkgs/by-name/py/pywal16/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/py/pywal16/package.nix b/pkgs/by-name/py/pywal16/package.nix
+index c476be488dda..db135c7e95ad 100644
+--- a/pkgs/by-name/py/pywal16/package.nix
++++ b/pkgs/by-name/py/pywal16/package.nix
+@@ -44,7 +44,10 @@ python3.pkgs.buildPythonApplication rec {
+   ];
+ 
+   makeWrapperArgs = [
+-    "--prefix PATH : ${lib.makeBinPath ([ imagemagick ] ++ lib.optional withColorz colorz)}"
++    "--prefix"
++    "PATH"
++    ":"
++    "${lib.makeBinPath ([ imagemagick ] ++ lib.optional withColorz colorz)}"
+   ];
+ 
+   postInstall = ''
