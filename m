@@ -1,35 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ogre: 14.6.1 -> 14.6.2
-Date: Sat, 24 Oct 2026 18:56:17 +0000
-Message-ID: <578431.patch.28d11d32d22c@nixpkgs.nixlore.dev>
-In-Reply-To: <578431@nixpkgs.nixlore.dev>
-References: <578431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-import-export: 4.4.1 -> 4.4.3
+Date: Sat, 24 Oct 2026 18:56:27 +0000
+Message-ID: <578313.c6388221215@nixpkgs.nixlore.dev>
+In-Reply-To: <578313@nixpkgs.nixlore.dev>
+References: <578313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578431/commits/28d11d32d22c8fce9b4c3b885ba6e31d5b76be45
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578313#issuecomment-6388221215
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ogre/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/ogre/default.nix b/pkgs/development/libraries/ogre/default.nix
-index 8c675e64d8e5..024e3735d1d1 100644
---- a/pkgs/development/libraries/ogre/default.nix
-+++ b/pkgs/development/libraries/ogre/default.nix
-@@ -121,9 +121,9 @@ let
- in
- {
-   ogre_14 = common {
--    version = "14.6.1";
--    hash = "sha256-Ve35Im5VHCw9KyIXo0fJsUymw+qZunSvuVe/rE63EvA=";
--    # https://github.com/OGRECave/ogre/blob/v14.6.1/Components/Overlay/CMakeLists.txt
-+    version = "14.6.2";
-+    hash = "sha256-dISKCvFDACkD/aiYsAWNIle8aQz43Kb1dy0N58HXZw8=";
-+    # https://github.com/OGRECave/ogre/blob/v14.6.2/Components/Overlay/CMakeLists.txt
-     imguiVersion = "1.92.9b";
-     imguiHash = "sha256-IjW+qddzKu9jOj3QCGhkChVK2UOvwl493ffUIIn/ZVQ=";
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 578313`
+Commit: [`1d12d3d26b8487260b4d97a6216a0c0da9e9b861`](https://github.com/NixOS/nixpkgs/commit/1d12d3d26b8487260b4d97a6216a0c0da9e9b861) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1d12d3d26b8487260b4d97a6216a0c0da9e9b861..pull/578313/head))
+Merge: [`303178e3e7a70711ac7a98e1d58ae5b69b130f26`](https://github.com/NixOS/nixpkgs/commit/303178e3e7a70711ac7a98e1d58ae5b69b130f26)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/40119388785/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- python313Packages.django-import-export
+- python314Packages.django-import-export
+- glitchtip
+- inventree
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- python313Packages.django-import-export
+- python314Packages.django-import-export
+- glitchtip
+- inventree
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.django-import-export
+- python314Packages.django-import-export
