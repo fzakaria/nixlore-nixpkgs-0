@@ -1,31 +1,52 @@
-From: "jan" <hi@4bs3nt.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zen-browser-unwrapped: remove vertical tabs from description
-Date: Sat, 24 Oct 2026 15:55:26 +0000
-Message-ID: <578360.patch.01cb3a71ec81@nixpkgs.nixlore.dev>
-In-Reply-To: <578360@nixpkgs.nixlore.dev>
-References: <578360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swayimg: 5.6 -> 5.7
+Date: Sat, 24 Oct 2026 15:57:21 +0000
+Message-ID: <578361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578360/commits/01cb3a71ec81e2af25b0b95c739737c8b4449e5d
-X-GitHub-Login: 0x4bs3nt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578361
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zen-browser-unwrapped/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/artemsen/swayimg/compare/v5.6...v5.7
+Changelog: https://github.com/artemsen/swayimg/releases/tag/v5.7
 
-diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/package.nix b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
-index ae6cc5f60468..e1103b01b7c2 100644
---- a/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
-+++ b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
-@@ -176,7 +176,7 @@ in
-     };
- 
-     meta = {
--      description = "Firefox-based browser with vertical tabs and workspaces";
-+      description = "Firefox-based browser with workspaces";
-       homepage = "https://zen-browser.app/";
-       changelog = "https://github.com/zen-browser/desktop/releases/tag/${version}";
-       license = lib.licenses.mpl20;
+The refactor commit just re-order dependencies alphabetically, sorry if the diff is a little ugly.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578361
+base-commit: 77ff9eb4d58de791a55eb08ff75e8dd13c1e25f9
