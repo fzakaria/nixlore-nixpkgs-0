@@ -1,13 +1,13 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/paperless: use services.paperless.group option
-Date: Sat, 24 Oct 2026 18:53:34 +0000
-Message-ID: <570679.rc4368134246@nixpkgs.nixlore.dev>
+Date: Sat, 24 Oct 2026 19:04:13 +0000
+Message-ID: <570679.rc4368166901@nixpkgs.nixlore.dev>
 In-Reply-To: <570679.rc4367831990@nixpkgs.nixlore.dev>
 References: <570679@nixpkgs.nixlore.dev> <570679.rc4367831990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570679#discussion_r4368134246
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570679#discussion_r4368166901
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        *)
 > +          echo "Aborting, paperless-manage must be run as `root` or user `${cfg.user}`!" >&2
 
-`runuser` supports supplementary groups; sudo does not.
-@mweinelt Can you weigh in on this? You said on matrix that there should be no hard dependency on sudo (in your opinion) and pointed me towards the netbox script this is based on.
+Either you are root or the correct user. No other use case is supported by runuser and I think that is reasonable.
