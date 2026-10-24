@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepseek-harness: 0.2.1-alpha.3 -> 0.2.1-rc.3
-Date: Sat, 24 Oct 2026 22:42:53 +0000
-Message-ID: <578424.c6390466370@nixpkgs.nixlore.dev>
-In-Reply-To: <578424@nixpkgs.nixlore.dev>
-References: <578424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-dash: 4.26.1 -> 4.26.2
+Date: Sat, 24 Oct 2026 22:42:54 +0000
+Message-ID: <578417.c6390466451@nixpkgs.nixlore.dev>
+In-Reply-To: <578417@nixpkgs.nixlore.dev>
+References: <578417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578424#issuecomment-6390466370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578417#issuecomment-6390466451
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 578424`
-Commit: [`196d30985269bdc0013ea6aab970abd9941389ac`](https://github.com/NixOS/nixpkgs/commit/196d30985269bdc0013ea6aab970abd9941389ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/196d30985269bdc0013ea6aab970abd9941389ac..pull/578424/head))
-Merge: [`5b5987a09e80ec8e54aa1d52e7522ae20687201b`](https://github.com/NixOS/nixpkgs/commit/5b5987a09e80ec8e54aa1d52e7522ae20687201b)
+Command: `nixpkgs-review pr 578417`
+Commit: [`10ec972db8c176e31c3260aec4587c66ff6a4b73`](https://github.com/NixOS/nixpkgs/commit/10ec972db8c176e31c3260aec4587c66ff6a4b73) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10ec972db8c176e31c3260aec4587c66ff6a4b73..pull/578417/head))
+Merge: [`e05a4b241adbcbd1efde4bf6a25ec82a9eec1acc`](https://github.com/NixOS/nixpkgs/commit/e05a4b241adbcbd1efde4bf6a25ec82a9eec1acc)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40138805354/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40138925959/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/0gllavpbmbsndrw0ipp1kcngzps338fl-deepseek-harness-0.2.1-rc.3
+  /nix/store/b2l6784wbm1jxyya75hh0rpvhvzg9ra3-gh-dash-4.26.2
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +42,35 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/p4sfal6zy11kvqq4j7mjs4k0mjsp5j1q-deepseek-harness-0.2.1-rc.3
+  /nix/store/387idwnk6579p7hz73ylysgiy2h25kc0-gh-dash-4.26.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/i54x9b1421g18s1ngynn9bg26j1ykfh7-gh-dash-4.26.2
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- deepseek-harness
+- gh-dash
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- deepseek-harness
+- gh-dash
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gh-dash
