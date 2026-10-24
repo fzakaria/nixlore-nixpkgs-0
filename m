@@ -1,16 +1,17 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: 1.15.4 -> 1.16.1
-Date: Sat, 24 Oct 2026 08:10:09 +0000
-Message-ID: <576090.c6381825756@nixpkgs.nixlore.dev>
-In-Reply-To: <576090@nixpkgs.nixlore.dev>
-References: <576090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: avoid copying up existing file bind mount targets
+Date: Sat, 24 Oct 2026 08:24:37 +0000
+Message-ID: <576316.c6381968559@nixpkgs.nixlore.dev>
+In-Reply-To: <576316@nixpkgs.nixlore.dev>
+References: <576316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576090#issuecomment-6381825756
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576316#issuecomment-6381968559
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-isn't it a duplicate of https://github.com/NixOS/nixpkgs/pull/545258? 
-@yzhou216 you approved both PRs, but we can merge only one
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7838
