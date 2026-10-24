@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fokus: 3.1.3 -> 3.2.0
-Date: Sat, 24 Oct 2026 14:40:18 +0000
-Message-ID: <577978.merged.1792852818@nixpkgs.nixlore.dev>
-In-Reply-To: <577978@nixpkgs.nixlore.dev>
-References: <577978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 32.4.1 -> 32.5.5
+Date: Sat, 24 Oct 2026 14:46:49 +0000
+Message-ID: <577822.c6385587792@nixpkgs.nixlore.dev>
+In-Reply-To: <577822@nixpkgs.nixlore.dev>
+References: <577822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577978
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577822#issuecomment-6385587792
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20db5721107336cd92eb9c86424d1e9b5bc1de03.
+#578342
