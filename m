@@ -1,52 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.confight: migrate to finalAttrs
-Date: Sat, 24 Oct 2026 10:06:57 +0000
-Message-ID: <578250.patch.e72171b39d9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] lxd-image-server: add changelog to meta
+Date: Sat, 24 Oct 2026 10:06:58 +0000
+Message-ID: <578250.patch.88ea6398b0b8@nixpkgs.nixlore.dev>
 In-Reply-To: <578250@nixpkgs.nixlore.dev>
 References: <578250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578250/commits/e72171b39d9b0156292199ad363c85bd7ec704b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578250/commits/88ea6398b0b8491c97857908f96c8c882332e019
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/confight/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/lx/lxd-image-server/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/confight/default.nix b/pkgs/development/python-modules/confight/default.nix
-index 98f5031a9db6..875424f73b2f 100644
---- a/pkgs/development/python-modules/confight/default.nix
-+++ b/pkgs/development/python-modules/confight/default.nix
-@@ -8,7 +8,7 @@
-   toml,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "confight";
-   version = "2.0";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/lx/lxd-image-server/package.nix b/pkgs/by-name/lx/lxd-image-server/package.nix
+index 8a65ad018751..3a7503521fcb 100644
+--- a/pkgs/by-name/lx/lxd-image-server/package.nix
++++ b/pkgs/by-name/lx/lxd-image-server/package.nix
+@@ -15,7 +15,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
    src = fetchFromGitHub {
      owner = "Avature";
-     repo = "confight";
--    tag = version;
+     repo = "lxd-image-server";
+-    rev = finalAttrs.version;
 +    tag = finalAttrs.version;
-     hash = "sha256-3tsTVCtnFk9qNv3oGg96OKoRIke0Q//pW3iZAdh1g4s=";
+     sha256 = "yx8aUmMfSzyWaM6M7+WcL6ouuWwOpqLzODWSdNgwCwo=";
    };
  
-@@ -44,9 +44,9 @@ buildPythonPackage rec {
+@@ -56,6 +56,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
    meta = {
-     description = "Python context manager for managing pid files";
-     homepage = "https://github.com/Avature/confight";
--    changelog = "https://github.com/Avature/confight/releases/tag/${version}";
-+    changelog = "https://github.com/Avature/confight/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
+     description = "Creates and manages a simplestreams lxd image server on top of nginx";
+     homepage = "https://github.com/Avature/lxd-image-server";
++    changelog = "https://github.com/Avature/lxd-image-server/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.unix;
      maintainers = with lib.maintainers; [ mkg20001 ];
-     mainProgram = "confight";
-   };
--}
-+})
