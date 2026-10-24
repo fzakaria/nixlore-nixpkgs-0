@@ -1,49 +1,35 @@
-From: "Grizzlywer" <Grizzlywer@users.noreply.github.com>
+From: "grizzlywer" <grizzlywer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add Grizzlywer
-Date: Sat, 24 Oct 2026 09:53:21 +0000
-Message-ID: <578234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add Grizzlywer
+Date: Sat, 24 Oct 2026 09:53:22 +0000
+Message-ID: <578234.patch.88d543252d6c@nixpkgs.nixlore.dev>
+In-Reply-To: <578234@nixpkgs.nixlore.dev>
+References: <578234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578234/commits/88d543252d6c0ac2e5356a588527bb1ef41c6916
 X-GitHub-Login: Grizzlywer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add myself to the maintainers list.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578234
-base-commit: 17dd0b7a41bb7107ea33f30d869f3f4e8f09fc09
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 22f315496076..867b42265ef8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11019,6 +11019,12 @@
+     github = "grindhold";
+     githubId = 2592640;
+   };
++  Grizzlywer = {
++    name = "Grizzlywer";
++    github = "Grizzlywer";
++    githubId = 86851727;
++    email = "Grizzlywer@proton.me";
++  };
+   grnnja = {
+     email = "grnnja@gmail.com";
+     github = "grnnja";
