@@ -1,49 +1,89 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] amd-debug-tools: enable cysystemd support
-Date: Sat, 24 Oct 2026 18:24:41 +0000
-Message-ID: <578420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cysystemd: init at 2.0.5
+Date: Sat, 24 Oct 2026 18:24:42 +0000
+Message-ID: <578420.patch.ec22f92e7967@nixpkgs.nixlore.dev>
+In-Reply-To: <578420@nixpkgs.nixlore.dev>
+References: <578420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578420/commits/ec22f92e7967050a5582698b6120d7c859c9ec99
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not currently involved enough to maintain this, feel free to pick up and own.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578420
-base-commit: 578beffb071dfa4187b56e5d6dbeac14bab9294c
+ .../python-modules/cysystemd/default.nix      | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cysystemd/default.nix
+
+diff --git a/pkgs/development/python-modules/cysystemd/default.nix b/pkgs/development/python-modules/cysystemd/default.nix
+new file mode 100644
+index 000000000000..1c70c3633af5
+--- /dev/null
++++ b/pkgs/development/python-modules/cysystemd/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  cython,
++  pkgs,
++  nix-update-script,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "cysystemd";
++  version = "2.0.5";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "mosquito";
++    repo = "cysystemd";
++    tag = finalAttrs.version;
++    hash = "sha256-4B+/RLjKjirJsJYvvXlIVNWh5XMn1n05cvuUY/+hUPo=";
++  };
++
++  postPatch = ''
++    substituteInPlace cysystemd/__init__.py --replace-fail '(2, 0, 1)' '(2, 0, 5)'
++  '';
++
++  build-system = [
++    setuptools
++    cython
++  ];
++
++  buildInputs = with pkgs; [
++    systemd
++  ];
++
++  pythonImportsCheck = [
++    "cysystemd"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Systemd wrapper on Cython";
++    homepage = "https://github.com/mosquito/cysystemd";
++    changelog = "https://github.com/mosquito/cysystemd/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0535fa386992..f58826f35545 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3977,6 +3977,8 @@ self: super: with self; {
+ 
+   cysignals = callPackage ../development/python-modules/cysignals { };
+ 
++  cysystemd = callPackage ../development/python-modules/cysystemd { };
++
+   cython = callPackage ../development/python-modules/cython { };
+ 
+   cython-test-exception-raiser =
