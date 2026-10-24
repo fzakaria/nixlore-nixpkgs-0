@@ -1,17 +1,15 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vectorscan: remove sqlite from build inputs
-Date: Sat, 24 Oct 2026 10:24:16 +0000
-Message-ID: <578163.r5637916011@nixpkgs.nixlore.dev>
-In-Reply-To: <578163@nixpkgs.nixlore.dev>
-References: <578163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ttvfast: init at 0.3.0
+Date: Sat, 24 Oct 2026 10:24:17 +0000
+Message-ID: <578241.c6383070497@nixpkgs.nixlore.dev>
+In-Reply-To: <578241@nixpkgs.nixlore.dev>
+References: <578241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578163#pullrequestreview-5637916011
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578241#issuecomment-6383070497
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vlaci <vlaci@users.noreply.github.com>
+@GaetanLepage this is pretty old and unmaintained, is it a dependency for something ?
