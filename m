@@ -1,34 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tika: fix enabledTestPaths
-Date: Sat, 24 Oct 2026 10:20:33 +0000
-Message-ID: <578263.patch.f85ffeb19716@nixpkgs.nixlore.dev>
-In-Reply-To: <578263@nixpkgs.nixlore.dev>
-References: <578263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dataclass-csv: patch version
+Date: Sat, 24 Oct 2026 10:21:09 +0000
+Message-ID: <578256.c6383040881@nixpkgs.nixlore.dev>
+In-Reply-To: <578256@nixpkgs.nixlore.dev>
+References: <578256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578263/commits/f85ffeb19716cc43bb81a76173f16fb1d57b35b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578256#issuecomment-6383040881
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tika/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tika/default.nix b/pkgs/development/python-modules/tika/default.nix
-index 9563fab4ca8b..717cfbaaa771 100644
---- a/pkgs/development/python-modules/tika/default.nix
-+++ b/pkgs/development/python-modules/tika/default.nix
-@@ -29,9 +29,9 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  # Only test that does not require network
-   enabledTestPaths = [
--    "tika/tests/test_from_file_service.py::CreateTest::test_remote_endpoint"
-+    # Only test that does not require network
-+    "tests/test_from_file_service.py::test_remote_endpoint"
-   ];
- 
-   pythonImportsCheck = [ "tika" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578256`
+Commit: `12f1ee991d5a839a7c1a3025755961e97eea98a4`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.dataclass-csv
+- python314Packages.dataclass-csv
