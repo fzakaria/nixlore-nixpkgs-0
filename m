@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ooonea" <ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vtm: 2026.10.05 -> 2026.10.12
-Date: Sat, 24 Oct 2026 01:22:45 +0000
-Message-ID: <578119.patch.d2c28ef5b13f@nixpkgs.nixlore.dev>
-In-Reply-To: <578119@nixpkgs.nixlore.dev>
-References: <578119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nfsd: initialize mountd state files before startup
+Date: Sat, 24 Oct 2026 01:25:43 +0000
+Message-ID: <578120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578119/commits/d2c28ef5b13f791188cd859821122a6c5be85d6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578120
+X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vt/vtm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Create mountd state files after systemd creates its state directory, including when createMountPoints is disabled. Touch preserves existing export state across restarts.
 
-diff --git a/pkgs/by-name/vt/vtm/package.nix b/pkgs/by-name/vt/vtm/package.nix
-index 2ba626a4657e..6dbf1a27c2f8 100644
---- a/pkgs/by-name/vt/vtm/package.nix
-+++ b/pkgs/by-name/vt/vtm/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vtm";
--  version = "2026.10.05";
-+  version = "2026.10.12";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "directvt";
-     repo = "vtm";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-SQL3fBA7/PcHFt603y3f/q0wzhD+0VynTouOuNMrCM4=";
-+    hash = "sha256-5iarTge0IZkO8IuwgtwU+v7CmNJTsJ+/9T6BXRkV3hU=";
-   };
- 
-   nativeBuildInputs = [
+Validated cold startup, repeated restarts and NFS clients in the retained two-machine test. The current upstream module is byte-identical to that tested base. Strict parse and formatting pass.
+
+AI assistance: OpenAI Codex (GPT-6, GPT-6 Luna).
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578120
+base-commit: c89a88d19ca612bfe6cd7386553854534d2c5d55
