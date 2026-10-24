@@ -1,21 +1,36 @@
-From: "HeroBrine1st" <HeroBrine1st@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSEnv: bind /etc/egl to fix EGL on NVIDIA systems
-Date: Sat, 24 Oct 2026 12:04:04 +0000
-Message-ID: <578041.c6383976785@nixpkgs.nixlore.dev>
-In-Reply-To: <578041@nixpkgs.nixlore.dev>
-References: <578041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typecode: fix tests
+Date: Sat, 24 Oct 2026 12:06:47 +0000
+Message-ID: <577741.c6384003244@nixpkgs.nixlore.dev>
+In-Reply-To: <577741@nixpkgs.nixlore.dev>
+References: <577741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578041#issuecomment-6383976785
-X-GitHub-Login: HeroBrine1st
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577741#issuecomment-6384003244
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Uhh, that seems wrong? We should not have anything in /etc/egl, and whatever is setting that up needs to move to /run/opengl-driver. Or are we talking about non-NixOS systems here?
+## `nixpkgs-review` result
 
-Well.. it's quite the contrary
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blob/208233e50555a56ae392ba82b1e08bfde074340e/nixos/modules/hardware/video/nvidia.nix#L694-L701
+Command: `nixpkgs-review pr 577741`
+Commit: `06a7eed8eefa094875bb9d7ea1fb545ca7ff2de9`
 
-It's required in /etc/egl for some applications, another example is gamescope
+---
+### `x86_64-linux`
+
+  ✅ 10 packages built:
+
+- python313Packages.typecode
+- python314Packages.typecode
+- python314Packages.extractcode
+- python314Packages.lookup-license
+- lookup-license
+- python314Packages.scancode-toolkit
+- python313Packages.extractcode
+- python313Packages.lookup-license
+- python313Packages.scancode-toolkit
+- sbom-compliance-tool
