@@ -1,54 +1,66 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.trajeR: remove obsolete patch
-Date: Sat, 24 Oct 2026 22:14:00 +0000
-Message-ID: <578538.patch.d6bb84a79a87@nixpkgs.nixlore.dev>
-In-Reply-To: <578538@nixpkgs.nixlore.dev>
-References: <578538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] intel-llvm: 7.1.1 -> 7.2.0
+Date: Sat, 24 Oct 2026 22:14:40 +0000
+Message-ID: <578539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578538/commits/d6bb84a79a8734c75ea61b25c3660957165611f4
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578539
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix          |  4 ----
- pkgs/development/r-modules/patches/trajeR.patch | 13 -------------
- 2 files changed, 17 deletions(-)
- delete mode 100644 pkgs/development/r-modules/patches/trajeR.patch
+Updates intel-llvm to the next version.
+This also includes a commit to fix intel-llvm's SYCL driver and a commit to avoid building the HTML docs.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 7c2e770203a9..4484c7b649bd 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -3085,10 +3085,6 @@ let
-       ];
-     });
- 
--    trajeR = old.trajeR.overrideAttrs (attrs: {
--      patches = [ ./patches/trajeR.patch ];
--    });
--
-     trigger = old.trigger.overrideAttrs (attrs: {
-       postPatch = ''
-         # https://developer.r-project.org/blosxom.cgi/R-devel/NEWS/2025/01/08#n2025-01-08
-diff --git a/pkgs/development/r-modules/patches/trajeR.patch b/pkgs/development/r-modules/patches/trajeR.patch
-deleted file mode 100644
-index 2424090567a9..000000000000
---- a/pkgs/development/r-modules/patches/trajeR.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/Makevars b/src/Makevars
--index d147226..a79380e 100755
----- a/src/Makevars
--+++ b/src/Makevars
--@@ -19,7 +19,7 @@ PKG_LIBS = $(SHLIB_OPENMP_CXXFLAGS) $(LAPACK_LIBS) $(BLAS_LIBS) $(FLIBS)
-- 
-- # strip debug symbols for smaller Linux binaries
-- strippedLib: $(SHLIB)
---		if test -e "/usr/bin/strip" & test -e "/bin/uname" & [[ `uname` == "Linux" ]] ; \
--+		@if [[ -e "/usr/bin/strip" && -e "/bin/uname" && $(shell uname) == "Linux" ]] ; \
--         then /usr/bin/strip --strip-debug $(SHLIB); fi
-- .phony: strippedLib
-- 
+Changelog: https://github.com/intel/llvm/releases/tag/v7.2.0
+
+The primary patch does the following:
+
+- Rebase gnu-install-dirs.patch
+- Drop the compiler-rt linux/scc.h backport, which is included now
+- Drop the upstreamed libclc rename workaround
+- FetchEmhash.cmake no longer copies files, so it doesn't need NO_SOURCE_PERMISSIONS
+- Avoid defining _LIBCPP_HARDENING_MODE twice (fixes -Werror compilation error)
+- Links to SYCL runtime by absolute path (they're installed in the `lib` output)
+- Fixes the SYCL IPC headers to compile in C++20 mode
+
+This is the first PR of many to get pytorch's XPU backend working in nixpkgs.
+
+Note: This PR is rebased on top of https://github.com/NixOS/nixpkgs/pull/578908 -- merge that first
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578539
+base-commit: 0470df609861fede4cec47148a001f04513bdabc
