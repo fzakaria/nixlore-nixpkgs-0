@@ -1,57 +1,46 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.scipp: use global pybind11_3_0 derivation
-Date: Sat, 24 Oct 2026 16:52:22 +0000
-Message-ID: <578385.patch.ae7677fea265@nixpkgs.nixlore.dev>
-In-Reply-To: <578385@nixpkgs.nixlore.dev>
-References: <578385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greenbone-feed-sync: enable darwin support
+Date: Sat, 24 Oct 2026 16:52:53 +0000
+Message-ID: <578370.c6386937893@nixpkgs.nixlore.dev>
+In-Reply-To: <578370@nixpkgs.nixlore.dev>
+References: <578370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578385/commits/ae7677fea265029a5b4aa64c544bed649850cf36
-X-GitHub-Login: svistoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578370#issuecomment-6386937893
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scipp/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/scipp/default.nix b/pkgs/development/python-modules/scipp/default.nix
-index c39bf6acb7d2..0073b9145092 100644
---- a/pkgs/development/python-modules/scipp/default.nix
-+++ b/pkgs/development/python-modules/scipp/default.nix
-@@ -20,7 +20,7 @@
-   boost,
-   eigen,
-   gtest,
--  pybind11,
-+  pybind11_3_0,
-   onetbb,
- 
-   # tests
-@@ -36,15 +36,6 @@
-   hypothesis,
- }:
- 
--let
--  # https://github.com/scipp/scipp/blob/26.9.0/pyproject.toml#L7-L10
--  pybind11' = pybind11.overridePythonAttrs (old: {
--    version = "3.0.4";
--    src = old.src.override {
--      hash = "sha256-QZKnIOopEDsiRFkc1qQ+DaDHoTNuEEgQVeiAL0sQqak=";
--    };
--  });
--in
- buildPythonPackage (finalAttrs: {
-   pname = "scipp";
-   version = "26.9.0";
-@@ -82,7 +73,8 @@ buildPythonPackage (finalAttrs: {
-     boost
-     eigen
-     gtest
--    pybind11'
-+    # https://github.com/scipp/scipp/blob/v26.9.0/pyproject.toml#L7-L10
-+    pybind11_3_0
-     units-llnl.passthru.top-level
-     onetbb
-   ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 578370`
+Commit: [`297c9505cb0f1f765fd17da25e9d9fd84661df0c`](https://github.com/NixOS/nixpkgs/commit/297c9505cb0f1f765fd17da25e9d9fd84661df0c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/297c9505cb0f1f765fd17da25e9d9fd84661df0c..pull/578370/head))
+Merge: [`d510519a76e4c134776ba20ccc4aa29002a1465f`](https://github.com/NixOS/nixpkgs/commit/d510519a76e4c134776ba20ccc4aa29002a1465f)
+
+Triggered by @fabaff (116184)
+Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/40113319211/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- greenbone-feed-sync
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- greenbone-feed-sync
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- greenbone-feed-sync
