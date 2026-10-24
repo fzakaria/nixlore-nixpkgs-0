@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] libpng12: drop
-Date: Sat, 24 Oct 2026 14:04:21 +0000
-Message-ID: <577920.r5638523131@nixpkgs.nixlore.dev>
-In-Reply-To: <577920@nixpkgs.nixlore.dev>
-References: <577920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-pages: 6.19 -> 6.20
+Date: Sat, 24 Oct 2026 14:14:00 +0000
+Message-ID: <577610.merged.1792851240@nixpkgs.nixlore.dev>
+In-Reply-To: <577610@nixpkgs.nixlore.dev>
+References: <577610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577920#pullrequestreview-5638523131
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577610
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 9b5d50aebb85c465f97664da3bc8f308af56d041.
