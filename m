@@ -1,36 +1,55 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.phx-class-registry: fix build
-Date: Sat, 24 Oct 2026 21:38:32 +0000
-Message-ID: <578517.patch.4af6ddea90fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.phx-class-registry: 5.1.1 -> 5.2.2
+Date: Sat, 24 Oct 2026 21:38:33 +0000
+Message-ID: <578517.patch.e84db6dc3552@nixpkgs.nixlore.dev>
 In-Reply-To: <578517@nixpkgs.nixlore.dev>
 References: <578517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578517/commits/4af6ddea90fd479bd33ca6a886d26ec767de5b51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578517/commits/e84db6dc35529f77ac9986c7bdd82b74f8eb3ffb
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pname was "class-registry", but the distribution is published as
-"phx-class-registry", so pythonMetadataCheckPhase could not find its
-metadata.
+Upstream switched the build backend to hatchling.
+
+Changelog: https://github.com/todofixthis/class-registry/releases/tag/5.2.2
 
 Assisted-by: claude-opus-5-5
 ---
- pkgs/development/python-modules/phx-class-registry/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/phx-class-registry/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/phx-class-registry/default.nix b/pkgs/development/python-modules/phx-class-registry/default.nix
-index 889e38139d2e..ae61e8764eca 100644
+index ae61e8764eca..5d426defda9d 100644
 --- a/pkgs/development/python-modules/phx-class-registry/default.nix
 +++ b/pkgs/development/python-modules/phx-class-registry/default.nix
-@@ -7,7 +7,7 @@
+@@ -2,23 +2,23 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
++  hatchling,
+   pytestCheckHook,
  }:
  
  buildPythonPackage rec {
--  pname = "class-registry";
-+  pname = "phx-class-registry";
-   version = "5.1.1";
+   pname = "phx-class-registry";
+-  version = "5.1.1";
++  version = "5.2.2";
    pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "todofixthis";
+     repo = "class-registry";
+     tag = version;
+-    hash = "sha256-MI63b77ydmhQSbtKovla7BCEUjLF43DW80VABjAVEI0=";
++    hash = "sha256-lZxnZiCR2ZhEUTKH8Udmcp6VvISregGSBmwt5cqdQqo=";
+   };
+ 
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
  
