@@ -1,50 +1,83 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wild-unwrapped: 0.10.0 -> 0.11.0
-Date: Sat, 24 Oct 2026 05:10:36 +0000
-Message-ID: <578173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wild-unwrapped: 0.11.0 -> 0.10.0
+Date: Sat, 24 Oct 2026 05:10:37 +0000
+Message-ID: <578173.patch.94fe3153ef6a@nixpkgs.nixlore.dev>
+In-Reply-To: <578173@nixpkgs.nixlore.dev>
+References: <578173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578173/commits/94fe3153ef6ad376b40dfd4e555067a29e3ac80e
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-https://github.com/wild-linker/wild/releases/tag/0.11.0
-
-Has to disable all the Wasm tests like was done upstream since Nixpkgs is not multi-target, it has a bunch of failures. A good idea would be to add another build test with pkgsCross.wasi32 or something.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578173
-base-commit: dcbf805c8926dab6999ffbddb767f2205c3bd912
+ pkgs/by-name/wi/wild-unwrapped/adapterTest.nix |  6 +-----
+ pkgs/by-name/wi/wild-unwrapped/package.nix     | 13 ++++++++++---
+ 2 files changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/wi/wild-unwrapped/adapterTest.nix b/pkgs/by-name/wi/wild-unwrapped/adapterTest.nix
+index d9254d1fda94..0fdd8e6d509b 100644
+--- a/pkgs/by-name/wi/wild-unwrapped/adapterTest.nix
++++ b/pkgs/by-name/wi/wild-unwrapped/adapterTest.nix
+@@ -102,6 +102,7 @@ in
+     doInstallCheck = false;
+     dontBuild = true;
+     buildType = "debug";
++    cargoCheckType = "debug";
+ 
+     checkInputs = [
+       stdenv.cc.libc.out
+@@ -112,11 +113,6 @@ in
+       taplo
+     ];
+ 
+-    # https://github.com/davidlattimore/wild/discussions/832#discussioncomment-14482948
+-    checkFlags = lib.optionals stdenv.hostPlatform.isAarch64 [
+-      "--skip=integration_test::program_name_71___unresolved_symbols_object_c__"
+-    ];
+-
+     # wild's tests compare the outputs of several different linkers. nixpkgs's
+     # patching and wrappers change the output behavior, so we must make sure
+     # that their behavior is compatible.
+diff --git a/pkgs/by-name/wi/wild-unwrapped/package.nix b/pkgs/by-name/wi/wild-unwrapped/package.nix
+index dc3ddc79f2e2..4af50d5a0698 100644
+--- a/pkgs/by-name/wi/wild-unwrapped/package.nix
++++ b/pkgs/by-name/wi/wild-unwrapped/package.nix
+@@ -11,18 +11,18 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wild-unwrapped";
+-  version = "0.10.0";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wild-linker";
+     repo = "wild";
+     tag = finalAttrs.version;
+-    hash = "sha256-jIkeR68C41jn0A3DjEpbrEYCwuqIS3n0bRed2K6c5iY=";
++    hash = "sha256-2E5W7UmWi9nBoWobZtZ5Td+0qaFSC7gKeF2t8yuZFK4=";
+   };
+ 
+   __structuredAttrs = true;
+ 
+-  cargoHash = "sha256-GWS94lacSiUjE733wlBKVpHHbbimYIV411a812ryL3U=";
++  cargoHash = "sha256-QqSKVBus3D/JkzhxudTtlcQFsY+KQPdWAbnCcf0L2pY=";
+ 
+   cargoBuildFlags = [
+     "-p"
+@@ -39,6 +39,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   env.ZSTD_SYS_USE_PKG_CONFIG = true;
+ 
+   doCheck = false; # Tests are ran in passthru tests
++  checkFlags = [
++    "--skip=wasm/"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
++    # https://github.com/davidlattimore/wild/discussions/832#discussioncomment-14482948
++    "--skip=integration_test::program_name_71___unresolved_symbols_object_c__"
++  ];
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
