@@ -1,15 +1,25 @@
-From: "pizzapim" <pizzapim@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: CA roots compiled into binaries
-Date: Sat, 24 Oct 2026 20:26:18 +0000
-Message-ID: <576544.c6389136838@nixpkgs.nixlore.dev>
-In-Reply-To: <576544@nixpkgs.nixlore.dev>
-References: <576544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] rPackages: update CRAN and BioC, add license metadata
+Date: Sat, 24 Oct 2026 20:49:21 +0000
+Message-ID: <576371.r5639953232@nixpkgs.nixlore.dev>
+In-Reply-To: <576371@nixpkgs.nixlore.dev>
+References: <576371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576544#issuecomment-6389136838
-X-GitHub-Login: pizzapim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576371#pullrequestreview-5639953232
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like Atuin is already fixed upstream and in nixpkgs unstable: https://github.com/atuinsh/atuin/pull/3807
+Approved.
+
+BioC status
+- SingleR will be fixed in the next release (bioc 3.24), so no need to do a temporary one
+- CNAnorm fails because of newer fortran, but  I couldn't find a way to relax the stricter checks
+- Some long standing  issues
+- Many fail on Bioc builders too
+
+All in all it looks good. I can try to fix a few more CRAN packages, but nothing that would prevent a merge to master
+
+Reviewed-by: Kupac <Kupac@users.noreply.github.com>
