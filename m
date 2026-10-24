@@ -1,39 +1,54 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: remove unused useFetchCargoVendor logic
-Date: Sat, 24 Oct 2026 00:25:50 +0000
-Message-ID: <578099.c6377493115@nixpkgs.nixlore.dev>
-In-Reply-To: <578099@nixpkgs.nixlore.dev>
-References: <578099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-lc: 5.11.0 -> 5.12.0
+Date: Sat, 24 Oct 2026 00:31:11 +0000
+Message-ID: <578104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578099#issuecomment-6377493115
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578104
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-firefox:
-```
-  metric                 before      after  change
-attrset
-  lookups               319,742    319,708    -0.01%
-list
-  list elements         486,565    486,555    -0.00%
-parser
-  expressions           241,717    241,701    -0.01%
-calls
-  env elements        1,399,816  1,399,686    -0.01%
-  envs made             763,120    763,028    -0.01%
-  function calls        641,347    641,257    -0.01%
-  primop calls          349,370    349,368    -0.00%
-  symbols                49,717     49,716    -0.00%
-  thunks avoided      1,176,928  1,176,830    -0.01%
-  thunks made         1,553,785  1,553,745    -0.00%
-  values made         3,773,045  3,773,005    -0.00%
-memory
-  envs                 16.5 MiB   16.5 MiB    -0.01%
-  gc total allocated  275.3 MiB  275.2 MiB    -0.04%
-  lists                 3.7 MiB    3.7 MiB    -0.00%
-  symbols             533.2 KiB  533.2 KiB    -0.00%
-  values               57.6 MiB   57.6 MiB    -0.00%
-```
+changelog: https://github.com/aws/aws-lc/releases/tag/v5.12.0
+diff: https://github.com/aws/aws-lc/compare/v5.11.0...v5.12.0
+
+a good number of changes, but notably includes https://github.com/aws/aws-lc/commit/d764b79564803436edc34dca1c4636e2b0133bee, which rejects the known-bad eMudhra intermediate certs (#576485) on the x509 certificate verification layer.
+
+in addition to below, also built all reverse dependents on x86_64-linux with no issues: `cabal2nix`, `jsonschema-cli`, `luarocks-package-updater`, `nix-prefetch-pijul`, `nix-prefetch-scripts`, `nix-update-source`, `nixtamal`, `npins`, `pijul`, `rustical`, `zola`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (and `pkgsStatic.aws-lc`, `pkgsCross.aarch64-multiplatform.aws-lc`)
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578104
+base-commit: 71a15cc15c90704ae1b3e242cb640b2071473827
