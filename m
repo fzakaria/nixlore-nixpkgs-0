@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openapv: enable strictDeps, enable structuredAttrs
-Date: Sat, 24 Oct 2026 16:36:50 +0000
-Message-ID: <578230.merged.1792859810@nixpkgs.nixlore.dev>
-In-Reply-To: <578230@nixpkgs.nixlore.dev>
-References: <578230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl5Packages.ForksSuper: enable strictDeps, enable structuredAttrs
+Date: Sat, 24 Oct 2026 16:41:59 +0000
+Message-ID: <578247.c6386821836@nixpkgs.nixlore.dev>
+In-Reply-To: <578247@nixpkgs.nixlore.dev>
+References: <578247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578230
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578247#issuecomment-6386821836
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a9454602a3183b51c626b8f852818020f0d961b3.
+Hi @SFrijters - Can you please open these 30 prs as one pr with 30 commits instead?
