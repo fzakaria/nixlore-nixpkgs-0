@@ -1,74 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.http-message-signatures: 2.2.0 -> 3.0.0
-Date: Sat, 24 Oct 2026 19:12:37 +0000
-Message-ID: <578443.patch.c5b179385b84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.requests-http-signature: 0.7.1 -> 2.0.0
+Date: Sat, 24 Oct 2026 19:12:38 +0000
+Message-ID: <578443.patch.32a9378f0b75@nixpkgs.nixlore.dev>
 In-Reply-To: <578443@nixpkgs.nixlore.dev>
 References: <578443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578443/commits/c5b179385b84693a5143dc92f304f4118b7a1c53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578443/commits/32a9378f0b75fdd280391da984bb06012d703e7c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pyauth/http-message-signatures/releases/tag/v3.0.0
----
- .../http-message-signatures/default.nix            | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Diff: https://github.com/pyauth/requests-http-signature/compare/v0.7.1...v2.0.0
 
-diff --git a/pkgs/development/python-modules/http-message-signatures/default.nix b/pkgs/development/python-modules/http-message-signatures/default.nix
-index 9de98dfc354b..dc21b6997ebb 100644
---- a/pkgs/development/python-modules/http-message-signatures/default.nix
-+++ b/pkgs/development/python-modules/http-message-signatures/default.nix
-@@ -1,11 +1,13 @@
- {
+Changelog: https://github.com/pyauth/requests-http-signature/releases/tag/v2.0.0
+---
+ .../requests-http-signature/default.nix       | 29 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/requests-http-signature/default.nix b/pkgs/development/python-modules/requests-http-signature/default.nix
+index f28377af0f9e..913778089a14 100644
+--- a/pkgs/development/python-modules/requests-http-signature/default.nix
++++ b/pkgs/development/python-modules/requests-http-signature/default.nix
+@@ -2,31 +2,39 @@
    lib,
-+  aiohttp,
    buildPythonPackage,
-   cryptography,
    fetchFromGitHub,
-   hatch-vcs,
-   hatchling,
-   http-sf,
-+  httpx2,
-   pytest-mypy,
++  hatch-vcs,
++  hatchling,
+   http-message-signatures,
+   http-sfv,
+-  requests,
    pytestCheckHook,
-   requests,
-@@ -14,14 +16,14 @@
+-  setuptools-scm,
++  requests,
++  urllib3,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "http-message-signatures";
--  version = "2.2.0";
-+  version = "3.0.0";
-   pyproject = true;
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "requests-http-signature";
+-  version = "0.7.1";
+-  format = "setuptools";
++  version = "2.0.0";
++  pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pyauth";
-     repo = "http-message-signatures";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oGUVWI/mk8NM56GyedF04Ifz3x3XeOjO9AZr9oUjqZs=";
-+    hash = "sha256-3ADx7xaAVBStvFHFqffrIKO5SrgIROMs+yFt03IcP+A=";
+     repo = "requests-http-signature";
+-    rev = "v${version}";
+-    hash = "sha256-sW2vYqT/nY27DvEKHdptc3dUpuqKmD7PLMs+Xp+cpeU=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-v+oO1j3VqACNMg8DBpKPURuW6d/ST2CLtBm4NCx7nAw=";
    };
  
-   build-system = [
-@@ -34,12 +36,18 @@ buildPythonPackage (finalAttrs: {
-     http-sf
+-  nativeBuildInputs = [ setuptools-scm ];
++  pythonRelaxDeps = [ "urllib3" ];
++
++  build-system = [
++    hatch-vcs
++    hatchling
++  ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     http-message-signatures
+     http-sfv
+     requests
++    urllib3
    ];
  
-+  optional-dependencies = {
-+    aiohttp = [ aiohttp ];
-+    httpx2 = [ httpx2 ];
-+  };
-+
-   nativeCheckInputs = [
-     pytest-mypy
-     pytestCheckHook
-     requests
-     typing-extensions
--  ];
-+  ]
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
-   enabledTestPaths = [ "test/test.py" ];
- 
+   nativeCheckInputs = [ pytestCheckHook ];
+@@ -43,7 +51,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Requests authentication module for HTTP Signature";
+     homepage = "https://github.com/kislyuk/requests-http-signature";
++    changelog = "https://github.com/pyauth/requests-http-signature/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+-}
++})
