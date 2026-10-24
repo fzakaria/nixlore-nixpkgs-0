@@ -1,41 +1,47 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-heatmap: wrap script into ELF launcher for security.wrappers
-Date: Sat, 24 Oct 2026 14:41:54 +0000
-Message-ID: <578337.c6385536682@nixpkgs.nixlore.dev>
-In-Reply-To: <578337@nixpkgs.nixlore.dev>
-References: <578337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anyzls: init
+Date: Sat, 24 Oct 2026 14:42:06 +0000
+Message-ID: <578341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578337#issuecomment-6385536682
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578341
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6a91201`](https://github.com/Defelo/nixpkgs-review-gha/commit/6a9120172f87fa919d544ecb8eec92d7ba667bf1))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 578337`
-Commit: [`92d44a54bfd2fb734f6df29945dcc3f8590dd99e`](https://github.com/NixOS/nixpkgs/commit/92d44a54bfd2fb734f6df29945dcc3f8590dd99e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92d44a54bfd2fb734f6df29945dcc3f8590dd99e..pull/578337/head))
-Merge: [`043fdadc0283af0205425b485f7ed894c41cf600`](https://github.com/NixOS/nixpkgs/commit/043fdadc0283af0205425b485f7ed894c41cf600)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/40103282203/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- btrfs-heatmap
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- btrfs-heatmap
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/578341
+base-commit: f8503de8ae7c59028bc29d720a1b4683a4072427
