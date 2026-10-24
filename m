@@ -1,17 +1,25 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "phlip9" <phlip9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
-Date: Sat, 24 Oct 2026 07:28:58 +0000
-Message-ID: <563157.c6381458473@nixpkgs.nixlore.dev>
-In-Reply-To: <563157@nixpkgs.nixlore.dev>
-References: <563157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multios-usb: init at 0.14.2
+Date: Sat, 24 Oct 2026 22:37:41 +0000
+Message-ID: <563389.rc4368784401@nixpkgs.nixlore.dev>
+In-Reply-To: <563389.patch.9b14065994e2@nixpkgs.nixlore.dev>
+References: <563389@nixpkgs.nixlore.dev> <563389.patch.9b14065994e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-6381458473
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563389#discussion_r4368784401
+X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone building the change set the openmp change is on staging, not yet on master. 
-- https://github.com/NixOS/nixpkgs/pull/575569 
-https://nixpkgs-tracker.ocfox.me/?pr=575569
+> diff --git a/pkgs/by-name/mu/multios-usb/package.nix b/pkgs/by-name/mu/multios-usb/package.nix
+
+looks like this is missing a few things
+
+```
+gnugrep
+gnused
+rsync
+e2fsprogs
+ntfs3g
+```
