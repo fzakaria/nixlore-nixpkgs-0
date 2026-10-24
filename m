@@ -1,27 +1,19 @@
-From: "NONPLAYT" <NONPLAYT@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riven: init at 1.3.2
-Date: Fri, 23 Oct 2026 23:27:13 +0000
-Message-ID: <574363.rc4365055484@nixpkgs.nixlore.dev>
-In-Reply-To: <574363.rc4349304380@nixpkgs.nixlore.dev>
-References: <574363@nixpkgs.nixlore.dev> <574363.rc4349304380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hello-wayland: Fetch from upstream repository
+Date: Sat, 24 Oct 2026 02:00:44 +0000
+Message-ID: <574498.r5636318832@nixpkgs.nixlore.dev>
+In-Reply-To: <574498@nixpkgs.nixlore.dev>
+References: <574498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574363#discussion_r4365055484
-X-GitHub-Login: NONPLAYT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574498#pullrequestreview-5636318832
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/riven/package.nix b/pkgs/by-name/ri/riven/package.nix
-> @@ -0,0 +1,164 @@
-> [...]
-> +    description = "Minecraft launcher and modpack toolkit";
-> +    longDescription = ''
-> +      Riven Launcher is a Minecraft launcher with its own modpack format:
-> +      install and update packs by link, author them from the CLI or the
-> +      launcher's developer section.
-> +    '';
-> +    homepage = "https://github.com/BX-Team/Riven";
-> +    changelog = "https://github.com/BX-Team/Riven/releases/tag/v${finalAttrs.version}";
+Approved.
 
-Done
+lgtm
+
+Reviewed-by: evanwporter <evanwporter@users.noreply.github.com>
