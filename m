@@ -1,15 +1,15 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux-manual-7.3
-Date: Sat, 24 Oct 2026 00:16:42 +0000
-Message-ID: <577968.c6377390095@nixpkgs.nixlore.dev>
-In-Reply-To: <577968@nixpkgs.nixlore.dev>
-References: <577968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neogit: drop plenary-nvim dependency
+Date: Sat, 24 Oct 2026 00:20:13 +0000
+Message-ID: <577685.merged.1792801213@nixpkgs.nixlore.dev>
+In-Reply-To: <577685@nixpkgs.nixlore.dev>
+References: <577685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577968#issuecomment-6377390095
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577685
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also affects 26.05, I believe because of https://github.com/NixOS/nixpkgs/pull/575867.
+Merged into master as 71a15cc15c90704ae1b3e242cb640b2071473827.
