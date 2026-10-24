@@ -1,50 +1,85 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] navidrome: fix when there are no plugins
-Date: Sat, 24 Oct 2026 02:14:25 +0000
-Message-ID: <578132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests: add test for navidrome without any plugins
+Date: Sat, 24 Oct 2026 02:14:26 +0000
+Message-ID: <578132.patch.9e15e027900e@nixpkgs.nixlore.dev>
+In-Reply-To: <578132@nixpkgs.nixlore.dev>
+References: <578132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578132/commits/9e15e027900e9cb18f99d90d74e41f6f39bafb12
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-#570661
-
-Forgot to test the case of when there are no plugins. I added a new VM test for an instance without any plugins, and then also added the path required so that Navidrome doesn't complain.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578132
-base-commit: ef3f21f4b16eb3218fc9855d4e3aa873125131e2
+ nixos/tests/navidrome.nix | 46 ++++++++++++++++++++++++---------------
+ 1 file changed, 29 insertions(+), 17 deletions(-)
+
+diff --git a/nixos/tests/navidrome.nix b/nixos/tests/navidrome.nix
+index d5d8b0892c08..86e5654e8d73 100644
+--- a/nixos/tests/navidrome.nix
++++ b/nixos/tests/navidrome.nix
+@@ -1,27 +1,34 @@
+ {
+   name = "navidrome";
+ 
+-  nodes.machine = { pkgs, ... }: {
+-    services.navidrome = {
+-      enable = true;
+-      withPlugins = p: [
+-        # uses bundleName instead of pname
+-        p.apple-music
+-        # rust plugin
+-        p.lyrics-plugin
+-      ];
++  nodes = {
++    machine = { pkgs, ... }: {
++      services.navidrome = {
++        enable = true;
++        withPlugins = p: [
++          # uses bundleName instead of pname
++          p.apple-music
++          # rust plugin
++          p.lyrics-plugin
++        ];
+ 
+-      # Also makes sure that the migration works.
+-      plugins = [
+-        # basic go plugin
+-        pkgs.pkgsCross.wasi32.navidromePlugins.listenbrainz-daily-playlist
+-      ];
++        # Also makes sure that the migration works.
++        plugins = [
++          # basic go plugin
++          pkgs.pkgsCross.wasi32.navidromePlugins.listenbrainz-daily-playlist
++        ];
+ 
+-      settings = {
+-        # Disables all external network connections
+-        EnableExternalServices = "false";
++        settings = {
++          # Disables all external network connections
++          EnableExternalServices = "false";
++        };
+       };
+     };
++
++    no_plugins.services.navidrome = {
++      enable = true;
++      settings.EnableExternalServices = "false";
++    };
+   };
+ 
+   testScript = ''
+@@ -36,5 +43,10 @@
+ 
+     # Make sure that the rust plugin loads
+     assert "nd-lyrics" in machine.succeed("navidrome-cli plugin list")
++
++    # Make sure it works without any plugins
++    no_plugins.wait_for_unit("navidrome")
++    no_plugins.wait_for_open_port(4533)
++    no_plugins.wait_for_console_text("Navidrome server is ready!")
+   '';
+ }
