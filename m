@@ -1,54 +1,98 @@
-From: "Grizzlywer" <Grizzlywer@users.noreply.github.com>
+From: "grizzlywer" <grizzlywer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] addonforge: init at 0.3.0-b17
-Date: Sat, 24 Oct 2026 10:41:31 +0000
-Message-ID: <578275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] addonforge: init at 0.3.0-b17
+Date: Sat, 24 Oct 2026 10:41:32 +0000
+Message-ID: <578275.patch.df5a5faac562@nixpkgs.nixlore.dev>
+In-Reply-To: <578275@nixpkgs.nixlore.dev>
+References: <578275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578275/commits/df5a5faac562a0c529b1a110b8b11006e8f83495
 X-GitHub-Login: Grizzlywer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds AddonForge, a small, private, open-source addon manager for WoW: Forever.
-No ads, no accounts, no telemetry. Installs addons from GitHub, Wago, WoWInterface and TukUI.
-
-Homepage: https://github.com/Topher121/AddonForge
-
-Depends on #578234 (maintainer entry).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578275
-base-commit: f513667011bf0865ab6341e168e635fce61a6ddb
+ .../ad/addonforge/override-tauri.conf.json    |  6 ++
+ pkgs/by-name/ad/addonforge/package.nix        | 58 +++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/ad/addonforge/override-tauri.conf.json
+ create mode 100644 pkgs/by-name/ad/addonforge/package.nix
+
+diff --git a/pkgs/by-name/ad/addonforge/override-tauri.conf.json b/pkgs/by-name/ad/addonforge/override-tauri.conf.json
+new file mode 100644
+index 000000000000..52660663411d
+--- /dev/null
++++ b/pkgs/by-name/ad/addonforge/override-tauri.conf.json
+@@ -0,0 +1,6 @@
++{
++  "build": {
++    "beforeBuildCommand": "",
++    "frontendDist": "./dist"
++  }
++}
+\ No newline at end of file
+diff --git a/pkgs/by-name/ad/addonforge/package.nix b/pkgs/by-name/ad/addonforge/package.nix
+new file mode 100644
+index 000000000000..e95d618de94e
+--- /dev/null
++++ b/pkgs/by-name/ad/addonforge/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  cargo-tauri,
++  pkg-config,
++  wrapGAppsHook4,
++  webkitgtk_4_1,
++  glib-networking,
++  librsvg,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "addonforge";
++  version = "0.3.0-b17";
++
++  src = fetchFromGitHub {
++    owner = "Topher121";
++    repo = "AddonForge";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-fSIluQj9RkXOhAyBj60E9Ns+tfe1J9nH5klfrLcbjKM=";
++  };
++
++  cargoHash = "sha256-CXtRuzhtnZcDTnkQB+onwm30gQRzTxVQGRp36l78iWc=";
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  preBuild = ''
++    cp -r ui src-tauri/dist
++  '';
++
++  tauriBuildFlags = "-c ${./override-tauri.conf.json}";
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    wrapGAppsHook4
++  ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    glib-networking
++    webkitgtk_4_1
++    librsvg
++  ];
++
++  meta = with lib; {
++    description = "World of Warcraft Forever add-on manager with a GUI";
++    longDescription = "Small, private, open-source addon manager for WoW: Forever. No ads, no accounts, no telemetry. Installs straight from GitHub, Wago, WoWInterface and TukUI.";
++    homepage = "https://github.com/Topher121/AddonForge";
++    license = licenses.mit;
++    maintainers = [ maintainers.Grizzlywer ];
++    platforms = platforms.linux;
++    mainProgram = "addonforge";
++  };
++})
