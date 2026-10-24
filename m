@@ -1,19 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootc: enable structuredAttrs
-Date: Sat, 24 Oct 2026 22:32:38 +0000
-Message-ID: <578430.r5640323121@nixpkgs.nixlore.dev>
-In-Reply-To: <578430@nixpkgs.nixlore.dev>
-References: <578430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.29.5 -> 0.29.6
+Date: Sat, 24 Oct 2026 22:33:23 +0000
+Message-ID: <578467.c6390376122@nixpkgs.nixlore.dev>
+In-Reply-To: <578467@nixpkgs.nixlore.dev>
+References: <578467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578430#pullrequestreview-5640323121
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578467#issuecomment-6390376122
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Confirmed no CA change with prbzqqhh249dfxlvf778n2ixpaaf28zx-bootc-1.6.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Command: `nixpkgs-review pr 578467 --tests`
+Commit: `8544a89fdbf2cf0ad9da7a6cfb02e4b28c2c3a86`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- headscale.tests.headscale
+
+  ✅ 1 package built:
+
+- headscale
