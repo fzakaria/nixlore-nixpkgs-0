@@ -1,69 +1,58 @@
-From: =?utf-8?q?=E6=B3=A5=E9=B0=8D?= <Holiu618@proton.me>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pywal16: modernize
-Date: Sat, 24 Oct 2026 03:15:44 +0000
-Message-ID: <578146.patch.4569635fcfe3@nixpkgs.nixlore.dev>
-In-Reply-To: <578146@nixpkgs.nixlore.dev>
-References: <578146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] upterm: 0.29.0 -> 0.41.1; upterm: add debtquity as maintainer
+Date: Sat, 24 Oct 2026 03:19:17 +0000
+Message-ID: <578147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578146/commits/4569635fcfe32962ce85a13943cf94e6c30d8f9a
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578147
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pywal16/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+`nixosTests.uptermd` tests were always failing in #568678. I cannot rebase change
+  requests created by merge bot, so re-creating it here
 
-diff --git a/pkgs/by-name/py/pywal16/package.nix b/pkgs/by-name/py/pywal16/package.nix
-index db135c7e95ad..c30a535bd819 100644
---- a/pkgs/by-name/py/pywal16/package.nix
-+++ b/pkgs/by-name/py/pywal16/package.nix
-@@ -15,7 +15,7 @@
-   withModernColorthief ? false,
- }:
- 
--python3.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "pywal16";
-   version = "3.8.15";
-   pyproject = true;
-@@ -23,7 +23,7 @@ python3.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "eylles";
-     repo = "pywal16";
--    tag = version;
-+    tag = "${finalAttrs.version}";
-     hash = "sha256-2KlVeOrF/nfRZk12gthDJ08xNvVbP5em3eXPMudo1Vs=";
-   };
- 
-@@ -32,11 +32,11 @@ python3.pkgs.buildPythonApplication rec {
-   nativeBuildInputs = [ installShellFiles ];
- 
-   dependencies =
--    lib.optionals withColorthief optional-dependencies.colorthief
--    ++ lib.optionals withColorz optional-dependencies.colorz
--    ++ lib.optionals withFastColorthief optional-dependencies.fast-colorthief
--    ++ lib.optionals withHaishoku optional-dependencies.haishoku
--    ++ lib.optionals withModernColorthief optional-dependencies.modern_colorthief;
-+    lib.optionals withColorthief finalAttrs.passthru.optional-dependencies.colorthief
-+    ++ lib.optionals withColorz finalAttrs.passthru.optional-dependencies.colorz
-+    ++ lib.optionals withFastColorthief finalAttrs.passthru.optional-dependencies.fast-colorthief
-+    ++ lib.optionals withHaishoku finalAttrs.passthru.optional-dependencies.haishoku
-+    ++ lib.optionals withModernColorthief finalAttrs.passthru.optional-dependencies.modern_colorthief;
- 
-   nativeCheckInputs = [
-     python3.pkgs.pytestCheckHook
-@@ -80,9 +80,9 @@ python3.pkgs.buildPythonApplication rec {
-   meta = {
-     description = "16 colors fork of pywal";
-     homepage = "https://github.com/eylles/pywal16";
--    changelog = "https://github.com/eylles/pywal16/blob/refs/tags/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/eylles/pywal16/blob/refs/tags/${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ moraxyc ];
-     mainProgram = "wal";
-   };
--}
-+})
+* diff: https://github.com/owenthereal/upterm/compare/v0.22.0...v0.41.1
+* changelog: https://github.com/owenthereal/upterm/releases/tag/v0.41.1
+* minor tweaks to module (rev -> tag)
+* add self as maintainer
+* add/update meta attributes
+
+Supersedes: #568678
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578147
+base-commit: e6ff54c81a4deb1f9488eaeda9e9df51f565871c
