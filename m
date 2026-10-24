@@ -1,33 +1,31 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.libopenexr: fix build
-Date: Sat, 24 Oct 2026 20:43:25 +0000
-Message-ID: <578491.patch.54d4a9b436b6@nixpkgs.nixlore.dev>
-In-Reply-To: <578491@nixpkgs.nixlore.dev>
-References: <578491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-s3transfer: 0.19.2 -> 0.19.3
+Date: Sat, 24 Oct 2026 20:44:03 +0000
+Message-ID: <578470.c6389313239@nixpkgs.nixlore.dev>
+In-Reply-To: <578470@nixpkgs.nixlore.dev>
+References: <578470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578491/commits/54d4a9b436b6f365bd5b1f42af9b2775545beee3
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578470#issuecomment-6389313239
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 7a23f7e7c917..b1ba87d04ecb 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -853,6 +853,10 @@ let
-       cargo
-       rustc
-     ];
-+    libopenexr = with pkgs; [
-+      cmake
-+      pkg-config
-+    ];
-     llmjson = with pkgs; [
-       cargo
-       rustc
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578470`
+Commit: `92de441e2a2ac55a0b5e42d37261a9ed74eae1b6`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python314Packages.types-s3transfer
+- python313Packages.types-s3transfer
+- python314Packages.boto3-stubs
+- python313Packages.boto3-stubs
+- aws-sam-cli
