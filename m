@@ -1,35 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.selfies: disable test failing with rdkit 2026.09
-Date: Sat, 24 Oct 2026 10:51:38 +0000
-Message-ID: <578277.patch.41ebbb4dabe4@nixpkgs.nixlore.dev>
-In-Reply-To: <578277@nixpkgs.nixlore.dev>
-References: <578277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fbmenugen: enable strictDeps, enable structuredAttrs
+Date: Sat, 24 Oct 2026 10:51:47 +0000
+Message-ID: <578272.c6383318370@nixpkgs.nixlore.dev>
+In-Reply-To: <578272@nixpkgs.nixlore.dev>
+References: <578272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578277/commits/41ebbb4dabe4bada68558a7c455405db7f6326b0
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578272#issuecomment-6383318370
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/development/python-modules/selfies/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/selfies/default.nix b/pkgs/development/python-modules/selfies/default.nix
-index 5787ebc79080..a64fc82cc0d4 100644
---- a/pkgs/development/python-modules/selfies/default.nix
-+++ b/pkgs/development/python-modules/selfies/default.nix
-@@ -30,6 +30,11 @@ buildPythonPackage (finalAttrs: {
-     rdkit
-   ];
- 
-+  disabledTestPaths = [
-+    # AssertionError: roundtrip of a large macrocycle fails (since rdkit 2026.09)
-+    "tests/test_on_datasets.py::test_roundtrip_translation[test_path8]"
-+  ];
-+
-   pythonImportsCheck = [ "selfies" ];
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578272`
+Commit: `ad267a057cda8ce96ac5f6f652189872b2a5554b`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- fbmenugen
