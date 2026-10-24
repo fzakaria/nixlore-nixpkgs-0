@@ -1,34 +1,33 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.kopf: disable darwin spawn test
-Date: Sat, 24 Oct 2026 21:32:07 +0000
-Message-ID: <578509.patch.102da8e577f2@nixpkgs.nixlore.dev>
-In-Reply-To: <578509@nixpkgs.nixlore.dev>
-References: <578509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discourse: 2026.9.0 -> 2026.9.1
+Date: Sat, 24 Oct 2026 21:32:44 +0000
+Message-ID: <578209.c6389798534@nixpkgs.nixlore.dev>
+In-Reply-To: <578209@nixpkgs.nixlore.dev>
+References: <578209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578509/commits/102da8e577f258e5f67b9c82fd2a6461875b4920
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578209#issuecomment-6389798534
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kopf/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/kopf/default.nix b/pkgs/development/python-modules/kopf/default.nix
-index 3d71bd40a038..0de392b7734d 100644
---- a/pkgs/development/python-modules/kopf/default.nix
-+++ b/pkgs/development/python-modules/kopf/default.nix
-@@ -75,7 +75,10 @@ buildPythonPackage (finalAttrs: {
-     "tests/admission/test_webhook_server.py"
-     "tests/authentication/test_credentials.py"
-   ]
--  ++ lib.optional stdenv.hostPlatform.isDarwin "tests/posting/test_threadsafety.py";
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "tests/posting/test_threadsafety.py"
-+    "tests/running/test_spawn_tasks.py"
-+  ];
- 
-   disabledTests = [
-     # assert [] to due missing certificate
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578209 --tests`
+Commit: `3e82c10c90003036b5b87a49b93ef5d369024cb0`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- discourse.tests.discourseAllPlugins (discourseAllPlugins.tests.discourseAllPlugins)
+- discourse.tests.discourse (discourseAllPlugins.tests.discourse)
+
+  ✅ 2 packages built:
+
+- discourse
+- discourseAllPlugins
