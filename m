@@ -1,12 +1,12 @@
 From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: keep the timesync account for D-Bus policy
-Date: Sat, 24 Oct 2026 01:31:25 +0000
-Message-ID: <578122.r5636179522@nixpkgs.nixlore.dev>
-In-Reply-To: <578122@nixpkgs.nixlore.dev>
-References: <578122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpcd: require the expected hook interpreter substitution
+Date: Sat, 24 Oct 2026 01:31:37 +0000
+Message-ID: <578123.r5636180317@nixpkgs.nixlore.dev>
+In-Reply-To: <578123@nixpkgs.nixlore.dev>
+References: <578123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578122#pullrequestreview-5636179522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578123#pullrequestreview-5636180317
 X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
