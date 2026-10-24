@@ -1,49 +1,82 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urlscan: 1.0.9 -> 1.2.0
-Date: Sat, 24 Oct 2026 07:34:37 +0000
-Message-ID: <578193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urlscan: 1.0.9 -> 1.2.0
+Date: Sat, 24 Oct 2026 07:34:38 +0000
+Message-ID: <578193.patch.3056ed41c46f@nixpkgs.nixlore.dev>
+In-Reply-To: <578193@nixpkgs.nixlore.dev>
+References: <578193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578193/commits/3056ed41c46f739dba26c84228a17f80d1e66d07
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracks #576595, #576945
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578193
-base-commit: 2aaa420fb8e8608fa349064db1ae2618127e5f5d
+ pkgs/by-name/ur/urlscan/package.nix | 30 +++++++++++++++++++----------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ur/urlscan/package.nix b/pkgs/by-name/ur/urlscan/package.nix
+index 11a098dc5081..293465276927 100644
+--- a/pkgs/by-name/ur/urlscan/package.nix
++++ b/pkgs/by-name/ur/urlscan/package.nix
+@@ -1,39 +1,49 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  python3,
++  python3Packages,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+-python3.pkgs.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "urlscan";
+-  version = "1.0.9";
++  version = "1.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "firecat53";
+     repo = "urlscan";
+     tag = finalAttrs.version;
+-    hash = "sha256-WWnWQRDo2Q023qLvR5gExE0uptYRGErnFmd7dZNJQ+k=";
++    hash = "sha256-ToZ4rom/FZ5n8qWRpuFO78V8AB50n80BBPsqEg8d0c4=";
+   };
+ 
+-  build-system = with python3.pkgs; [
++  build-system = with python3Packages; [
+     hatchling
+-    hatch-vcs
+   ];
+ 
+-  dependencies = with python3.pkgs; [ urwid ];
++  dependencies = with python3Packages; [ urwid ];
+ 
+-  # No tests available
+-  doCheck = false;
++  nativeCheckInputs = [
++    versionCheckHook
++  ]
++  ++ (with python3Packages; [
++    pytestCheckHook
++  ]);
+ 
+   pythonImportsCheck = [ "urlscan" ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Mutt and terminal url selector (similar to urlview)";
+     homepage = "https://github.com/firecat53/urlscan";
+     changelog = "https://github.com/firecat53/urlscan/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ dpaetzel ];
++    maintainers = with lib.maintainers; [
++      dpaetzel
++      lonerOrz
++    ];
+     mainProgram = "urlscan";
+   };
+ })
