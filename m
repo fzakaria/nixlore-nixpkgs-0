@@ -1,36 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frigate: patch more hardcoded ffmpeg
-Date: Sat, 24 Oct 2026 11:42:36 +0000
-Message-ID: <577439.c6383780523@nixpkgs.nixlore.dev>
-In-Reply-To: <577439@nixpkgs.nixlore.dev>
-References: <577439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.berkeleydb: 18.1.15 -> 18.1.16
+Date: Sat, 24 Oct 2026 12:28:06 +0000
+Message-ID: <577551.c6384208836@nixpkgs.nixlore.dev>
+In-Reply-To: <577551@nixpkgs.nixlore.dev>
+References: <577551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577439#issuecomment-6383780523
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577551#issuecomment-6384208836
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not quite sure how to pass config to here yet.
+## `nixpkgs-review` result
 
-```
-frigate/util/classification.py
-397:        "/usr/lib/ffmpeg/8.0/bin/ffmpeg", timestamps, temp_dir, cameras
-569:            config = FfmpegConfig(path="/usr/lib/ffmpeg/8.0")
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-frigate/util/media.py
-34-SAFETY_THRESHOLD = 0.5
-35-
-36:FFPROBE_PATH = (
-37-    f"/usr/lib/ffmpeg/{DEFAULT_FFMPEG_VERSION}/bin/ffprobe"
-38-    if DEFAULT_FFMPEG_VERSION
-39-    else "ffprobe"
---
-889-        result = sp.run(
-890-            [
-891:                FFPROBE_PATH,
-892-                "-select_streams",
-893-                "v:0",
-894-                "-show_entries",
-```
+Command: `nixpkgs-review pr 577551`
+Commit: `f9ec72d31da4f052f98a5ec234cf4c8cecbeb84b`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- python313Packages.berkeleydb
+- python313Packages.pymilter
+- python314Packages.berkeleydb
+- python314Packages.pymilter
+- spf-engine
+- gramps
+- exaile
