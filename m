@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wild-unwrapped: 0.10.0 -> 0.11.0
-Date: Sat, 24 Oct 2026 20:58:19 +0000
-Message-ID: <578173.merged.1792875499@nixpkgs.nixlore.dev>
-In-Reply-To: <578173@nixpkgs.nixlore.dev>
-References: <578173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyfibaro: 0.8.4 -> 0.8.5
+Date: Sat, 24 Oct 2026 20:59:25 +0000
+Message-ID: <578456.merged.1792875565@nixpkgs.nixlore.dev>
+In-Reply-To: <578456@nixpkgs.nixlore.dev>
+References: <578456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578173
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578456
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32738e12d5a1a7c825261ef5a5cd7bac07aa2372.
+Merged into master as fe5a5e21b656baf321f081040041a85e9dec1da4.
