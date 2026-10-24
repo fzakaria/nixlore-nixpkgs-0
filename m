@@ -1,40 +1,49 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_nixtamal:_2.2.1_=E2=86=92_2.3.0?=
-Date: Sat, 24 Oct 2026 04:21:10 +0000
-Message-ID: <578162.patch.b4ab43bee1c6@nixpkgs.nixlore.dev>
-In-Reply-To: <578162@nixpkgs.nixlore.dev>
-References: <578162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vectorscan: remove sqlite from build inputs
+Date: Sat, 24 Oct 2026 04:21:29 +0000
+Message-ID: <578163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578162/commits/b4ab43bee1c6d9f077a663cdef0bbb5565b83966
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578163
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixtamal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
-index 18b3d22d443a..3aafe3636b03 100644
---- a/pkgs/by-name/ni/nixtamal/package.nix
-+++ b/pkgs/by-name/ni/nixtamal/package.nix
-@@ -22,7 +22,7 @@
- 
- ocamlPackages.buildDunePackage (finalAttrs: {
-   pname = "nixtamal";
--  version = "2.2.1";
-+  version = "2.3.0";
-   release_year = 2026;
- 
-   minimalOCamlVersion = "5.3";
-@@ -31,7 +31,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
-     url = "https://darcs.toastal.in.th/nixtamal/stable/";
-     mirrors = [ "https://smeder.ee/~toastal/nixtamal.darcs" ];
-     rev = finalAttrs.version;
--    hash = "sha256-B6FXqBJUBxcG/cjj7jscVxiqBaQh6IMAQ5d+LD1qb14=";
-+    hash = "sha256-BYkSrBIN1Pz1gHPPuy/Ay7aXitlZ7ABNGkSl0tqIAVk=";
-   };
- 
-   outputs = [
+sqlite is used for the `hsbench` binary, which is used for vectorscan developers. We don't need it, and it does not effect build outputs.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578163
+base-commit: 670a258a0d0c227a30dc267343af7881f640b6e6
