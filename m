@@ -1,15 +1,21 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixosTests.prometheus-exporters.ipmi: test IPMI datapath
-Date: Sat, 24 Oct 2026 05:48:58 +0000
-Message-ID: <564427.merged.1792820938@nixpkgs.nixlore.dev>
-In-Reply-To: <564427@nixpkgs.nixlore.dev>
-References: <564427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPlatform: fix `cargo metadata` when dependency has cargo config
+Date: Sat, 24 Oct 2026 14:19:21 +0000
+Message-ID: <564301.r5638571063@nixpkgs.nixlore.dev>
+In-Reply-To: <564301@nixpkgs.nixlore.dev>
+References: <564301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564427
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564301#pullrequestreview-5638571063
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb5a4245a565f1fdee46042a53b64bee33fc5898.
+Approved.
+
+LGTM
+
+Built the tests and also `lightningcss`
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
