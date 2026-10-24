@@ -1,100 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cma: 4.4.1 -> 4.5.0
-Date: Sat, 24 Oct 2026 10:07:07 +0000
-Message-ID: <578251.patch.79dfaf57e72e@nixpkgs.nixlore.dev>
-In-Reply-To: <578251@nixpkgs.nixlore.dev>
-References: <578251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl5Packages.MathPari: enable strictDeps, enable structuredAttrs
+Date: Sat, 24 Oct 2026 10:07:28 +0000
+Message-ID: <578252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578251/commits/79dfaf57e72ea0861ee6cabc97287ac32f1526c5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578252
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- .../python-modules/cma/default.nix            | 46 +++++++++++--------
- 1 file changed, 27 insertions(+), 19 deletions(-)
+Preparation for https://github.com/NixOS/nixpkgs/pull/577260
 
-diff --git a/pkgs/development/python-modules/cma/default.nix b/pkgs/development/python-modules/cma/default.nix
-index 23e532bee108..0dc96cffe0b2 100644
---- a/pkgs/development/python-modules/cma/default.nix
-+++ b/pkgs/development/python-modules/cma/default.nix
-@@ -9,49 +9,57 @@
-   # dependencies
-   numpy,
- 
-+  # optional-dependencies
-+  matplotlib,
-+  scipy,
-+
-   # tests
-   python,
-+  writableTmpDirAsHomeHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "cma";
--  version = "4.4.1";
-+  version = "4.5.0";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "CMA-ES";
-     repo = "pycma";
--    tag = "r${version}";
--    hash = "sha256-06QPs2hbrIbrPRWidlZYf0jcMGdcDYfg89Ad+4IX/Co=";
-+    tag = "r${finalAttrs.version}";
-+    hash = "sha256-54atJuPFTczLN4piSLh84+W0GKJ1u/LgurZZpRrQZe4=";
-   };
- 
--  # setuptools.errors.PackageDiscoveryError:
--  # Multiple top-level packages discovered in a flat-layout: ['cma', 'notebooks'].
--  postPatch = ''
--    rm -rf notebooks
--  '';
--
-   build-system = [ setuptools ];
- 
-   dependencies = [ numpy ];
- 
-+  optional-dependencies = {
-+    plotting = [ matplotlib ];
-+    statistical-tests = [ scipy ];
-+  };
-+
-   pythonImportsCheck = [ "cma" ];
- 
--  # At least one doctest fails, thus only limited amount of files is tested
-+  nativeCheckInputs = [
-+    writableTmpDirAsHomeHook
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-+
-   checkPhase = ''
--    ${python.executable} -m cma.test \
--      interfaces.py \
--      purecma.py \
--      logger.py \
--      optimization_tools.py \
--      transformations.py
-+    runHook preCheck
-+
-+    ${python.executable} -m cma.test
-+
-+    runHook postCheck
-   '';
- 
-   meta = {
-     description = "Library for Covariance Matrix Adaptation Evolution Strategy for non-linear numerical optimization";
-     homepage = "https://github.com/CMA-ES/pycma";
--    changelog = "https://github.com/CMA-ES/pycma/releases/tag/${src.tag}";
-+    changelog = "https://github.com/CMA-ES/pycma/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
-   };
--}
-+})
+Build is not reproducible https://github.com/NixOS/nixpkgs/issues/577880/
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578252
+base-commit: cd4953e27c9d5edcb68dc84619847959fa50f3d7
