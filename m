@@ -1,89 +1,47 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyroute2: 0.9.6 -> 0.9.7
-Date: Sat, 24 Oct 2026 21:39:53 +0000
-Message-ID: <578463.c6389866804@nixpkgs.nixlore.dev>
-In-Reply-To: <578463@nixpkgs.nixlore.dev>
-References: <578463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.alphashape: disable failing tests on darwin
+Date: Sat, 24 Oct 2026 21:40:20 +0000
+Message-ID: <578520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578463#issuecomment-6389866804
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578520
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 578463`
-Commit: [`00ba73be9042e37cff03f75d9b10488a82c44beb`](https://github.com/NixOS/nixpkgs/commit/00ba73be9042e37cff03f75d9b10488a82c44beb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00ba73be9042e37cff03f75d9b10488a82c44beb..pull/578463/head))
-Merge: [`b05f84bc091dc1c2e302d1313873b88f2441541c`](https://github.com/NixOS/nixpkgs/commit/b05f84bc091dc1c2e302d1313873b88f2441541c)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @fabaff (116184)
-Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/40134542678/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 21 packages built:
-
-- ifstate
-- handheld-daemon
-- python313Packages.aiodiscover
-- python313Packages.pyroute2
-- hid-tools
-- python314Packages.aiodiscover
-- python314Packages.pyroute2
-- python313Packages.unifi-discovery
-- python314Packages.unifi-discovery
-- knot-resolver-manager_6
-- tests.home-assistant-components.dhcp
-- tests.home-assistant-components.homekit_controller
-- tests.home-assistant-components.mitsubishi_comfort
-- tests.home-assistant-components.otbr
-- tests.home-assistant-components.thread
-- tests.home-assistant-components.homeassistant_hardware
-- tests.home-assistant-components.unifi_access
-- tests.home-assistant-components.unifi
-- tests.home-assistant-components.default_config
-- tests.home-assistant-components.unifi_discovery
-- tests.home-assistant-components.unifiprotect
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 21 packages built:
-
-- handheld-daemon
-- ifstate
-- python313Packages.aiodiscover
-- python313Packages.pyroute2
-- hid-tools
-- python314Packages.aiodiscover
-- python314Packages.pyroute2
-- python314Packages.unifi-discovery
-- knot-resolver-manager_6
-- python313Packages.unifi-discovery
-- tests.home-assistant-components.dhcp
-- tests.home-assistant-components.homekit_controller
-- tests.home-assistant-components.mitsubishi_comfort
-- tests.home-assistant-components.otbr
-- tests.home-assistant-components.thread
-- tests.home-assistant-components.unifi
-- tests.home-assistant-components.unifi_access
-- tests.home-assistant-components.homeassistant_hardware
-- tests.home-assistant-components.default_config
-- tests.home-assistant-components.unifi_discovery
-- tests.home-assistant-components.unifiprotect
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
-
-- python313Packages.aiodiscover
-- python313Packages.pyroute2
-- python314Packages.aiodiscover
-- python314Packages.pyroute2
+GitHub: https://github.com/NixOS/nixpkgs/pull/578520
+base-commit: bb208c56cc3a25692de0251d37603a38e5cbceb0
