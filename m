@@ -1,8 +1,8 @@
 From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] factorio-demo: 2.0.77 -> 2.1.23
-Date: Sat, 24 Oct 2026 13:14:40 +0000
-Message-ID: <578111.closed.1792847680@nixpkgs.nixlore.dev>
+Date: Sat, 24 Oct 2026 13:14:53 +0000
+Message-ID: <578111.reopened.1792847693@nixpkgs.nixlore.dev>
 In-Reply-To: <578111@nixpkgs.nixlore.dev>
 References: <578111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
