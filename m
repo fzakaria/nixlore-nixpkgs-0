@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: 7.2 -> 7.3
-Date: Sat, 24 Oct 2026 11:38:14 +0000
-Message-ID: <578291.merged.1792841894@nixpkgs.nixlore.dev>
-In-Reply-To: <578291@nixpkgs.nixlore.dev>
-References: <578291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.sankey-chart: 6.4.2 -> 6.4.4
+Date: Sat, 24 Oct 2026 11:41:27 +0000
+Message-ID: <578097.merged.1792842087@nixpkgs.nixlore.dev>
+In-Reply-To: <578097@nixpkgs.nixlore.dev>
+References: <578097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578291
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578097
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ca632d20a9597dc928d467c0becec80ea6828551.
+Merged into master as 69376fd3c695524dda39b6fc1cddf9520794dc7e.
