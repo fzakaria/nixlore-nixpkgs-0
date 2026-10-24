@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.async-geotiff: fix build
-Date: Sat, 24 Oct 2026 15:27:09 +0000
-Message-ID: <578310.merged.1792855629@nixpkgs.nixlore.dev>
-In-Reply-To: <578310@nixpkgs.nixlore.dev>
-References: <578310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 32.4.1 -> 32.6.1
+Date: Sat, 24 Oct 2026 15:29:46 +0000
+Message-ID: <578342.r5638787849@nixpkgs.nixlore.dev>
+In-Reply-To: <578342@nixpkgs.nixlore.dev>
+References: <578342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578310
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578342#pullrequestreview-5638787849
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32096df8af2c9904e91274d8c8854ea99dd95a90.
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
