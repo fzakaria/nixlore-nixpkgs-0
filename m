@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concord-tui: 2.5.17 -> 2.6.3
-Date: Sat, 24 Oct 2026 00:13:49 +0000
-Message-ID: <577941.merged.1792800829@nixpkgs.nixlore.dev>
-In-Reply-To: <577941@nixpkgs.nixlore.dev>
-References: <577941@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linux-manual-7.3
+Date: Sat, 24 Oct 2026 00:16:42 +0000
+Message-ID: <577968.c6377390095@nixpkgs.nixlore.dev>
+In-Reply-To: <577968@nixpkgs.nixlore.dev>
+References: <577968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577941
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577968#issuecomment-6377390095
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fc2de01d668e50cf73661faca61a518f3be8bcb.
+This also affects 26.05, I believe because of https://github.com/NixOS/nixpkgs/pull/575867.
