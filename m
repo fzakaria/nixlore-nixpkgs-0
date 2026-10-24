@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] dokieli: prune deps before install
-Date: Sat, 24 Oct 2026 07:04:51 +0000
-Message-ID: <578187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dokieli: prune deps before install
+Date: Sat, 24 Oct 2026 07:04:52 +0000
+Message-ID: <578187.patch.6c439445b404@nixpkgs.nixlore.dev>
+In-Reply-To: <578187@nixpkgs.nixlore.dev>
+References: <578187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578187/commits/6c439445b4047c80e01bb7ea13e35f4de39f6ebb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #578157.
+Saves ~99mb on install
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cc0534c953dad0c57bc7fd4fcbc49d22cf0c37ff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578187
-base-commit: fa5d207e04f8b9b78e111828427e1e57f611fb07
+ pkgs/by-name/do/dokieli/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
+index 6cb45e4d6366..a119ad4be854 100644
+--- a/pkgs/by-name/do/dokieli/package.nix
++++ b/pkgs/by-name/do/dokieli/package.nix
+@@ -25,6 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-ZwK+MxrTodDvvJuQCIhcDkluor4ri856m/WhcVRwfzo=";
+   };
+ 
++  # fails in `preInstall` without doing this
++  postPatch = ''
++    substituteInPlace package.json \
++      --replace-fail "postinstall" "dont-postinstall"
++  '';
++
+   missingHashes = ./missing-hashes.json;
+   offlineCache = yarn-berry.fetchYarnBerryDeps {
+     inherit (finalAttrs) src missingHashes;
+@@ -39,6 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
+ 
++  # Save space by removing non-production deps before install
++  preInstall = ''
++    yarn workspaces focus -A --production
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 
