@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSEnv: bind /etc/egl to fix EGL on NVIDIA systems
-Date: Sat, 24 Oct 2026 15:40:46 +0000
-Message-ID: <578041.c6386150135@nixpkgs.nixlore.dev>
-In-Reply-To: <578041@nixpkgs.nixlore.dev>
-References: <578041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] libpng12: drop
+Date: Sat, 24 Oct 2026 15:43:01 +0000
+Message-ID: <577920.r5638825644@nixpkgs.nixlore.dev>
+In-Reply-To: <577920@nixpkgs.nixlore.dev>
+References: <577920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578041#issuecomment-6386150135
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577920#pullrequestreview-5638825644
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fucking hell. And that's a proprietary Nvidia thing?
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
