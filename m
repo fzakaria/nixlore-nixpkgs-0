@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aliyun-python-sdk-core: use cacert bundle instead of vendored CA file
-Date: Sat, 24 Oct 2026 11:37:02 +0000
-Message-ID: <577578.merged.1792841822@nixpkgs.nixlore.dev>
-In-Reply-To: <577578@nixpkgs.nixlore.dev>
-References: <577578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bruno: 4.0.0 -> 4.3.0
+Date: Sat, 24 Oct 2026 11:37:38 +0000
+Message-ID: <577969.c6383736283@nixpkgs.nixlore.dev>
+In-Reply-To: <577969@nixpkgs.nixlore.dev>
+References: <577969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577578
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577969#issuecomment-6383736283
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8a8ebd41e94edf6f0ca5205405fd3bd40ac8bb9.
+Done, rebased into two separate commits as requested. Thanks @mattpolzin.
