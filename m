@@ -1,15 +1,17 @@
-From: "alexandre-hallaine" <alexandre-hallaine@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kpmcore: External commands (mkfs, smartctl) fail due to missing PATH injection in wrapper
-Date: Thu, 22 Oct 2026 15:14:44 +0000
-Message-ID: <486150.closed.1792682084@nixpkgs.nixlore.dev>
-In-Reply-To: <486150@nixpkgs.nixlore.dev>
-References: <486150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl8761b-firmware: rtk1395 -> 162105963
+Date: Sat, 24 Oct 2026 10:24:55 +0000
+Message-ID: <486340.c6383076456@nixpkgs.nixlore.dev>
+In-Reply-To: <486340@nixpkgs.nixlore.dev>
+References: <486340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486150
-X-GitHub-Login: alexandre-hallaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486340#issuecomment-6383076456
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3437
