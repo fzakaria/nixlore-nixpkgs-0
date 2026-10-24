@@ -1,49 +1,36 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.phx-class-registry: 5.1.1 -> 5.2.2 & fix build
-Date: Sat, 24 Oct 2026 21:38:31 +0000
-Message-ID: <578517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.phx-class-registry: fix build
+Date: Sat, 24 Oct 2026 21:38:32 +0000
+Message-ID: <578517.patch.4af6ddea90fd@nixpkgs.nixlore.dev>
+In-Reply-To: <578517@nixpkgs.nixlore.dev>
+References: <578517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578517/commits/4af6ddea90fd479bd33ca6a886d26ec767de5b51
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/todofixthis/class-registry/releases/tag/5.2.2
+pname was "class-registry", but the distribution is published as
+"phx-class-registry", so pythonMetadataCheckPhase could not find its
+metadata.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578517
-base-commit: 933cc533b5ff3839398516722fa5d62b8192b487
+ pkgs/development/python-modules/phx-class-registry/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/phx-class-registry/default.nix b/pkgs/development/python-modules/phx-class-registry/default.nix
+index 889e38139d2e..ae61e8764eca 100644
+--- a/pkgs/development/python-modules/phx-class-registry/default.nix
++++ b/pkgs/development/python-modules/phx-class-registry/default.nix
+@@ -7,7 +7,7 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "class-registry";
++  pname = "phx-class-registry";
+   version = "5.1.1";
+   pyproject = true;
+ 
