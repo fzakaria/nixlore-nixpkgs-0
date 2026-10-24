@@ -1,28 +1,17 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] huggingface-cli: init
-Date: Sat, 24 Oct 2026 22:01:39 +0000
-Message-ID: <578533.patch.134cf0c560ab@nixpkgs.nixlore.dev>
-In-Reply-To: <578533@nixpkgs.nixlore.dev>
-References: <578533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-lazy-fixture: add pytest to dependencies
+Date: Sat, 24 Oct 2026 22:01:57 +0000
+Message-ID: <578528.r5640197323@nixpkgs.nixlore.dev>
+In-Reply-To: <578528@nixpkgs.nixlore.dev>
+References: <578528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578533/commits/134cf0c560ab1603935be6005778ea881a490371
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578528#pullrequestreview-5640197323
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/hu/huggingface-cli/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
- create mode 100644 pkgs/by-name/hu/huggingface-cli/package.nix
-
-diff --git a/pkgs/by-name/hu/huggingface-cli/package.nix b/pkgs/by-name/hu/huggingface-cli/package.nix
-new file mode 100644
-index 000000000000..21c204cb381d
---- /dev/null
-+++ b/pkgs/by-name/hu/huggingface-cli/package.nix
-@@ -0,0 +1,2 @@
-+{ python3Packages }:
-+python3Packages.toPythonApplication python3Packages.huggingface-hub
+The PR's base branch is set to `master`, but this PR causes 2024 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
