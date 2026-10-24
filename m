@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mint-l-icons: 1.8.5 -> 1.8.6
-Date: Sat, 24 Oct 2026 08:57:41 +0000
-Message-ID: <576891.merged.1792832261@nixpkgs.nixlore.dev>
-In-Reply-To: <576891@nixpkgs.nixlore.dev>
-References: <576891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dux-files: init at 2.0.0
+Date: Sat, 24 Oct 2026 09:48:15 +0000
+Message-ID: <576721.rc4366754036@nixpkgs.nixlore.dev>
+In-Reply-To: <576721.rc4365554639@nixpkgs.nixlore.dev>
+References: <576721@nixpkgs.nixlore.dev> <576721.rc4365554639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576891
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576721#discussion_r4366754036
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd54b04e6968863b6a79677a06f159fd8ea99397.
+> diff --git a/pkgs/by-name/du/dux-files/package.nix b/pkgs/by-name/du/dux-files/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +  stdenv,
+> +  bubblewrap,
+> +  ffmpegthumbnailer,
+> +  poppler-utils,
+> +  quickshell,
+> +}:
+> +
+> +buildGo127Module (finalAttrs: {
+
+Thanks for linking the Go upgrade policy, I will switch to latest. I just kept it at Go 1.27 because dux-files uses that, but since they say that everything is backwards compatible then it shouldn't be a problem.
