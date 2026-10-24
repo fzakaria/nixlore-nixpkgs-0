@@ -1,51 +1,128 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/limine: add graphicalTerminal.enable option
-Date: Sat, 24 Oct 2026 14:13:23 +0000
-Message-ID: <578331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/limine: add graphicalTerminal.enable option
+Date: Sat, 24 Oct 2026 14:13:24 +0000
+Message-ID: <578331.patch.4b3a35615004@nixpkgs.nixlore.dev>
+In-Reply-To: <578331@nixpkgs.nixlore.dev>
+References: <578331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578331/commits/4b3a35615004c84e1661b94ad6b0eb460eaf8fe3
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Setting this to false allows forcing text mode.
-
-Supersedes and closes https://github.com/NixOS/nixpkgs/pull/459335
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578331
-base-commit: 2ae53c173e2acd0f646762b0cbfd36bc13b86d10
+ .../boot/loader/limine/limine-install.py      | 64 ++++++++++---------
+ .../system/boot/loader/limine/limine.nix      |  8 +++
+ 2 files changed, 41 insertions(+), 31 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+index 3191736b3ab0..9206905d0f35 100644
+--- a/nixos/modules/system/boot/loader/limine/limine-install.py
++++ b/nixos/modules/system/boot/loader/limine/limine-install.py
+@@ -517,6 +517,7 @@ def install_bootloader() -> None:
+     timeout = config("timeout")
+     editor_enabled = bool_to_yes_no(config("enableEditor"))
+     hash_mismatch_panic = bool_to_yes_no(config("panicOnChecksumMismatch"))
++    graphics = bool_to_yes_no(config("style", "graphicalTerminal", "enable"))
+ 
+     last_gen = get_gens()[-1]
+     last_gen_json = json.load(
+@@ -529,7 +530,7 @@ def install_bootloader() -> None:
+         timeout: {timeout}
+         editor_enabled: {editor_enabled}
+         hash_mismatch_panic: {hash_mismatch_panic}
+-        graphics: yes
++        graphics: {graphics}
+         default_entry: {3 if len(last_gen_boot_spec.specialisations.items()) > 0 else 2}
+     """)
+ 
+@@ -559,36 +560,37 @@ def install_bootloader() -> None:
+     config_file += option_from_config(
+         "interface_help_hidden", ["style", "interface", "helpHidden"]
+     )
+-    config_file += option_from_config(
+-        "term_font_scale", ["style", "graphicalTerminal", "font", "scale"]
+-    )
+-    config_file += option_from_config(
+-        "term_font_spacing", ["style", "graphicalTerminal", "font", "spacing"]
+-    )
+-    config_file += option_from_config(
+-        "term_palette", ["style", "graphicalTerminal", "palette"]
+-    )
+-    config_file += option_from_config(
+-        "term_palette_bright", ["style", "graphicalTerminal", "brightPalette"]
+-    )
+-    config_file += option_from_config(
+-        "term_foreground", ["style", "graphicalTerminal", "foreground"]
+-    )
+-    config_file += option_from_config(
+-        "term_background", ["style", "graphicalTerminal", "background"]
+-    )
+-    config_file += option_from_config(
+-        "term_foreground_bright", ["style", "graphicalTerminal", "brightForeground"]
+-    )
+-    config_file += option_from_config(
+-        "term_background_bright", ["style", "graphicalTerminal", "brightBackground"]
+-    )
+-    config_file += option_from_config(
+-        "term_margin", ["style", "graphicalTerminal", "margin"]
+-    )
+-    config_file += option_from_config(
+-        "term_margin_gradient", ["style", "graphicalTerminal", "marginGradient"]
+-    )
++    if config("style", "graphicalTerminal", "enable"):
++        config_file += option_from_config(
++            "term_font_scale", ["style", "graphicalTerminal", "font", "scale"]
++        )
++        config_file += option_from_config(
++            "term_font_spacing", ["style", "graphicalTerminal", "font", "spacing"]
++        )
++        config_file += option_from_config(
++            "term_palette", ["style", "graphicalTerminal", "palette"]
++        )
++        config_file += option_from_config(
++            "term_palette_bright", ["style", "graphicalTerminal", "brightPalette"]
++        )
++        config_file += option_from_config(
++            "term_foreground", ["style", "graphicalTerminal", "foreground"]
++        )
++        config_file += option_from_config(
++            "term_background", ["style", "graphicalTerminal", "background"]
++        )
++        config_file += option_from_config(
++            "term_foreground_bright", ["style", "graphicalTerminal", "brightForeground"]
++        )
++        config_file += option_from_config(
++            "term_background_bright", ["style", "graphicalTerminal", "brightBackground"]
++        )
++        config_file += option_from_config(
++            "term_margin", ["style", "graphicalTerminal", "margin"]
++        )
++        config_file += option_from_config(
++            "term_margin_gradient", ["style", "graphicalTerminal", "marginGradient"]
++        )
+ 
+     config_file += textwrap.dedent(f"""
+         # {config("distroName")} boot entries start here
+diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+index 4be3063674fe..9a7dea452d81 100644
+--- a/nixos/modules/system/boot/loader/limine/limine.nix
++++ b/nixos/modules/system/boot/loader/limine/limine.nix
+@@ -338,6 +338,14 @@ in
+         };
+       };
+       graphicalTerminal = {
++        enable = lib.mkEnableOption null // {
++          default = true;
++          example = false;
++          description = ''
++            Whether to enable the graphical terminal. Set it to false to force text mode.
++          '';
++        };
++
+         font = {
+           scale = lib.mkOption {
+             default = null;
