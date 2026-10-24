@@ -1,177 +1,97 @@
-From: "JohnMolotov" <johnmolotov@cryptolab.net>
+From: "William Phetsinorath" <william.phetsinorath@shikanime.studio>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] fastflowlm: init at 0.9.46
-Date: Sat, 24 Oct 2026 20:31:52 +0000
-Message-ID: <578489.patch.1f24460ba1a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/amd-npu: init
+Date: Sat, 24 Oct 2026 20:31:53 +0000
+Message-ID: <578489.patch.d8e4aaaddbc2@nixpkgs.nixlore.dev>
 In-Reply-To: <578489@nixpkgs.nixlore.dev>
 References: <578489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578489/commits/1f24460ba1a72972800829335b25fa785ab7ebd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578489/commits/d8e4aaaddbc2bc6fe4f5fb59fe08b61d81998cf9
 X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastflowlm/package.nix        | 112 ++++++++++++++++++
- .../fastflowlm/use-external-tokenizers.patch  |  32 +++++
- 2 files changed, 144 insertions(+)
- create mode 100644 pkgs/by-name/fa/fastflowlm/package.nix
- create mode 100644 pkgs/by-name/fa/fastflowlm/use-external-tokenizers.patch
+Add a minimal hardware module for the AMD Ryzen AI NPU (XDNA): load the
+in-kernel amdxdna driver, install the combined XRT + XDNA plugin userspace,
+a udev rule granting the video group access to /dev/accel*, and unlimited
+memlock for NPU buffer allocation.
 
-diff --git a/pkgs/by-name/fa/fastflowlm/package.nix b/pkgs/by-name/fa/fastflowlm/package.nix
+Waits on the xrt package (#513841).
+---
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ nixos/modules/hardware/amd-npu.nix            | 39 +++++++++++++++++++
+ nixos/modules/module-list.nix                 |  1 +
+ 3 files changed, 42 insertions(+)
+ create mode 100644 nixos/modules/hardware/amd-npu.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 034b4a9dfd62..98880ece3479 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -22,6 +22,8 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
++- [AMD Ryzen AI NPU](https://github.com/amd/xdna-driver), the XDNA neural processing unit on Ryzen AI processors. Loads the in-kernel `amdxdna` driver and installs the XRT userspace. Available as [hardware.amd-npu](#opt-hardware.amd-npu.enable).
++
+ - [tranquil](https://tangled.org/tranquil.farm/tranquil-pds) is an ATProto PDS (personal data server) implementation in Rust. A featureful, spec conscious and community driven alternative to the Bluesky reference implementation PDS. Available as [services.tranquil-pds](#opt-services.tranquil-pds.enable).
+ 
+ - [Moonlight Qt](https://moonlight-stream.org/), a client for playing your PC games on almost any device. Available as [programs.moonlight-qt](#opt-programs.moonlight-qt.enable).
+diff --git a/nixos/modules/hardware/amd-npu.nix b/nixos/modules/hardware/amd-npu.nix
 new file mode 100644
-index 000000000000..be37f863a2a9
+index 000000000000..edfd5a70afbb
 --- /dev/null
-+++ b/pkgs/by-name/fa/fastflowlm/package.nix
-@@ -0,0 +1,112 @@
++++ b/nixos/modules/hardware/amd-npu.nix
+@@ -0,0 +1,39 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoPatchelfHook,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  boost,
-+  curl,
-+  cargo,
-+  ffmpeg,
-+  openxr-loader,
-+  libuuid,
-+  libdrm,
-+  fftw,
-+  fftwFloat,
-+  fftwLongDouble,
-+  tokenizers-cpp,
-+  xrt,
-+  versionCheckHook,
++  pkgs,
++  ...
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "fastflowlm";
-+  version = "0.9.46";
++let
++  inherit (lib)
++    mkEnableOption
++    mkIf
++    ;
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "FastFlowLM";
-+    repo = "FastFlowLM";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/Gfx0uObOnbqn2V54AeK/SLZ9arsGSJDg2tk4B3V9aw=";
++  cfg = config.hardware.amd-npu;
++in
++{
++  options.hardware.amd-npu = {
++    enable = mkEnableOption "AMD Ryzen AI NPU (XDNA), the in-kernel amdxdna driver and XRT userspace";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/src";
++  config = mkIf cfg.enable {
++    boot.kernelModules = [ "amdxdna" ];
 +
-+  patches = [
-+    ./use-external-tokenizers.patch
-+  ];
++    environment.systemPackages = [ pkgs.xrt.xdna ];
 +
-+  # Disable symlink creation that tries to write to /usr/local/bin
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail \
-+        'if(NOT WIN32 AND NOT FLM_PORTABLE_BUILD AND NOT CMAKE_INSTALL_PREFIX STREQUAL "/usr" AND NOT CMAKE_INSTALL_PREFIX STREQUAL "/usr/local")' \
-+        'if(FALSE)'
-+  '';
++    services.udev.extraRules = ''
++      KERNEL=="accel*", SUBSYSTEM=="misc", ATTRS{driver}=="amdxdna", GROUP="video", MODE="0660"
++    '';
 +
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    cargo
-+    cmake
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    curl
-+    ffmpeg
-+    fftw
-+    fftwFloat
-+    fftwLongDouble
-+    libdrm
-+    libuuid
-+    openxr-loader
-+    tokenizers-cpp
-+    # tokenizers-cpp.tokenizers-c
-+    xrt.xdna
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "TOKENIZERS_CPP_LIB_PATH" "${lib.getLib tokenizers-cpp}/lib/libtokenizers_cpp.a")
-+    (lib.cmakeFeature "TOKENIZERS_CPP_INCLUDE_PATH" "${lib.getDev tokenizers-cpp}/include")
-+    (lib.cmakeFeature "TOKENIZERS_C_LIB_PATH" "${lib.getLib tokenizers-cpp.tokenizers-c}/lib/libtokenizers_c.a")
-+    (lib.cmakeFeature "FLM_VERSION" finalAttrs.version)
-+    (lib.cmakeFeature "NPU_VERSION" finalAttrs.version)
-+    (lib.cmakeFeature "XRT_INCLUDE_DIR" "${lib.getDev xrt.xdna}/include")
-+    (lib.cmakeFeature "XRT_LIB_DIR" "${lib.getLib xrt.xdna}/lib")
-+  ];
-+
-+  env.NIX_LDFLAGS = toString [
-+    "-L${lib.getLib tokenizers-cpp.tokenizers-c}/lib"
-+    "-ltokenizers_c"
-+  ];
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "High-performance LLM inference engine for AMD Ryzen AI NPUs";
-+    homepage = "https://fastflowlm.com";
-+    downloadPage = "https://github.com/FastFlowLM/FastFlowLM";
-+    changelog = "https://github.com/FastFlowLM/FastFlowLM/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      mit
-+      unfree
-+    ];
-+    maintainers = with lib.maintainers; [ JohnMolotov ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "flm";
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryNativeCode
++    security.pam.loginLimits = [
++      {
++        domain = "@video";
++        type = "-";
++        item = "memlock";
++        value = "unlimited";
++      }
 +    ];
 +  };
-+})
-diff --git a/pkgs/by-name/fa/fastflowlm/use-external-tokenizers.patch b/pkgs/by-name/fa/fastflowlm/use-external-tokenizers.patch
-new file mode 100644
-index 000000000000..b2c16e9c10e2
---- /dev/null
-+++ b/pkgs/by-name/fa/fastflowlm/use-external-tokenizers.patch
-@@ -0,0 +1,32 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 5536c75..7e916f4 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -254,16 +254,20 @@ else()
-+ endif()
-+ 
-+ # ———————————————————————————————————————————————
-+-# Add tokenizers-cpp subproject
-++# Add tokenizers-cpp pre-built package
-+ # ———————————————————————————————————————————————
-+-# Ensure C++17 is available for tokenizers-cpp
-+-if(CMAKE_CXX_STANDARD LESS 17)
-+-    set(CMAKE_CXX_STANDARD 17)
-++if(NOT DEFINED TOKENIZERS_CPP_LIB_PATH)
-++    message(FATAL_ERROR "TOKENIZERS_CPP_LIB_PATH must be set to the path of the pre-built libtokenizers_cpp.a")
-++endif()
-++if(NOT DEFINED TOKENIZERS_CPP_INCLUDE_PATH)
-++    message(FATAL_ERROR "TOKENIZERS_CPP_INCLUDE_PATH must be set to the tokenizers-cpp include directory")
-+ endif()
-+ 
-+-add_subdirectory(${CMAKE_SOURCE_DIR}/../third_party/tokenizers-cpp
-+-                 ${CMAKE_BINARY_DIR}/tokenizers-cpp
-+-                 EXCLUDE_FROM_ALL)
-++add_library(tokenizers_cpp STATIC IMPORTED)
-++set_target_properties(tokenizers_cpp PROPERTIES
-++    IMPORTED_LOCATION ${TOKENIZERS_CPP_LIB_PATH}
-++    INTERFACE_INCLUDE_DIRECTORIES ${TOKENIZERS_CPP_INCLUDE_PATH}
-++)
-+ 
-+ # ———————————————————————————————————————————————
-+ # Gather your sources
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d02c711b11bd..7093798affb7 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -52,6 +52,7 @@
+   ./hardware/acpilight.nix
+   ./hardware/all-firmware.nix
+   ./hardware/all-hardware.nix
++  ./hardware/amd-npu.nix
+   ./hardware/apple-touchbar.nix
+   ./hardware/bladeRF.nix
+   ./hardware/brillo.nix
