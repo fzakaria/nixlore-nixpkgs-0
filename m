@@ -1,33 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.julialang.language-julia: 1.249.2 -> 1.250.2
-Date: Sat, 24 Oct 2026 16:03:05 +0000
-Message-ID: <578362.patch.47d842ce04e1@nixpkgs.nixlore.dev>
-In-Reply-To: <578362@nixpkgs.nixlore.dev>
-References: <578362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zen-browser: init at 1.23.4b
+Date: Sat, 24 Oct 2026 16:03:15 +0000
+Message-ID: <578360.c6386386583@nixpkgs.nixlore.dev>
+In-Reply-To: <578360@nixpkgs.nixlore.dev>
+References: <578360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578362/commits/47d842ce04e1bddd84fa64662e259798bc567e00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578360#issuecomment-6386386583
+X-GitHub-Login: 0x4bs3nt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Considering this is a browser, this falls under this policy:
+> 
+> > Any security-critical fast-moving package such as Chrome or Firefox (or their forks) must have at least one committer among the maintainers, who actively reviews, merges and backports updates. This ensures no critical fixes are delayed unnecessarily, endangering unsuspecting users.
+> 
+> per [README.md#quick-start-to-adding-a-package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package)
+> 
+> Already blocked due to this reason [here](https://github.com/NixOS/nixpkgs/pull/530731), so it will need a committer interested in maintaining it to move forward.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 600fba9a24e6..626399ebde6d 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2725,8 +2725,8 @@ let
-         mktplcRef = {
-           name = "language-julia";
-           publisher = "julialang";
--          version = "1.249.2";
--          hash = "sha256-WpOJt4ycrE/d/lh0I+Xbp5wBNpCaEDzRGOhMy1J12io=";
-+          version = "1.250.2";
-+          hash = "sha256-lkzQ6DCCGNafOeabdJRXEl4RobJ7/zcIVL/DMUhfh/U=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/julialang.language-julia/changelog";
+Yeah, I did mention this in the PR description, am currently in the process of trying to find a comitter willing to co-maintain this with me. :)
