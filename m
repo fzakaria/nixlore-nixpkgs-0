@@ -1,64 +1,49 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.wtforms-sqlalchemy: 0.4.2 -> unstable-2026-10-22
-Date: Sat, 24 Oct 2026 18:33:53 +0000
-Message-ID: <578423.patch.4f2258687a66@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] canaille: fix build with wtforms 3.3.2
+Date: Sat, 24 Oct 2026 18:33:54 +0000
+Message-ID: <578423.patch.dc6a33c100dc@nixpkgs.nixlore.dev>
 In-Reply-To: <578423@nixpkgs.nixlore.dev>
 References: <578423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578423/commits/4f2258687a6640fbff003088e60d898f28be91c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578423/commits/dc6a33c100dc2998e96e4bb9001ddf7b9ad885c4
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pallets-eco/wtforms-sqlalchemy/compare/0.4.2...main
+See https://gitlab.com/yaal/canaille/-/commit/0d399bb96bf3b5fdb37ade8583ac4c267b4fffc6
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../python-modules/wtforms-sqlalchemy/default.nix  | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/by-name/ca/canaille/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/wtforms-sqlalchemy/default.nix b/pkgs/development/python-modules/wtforms-sqlalchemy/default.nix
-index fc5eb4e28362..6d5150317aa6 100644
---- a/pkgs/development/python-modules/wtforms-sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/wtforms-sqlalchemy/default.nix
-@@ -8,16 +8,16 @@
-   wtforms,
- }:
+diff --git a/pkgs/by-name/ca/canaille/package.nix b/pkgs/by-name/ca/canaille/package.nix
+index b1222080be3b..fc4250219579 100644
+--- a/pkgs/by-name/ca/canaille/package.nix
++++ b/pkgs/by-name/ca/canaille/package.nix
+@@ -3,6 +3,7 @@
+   stdenvNoCC,
+   python3,
+   fetchFromGitLab,
++  fetchpatch,
+   cacert,
+   openldap,
+   nixosTests,
+@@ -49,6 +50,15 @@ python.pkgs.buildPythonApplication (finalAttrs: {
  
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "wtforms-sqlalchemy";
--  version = "0.4.2";
-+  version = "0.4.2-unstable-2026-10-22";
-   pyproject = true;
+   inherit version src;
  
-   src = fetchFromGitHub {
-     owner = "pallets-eco";
-     repo = "wtforms-sqlalchemy";
--    tag = version;
--    hash = "sha256-E2F8lOcgne2yGEyn6g8j3mHr045eOyKu77DFGwWTPkc=";
-+    rev = "de4a20bc725fead457bb9834cfdcb68aa67b31d3";
-+    hash = "sha256-TJx3r2mHa8pa+40K7he4mONH3iDajBSdY7YAf4DDLoo=";
-   };
- 
-   build-system = [
-@@ -33,12 +33,16 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  pytestFlags = [
-+    "-Wignore::DeprecationWarning"
++  patches = [
++    (fetchpatch {
++      name = "fix-build-with-wtforms-3-3-2.patch";
++      url = "https://gitlab.com/yaal/canaille/-/commit/0d399bb96bf3b5fdb37ade8583ac4c267b4fffc6.patch";
++      hash = "sha256-awuEd28Dd72pA0fBm1zukC8WVdb1w5RSM0oBm2umjNs=";
++      excludes = [ "CHANGES.rst" ];
++    })
 +  ];
 +
-   pythonImportsCheck = [ "wtforms_sqlalchemy" ];
- 
-   meta = {
-     description = "WTForms integration for SQLAlchemy";
-     homepage = "https://github.com/pallets-eco/wtforms-sqlalchemy";
--    changelog = "https://github.com/pallets-eco/wtforms-sqlalchemy/blob/${src.tag}/CHANGES.rst";
-+    changelog = "https://github.com/pallets-eco/wtforms-sqlalchemy/blob/main/CHANGES.rst";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ SuperSandro2000 ];
-   };
+   postPatch = ''
+     ln -s ${frontendDependencies} canaille/static/vendor
+   '';
