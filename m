@@ -1,74 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.alphashape: disable failing tests on darwin
-Date: Sat, 24 Oct 2026 21:40:21 +0000
-Message-ID: <578520.patch.f987cd05458a@nixpkgs.nixlore.dev>
-In-Reply-To: <578520@nixpkgs.nixlore.dev>
-References: <578520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] river-channel: 0.4.1 -> 0.5.2
+Date: Sat, 24 Oct 2026 21:40:40 +0000
+Message-ID: <578344.c6389874400@nixpkgs.nixlore.dev>
+In-Reply-To: <578344@nixpkgs.nixlore.dev>
+References: <578344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578520/commits/f987cd05458ab1c46002eeaf91c4ef61d054863c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578344#issuecomment-6389874400
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/alphashape/default.nix     | 28 +++++++++----------
- 1 file changed, 13 insertions(+), 15 deletions(-)
+I don’t think that’s quite the issue because Ive been using channel on
+Wayland but I don’t use rhine.
 
-diff --git a/pkgs/development/python-modules/alphashape/default.nix b/pkgs/development/python-modules/alphashape/default.nix
-index 06c793bb64cb..22335f8b4ac6 100644
---- a/pkgs/development/python-modules/alphashape/default.nix
-+++ b/pkgs/development/python-modules/alphashape/default.nix
-@@ -1,31 +1,25 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
--  fetchFromGitHub,
--
--  # build-system
--  setuptools,
--
--  # dependencies
--  click,
-   click-log,
--  shapely,
--  numpy,
--  trimesh,
-+  click,
-+  fetchFromGitHub,
-+  geopandas,
-   networkx,
-+  numpy,
-+  pytestCheckHook,
-   rtree,
-   scipy,
--
--  # tests
--  geopandas,
--  pytestCheckHook,
-+  setuptools,
-+  shapely,
-+  trimesh,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "alphashape";
-   version = "1.3.1";
-   pyproject = true;
--  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "bellockk";
-@@ -56,6 +50,10 @@ buildPythonPackage (finalAttrs: {
-     # TypeError
-     "test_given_a_four_point_polygon_with_no_alpha_return_input"
-     "test_given_a_point_return_a_point"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "test_3_dimensional_regression"
-+    "test_3_dimensional_regression_with_dynamic_alpha"
-   ];
- 
-   pythonImportsCheck = [ "alphashape" ];
+On Sat, Oct 24, 2026 at 4:30 PM Andrew Benbow ***@***.***>
+wrote:
+
+> *OulipianSummer* left a comment (NixOS/nixpkgs#578344)
+> <https://github.com/NixOS/nixpkgs/pull/578344#issuecomment-6389772908>
+>
+> The work here looks fine, but my suspicion (not having tested this yet) is
+> that Rhine and channel need to be upgraded in parallel. Have you tried
+> bumping Rhine up to 0.5.x yet?
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/578344?email_source=notifications&email_token=A3QHV6NAIKXORUX4O7FA2ED5VUNPNA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTMMZYHE3TOMRZGA4KM4TFMFZW63VHNVSW45DJN5XKKZLWMVXHJLDGN5XXIZLSL5RWY2LDNM#issuecomment-6389772908>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/A3QHV6NF6NJPOCOFOXJ4CPT5VUNPNAVCNFSNUABDKJSXA33TNF2G64TZHM2DKNBSG4YTMO2JONZXKZJ3GYYDCNBRHAZDCNBUUF3AE>
+> .
+> Triage notifications, keep track of coding agent tasks and review pull
+> requests on the go with GitHub Mobile for iOS
+> <https://github.com/notifications/mobile/ios/A3QHV6IVHBKACNM6JZIIQAD5VUNPNA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTMMZYHE3TOMRZGA4KM4TFMFZW63VHNVSW45DJN5XKKZLWMVXHJKTGN5XXIZLSL5UW64Y>
+> and Android
+> <https://github.com/notifications/mobile/android/A3QHV6MPGPHDIZTXQRLIMG35VUNPNA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTMMZYHE3TOMRZGA4KM4TFMFZW63VHNVSW45DJN5XKKZLWMVXHJLTGN5XXIZLSL5QW4ZDSN5UWI>.
+> Download it today!
+> You are receiving this because you were mentioned.Message ID:
+> ***@***.***>
+>
