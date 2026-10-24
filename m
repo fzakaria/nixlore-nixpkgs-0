@@ -1,40 +1,30 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libipuz: Enable structured attributes and strict dependencies
-Date: Sat, 24 Oct 2026 19:08:09 +0000
-Message-ID: <578437.patch.4e371d661c1d@nixpkgs.nixlore.dev>
-In-Reply-To: <578437@nixpkgs.nixlore.dev>
-References: <578437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-c8y-cli: 2.56.0 -> 2.56.1
+Date: Sat, 24 Oct 2026 19:08:41 +0000
+Message-ID: <578419.c6388348910@nixpkgs.nixlore.dev>
+In-Reply-To: <578419@nixpkgs.nixlore.dev>
+References: <578419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578437/commits/4e371d661c1d06d5e830170ff086cb6f00e92b7b
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578419#issuecomment-6388348910
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libipuz/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@skowalak wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libipuz/package.nix b/pkgs/by-name/li/libipuz/package.nix
-index bb1991373f5f..a7bb22e51311 100644
---- a/pkgs/by-name/li/libipuz/package.nix
-+++ b/pkgs/by-name/li/libipuz/package.nix
-@@ -16,6 +16,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "libipuz";
-   version = "0.5.5";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "jrb";
-@@ -46,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    gi-docgen
-     json-glib
-   ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: skowalak is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: skowalak is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
