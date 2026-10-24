@@ -1,15 +1,17 @@
-From: "umbrageodotus" <umbrageodotus@users.noreply.github.com>
+From: "seirl" <seirl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: graalvmPackages.graalvm-oracle_17
-Date: Sat, 24 Oct 2026 17:31:47 +0000
-Message-ID: <576888.c6387345811@nixpkgs.nixlore.dev>
-In-Reply-To: <576888@nixpkgs.nixlore.dev>
-References: <576888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] instawow: 7.0.0.post1 -> 7.2.4
+Date: Sat, 24 Oct 2026 17:35:31 +0000
+Message-ID: <576804.r5639172530@nixpkgs.nixlore.dev>
+In-Reply-To: <576804@nixpkgs.nixlore.dev>
+References: <576804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576888#issuecomment-6387345811
-X-GitHub-Login: umbrageodotus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576804#pullrequestreview-5639172530
+X-GitHub-Login: seirl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@programmerlexi can you rename it to graalvm-oracle (in general)? it also fails on ver 25. no idea why.
+Approved.
+
+Reviewed-by: seirl <seirl@users.noreply.github.com>
