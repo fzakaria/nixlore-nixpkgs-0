@@ -1,55 +1,51 @@
-From: "ooonea" <ooonea@users.noreply.github.com>
+From: "ooonea" <35407790+ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nfsd: initialize mountd state files before startup
-Date: Sat, 24 Oct 2026 01:25:43 +0000
-Message-ID: <578120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nfsd: initialize mountd state files before startup
+Date: Sat, 24 Oct 2026 01:25:44 +0000
+Message-ID: <578120.patch.851381b11d76@nixpkgs.nixlore.dev>
+In-Reply-To: <578120@nixpkgs.nixlore.dev>
+References: <578120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578120/commits/851381b11d765097164fc7e669ad28c05480cafc
 X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Create mountd state files after systemd creates its state directory, including when createMountPoints is disabled. Touch preserves existing export state across restarts.
+On fresh NFS servers, mountd can start before etab and rmtab exist. Create the state files before startup; touch preserves existing state.
 
-Validated cold startup, repeated restarts and NFS clients in the retained two-machine test. The current upstream module is byte-identical to that tested base. Strict parse and formatting pass.
+Validation: native two-machine cold start, five mountd restarts with unchanged etab hash, and NFSv3/v4 writes, fsync, root squash, and locking passed.
 
-AI assistance: OpenAI Codex (GPT-6, GPT-6 Luna).
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenAI Codex (GPT-6)
+Assisted-by: OpenAI Codex (GPT-6 Luna)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578120
-base-commit: c89a88d19ca612bfe6cd7386553854534d2c5d55
+ .../services/network-filesystems/nfsd.nix        | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/network-filesystems/nfsd.nix b/nixos/modules/services/network-filesystems/nfsd.nix
+index c371def20205..03ba7f2586b0 100644
+--- a/nixos/modules/services/network-filesystems/nfsd.nix
++++ b/nixos/modules/services/network-filesystems/nfsd.nix
+@@ -159,12 +159,16 @@ in
+       restartTriggers = [ exports ];
+       serviceConfig.StateDirectory = [ "nfs" ];
+ 
+-      preStart = lib.optionalString cfg.createMountPoints ''
+-        # create export directories:
+-        # skip comments, take first col which may either be a quoted
+-        # "foo bar" or just foo (-> man export)
+-        sed '/^#.*/d;s/^"\([^"]*\)".*/\1/;t;s/[ ].*//' ${exports} \
+-        | xargs -d '\n' mkdir -p
++      preStart = ''
++        touch /var/lib/nfs/etab /var/lib/nfs/rmtab
++
++        ${lib.optionalString cfg.createMountPoints ''
++          # create export directories:
++          # skip comments, take first col which may either be a quoted
++          # "foo bar" or just foo (-> man export)
++          sed '/^#.*/d;s/^"\([^"]*\)".*/\1/;t;s/[ ].*//' ${exports} \
++          | xargs -d '\n' mkdir -p
++        ''}
+       '';
+     };
+ 
