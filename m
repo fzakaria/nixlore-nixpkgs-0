@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/paperless: use services.paperless.group option
-Date: Sat, 24 Oct 2026 19:04:13 +0000
-Message-ID: <570679.rc4368166901@nixpkgs.nixlore.dev>
+Date: Sat, 24 Oct 2026 19:07:35 +0000
+Message-ID: <570679.rc4368176118@nixpkgs.nixlore.dev>
 In-Reply-To: <570679.rc4367831990@nixpkgs.nixlore.dev>
 References: <570679@nixpkgs.nixlore.dev> <570679.rc4367831990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570679#discussion_r4368166901
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570679#discussion_r4368176118
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        *)
 > +          echo "Aborting, paperless-manage must be run as `root` or user `${cfg.user}`!" >&2
 
-Either you are root or the correct user. No other use case is supported by runuser and I think that is reasonable.
+Previously the script invoked `sudo` automatically, so now users need to `sudo paperless-manage` which is technically a breaking change as sandro pointed out. Would adding a hint to rerun as sudo be reasonable?
