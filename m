@@ -1,59 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.protobuf-py: add changelog to meta
-Date: Sat, 24 Oct 2026 12:49:38 +0000
-Message-ID: <578312.patch.9b8e169bea2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.protobuf-py-ext: 0.3.0 -> 0.7.0
+Date: Sat, 24 Oct 2026 12:49:39 +0000
+Message-ID: <578312.patch.e25479dc59b7@nixpkgs.nixlore.dev>
 In-Reply-To: <578312@nixpkgs.nixlore.dev>
 References: <578312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578312/commits/9b8e169bea2a3e81d6a4b103f0b1a4a58f17b1eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578312/commits/e25479dc59b7b7e16ef2376bfbe0dd60b5814622
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/protobuf-py/default.nix          | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/protobuf-py-ext/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/protobuf-py/default.nix b/pkgs/development/python-modules/protobuf-py/default.nix
-index 31d50b718d7d..bd3fa273b637 100644
---- a/pkgs/development/python-modules/protobuf-py/default.nix
-+++ b/pkgs/development/python-modules/protobuf-py/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage (finalAttrs: {
-   pname = "protobuf-py";
-   # connectrpc requires this exact version and e2b requires <0.2; bump all three
-   # together.
+diff --git a/pkgs/development/python-modules/protobuf-py-ext/default.nix b/pkgs/development/python-modules/protobuf-py-ext/default.nix
+index 2c50cda6b792..d6e40bee4576 100644
+--- a/pkgs/development/python-modules/protobuf-py-ext/default.nix
++++ b/pkgs/development/python-modules/protobuf-py-ext/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "protobuf-py-ext";
 -  version = "0.3.0";
-+  version = "0.2.0";
++  version = "0.7.0";
    pyproject = true;
  
-   # No tag on GitHub for this release: bufbuild/protobuf-py's only tag is v0.2.0,
-@@ -22,16 +22,12 @@ buildPythonPackage (finalAttrs: {
+   # No tag on GitHub for this release: bufbuild/protobuf-py's only tag is v0.2.0.
+@@ -17,12 +17,12 @@ buildPythonPackage (finalAttrs: {
    src = fetchPypi {
-     pname = "protobuf_py";
+     pname = "protobuf_py_ext";
      inherit (finalAttrs) version;
--    hash = "sha256-P9GHOAqFuYUOxUizJOsab146cNYtSD73PE7WLgeRwmw=";
-+    hash = "sha256-LOxHwEYvjQv8Ghy76c92bsZcqVEwcA8K/rli6dfTRU8=";
+-    hash = "sha256-1qNFh+zrXvZ3f7Pe3Bxh8Rktpx1feQSagCitBjE9LYQ=";
++    hash = "sha256-yhnA9dg1cqF3UjoH9FbiqIsf1JwhfjoY+yI/dM18TWo=";
    };
  
--  build-system = [
--    uv-build
--  ];
-+  build-system = [ uv-build ];
- 
--  dependencies = [
--    protobuf-py-ext
--  ];
-+  dependencies = [ protobuf-py-ext ];
- 
-   pythonImportsCheck = [ "protobuf" ];
- 
-@@ -44,6 +40,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Idiomatic Protocol Buffers for Python";
-     homepage = "https://github.com/bufbuild/protobuf-py";
-+    changelog = "https://github.com/bufbuild/protobuf-py/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ mishushakov ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-sUW+sCV9abJe7NmTEAT0QUKA4QyN0gwrfN1UR47peHU=";
++    hash = "sha256-yLSkE8nbKHJ8rb1sjKgk5kbgZjX/mIzRXkIWhu8DPw8=";
    };
+ 
+   nativeBuildInputs = [
