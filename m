@@ -1,15 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elevenlabs: 2.71.0 -> 2.74.1
-Date: Sat, 24 Oct 2026 21:45:46 +0000
-Message-ID: <578445.merged.1792878346@nixpkgs.nixlore.dev>
-In-Reply-To: <578445@nixpkgs.nixlore.dev>
-References: <578445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-filer: relax svglib dependency
+Date: Sat, 24 Oct 2026 21:47:15 +0000
+Message-ID: <578515.c6389937909@nixpkgs.nixlore.dev>
+In-Reply-To: <578515@nixpkgs.nixlore.dev>
+References: <578515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578445
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578515#issuecomment-6389937909
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 869b926befd90b634afa1c855c6813def9dd487a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578515`
+Commit: `b4b55134dd7bc54c55bd95ea5ab689eb0553e294`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- froide-govplan
+
+  ✅ 2 packages built:
+
+- python314Packages.django-filer
+- python313Packages.django-filer
