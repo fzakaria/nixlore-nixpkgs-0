@@ -1,28 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3Packages.unittestCheckHook: add some structural flag support
-Date: Thu, 22 Oct 2026 20:56:53 +0000
-Message-ID: <525430.c6351137156@nixpkgs.nixlore.dev>
-In-Reply-To: <525430@nixpkgs.nixlore.dev>
-References: <525430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: build sevenzipjbinding on aarch64-darwin
+Date: Sat, 24 Oct 2026 16:55:39 +0000
+Message-ID: <525313.c6386966442@nixpkgs.nixlore.dev>
+In-Reply-To: <525313@nixpkgs.nixlore.dev>
+References: <525313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430#issuecomment-6351137156
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525313#issuecomment-6386966442
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+>  My case is that this PR changes 16 files with pseudo-random vibeslop changes, which I highly doubt package maintainer will merge in.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Ok fair, I'd still like to get the `sevenzipjbinding` source build into master, so we can at least have Ghidra running natively on macOS
 
-Command: `nixpkgs-review pr 525430 --package python314Packages.clize --package python313Packages.clize`
-Commit: `86843cbc620a3d7971dfd8233d23f035deb56e5f`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.clize
-- python313Packages.clize
+This will need to be done eventually anyway, since we won't be able to rely on Rosetta 2 to run Ghidra on macOS 28
