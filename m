@@ -1,34 +1,69 @@
 From: =?utf-8?q?=E6=B3=A5=E9=B0=8D?= <Holiu618@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pywal16: fix build
-Date: Sat, 24 Oct 2026 03:15:43 +0000
-Message-ID: <578146.patch.f03a7b7435fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pywal16: modernize
+Date: Sat, 24 Oct 2026 03:15:44 +0000
+Message-ID: <578146.patch.4569635fcfe3@nixpkgs.nixlore.dev>
 In-Reply-To: <578146@nixpkgs.nixlore.dev>
 References: <578146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578146/commits/f03a7b7435fd70fa4e13f46378f0d2b5c3d0b4dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578146/commits/4569635fcfe32962ce85a13943cf94e6c30d8f9a
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pywal16/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/py/pywal16/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/py/pywal16/package.nix b/pkgs/by-name/py/pywal16/package.nix
-index c476be488dda..db135c7e95ad 100644
+index db135c7e95ad..c30a535bd819 100644
 --- a/pkgs/by-name/py/pywal16/package.nix
 +++ b/pkgs/by-name/py/pywal16/package.nix
-@@ -44,7 +44,10 @@ python3.pkgs.buildPythonApplication rec {
-   ];
+@@ -15,7 +15,7 @@
+   withModernColorthief ? false,
+ }:
  
-   makeWrapperArgs = [
--    "--prefix PATH : ${lib.makeBinPath ([ imagemagick ] ++ lib.optional withColorz colorz)}"
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    "${lib.makeBinPath ([ imagemagick ] ++ lib.optional withColorz colorz)}"
-   ];
+-python3.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "pywal16";
+   version = "3.8.15";
+   pyproject = true;
+@@ -23,7 +23,7 @@ python3.pkgs.buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "eylles";
+     repo = "pywal16";
+-    tag = version;
++    tag = "${finalAttrs.version}";
+     hash = "sha256-2KlVeOrF/nfRZk12gthDJ08xNvVbP5em3eXPMudo1Vs=";
+   };
  
-   postInstall = ''
+@@ -32,11 +32,11 @@ python3.pkgs.buildPythonApplication rec {
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   dependencies =
+-    lib.optionals withColorthief optional-dependencies.colorthief
+-    ++ lib.optionals withColorz optional-dependencies.colorz
+-    ++ lib.optionals withFastColorthief optional-dependencies.fast-colorthief
+-    ++ lib.optionals withHaishoku optional-dependencies.haishoku
+-    ++ lib.optionals withModernColorthief optional-dependencies.modern_colorthief;
++    lib.optionals withColorthief finalAttrs.passthru.optional-dependencies.colorthief
++    ++ lib.optionals withColorz finalAttrs.passthru.optional-dependencies.colorz
++    ++ lib.optionals withFastColorthief finalAttrs.passthru.optional-dependencies.fast-colorthief
++    ++ lib.optionals withHaishoku finalAttrs.passthru.optional-dependencies.haishoku
++    ++ lib.optionals withModernColorthief finalAttrs.passthru.optional-dependencies.modern_colorthief;
+ 
+   nativeCheckInputs = [
+     python3.pkgs.pytestCheckHook
+@@ -80,9 +80,9 @@ python3.pkgs.buildPythonApplication rec {
+   meta = {
+     description = "16 colors fork of pywal";
+     homepage = "https://github.com/eylles/pywal16";
+-    changelog = "https://github.com/eylles/pywal16/blob/refs/tags/${version}/CHANGELOG.md";
++    changelog = "https://github.com/eylles/pywal16/blob/refs/tags/${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ moraxyc ];
+     mainProgram = "wal";
+   };
+-}
++})
