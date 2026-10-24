@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Weathercold" <Weathercold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.line-profiler update build-system
+Subject: Re: [PATCH 0/1] vllm: add modular service and test
 Date: Sat, 24 Oct 2026 08:27:24 +0000
-Message-ID: <578202.c6381992487@nixpkgs.nixlore.dev>
-In-Reply-To: <578202@nixpkgs.nixlore.dev>
-References: <578202@nixpkgs.nixlore.dev>
+Message-ID: <578206.c6381992387@nixpkgs.nixlore.dev>
+In-Reply-To: <578206@nixpkgs.nixlore.dev>
+References: <578206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578202#issuecomment-6381992487
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578206#issuecomment-6381992387
+X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 578202`
-Commit: `b6662f8453d2feb66b0deb5cadbc2f88c8809115`
+Command: `nixpkgs-review pr 578206`
+Commit: `2d4ec57bbf27e78d77dcd3f93879cc7d338381f5`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ⏩ 2 packages blacklisted:
 
-- python313Packages.line-profiler
-- python314Packages.line-profiler
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
