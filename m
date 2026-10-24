@@ -1,399 +1,2422 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rocmPackages_10: duplicate all packages creating a synthetic start
-Date: Sat, 24 Oct 2026 02:25:58 +0000
-Message-ID: <578136.patch.fdc4cecfff6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rocmPackages: fix release-attrPaths for their new diectories
+Date: Sat, 24 Oct 2026 02:25:59 +0000
+Message-ID: <578136.patch.da974ee58ee8@nixpkgs.nixlore.dev>
 In-Reply-To: <578136@nixpkgs.nixlore.dev>
 References: <578136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578136/commits/fdc4cecfff6c47bf868e4ea5fdcb5a86b31384b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578136/commits/da974ee58ee87a797edfbed73d86b374161b6a47
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To introduce `rocmPackages_10` as part of
-https://github.com/NixOS/nixpkgs/issues/563157 existing code in
-`pkgs/development/rocm-modules/` is duplicated
-into `pkgs/development/rocm-modules/7` and
-`pkgs/development/rocm-modules/10`.
-
-All code in `7` remains unchanged from the `7.2.4` release. The
-new code in `10` starts as a duplicate of `7` to work around
-github's generally poor support for rename/move in PR's. There is
-one exeception: to start
-`pkgs/development/rocm-modules/10/default.nix` is emptied of
-contents so `7.2.4` packages cannot be accidentally built via the
-toplevel `rocmPackages_10` reference.
+Splitting 7 and 10 only needs a single copy of release-attrPaths scripts
+and json. Move that to root directory and point both scope defaults at
+the new location.
 ---
- .../rocm-modules/10/amdsmi/default.nix        |  96 ++
- .../amdsmi/drm-struct-redefinition-fix.patch  |  35 +
- .../10/aotriton/aiter-no-git-checkout.patch   |  57 ++
- .../rocm-modules/10/aotriton/default.nix      | 210 +++++
- .../rocm-modules/10/aotriton/pip.patch        |  13 +
- .../10/aotriton/use-response-file.patch       |  11 +
- .../rocm-modules/10/aqlprofile/default.nix    |  50 ++
- .../10/clr/cmake-find-x11-libgl.patch         |  40 +
- .../rocm-modules/10/clr/default.nix           | 345 +++++++
- .../10/clr/test-hiprtc-type-traits.cpp        |  68 ++
- .../10/clr/test-hiprtc-type-traits.nix        |  57 ++
- .../rocm-modules/10/clr/test-isa-compat.nix   |  74 ++
- .../rocm-modules/10/clr/test-opencl-cts.nix   |  28 +
- .../rocm-modules/10/clr/test-rocm-smi.nix     |  27 +
- .../10/composable_kernel/base.nix             | 205 +++++
- .../10/composable_kernel/ck4inductor.nix      |  44 +
- .../10/composable_kernel/default.nix          | 319 +++++++
- .../fix-empty-offload-targets.diff            |  23 +
- pkgs/development/rocm-modules/10/default.nix  | 340 +++++++
- .../rocm-modules/10/half/default.nix          |  35 +
- .../rocm-modules/10/hip-common/default.nix    |  46 +
- .../10/hipblas-common/default.nix             |  43 +
- .../rocm-modules/10/hipblas/default.nix       | 132 +++
- .../10/hipblaslt/Tensile-interning.patch      | 181 ++++
- .../TensileCreateLibrary-refactor.patch       | 849 ++++++++++++++++++
- .../rocm-modules/10/hipblaslt/default.nix     | 256 ++++++
- .../messagepack-compression-support.patch     |  56 ++
- .../parallel-buildSourceCodeObjectFile.diff   |  12 +
- .../rocm-modules/10/hipcc/default.nix         |  44 +
- .../rocm-modules/10/hipcub/default.nix        | 100 +++
- .../rocm-modules/10/hipfft/default.nix        | 121 +++
- .../rocm-modules/10/hipfort/default.nix       |  70 ++
- .../rocm-modules/10/hipify/default.nix        |  66 ++
- .../rocm-modules/10/hiprand/default.nix       |  78 ++
- .../rocm-modules/10/hiprt/default.nix         |  65 ++
- .../rocm-modules/10/hipsolver/default.nix     | 117 +++
- .../rocm-modules/10/hipsparse/default.nix     | 148 +++
- .../rocm-modules/10/hipsparselt/default.nix   | 123 +++
- .../clang-bodge-ignore-systemwide-incls.diff  |  23 +
- .../rocm-modules/10/llvm/clang-log-jobs.diff  |  40 +
- .../rocm-modules/10/llvm/default.nix          | 614 +++++++++++++
- .../opt-offload-compress-on-by-default.patch  |  22 +
- .../llvm/perf-increase-namestring-size.patch  |  28 +
- .../perf-shorten-gcclib-include-paths.patch   |  59 ++
- .../rocm-modules/10/migraphx/default.nix      | 208 +++++
- .../10/migraphx/test-migraphx-driver.nix      |  47 +
- .../rocm-modules/10/miopen/default.nix        | 339 +++++++
- .../rocm-modules/10/miopen/kdbs.nix           |  27 +
- .../10/miopen/skip-preexisting-dbs.patch      |  22 +
- .../test-frugally-deep-model-loading.cpp      |  55 ++
- .../test-frugally-deep-model-loading.nix      |  49 +
- .../10/miopen/test-runtime-compilation.nix    |  37 +
- .../rocm-modules/10/miopen/update.sh          |  48 +
- ...ONSTANT_MACROS-to-make-rocAL-compile.patch |  25 +
- .../rocm-modules/10/mivisionx/default.nix     | 138 +++
- .../rocm-modules/10/mscclpp/default.nix       |  60 ++
- .../rocm-modules/10/rccl/default.nix          | 158 ++++
- .../10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch   |  33 +
- .../10/rccl/rccl-test-missing-iomanip.diff    |  10 +
- .../rocm-modules/10/rdc/default.nix           | 150 ++++
- .../10/rdc/fix-cmake-cxxflags.patch           | 217 +++++
- .../10/rdc/fix-libcap-pkgconfig.patch         |  57 ++
- .../rocm-modules/10/release-attrPaths-gen.nix |  36 +
- .../rocm-modules/10/release-attrPaths-gen.sh  |  39 +
- .../rocm-modules/10/release-attrPaths.json    | 677 ++++++++++++++
- .../rocm-modules/10/rocalution/default.nix    | 122 +++
- .../rocm-modules/10/rocblas/default.nix       | 208 +++++
- .../10/rocblas/hiplaslt-unstable-compat.patch |  99 ++
- .../rocm-modules/10/rocdbgapi/default.nix     | 109 +++
- .../rocm-modules/10/rocfft/default.nix        | 170 ++++
- .../10/rocfft/log-every-n-aot-jobs.patch      |  35 +
- .../rocm-modules/10/rocgdb/default.nix        | 113 +++
- .../10/rocm-bandwidth-test/default.nix        |  43 +
- .../rocm-modules/10/rocm-cmake/default.nix    |  34 +
- .../rocm-modules/10/rocm-comgr/default.nix    |  88 ++
- .../fix-ccob-compat-output-filename.patch     |  11 +
- .../rocm-modules/10/rocm-core/default.nix     |  95 ++
- .../10/rocm-core/env-rocm-path.patch          |  22 +
- .../10/rocm-device-libs/cmake.patch           |  43 +
- .../10/rocm-device-libs/default.nix           |  67 ++
- .../10/rocm-docs-core/default.nix             |  71 ++
- .../rocm-modules/10/rocm-runtime/default.nix  | 109 +++
- .../10/rocm-runtime/queue-failure.patch       |  71 ++
- .../remove-hsa-aqlprofile-dep.patch           |  27 +
- .../rocm-modules/10/rocm-smi/default.nix      |  78 ++
- .../rocm-modules/10/rocm-tests/default.nix    |  56 ++
- .../rocm-modules/10/rocminfo/default.nix      |  57 ++
- .../rocm-modules/10/rocmlir/default.nix       | 161 ++++
- .../rocm-modules/10/rocprim/default.nix       |  97 ++
- .../10/rocprof-compute-viewer/default.nix     |  58 ++
- .../10/rocprof-trace-decoder/default.nix      |  85 ++
- .../fix-test-dependency.patch                 |  15 +
- .../use-system-dependencies.patch             |  81 ++
- .../10/rocprofiler-register/default.nix       |  97 ++
- ...missing-CPackComponent-cmake-include.patch |  25 +
- ...2-allow-using-system-yaml-dependency.patch |  68 ++
- ...-allow-using-system-elfio-dependency.patch |  70 ++
- ...4-allow-using-system-otf2-dependency.patch |  54 ++
- ...5-allow-using-system-json-dependency.patch |  54 ++
- .../0006-fix-amd-comgr-resolution.patch       | 154 ++++
- ...udes-and-api-changes-with-fmt-v12.2..patch | 260 ++++++
- ...ilation-errors-from-missing-includes.patch |  93 ++
- ...ocprofiler-sdk-guard-ompt-auto-start.patch |  50 ++
- .../10/rocprofiler-sdk/default.nix            | 226 +++++
- .../rocm-modules/10/rocprofiler/default.nix   | 141 +++
- .../10/rocr-debug-agent/default.nix           |  55 ++
- .../rocm-modules/10/rocrand/default.nix       |  98 ++
- .../rocm-modules/10/rocshmem/default.nix      |  69 ++
- .../rocm-modules/10/rocsolver/default.nix     | 135 +++
- .../rocm-modules/10/rocsparse/default.nix     | 159 ++++
- .../rocm-modules/10/rocsparse/deps.nix        | 223 +++++
- .../rocm-modules/10/rocthrust/default.nix     |  93 ++
- .../rocm-modules/10/roctracer/default.nix     | 118 +++
- .../rocwmma/0000-dont-fetch-googletest.patch  |  35 +
- .../rocm-modules/10/rocwmma/default.nix       | 116 +++
- .../rocm-modules/10/rpp/default.nix           |  77 ++
- .../rocm-modules/10/tensile/default.nix       |  96 ++
- ...ensile-create-library-dont-copy-twice.diff |  20 +
- .../tensile-solutionstructs-perf-fix.diff     |  48 +
- pkgs/development/rocm-modules/10/update.nix   |  63 ++
- pkgs/development/rocm-modules/7/update.nix    |   4 +-
- pkgs/development/rocm-modules/README.md       |  29 +
- 122 files changed, 12755 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/rocm-modules/10/amdsmi/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/amdsmi/drm-struct-redefinition-fix.patch
- create mode 100644 pkgs/development/rocm-modules/10/aotriton/aiter-no-git-checkout.patch
- create mode 100644 pkgs/development/rocm-modules/10/aotriton/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/aotriton/pip.patch
- create mode 100644 pkgs/development/rocm-modules/10/aotriton/use-response-file.patch
- create mode 100644 pkgs/development/rocm-modules/10/aqlprofile/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/clr/cmake-find-x11-libgl.patch
- create mode 100644 pkgs/development/rocm-modules/10/clr/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/clr/test-hiprtc-type-traits.cpp
- create mode 100644 pkgs/development/rocm-modules/10/clr/test-hiprtc-type-traits.nix
- create mode 100644 pkgs/development/rocm-modules/10/clr/test-isa-compat.nix
- create mode 100644 pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix
- create mode 100644 pkgs/development/rocm-modules/10/clr/test-rocm-smi.nix
- create mode 100644 pkgs/development/rocm-modules/10/composable_kernel/base.nix
- create mode 100644 pkgs/development/rocm-modules/10/composable_kernel/ck4inductor.nix
- create mode 100644 pkgs/development/rocm-modules/10/composable_kernel/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
- create mode 100644 pkgs/development/rocm-modules/10/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/half/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hip-common/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipblas-common/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipblas/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipblaslt/Tensile-interning.patch
- create mode 100644 pkgs/development/rocm-modules/10/hipblaslt/TensileCreateLibrary-refactor.patch
- create mode 100644 pkgs/development/rocm-modules/10/hipblaslt/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipblaslt/messagepack-compression-support.patch
- create mode 100644 pkgs/development/rocm-modules/10/hipblaslt/parallel-buildSourceCodeObjectFile.diff
- create mode 100644 pkgs/development/rocm-modules/10/hipcc/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipcub/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipfft/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipfort/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipify/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hiprand/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hiprt/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipsolver/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipsparse/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/hipsparselt/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/llvm/clang-bodge-ignore-systemwide-incls.diff
- create mode 100644 pkgs/development/rocm-modules/10/llvm/clang-log-jobs.diff
- create mode 100644 pkgs/development/rocm-modules/10/llvm/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/llvm/opt-offload-compress-on-by-default.patch
- create mode 100644 pkgs/development/rocm-modules/10/llvm/perf-increase-namestring-size.patch
- create mode 100644 pkgs/development/rocm-modules/10/llvm/perf-shorten-gcclib-include-paths.patch
- create mode 100644 pkgs/development/rocm-modules/10/migraphx/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/migraphx/test-migraphx-driver.nix
- create mode 100644 pkgs/development/rocm-modules/10/miopen/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/miopen/kdbs.nix
- create mode 100644 pkgs/development/rocm-modules/10/miopen/skip-preexisting-dbs.patch
- create mode 100644 pkgs/development/rocm-modules/10/miopen/test-frugally-deep-model-loading.cpp
- create mode 100644 pkgs/development/rocm-modules/10/miopen/test-frugally-deep-model-loading.nix
- create mode 100644 pkgs/development/rocm-modules/10/miopen/test-runtime-compilation.nix
- create mode 100755 pkgs/development/rocm-modules/10/miopen/update.sh
- create mode 100644 pkgs/development/rocm-modules/10/mivisionx/0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch
- create mode 100644 pkgs/development/rocm-modules/10/mivisionx/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/mscclpp/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rccl/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch
- create mode 100644 pkgs/development/rocm-modules/10/rccl/rccl-test-missing-iomanip.diff
- create mode 100644 pkgs/development/rocm-modules/10/rdc/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rdc/fix-cmake-cxxflags.patch
- create mode 100644 pkgs/development/rocm-modules/10/rdc/fix-libcap-pkgconfig.patch
- create mode 100644 pkgs/development/rocm-modules/10/release-attrPaths-gen.nix
- create mode 100755 pkgs/development/rocm-modules/10/release-attrPaths-gen.sh
- create mode 100644 pkgs/development/rocm-modules/10/release-attrPaths.json
- create mode 100644 pkgs/development/rocm-modules/10/rocalution/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocblas/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocblas/hiplaslt-unstable-compat.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocdbgapi/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocfft/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocgdb/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocm-bandwidth-test/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocm-cmake/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocm-comgr/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocm-comgr/fix-ccob-compat-output-filename.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocm-core/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocm-core/env-rocm-path.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocm-device-libs/cmake.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocm-device-libs/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocm-docs-core/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocm-runtime/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocm-runtime/queue-failure.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocm-runtime/remove-hsa-aqlprofile-dep.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocm-smi/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocm-tests/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocminfo/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocmlir/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocprim/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocprof-compute-viewer/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocprof-trace-decoder/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocprof-trace-decoder/fix-test-dependency.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocprof-trace-decoder/use-system-dependencies.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocprofiler-register/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocprofiler-sdk/0001-fix-missing-CPackComponent-cmake-include.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocprofiler-sdk/0002-allow-using-system-yaml-dependency.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocprofiler-sdk/0003-allow-using-system-elfio-dependency.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocprofiler-sdk/0004-allow-using-system-otf2-dependency.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocprofiler-sdk/0005-allow-using-system-json-dependency.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocprofiler-sdk/0006-fix-amd-comgr-resolution.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocprofiler-sdk/0007-fix-missing-includes-and-api-changes-with-fmt-v12.2..patch
- create mode 100644 pkgs/development/rocm-modules/10/rocprofiler-sdk/0008-fix-compilation-errors-from-missing-includes.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocprofiler-sdk/0009-rocprofiler-sdk-guard-ompt-auto-start.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocprofiler-sdk/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocprofiler/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocr-debug-agent/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocrand/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocshmem/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocsolver/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocsparse/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocsparse/deps.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocthrust/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/roctracer/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rocwmma/0000-dont-fetch-googletest.patch
- create mode 100644 pkgs/development/rocm-modules/10/rocwmma/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/rpp/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/tensile/default.nix
- create mode 100644 pkgs/development/rocm-modules/10/tensile/tensile-create-library-dont-copy-twice.diff
- create mode 100644 pkgs/development/rocm-modules/10/tensile/tensile-solutionstructs-perf-fix.diff
- create mode 100644 pkgs/development/rocm-modules/10/update.nix
- create mode 100644 pkgs/development/rocm-modules/README.md
+ pkgs/development/rocm-modules/10/default.nix  |   2 +-
+ .../rocm-modules/10/release-attrPaths-gen.nix |  36 -
+ .../rocm-modules/10/release-attrPaths-gen.sh  |  39 -
+ .../rocm-modules/10/release-attrPaths.json    | 677 -----------------
+ pkgs/development/rocm-modules/7/default.nix   |   2 +-
+ .../rocm-modules/7/release-attrPaths-gen.nix  |  36 -
+ .../rocm-modules/7/release-attrPaths-gen.sh   |  39 -
+ .../rocm-modules/7/release-attrPaths.json     | 677 -----------------
+ pkgs/development/rocm-modules/README.md       |  16 +-
+ .../rocm-modules/release-attrPaths-gen.nix    |  36 +
+ .../rocm-modules/release-attrPaths-gen.sh     |  39 +
+ .../rocm-modules/release-attrPaths.json       | 691 ++++++++++++++++++
+ 12 files changed, 781 insertions(+), 1509 deletions(-)
+ delete mode 100644 pkgs/development/rocm-modules/10/release-attrPaths-gen.nix
+ delete mode 100755 pkgs/development/rocm-modules/10/release-attrPaths-gen.sh
+ delete mode 100644 pkgs/development/rocm-modules/10/release-attrPaths.json
+ delete mode 100644 pkgs/development/rocm-modules/7/release-attrPaths-gen.nix
+ delete mode 100755 pkgs/development/rocm-modules/7/release-attrPaths-gen.sh
+ delete mode 100644 pkgs/development/rocm-modules/7/release-attrPaths.json
+ create mode 100644 pkgs/development/rocm-modules/release-attrPaths-gen.nix
+ create mode 100755 pkgs/development/rocm-modules/release-attrPaths-gen.sh
+ create mode 100644 pkgs/development/rocm-modules/release-attrPaths.json
 
-[nixlore: this patch is 451959 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/rocm-modules/10/amdsmi/default.nix b/pkgs/development/rocm-modules/10/amdsmi/default.nix
-diff --git a/pkgs/development/rocm-modules/10/amdsmi/drm-struct-redefinition-fix.patch b/pkgs/development/rocm-modules/10/amdsmi/drm-struct-redefinition-fix.patch
-diff --git a/pkgs/development/rocm-modules/10/aotriton/aiter-no-git-checkout.patch b/pkgs/development/rocm-modules/10/aotriton/aiter-no-git-checkout.patch
-diff --git a/pkgs/development/rocm-modules/10/aotriton/default.nix b/pkgs/development/rocm-modules/10/aotriton/default.nix
-diff --git a/pkgs/development/rocm-modules/10/aotriton/pip.patch b/pkgs/development/rocm-modules/10/aotriton/pip.patch
-diff --git a/pkgs/development/rocm-modules/10/aotriton/use-response-file.patch b/pkgs/development/rocm-modules/10/aotriton/use-response-file.patch
-diff --git a/pkgs/development/rocm-modules/10/aqlprofile/default.nix b/pkgs/development/rocm-modules/10/aqlprofile/default.nix
-diff --git a/pkgs/development/rocm-modules/10/clr/cmake-find-x11-libgl.patch b/pkgs/development/rocm-modules/10/clr/cmake-find-x11-libgl.patch
-diff --git a/pkgs/development/rocm-modules/10/clr/default.nix b/pkgs/development/rocm-modules/10/clr/default.nix
-diff --git a/pkgs/development/rocm-modules/10/clr/test-hiprtc-type-traits.cpp b/pkgs/development/rocm-modules/10/clr/test-hiprtc-type-traits.cpp
-diff --git a/pkgs/development/rocm-modules/10/clr/test-hiprtc-type-traits.nix b/pkgs/development/rocm-modules/10/clr/test-hiprtc-type-traits.nix
-diff --git a/pkgs/development/rocm-modules/10/clr/test-isa-compat.nix b/pkgs/development/rocm-modules/10/clr/test-isa-compat.nix
-diff --git a/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix b/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix
-diff --git a/pkgs/development/rocm-modules/10/clr/test-rocm-smi.nix b/pkgs/development/rocm-modules/10/clr/test-rocm-smi.nix
-diff --git a/pkgs/development/rocm-modules/10/composable_kernel/base.nix b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
-diff --git a/pkgs/development/rocm-modules/10/composable_kernel/ck4inductor.nix b/pkgs/development/rocm-modules/10/composable_kernel/ck4inductor.nix
-diff --git a/pkgs/development/rocm-modules/10/composable_kernel/default.nix b/pkgs/development/rocm-modules/10/composable_kernel/default.nix
-diff --git a/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff b/pkgs/development/rocm-modules/10/composable_kernel/fix-empty-offload-targets.diff
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-diff --git a/pkgs/development/rocm-modules/10/half/default.nix b/pkgs/development/rocm-modules/10/half/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hip-common/default.nix b/pkgs/development/rocm-modules/10/hip-common/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hipblas-common/default.nix b/pkgs/development/rocm-modules/10/hipblas-common/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hipblas/default.nix b/pkgs/development/rocm-modules/10/hipblas/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hipblaslt/Tensile-interning.patch b/pkgs/development/rocm-modules/10/hipblaslt/Tensile-interning.patch
-diff --git a/pkgs/development/rocm-modules/10/hipblaslt/TensileCreateLibrary-refactor.patch b/pkgs/development/rocm-modules/10/hipblaslt/TensileCreateLibrary-refactor.patch
-diff --git a/pkgs/development/rocm-modules/10/hipblaslt/default.nix b/pkgs/development/rocm-modules/10/hipblaslt/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hipblaslt/messagepack-compression-support.patch b/pkgs/development/rocm-modules/10/hipblaslt/messagepack-compression-support.patch
-diff --git a/pkgs/development/rocm-modules/10/hipblaslt/parallel-buildSourceCodeObjectFile.diff b/pkgs/development/rocm-modules/10/hipblaslt/parallel-buildSourceCodeObjectFile.diff
-diff --git a/pkgs/development/rocm-modules/10/hipcc/default.nix b/pkgs/development/rocm-modules/10/hipcc/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hipcub/default.nix b/pkgs/development/rocm-modules/10/hipcub/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hipfft/default.nix b/pkgs/development/rocm-modules/10/hipfft/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hipfort/default.nix b/pkgs/development/rocm-modules/10/hipfort/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hipify/default.nix b/pkgs/development/rocm-modules/10/hipify/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hiprand/default.nix b/pkgs/development/rocm-modules/10/hiprand/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hiprt/default.nix b/pkgs/development/rocm-modules/10/hiprt/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hipsolver/default.nix b/pkgs/development/rocm-modules/10/hipsolver/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hipsparse/default.nix b/pkgs/development/rocm-modules/10/hipsparse/default.nix
-diff --git a/pkgs/development/rocm-modules/10/hipsparselt/default.nix b/pkgs/development/rocm-modules/10/hipsparselt/default.nix
-diff --git a/pkgs/development/rocm-modules/10/llvm/clang-bodge-ignore-systemwide-incls.diff b/pkgs/development/rocm-modules/10/llvm/clang-bodge-ignore-systemwide-incls.diff
-diff --git a/pkgs/development/rocm-modules/10/llvm/clang-log-jobs.diff b/pkgs/development/rocm-modules/10/llvm/clang-log-jobs.diff
-diff --git a/pkgs/development/rocm-modules/10/llvm/default.nix b/pkgs/development/rocm-modules/10/llvm/default.nix
-diff --git a/pkgs/development/rocm-modules/10/llvm/opt-offload-compress-on-by-default.patch b/pkgs/development/rocm-modules/10/llvm/opt-offload-compress-on-by-default.patch
-diff --git a/pkgs/development/rocm-modules/10/llvm/perf-increase-namestring-size.patch b/pkgs/development/rocm-modules/10/llvm/perf-increase-namestring-size.patch
-diff --git a/pkgs/development/rocm-modules/10/llvm/perf-shorten-gcclib-include-paths.patch b/pkgs/development/rocm-modules/10/llvm/perf-shorten-gcclib-include-paths.patch
-diff --git a/pkgs/development/rocm-modules/10/migraphx/default.nix b/pkgs/development/rocm-modules/10/migraphx/default.nix
-diff --git a/pkgs/development/rocm-modules/10/migraphx/test-migraphx-driver.nix b/pkgs/development/rocm-modules/10/migraphx/test-migraphx-driver.nix
-diff --git a/pkgs/development/rocm-modules/10/miopen/default.nix b/pkgs/development/rocm-modules/10/miopen/default.nix
-diff --git a/pkgs/development/rocm-modules/10/miopen/kdbs.nix b/pkgs/development/rocm-modules/10/miopen/kdbs.nix
-diff --git a/pkgs/development/rocm-modules/10/miopen/skip-preexisting-dbs.patch b/pkgs/development/rocm-modules/10/miopen/skip-preexisting-dbs.patch
-diff --git a/pkgs/development/rocm-modules/10/miopen/test-frugally-deep-model-loading.cpp b/pkgs/development/rocm-modules/10/miopen/test-frugally-deep-model-loading.cpp
-diff --git a/pkgs/development/rocm-modules/10/miopen/test-frugally-deep-model-loading.nix b/pkgs/development/rocm-modules/10/miopen/test-frugally-deep-model-loading.nix
-diff --git a/pkgs/development/rocm-modules/10/miopen/test-runtime-compilation.nix b/pkgs/development/rocm-modules/10/miopen/test-runtime-compilation.nix
-diff --git a/pkgs/development/rocm-modules/10/miopen/update.sh b/pkgs/development/rocm-modules/10/miopen/update.sh
-diff --git a/pkgs/development/rocm-modules/10/mivisionx/0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch b/pkgs/development/rocm-modules/10/mivisionx/0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch
-diff --git a/pkgs/development/rocm-modules/10/mivisionx/default.nix b/pkgs/development/rocm-modules/10/mivisionx/default.nix
-diff --git a/pkgs/development/rocm-modules/10/mscclpp/default.nix b/pkgs/development/rocm-modules/10/mscclpp/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rccl/default.nix b/pkgs/development/rocm-modules/10/rccl/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch b/pkgs/development/rocm-modules/10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch
-diff --git a/pkgs/development/rocm-modules/10/rccl/rccl-test-missing-iomanip.diff b/pkgs/development/rocm-modules/10/rccl/rccl-test-missing-iomanip.diff
-diff --git a/pkgs/development/rocm-modules/10/rdc/default.nix b/pkgs/development/rocm-modules/10/rdc/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rdc/fix-cmake-cxxflags.patch b/pkgs/development/rocm-modules/10/rdc/fix-cmake-cxxflags.patch
-diff --git a/pkgs/development/rocm-modules/10/rdc/fix-libcap-pkgconfig.patch b/pkgs/development/rocm-modules/10/rdc/fix-libcap-pkgconfig.patch
+index 797399c47af1..3622e9d2cf3e 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -231,7 +231,7 @@
+ #            platforms = [
+ #              "x86_64-linux"
+ #            ];
+-#            attrPaths = (builtins.fromJSON (builtins.readFile ./release-attrPaths.json)).attrPaths;
++#            attrPaths = (builtins.fromJSON (builtins.readFile ../release-attrPaths.json)).attrPaths;
+ #          in
+ #          lib.foldl' (
+ #            acc: path:
 diff --git a/pkgs/development/rocm-modules/10/release-attrPaths-gen.nix b/pkgs/development/rocm-modules/10/release-attrPaths-gen.nix
+deleted file mode 100644
+index 074cf2fe4c9d..000000000000
+--- a/pkgs/development/rocm-modules/10/release-attrPaths-gen.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  variant,
+-}:
+-let
+-  pkgs = import ../../../. { config.allowAliases = false; };
+-  lib = pkgs.lib;
+-  optionalsWithSuccess =
+-    toTry: next:
+-    let
+-      tried = builtins.tryEval toTry;
+-    in
+-    lib.optionals tried.success (next tried.value);
+-  findAll =
+-    path: obj:
+-    optionalsWithSuccess obj (
+-      obj:
+-      if obj ? outPath then
+-        optionalsWithSuccess obj.outPath or null (
+-          outPath:
+-          # filter out unavailable, broken packages, and drvs with broken deps
+-          lib.optional (!((obj ? meta) && (!obj.meta.available or false || obj.meta.broken))) {
+-            p = path;
+-            o = outPath;
+-          }
+-        )
+-      else if (obj.recurseForDerivations or false) || (obj.recurseForRelease or false) then
+-        lib.concatLists (
+-          lib.mapAttrsToList (
+-            name: value: findAll (if path == null then name else path + "." + name) value
+-          ) obj
+-        )
+-      else
+-        [ ]
+-    );
+-in
+-findAll null (pkgs.${variant} // { recurseForDerivations = true; })
 diff --git a/pkgs/development/rocm-modules/10/release-attrPaths-gen.sh b/pkgs/development/rocm-modules/10/release-attrPaths-gen.sh
+deleted file mode 100755
+index 81ac83cfa4cc..000000000000
+--- a/pkgs/development/rocm-modules/10/release-attrPaths-gen.sh
++++ /dev/null
+@@ -1,39 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p jq nixVersions.latest
+-set -euo pipefail
+-
+-# Generate a list of attr paths that are different when enableRocm = true
+-# Special case python3*Packages to only build the default python3Packages
+-rocmDir=$(dirname "$(realpath "$0")")
+-
+-pkgsTmp=$(mktemp)
+-pkgsRocmTmp=$(mktemp)
+-trap "rm -f $pkgsTmp $pkgsRocmTmp" EXIT
+-
+-echo "Generating attrPaths to compare for pkgs and pkgsRocm" >&2
+-
+-{
+-  nix-instantiate --eval --strict --json "$rocmDir/release-attrPaths-gen.nix" \
+-    --argstr variant pkgs > "$pkgsTmp" &
+-  nix-instantiate --eval --strict --json "$rocmDir/release-attrPaths-gen.nix" \
+-    --argstr variant pkgsRocm > "$pkgsRocmTmp" &
+-  wait
+-}
+-
+-<"$pkgsRocmTmp" >"$rocmDir/release-attrPaths.json" jq --slurpfile def "$pkgsTmp" '
+-{
+-  "__generatedBy": "'"$0"'",
+-  "attrPaths": [
+-    ($def[0] | map({(.p): .o}) | add) as $def_map |
+-    .[] |
+-    select(
+-      ($def_map[.p] == null) or
+-      ($def_map[.p] != .o)
+-    ) |
+-    .p |
+-    gsub("python3\\d+Packages"; "python3Packages")
+-  ] | unique
+-}
+-'
+-
+-echo "Generated $rocmDir/release-attrPaths.json" >&2
 diff --git a/pkgs/development/rocm-modules/10/release-attrPaths.json b/pkgs/development/rocm-modules/10/release-attrPaths.json
-diff --git a/pkgs/development/rocm-modules/10/rocalution/default.nix b/pkgs/development/rocm-modules/10/rocalution/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocblas/default.nix b/pkgs/development/rocm-modules/10/rocblas/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocblas/hiplaslt-unstable-compat.patch b/pkgs/development/rocm-modules/10/rocblas/hiplaslt-unstable-compat.patch
-diff --git a/pkgs/development/rocm-modules/10/rocdbgapi/default.nix b/pkgs/development/rocm-modules/10/rocdbgapi/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocfft/default.nix b/pkgs/development/rocm-modules/10/rocfft/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch b/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
-diff --git a/pkgs/development/rocm-modules/10/rocgdb/default.nix b/pkgs/development/rocm-modules/10/rocgdb/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocm-bandwidth-test/default.nix b/pkgs/development/rocm-modules/10/rocm-bandwidth-test/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocm-cmake/default.nix b/pkgs/development/rocm-modules/10/rocm-cmake/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocm-comgr/default.nix b/pkgs/development/rocm-modules/10/rocm-comgr/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocm-comgr/fix-ccob-compat-output-filename.patch b/pkgs/development/rocm-modules/10/rocm-comgr/fix-ccob-compat-output-filename.patch
-diff --git a/pkgs/development/rocm-modules/10/rocm-core/default.nix b/pkgs/development/rocm-modules/10/rocm-core/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocm-core/env-rocm-path.patch b/pkgs/development/rocm-modules/10/rocm-core/env-rocm-path.patch
-diff --git a/pkgs/development/rocm-modules/10/rocm-device-libs/cmake.patch b/pkgs/development/rocm-modules/10/rocm-device-libs/cmake.patch
-diff --git a/pkgs/development/rocm-modules/10/rocm-device-libs/default.nix b/pkgs/development/rocm-modules/10/rocm-device-libs/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocm-docs-core/default.nix b/pkgs/development/rocm-modules/10/rocm-docs-core/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocm-runtime/default.nix b/pkgs/development/rocm-modules/10/rocm-runtime/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocm-runtime/queue-failure.patch b/pkgs/development/rocm-modules/10/rocm-runtime/queue-failure.patch
-diff --git a/pkgs/development/rocm-modules/10/rocm-runtime/remove-hsa-aqlprofile-dep.patch b/pkgs/development/rocm-modules/10/rocm-runtime/remove-hsa-aqlprofile-dep.patch
-diff --git a/pkgs/development/rocm-modules/10/rocm-smi/default.nix b/pkgs/development/rocm-modules/10/rocm-smi/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocm-tests/default.nix b/pkgs/development/rocm-modules/10/rocm-tests/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocminfo/default.nix b/pkgs/development/rocm-modules/10/rocminfo/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocmlir/default.nix b/pkgs/development/rocm-modules/10/rocmlir/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocprim/default.nix b/pkgs/development/rocm-modules/10/rocprim/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocprof-compute-viewer/default.nix b/pkgs/development/rocm-modules/10/rocprof-compute-viewer/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocprof-trace-decoder/default.nix b/pkgs/development/rocm-modules/10/rocprof-trace-decoder/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocprof-trace-decoder/fix-test-dependency.patch b/pkgs/development/rocm-modules/10/rocprof-trace-decoder/fix-test-dependency.patch
-diff --git a/pkgs/development/rocm-modules/10/rocprof-trace-decoder/use-system-dependencies.patch b/pkgs/development/rocm-modules/10/rocprof-trace-decoder/use-system-dependencies.patch
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler-register/default.nix b/pkgs/development/rocm-modules/10/rocprofiler-register/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler-sdk/0001-fix-missing-CPackComponent-cmake-include.patch b/pkgs/development/rocm-modules/10/rocprofiler-sdk/0001-fix-missing-CPackComponent-cmake-include.patch
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler-sdk/0002-allow-using-system-yaml-dependency.patch b/pkgs/development/rocm-modules/10/rocprofiler-sdk/0002-allow-using-system-yaml-dependency.patch
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler-sdk/0003-allow-using-system-elfio-dependency.patch b/pkgs/development/rocm-modules/10/rocprofiler-sdk/0003-allow-using-system-elfio-dependency.patch
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler-sdk/0004-allow-using-system-otf2-dependency.patch b/pkgs/development/rocm-modules/10/rocprofiler-sdk/0004-allow-using-system-otf2-dependency.patch
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler-sdk/0005-allow-using-system-json-dependency.patch b/pkgs/development/rocm-modules/10/rocprofiler-sdk/0005-allow-using-system-json-dependency.patch
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler-sdk/0006-fix-amd-comgr-resolution.patch b/pkgs/development/rocm-modules/10/rocprofiler-sdk/0006-fix-amd-comgr-resolution.patch
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler-sdk/0007-fix-missing-includes-and-api-changes-with-fmt-v12.2..patch b/pkgs/development/rocm-modules/10/rocprofiler-sdk/0007-fix-missing-includes-and-api-changes-with-fmt-v12.2..patch
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler-sdk/0008-fix-compilation-errors-from-missing-includes.patch b/pkgs/development/rocm-modules/10/rocprofiler-sdk/0008-fix-compilation-errors-from-missing-includes.patch
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler-sdk/0009-rocprofiler-sdk-guard-ompt-auto-start.patch b/pkgs/development/rocm-modules/10/rocprofiler-sdk/0009-rocprofiler-sdk-guard-ompt-auto-start.patch
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler-sdk/default.nix b/pkgs/development/rocm-modules/10/rocprofiler-sdk/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocprofiler/default.nix b/pkgs/development/rocm-modules/10/rocprofiler/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocr-debug-agent/default.nix b/pkgs/development/rocm-modules/10/rocr-debug-agent/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocrand/default.nix b/pkgs/development/rocm-modules/10/rocrand/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocshmem/default.nix b/pkgs/development/rocm-modules/10/rocshmem/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocsolver/default.nix b/pkgs/development/rocm-modules/10/rocsolver/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocsparse/default.nix b/pkgs/development/rocm-modules/10/rocsparse/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocsparse/deps.nix b/pkgs/development/rocm-modules/10/rocsparse/deps.nix
-diff --git a/pkgs/development/rocm-modules/10/rocthrust/default.nix b/pkgs/development/rocm-modules/10/rocthrust/default.nix
-diff --git a/pkgs/development/rocm-modules/10/roctracer/default.nix b/pkgs/development/rocm-modules/10/roctracer/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rocwmma/0000-dont-fetch-googletest.patch b/pkgs/development/rocm-modules/10/rocwmma/0000-dont-fetch-googletest.patch
-diff --git a/pkgs/development/rocm-modules/10/rocwmma/default.nix b/pkgs/development/rocm-modules/10/rocwmma/default.nix
-diff --git a/pkgs/development/rocm-modules/10/rpp/default.nix b/pkgs/development/rocm-modules/10/rpp/default.nix
-diff --git a/pkgs/development/rocm-modules/10/tensile/default.nix b/pkgs/development/rocm-modules/10/tensile/default.nix
-diff --git a/pkgs/development/rocm-modules/10/tensile/tensile-create-library-dont-copy-twice.diff b/pkgs/development/rocm-modules/10/tensile/tensile-create-library-dont-copy-twice.diff
-diff --git a/pkgs/development/rocm-modules/10/tensile/tensile-solutionstructs-perf-fix.diff b/pkgs/development/rocm-modules/10/tensile/tensile-solutionstructs-perf-fix.diff
-diff --git a/pkgs/development/rocm-modules/10/update.nix b/pkgs/development/rocm-modules/10/update.nix
-diff --git a/pkgs/development/rocm-modules/7/update.nix b/pkgs/development/rocm-modules/7/update.nix
+deleted file mode 100644
+index a11324d54c3d..000000000000
+--- a/pkgs/development/rocm-modules/10/release-attrPaths.json
++++ /dev/null
+@@ -1,677 +0,0 @@
+-{
+-  "__generatedBy": "pkgs/development/rocm-modules/release-attrPaths-gen.sh",
+-  "attrPaths": [
+-    "adaptivecpp",
+-    "adios2",
+-    "adoptopenjdk-icedtea-web",
+-    "aider-chat-full",
+-    "aider-chat-with-help",
+-    "aitrack",
+-    "alpaca",
+-    "ants",
+-    "appcsxcad",
+-    "arpack-mpi",
+-    "audiobookshelf",
+-    "auto-editor",
+-    "babeldoc",
+-    "backgroundremover",
+-    "bambuddy",
+-    "blender",
+-    "blendfarm",
+-    "btop",
+-    "btop-cuda",
+-    "c3d",
+-    "calibre",
+-    "calibre-no-speech",
+-    "catalyst",
+-    "chatd",
+-    "chickenPackages_5.chickenEggs.mpi",
+-    "cloudcompare",
+-    "colmap",
+-    "contact",
+-    "convertx",
+-    "costa",
+-    "cp2k",
+-    "credsweeper",
+-    "crewai",
+-    "crow-translate",
+-    "csxcad",
+-    "dbcsr",
+-    "deface",
+-    "displaycal",
+-    "dl-poly-classic-mpi",
+-    "dolfinx",
+-    "dtcmp",
+-    "easyocr",
+-    "elastix",
+-    "elmerfem",
+-    "elpa",
+-    "escrotum",
+-    "exhibit",
+-    "exo",
+-    "ezminc",
+-    "f3d",
+-    "ffcast",
+-    "ffmpeg-full",
+-    "ffmpeg_8-full",
+-    "fftwMpi",
+-    "firefox",
+-    "firefox-beta",
+-    "firefox-beta-unwrapped",
+-    "firefox-devedition",
+-    "firefox-devedition-unwrapped",
+-    "firefox-esr-153",
+-    "firefox-esr-153-unwrapped",
+-    "firefox-mobile",
+-    "firefox-unwrapped",
+-    "firefoxpwa",
+-    "firefoxpwa-unwrapped",
+-    "fotema",
+-    "freecad",
+-    "frigate",
+-    "gdcm",
+-    "getdp",
+-    "giph",
+-    "git-sim",
+-    "globalarrays",
+-    "gromacsDoubleMpi",
+-    "gromacsMpi",
+-    "handbrake",
+-    "handy",
+-    "hashcat",
+-    "haskellPackages.mpi-hs",
+-    "haskellPackages.mpi-hs-binary",
+-    "haskellPackages.mpi-hs-cereal",
+-    "haskellPackages.mpi-hs-store",
+-    "hdf5-fortran-mpi",
+-    "hdf5-mpi",
+-    "heretic",
+-    "hieroglyphic",
+-    "highfive-mpi",
+-    "hns",
+-    "howdy",
+-    "hp2p",
+-    "hpcg",
+-    "hpl",
+-    "hypre",
+-    "hyprwhspr-rs",
+-    "icm",
+-    "ieda",
+-    "imagination",
+-    "immich-machine-learning",
+-    "intel-llvm",
+-    "ior",
+-    "itk",
+-    "itk_5",
+-    "itk_5_2",
+-    "kagen",
+-    "kahip",
+-    "kaminpar",
+-    "kdePackages.kdenlive",
+-    "kikoplay",
+-    "lammps-mpi",
+-    "libcircle",
+-    "libmbd",
+-    "libretranslate",
+-    "librewolf",
+-    "librewolf-unwrapped",
+-    "libsupermesh",
+-    "libvdwxc",
+-    "linux-enable-ir-emitter",
+-    "liquidsoap",
+-    "livecaptions",
+-    "llama-cpp",
+-    "llama-cpp-vulkan",
+-    "lms",
+-    "lwgrp",
+-    "maa-assistant-arknights",
+-    "maa-cli",
+-    "magika",
+-    "magika-cli",
+-    "manim",
+-    "manim-slides",
+-    "markitdown",
+-    "markitdown-mcp",
+-    "meshtastic",
+-    "midivisualizer",
+-    "migrate",
+-    "mirtk",
+-    "mokuro",
+-    "monado",
+-    "mpi",
+-    "mpifileutils",
+-    "mrtrix",
+-    "mumps-mpi",
+-    "murmure",
+-    "music-assistant",
+-    "mvapich",
+-    "nest-mpi",
+-    "netcdf-mpi",
+-    "netgen",
+-    "neuron-mpi",
+-    "newelle",
+-    "nwchem",
+-    "obliteratus",
+-    "obs-studio-plugins.obs-backgroundremoval",
+-    "octavePackages.dicom",
+-    "octopus",
+-    "ollama",
+-    "onedpl",
+-    "onnxruntime",
+-    "openai-whisper",
+-    "openems",
+-    "openmpi",
+-    "openseeface",
+-    "opensplat",
+-    "opentrack",
+-    "optiland",
+-    "osu-micro-benchmarks",
+-    "otb",
+-    "oven-media-engine",
+-    "owocr",
+-    "p4est",
+-    "p4est-dbg",
+-    "p4est-sc",
+-    "p4est-sc-dbg",
+-    "paperless-ngx",
+-    "paraview",
+-    "parmmg",
+-    "pcl",
+-    "pdi",
+-    "peek",
+-    "petsc",
+-    "pfft",
+-    "piper-phonemize",
+-    "piper-tts",
+-    "pnetcdf",
+-    "pnfft",
+-    "pocket-tts",
+-    "precice",
+-    "printrun",
+-    "python3Packages.accelerate",
+-    "python3Packages.adios2",
+-    "python3Packages.albumentationsx",
+-    "python3Packages.ale-py",
+-    "python3Packages.amd-aiter",
+-    "python3Packages.amd-quark",
+-    "python3Packages.anndata",
+-    "python3Packages.apptools",
+-    "python3Packages.apricot-select",
+-    "python3Packages.argos-translate-files",
+-    "python3Packages.argostranslate",
+-    "python3Packages.array-api-compat",
+-    "python3Packages.array-record",
+-    "python3Packages.arviz",
+-    "python3Packages.arviz-plots",
+-    "python3Packages.asteroid-filterbanks",
+-    "python3Packages.attacut",
+-    "python3Packages.augmax",
+-    "python3Packages.ax-platform",
+-    "python3Packages.bambi",
+-    "python3Packages.baselines",
+-    "python3Packages.beat-this",
+-    "python3Packages.bitsandbytes",
+-    "python3Packages.blosc2",
+-    "python3Packages.botorch",
+-    "python3Packages.brax",
+-    "python3Packages.captum",
+-    "python3Packages.catalyst",
+-    "python3Packages.causal-conv1d",
+-    "python3Packages.chromadb",
+-    "python3Packages.clean-fid",
+-    "python3Packages.cleanlab",
+-    "python3Packages.cleanvision",
+-    "python3Packages.clip",
+-    "python3Packages.clip-anytorch",
+-    "python3Packages.cltk",
+-    "python3Packages.clu",
+-    "python3Packages.cnvkit",
+-    "python3Packages.colbert-ai",
+-    "python3Packages.compressai",
+-    "python3Packages.compressed-tensors",
+-    "python3Packages.conduit",
+-    "python3Packages.conduit-mpi",
+-    "python3Packages.corner",
+-    "python3Packages.crawl4ai",
+-    "python3Packages.credsweeper",
+-    "python3Packages.crewai",
+-    "python3Packages.ctranslate2",
+-    "python3Packages.curated-transformers",
+-    "python3Packages.cut-cross-entropy",
+-    "python3Packages.cvxpy",
+-    "python3Packages.daft",
+-    "python3Packages.dask-mpi",
+-    "python3Packages.dctorch",
+-    "python3Packages.deepdish",
+-    "python3Packages.deepface",
+-    "python3Packages.deepsearch-toolkit",
+-    "python3Packages.deepwave",
+-    "python3Packages.detectron2",
+-    "python3Packages.dicom2nifti",
+-    "python3Packages.diffusers",
+-    "python3Packages.distrax",
+-    "python3Packages.dm-control",
+-    "python3Packages.dm-sonnet",
+-    "python3Packages.docling-core",
+-    "python3Packages.docling-ibm-models",
+-    "python3Packages.e3nn",
+-    "python3Packages.easyocr",
+-    "python3Packages.edward",
+-    "python3Packages.effdet",
+-    "python3Packages.einops",
+-    "python3Packages.emsutil",
+-    "python3Packages.encodec",
+-    "python3Packages.envisage",
+-    "python3Packages.etils",
+-    "python3Packages.evosax",
+-    "python3Packages.executorch",
+-    "python3Packages.experiment-utilities",
+-    "python3Packages.f3d",
+-    "python3Packages.facenet-pytorch",
+-    "python3Packages.fairscale",
+-    "python3Packages.fast-simplification",
+-    "python3Packages.fastai",
+-    "python3Packages.fastembed",
+-    "python3Packages.faster-whisper",
+-    "python3Packages.fastmri",
+-    "python3Packages.fenics-dolfinx",
+-    "python3Packages.fickling",
+-    "python3Packages.finetuning-scheduler",
+-    "python3Packages.firedrake",
+-    "python3Packages.fireworks-ai",
+-    "python3Packages.flammkuchen",
+-    "python3Packages.flash-linear-attention",
+-    "python3Packages.flax",
+-    "python3Packages.flowjax",
+-    "python3Packages.flyingsquid",
+-    "python3Packages.funsor",
+-    "python3Packages.fvcore",
+-    "python3Packages.gdcm",
+-    "python3Packages.gdsfactory",
+-    "python3Packages.geotorch",
+-    "python3Packages.gliner",
+-    "python3Packages.gluonts",
+-    "python3Packages.gpaw",
+-    "python3Packages.gpuctypes",
+-    "python3Packages.gpytorch",
+-    "python3Packages.grad-cam",
+-    "python3Packages.gradio",
+-    "python3Packages.graphtage",
+-    "python3Packages.gstools",
+-    "python3Packages.guidance",
+-    "python3Packages.gymnasium",
+-    "python3Packages.h5io",
+-    "python3Packages.h5py-mpi",
+-    "python3Packages.helium",
+-    "python3Packages.heretic-llm",
+-    "python3Packages.hoomd-blue",
+-    "python3Packages.hoptorch",
+-    "python3Packages.hyper-connections",
+-    "python3Packages.ignite",
+-    "python3Packages.imagededup",
+-    "python3Packages.imgcat",
+-    "python3Packages.insightface",
+-    "python3Packages.invisible-watermark",
+-    "python3Packages.iopath",
+-    "python3Packages.itk",
+-    "python3Packages.jaxopt",
+-    "python3Packages.julius",
+-    "python3Packages.k-diffusion",
+-    "python3Packages.kahip",
+-    "python3Packages.keras",
+-    "python3Packages.kokoro",
+-    "python3Packages.kornia",
+-    "python3Packages.kornia-rs",
+-    "python3Packages.kserve",
+-    "python3Packages.lancedb",
+-    "python3Packages.langchain-chroma",
+-    "python3Packages.langchain-fireworks",
+-    "python3Packages.langchain-huggingface",
+-    "python3Packages.layoutparser",
+-    "python3Packages.lerobot",
+-    "python3Packages.libretranslate",
+-    "python3Packages.libsupermesh",
+-    "python3Packages.liger-kernel",
+-    "python3Packages.lightning",
+-    "python3Packages.linear-operator",
+-    "python3Packages.lion-pytorch",
+-    "python3Packages.llama-cloud",
+-    "python3Packages.llama-index",
+-    "python3Packages.llama-index-cli",
+-    "python3Packages.llama-index-core",
+-    "python3Packages.llama-index-embeddings-google-genai",
+-    "python3Packages.llama-index-embeddings-huggingface",
+-    "python3Packages.llama-index-embeddings-ollama",
+-    "python3Packages.llama-index-embeddings-openai",
+-    "python3Packages.llama-index-embeddings-openai-like",
+-    "python3Packages.llama-index-graph-stores-neo4j",
+-    "python3Packages.llama-index-graph-stores-neptune",
+-    "python3Packages.llama-index-legacy",
+-    "python3Packages.llama-index-llms-ollama",
+-    "python3Packages.llama-index-llms-openai",
+-    "python3Packages.llama-index-llms-openai-like",
+-    "python3Packages.llama-index-node-parser-docling",
+-    "python3Packages.llama-index-readers-database",
+-    "python3Packages.llama-index-readers-file",
+-    "python3Packages.llama-index-readers-json",
+-    "python3Packages.llama-index-readers-s3",
+-    "python3Packages.llama-index-readers-twitter",
+-    "python3Packages.llama-index-readers-txtai",
+-    "python3Packages.llama-index-readers-weather",
+-    "python3Packages.llama-index-vector-stores-chroma",
+-    "python3Packages.llama-index-vector-stores-faiss",
+-    "python3Packages.llama-index-vector-stores-google",
+-    "python3Packages.llama-index-vector-stores-milvus",
+-    "python3Packages.llama-index-vector-stores-postgres",
+-    "python3Packages.llama-index-vector-stores-qdrant",
+-    "python3Packages.llguidance",
+-    "python3Packages.llm-sentence-transformers",
+-    "python3Packages.lm-eval",
+-    "python3Packages.local-attention",
+-    "python3Packages.lpips",
+-    "python3Packages.mace-torch",
+-    "python3Packages.magika",
+-    "python3Packages.manga-ocr",
+-    "python3Packages.manifest-ml",
+-    "python3Packages.manim",
+-    "python3Packages.manimgl",
+-    "python3Packages.markitdown",
+-    "python3Packages.mayavi",
+-    "python3Packages.mdtraj",
+-    "python3Packages.medpy",
+-    "python3Packages.medvol",
+-    "python3Packages.meep",
+-    "python3Packages.meshtastic",
+-    "python3Packages.mflux",
+-    "python3Packages.mhcflurry",
+-    "python3Packages.mim-solvers",
+-    "python3Packages.minari",
+-    "python3Packages.minisbd",
+-    "python3Packages.mistral-common",
+-    "python3Packages.mlcroissant",
+-    "python3Packages.mlx-lm",
+-    "python3Packages.mlx-vlm",
+-    "python3Packages.mmcv",
+-    "python3Packages.mmengine",
+-    "python3Packages.mne",
+-    "python3Packages.moderngl-window",
+-    "python3Packages.monai",
+-    "python3Packages.monotonic-alignment-search",
+-    "python3Packages.monty",
+-    "python3Packages.mpi-pytest",
+-    "python3Packages.mpi4py",
+-    "python3Packages.mtcnn",
+-    "python3Packages.mujoco",
+-    "python3Packages.mujoco-mjx",
+-    "python3Packages.multiscale-spatial-image",
+-    "python3Packages.muon-optimizer",
+-    "python3Packages.napari-nifti",
+-    "python3Packages.nest",
+-    "python3Packages.netgen-mesher",
+-    "python3Packages.ngff-zarr",
+-    "python3Packages.nianet",
+-    "python3Packages.nifty8",
+-    "python3Packages.nnaudio",
+-    "python3Packages.noisereduce",
+-    "python3Packages.numpyro",
+-    "python3Packages.nutpie",
+-    "python3Packages.nvdlfw-inspect",
+-    "python3Packages.onnx-asr",
+-    "python3Packages.onnx-ir",
+-    "python3Packages.onnxruntime",
+-    "python3Packages.onnxscript",
+-    "python3Packages.open-clip-torch",
+-    "python3Packages.openai-whisper",
+-    "python3Packages.opencv4Full",
+-    "python3Packages.openmm-torch",
+-    "python3Packages.opt-einsum-fx",
+-    "python3Packages.optiland",
+-    "python3Packages.optimum",
+-    "python3Packages.optimum-onnx",
+-    "python3Packages.optuna",
+-    "python3Packages.optuna-dashboard",
+-    "python3Packages.orbax-checkpoint",
+-    "python3Packages.orbax-export",
+-    "python3Packages.osqp",
+-    "python3Packages.outlines",
+-    "python3Packages.outlines-core",
+-    "python3Packages.paddlepaddle",
+-    "python3Packages.pandantic",
+-    "python3Packages.pandas-stubs",
+-    "python3Packages.pandera",
+-    "python3Packages.pdfplumber",
+-    "python3Packages.peacasso",
+-    "python3Packages.peft",
+-    "python3Packages.pepit",
+-    "python3Packages.petsc4py",
+-    "python3Packages.petsctools",
+-    "python3Packages.pettingzoo",
+-    "python3Packages.pgmpy",
+-    "python3Packages.piper-phonemize",
+-    "python3Packages.pocket-tts",
+-    "python3Packages.pomegranate",
+-    "python3Packages.pyannote-audio",
+-    "python3Packages.pyannote-pipeline",
+-    "python3Packages.pyg-lib",
+-    "python3Packages.pyglet",
+-    "python3Packages.pykrige",
+-    "python3Packages.pylance",
+-    "python3Packages.pymanopt",
+-    "python3Packages.pymc",
+-    "python3Packages.pymoo",
+-    "python3Packages.pyotb",
+-    "python3Packages.pypasser",
+-    "python3Packages.pyprecice",
+-    "python3Packages.pyradiomics",
+-    "python3Packages.pyrender",
+-    "python3Packages.pyro-ppl",
+-    "python3Packages.pysbd",
+-    "python3Packages.pyseries",
+-    "python3Packages.pytensor",
+-    "python3Packages.python-csxcad",
+-    "python3Packages.pytmx",
+-    "python3Packages.pytorch-bench",
+-    "python3Packages.pytorch-lightning",
+-    "python3Packages.pytorch-memlab",
+-    "python3Packages.pytorch-metric-learning",
+-    "python3Packages.pytorch-msssim",
+-    "python3Packages.pytorch-pfn-extras",
+-    "python3Packages.pytorch-tabnet",
+-    "python3Packages.pytorch-tokenizers",
+-    "python3Packages.pytorch3d",
+-    "python3Packages.pytorchviz",
+-    "python3Packages.pyvista",
+-    "python3Packages.qpsolvers",
+-    "python3Packages.qutip",
+-    "python3Packages.rapidocr",
+-    "python3Packages.rapidocr-onnxruntime",
+-    "python3Packages.rembg",
+-    "python3Packages.rerun-sdk",
+-    "python3Packages.resize-right",
+-    "python3Packages.retina-face",
+-    "python3Packages.rlax",
+-    "python3Packages.rlcard",
+-    "python3Packages.roma",
+-    "python3Packages.rotary-embedding-torch",
+-    "python3Packages.safetensors",
+-    "python3Packages.sam2",
+-    "python3Packages.scanpy",
+-    "python3Packages.scikit-bio",
+-    "python3Packages.scikit-survival",
+-    "python3Packages.sentence-transformers",
+-    "python3Packages.shap",
+-    "python3Packages.sherpa-onnx",
+-    "python3Packages.shimmy",
+-    "python3Packages.silero-vad",
+-    "python3Packages.simpleitk",
+-    "python3Packages.sirius",
+-    "python3Packages.skorch",
+-    "python3Packages.skrl",
+-    "python3Packages.slepc4py",
+-    "python3Packages.slicer",
+-    "python3Packages.smolagents",
+-    "python3Packages.snorkel",
+-    "python3Packages.spacy",
+-    "python3Packages.spacy-curated-transformers",
+-    "python3Packages.spacy-loggers",
+-    "python3Packages.spacy-lookups-data",
+-    "python3Packages.spacy-transformers",
+-    "python3Packages.speechbrain",
+-    "python3Packages.speechrecognition",
+-    "python3Packages.stable-baselines3",
+-    "python3Packages.stanza",
+-    "python3Packages.staticvectors",
+-    "python3Packages.stytra",
+-    "python3Packages.syne-tune",
+-    "python3Packages.tables",
+-    "python3Packages.tami4edgeapi",
+-    "python3Packages.tensorboardx",
+-    "python3Packages.tensordict",
+-    "python3Packages.tensorflow-datasets",
+-    "python3Packages.tensorflow-probability",
+-    "python3Packages.textacy",
+-    "python3Packages.textnets",
+-    "python3Packages.tf2onnx",
+-    "python3Packages.tianshou",
+-    "python3Packages.tilelang",
+-    "python3Packages.timm",
+-    "python3Packages.tinygrad",
+-    "python3Packages.torch",
+-    "python3Packages.torch-audiomentations",
+-    "python3Packages.torch-c-dlpack-ext",
+-    "python3Packages.torch-cluster",
+-    "python3Packages.torch-einops-utils",
+-    "python3Packages.torch-ema",
+-    "python3Packages.torch-geometric",
+-    "python3Packages.torch-no-triton",
+-    "python3Packages.torch-pitch-shift",
+-    "python3Packages.torch-tb-profiler",
+-    "python3Packages.torchWithVulkan",
+-    "python3Packages.torchWithoutCuda",
+-    "python3Packages.torchao",
+-    "python3Packages.torchaudio",
+-    "python3Packages.torchbench",
+-    "python3Packages.torchcodec",
+-    "python3Packages.torchcrepe",
+-    "python3Packages.torchdata",
+-    "python3Packages.torchdiffeq",
+-    "python3Packages.torchinfo",
+-    "python3Packages.torchio",
+-    "python3Packages.torchlibrosa",
+-    "python3Packages.torchmd-net",
+-    "python3Packages.torchmetrics",
+-    "python3Packages.torchprofile",
+-    "python3Packages.torchrl",
+-    "python3Packages.torchsde",
+-    "python3Packages.torchsnapshot",
+-    "python3Packages.torchsummary",
+-    "python3Packages.torchtitan",
+-    "python3Packages.torchtnt",
+-    "python3Packages.torchvision",
+-    "python3Packages.trainer",
+-    "python3Packages.transformers",
+-    "python3Packages.translatehtml",
+-    "python3Packages.treescope",
+-    "python3Packages.trl",
+-    "python3Packages.ttach",
+-    "python3Packages.txtai",
+-    "python3Packages.ultralytics",
+-    "python3Packages.ultralytics-thop",
+-    "python3Packages.unsloth",
+-    "python3Packages.unsloth-zoo",
+-    "python3Packages.unstructured-inference",
+-    "python3Packages.viser",
+-    "python3Packages.vllm",
+-    "python3Packages.vmas",
+-    "python3Packages.vtk",
+-    "python3Packages.wandb",
+-    "python3Packages.warp-nn",
+-    "python3Packages.webdataset",
+-    "python3Packages.whisperx",
+-    "python3Packages.x-transformers",
+-    "python3Packages.xarray-einstats",
+-    "python3Packages.xformers",
+-    "python3Packages.xgrammar",
+-    "qcsxcad",
+-    "quantum-espresso",
+-    "rabbit-ng",
+-    "ramalama",
+-    "rapidraw",
+-    "raxml-mpi",
+-    "rclip",
+-    "rembg",
+-    "restream",
+-    "rlama",
+-    "rofi-screenshot",
+-    "rtabmap",
+-    "scalapack",
+-    "scalapack-ilp64",
+-    "scipopt-ug",
+-    "seagoat",
+-    "sherpa-onnx",
+-    "siesta",
+-    "siesta-mpi",
+-    "simpleitk",
+-    "sirius",
+-    "sitespeed-io",
+-    "slepc",
+-    "spfft",
+-    "spla",
+-    "stable-diffusion-cpp",
+-    "stable-diffusion-cpp-vulkan",
+-    "superlu_dist",
+-    "tabby",
+-    "tests.home-assistant-components.tami4",
+-    "tests.pkg-config.defaultPkgConfigPackages.ompi",
+-    "tests.pkg-config.defaultPkgConfigPackages.ompi-c",
+-    "tests.pkg-config.defaultPkgConfigPackages.ompi-cxx",
+-    "tests.pkg-config.defaultPkgConfigPackages.ompi-f77",
+-    "tests.pkg-config.defaultPkgConfigPackages.ompi-f90",
+-    "tests.pkg-config.defaultPkgConfigPackages.ompi-fort",
+-    "tests.pkg-config.defaultPkgConfigPackages.tests-combined",
+-    "tests.testers.hasCmakeConfigModules.boost-has-boost_mpi",
+-    "tests.testers.hasCmakeConfigModules.boost_mpi-does-not-have-mpi",
+-    "therion",
+-    "thunderbird",
+-    "thunderbird-153",
+-    "thunderbird-153-unwrapped",
+-    "thunderbird-latest",
+-    "thunderbird-latest-unwrapped",
+-    "thunderbird-unwrapped",
+-    "thunderbirdPackages.thunderbird",
+-    "thunderbirdPackages.thunderbird-153",
+-    "thunderbirdPackages.thunderbird-latest",
+-    "tmpi",
+-    "tocpdf",
+-    "tone",
+-    "trilinos-mpi",
+-    "tt-metal",
+-    "ucc",
+-    "ucx",
+-    "ultralytics",
+-    "umpire",
+-    "unbook",
+-    "unstructured-api",
+-    "vcmi",
+-    "vectorcode",
+-    "vimPlugins.vectorcode-nvim",
+-    "viskores",
+-    "vllm",
+-    "voxtype-onnx",
+-    "vtk",
+-    "vtk-dicom",
+-    "vtk-full",
+-    "vtkWithQt6",
+-    "vtk_9_5",
+-    "vtk_9_6",
+-    "whisper-cpp",
+-    "whisper-cpp-vulkan",
+-    "whisper-ctranslate2",
+-    "whisperx",
+-    "wifite2",
+-    "wlr-layout-ui",
+-    "wyoming-faster-whisper",
+-    "wyoming-piper",
+-    "xyce-parallel"
+-  ]
+-}
+diff --git a/pkgs/development/rocm-modules/7/default.nix b/pkgs/development/rocm-modules/7/default.nix
+index b9617499a66a..bd70effdfbd6 100644
+--- a/pkgs/development/rocm-modules/7/default.nix
++++ b/pkgs/development/rocm-modules/7/default.nix
+@@ -230,7 +230,7 @@ let
+             platforms = [
+               "x86_64-linux"
+             ];
+-            attrPaths = (builtins.fromJSON (builtins.readFile ./release-attrPaths.json)).attrPaths;
++            attrPaths = (builtins.fromJSON (builtins.readFile ../release-attrPaths.json)).attrPaths;
+           in
+           lib.foldl' (
+             acc: path:
+diff --git a/pkgs/development/rocm-modules/7/release-attrPaths-gen.nix b/pkgs/development/rocm-modules/7/release-attrPaths-gen.nix
+deleted file mode 100644
+index 074cf2fe4c9d..000000000000
+--- a/pkgs/development/rocm-modules/7/release-attrPaths-gen.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  variant,
+-}:
+-let
+-  pkgs = import ../../../. { config.allowAliases = false; };
+-  lib = pkgs.lib;
+-  optionalsWithSuccess =
+-    toTry: next:
+-    let
+-      tried = builtins.tryEval toTry;
+-    in
+-    lib.optionals tried.success (next tried.value);
+-  findAll =
+-    path: obj:
+-    optionalsWithSuccess obj (
+-      obj:
+-      if obj ? outPath then
+-        optionalsWithSuccess obj.outPath or null (
+-          outPath:
+-          # filter out unavailable, broken packages, and drvs with broken deps
+-          lib.optional (!((obj ? meta) && (!obj.meta.available or false || obj.meta.broken))) {
+-            p = path;
+-            o = outPath;
+-          }
+-        )
+-      else if (obj.recurseForDerivations or false) || (obj.recurseForRelease or false) then
+-        lib.concatLists (
+-          lib.mapAttrsToList (
+-            name: value: findAll (if path == null then name else path + "." + name) value
+-          ) obj
+-        )
+-      else
+-        [ ]
+-    );
+-in
+-findAll null (pkgs.${variant} // { recurseForDerivations = true; })
+diff --git a/pkgs/development/rocm-modules/7/release-attrPaths-gen.sh b/pkgs/development/rocm-modules/7/release-attrPaths-gen.sh
+deleted file mode 100755
+index 81ac83cfa4cc..000000000000
+--- a/pkgs/development/rocm-modules/7/release-attrPaths-gen.sh
++++ /dev/null
+@@ -1,39 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p jq nixVersions.latest
+-set -euo pipefail
+-
+-# Generate a list of attr paths that are different when enableRocm = true
+-# Special case python3*Packages to only build the default python3Packages
+-rocmDir=$(dirname "$(realpath "$0")")
+-
+-pkgsTmp=$(mktemp)
+-pkgsRocmTmp=$(mktemp)
+-trap "rm -f $pkgsTmp $pkgsRocmTmp" EXIT
+-
+-echo "Generating attrPaths to compare for pkgs and pkgsRocm" >&2
+-
+-{
+-  nix-instantiate --eval --strict --json "$rocmDir/release-attrPaths-gen.nix" \
+-    --argstr variant pkgs > "$pkgsTmp" &
+-  nix-instantiate --eval --strict --json "$rocmDir/release-attrPaths-gen.nix" \
+-    --argstr variant pkgsRocm > "$pkgsRocmTmp" &
+-  wait
+-}
+-
+-<"$pkgsRocmTmp" >"$rocmDir/release-attrPaths.json" jq --slurpfile def "$pkgsTmp" '
+-{
+-  "__generatedBy": "'"$0"'",
+-  "attrPaths": [
+-    ($def[0] | map({(.p): .o}) | add) as $def_map |
+-    .[] |
+-    select(
+-      ($def_map[.p] == null) or
+-      ($def_map[.p] != .o)
+-    ) |
+-    .p |
+-    gsub("python3\\d+Packages"; "python3Packages")
+-  ] | unique
+-}
+-'
+-
+-echo "Generated $rocmDir/release-attrPaths.json" >&2
+diff --git a/pkgs/development/rocm-modules/7/release-attrPaths.json b/pkgs/development/rocm-modules/7/release-attrPaths.json
+deleted file mode 100644
+index fa520fb7bb39..000000000000
+--- a/pkgs/development/rocm-modules/7/release-attrPaths.json
++++ /dev/null
+@@ -1,677 +0,0 @@
+-{
+-  "__generatedBy": "pkgs/development/rocm-modules/release-attrPaths-gen.sh",
+-  "attrPaths": [
+-    "adaptivecpp",
+-    "adios2",
+-    "adoptopenjdk-icedtea-web",
+-    "aider-chat-full",
+-    "aider-chat-with-help",
+-    "aitrack",
+-    "alpaca",
+-    "ants",
+-    "appcsxcad",
+-    "arpack-mpi",
+-    "audiobookshelf",
+-    "auto-editor",
+-    "babeldoc",
+-    "backgroundremover",
+-    "bambuddy",
+-    "blender",
+-    "blendfarm",
+-    "btop",
+-    "btop-cuda",
+-    "c3d",
+-    "calibre",
+-    "calibre-no-speech",
+-    "catalyst",
+-    "chatd",
+-    "chickenPackages_5.chickenEggs.mpi",
+-    "cloudcompare",
+-    "colmap",
+-    "contact",
+-    "convertx",
+-    "costa",
+-    "cp2k",
+-    "credsweeper",
+-    "crewai",
+-    "crow-translate",
+-    "csxcad",
+-    "dbcsr",
+-    "deface",
+-    "displaycal",
+-    "dl-poly-classic-mpi",
+-    "dolfinx",
+-    "dtcmp",
+-    "easyocr",
+-    "elastix",
+-    "elmerfem",
+-    "elpa",
+-    "escrotum",
+-    "exhibit",
+-    "exo",
+-    "ezminc",
+-    "f3d",
+-    "ffcast",
+-    "ffmpeg-full",
+-    "ffmpeg_8-full",
+-    "fftwMpi",
+-    "firefox",
+-    "firefox-beta",
+-    "firefox-beta-unwrapped",
+-    "firefox-devedition",
+-    "firefox-devedition-unwrapped",
+-    "firefox-esr-153",
+-    "firefox-esr-153-unwrapped",
+-    "firefox-mobile",
+-    "firefox-unwrapped",
+-    "firefoxpwa",
+-    "firefoxpwa-unwrapped",
+-    "fotema",
+-    "freecad",
+-    "frigate",
+-    "gdcm",
+-    "getdp",
+-    "giph",
+-    "git-sim",
+-    "globalarrays",
+-    "gromacsDoubleMpi",
+-    "gromacsMpi",
+-    "handbrake",
+-    "handy",
+-    "hashcat",
+-    "haskellPackages.mpi-hs",
+-    "haskellPackages.mpi-hs-binary",
+-    "haskellPackages.mpi-hs-cereal",
+-    "haskellPackages.mpi-hs-store",
+-    "hdf5-fortran-mpi",
+-    "hdf5-mpi",
+-    "heretic",
+-    "hieroglyphic",
+-    "highfive-mpi",
+-    "hns",
+-    "howdy",
+-    "hp2p",
+-    "hpcg",
+-    "hpl",
+-    "hypre",
+-    "hyprwhspr-rs",
+-    "icm",
+-    "ieda",
+-    "imagination",
+-    "immich-ml",
+-    "intel-llvm",
+-    "ior",
+-    "itk",
+-    "itk_5",
+-    "itk_5_2",
+-    "kagen",
+-    "kahip",
+-    "kaminpar",
+-    "kdePackages.kdenlive",
+-    "kikoplay",
+-    "lammps-mpi",
+-    "libcircle",
+-    "libmbd",
+-    "libretranslate",
+-    "librewolf",
+-    "librewolf-unwrapped",
+-    "libsupermesh",
+-    "libvdwxc",
+-    "linux-enable-ir-emitter",
+-    "liquidsoap",
+-    "livecaptions",
+-    "llama-cpp",
+-    "llama-cpp-vulkan",
+-    "lms",
+-    "lwgrp",
+-    "maa-assistant-arknights",
+-    "maa-cli",
+-    "magika",
+-    "magika-cli",
+-    "manim",
+-    "manim-slides",
+-    "markitdown",
+-    "markitdown-mcp",
+-    "meshtastic",
+-    "midivisualizer",
+-    "migrate",
+-    "mirtk",
+-    "mokuro",
+-    "monado",
+-    "mpi",
+-    "mpifileutils",
+-    "mrtrix",
+-    "mumps-mpi",
+-    "murmure",
+-    "music-assistant",
+-    "mvapich",
+-    "nest-mpi",
+-    "netcdf-mpi",
+-    "netgen",
+-    "neuron-mpi",
+-    "newelle",
+-    "nwchem",
+-    "obliteratus",
+-    "obs-studio-plugins.obs-backgroundremoval",
+-    "octavePackages.dicom",
+-    "octopus",
+-    "ollama",
+-    "onedpl",
+-    "onnxruntime",
+-    "openai-whisper",
+-    "openems",
+-    "openmpi",
+-    "openseeface",
+-    "opensplat",
+-    "opentrack",
+-    "optiland",
+-    "osu-micro-benchmarks",
+-    "otb",
+-    "oven-media-engine",
+-    "owocr",
+-    "p4est",
+-    "p4est-dbg",
+-    "p4est-sc",
+-    "p4est-sc-dbg",
+-    "paperless-ngx",
+-    "paraview",
+-    "parmmg",
+-    "pcl",
+-    "pdi",
+-    "peek",
+-    "petsc",
+-    "pfft",
+-    "piper-phonemize",
+-    "piper-tts",
+-    "pnetcdf",
+-    "pnfft",
+-    "pocket-tts",
+-    "precice",
+-    "printrun",
+-    "python3Packages.accelerate",
+-    "python3Packages.adios2",
+-    "python3Packages.albumentationsx",
+-    "python3Packages.ale-py",
+-    "python3Packages.amd-aiter",
+-    "python3Packages.amd-quark",
+-    "python3Packages.anndata",
+-    "python3Packages.apptools",
+-    "python3Packages.apricot-select",
+-    "python3Packages.argos-translate-files",
+-    "python3Packages.argostranslate",
+-    "python3Packages.array-api-compat",
+-    "python3Packages.array-record",
+-    "python3Packages.arviz",
+-    "python3Packages.arviz-plots",
+-    "python3Packages.asteroid-filterbanks",
+-    "python3Packages.attacut",
+-    "python3Packages.augmax",
+-    "python3Packages.ax-platform",
+-    "python3Packages.bambi",
+-    "python3Packages.baselines",
+-    "python3Packages.beat-this",
+-    "python3Packages.bitsandbytes",
+-    "python3Packages.blosc2",
+-    "python3Packages.botorch",
+-    "python3Packages.brax",
+-    "python3Packages.captum",
+-    "python3Packages.catalyst",
+-    "python3Packages.causal-conv1d",
+-    "python3Packages.chromadb",
+-    "python3Packages.clean-fid",
+-    "python3Packages.cleanlab",
+-    "python3Packages.cleanvision",
+-    "python3Packages.clip",
+-    "python3Packages.clip-anytorch",
+-    "python3Packages.cltk",
+-    "python3Packages.clu",
+-    "python3Packages.cnvkit",
+-    "python3Packages.colbert-ai",
+-    "python3Packages.compressai",
+-    "python3Packages.compressed-tensors",
+-    "python3Packages.conduit",
+-    "python3Packages.conduit-mpi",
+-    "python3Packages.corner",
+-    "python3Packages.crawl4ai",
+-    "python3Packages.credsweeper",
+-    "python3Packages.crewai",
+-    "python3Packages.ctranslate2",
+-    "python3Packages.curated-transformers",
+-    "python3Packages.cut-cross-entropy",
+-    "python3Packages.cvxpy",
+-    "python3Packages.daft",
+-    "python3Packages.dask-mpi",
+-    "python3Packages.dctorch",
+-    "python3Packages.deepdish",
+-    "python3Packages.deepface",
+-    "python3Packages.deepsearch-toolkit",
+-    "python3Packages.deepwave",
+-    "python3Packages.detectron2",
+-    "python3Packages.dicom2nifti",
+-    "python3Packages.diffusers",
+-    "python3Packages.distrax",
+-    "python3Packages.dm-control",
+-    "python3Packages.dm-sonnet",
+-    "python3Packages.docling-core",
+-    "python3Packages.docling-ibm-models",
+-    "python3Packages.e3nn",
+-    "python3Packages.easyocr",
+-    "python3Packages.edward",
+-    "python3Packages.effdet",
+-    "python3Packages.einops",
+-    "python3Packages.emsutil",
+-    "python3Packages.encodec",
+-    "python3Packages.envisage",
+-    "python3Packages.etils",
+-    "python3Packages.evosax",
+-    "python3Packages.executorch",
+-    "python3Packages.experiment-utilities",
+-    "python3Packages.f3d",
+-    "python3Packages.facenet-pytorch",
+-    "python3Packages.fairscale",
+-    "python3Packages.fast-simplification",
+-    "python3Packages.fastai",
+-    "python3Packages.fastembed",
+-    "python3Packages.faster-whisper",
+-    "python3Packages.fastmri",
+-    "python3Packages.fenics-dolfinx",
+-    "python3Packages.fickling",
+-    "python3Packages.finetuning-scheduler",
+-    "python3Packages.firedrake",
+-    "python3Packages.fireworks-ai",
+-    "python3Packages.flammkuchen",
+-    "python3Packages.flash-linear-attention",
+-    "python3Packages.flax",
+-    "python3Packages.flowjax",
+-    "python3Packages.flyingsquid",
+-    "python3Packages.funsor",
+-    "python3Packages.fvcore",
+-    "python3Packages.gdcm",
+-    "python3Packages.gdsfactory",
+-    "python3Packages.geotorch",
+-    "python3Packages.gliner",
+-    "python3Packages.gluonts",
+-    "python3Packages.gpaw",
+-    "python3Packages.gpuctypes",
+-    "python3Packages.gpytorch",
+-    "python3Packages.grad-cam",
+-    "python3Packages.gradio",
+-    "python3Packages.graphtage",
+-    "python3Packages.gstools",
+-    "python3Packages.guidance",
+-    "python3Packages.gymnasium",
+-    "python3Packages.h5io",
+-    "python3Packages.h5py-mpi",
+-    "python3Packages.helium",
+-    "python3Packages.heretic-llm",
+-    "python3Packages.hoomd-blue",
+-    "python3Packages.hoptorch",
+-    "python3Packages.hyper-connections",
+-    "python3Packages.ignite",
+-    "python3Packages.imagededup",
+-    "python3Packages.imgcat",
+-    "python3Packages.insightface",
+-    "python3Packages.invisible-watermark",
+-    "python3Packages.iopath",
+-    "python3Packages.itk",
+-    "python3Packages.jaxopt",
+-    "python3Packages.julius",
+-    "python3Packages.k-diffusion",
+-    "python3Packages.kahip",
+-    "python3Packages.keras",
+-    "python3Packages.kokoro",
+-    "python3Packages.kornia",
+-    "python3Packages.kornia-rs",
+-    "python3Packages.kserve",
+-    "python3Packages.lancedb",
+-    "python3Packages.langchain-chroma",
+-    "python3Packages.langchain-fireworks",
+-    "python3Packages.langchain-huggingface",
+-    "python3Packages.layoutparser",
+-    "python3Packages.lerobot",
+-    "python3Packages.libretranslate",
+-    "python3Packages.libsupermesh",
+-    "python3Packages.liger-kernel",
+-    "python3Packages.lightning",
+-    "python3Packages.linear-operator",
+-    "python3Packages.lion-pytorch",
+-    "python3Packages.llama-cloud",
+-    "python3Packages.llama-index",
+-    "python3Packages.llama-index-cli",
+-    "python3Packages.llama-index-core",
+-    "python3Packages.llama-index-embeddings-google-genai",
+-    "python3Packages.llama-index-embeddings-huggingface",
+-    "python3Packages.llama-index-embeddings-ollama",
+-    "python3Packages.llama-index-embeddings-openai",
+-    "python3Packages.llama-index-embeddings-openai-like",
+-    "python3Packages.llama-index-graph-stores-neo4j",
+-    "python3Packages.llama-index-graph-stores-neptune",
+-    "python3Packages.llama-index-legacy",
+-    "python3Packages.llama-index-llms-ollama",
+-    "python3Packages.llama-index-llms-openai",
+-    "python3Packages.llama-index-llms-openai-like",
+-    "python3Packages.llama-index-node-parser-docling",
+-    "python3Packages.llama-index-readers-database",
+-    "python3Packages.llama-index-readers-file",
+-    "python3Packages.llama-index-readers-json",
+-    "python3Packages.llama-index-readers-s3",
+-    "python3Packages.llama-index-readers-twitter",
+-    "python3Packages.llama-index-readers-txtai",
+-    "python3Packages.llama-index-readers-weather",
+-    "python3Packages.llama-index-vector-stores-chroma",
+-    "python3Packages.llama-index-vector-stores-faiss",
+-    "python3Packages.llama-index-vector-stores-google",
+-    "python3Packages.llama-index-vector-stores-milvus",
+-    "python3Packages.llama-index-vector-stores-postgres",
+-    "python3Packages.llama-index-vector-stores-qdrant",
+-    "python3Packages.llguidance",
+-    "python3Packages.llm-sentence-transformers",
+-    "python3Packages.lm-eval",
+-    "python3Packages.local-attention",
+-    "python3Packages.lpips",
+-    "python3Packages.mace-torch",
+-    "python3Packages.magika",
+-    "python3Packages.manga-ocr",
+-    "python3Packages.manifest-ml",
+-    "python3Packages.manim",
+-    "python3Packages.manimgl",
+-    "python3Packages.markitdown",
+-    "python3Packages.mayavi",
+-    "python3Packages.mdtraj",
+-    "python3Packages.medpy",
+-    "python3Packages.medvol",
+-    "python3Packages.meep",
+-    "python3Packages.meshtastic",
+-    "python3Packages.mflux",
+-    "python3Packages.mhcflurry",
+-    "python3Packages.mim-solvers",
+-    "python3Packages.minari",
+-    "python3Packages.minisbd",
+-    "python3Packages.mistral-common",
+-    "python3Packages.mlcroissant",
+-    "python3Packages.mlx-lm",
+-    "python3Packages.mlx-vlm",
+-    "python3Packages.mmcv",
+-    "python3Packages.mmengine",
+-    "python3Packages.mne",
+-    "python3Packages.moderngl-window",
+-    "python3Packages.monai",
+-    "python3Packages.monotonic-alignment-search",
+-    "python3Packages.monty",
+-    "python3Packages.mpi-pytest",
+-    "python3Packages.mpi4py",
+-    "python3Packages.mtcnn",
+-    "python3Packages.mujoco",
+-    "python3Packages.mujoco-mjx",
+-    "python3Packages.multiscale-spatial-image",
+-    "python3Packages.muon-optimizer",
+-    "python3Packages.napari-nifti",
+-    "python3Packages.nest",
+-    "python3Packages.netgen-mesher",
+-    "python3Packages.ngff-zarr",
+-    "python3Packages.nianet",
+-    "python3Packages.nifty8",
+-    "python3Packages.nnaudio",
+-    "python3Packages.noisereduce",
+-    "python3Packages.numpyro",
+-    "python3Packages.nutpie",
+-    "python3Packages.nvdlfw-inspect",
+-    "python3Packages.onnx-asr",
+-    "python3Packages.onnx-ir",
+-    "python3Packages.onnxruntime",
+-    "python3Packages.onnxscript",
+-    "python3Packages.open-clip-torch",
+-    "python3Packages.openai-whisper",
+-    "python3Packages.opencv4Full",
+-    "python3Packages.openmm-torch",
+-    "python3Packages.opt-einsum-fx",
+-    "python3Packages.optiland",
+-    "python3Packages.optimum",
+-    "python3Packages.optimum-onnx",
+-    "python3Packages.optuna",
+-    "python3Packages.optuna-dashboard",
+-    "python3Packages.orbax-checkpoint",
+-    "python3Packages.orbax-export",
+-    "python3Packages.osqp",
+-    "python3Packages.outlines",
+-    "python3Packages.outlines-core",
+-    "python3Packages.paddlepaddle",
+-    "python3Packages.pandantic",
+-    "python3Packages.pandas-stubs",
+-    "python3Packages.pandera",
+-    "python3Packages.pdfplumber",
+-    "python3Packages.peacasso",
+-    "python3Packages.peft",
+-    "python3Packages.pepit",
+-    "python3Packages.petsc4py",
+-    "python3Packages.petsctools",
+-    "python3Packages.pettingzoo",
+-    "python3Packages.pgmpy",
+-    "python3Packages.piper-phonemize",
+-    "python3Packages.pocket-tts",
+-    "python3Packages.pomegranate",
+-    "python3Packages.pyannote-audio",
+-    "python3Packages.pyannote-pipeline",
+-    "python3Packages.pyg-lib",
+-    "python3Packages.pyglet",
+-    "python3Packages.pykrige",
+-    "python3Packages.pylance",
+-    "python3Packages.pymanopt",
+-    "python3Packages.pymc",
+-    "python3Packages.pymoo",
+-    "python3Packages.pyotb",
+-    "python3Packages.pypasser",
+-    "python3Packages.pyprecice",
+-    "python3Packages.pyradiomics",
+-    "python3Packages.pyrender",
+-    "python3Packages.pyro-ppl",
+-    "python3Packages.pysbd",
+-    "python3Packages.pyseries",
+-    "python3Packages.pytensor",
+-    "python3Packages.python-csxcad",
+-    "python3Packages.pytmx",
+-    "python3Packages.pytorch-bench",
+-    "python3Packages.pytorch-lightning",
+-    "python3Packages.pytorch-memlab",
+-    "python3Packages.pytorch-metric-learning",
+-    "python3Packages.pytorch-msssim",
+-    "python3Packages.pytorch-pfn-extras",
+-    "python3Packages.pytorch-tabnet",
+-    "python3Packages.pytorch-tokenizers",
+-    "python3Packages.pytorch3d",
+-    "python3Packages.pytorchviz",
+-    "python3Packages.pyvista",
+-    "python3Packages.qpsolvers",
+-    "python3Packages.qutip",
+-    "python3Packages.rapidocr",
+-    "python3Packages.rapidocr-onnxruntime",
+-    "python3Packages.rembg",
+-    "python3Packages.rerun-sdk",
+-    "python3Packages.resize-right",
+-    "python3Packages.retina-face",
+-    "python3Packages.rlax",
+-    "python3Packages.rlcard",
+-    "python3Packages.roma",
+-    "python3Packages.rotary-embedding-torch",
+-    "python3Packages.safetensors",
+-    "python3Packages.sam2",
+-    "python3Packages.scanpy",
+-    "python3Packages.scikit-bio",
+-    "python3Packages.scikit-survival",
+-    "python3Packages.sentence-transformers",
+-    "python3Packages.shap",
+-    "python3Packages.sherpa-onnx",
+-    "python3Packages.shimmy",
+-    "python3Packages.silero-vad",
+-    "python3Packages.simpleitk",
+-    "python3Packages.sirius",
+-    "python3Packages.skorch",
+-    "python3Packages.skrl",
+-    "python3Packages.slepc4py",
+-    "python3Packages.slicer",
+-    "python3Packages.smolagents",
+-    "python3Packages.snorkel",
+-    "python3Packages.spacy",
+-    "python3Packages.spacy-curated-transformers",
+-    "python3Packages.spacy-loggers",
+-    "python3Packages.spacy-lookups-data",
+-    "python3Packages.spacy-transformers",
+-    "python3Packages.speechbrain",
+-    "python3Packages.speechrecognition",
+-    "python3Packages.stable-baselines3",
+-    "python3Packages.stanza",
+-    "python3Packages.staticvectors",
+-    "python3Packages.stytra",
+-    "python3Packages.syne-tune",
+-    "python3Packages.tables",
+-    "python3Packages.tami4edgeapi",
+-    "python3Packages.tensorboardx",
+-    "python3Packages.tensordict",
+-    "python3Packages.tensorflow-datasets",
+-    "python3Packages.tensorflow-probability",
+-    "python3Packages.textacy",
+-    "python3Packages.textnets",
+-    "python3Packages.tf2onnx",
+-    "python3Packages.tianshou",
+-    "python3Packages.tilelang",
+-    "python3Packages.timm",
+-    "python3Packages.tinygrad",
+-    "python3Packages.torch",
+-    "python3Packages.torch-audiomentations",
+-    "python3Packages.torch-c-dlpack-ext",
+-    "python3Packages.torch-cluster",
+-    "python3Packages.torch-einops-utils",
+-    "python3Packages.torch-ema",
+-    "python3Packages.torch-geometric",
+-    "python3Packages.torch-no-triton",
+-    "python3Packages.torch-pitch-shift",
+-    "python3Packages.torch-tb-profiler",
+-    "python3Packages.torchWithVulkan",
+-    "python3Packages.torchWithoutCuda",
+-    "python3Packages.torchao",
+-    "python3Packages.torchaudio",
+-    "python3Packages.torchbench",
+-    "python3Packages.torchcodec",
+-    "python3Packages.torchcrepe",
+-    "python3Packages.torchdata",
+-    "python3Packages.torchdiffeq",
+-    "python3Packages.torchinfo",
+-    "python3Packages.torchio",
+-    "python3Packages.torchlibrosa",
+-    "python3Packages.torchmd-net",
+-    "python3Packages.torchmetrics",
+-    "python3Packages.torchprofile",
+-    "python3Packages.torchrl",
+-    "python3Packages.torchsde",
+-    "python3Packages.torchsnapshot",
+-    "python3Packages.torchsummary",
+-    "python3Packages.torchtitan",
+-    "python3Packages.torchtnt",
+-    "python3Packages.torchvision",
+-    "python3Packages.trainer",
+-    "python3Packages.transformers",
+-    "python3Packages.translatehtml",
+-    "python3Packages.treescope",
+-    "python3Packages.trl",
+-    "python3Packages.ttach",
+-    "python3Packages.txtai",
+-    "python3Packages.ultralytics",
+-    "python3Packages.ultralytics-thop",
+-    "python3Packages.unsloth",
+-    "python3Packages.unsloth-zoo",
+-    "python3Packages.unstructured-inference",
+-    "python3Packages.viser",
+-    "python3Packages.vllm",
+-    "python3Packages.vmas",
+-    "python3Packages.vtk",
+-    "python3Packages.wandb",
+-    "python3Packages.warp-nn",
+-    "python3Packages.webdataset",
+-    "python3Packages.whisperx",
+-    "python3Packages.x-transformers",
+-    "python3Packages.xarray-einstats",
+-    "python3Packages.xformers",
+-    "python3Packages.xgrammar",
+-    "qcsxcad",
+-    "quantum-espresso",
+-    "rabbit-ng",
+-    "ramalama",
+-    "rapidraw",
+-    "raxml-mpi",
+-    "rclip",
+-    "rembg",
+-    "restream",
+-    "rlama",
+-    "rofi-screenshot",
+-    "rtabmap",
+-    "scalapack",
+-    "scalapack-ilp64",
+-    "scipopt-ug",
+-    "seagoat",
+-    "sherpa-onnx",
+-    "siesta",
+-    "siesta-mpi",
+-    "simpleitk",
+-    "sirius",
+-    "sitespeed-io",
+-    "slepc",
+-    "spfft",
+-    "spla",
+-    "stable-diffusion-cpp",
+-    "stable-diffusion-cpp-vulkan",
+-    "superlu_dist",
+-    "tabby",
+-    "tests.home-assistant-components.tami4",
+-    "tests.pkg-config.defaultPkgConfigPackages.ompi",
+-    "tests.pkg-config.defaultPkgConfigPackages.ompi-c",
+-    "tests.pkg-config.defaultPkgConfigPackages.ompi-cxx",
+-    "tests.pkg-config.defaultPkgConfigPackages.ompi-f77",
+-    "tests.pkg-config.defaultPkgConfigPackages.ompi-f90",
+-    "tests.pkg-config.defaultPkgConfigPackages.ompi-fort",
+-    "tests.pkg-config.defaultPkgConfigPackages.tests-combined",
+-    "tests.testers.hasCmakeConfigModules.boost-has-boost_mpi",
+-    "tests.testers.hasCmakeConfigModules.boost_mpi-does-not-have-mpi",
+-    "therion",
+-    "thunderbird",
+-    "thunderbird-153",
+-    "thunderbird-153-unwrapped",
+-    "thunderbird-latest",
+-    "thunderbird-latest-unwrapped",
+-    "thunderbird-unwrapped",
+-    "thunderbirdPackages.thunderbird",
+-    "thunderbirdPackages.thunderbird-153",
+-    "thunderbirdPackages.thunderbird-latest",
+-    "tmpi",
+-    "tocpdf",
+-    "tone",
+-    "trilinos-mpi",
+-    "tt-metal",
+-    "ucc",
+-    "ucx",
+-    "ultralytics",
+-    "umpire",
+-    "unbook",
+-    "unstructured-api",
+-    "vcmi",
+-    "vectorcode",
+-    "vimPlugins.vectorcode-nvim",
+-    "viskores",
+-    "vllm",
+-    "voxtype-onnx",
+-    "vtk",
+-    "vtk-dicom",
+-    "vtk-full",
+-    "vtkWithQt6",
+-    "vtk_9_5",
+-    "vtk_9_6",
+-    "whisper-cpp",
+-    "whisper-cpp-vulkan",
+-    "whisper-ctranslate2",
+-    "whisperx",
+-    "wifite2",
+-    "wlr-layout-ui",
+-    "wyoming-faster-whisper",
+-    "wyoming-piper",
+-    "xyce-parallel"
+-  ]
+-}
 diff --git a/pkgs/development/rocm-modules/README.md b/pkgs/development/rocm-modules/README.md
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/fdc4cecfff6c47bf868e4ea5fdcb5a86b31384b1.patch
+index b23b337aa20d..ee16bf2fc24b 100644
+--- a/pkgs/development/rocm-modules/README.md
++++ b/pkgs/development/rocm-modules/README.md
+@@ -2,9 +2,11 @@
+ 
+ To introduce `rocmPackages_10` as part of https://github.com/NixOS/nixpkgs/issues/563157 existing code in `pkgs/development/rocm-modules/` is duplicated
+ into `pkgs/development/rocm-modules/7` and `pkgs/development/rocm-modules/10`. All code in `7` remains unchanged from the `7.2.4` release.
+-The new code in `10` starts as a duplicate of `7` to work around github's generally poor support for rename/move in PR's. There is
+-one exeception: to start `pkgs/development/rocm-modules/10/default.nix` is emptied of contents so `7.2.4` packages cannot be accidentally
+-built via the toplevel `rocmPackages_10` reference.
++The new code in `10` starts as a duplicate of `7` to work around GitHub's generally poor support for rename/move in PR's. There is
++one exception: to start `pkgs/development/rocm-modules/10/default.nix` is emptied of contents so `7.2.4` packages cannot be accidentally
++built via the top level `rocmPackages_10` reference.
++
++Changes meant to be consumed on master should be made in `/7` while `pkgs/top-level/all-packages.nix` has `rocmPackages = rocmPackages_7;`
+ 
+ # Local build notes
+ 
+@@ -27,3 +29,11 @@ Bulk updates can be triggered by using:
+ ```shell
+ nix-shell <nixpkgs-src-root> maintainers/scripts/update.nix --argstr team rocm  --arg keep-going true --argstr max-workers 4
+ ```
++
++Hydra job sets should also be updated using:
++
++```shell
++cd <nixpkgs-src-root>
++pkgs/development/rocm-modules/release-attrPaths-gen.sh
++```
++
+diff --git a/pkgs/development/rocm-modules/release-attrPaths-gen.nix b/pkgs/development/rocm-modules/release-attrPaths-gen.nix
+new file mode 100644
+index 000000000000..074cf2fe4c9d
+--- /dev/null
++++ b/pkgs/development/rocm-modules/release-attrPaths-gen.nix
+@@ -0,0 +1,36 @@
++{
++  variant,
++}:
++let
++  pkgs = import ../../../. { config.allowAliases = false; };
++  lib = pkgs.lib;
++  optionalsWithSuccess =
++    toTry: next:
++    let
++      tried = builtins.tryEval toTry;
++    in
++    lib.optionals tried.success (next tried.value);
++  findAll =
++    path: obj:
++    optionalsWithSuccess obj (
++      obj:
++      if obj ? outPath then
++        optionalsWithSuccess obj.outPath or null (
++          outPath:
++          # filter out unavailable, broken packages, and drvs with broken deps
++          lib.optional (!((obj ? meta) && (!obj.meta.available or false || obj.meta.broken))) {
++            p = path;
++            o = outPath;
++          }
++        )
++      else if (obj.recurseForDerivations or false) || (obj.recurseForRelease or false) then
++        lib.concatLists (
++          lib.mapAttrsToList (
++            name: value: findAll (if path == null then name else path + "." + name) value
++          ) obj
++        )
++      else
++        [ ]
++    );
++in
++findAll null (pkgs.${variant} // { recurseForDerivations = true; })
+diff --git a/pkgs/development/rocm-modules/release-attrPaths-gen.sh b/pkgs/development/rocm-modules/release-attrPaths-gen.sh
+new file mode 100755
+index 000000000000..81ac83cfa4cc
+--- /dev/null
++++ b/pkgs/development/rocm-modules/release-attrPaths-gen.sh
+@@ -0,0 +1,39 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p jq nixVersions.latest
++set -euo pipefail
++
++# Generate a list of attr paths that are different when enableRocm = true
++# Special case python3*Packages to only build the default python3Packages
++rocmDir=$(dirname "$(realpath "$0")")
++
++pkgsTmp=$(mktemp)
++pkgsRocmTmp=$(mktemp)
++trap "rm -f $pkgsTmp $pkgsRocmTmp" EXIT
++
++echo "Generating attrPaths to compare for pkgs and pkgsRocm" >&2
++
++{
++  nix-instantiate --eval --strict --json "$rocmDir/release-attrPaths-gen.nix" \
++    --argstr variant pkgs > "$pkgsTmp" &
++  nix-instantiate --eval --strict --json "$rocmDir/release-attrPaths-gen.nix" \
++    --argstr variant pkgsRocm > "$pkgsRocmTmp" &
++  wait
++}
++
++<"$pkgsRocmTmp" >"$rocmDir/release-attrPaths.json" jq --slurpfile def "$pkgsTmp" '
++{
++  "__generatedBy": "'"$0"'",
++  "attrPaths": [
++    ($def[0] | map({(.p): .o}) | add) as $def_map |
++    .[] |
++    select(
++      ($def_map[.p] == null) or
++      ($def_map[.p] != .o)
++    ) |
++    .p |
++    gsub("python3\\d+Packages"; "python3Packages")
++  ] | unique
++}
++'
++
++echo "Generated $rocmDir/release-attrPaths.json" >&2
+diff --git a/pkgs/development/rocm-modules/release-attrPaths.json b/pkgs/development/rocm-modules/release-attrPaths.json
+new file mode 100644
+index 000000000000..9b52c5011544
+--- /dev/null
++++ b/pkgs/development/rocm-modules/release-attrPaths.json
+@@ -0,0 +1,691 @@
++{
++  "__generatedBy": "pkgs/development/rocm-modules/release-attrPaths-gen.sh",
++  "attrPaths": [
++    "aclpubcheck",
++    "adaptivecpp",
++    "adios2",
++    "adoptopenjdk-icedtea-web",
++    "aitrack",
++    "alpaca",
++    "ants",
++    "appcsxcad",
++    "arpack-mpi",
++    "auto-editor",
++    "backgroundremover",
++    "bambuddy",
++    "blender",
++    "blender-oneapi",
++    "blendfarm",
++    "btop",
++    "btop-cuda",
++    "c3d",
++    "calibre",
++    "calibre-no-speech",
++    "catalyst",
++    "cgt-calc",
++    "chatd",
++    "chickenPackages_5.chickenEggs.mpi",
++    "chickenPackages_6.chickenEggs.mpi",
++    "cloudcompare",
++    "colmap",
++    "comfyui",
++    "contact",
++    "convertx",
++    "costa",
++    "cp2k",
++    "credsweeper",
++    "crewai",
++    "crow-translate",
++    "csxcad",
++    "ctranslate2",
++    "dbcsr",
++    "deface",
++    "displaycal",
++    "dl-poly-classic-mpi",
++    "dolfinx",
++    "dtcmp",
++    "easyocr",
++    "elastix",
++    "elmerfem",
++    "elpa",
++    "escrotum",
++    "exhibit",
++    "eyewitness",
++    "ezminc",
++    "f3d",
++    "ffcast",
++    "ffmpeg-full",
++    "ffmpeg_8-full",
++    "ffmpeg_9-full",
++    "fftwMpi",
++    "firefox",
++    "firefox-devedition",
++    "firefox-devedition-unwrapped",
++    "firefox-esr",
++    "firefox-esr-153",
++    "firefox-esr-153-unwrapped",
++    "firefox-esr-unwrapped",
++    "firefox-mobile",
++    "firefox-unwrapped",
++    "firefoxpwa",
++    "firefoxpwa-unwrapped",
++    "fotema",
++    "freecad",
++    "frigate",
++    "gdcm",
++    "generic-sycl-components",
++    "getdp",
++    "giph",
++    "git-sim",
++    "globalarrays",
++    "globalarrays-ilp64",
++    "gromacsDoubleMpi",
++    "gromacsMpi",
++    "handbrake",
++    "handy",
++    "hashcat",
++    "haskellPackages.mpi-hs",
++    "haskellPackages.mpi-hs-binary",
++    "haskellPackages.mpi-hs-cereal",
++    "haskellPackages.mpi-hs-store",
++    "hdf5-fortran-mpi",
++    "hdf5-mpi",
++    "heretic",
++    "hieroglyphic",
++    "highfive-mpi",
++    "hindsight-api-slim",
++    "hns",
++    "howdy",
++    "hp2p",
++    "hpcg",
++    "hpl",
++    "hypre",
++    "hyprwhspr-rs",
++    "icm",
++    "ieda",
++    "imagination",
++    "immich-ml",
++    "intel-llvm",
++    "ior",
++    "itk",
++    "itk_5",
++    "itk_5_2",
++    "kagen",
++    "kahip",
++    "kaminpar",
++    "kdePackages.kdenlive",
++    "kikoplay",
++    "lacus",
++    "lammps-mpi",
++    "libcircle",
++    "libmbd",
++    "libretranslate",
++    "librewolf",
++    "librewolf-unwrapped",
++    "libsupermesh",
++    "libvdwxc",
++    "linux-enable-ir-emitter",
++    "liquidsoap",
++    "livecaptions",
++    "llama-cpp",
++    "llama-cpp-vulkan",
++    "lms",
++    "lwgrp",
++    "maa-assistant-arknights",
++    "maa-cli",
++    "magika",
++    "magika-cli",
++    "maia3",
++    "manim",
++    "manim-slides",
++    "markitdown",
++    "markitdown-mcp",
++    "meshtastic",
++    "midivisualizer",
++    "migrate",
++    "minari",
++    "mirtk",
++    "mokuro",
++    "monado",
++    "mpi",
++    "mpifileutils",
++    "mrtrix",
++    "mumps-mpi",
++    "murmure",
++    "music-assistant",
++    "mvapich",
++    "nest-mpi",
++    "netcdf-mpi",
++    "netgen",
++    "neuron-mpi",
++    "newelle",
++    "nwchem",
++    "obliteratus",
++    "obs-studio-plugins.obs-backgroundremoval",
++    "octavePackages.dicom",
++    "octopus",
++    "ollama",
++    "ollaya",
++    "oneMath",
++    "onedpl",
++    "onnxruntime",
++    "openai-whisper",
++    "openems",
++    "openfoam",
++    "openfoam-unwrapped",
++    "openmpi",
++    "openseeface",
++    "opensplat",
++    "opensplatWithRocm",
++    "opentrack",
++    "optiland",
++    "osu-micro-benchmarks",
++    "otb",
++    "oven-media-engine",
++    "owocr",
++    "p4est",
++    "p4est-dbg",
++    "p4est-sc",
++    "p4est-sc-dbg",
++    "pandera",
++    "paperless-ngx",
++    "paraview",
++    "parmmg",
++    "pcl",
++    "pdi",
++    "peek",
++    "petsc",
++    "pfft",
++    "piper-phonemize",
++    "piper-tts",
++    "pnetcdf",
++    "pnfft",
++    "pocket-tts",
++    "precice",
++    "printrun",
++    "python3Packages.accelerate",
++    "python3Packages.adios2",
++    "python3Packages.albumentationsx",
++    "python3Packages.ale-py",
++    "python3Packages.amd-aiter",
++    "python3Packages.amd-quark",
++    "python3Packages.anndata",
++    "python3Packages.apptools",
++    "python3Packages.apricot-select",
++    "python3Packages.argos-translate-files",
++    "python3Packages.argostranslate",
++    "python3Packages.array-api-compat",
++    "python3Packages.array-record",
++    "python3Packages.asteroid-filterbanks",
++    "python3Packages.attacut",
++    "python3Packages.ax-platform",
++    "python3Packages.bambi",
++    "python3Packages.baselines",
++    "python3Packages.beat-this",
++    "python3Packages.bitsandbytes",
++    "python3Packages.blosc2",
++    "python3Packages.botorch",
++    "python3Packages.brax",
++    "python3Packages.captum",
++    "python3Packages.catalyst",
++    "python3Packages.causal-conv1d",
++    "python3Packages.chromadb",
++    "python3Packages.clean-fid",
++    "python3Packages.cleanlab",
++    "python3Packages.cleanvision",
++    "python3Packages.clip",
++    "python3Packages.clip-anytorch",
++    "python3Packages.cltk",
++    "python3Packages.clu",
++    "python3Packages.cnvkit",
++    "python3Packages.colbert-ai",
++    "python3Packages.comfy-kitchen",
++    "python3Packages.comfyui-manager",
++    "python3Packages.compressai",
++    "python3Packages.compressed-tensors",
++    "python3Packages.conduit",
++    "python3Packages.conduit-mpi",
++    "python3Packages.credsweeper",
++    "python3Packages.crewai",
++    "python3Packages.ctranslate2",
++    "python3Packages.curated-transformers",
++    "python3Packages.cut-cross-entropy",
++    "python3Packages.cvxpy",
++    "python3Packages.daft",
++    "python3Packages.dask-mpi",
++    "python3Packages.dctorch",
++    "python3Packages.deepdish",
++    "python3Packages.deepface",
++    "python3Packages.deepspeed",
++    "python3Packages.deepwave",
++    "python3Packages.defeatbeta-api",
++    "python3Packages.dicom2nifti",
++    "python3Packages.diffusers",
++    "python3Packages.distrax",
++    "python3Packages.dm-sonnet",
++    "python3Packages.docling-ibm-models",
++    "python3Packages.e3nn",
++    "python3Packages.earth2studio",
++    "python3Packages.easyocr",
++    "python3Packages.edward",
++    "python3Packages.effdet",
++    "python3Packages.emerge",
++    "python3Packages.emsutil",
++    "python3Packages.encodec",
++    "python3Packages.envisage",
++    "python3Packages.etils",
++    "python3Packages.evosax",
++    "python3Packages.executorch",
++    "python3Packages.exllamav3",
++    "python3Packages.experiment-utilities",
++    "python3Packages.f3d",
++    "python3Packages.facenet-pytorch",
++    "python3Packages.fairscale",
++    "python3Packages.fast-simplification",
++    "python3Packages.fastai",
++    "python3Packages.fastembed",
++    "python3Packages.faster-whisper",
++    "python3Packages.fastmri",
++    "python3Packages.fenics-dolfinx",
++    "python3Packages.fickling",
++    "python3Packages.finetuning-scheduler",
++    "python3Packages.firedrake",
++    "python3Packages.fireworks-ai",
++    "python3Packages.fla-core",
++    "python3Packages.flammkuchen",
++    "python3Packages.flash-linear-attention",
++    "python3Packages.flax",
++    "python3Packages.flowjax",
++    "python3Packages.flyingsquid",
++    "python3Packages.funsor",
++    "python3Packages.fvcore",
++    "python3Packages.gdcm",
++    "python3Packages.gdsfactory",
++    "python3Packages.geotorch",
++    "python3Packages.gliner",
++    "python3Packages.gluonts",
++    "python3Packages.gpaw",
++    "python3Packages.gpuctypes",
++    "python3Packages.gpytorch",
++    "python3Packages.grad-cam",
++    "python3Packages.graphtage",
++    "python3Packages.gstools",
++    "python3Packages.guidance",
++    "python3Packages.gymnasium",
++    "python3Packages.h5io",
++    "python3Packages.h5py-mpi",
++    "python3Packages.helium",
++    "python3Packages.heretic-llm",
++    "python3Packages.hoomd-blue",
++    "python3Packages.hoptorch",
++    "python3Packages.hyper-connections",
++    "python3Packages.ignite",
++    "python3Packages.imagededup",
++    "python3Packages.imgcat",
++    "python3Packages.insightface",
++    "python3Packages.invisible-watermark",
++    "python3Packages.iopath",
++    "python3Packages.itk",
++    "python3Packages.jaxopt",
++    "python3Packages.julius",
++    "python3Packages.k-diffusion",
++    "python3Packages.kahip",
++    "python3Packages.keras",
++    "python3Packages.kernels",
++    "python3Packages.kokoro",
++    "python3Packages.kornia",
++    "python3Packages.kornia-rs",
++    "python3Packages.kserve",
++    "python3Packages.lacuscore",
++    "python3Packages.lancedb",
++    "python3Packages.langchain-chroma",
++    "python3Packages.langchain-fireworks",
++    "python3Packages.langchain-huggingface",
++    "python3Packages.layoutparser",
++    "python3Packages.lerobot",
++    "python3Packages.libretranslate",
++    "python3Packages.libsupermesh",
++    "python3Packages.liger-kernel",
++    "python3Packages.lightning",
++    "python3Packages.linear-operator",
++    "python3Packages.lion-pytorch",
++    "python3Packages.llama-index-embeddings-huggingface",
++    "python3Packages.llama-index-vector-stores-chroma",
++    "python3Packages.llguidance",
++    "python3Packages.llm-sentence-transformers",
++    "python3Packages.lm-eval",
++    "python3Packages.local-attention",
++    "python3Packages.lpips",
++    "python3Packages.mace-torch",
++    "python3Packages.magika",
++    "python3Packages.maia3",
++    "python3Packages.manga-ocr",
++    "python3Packages.manifest-ml",
++    "python3Packages.manim",
++    "python3Packages.manimgl",
++    "python3Packages.markitdown",
++    "python3Packages.mayavi",
++    "python3Packages.mdtraj",
++    "python3Packages.medpy",
++    "python3Packages.medvol",
++    "python3Packages.meep",
++    "python3Packages.meshtastic",
++    "python3Packages.mflux",
++    "python3Packages.mhcflurry",
++    "python3Packages.mim-solvers",
++    "python3Packages.minari",
++    "python3Packages.minisbd",
++    "python3Packages.mistral-common",
++    "python3Packages.mlcroissant",
++    "python3Packages.mlx-lm",
++    "python3Packages.mmcv",
++    "python3Packages.mmengine",
++    "python3Packages.mne",
++    "python3Packages.moderngl-window",
++    "python3Packages.monai",
++    "python3Packages.monotonic-alignment-search",
++    "python3Packages.monty",
++    "python3Packages.mpi-pytest",
++    "python3Packages.mpi4py",
++    "python3Packages.mtcnn",
++    "python3Packages.mujoco-mjx",
++    "python3Packages.mujoco-warp",
++    "python3Packages.multiscale-spatial-image",
++    "python3Packages.muon-optimizer",
++    "python3Packages.napari-nifti",
++    "python3Packages.native-sparse-attention-pytorch",
++    "python3Packages.nest",
++    "python3Packages.netgen-mesher",
++    "python3Packages.ngff-zarr",
++    "python3Packages.nianet",
++    "python3Packages.nifty8",
++    "python3Packages.nnaudio",
++    "python3Packages.noisereduce",
++    "python3Packages.numpyro",
++    "python3Packages.nutpie",
++    "python3Packages.nvdlfw-inspect",
++    "python3Packages.nvidia-modelopt",
++    "python3Packages.onnx-asr",
++    "python3Packages.onnx-graphsurgeon",
++    "python3Packages.onnx-ir",
++    "python3Packages.onnxruntime",
++    "python3Packages.onnxscript",
++    "python3Packages.open-clip-torch",
++    "python3Packages.openai-whisper",
++    "python3Packages.opencv4Full",
++    "python3Packages.openmm-torch",
++    "python3Packages.opt-einsum-fx",
++    "python3Packages.optiland",
++    "python3Packages.optimum",
++    "python3Packages.optimum-onnx",
++    "python3Packages.optuna",
++    "python3Packages.optuna-dashboard",
++    "python3Packages.orbax-checkpoint",
++    "python3Packages.orbax-export",
++    "python3Packages.osqp",
++    "python3Packages.outlines",
++    "python3Packages.outlines-core",
++    "python3Packages.paddlepaddle",
++    "python3Packages.pandantic",
++    "python3Packages.pandas-stubs",
++    "python3Packages.pandera",
++    "python3Packages.pdfplumber",
++    "python3Packages.peacasso",
++    "python3Packages.peft",
++    "python3Packages.pepit",
++    "python3Packages.petsc4py",
++    "python3Packages.petsctools",
++    "python3Packages.pettingzoo",
++    "python3Packages.pgmpy",
++    "python3Packages.piper-phonemize",
++    "python3Packages.pocket-tts",
++    "python3Packages.polygraphy",
++    "python3Packages.pomegranate",
++    "python3Packages.pyannote-audio",
++    "python3Packages.pyannote-pipeline",
++    "python3Packages.pyg-lib",
++    "python3Packages.pyglet",
++    "python3Packages.pykrige",
++    "python3Packages.pylance",
++    "python3Packages.pymanopt",
++    "python3Packages.pymoo",
++    "python3Packages.pyopenjtalk-plus",
++    "python3Packages.pyotb",
++    "python3Packages.pypasser",
++    "python3Packages.pyprecice",
++    "python3Packages.pyradiomics",
++    "python3Packages.pyrender",
++    "python3Packages.pyro-ppl",
++    "python3Packages.pysbd",
++    "python3Packages.pyseries",
++    "python3Packages.python-csxcad",
++    "python3Packages.pytmx",
++    "python3Packages.pytorch-bench",
++    "python3Packages.pytorch-lightning",
++    "python3Packages.pytorch-memlab",
++    "python3Packages.pytorch-metric-learning",
++    "python3Packages.pytorch-msssim",
++    "python3Packages.pytorch-pfn-extras",
++    "python3Packages.pytorch-tabnet",
++    "python3Packages.pytorch-tokenizers",
++    "python3Packages.pytorch3d",
++    "python3Packages.pytorchviz",
++    "python3Packages.pyvista",
++    "python3Packages.qpsolvers",
++    "python3Packages.qutip",
++    "python3Packages.rapidocr",
++    "python3Packages.rapidocr-onnxruntime",
++    "python3Packages.rembg",
++    "python3Packages.rerun-sdk",
++    "python3Packages.resize-right",
++    "python3Packages.retina-face",
++    "python3Packages.rlax",
++    "python3Packages.rlcard",
++    "python3Packages.roma",
++    "python3Packages.rotary-embedding-torch",
++    "python3Packages.rsl-rl-lib",
++    "python3Packages.s3torchconnectorclient",
++    "python3Packages.safetensors",
++    "python3Packages.sam2",
++    "python3Packages.scanpy",
++    "python3Packages.scikit-bio",
++    "python3Packages.scikit-survival",
++    "python3Packages.sentence-transformers",
++    "python3Packages.shap",
++    "python3Packages.sherpa-onnx",
++    "python3Packages.shimmy",
++    "python3Packages.silero-vad",
++    "python3Packages.simpleitk",
++    "python3Packages.sirius",
++    "python3Packages.skorch",
++    "python3Packages.skrl",
++    "python3Packages.slepc4py",
++    "python3Packages.slicer",
++    "python3Packages.snorkel",
++    "python3Packages.spacy",
++    "python3Packages.spacy-curated-transformers",
++    "python3Packages.spacy-loggers",
++    "python3Packages.spacy-lookups-data",
++    "python3Packages.spacy-transformers",
++    "python3Packages.spandrel",
++    "python3Packages.speechbrain",
++    "python3Packages.speechrecognition",
++    "python3Packages.spmd-types",
++    "python3Packages.stable-baselines3",
++    "python3Packages.stanza",
++    "python3Packages.staticvectors",
++    "python3Packages.stytra",
++    "python3Packages.syne-tune",
++    "python3Packages.tables",
++    "python3Packages.tami4edgeapi",
++    "python3Packages.tensorboardx",
++    "python3Packages.tensordict",
++    "python3Packages.tensorflow-datasets",
++    "python3Packages.tensorflow-probability",
++    "python3Packages.textacy",
++    "python3Packages.textnets",
++    "python3Packages.tf2onnx",
++    "python3Packages.tianshou",
++    "python3Packages.tilelang",
++    "python3Packages.timm",
++    "python3Packages.tinygrad",
++    "python3Packages.torch",
++    "python3Packages.torch-audiomentations",
++    "python3Packages.torch-c-dlpack-ext",
++    "python3Packages.torch-checkpointing",
++    "python3Packages.torch-cluster",
++    "python3Packages.torch-einops-utils",
++    "python3Packages.torch-ema",
++    "python3Packages.torch-geometric",
++    "python3Packages.torch-no-triton",
++    "python3Packages.torch-pitch-shift",
++    "python3Packages.torch-tb-profiler",
++    "python3Packages.torchWithRocm",
++    "python3Packages.torchWithVulkan",
++    "python3Packages.torchWithoutCuda",
++    "python3Packages.torchao",
++    "python3Packages.torchaudio",
++    "python3Packages.torchbench",
++    "python3Packages.torchcodec",
++    "python3Packages.torchcrepe",
++    "python3Packages.torchdata",
++    "python3Packages.torchdiffeq",
++    "python3Packages.torchimplicit",
++    "python3Packages.torchinfo",
++    "python3Packages.torchio",
++    "python3Packages.torchlensmaker",
++    "python3Packages.torchlibrosa",
++    "python3Packages.torchmd-net",
++    "python3Packages.torchmetrics",
++    "python3Packages.torchprofile",
++    "python3Packages.torchrl",
++    "python3Packages.torchrunx",
++    "python3Packages.torchsde",
++    "python3Packages.torchsnapshot",
++    "python3Packages.torchsummary",
++    "python3Packages.torchtitan",
++    "python3Packages.torchtnt",
++    "python3Packages.torchvision",
++    "python3Packages.trainer",
++    "python3Packages.transformers",
++    "python3Packages.translatehtml",
++    "python3Packages.treescope",
++    "python3Packages.triton-kernels",
++    "python3Packages.trl",
++    "python3Packages.ttach",
++    "python3Packages.ttnn",
++    "python3Packages.ultralytics",
++    "python3Packages.ultralytics-thop",
++    "python3Packages.unsloth",
++    "python3Packages.unsloth-zoo",
++    "python3Packages.unstructured-inference",
++    "python3Packages.vllm",
++    "python3Packages.vmas",
++    "python3Packages.vtk",
++    "python3Packages.wandb",
++    "python3Packages.warp-nn",
++    "python3Packages.webdataset",
++    "python3Packages.whisperx",
++    "python3Packages.x-transformers",
++    "python3Packages.xformers",
++    "python3Packages.xgrammar",
++    "qcsxcad",
++    "quantum-espresso",
++    "rabbit-ng",
++    "ramalama",
++    "rapidraw",
++    "raxml-mpi",
++    "rclip",
++    "rembg",
++    "restream",
++    "rlama",
++    "rocmPackages.mpi",
++    "rocmPackages.openmpi",
++    "rocmPackages.rccl",
++    "rocmPackages.rocalution",
++    "rocmPackages.rocprofiler",
++    "rocmPackages.rocprofiler-sdk",
++    "rocmPackages.rocshmem",
++    "rocmPackages_7.mpi",
++    "rocmPackages_7.openmpi",
++    "rocmPackages_7.rccl",
++    "rocmPackages_7.rocalution",
++    "rocmPackages_7.rocprofiler",
++    "rocmPackages_7.rocprofiler-sdk",
++    "rocmPackages_7.rocshmem",
++    "rofi-screenshot",
++    "rtabmap",
++    "scalapack",
++    "scalapack-ilp64",
++    "scipopt-ug",
++    "seagoat",
++    "sherpa-onnx",
++    "siesta",
++    "siesta-mpi",
++    "simpleitk",
++    "sirius",
++    "sitespeed-io",
++    "slepc",
++    "spfft",
++    "spla",
++    "stable-diffusion-cpp",
++    "stable-diffusion-cpp-vulkan",
++    "superlu_dist",
++    "szurubooru.server",
++    "tabbyapi",
++    "tests.home-assistant-components.tami4",
++    "tests.pkg-config.defaultPkgConfigPackages.ompi",
++    "tests.pkg-config.defaultPkgConfigPackages.ompi-c",
++    "tests.pkg-config.defaultPkgConfigPackages.ompi-cxx",
++    "tests.pkg-config.defaultPkgConfigPackages.ompi-f77",
++    "tests.pkg-config.defaultPkgConfigPackages.ompi-f90",
++    "tests.pkg-config.defaultPkgConfigPackages.ompi-fort",
++    "tests.pkg-config.defaultPkgConfigPackages.tests-combined",
++    "tests.testers.hasCmakeConfigModules.boost-has-boost_mpi",
++    "tests.testers.hasCmakeConfigModules.boost_mpi-does-not-have-mpi",
++    "therion",
++    "thunderbird",
++    "thunderbird-153",
++    "thunderbird-153-unwrapped",
++    "thunderbird-esr",
++    "thunderbird-esr-unwrapped",
++    "thunderbird-latest",
++    "thunderbird-latest-unwrapped",
++    "thunderbird-unwrapped",
++    "thunderbirdPackages.thunderbird",
++    "thunderbirdPackages.thunderbird-153",
++    "thunderbirdPackages.thunderbird-esr",
++    "thunderbirdPackages.thunderbird-latest",
++    "tmpi",
++    "tocpdf",
++    "tone",
++    "trilinos-mpi",
++    "tt-metal",
++    "ucc",
++    "ucx",
++    "ultralytics",
++    "umpire",
++    "unbook",
++    "unstructured-api",
++    "vcmi",
++    "viskores",
++    "vllm",
++    "voxtype-onnx",
++    "vtk",
++    "vtk-dicom",
++    "vtk-full",
++    "vtkWithQt6",
++    "vtk_9_5",
++    "vtk_9_6",
++    "wannier90",
++    "whisper-cpp",
++    "whisper-cpp-vulkan",
++    "whisper-ctranslate2",
++    "whisperx",
++    "wifite2",
++    "wlr-layout-ui",
++    "wyoming-faster-whisper",
++    "wyoming-piper",
++    "xyce-parallel"
++  ]
++}
