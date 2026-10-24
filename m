@@ -1,49 +1,66 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "loner" <2788892716@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btrfs-heatmap: wrap script into ELF launcher for security.wrappers
-Date: Sat, 24 Oct 2026 14:35:50 +0000
-Message-ID: <578337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btrfs-heatmap: wrap script into ELF launcher for security.wrappers
+Date: Sat, 24 Oct 2026 14:35:51 +0000
+Message-ID: <578337.patch.92d44a54bfd2@nixpkgs.nixlore.dev>
+In-Reply-To: <578337@nixpkgs.nixlore.dev>
+References: <578337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578337/commits/92d44a54bfd2fb734f6df29945dcc3f8590dd99e
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #574641
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578337
-base-commit: 59d2a6a7df60d25c4a8a91e3109f1213b135615f
+ pkgs/by-name/bt/btrfs-heatmap/package.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bt/btrfs-heatmap/package.nix b/pkgs/by-name/bt/btrfs-heatmap/package.nix
+index ed564093f822..81570e91f152 100644
+--- a/pkgs/by-name/bt/btrfs-heatmap/package.nix
++++ b/pkgs/by-name/bt/btrfs-heatmap/package.nix
+@@ -4,6 +4,8 @@
+   fetchFromGitHub,
+   python3,
+   installShellFiles,
++  makeBinaryWrapper,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -21,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     python3.pkgs.wrapPython
+     installShellFiles
++    makeBinaryWrapper
+   ];
+ 
+   outputs = [
+@@ -31,11 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm 0755 btrfs-heatmap $out/sbin/btrfs-heatmap
++    install -Dm 0755 btrfs-heatmap $out/libexec/btrfs-heatmap
+     installManPage man/btrfs-heatmap.1
+ 
+     buildPythonPath ${python3.pkgs.btrfs}
+-    patchPythonScript $out/sbin/btrfs-heatmap
++    patchPythonScript $out/libexec/btrfs-heatmap
+ 
+     runHook postInstall
+   '';
+@@ -44,6 +47,12 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+   enableParallelBuilding = true;
+ 
++  postFixup = ''
++    makeBinaryWrapper $out/libexec/btrfs-heatmap $out/bin/btrfs-heatmap
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Visualize the layout of a mounted btrfs";
+     mainProgram = "btrfs-heatmap";
