@@ -1,45 +1,28 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: fix system libs
-Date: Sat, 24 Oct 2026 21:42:10 +0000
-Message-ID: <578522.patch.ad15abd940bb@nixpkgs.nixlore.dev>
-In-Reply-To: <578522@nixpkgs.nixlore.dev>
-References: <578522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ubootPythonTools.dtoc,ubootPythonTools.binman: fix build
+Date: Sat, 24 Oct 2026 21:42:17 +0000
+Message-ID: <578510.c6389890080@nixpkgs.nixlore.dev>
+In-Reply-To: <578510@nixpkgs.nixlore.dev>
+References: <578510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578522/commits/ad15abd940bb45dd7e0dedb7a798720b2718833b
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578510#issuecomment-6389890080
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Pi (gpt-6.1-sol)
----
- pkgs/by-name/wa/wasmtime/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-index abe3f4dd55d8..ffd8b28600ef 100644
---- a/pkgs/by-name/wa/wasmtime/package.nix
-+++ b/pkgs/by-name/wa/wasmtime/package.nix
-@@ -5,6 +5,8 @@
-   fetchFromGitHub,
-   buildPackages,
-   cmake,
-+  pkg-config,
-+  zstd,
-   installShellFiles,
-   versionCheckHook,
-   _experimental-update-script-combinators,
-@@ -69,9 +71,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cmake
-+    pkg-config
-     installShellFiles
-   ];
- 
-+  buildInputs = [ zstd ];
-+
-   doCheck =
-     with stdenv.buildPlatform;
-     # SIMD tests are only executed on platforms that support all
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578510`
+Commit: `aec91d835f9b688bf38eb0af8b627ded76dd0c18`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- ubootPythonTools.dtoc
+- ubootPythonTools.binman
