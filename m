@@ -1,49 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.asyncwhois: 1.1.14 -> 1.1.15
-Date: Sat, 24 Oct 2026 18:52:53 +0000
-Message-ID: <578395.c6388184271@nixpkgs.nixlore.dev>
-In-Reply-To: <578395@nixpkgs.nixlore.dev>
-References: <578395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bootc: enable structuredAttrs
+Date: Sat, 24 Oct 2026 18:53:32 +0000
+Message-ID: <578430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578395#issuecomment-6388184271
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578430
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+No change in CA hashes
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+## Things done
 
-Command: `nixpkgs-review pr 578395`
-Commit: [`218d13c2358ebf571ee50363bb695291a0a3e533`](https://github.com/NixOS/nixpkgs/commit/218d13c2358ebf571ee50363bb695291a0a3e533) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/218d13c2358ebf571ee50363bb695291a0a3e533..pull/578395/head))
-Merge: [`d059c9f1990645bf11b8bcab0b9ab1ecf533289d`](https://github.com/NixOS/nixpkgs/commit/d059c9f1990645bf11b8bcab0b9ab1ecf533289d)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @fabaff (116184)
-Logs: https://github.com/fabaff/nixpkgs-review-gha/actions/runs/40122175187/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- python314Packages.asyncwhois
-- python313Packages.asyncwhois
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python314Packages.asyncwhois
-- python313Packages.asyncwhois
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- python313Packages.asyncwhois
-- python314Packages.asyncwhois
+GitHub: https://github.com/NixOS/nixpkgs/pull/578430
+base-commit: 8d2a8381a146084aa9737c558f1b2c3f5664e4ba
