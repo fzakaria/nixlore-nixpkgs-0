@@ -1,56 +1,105 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.schwimmbad: init at 0.4.2; python3Packages.lenstronomy: init at 1.14.2
-Date: Sat, 24 Oct 2026 10:33:24 +0000
-Message-ID: <578273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.schwimmbad: init at 0.4.2
+Date: Sat, 24 Oct 2026 10:33:25 +0000
+Message-ID: <578273.patch.2a1978c72b76@nixpkgs.nixlore.dev>
+In-Reply-To: <578273@nixpkgs.nixlore.dev>
+References: <578273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578273/commits/2a1978c72b760e9f8a167e25743b3c1306701675
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **python3Packages.schwimmbad: init at 0.4.2**
-  - Common interface for parallel processing pools (dependency of lenstronomy): https://github.com/adrn/schwimmbad
-- **python3Packages.lenstronomy: init at 1.14.2**
-  - Multi-purpose gravitational lens modelling package: https://github.com/lenstronomy/lenstronomy
-
-The optional `jampy`/`mgefit` dependencies are unfree and non-redistributable, so they are left out and imported lazily (vendored patch). A NumPy 2.5 compatibility fix is backported from upstream main.
-
-_AI disclosure: the code, commit messages and this description were written with Claude Code (claude-opus-5-5); commits carry an `Assisted-by:` trailer. Opened as a draft until I have reviewed it._
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578273
-base-commit: 24b9477750249431dcc71ef9ceee548f3b70066c
+ .../python-modules/schwimmbad/default.nix     | 65 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/schwimmbad/default.nix
+
+diff --git a/pkgs/development/python-modules/schwimmbad/default.nix b/pkgs/development/python-modules/schwimmbad/default.nix
+new file mode 100644
+index 000000000000..2dea2c320caf
+--- /dev/null
++++ b/pkgs/development/python-modules/schwimmbad/default.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  hatch-vcs,
++  hatchling,
++
++  # dependencies
++  dill,
++  multiprocess,
++
++  # optional-dependencies
++  joblib,
++  mpi4py,
++
++  # tests
++  pytestCheckHook,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "schwimmbad";
++  version = "0.4.2";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "adrn";
++    repo = "schwimmbad";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-q4TaxdzEkQzIVmUcdcv3XX6PlmP/KfxxbyjjQm68ZOI=";
++  };
++
++  build-system = [
++    hatch-vcs
++    hatchling
++  ];
++
++  dependencies = [
++    dill
++    multiprocess
++  ];
++
++  optional-dependencies = {
++    all = [
++      joblib
++      mpi4py
++    ];
++  };
++
++  pythonImportsCheck = [ "schwimmbad" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ finalAttrs.passthru.optional-dependencies.all;
++
++  meta = {
++    description = "Common interface for parallel processing pools";
++    homepage = "https://github.com/adrn/schwimmbad";
++    changelog = "https://github.com/adrn/schwimmbad/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3c5ababd40d5..4a9ee5d2b498 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18772,6 +18772,8 @@ self: super: with self; {
+ 
+   schwifty = callPackage ../development/python-modules/schwifty { };
+ 
++  schwimmbad = callPackage ../development/python-modules/schwimmbad { };
++
+   scienceplots = callPackage ../development/python-modules/scienceplots { };
+ 
+   sciform = callPackage ../development/python-modules/sciform { };
