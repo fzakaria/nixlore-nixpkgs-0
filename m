@@ -1,42 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ScatteredCognition" <ScatteredCognition@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202610201 -> 0.1.202610241
-Date: Sat, 24 Oct 2026 11:26:00 +0000
-Message-ID: <578292.patch.433c99d037f1@nixpkgs.nixlore.dev>
-In-Reply-To: <578292@nixpkgs.nixlore.dev>
-References: <578292@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/config/fonts: Bengali fonts have rendering issues with default font packages
+Date: Sat, 24 Oct 2026 11:27:24 +0000
+Message-ID: <578274.c6383644375@nixpkgs.nixlore.dev>
+In-Reply-To: <578274@nixpkgs.nixlore.dev>
+References: <578274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578292/commits/433c99d037f1c20402408a9ede01a95621803f92
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578274#issuecomment-6383644375
+X-GitHub-Login: ScatteredCognition
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202610201...v0.1.202610241
+Some additional information from a discussion on NixOS Matrix chat:
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202610241
----
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index c4a0c2f13b2f..1ee127fe5719 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202610201";
-+  version = "0.1.202610241";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-etsFfSug4jt4axYdBKK8/ruqJKvksF/W5h75xcJbviM=";
-+    hash = "sha256-OcfDo9ydMPcjM8vkHsjPp1+BF1+akvimKXIwUnEZy1A=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+1. The `noto-fonts` package(s) do NOT ship any `fontconfig` .conf files (I checked https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs/by-name/no/noto-fonts/package.nix)
+2. The `fontconfig` .conf file naming rules are in [README.in](https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/b25ffeabd15b76f86c0c6736f6df2f1b89858010/conf.d/README.in)
+3. If the aforementioned `65-nonlatin.conf` references a font that is unavailable, fontconfig falls back to `69-unifont.conf`
+4. CJK fonts are well covered by upstream `fontconfig`'s default [`65-nonlatin.conf`](https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/b25ffeabd15b76f86c0c6736f6df2f1b89858010/conf.d/65-nonlatin.conf) fallback configuration file. 
+Only the CJK languages use the Noto fonts as fallbacks for `serif`,`serif-sans` and `mono`, all other languages use different fonts (incl. my own native language, Bengali)
+However, upstream's `system-ui` category of fonts DO seem to use the Noto fonts for basically all the languages
+5. I think, replacing the two `fontconfig` .conf files that upstream ships and using Noto Fonts by default [(basically what Fedora does)](https://fedoraproject.org/wiki/Changes/DefaultToNotoFonts)  would solve this whack-a-mole game between upstream `fontconfig` specifying fallback fonts that NixOS doesn't ship by default.
