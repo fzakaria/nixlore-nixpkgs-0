@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.openqasm3: init at 1.0.1
-Date: Sat, 24 Oct 2026 10:02:45 +0000
-Message-ID: <578244.patch.f3e88b694ec6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.qiskit-qasm3-import: init at 0.6.0
+Date: Sat, 24 Oct 2026 10:02:46 +0000
+Message-ID: <578244.patch.f32c8ec7c57b@nixpkgs.nixlore.dev>
 In-Reply-To: <578244@nixpkgs.nixlore.dev>
 References: <578244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578244/commits/f3e88b694ec6c0ab7cbac91f70fa3bf63da722a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578244/commits/f32c8ec7c57b1b31fede8f350b907dee61c49285
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../python-modules/openqasm3/default.nix      | 75 +++++++++++++++++++
+ .../qiskit-qasm3-import/default.nix           | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/openqasm3/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qiskit-qasm3-import/default.nix
 
-diff --git a/pkgs/development/python-modules/openqasm3/default.nix b/pkgs/development/python-modules/openqasm3/default.nix
+diff --git a/pkgs/development/python-modules/qiskit-qasm3-import/default.nix b/pkgs/development/python-modules/qiskit-qasm3-import/default.nix
 new file mode 100644
-index 000000000000..acd340a0b3dc
+index 000000000000..d0927691fca2
 --- /dev/null
-+++ b/pkgs/development/python-modules/openqasm3/default.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/development/python-modules/qiskit-qasm3-import/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -33,83 +33,57 @@ index 000000000000..acd340a0b3dc
 +  # build-system
 +  setuptools,
 +
-+  # nativeBuildInputs
-+  antlr4,
-+
-+  # optional-dependencies
-+  antlr4-python3-runtime,
++  # dependencies
++  openqasm3,
++  qiskit,
 +
 +  # tests
 +  pytestCheckHook,
-+  pyyaml,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "openqasm3";
-+  version = "1.0.1";
++  pname = "qiskit-qasm3-import";
++  version = "0.6.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "openqasm";
-+    repo = "openqasm";
-+    tag = "ast-py/v${finalAttrs.version}";
-+    hash = "sha256-nqZD0Z/W+Lp+jmXjHPc4p1xxoORvI3oHSCTiCTBXSL0=";
++    owner = "Qiskit";
++    repo = "qiskit-qasm3-import";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+26N54aO294hjhucOtpqiCi3li1nYADKIvQycKp8wHI=";
 +  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/source/openqasm";
-+
-+  # Upstream only ships the ANTLR-generated parsers in the PyPI artifacts.
-+  # Generate them with the same ANTLR version as antlr4-python3-runtime.
-+  nativeBuildInputs = [ antlr4 ];
-+
-+  preBuild =
-+    let
-+      antlrVersion = lib.versions.majorMinor antlr4.version;
-+      outDir = "openqasm3/_antlr/_${lib.replaceStrings [ "." ] [ "_" ] antlrVersion}";
-+    in
-+    ''
-+      pushd ../grammar
-+      antlr4 -o "$OLDPWD/${outDir}" -Dlanguage=Python3 -visitor qasm3Lexer.g4 qasm3Parser.g4
-+      popd
-+      echo "${antlr4.version}" > antlr_versions.txt
-+      python tools/update_antlr_version_requirements.py setup.cfg antlr_versions.txt
-+    '';
 +
 +  build-system = [ setuptools ];
 +
-+  optional-dependencies = {
-+    parser = [ antlr4-python3-runtime ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "openqasm3"
-+    "openqasm3.parser"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pyyaml
++  dependencies = [
++    openqasm3
++    qiskit
 +  ]
-+  ++ finalAttrs.passthru.optional-dependencies.parser;
++  ++ openqasm3.optional-dependencies.parser;
++
++  pythonImportsCheck = [ "qiskit_qasm3_import" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = {
-+    description = "Reference OpenQASM AST in Python";
-+    homepage = "https://github.com/openqasm/openqasm";
++    description = "Importer from OpenQASM 3 to Qiskit's QuantumCircuit";
++    homepage = "https://github.com/Qiskit/qiskit-qasm3-import";
++    changelog = "https://github.com/Qiskit/qiskit-qasm3-import/tree/${finalAttrs.src.tag}/releasenotes/notes";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3c5ababd40d5..82013769cc3c 100644
+index 82013769cc3c..1cb2563a8b55 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12784,6 +12784,8 @@ self: super: with self; {
+@@ -17816,6 +17816,8 @@ self: super: with self; {
  
-   openpyxl = callPackage ../development/python-modules/openpyxl { };
+   qiskit-optimization = callPackage ../development/python-modules/qiskit-optimization { };
  
-+  openqasm3 = callPackage ../development/python-modules/openqasm3 { inherit (pkgs) antlr4; };
++  qiskit-qasm3-import = callPackage ../development/python-modules/qiskit-qasm3-import { };
 +
-   openrazer = callPackage ../development/python-modules/openrazer/pylib.nix { };
+   qnapstats = callPackage ../development/python-modules/qnapstats { };
  
-   openrazer-daemon = callPackage ../development/python-modules/openrazer/daemon.nix { };
+   qpageview = callPackage ../development/python-modules/qpageview { };
