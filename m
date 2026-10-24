@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-26.05]_distro-info-data:_0.70_?= =?utf-8?q?=E2=86=92_2026.10.12-1;_python3Packages.distro-info:_1.14_?= =?utf-8?q?=E2=86=92_1.20?=
-Date: Sat, 24 Oct 2026 04:53:42 +0000
-Message-ID: <578171@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_distro-info-data:_0.70_=E2=86=92_2026.10.12-1?=
+Date: Sat, 24 Oct 2026 04:53:43 +0000
+Message-ID: <578171.patch.e91664e070a6@nixpkgs.nixlore.dev>
+In-Reply-To: <578171@nixpkgs.nixlore.dev>
+References: <578171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578171/commits/e91664e070a69474da0e21c040540823724762a7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #577743.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+(cherry picked from commit c586c82da017b491f4f4830334aea6d31d9a308e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578171
-base-commit: 4cd8c7330c51113f70d816c7202b42a403b53802
+ pkgs/by-name/di/distro-info-data/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/di/distro-info-data/package.nix b/pkgs/by-name/di/distro-info-data/package.nix
+index b35275fab16e..7c734422bfe8 100644
+--- a/pkgs/by-name/di/distro-info-data/package.nix
++++ b/pkgs/by-name/di/distro-info-data/package.nix
+@@ -6,14 +6,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "distro-info-data";
+-  version = "0.70";
++  version = "2026.10.12-1";
+ 
+   src = fetchFromGitLab {
+     domain = "salsa.debian.org";
+     owner = "debian";
+     repo = "distro-info-data";
+     tag = "debian/${finalAttrs.version}";
+-    hash = "sha256-aTQak1meAqj/bTcw0Ky9xtYAuDISZ14EuOxwKsJZMhw=";
++    hash = "sha256-4/DAT+YoNpoQo+eYUHFi+5vqHFRX2DvboLL1OcISEQE=";
+   };
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
