@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Lunkentuss" <Lunkentuss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acltoolkit: update pname
-Date: Sat, 24 Oct 2026 09:54:20 +0000
-Message-ID: <578229.c6382782772@nixpkgs.nixlore.dev>
-In-Reply-To: <578229@nixpkgs.nixlore.dev>
-References: <578229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updatecli: 0.122.1 -> 0.123.0
+Date: Sat, 24 Oct 2026 09:54:58 +0000
+Message-ID: <578144.r5637829824@nixpkgs.nixlore.dev>
+In-Reply-To: <578144@nixpkgs.nixlore.dev>
+References: <578144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578229#issuecomment-6382782772
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578144#pullrequestreview-5637829824
+X-GitHub-Login: Lunkentuss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578229`
-Commit: `26dfe8e4095937f477b6a791f7918e7b45e58c3e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- acltoolkit
+Reviewed-by: Lunkentuss <Lunkentuss@users.noreply.github.com>
