@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.odsparsator: 1.16.0 -> 1.17.0
-Date: Sat, 24 Oct 2026 21:09:53 +0000
-Message-ID: <578189.merged.1792876193@nixpkgs.nixlore.dev>
-In-Reply-To: <578189@nixpkgs.nixlore.dev>
-References: <578189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisrs: 0.1.29 -> 0.1.30
+Date: Sat, 24 Oct 2026 21:10:21 +0000
+Message-ID: <578495.c6389572907@nixpkgs.nixlore.dev>
+In-Reply-To: <578495@nixpkgs.nixlore.dev>
+References: <578495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578189
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578495#issuecomment-6389572907
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdf7a4219385b3333ac69a21b18e3bb641f9febc.
+@NixOS/nixpkgs-merge-bot merge
