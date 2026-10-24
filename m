@@ -1,17 +1,15 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: edmarketconnector: ModuleNotFoundError: No module named 'requests'
-Date: Sat, 24 Oct 2026 21:34:58 +0000
-Message-ID: <576917.c6389819799@nixpkgs.nixlore.dev>
+Date: Sat, 24 Oct 2026 22:19:40 +0000
+Message-ID: <576917.c6390247591@nixpkgs.nixlore.dev>
 In-Reply-To: <576917@nixpkgs.nixlore.dev>
 References: <576917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576917#issuecomment-6389819799
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576917#issuecomment-6390247591
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Besides the restart not working, is there anything that doesnt work? Or is the program functional besides that?
-
-I did not yet have the chance to actually try it (recently) with the game -- I just started it on its own and browsed the menus.  I did not notice any obvious issues, but I'd expect them to be mostly invisible until I run the game and it actually tries to upload data.
+Ok, im asking because i use this every time i play for months, and while i also see that "module not found" error, i have no real issues so far.
