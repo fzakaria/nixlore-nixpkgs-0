@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_roaringbitmap: 1.2.0 -> 1.3.0
-Date: Sat, 24 Oct 2026 07:17:23 +0000
-Message-ID: <578182.merged.1792826243@nixpkgs.nixlore.dev>
-In-Reply-To: <578182@nixpkgs.nixlore.dev>
-References: <578182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] dokieli: prune deps before install
+Date: Sat, 24 Oct 2026 07:19:01 +0000
+Message-ID: <578187.c6381367202@nixpkgs.nixlore.dev>
+In-Reply-To: <578187@nixpkgs.nixlore.dev>
+References: <578187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578182
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578187#issuecomment-6381367202
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e66d58602de028bedd093e3f1fb720e23242eff3.
+@NixOS/nixpkgs-merge-bot merge
