@@ -1,62 +1,62 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zmij: init at 1.2
-Date: Sat, 24 Oct 2026 17:48:06 +0000
-Message-ID: <578408.patch.c206ff57fff7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] wuffs: 0.4.0-alpha.9 -> 0.3.6
+Date: Sat, 24 Oct 2026 17:48:07 +0000
+Message-ID: <578408.patch.bc98ebcdc234@nixpkgs.nixlore.dev>
 In-Reply-To: <578408@nixpkgs.nixlore.dev>
 References: <578408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578408/commits/c206ff57fff7787c1431e99753057ae96b753a47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578408/commits/bc98ebcdc23402f98d12a74d11ad09435b66540c
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zm/zmij/package.nix | 37 ++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/zm/zmij/package.nix
+ pkgs/by-name/wu/wuffs/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/zm/zmij/package.nix b/pkgs/by-name/zm/zmij/package.nix
-new file mode 100644
-index 000000000000..cb2e333decd8
---- /dev/null
-+++ b/pkgs/by-name/zm/zmij/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "zmij";
-+  version = "1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "vitaut";
-+    repo = "zmij";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2tppKuONy9IS5IzGJF+4bqAav3aaQMZjiQCMoi5WscE=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+    (lib.cmakeBool "ZMIJ_TEST" false)
-+    (lib.cmakeBool "ZMIJ_EXAMPLE" false)
-+  ];
-+
-+  meta = {
-+    description = "Fast floating-point-to-string conversion library";
-+    homepage = "https://github.com/vitaut/zmij";
-+    license = lib.licenses.mit;
+diff --git a/pkgs/by-name/wu/wuffs/package.nix b/pkgs/by-name/wu/wuffs/package.nix
+index cc3002541f3e..1239b3425ca5 100644
+--- a/pkgs/by-name/wu/wuffs/package.nix
++++ b/pkgs/by-name/wu/wuffs/package.nix
+@@ -18,7 +18,7 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "wuffs";
+-  version = "0.4.0-alpha.9";
++  version = "0.3.6";
+ 
+   outputs = [
+     "out"
+@@ -30,10 +30,10 @@ buildGoModule (finalAttrs: {
+     owner = "google";
+     repo = "wuffs";
+     tag = "v" + finalAttrs.version;
+-    hash = "sha256-XbupK4QYnPudUlO5tRWrQRncGHITzJL//Yk/E7WNxYk=";
++    hash = "sha256-TxvmC5eEuJhAdHh2cSVI9GJHOvFLWIOpAIJA9m4xWYQ=";
+   };
+ 
+-  vendorHash = null;
++  vendorHash = "sha256-CRzsGHE3K/WWPX0A3B1CvvEdADlxdIhaT5fOtaA3LPo=";
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 
+@@ -63,7 +63,7 @@ buildGoModule (finalAttrs: {
+ 
+       install -Dm444 -t "$lib/lib" gen/lib/c/${compiler}-dynamic/libwuffs.*
+ 
+-      install -Dm444 release/c/wuffs-unsupported-snapshot.c "$dev/include/wuffs/wuffs-v0.4.c"
++      install -Dm444 release/c/wuffs-v0.3.c "$dev/include/wuffs/wuffs-v0.3.c"
+ 
+       install -Dm444 ${pkgconfig} "$dev/lib/pkgconfig/wuffs.pc"
+     '';
+@@ -79,7 +79,6 @@ buildGoModule (finalAttrs: {
+       mit
+       asl20
+     ];
+-    maintainers = [
+-    ];
 +    maintainers = with lib.maintainers; [ schembriaiden ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+   };
+ })
