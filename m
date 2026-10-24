@@ -1,27 +1,18 @@
-From: "blokyk" <blokyk@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fluffychat: 2.9.4 -> 2.11.1
-Date: Sat, 24 Oct 2026 10:07:00 +0000
-Message-ID: <575985.rc4366801922@nixpkgs.nixlore.dev>
-In-Reply-To: <575985.rc4366726973@nixpkgs.nixlore.dev>
-References: <575985@nixpkgs.nixlore.dev> <575985.rc4366726973@nixpkgs.nixlore.dev>
+Subject: Re: niri: doesn't start after updating to `26.11.20261001`
+Date: Sat, 24 Oct 2026 10:35:59 +0000
+Message-ID: <575803.c6383177475@nixpkgs.nixlore.dev>
+In-Reply-To: <575803@nixpkgs.nixlore.dev>
+References: <575803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575985#discussion_r4366801922
-X-GitHub-Login: blokyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575803#issuecomment-6383177475
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dart/package-source-builders/media_kit/default.nix b/pkgs/development/compilers/dart/package-source-builders/media_kit/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  inherit (src) passthru;
-> +
-> +  dontBuild = true;
-> +
-> +  postPatch = ''
-> +    # in git pubs, we're at the root of the repo, so we need to move into media_kit/
-> +    # but in pub.dev-fetched ones, media_kit/ is already the root, so don't move
-> +    pushd media_kit || true
+> 6\. You need to add `follows` to your Niri input.
+>         https://github.com/WaffleLapkin/nixos/blob/63135fbf1a8dad2c31fc14c1314ce0650a76471b/flake.nix#L17
 
-didn't know about this, thanks a lot!
+oh lol didn't even see that this isn't the niri in nixpkgs
