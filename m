@@ -1,17 +1,28 @@
-From: "Lunkentuss" <Lunkentuss@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updatecli: 0.122.1 -> 0.123.0
-Date: Sat, 24 Oct 2026 09:54:58 +0000
-Message-ID: <578144.r5637829824@nixpkgs.nixlore.dev>
-In-Reply-To: <578144@nixpkgs.nixlore.dev>
-References: <578144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.connexion: patch version
+Date: Sat, 24 Oct 2026 09:55:51 +0000
+Message-ID: <578217.c6382796958@nixpkgs.nixlore.dev>
+In-Reply-To: <578217@nixpkgs.nixlore.dev>
+References: <578217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578144#pullrequestreview-5637829824
-X-GitHub-Login: Lunkentuss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578217#issuecomment-6382796958
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Lunkentuss <Lunkentuss@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578217`
+Commit: `f9292b5d50187c50245d56450437eeef790f3e59`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.connexion
+- python314Packages.connexion
