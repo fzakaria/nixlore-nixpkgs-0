@@ -1,39 +1,17 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mealie: fix build
-Date: Sat, 24 Oct 2026 12:44:25 +0000
-Message-ID: <578307.patch.b70b2f308d8b@nixpkgs.nixlore.dev>
-In-Reply-To: <578307@nixpkgs.nixlore.dev>
-References: <578307@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_discord_1.0.161_=E2=86=92_1.0.166?=
+Date: Sat, 24 Oct 2026 12:45:54 +0000
+Message-ID: <578304.c6384379891@nixpkgs.nixlore.dev>
+In-Reply-To: <578304@nixpkgs.nixlore.dev>
+References: <578304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578307/commits/b70b2f308d8b83a1cdd71588695bbc0f256ff4c5
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578304#issuecomment-6384379891
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mealie/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+https://github.com/user-attachments/assets/54420941-476d-4afd-b8b9-2074d0e898af
 
-diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-index 00462005c662..8ec98ba03020 100644
---- a/pkgs/by-name/me/mealie/package.nix
-+++ b/pkgs/by-name/me/mealie/package.nix
-@@ -32,7 +32,7 @@ let
-   frontend = stdenv.mkDerivation (finalAttrs: {
-     name = "mealie-frontend";
-     inherit version src;
--    sourceRoot = "${src.name}/frontend";
-+    sourceRoot = "${finalAttrs.src.name}/frontend";
- 
-     __structuredAttrs = true;
- 
-@@ -48,6 +48,7 @@ let
-       pname = "mealie-frontend";
-       inherit pnpm;
-       inherit (finalAttrs) version src;
-+      sourceRoot = "${finalAttrs.src.name}/frontend";
-       fetcherVersion = 4;
-       hash = "sha256-y5w6hI6T+QOxmy65rN44/0H18eqmoNXhUE1NL7NtpqY=";
-     };
+https://github.com/NixOS/nixpkgs/pull/577742 https://github.com/NixOS/nixpkgs/pull/577742/changes/8ccc6d742b92d52411c1dc9b8af98121417ac44b
