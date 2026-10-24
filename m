@@ -1,8 +1,8 @@
 From: "r-xyz" <r-xyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Backport 568057 to release 26.05
-Date: Sat, 24 Oct 2026 13:15:49 +0000
-Message-ID: <574909.closed.1792847749@nixpkgs.nixlore.dev>
+Date: Sat, 24 Oct 2026 13:15:53 +0000
+Message-ID: <574909.reopened.1792847753@nixpkgs.nixlore.dev>
 In-Reply-To: <574909@nixpkgs.nixlore.dev>
 References: <574909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
