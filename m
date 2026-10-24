@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] yt-dlp: 2026.08.19 -> 2026.10.21
-Date: Sat, 24 Oct 2026 08:56:34 +0000
-Message-ID: <578215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yt-dlp: 2026.08.19 -> 2026.10.21
+Date: Sat, 24 Oct 2026 08:56:35 +0000
+Message-ID: <578215.patch.99703115916e@nixpkgs.nixlore.dev>
+In-Reply-To: <578215@nixpkgs.nixlore.dev>
+References: <578215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578215/commits/99703115916e263d5fa98472af7793b42618c488
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #577084.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2026.10.21
+Diff: https://github.com/yt-dlp/yt-dlp/compare/2026.08.19...2026.10.21
+(cherry picked from commit d4572a08fef7033f89f7225f46f06e106aca2435)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578215
-base-commit: ac4fb7cdb4fea1124b58795fe80b0c1416ad8933
+ pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index d2c58400ec0a..fe48432503a6 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -32,14 +32,14 @@ python3Packages.buildPythonApplication rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2026.08.19";
++  version = "2026.10.21";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "yt-dlp";
+     repo = "yt-dlp";
+     tag = version;
+-    hash = "sha256-BM5ZeGTmHq+1xH6G/zsuCtjLgYgfRA11ya0zIHK5p4g=";
++    hash = "sha256-C6BQufq7GWquNpvAZGDShvRg7JqC9KdlpM800Yjw6mg=";
+   };
+ 
+   postPatch = ''
