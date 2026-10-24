@@ -1,144 +1,87 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vllm: cosmetic cleanup
-Date: Sat, 24 Oct 2026 16:46:34 +0000
-Message-ID: <578379.patch.ec7e6d0770cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.kserve: update patch to fix build
+Date: Sat, 24 Oct 2026 16:46:35 +0000
+Message-ID: <578379.patch.3ea497ae24da@nixpkgs.nixlore.dev>
 In-Reply-To: <578379@nixpkgs.nixlore.dev>
 References: <578379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578379/commits/ec7e6d0770cb3e470371a1cec47da82d81299380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578379/commits/3ea497ae24da0798cb34d4e82621efa5692d15b7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vllm/default.nix           | 104 +++++++++---------
- 1 file changed, 53 insertions(+), 51 deletions(-)
+ .../python-modules/kserve/default.nix         |  3 ++-
+ .../kserve/vllm-0.29-compat.patch             | 15 ------------
+ .../python-modules/kserve/vllm-compat.patch   | 24 +++++++++++++++++++
+ 3 files changed, 26 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/kserve/vllm-0.29-compat.patch
+ create mode 100644 pkgs/development/python-modules/kserve/vllm-compat.patch
 
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index 6bc6c1b0eb02..2e9ec0b6e053 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -426,61 +426,36 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
-     ./0006-drop-rocm-extra-reqs.patch
+diff --git a/pkgs/development/python-modules/kserve/default.nix b/pkgs/development/python-modules/kserve/default.nix
+index 663a00783d66..b3a8c5a1467d 100644
+--- a/pkgs/development/python-modules/kserve/default.nix
++++ b/pkgs/development/python-modules/kserve/default.nix
+@@ -75,7 +75,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   patches = [
+     # vllm 0.29.0 removed vllm.entrypoints.openai.engine.protocol
+-    ./vllm-0.29-compat.patch
++    # vllm 0.32.0 moved vllm.entrypoints.chat_utils to vllm.renderers.chat_utils
++    ./vllm-compat.patch
    ];
  
--  postPatch = ''
-+  postPatch =
-     # Remove vendored pynvml entirely
--    rm vllm/third_party/pynvml.py
--    substituteInPlace tests/utils.py \
--      --replace-fail \
--        "from vllm.third_party.pynvml import" \
--        "from pynvml import"
--    substituteInPlace vllm/utils/import_utils.py \
--      --replace-fail \
--        "import vllm.third_party.pynvml as pynvml" \
--        "import pynvml"
--
-+    ''
-+      rm vllm/third_party/pynvml.py
-+      substituteInPlace tests/utils.py \
-+        --replace-fail \
-+          "from vllm.third_party.pynvml import" \
-+          "from pynvml import"
-+      substituteInPlace vllm/utils/import_utils.py \
-+        --replace-fail \
-+          "import vllm.third_party.pynvml as pynvml" \
-+          "import pynvml"
-+    ''
-     # pythonRelaxDeps does not cover build-system
--    substituteInPlace pyproject.toml \
--      --replace-fail "torch ==" "torch >=" \
--      --replace-fail "setuptools>=77.0.3,<81.0.0" "setuptools"
--
-+    + ''
-+      substituteInPlace pyproject.toml \
-+        --replace-fail "torch ==" "torch >=" \
-+        --replace-fail "setuptools>=77.0.3,<81.0.0" "setuptools"
-+    ''
-     # Ignore the python version check because it hard-codes minor versions and
-     # lags behind `ray`'s python interpreter support
--    substituteInPlace CMakeLists.txt \
--      --replace-fail \
--        'set(PYTHON_SUPPORTED_VERSIONS' \
--        'set(PYTHON_SUPPORTED_VERSIONS "${lib.versions.majorMinor python.version}"'
--
--    substituteInPlace tools/build_rust.py \
--      --replace-fail 'features=["native-tls-vendored"],' ""
--  '';
--
--  # fastapi and many other packages are pinned strictly in vllm
--  pythonRelaxDeps = true;
--
--  pythonRemoveDeps = [
--    # Not packaged in nixpkgs.
--    "flashinfer-cubin"
--    "nvidia-cudnn-frontend"
--    "apache-tvm-ffi" # vllm does not depend on it directly, its version is only pinned for compatibility with tilelang (also removed).
--    "tilelang"
--    "fastsafetensors"
--    "instanttensor"
--
--    # QuACK and Cutlass DSL seem to be added only for FA4
--    # which in our case handles its own deps
--    "nvidia-cutlass-dsl"
--    "quack-kernels"
--
--    # Optional Humming kernels for quantization
--    "humming-kernels"
--
--    # Not packaged in nixpkgs. Fork of openai-harmony (which we use instead) providing the same
--    # `openai_harmony` module, but with embedded tiktoken vocabularies.
--    "oss-harmony"
--
--    # ROCm-only, not packaged in nixpkgs
--    "mooncake-transfer-engine-rocm"
--  ];
-+    + ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail \
-+          'set(PYTHON_SUPPORTED_VERSIONS' \
-+          'set(PYTHON_SUPPORTED_VERSIONS "${lib.versions.majorMinor python.version}"'
-+
-+      substituteInPlace tools/build_rust.py \
-+        --replace-fail 'features=["native-tls-vendored"],' ""
-+    '';
- 
-   nativeBuildInputs = [
-     which
-@@ -560,6 +535,33 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
-     llvmPackages.openmp
-   ];
- 
-+  # fastapi and many other packages are pinned strictly in vllm
-+  pythonRelaxDeps = true;
-+
-+  pythonRemoveDeps = [
-+    # Not packaged in nixpkgs.
-+    "flashinfer-cubin"
-+    "nvidia-cudnn-frontend"
-+    "apache-tvm-ffi" # vllm does not depend on it directly, its version is only pinned for compatibility with tilelang (also removed).
-+    "tilelang"
-+    "fastsafetensors"
-+    "instanttensor"
-+
-+    # QuACK and Cutlass DSL seem to be added only for FA4
-+    # which in our case handles its own deps
-+    "nvidia-cutlass-dsl"
-+    "quack-kernels"
-+
-+    # Optional Humming kernels for quantization
-+    "humming-kernels"
-+
-+    # Not packaged in nixpkgs. Fork of openai-harmony (which we use instead) providing the same
-+    # `openai_harmony` module, but with embedded tiktoken vocabularies.
-+    "oss-harmony"
-+
-+    # ROCm-only, not packaged in nixpkgs
-+    "mooncake-transfer-engine-rocm"
-+  ];
-   dependencies = [
-     aioprometheus
-     anthropic
+   build-system = [
+diff --git a/pkgs/development/python-modules/kserve/vllm-0.29-compat.patch b/pkgs/development/python-modules/kserve/vllm-0.29-compat.patch
+deleted file mode 100644
+index e7ab9e1125c1..000000000000
+--- a/pkgs/development/python-modules/kserve/vllm-0.29-compat.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/kserve/protocol/rest/openai/types/__init__.py b/kserve/protocol/rest/openai/types/__init__.py
+-index d70e258..811aa95 100644
+---- a/kserve/protocol/rest/openai/types/__init__.py
+-+++ b/kserve/protocol/rest/openai/types/__init__.py
+-@@ -31,8 +31,8 @@ from vllm.entrypoints.openai.completion.protocol import (
+-     CompletionRequest,
+-     CompletionResponse as Completion,
+- )
+--from vllm.entrypoints.openai.engine.protocol import (
+--    DeltaMessage as ChoiceDelta,
+-+from vllm.entrypoints.generate.base.protocol import DeltaMessage as ChoiceDelta
+-+from vllm.entrypoints.serve.engine.protocol import (
+-     UsageInfo,
+-     ModelCard as Model,
+-     ModelList,
+diff --git a/pkgs/development/python-modules/kserve/vllm-compat.patch b/pkgs/development/python-modules/kserve/vllm-compat.patch
+new file mode 100644
+index 000000000000..e440d3a6a879
+--- /dev/null
++++ b/pkgs/development/python-modules/kserve/vllm-compat.patch
+@@ -0,0 +1,24 @@
++diff --git a/kserve/protocol/rest/openai/types/__init__.py b/kserve/protocol/rest/openai/types/__init__.py
++index d70e258..b159675 100644
++--- a/kserve/protocol/rest/openai/types/__init__.py
+++++ b/kserve/protocol/rest/openai/types/__init__.py
++@@ -31,8 +31,8 @@ from vllm.entrypoints.openai.completion.protocol import (
++     CompletionRequest,
++     CompletionResponse as Completion,
++ )
++-from vllm.entrypoints.openai.engine.protocol import (
++-    DeltaMessage as ChoiceDelta,
+++from vllm.entrypoints.generate.base.protocol import DeltaMessage as ChoiceDelta
+++from vllm.entrypoints.serve.engine.protocol import (
++     UsageInfo,
++     ModelCard as Model,
++     ModelList,
++@@ -47,7 +47,7 @@ from vllm.entrypoints.pooling.scoring.protocol import (
++     RerankRequest,
++     RerankResponse as Rerank,
++ )
++-from vllm.entrypoints.chat_utils import (
+++from vllm.renderers.chat_utils import (
++     ChatCompletionContentPartParam,
++     CustomChatCompletionMessageParam,
++     ChatCompletionMessageParam,
