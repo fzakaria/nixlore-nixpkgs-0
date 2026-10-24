@@ -1,27 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autenticacao-gov-pt-bin: use cacert bundle instead of vendored CA bundle
-Date: Sat, 24 Oct 2026 20:59:20 +0000
-Message-ID: <577806.c6389463068@nixpkgs.nixlore.dev>
-In-Reply-To: <577806@nixpkgs.nixlore.dev>
-References: <577806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] musl: move libc.a and friends to the dev output
+Date: Sat, 24 Oct 2026 20:59:48 +0000
+Message-ID: <577666.c6389467593@nixpkgs.nixlore.dev>
+In-Reply-To: <577666@nixpkgs.nixlore.dev>
+References: <577666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577806#issuecomment-6389463068
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577666#issuecomment-6389467593
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`glibc` places these in its `static` output (except for libc_nonshared.a). actually there's a PR to do the same with musl but it's in draft: https://github.com/NixOS/nixpkgs/pull/568099
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 577806`
-Commit: `d3ce351d55a304a90b0ff5757eaf8f8c6664e6ee`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- autenticacao-gov-pt-bin
+does that also achieve the closure improvements? sounds like the other PR is just blocked on validation: i could build my machines against it tomorrow/next day and do that work if there's interest in it.
