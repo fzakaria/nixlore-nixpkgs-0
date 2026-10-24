@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pidgin: drop
-Date: Sat, 24 Oct 2026 22:06:26 +0000
-Message-ID: <578315.r5640221120@nixpkgs.nixlore.dev>
-In-Reply-To: <578315@nixpkgs.nixlore.dev>
-References: <578315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyroute2: 0.9.6 -> 0.9.7
+Date: Sat, 24 Oct 2026 22:07:23 +0000
+Message-ID: <578463.merged.1792879643@nixpkgs.nixlore.dev>
+In-Reply-To: <578463@nixpkgs.nixlore.dev>
+References: <578463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578315#pullrequestreview-5640221120
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578463
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please flip the order of the commits so that each commit evals.
+Merged into master as 3ec291827afd3662af7958fadc2c954e97b27f29.
