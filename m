@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.25.2 -> 1.25.3
-Date: Sat, 24 Oct 2026 09:06:27 +0000
-Message-ID: <577902.c6382337972@nixpkgs.nixlore.dev>
-In-Reply-To: <577902@nixpkgs.nixlore.dev>
-References: <577902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoneminder: use cacert bundle instead of vendored CakePHP CA bundle
+Date: Sat, 24 Oct 2026 09:09:08 +0000
+Message-ID: <577804.c6382361827@nixpkgs.nixlore.dev>
+In-Reply-To: <577804@nixpkgs.nixlore.dev>
+References: <577804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577902#issuecomment-6382337972
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577804#issuecomment-6382361827
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+I tested the `ca-bundle.crt` file with a test PHP file. Seems like PHP has no problem handling `-----BEGIN TRUSTED CERTIFICATE-----` section. So I think this PR looks good to me!
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-577902-to-release-26.05 origin/release-26.05
-cd .worktree/backport-577902-to-release-26.05
-git switch --create backport-577902-to-release-26.05
-git cherry-pick -x 6f204abed29f29f1fd496150d439353f112a9ce0
-```
+As for `ca-no-trust-rules-bundle.crt` vs. `ca-bundle.crt`: I don't have a preference here. In fact I don't even learn the difference until yesterdays. I don't really care about being faithful to upstream; I just want to make sure it will work.
