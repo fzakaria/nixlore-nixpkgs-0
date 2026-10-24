@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scalingo: 1.50.0 -> 1.51.0
-Date: Sat, 24 Oct 2026 08:28:59 +0000
-Message-ID: <578207.patch.ec1830be4ee0@nixpkgs.nixlore.dev>
-In-Reply-To: <578207@nixpkgs.nixlore.dev>
-References: <578207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.309 -> 2.1.310
+Date: Sat, 24 Oct 2026 08:31:03 +0000
+Message-ID: <578205.c6382024171@nixpkgs.nixlore.dev>
+In-Reply-To: <578205@nixpkgs.nixlore.dev>
+References: <578205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578207/commits/ec1830be4ee01f9a369182b42f7806504e59b31a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578205#issuecomment-6382024171
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scalingo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
-index 41e8a035905b..06e4c8a9bb6b 100644
---- a/pkgs/by-name/sc/scalingo/package.nix
-+++ b/pkgs/by-name/sc/scalingo/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "scalingo";
--  version = "1.50.0";
-+  version = "1.51.0";
- 
-   src = fetchFromGitHub {
-     owner = "scalingo";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-Snsb9GopVslWOG/kZsHE4W2bFEbVZ7yTZvp8EwwNXmo=";
-+    hash = "sha256-5E8ktzM2Bds+FHU6HNGcczC/Aefp7asPNBtxYQCiEIg=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 578205`
+Commit: [`49c583f624013e2fdc77c269c0f2fd4ae5777138`](https://github.com/NixOS/nixpkgs/commit/49c583f624013e2fdc77c269c0f2fd4ae5777138) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/49c583f624013e2fdc77c269c0f2fd4ae5777138..pull/578205/head))
+Merge: [`c59d98624698f989196387f84c4929a263ff99ef`](https://github.com/NixOS/nixpkgs/commit/c59d98624698f989196387f84c4929a263ff99ef)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/40078086437/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-agent-acp
+- claude-code
