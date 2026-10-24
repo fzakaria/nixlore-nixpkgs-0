@@ -1,42 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyfibaro: 0.8.4 -> 0.8.5
-Date: Sat, 24 Oct 2026 19:28:07 +0000
-Message-ID: <578456.patch.b7c16f88fc52@nixpkgs.nixlore.dev>
-In-Reply-To: <578456@nixpkgs.nixlore.dev>
-References: <578456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyfaup-rs: 0.4.25 -> 0.4.26
+Date: Sat, 24 Oct 2026 19:29:16 +0000
+Message-ID: <578457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578456/commits/b7c16f88fc52c87a8e097d7152f392e0d8ff02a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578457
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rappenze/pyfibaro/compare/0.8.4...0.8.5
+Diff: https://github.com/ail-project/faup-rs/compare/pyfaup-rs-v0.4.25...pyfaup-rs-v0.4.26
 
-Changelog: https://github.com/rappenze/pyfibaro/releases/tag/0.8.5
+Changelog: https://github.com/ail-project/faup-rs/releases/tag/pyfaup-rs-pyfaup-rs-v0.4.26
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/pyfibaro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyfibaro/default.nix b/pkgs/development/python-modules/pyfibaro/default.nix
-index fa51a898a5d3..6f6bb2fdee41 100644
---- a/pkgs/development/python-modules/pyfibaro/default.nix
-+++ b/pkgs/development/python-modules/pyfibaro/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyfibaro";
--  version = "0.8.4";
-+  version = "0.8.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rappenze";
-     repo = "pyfibaro";
-     tag = finalAttrs.version;
--    hash = "sha256-9BBlnro7PcalTNs1VN/9ECL77YtxvxAV67d87Mu7akY=";
-+    hash = "sha256-eMKaw/E1RLE5HoQa6g+fgmeQaObcOvwrybkHDmeT4dE=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/578457
+base-commit: ba943f95b459f6a766f2d39c12629f9fd4598b7b
