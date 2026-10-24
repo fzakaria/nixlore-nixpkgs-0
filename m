@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reticulum-group-chat: 1.15.0 -> 1.17.3
-Date: Fri, 23 Oct 2026 06:37:31 +0000
-Message-ID: <557942.merged.1792737451@nixpkgs.nixlore.dev>
-In-Reply-To: <557942@nixpkgs.nixlore.dev>
-References: <557942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucto: 0.36 -> 0.37
+Date: Sat, 24 Oct 2026 10:47:50 +0000
+Message-ID: <557556.merged.1792838870@nixpkgs.nixlore.dev>
+In-Reply-To: <557556@nixpkgs.nixlore.dev>
+References: <557556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557942
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557556
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ee2cb3001e3b062d2aaa6704bef985671add6f7.
+Merged into master as 98ce33bd10ee1918c7e3859d3bbf0a01edccd773.
