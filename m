@@ -1,37 +1,55 @@
-From: "ooonea" <35407790+ooonea@users.noreply.github.com>
+From: "ooonea" <ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhcpcd: require the expected hook interpreter substitution
-Date: Sat, 24 Oct 2026 01:26:00 +0000
-Message-ID: <578123.patch.01609680cdd1@nixpkgs.nixlore.dev>
-In-Reply-To: <578123@nixpkgs.nixlore.dev>
-References: <578123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nfs-utils: use checked substitutions and drop modprobedir
+Date: Sat, 24 Oct 2026 01:26:04 +0000
+Message-ID: <578124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578123/commits/01609680cdd16d5f1dfa162e2824a8b16a5bb05d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578124
 X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use substituteInPlace's replace-fail mode for the hook interpreter so a changed template fails explicitly instead of silently skipping the replacement.
+Remove the unsupported modprobedir configure option and check the expected build and installation path substitutions.
 
-Validation: the native build passed and the installed hook uses the expected interpreter.
+The native package build completes without these configure/substitution warnings; all 21 compared installed ELF text sections are unchanged. The current upstream recipe is byte-identical to that tested base. Strict parse and formatting pass.
 
-Assisted-by: OpenAI Codex (GPT-6 Astra)
-Assisted-by: OpenAI Codex (GPT-6 Luna)
+AI assistance: OpenAI Codex (GPT-6, GPT-6 Luna).
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/dh/dhcpcd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/dh/dhcpcd/package.nix b/pkgs/by-name/dh/dhcpcd/package.nix
-index b7ef86a31b75..0c34c995f47d 100644
---- a/pkgs/by-name/dh/dhcpcd/package.nix
-+++ b/pkgs/by-name/dh/dhcpcd/package.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postPatch = ''
--    substituteInPlace hooks/dhcpcd-run-hooks.in --replace /bin/sh ${runtimeShell}
-+    substituteInPlace hooks/dhcpcd-run-hooks.in --replace-fail /bin/sh ${runtimeShell}
-   '';
- 
-   configureFlags = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/578124
+base-commit: e211f4b80b831f4b74a703ae54da7e5d3ae9e48a
