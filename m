@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocamlformat-mlx-lib: 0.28.1.2 -> 0.29.0.2
-Date: Sat, 24 Oct 2026 21:41:31 +0000
-Message-ID: <539366.c6389882726@nixpkgs.nixlore.dev>
-In-Reply-To: <539366@nixpkgs.nixlore.dev>
-References: <539366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgreen: 1.6.5 -> 1.7.0
+Date: Sat, 24 Oct 2026 21:50:08 +0000
+Message-ID: <539231.c6389964952@nixpkgs.nixlore.dev>
+In-Reply-To: <539231@nixpkgs.nixlore.dev>
+References: <539231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539366#issuecomment-6389882726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539231#issuecomment-6389964952
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 539366`
-Commit: [`2c2848f6a8378f775cc4ff13044bef10edbc4ce7`](https://github.com/NixOS/nixpkgs/commit/2c2848f6a8378f775cc4ff13044bef10edbc4ce7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c2848f6a8378f775cc4ff13044bef10edbc4ce7..pull/539366/head))
-Merge: [`f64218188e9900d7682f51532239cb17f379af7d`](https://github.com/NixOS/nixpkgs/commit/f64218188e9900d7682f51532239cb17f379af7d)
+Command: `nixpkgs-review pr 539231 --eval local`
+Commit: [`920a840dfa2e87a46517c6d67c34b8252c823d23`](https://github.com/NixOS/nixpkgs/commit/920a840dfa2e87a46517c6d67c34b8252c823d23) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/920a840dfa2e87a46517c6d67c34b8252c823d23..pull/539231/head))
+Merge: [`fb7e7a6bf279a848a26bbb6f2f507bd0e4d2dd2a`](https://github.com/NixOS/nixpkgs/commit/fb7e7a6bf279a848a26bbb6f2f507bd0e4d2dd2a)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40135016360/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/40134918440/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/cr2q5nidsc5g4i5mc69drazbrf8i99q4-ocaml5.5.1-ocamlformat-mlx-0.29.0.1 \
-  /nix/store/5kn0kgfi27cidq4maln74f1fvsyr8ppk-ocaml5.5.1-ocamlformat-mlx-lib-0.29.0.1
+  /nix/store/89y0pv8gvm3wv7gjvy0lij26b99snahc-cgreen-1.7.0 \
+  /nix/store/ma8zac5d8x784h3yi4pyd1jwxnl6l0bn-alan-3.0beta8
 ```
 - `aarch64-linux`
 ```shell
@@ -43,8 +43,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/mnq50ks0jbkivac757m740n1bz31fkn0-ocaml5.5.1-ocamlformat-mlx-0.29.0.1 \
-  /nix/store/ajxvp98m179b59wv3drn42w6pnl0bwlk-ocaml5.5.1-ocamlformat-mlx-lib-0.29.0.1
+  /nix/store/scqjg5y36zn86hw3nj0r8zzz3j47kywy-alan-3.0beta8 \
+  /nix/store/z0dh6c9bjhd2f2l2q7sga8rvbz1md6gq-cgreen-1.7.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -54,29 +54,27 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/yx2y67c4dz88rb9mziq2gyz7li44y95w-ocaml5.5.1-ocamlformat-mlx-lib-0.29.0.1 \
-  /nix/store/c6y6ij8wg2cjrjkxibzr61yicmjhaxkx-ocaml5.5.1-ocamlformat-mlx-0.29.0.1
+  /nix/store/x29dsf3rsd9qrmrdc93qjpdmdya6vsay-cgreen-1.7.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- ocamlPackages.ocamlformat-mlx-lib (ocamlPackages_latest.ocamlformat-mlx-lib)
-- ocamlPackages.ocamlformat-mlx (ocamlPackages_latest.ocamlformat-mlx)
+- cgreen
+- alan
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
-- ocamlPackages.ocamlformat-mlx (ocamlPackages_latest.ocamlformat-mlx)
-- ocamlPackages.ocamlformat-mlx-lib (ocamlPackages_latest.ocamlformat-mlx-lib)
+- cgreen
+- alan
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- ocamlPackages.ocamlformat-mlx (ocamlPackages_latest.ocamlformat-mlx)
-- ocamlPackages.ocamlformat-mlx-lib (ocamlPackages_latest.ocamlformat-mlx-lib)
+- cgreen
