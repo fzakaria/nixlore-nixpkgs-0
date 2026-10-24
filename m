@@ -1,30 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.asyncmy: 0.2.16 -> 0.2.17
-Date: Sat, 24 Oct 2026 20:01:42 +0000
-Message-ID: <578397.c6388889784@nixpkgs.nixlore.dev>
-In-Reply-To: <578397@nixpkgs.nixlore.dev>
-References: <578397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] autocorrect: update webpki-roots
+Date: Sat, 24 Oct 2026 20:02:44 +0000
+Message-ID: <578468.c6388900208@nixpkgs.nixlore.dev>
+In-Reply-To: <578468@nixpkgs.nixlore.dev>
+References: <578468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578397#issuecomment-6388889784
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578468#issuecomment-6388900208
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-Command: `nixpkgs-review pr 578397`
-Commit: `d3f806e870acacedac4c5dbfa4d6f529b4b88a4a`
+Command: `nixpkgs-review pr 578468`
+Commit: [`5330634110479560f6b74109c305eaf9b3a0ce07`](https://github.com/NixOS/nixpkgs/commit/5330634110479560f6b74109c305eaf9b3a0ce07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5330634110479560f6b74109c305eaf9b3a0ce07..pull/578468/head))
+Merge: [`3325b12ca1617831adafd19ab7f59032de7feb0e`](https://github.com/NixOS/nixpkgs/commit/3325b12ca1617831adafd19ab7f59032de7feb0e)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/40127109324/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 4 packages built:
+- autocorrect
 
-- python313Packages.asyncmy
-- python314Packages.asyncmy
-- python314Packages.mayim
-- python313Packages.mayim
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- autocorrect
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- autocorrect
