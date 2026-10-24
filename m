@@ -1,13 +1,13 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-26.05]_distro-info-data:_0.70?= =?utf-8?q?_=E2=86=92_2026.10.12-1;_python3Packages.distro-info:_1.14_?= =?utf-8?q?=E2=86=92_1.20?=
-Date: Sat, 24 Oct 2026 04:59:16 +0000
-Message-ID: <578171.c6380123420@nixpkgs.nixlore.dev>
-In-Reply-To: <578171@nixpkgs.nixlore.dev>
-References: <578171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] bookstack: 26.09.1 -> 26.09.2
+Date: Sat, 24 Oct 2026 04:59:17 +0000
+Message-ID: <578167.c6380123549@nixpkgs.nixlore.dev>
+In-Reply-To: <578167@nixpkgs.nixlore.dev>
+References: <578167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578171#issuecomment-6380123420
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578167#issuecomment-6380123549
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
