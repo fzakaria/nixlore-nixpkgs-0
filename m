@@ -1,46 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.protobuf-py-ext: 0.3.0 -> 0.7.0
-Date: Sat, 24 Oct 2026 12:49:39 +0000
-Message-ID: <578312.patch.e25479dc59b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.protobuf-py: 0.2.0 -> 0.7.0
+Date: Sat, 24 Oct 2026 12:49:40 +0000
+Message-ID: <578312.patch.d81771941248@nixpkgs.nixlore.dev>
 In-Reply-To: <578312@nixpkgs.nixlore.dev>
 References: <578312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578312/commits/e25479dc59b7b7e16ef2376bfbe0dd60b5814622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578312/commits/d81771941248feecc5bff5b9047f1921976b1d66
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/bufbuild/protobuf-py/releases/tag/0.7.0
 ---
- pkgs/development/python-modules/protobuf-py-ext/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/protobuf-py/default.nix          | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/protobuf-py-ext/default.nix b/pkgs/development/python-modules/protobuf-py-ext/default.nix
-index 2c50cda6b792..d6e40bee4576 100644
---- a/pkgs/development/python-modules/protobuf-py-ext/default.nix
-+++ b/pkgs/development/python-modules/protobuf-py-ext/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/protobuf-py/default.nix b/pkgs/development/python-modules/protobuf-py/default.nix
+index bd3fa273b637..b93cbc67039b 100644
+--- a/pkgs/development/python-modules/protobuf-py/default.nix
++++ b/pkgs/development/python-modules/protobuf-py/default.nix
+@@ -8,13 +8,14 @@
+ 
+   # dependencies
+   protobuf-py-ext,
++  protobuf-py-pure,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "protobuf-py-ext";
--  version = "0.3.0";
+   pname = "protobuf-py";
+   # connectrpc requires this exact version and e2b requires <0.2; bump all three
+   # together.
+-  version = "0.2.0";
 +  version = "0.7.0";
    pyproject = true;
  
-   # No tag on GitHub for this release: bufbuild/protobuf-py's only tag is v0.2.0.
-@@ -17,12 +17,12 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "protobuf_py_ext";
-     inherit (finalAttrs) version;
--    hash = "sha256-1qNFh+zrXvZ3f7Pe3Bxh8Rktpx1feQSagCitBjE9LYQ=";
-+    hash = "sha256-yhnA9dg1cqF3UjoH9FbiqIsf1JwhfjoY+yI/dM18TWo=";
+   # No tag on GitHub for this release: bufbuild/protobuf-py's only tag is v0.2.0,
+@@ -25,9 +26,17 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-LOxHwEYvjQv8Ghy76c92bsZcqVEwcA8K/rli6dfTRU8=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-sUW+sCV9abJe7NmTEAT0QUKA4QyN0gwrfN1UR47peHU=";
-+    hash = "sha256-yLSkE8nbKHJ8rb1sjKgk5kbgZjX/mIzRXkIWhu8DPw8=";
-   };
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.13,<0.14" "uv_build"
++  '';
++
+   build-system = [ uv-build ];
  
-   nativeBuildInputs = [
+-  dependencies = [ protobuf-py-ext ];
++  dependencies = [
++    protobuf-py-ext
++    protobuf-py-pure
++  ];
+ 
+   pythonImportsCheck = [ "protobuf" ];
+ 
