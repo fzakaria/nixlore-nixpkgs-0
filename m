@@ -1,67 +1,110 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mlx: 0.32.3 -> 0.32.4
-Date: Sat, 24 Oct 2026 12:07:25 +0000
-Message-ID: <578299.patch.e92b745ab603@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.mlx-lm: 0.31.3 -> 0.32.2
+Date: Sat, 24 Oct 2026 12:07:26 +0000
+Message-ID: <578299.patch.c560c686f2cd@nixpkgs.nixlore.dev>
 In-Reply-To: <578299@nixpkgs.nixlore.dev>
 References: <578299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578299/commits/e92b745ab6036c67545428d0cb8dda76f6dea94b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578299/commits/c560c686f2cd83c38b93b281003175a254bd9315
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ml-explore/mlx/compare/v0.32.3...v0.32.4
+Diff: https://github.com/ml-explore/mlx-lm/compare/v0.31.3...v0.32.2
 
-Changelog: https://github.com/ml-explore/mlx/releases/tag/v0.32.4
+Changelog: https://github.com/ml-explore/mlx-lm/releases/tag/v0.32.2
 ---
- .../python-modules/mlx/default.nix            | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ .../python-modules/mlx-lm/default.nix         | 26 +++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mlx/default.nix b/pkgs/development/python-modules/mlx/default.nix
-index b770454ed13d..19a761c6237b 100644
---- a/pkgs/development/python-modules/mlx/default.nix
-+++ b/pkgs/development/python-modules/mlx/default.nix
-@@ -42,7 +42,7 @@ let
- in
+diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
+index 842e5c8c6e48..873a9154ec2f 100644
+--- a/pkgs/development/python-modules/mlx-lm/default.nix
++++ b/pkgs/development/python-modules/mlx-lm/default.nix
+@@ -5,6 +5,7 @@
+ 
+   # build-system
+   setuptools,
++  setuptools-scm,
+ 
+   # dependencies
+   jinja2,
+@@ -12,19 +13,22 @@
+   numpy,
+   protobuf,
+   pyyaml,
++  sentencepiece,
+   transformers,
+ 
++  # optional-dependencies
++  pillow,
++
+   # tests
+   aiohttp,
+   lm-eval,
+   pytestCheckHook,
+-  sentencepiece,
+   writableTmpDirAsHomeHook,
+ }:
+ 
  buildPythonPackage (finalAttrs: {
-   pname = "mlx";
--  version = "0.32.3";
-+  version = "0.32.4";
+   pname = "mlx-lm";
+-  version = "0.31.3";
++  version = "0.32.2";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -50,7 +50,7 @@ buildPythonPackage (finalAttrs: {
+@@ -32,32 +36,37 @@ buildPythonPackage (finalAttrs: {
      owner = "ml-explore";
-     repo = "mlx";
+     repo = "mlx-lm";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-n0n9yagsqchU5syoxuo1gWFZtoW3f75AQGX3VUT4cuQ=";
-+    hash = "sha256-Bs8c1+GvJuUsrB/KrW6Sjfe8noS8P+M7dwBQY0XJtaU=";
+-    hash = "sha256-DPOJfsIucG8mWt4ZKenymCJo/i9Jw+a+iuIygIIYkA8=";
++    hash = "sha256-xXFzkqA1++4vi5RT7TNyhSTfRzoJ+CS9l31BYZUWOPA=";
    };
  
-   patches = [
-@@ -115,12 +115,17 @@ buildPythonPackage (finalAttrs: {
-     "python/tests/"
+   build-system = [
+     setuptools
++    setuptools-scm
    ];
  
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
--    # M1 Accelerate bug, to be fixed in macOS:
--    # https://github.com/ml-explore/mlx/issues/3200
--    # https://github.com/ml-explore/mlx/pull/3563#issuecomment-4784288696
--    "test_gather_qmm_sorted"
+-  pythonRelaxDeps = [
+-    "transformers"
 -  ];
-+  disabledTests =
-+    lib.optionals stdenv.hostPlatform.isDarwin [
-+      # M1 Accelerate bug, to be fixed in macOS:
-+      # https://github.com/ml-explore/mlx/issues/3200
-+      # https://github.com/ml-explore/mlx/pull/3563#issuecomment-4784288696
-+      "test_gather_qmm_sorted"
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
-+      # AssertionError: 1.049041748046875e-05 not less than 1e-05
-+      "test_1bit_quantize_dequantize"
-+    ];
+   dependencies = [
+     jinja2
+     mlx
+     numpy
+     protobuf
+     pyyaml
++    sentencepiece
+     transformers
+   ];
  
-   # patchelf is only available on Linux and no patching is needed on darwin.
-   # Otherwise mlx/core.cpython-313-x86_64-linux-gnu.so contains a reference to
++  optional-dependencies = {
++    vision = [
++      pillow
++    ];
++  };
++
+   nativeCheckInputs = [
+     aiohttp
+     lm-eval
+     pytestCheckHook
+-    sentencepiece
+     writableTmpDirAsHomeHook
+-  ];
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   pythonImportsCheck = [ "mlx_lm" ];
+ 
+@@ -74,6 +83,7 @@ buildPythonPackage (finalAttrs: {
+     # RuntimeError: [metal_kernel] No GPU back-end.
+     "tests/test_losses.py"
+     "tests/test_models.py::TestModels::test_bitnet"
++    "tests/test_muse_spark.py::TestMuseSpark"
+ 
+     # TypeError: 'NoneType' object is not callable
+     "tests/test_models.py::TestModels::test_gated_delta"
