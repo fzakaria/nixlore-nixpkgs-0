@@ -1,60 +1,80 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rustPlatform.cargoSetupHook: fix linking for wasm targets; jaq: support WASI
-Date: Sat, 24 Oct 2026 17:47:35 +0000
-Message-ID: <578407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustPlatform.cargoSetupHook: fix linking for wasm targets
+Date: Sat, 24 Oct 2026 17:47:36 +0000
+Message-ID: <578407.patch.8a8734c45c15@nixpkgs.nixlore.dev>
+In-Reply-To: <578407@nixpkgs.nixlore.dev>
+References: <578407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578407/commits/8a8734c45c15f34552df3dae8a415b896b2195fa
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let Rust packages link wasm targets like `pkgsCross.wasi32`, and add such a target for `pkgs.jaq` (`pkgsCross.wasi32.jaq`).
+Before this change, a Rust package for a wasm target, for example `pkgsCross.wasi32`, did not link:
 
-```
-$ echo '[1,2,3]' | wasmtime result/bin/jaq.wasm -c '[.[]*2]'
-[2,4,6]
-```
+- rustc cannot find the linker flavor from the `-cc` suffix of the wrapper. It uses the wasm default, a bare `wasm-lld` flavor, and clang does not accept `-flavor`. Set `-Clinker-flavor=gcc`.
+- The wasip1 target uses the self-contained linker by default. The rustc in nixpkgs does not supply it. Set `-Clink-self-contained=no`.
+- The target spec gives clang `--target=wasm32-wasip1`. The wrapper triple is `wasm32-unknown-wasip1`, thus clang does not find the wrapper linker and runs a bare `wasm-ld`. Clang uses the last `--target`, thus add the wrapper triple as a link argument.
 
-The motivation is to run CLI tools of the NGI team in a browser with a WASI shim.
+The flags apply only to wasm targets. Other derivations do not change.
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Add `passthru.tests.testWasi` to `cargoSetupHook`.
 
 Assisted-by: Claude:claude-opus-5-5
-
-https://claude.ai/code/session_015HBu8nx6hF1s4JaR6hhLHk
-
+Claude-Session: https://claude.ai/code/session_015HBu8nx6hF1s4JaR6hhLHk
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578407
-base-commit: 395d7f887cd079a5845b6e54074ffdc13a0b1742
+ pkgs/build-support/rust/hooks/default.nix      | 12 ++++++++++++
+ pkgs/build-support/rust/hooks/test/default.nix |  3 ++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
+index d17c6c0b4a12..eac9272cb47e 100644
+--- a/pkgs/build-support/rust/hooks/default.nix
++++ b/pkgs/build-support/rust/hooks/default.nix
+@@ -92,6 +92,16 @@
+                 ''"-Ctarget-feature=${if stdenv.targetPlatform.isStatic then "+" else "-"}crt-static"''
+               ]
+               ++ lib.optional (!stdenv.targetPlatform.isx86_32) ''"-Cforce-frame-pointers=yes"''
++              # rustc cannot infer the flavor from the `-cc` suffix and
++              # falls back to the wasm default of a bare `wasm-ld`. The
++              # target spec gives clang the LLVM triple, which can differ
++              # from the wrapper triple. Then clang does not find the
++              # wrapper linker. Clang uses the last `--target`.
++              ++ lib.optionals stdenv.targetPlatform.isWasm [
++                ''"-Clinker-flavor=gcc"''
++                ''"-Clink-self-contained=no"''
++                ''"-Clink-arg=--target=${stdenv.targetPlatform.config}"''
++              ]
+             )
+           } ]
+         ''
+@@ -108,6 +118,8 @@
+       test = tests.rust-hooks.cargoSetupHook;
+       ${if stdenv.hostPlatform.isLinux then "testCross" else null} =
+         pkgsCross.riscv64.tests.rust-hooks.cargoSetupHook;
++      ${if stdenv.hostPlatform.isLinux then "testWasi" else null} =
++        pkgsCross.wasi32.tests.rust-hooks.cargoSetupHook;
+     };
+     meta.license = lib.licenses.mit;
+   } ./cargo-setup-hook.sh;
+diff --git a/pkgs/build-support/rust/hooks/test/default.nix b/pkgs/build-support/rust/hooks/test/default.nix
+index 505c3edd577a..21566833c648 100644
+--- a/pkgs/build-support/rust/hooks/test/default.nix
++++ b/pkgs/build-support/rust/hooks/test/default.nix
+@@ -1,4 +1,5 @@
+ {
++  lib,
+   rustPlatform,
+   stdenv,
+   cargo,
+@@ -22,7 +23,7 @@
+     '';
+     installPhase = ''
+       mkdir -p $out/bin
+-      mv target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/hello $out/bin/
++      mv target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/hello${lib.optionalString stdenv.hostPlatform.isWasm ".wasm"} $out/bin/
+     '';
+   };
+ 
