@@ -1,45 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-authentication-service: 1.27.0 -> 1.27.1
-Date: Sat, 24 Oct 2026 14:27:47 +0000
-Message-ID: <578335.patch.654fc9f36c7e@nixpkgs.nixlore.dev>
-In-Reply-To: <578335@nixpkgs.nixlore.dev>
-References: <578335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcevcdec: 4.2.2 -> 4.3.0
+Date: Sat, 24 Oct 2026 14:29:45 +0000
+Message-ID: <578133.merged.1792852185@nixpkgs.nixlore.dev>
+In-Reply-To: <578133@nixpkgs.nixlore.dev>
+References: <578133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578335/commits/654fc9f36c7ebc356fcdc3d83212a0f3dd3a55d7
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578133
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/element-hq/matrix-authentication-service/releases/tag/v1.27.1
----
- pkgs/by-name/ma/matrix-authentication-service/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-index b95b59b0c82f..c1a78367101e 100644
---- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
-+++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-@@ -23,18 +23,18 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-authentication-service";
--  version = "1.27.0";
-+  version = "1.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "matrix-authentication-service";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rIK88pHaCwWy/VSZ/G0P183JEqMy4J4PEVCH1JXlJDY=";
-+    hash = "sha256-mWlrhG0jbkN2HhGOHyKjCYT3Rvcr0aqCek+87tnKSP8=";
-   };
- 
-   patches = [ ./remove-runtime.patch ];
- 
--  cargoHash = "sha256-USCW5y5bxPM6h3oZaZPj9qRFWyMNRqFM77Xd15BOAfM=";
-+  cargoHash = "sha256-kQs7u8zX3Kf188SA0iYDQK5Zn6z6oXaASXwiqjI+9hY=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs)
+Merged into master as 59d2a6a7df60d25c4a8a91e3109f1213b135615f.
