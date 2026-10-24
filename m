@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vermin: 1.8.0 -> 1.9.2
-Date: Sat, 24 Oct 2026 09:10:30 +0000
-Message-ID: <578220.patch.8aacaad07405@nixpkgs.nixlore.dev>
-In-Reply-To: <578220@nixpkgs.nixlore.dev>
-References: <578220@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_agate:_3.3.24_=E2=86=92_3.3.25?=
+Date: Sat, 24 Oct 2026 09:11:57 +0000
+Message-ID: <578218.c6382388148@nixpkgs.nixlore.dev>
+In-Reply-To: <578218@nixpkgs.nixlore.dev>
+References: <578218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578220/commits/8aacaad0740545770672c95d33df09bc1fe87b36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578218#issuecomment-6382388148
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vermin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/vermin/package.nix b/pkgs/by-name/ve/vermin/package.nix
-index a5b8f73d368e..22ff76e08688 100644
---- a/pkgs/by-name/ve/vermin/package.nix
-+++ b/pkgs/by-name/ve/vermin/package.nix
-@@ -5,14 +5,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "vermin";
--  version = "1.8.0";
-+  version = "1.9.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "netromdk";
-     repo = "vermin";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-UJAIwxCnI8gcEPgLep5sKHxcDtJFB65S7OA043VN5S8=";
-+    hash = "sha256-XOruR+/9Ujoz6Pa7v6ux6aw4+mkNhlY+sldSttxhjeo=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 578218`
+Commit: [`dc48dd303c868c31bc7ac828fb54c3c0608a667a`](https://github.com/NixOS/nixpkgs/commit/dc48dd303c868c31bc7ac828fb54c3c0608a667a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc48dd303c868c31bc7ac828fb54c3c0608a667a..pull/578218/head))
+Merge: [`4c74503dc70b4d03ad0176cfa3bbc3cff5379cb3`](https://github.com/NixOS/nixpkgs/commit/4c74503dc70b4d03ad0176cfa3bbc3cff5379cb3)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/40080454392/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- agate
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- agate
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- agate
