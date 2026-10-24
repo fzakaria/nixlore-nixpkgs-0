@@ -1,19 +1,26 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bruno: 4.0.0 -> 4.3.0
-Date: Sat, 24 Oct 2026 02:51:48 +0000
-Message-ID: <577969.c6378968562@nixpkgs.nixlore.dev>
-In-Reply-To: <577969@nixpkgs.nixlore.dev>
-References: <577969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.lxqt-config: fix build with libkscreen 6.8
+Date: Sat, 24 Oct 2026 03:20:33 +0000
+Message-ID: <577875.rc4365821271@nixpkgs.nixlore.dev>
+In-Reply-To: <577875.patch.4468354b77f8@nixpkgs.nixlore.dev>
+References: <577875@nixpkgs.nixlore.dev> <577875.patch.4468354b77f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577969#issuecomment-6378968562
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577875#discussion_r4365821271
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase this PR into 2 [separate commits](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer), one adding you to the maintainers list and the next adding you as a maintainer for bruno and updating the bruno version.
-1. `maintainers: add samirbgno`
-2. `bruno: 4.0.0 -> 4.3.0, add samirbgno as maintainer`
+> diff --git a/pkgs/desktops/lxqt/lxqt-config/default.nix b/pkgs/desktops/lxqt/lxqt-config/default.nix
+> @@ -37,6 +38,15 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-BG3+/QZkqCZp7kdaHgiruOMq506l8+9KKNq+IUgoTPw=";
+>    };
+>  
+> +  # Remove when updating to a release containing upstream commit 8efdae2.
+> +  patches = [
+> +    (fetchpatch2 {
+> +      name = "fix-kscreen-build.patch";
+> +      url = "https://github.com/lxqt/lxqt-config/commit/8efdae223bbea13a653d66a1bca6004df77d7033.patch?full_index=1";
 
-One PR is good, just two commits.
+`?full_index=1` is unnecessary
