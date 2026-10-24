@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalable-cli: 1.1.0 -> 1.2.0
-Date: Sat, 24 Oct 2026 18:14:27 +0000
-Message-ID: <578160.merged.1792865667@nixpkgs.nixlore.dev>
-In-Reply-To: <578160@nixpkgs.nixlore.dev>
-References: <578160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bant: 0.3.6 -> 0.3.7
+Date: Sat, 24 Oct 2026 18:15:06 +0000
+Message-ID: <578212.c6387795958@nixpkgs.nixlore.dev>
+In-Reply-To: <578212@nixpkgs.nixlore.dev>
+References: <578212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578160
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578212#issuecomment-6387795958
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae47f20d9f00020cc2e9f29e247b0a81de79783c.
+@NixOS/nixpkgs-merge-bot merge
