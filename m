@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KMalone42" <KMalone42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifi: 10.6.106 -> 10.6.109
-Date: Sat, 24 Oct 2026 01:03:48 +0000
-Message-ID: <578112.patch.1b973b83fccd@nixpkgs.nixlore.dev>
-In-Reply-To: <578112@nixpkgs.nixlore.dev>
-References: <578112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] genoffice: init at 0.12.29
+Date: Sat, 24 Oct 2026 01:06:45 +0000
+Message-ID: <578113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578112/commits/1b973b83fccda5200ea3a51ab92e508cb5c5b46a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578113
+X-GitHub-Login: KMalone42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unifi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
+Created nixpkgs derivation of genoffice an "AI-native office suite: Word, Excel, PowerPoint, PDF and Markdown in one local app" and added self as maintainer to be the packages maintainer.
 
-diff --git a/pkgs/by-name/un/unifi/package.nix b/pkgs/by-name/un/unifi/package.nix
-index cdf3a1019c7b..432c593bd178 100644
---- a/pkgs/by-name/un/unifi/package.nix
-+++ b/pkgs/by-name/un/unifi/package.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unifi-controller";
--  version = "10.6.106";
-+  version = "10.6.109";
- 
-   # See https://community.ui.com/releases or https://www.ui.com/download/unifi.
-   #
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # as well.
-   src = fetchurl {
-     url = "https://dl.ui.com/unifi/${finalAttrs.version}/unifi_sysvinit_all.deb";
--    hash = "sha256-6Ttw5zuZg8Xk0KjMwtXRm4bbBeePmowYUMr4msBpskA=";
-+    hash = "sha256-u71RS3hsJ7/BPC4HXg7NOyedqxKqgAd7SzUcNQFmK/I=";
-   };
- 
-   nativeBuildInputs = [
+- [ x ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ x ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ x ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578113
+base-commit: 8b1425f08860f77a95c901d4e469ab974299daf3
