@@ -1,15 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trgui-ng: fix build on darwin
-Date: Sat, 24 Oct 2026 12:29:34 +0000
-Message-ID: <575722.merged.1792844974@nixpkgs.nixlore.dev>
-In-Reply-To: <575722@nixpkgs.nixlore.dev>
-References: <575722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.rio-tiler: 9.4.7 -> 9.4.12
+Date: Sat, 24 Oct 2026 13:01:37 +0000
+Message-ID: <575738.c6384529913@nixpkgs.nixlore.dev>
+In-Reply-To: <575738@nixpkgs.nixlore.dev>
+References: <575738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575722
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575738#issuecomment-6384529913
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad46ac036a3222b038d8ec077bac83697b34ef75.
+Depends on #578310.
+
+There are some odd test failures... I need to investigate :-/
