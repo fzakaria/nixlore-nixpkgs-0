@@ -1,49 +1,50 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] discourse.plugins: update for discourse 2026.9.1 update
-Date: Sat, 24 Oct 2026 08:43:13 +0000
-Message-ID: <578209.patch.3e82c10c9000@nixpkgs.nixlore.dev>
-In-Reply-To: <578209@nixpkgs.nixlore.dev>
-References: <578209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.309 -> 2.1.310
+Date: Sat, 24 Oct 2026 08:45:56 +0000
+Message-ID: <578205.c6382155615@nixpkgs.nixlore.dev>
+In-Reply-To: <578205@nixpkgs.nixlore.dev>
+References: <578205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578209/commits/3e82c10c90003036b5b87a49b93ef5d369024cb0
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578205#issuecomment-6382155615
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../web-apps/discourse/plugins/discourse-docs/default.nix     | 4 ++--
- .../discourse/plugins/discourse-prometheus/default.nix        | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-docs/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-docs/default.nix
-index 5b93c678e59f..cb274b1951c0 100644
---- a/pkgs/servers/web-apps/discourse/plugins/discourse-docs/default.nix
-+++ b/pkgs/servers/web-apps/discourse/plugins/discourse-docs/default.nix
-@@ -9,8 +9,8 @@ mkDiscoursePlugin {
-   src = fetchFromGitHub {
-     owner = "discourse";
-     repo = "discourse-docs";
--    rev = "89bae0e929387ed5697fd3c5eedf9b3dbe85bead";
--    sha256 = "sha256-ycDyYRi7uab4vxHY8K2kUytWBmTuFTFHYGD1AHpzC+0=";
-+    rev = "5764be5b8ce440df9059f05cf6273c50f90f7905";
-+    sha256 = "sha256-BXeWJuokl9FnE1wtpJZ1e1AsU2MhO65I8vkRf1nF76I=";
-   };
-   meta = {
-     homepage = "https://github.com/discourse/discourse-docs";
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/default.nix
-index 1f75f3cc44b9..cd411d75404c 100644
---- a/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/default.nix
-+++ b/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/default.nix
-@@ -10,8 +10,8 @@ mkDiscoursePlugin {
-   src = fetchFromGitHub {
-     owner = "discourse";
-     repo = "discourse-prometheus";
--    rev = "8850b2ee1acb69266f8697c3741f34cca80cad61";
--    sha256 = "sha256-7koWRb0ifMwHdtpjV6X4yTiKmK7zVCdIJlewkY5Vgzs=";
-+    rev = "635f45bf06cc2fba9b5c3e1b0a06398bdd0ec718";
-+    sha256 = "sha256-tEfejuJ7cBVXfSiee1kE4EWqYqBWiLtQABE2PKCbZbM=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 578205`
+Commit: [`808d1e2605b8639536dbc66bbaf3a99d2d7eaad0`](https://github.com/NixOS/nixpkgs/commit/808d1e2605b8639536dbc66bbaf3a99d2d7eaad0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/808d1e2605b8639536dbc66bbaf3a99d2d7eaad0..pull/578205/head))
+Merge: [`ddeda230355b6ae9475d844f516ab54abe3c7aad`](https://github.com/NixOS/nixpkgs/commit/ddeda230355b6ae9475d844f516ab54abe3c7aad)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/40078859506/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
