@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-lazy-fixture: add pytest to dependencies
-Date: Sat, 24 Oct 2026 22:01:57 +0000
-Message-ID: <578528.r5640197323@nixpkgs.nixlore.dev>
-In-Reply-To: <578528@nixpkgs.nixlore.dev>
-References: <578528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsConfigured: init
+Date: Sat, 24 Oct 2026 22:02:40 +0000
+Message-ID: <578514.merged.1792879360@nixpkgs.nixlore.dev>
+In-Reply-To: <578514@nixpkgs.nixlore.dev>
+References: <578514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578528#pullrequestreview-5640197323
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578514
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 2024 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as 86a16258fe161d64acdbdee1978b41d356cd41de.
