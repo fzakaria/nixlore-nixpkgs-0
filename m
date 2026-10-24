@@ -1,49 +1,48 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawio: 32.4.1 -> 32.6.1
-Date: Sat, 24 Oct 2026 14:46:08 +0000
-Message-ID: <578342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawio: 32.4.1 -> 32.6.1
+Date: Sat, 24 Oct 2026 14:46:09 +0000
+Message-ID: <578342.patch.700e39a4deec@nixpkgs.nixlore.dev>
+In-Reply-To: <578342@nixpkgs.nixlore.dev>
+References: <578342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578342/commits/700e39a4deecc0e2bb44c0e1c128de0d83df7a89
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update drawio to the [latest version](https://github.com/jgraph/drawio-desktop/releases/tag/v32.6.1).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578342
-base-commit: f9ae2a44373fced0a98c63b1fdbf9a986f8aac48
+ pkgs/by-name/dr/drawio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/dr/drawio/package.nix b/pkgs/by-name/dr/drawio/package.nix
+index af8b3c9e46c4..b0cb569d5789 100644
+--- a/pkgs/by-name/dr/drawio/package.nix
++++ b/pkgs/by-name/dr/drawio/package.nix
+@@ -15,14 +15,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "drawio";
+-  version = "32.4.1";
++  version = "32.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jgraph";
+     repo = "drawio-desktop";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-S1wR33ljKeUAZJro7Gw5mGJj/S4KB/W/EchAWTvTiIw=";
++    hash = "sha256-ks8FYDe54oQhhcd+Fn1yEzQEsquTY0qV9SORfLip+Yw=";
+   };
+ 
+   # `@electron/fuses` tries to run `codesign` and fails. Disable and use autoSignDarwinBinariesHook instead
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   offlineCache = fetchNpmDeps {
+     src = finalAttrs.src;
+-    hash = "sha256-SodJ9f9q+/KFiWJE2Hcpq807kcbbpFnoLVJE67kvDuA=";
++    hash = "sha256-9hD6SIRFkV8HZOVrZPLXdhgkM1DzavdWaCOMgNf4pU4=";
+   };
+ 
+   nativeBuildInputs = [
