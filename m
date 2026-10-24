@@ -1,49 +1,44 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "ern775" <eren.demir2479090@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iloader: add nix-update-script for auto update
-Date: Sat, 24 Oct 2026 17:15:15 +0000
-Message-ID: <578392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iloader: add nix-update-script for auto update
+Date: Sat, 24 Oct 2026 17:15:16 +0000
+Message-ID: <578392.patch.c86195499f08@nixpkgs.nixlore.dev>
+In-Reply-To: <578392@nixpkgs.nixlore.dev>
+References: <578392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578392/commits/c86195499f086b42c9a1105c7ef7b90b69da9cd7
 X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added nix-update-script to automate updates.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578392
-base-commit: 6e9a04e516619047e30de98b700950b0379d3767
+ pkgs/by-name/il/iloader/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/il/iloader/package.nix b/pkgs/by-name/il/iloader/package.nix
+index 20755b0c8f8f..819be72e930c 100644
+--- a/pkgs/by-name/il/iloader/package.nix
++++ b/pkgs/by-name/il/iloader/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  nix-update-script,
+ 
+   rustPlatform,
+   nodejs,
+@@ -112,6 +113,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     makeWrapper $out/Applications/iloader.app/Contents/MacOS/iloader $out/bin/iloader
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--subpackage"
++      "nodeModules"
++    ];
++  };
++
+   meta = {
+     changelog = "https://github.com/nab138/iloader/releases/tag/v${finalAttrs.version}";
+     description = "User friendly sideloader";
