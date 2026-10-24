@@ -1,27 +1,37 @@
-From: "Curious-r" <Curious-r@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dux-files: init at 2.0.0
-Date: Sat, 24 Oct 2026 01:43:07 +0000
-Message-ID: <576721.rc4365561167@nixpkgs.nixlore.dev>
-In-Reply-To: <576721.patch.c78a5532d26f@nixpkgs.nixlore.dev>
-References: <576721@nixpkgs.nixlore.dev> <576721.patch.c78a5532d26f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miri: init at 0.1.3
+Date: Sat, 24 Oct 2026 03:10:12 +0000
+Message-ID: <576598.c6379139990@nixpkgs.nixlore.dev>
+In-Reply-To: <576598@nixpkgs.nixlore.dev>
+References: <576598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576721#discussion_r4365561167
-X-GitHub-Login: Curious-r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576598#issuecomment-6379139990
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/dux-files.nix b/nixos/modules/programs/dux-files.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    enable = lib.mkEnableOption "Dux Files, a standalone file manager for Wayland";
-> +
-> +    package = lib.mkPackageOption pkgs "dux-files" { };
-> +
-> +    systemd = {
-> +      enable = lib.mkEnableOption "starting Dux Files with the graphical session";
-> +
-> +      target = lib.mkOption {
+## :white_check_mark: `nixpkgs-review` result
 
-Would it make sense to align `After=` and `PartOf=` with `programs.dux-files.systemd.target` as well? Currently, changing the target only affects `WantedBy`, while the packaged unit remains ordered after and tied to `graphical-session.target`. This could lead to unexpected lifecycle behavior when using a different target.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+
+Command: `nixpkgs-review pr 576598`
+Commit: [`7bf04b209a7120b3b41c759fd62e5ca03d8bb13c`](https://github.com/NixOS/nixpkgs/commit/7bf04b209a7120b3b41c759fd62e5ca03d8bb13c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7bf04b209a7120b3b41c759fd62e5ca03d8bb13c..pull/576598/head))
+Merge: [`006e37ce377fa5eccc0551448ba933d6f3f140ca`](https://github.com/NixOS/nixpkgs/commit/006e37ce377fa5eccc0551448ba933d6f3f140ca)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/40056994144/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miri
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miri
