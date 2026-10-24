@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.githubkit: relax uv-build
-Date: Sat, 24 Oct 2026 10:08:54 +0000
-Message-ID: <578235.c6382928968@nixpkgs.nixlore.dev>
-In-Reply-To: <578235@nixpkgs.nixlore.dev>
-References: <578235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.5.24 -> 1.5.25
+Date: Sat, 24 Oct 2026 10:11:13 +0000
+Message-ID: <578069.merged.1792836673@nixpkgs.nixlore.dev>
+In-Reply-To: <578069@nixpkgs.nixlore.dev>
+References: <578069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578235#issuecomment-6382928968
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578069
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 578235`
-Commit: `503cf1aefc804fca7cf3598b221f2fffbfd0fa02`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.githubkit
-- python313Packages.githubkit
+Merged into master as 0e6a0d56962240ba9dced9c22da14ad656385d64.
