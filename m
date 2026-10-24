@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discourse: 2026.9.0 -> 2026.9.1
-Date: Sat, 24 Oct 2026 21:39:01 +0000
-Message-ID: <578209.merged.1792877941@nixpkgs.nixlore.dev>
-In-Reply-To: <578209@nixpkgs.nixlore.dev>
-References: <578209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] discourse: 2026.9.0 -> 2026.9.1
+Date: Sat, 24 Oct 2026 21:39:21 +0000
+Message-ID: <578519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578209
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578519
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 824d12a19a210ea7e91f42d7affdeb81eec41730.
+Bot-based backport to `release-26.05`, triggered by a label in #578209.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578519
+base-commit: 5e5b6e1139b374cf077d085cfa79afd6e2694dd5
