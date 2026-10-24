@@ -1,77 +1,49 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mate-indicator-applet: 1.28.0 -> 1.28.1
-Date: Sat, 24 Oct 2026 09:47:43 +0000
-Message-ID: <578232.patch.86b34ac9d436@nixpkgs.nixlore.dev>
-In-Reply-To: <578232@nixpkgs.nixlore.dev>
-References: <578232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jupyter-server: 2.21.0 -> 2.21.1
+Date: Sat, 24 Oct 2026 09:49:19 +0000
+Message-ID: <578233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578232/commits/86b34ac9d4362169646d92ed48fb4b222d5e83b7
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578233
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/mate-indicator-applet/compare/v1.28.0...v1.28.1
----
- .../ma/mate-indicator-applet/package.nix      | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+Upstream changelog: https://github.com/jupyter-server/jupyter_server/blob/v2.21.1/CHANGELOG.md
 
-diff --git a/pkgs/by-name/ma/mate-indicator-applet/package.nix b/pkgs/by-name/ma/mate-indicator-applet/package.nix
-index e3137e73cac6..ce6e5cc7c506 100644
---- a/pkgs/by-name/ma/mate-indicator-applet/package.nix
-+++ b/pkgs/by-name/ma/mate-indicator-applet/package.nix
-@@ -1,11 +1,14 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-+  autoconf-archive,
-+  autoreconfHook,
-   pkg-config,
-   gettext,
-   gtk3,
-   libayatana-indicator,
-+  mate-common,
-   mate-panel,
-   hicolor-icon-theme,
-   wrapGAppsHook3,
-@@ -14,11 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mate-indicator-applet";
--  version = "1.28.0";
-+  version = "1.28.1";
- 
--  src = fetchurl {
--    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-indicator-applet-${finalAttrs.version}.tar.xz";
--    sha256 = "zrPXA5cKPlWNfNffCxwhceOvdSolSVrO0uIiwemtSc0=";
-+  src = fetchFromGitHub {
-+    owner = "mate-desktop";
-+    repo = "mate-indicator-applet";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lI4iiOUc7AZHGFH5Xp1UsAoT1U11WvSgVrSXFS29RNQ=";
-   };
- 
-   postPatch = ''
-@@ -28,8 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   nativeBuildInputs = [
-+    autoconf-archive
-+    autoreconfHook
-     pkg-config
-     gettext
-+    mate-common
-     wrapGAppsHook3
-   ];
- 
-@@ -45,7 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
-   enableParallelBuilding = true;
- 
-   passthru.updateScript = gitUpdater {
--    url = "https://git.mate-desktop.org/mate-indicator-applet";
-     odd-unstable = true;
-     rev-prefix = "v";
-   };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578233
+base-commit: b6eedcc61339be4c1a3b16e93f90c8905d1d9722
