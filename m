@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pesde: unvendor libgit2
-Date: Sat, 24 Oct 2026 20:53:30 +0000
-Message-ID: <578231.merged.1792875210@nixpkgs.nixlore.dev>
-In-Reply-To: <578231@nixpkgs.nixlore.dev>
-References: <578231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ca: set {NIX_,}SSL_CERT_FILE
+Date: Sat, 24 Oct 2026 20:53:31 +0000
+Message-ID: <578494.reopened.1792875211@nixpkgs.nixlore.dev>
+In-Reply-To: <578494@nixpkgs.nixlore.dev>
+References: <578494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578231
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 639ca210d4a1a0758d7f7b06e6dd24105c18dab6.
+Reopened.
