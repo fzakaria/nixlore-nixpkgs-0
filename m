@@ -1,96 +1,185 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoModule: do not skip packages with excluded transitive imports
-Date: Sat, 24 Oct 2026 22:00:04 +0000
-Message-ID: <578530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoModule: fail on excluded transitive imports
+Date: Sat, 24 Oct 2026 22:00:05 +0000
+Message-ID: <578530.patch.9b9ad1b47caf@nixpkgs.nixlore.dev>
+In-Reply-To: <578530@nixpkgs.nixlore.dev>
+References: <578530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578530/commits/9b9ad1b47cafd6c6951fea29ec2f1bd8dda43935
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+`buildGoDir` skipped a package if a line of the `go install` output
+said "no Go files" or "build constraints exclude all Go files". A
+transitive import with no Go files for the host platform also gives
+such a line, thus the build succeeded without the binary of the
+package.
 
-When `go install <dir>` fails, `buildGoDir` searches the output for "no Go files" or "build constraints exclude all Go files". If any line matched, the builder skipped the package and the build continued. Thus the builder silently skipped packages that it can not build, and the build succeeded without their binaries.
-
-## Change
-
-`buildGoDir` now skips a package only if the directory in the message is the directory of that package. A package that has no Go files for the host platform is still skipped. The build now fails if a transitive import has no Go files for the host platform.
-
-New tests in `pkgs/build-support/go/tests`:
-
-- `skip-excluded-package`: a child package with `//go:build ignore` is skipped and the main binary is built.
-- `transitive-excluded-import`: the main package imports a package with `//go:build ignore`, and the build must fail with the `imports ...: build constraints exclude all Go files in` message. With the old `module.nix` this test fails ("The builder did not fail, but a failure was expected!").
-
-## Affected packages
-
-I examined the build logs from cache.nixos.org of all `buildGoModule` packages at nixpkgs `901c54c08bdc` for transitive "no Go files" messages:
-
-| Platform | Scanned | Did not evaluate |
-| --- | --- | --- |
-| x86_64-linux | 3100 of 3329 | 81 |
-| aarch64-linux | 3117 of 3329 | 94 |
-| aarch64-darwin | 2716 of 3330 | 476 |
-
-cache.nixos.org has no build log for 310 of the drvs that are not scanned. The scan found 9 packages. Separate PRs to `master` fix them. Merge these PRs before this PR, or the packages fail to build:
-
-- https://github.com/NixOS/nixpkgs/pull/578831 `vuls`: build with `GOEXPERIMENT=jsonv2` and Go 1.26. The output now contains `vuls` and `trivy-to-vuls`.
-- https://github.com/NixOS/nixpkgs/pull/578832 `httptap`: limit platforms to Linux.
-- https://github.com/NixOS/nixpkgs/pull/578833 `labctl`: limit platforms to Linux.
-- https://github.com/NixOS/nixpkgs/pull/578834 `docker-slim`: build `cmd/slim-sensor` on Linux only.
-- https://github.com/NixOS/nixpkgs/pull/578835 `adalanche`: exclude the Windows-only collector packages.
-- https://github.com/NixOS/nixpkgs/pull/578836 `go-cover-treemap`: exclude the web UI, which is for `GOOS=js` only.
-- https://github.com/NixOS/nixpkgs/pull/578837 `iam-policy-json-to-terraform`: exclude the web UI.
-- https://github.com/NixOS/nixpkgs/pull/578838 `jd-diff-patch`: exclude the web UI.
-- https://github.com/NixOS/nixpkgs/pull/578839 `plistwatch` (Darwin only): exclude `plait`, which imports `syscall/js`.
-
-For all packages except `vuls`, the outputs do not change.
-
-## Testing
-
-On x86_64-linux, on top of `staging`, `tests.go` builds. With the old `module.nix`, `transitive-excluded-import` fails.
-
-On `staging`, the tests of `iam-policy-json-to-terraform` fail without this PR: Go 1.27 changed an error message.
-
-The change to `module.nix` rebuilds all `buildGoModule` packages, thus this PR targets `staging`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Now the builder skips a package only if the message names the
+directory of the package.
 
 Assisted-by: Claude:claude-opus-5-5
-
-https://claude.ai/code/session_015HBu8nx6hF1s4JaR6hhLHk
-
+Claude-Session: https://claude.ai/code/session_015HBu8nx6hF1s4JaR6hhLHk
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578530
-base-commit: ca9ffc4c51f52a9d35c9d5d941d91e06a7af5057
+ doc/languages-frameworks/go.section.md         |  2 ++
+ pkgs/build-support/go/module.nix               | 12 +++++++++++-
+ .../skip-excluded-package/excluded/excluded.go |  3 +++
+ .../go/tests/skip-excluded-package/go.mod      |  3 +++
+ .../go/tests/skip-excluded-package/main.go     |  3 +++
+ .../go/tests/skip-excluded-package/package.nix | 18 ++++++++++++++++++
+ .../transitive-excluded-import/dep/dep.go      |  3 +++
+ .../go/tests/transitive-excluded-import/go.mod |  3 +++
+ .../tests/transitive-excluded-import/main.go   |  5 +++++
+ .../transitive-excluded-import/package.nix     | 17 +++++++++++++++++
+ 10 files changed, 68 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/build-support/go/tests/skip-excluded-package/excluded/excluded.go
+ create mode 100644 pkgs/build-support/go/tests/skip-excluded-package/go.mod
+ create mode 100644 pkgs/build-support/go/tests/skip-excluded-package/main.go
+ create mode 100644 pkgs/build-support/go/tests/skip-excluded-package/package.nix
+ create mode 100644 pkgs/build-support/go/tests/transitive-excluded-import/dep/dep.go
+ create mode 100644 pkgs/build-support/go/tests/transitive-excluded-import/go.mod
+ create mode 100644 pkgs/build-support/go/tests/transitive-excluded-import/main.go
+ create mode 100644 pkgs/build-support/go/tests/transitive-excluded-import/package.nix
+
+diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+index 565884597553..5de469930ee2 100644
+--- a/doc/languages-frameworks/go.section.md
++++ b/doc/languages-frameworks/go.section.md
+@@ -158,6 +158,8 @@ If set to `true`, removes the pre-existing vendor directory. This should only be
+ ### `subPackages` {#var-go-subPackages}
+ 
+ Specified as a string or list of strings. Limits the builder from building child packages that have not been listed. If `subPackages` is not specified, all child packages will be built.
++The builder skips a child package that has no Go files for the host platform.
++The build fails if a child package imports a package that has no Go files for the host platform.
+ 
+ Many Go projects keep the main package in a `cmd` directory.
+ Following example could be used to only build the example-cli and example-server binaries:
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+index bbe918684a0f..6d35e5850dbb 100644
+--- a/pkgs/build-support/go/module.nix
++++ b/pkgs/build-support/go/module.nix
+@@ -307,7 +307,17 @@ lib.extendMkDerivation {
+ 
+                 local OUT
+                 if ! OUT="$(go $cmd "''${flags[@]}" $dir 2>&1)"; then
+-                  if ! echo "$OUT" | grep -qE '(no( buildable| non-test)?|build constraints exclude all) Go (source )?files'; then
++                  # `getGoDirs` gives all directories that have a `.go` file.
++                  # Some of these have no Go files to build on this platform,
++                  # for example only `_windows.go` or `_test.go` files. Then
++                  # `go build` fails with "... Go files in <directory>".
++                  # Skip `$dir` only if <directory> is `$dir`. If it is a
++                  # transitive import, the package cannot build, thus fail.
++                  local absDir
++                  absDir="$(cd "$dir" 2>/dev/null && pwd)"
++                  if ! echo "$OUT" \
++                    | sed -nE 's/.*(no( buildable| non-test)?|build constraints exclude all) Go (source )?files in //p' \
++                    | grep -qxF "$absDir"; then
+                     echo "$OUT" >&2
+                     return 1
+                   fi
+diff --git a/pkgs/build-support/go/tests/skip-excluded-package/excluded/excluded.go b/pkgs/build-support/go/tests/skip-excluded-package/excluded/excluded.go
+new file mode 100644
+index 000000000000..fc8f989e5e71
+--- /dev/null
++++ b/pkgs/build-support/go/tests/skip-excluded-package/excluded/excluded.go
+@@ -0,0 +1,3 @@
++//go:build ignore
++
++package excluded
+diff --git a/pkgs/build-support/go/tests/skip-excluded-package/go.mod b/pkgs/build-support/go/tests/skip-excluded-package/go.mod
+new file mode 100644
+index 000000000000..71bb93481a62
+--- /dev/null
++++ b/pkgs/build-support/go/tests/skip-excluded-package/go.mod
+@@ -0,0 +1,3 @@
++module skip-excluded-package
++
++go 1.22
+diff --git a/pkgs/build-support/go/tests/skip-excluded-package/main.go b/pkgs/build-support/go/tests/skip-excluded-package/main.go
+new file mode 100644
+index 000000000000..38dd16da61ac
+--- /dev/null
++++ b/pkgs/build-support/go/tests/skip-excluded-package/main.go
+@@ -0,0 +1,3 @@
++package main
++
++func main() {}
+diff --git a/pkgs/build-support/go/tests/skip-excluded-package/package.nix b/pkgs/build-support/go/tests/skip-excluded-package/package.nix
+new file mode 100644
+index 000000000000..b5206c5663b3
+--- /dev/null
++++ b/pkgs/build-support/go/tests/skip-excluded-package/package.nix
+@@ -0,0 +1,18 @@
++{
++  buildGoModule,
++  runCommand,
++}:
++
++let
++  testPackage = buildGoModule {
++    name = "skip-excluded-package";
++    src = ./.;
++    vendorHash = null;
++  };
++in
++
++# `excluded` has no Go files for this platform, thus the build skips it.
++runCommand "skip-excluded-package-check" { passthru = { inherit testPackage; }; } ''
++  [ -x ${testPackage}/bin/skip-excluded-package ]
++  touch $out
++''
+diff --git a/pkgs/build-support/go/tests/transitive-excluded-import/dep/dep.go b/pkgs/build-support/go/tests/transitive-excluded-import/dep/dep.go
+new file mode 100644
+index 000000000000..559075e20c81
+--- /dev/null
++++ b/pkgs/build-support/go/tests/transitive-excluded-import/dep/dep.go
+@@ -0,0 +1,3 @@
++//go:build ignore
++
++package dep
+diff --git a/pkgs/build-support/go/tests/transitive-excluded-import/go.mod b/pkgs/build-support/go/tests/transitive-excluded-import/go.mod
+new file mode 100644
+index 000000000000..ffe7468d910e
+--- /dev/null
++++ b/pkgs/build-support/go/tests/transitive-excluded-import/go.mod
+@@ -0,0 +1,3 @@
++module transitive-excluded-import
++
++go 1.22
+diff --git a/pkgs/build-support/go/tests/transitive-excluded-import/main.go b/pkgs/build-support/go/tests/transitive-excluded-import/main.go
+new file mode 100644
+index 000000000000..35f8c7cbed13
+--- /dev/null
++++ b/pkgs/build-support/go/tests/transitive-excluded-import/main.go
+@@ -0,0 +1,5 @@
++package main
++
++import _ "transitive-excluded-import/dep"
++
++func main() {}
+diff --git a/pkgs/build-support/go/tests/transitive-excluded-import/package.nix b/pkgs/build-support/go/tests/transitive-excluded-import/package.nix
+new file mode 100644
+index 000000000000..26e7b65cbe09
+--- /dev/null
++++ b/pkgs/build-support/go/tests/transitive-excluded-import/package.nix
+@@ -0,0 +1,17 @@
++{
++  buildGoModule,
++  testers,
++}:
++
++# The main package imports `dep`, which has no Go files for this platform.
++# The build must fail, and must not skip the main package.
++testers.testBuildFailure' {
++  drv = buildGoModule {
++    name = "transitive-excluded-import";
++    src = ./.;
++    vendorHash = null;
++  };
++  expectedBuilderLogEntries = [
++    "imports transitive-excluded-import/dep: build constraints exclude all Go files in"
++  ];
++}
