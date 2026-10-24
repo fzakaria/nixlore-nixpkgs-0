@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] convoyeur: 0.1.1 -> 0.1.2
-Date: Sat, 24 Oct 2026 00:54:10 +0000
-Message-ID: <578108.patch.094b34d82d79@nixpkgs.nixlore.dev>
-In-Reply-To: <578108@nixpkgs.nixlore.dev>
-References: <578108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] brave: 1.97.59 -> 1.98.60
+Date: Sat, 24 Oct 2026 00:57:36 +0000
+Message-ID: <578109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578108/commits/094b34d82d79206e0240a3f4be5759f282aac67a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578109
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/convoyeur/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/brave/brave-browser/releases/tag/v1.98.60
 
-diff --git a/pkgs/by-name/co/convoyeur/package.nix b/pkgs/by-name/co/convoyeur/package.nix
-index f9406551c0f5..364441399ee9 100644
---- a/pkgs/by-name/co/convoyeur/package.nix
-+++ b/pkgs/by-name/co/convoyeur/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "convoyeur";
--  version = "0.1.1";
-+  version = "0.1.2";
- 
-   src = fetchFromCodeberg {
-     owner = "classabbyamp";
-     repo = "convoyeur";
-     tag = "v${version}";
--    hash = "sha256-gfOmi3yyGEjGPooWocCBIO5wR5hKgz4HmbJBiIMh4RE=";
-+    hash = "sha256-l4QAZJX9ht10cwqk/yckmrfdu46vYQlOeT1UtsT+SRY=";
-   };
- 
--  cargoHash = "sha256-rMRKTaKleO5QNeLM0jAOJ2kCKGfJxQWACWTqU8A8wt8=";
-+  cargoHash = "sha256-KvPwyyEK3qI77KDhrqMwcFH4Vq0PF5pRMkFsZggtWS4=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Manual backport, related to https://github.com/NixOS/nixpkgs/pull/578106
+Tested building from this branch and running on nixos-unstable. Looks good.
+
+Not-cherry-picked-because: stable branch still requires x86_64-darwin
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578109
+base-commit: 11982ed175d049bea674bbd2041ede467be2d80c
