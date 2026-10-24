@@ -1,15 +1,15 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{fowl,shwim}: init
-Date: Wed, 21 Oct 2026 13:14:57 +0000
-Message-ID: <471307.c6316988903@nixpkgs.nixlore.dev>
-In-Reply-To: <471307@nixpkgs.nixlore.dev>
-References: <471307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkdns: init at 0.7.1
+Date: Sat, 24 Oct 2026 02:32:53 +0000
+Message-ID: <471386.merged.1792809173@nixpkgs.nixlore.dev>
+In-Reply-To: <471386@nixpkgs.nixlore.dev>
+References: <471386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471307#issuecomment-6316988903
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471386
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone merge or review please? 😅
+Merged into master as 4e4b04129d876a8d267312f4828932c3f0d9a257.
