@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] major updates 2026-08-18
-Date: Sat, 24 Oct 2026 07:55:41 +0000
-Message-ID: <554025.c6381696296@nixpkgs.nixlore.dev>
-In-Reply-To: <554025@nixpkgs.nixlore.dev>
-References: <554025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantata: 3.4.0 -> 3.5.0
+Date: Sat, 24 Oct 2026 19:23:37 +0000
+Message-ID: <554012.merged.1792869817@nixpkgs.nixlore.dev>
+In-Reply-To: <554012@nixpkgs.nixlore.dev>
+References: <554012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025#issuecomment-6381696296
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554012
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two months ago the `hatchling` update created issue and I reverted the commit that was generate during the script run. It looks like that those issues would have been addressed by #554653.
+Merged into master as 10ebfe97a808a05872653faaa4a8c61fb2ce6cd1.
