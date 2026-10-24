@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] defmt-print: 1.1.0 -> 1.2.0
-Date: Sat, 24 Oct 2026 18:07:29 +0000
-Message-ID: <578416.patch.667776fadfbb@nixpkgs.nixlore.dev>
-In-Reply-To: <578416@nixpkgs.nixlore.dev>
-References: <578416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalable-cli: 1.1.0 -> 1.2.0
+Date: Sat, 24 Oct 2026 18:08:22 +0000
+Message-ID: <578160.c6387727853@nixpkgs.nixlore.dev>
+In-Reply-To: <578160@nixpkgs.nixlore.dev>
+References: <578160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578416/commits/667776fadfbbf2f40280b520117457d2d84f6bec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578160#issuecomment-6387727853
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/defmt-print/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@JonasFranke wants to merge this PR.
 
-diff --git a/pkgs/by-name/de/defmt-print/package.nix b/pkgs/by-name/de/defmt-print/package.nix
-index e9b311fb683a..30e63d624a7a 100644
---- a/pkgs/by-name/de/defmt-print/package.nix
-+++ b/pkgs/by-name/de/defmt-print/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "defmt-print";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "knurling-rs";
-     repo = "defmt";
-     tag = "defmt-print-v${finalAttrs.version}";
--    hash = "sha256-owG78NHFy7A+fZnnnY1GplAXvDyc++WO9t8dAGyQP6s=";
-+    hash = "sha256-t6i7u4ET3QNo6rhxNhEhZmIpQGitq+baqwvR/Lp4wTs=";
-   };
- 
--  cargoHash = "sha256-hgPX5HkVfSK4FHCnFFYuG4KdzjUrbta6LQa+8rK8TuA=";
-+  cargoHash = "sha256-qOGPkTRrk+NPPoztsaYi5LZQ56xSdnChTLESLo1XCP8=";
- 
-   cargoBuildFlags = [
-     "--bin"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: JonasFranke is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: JonasFranke is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
