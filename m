@@ -1,54 +1,49 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trimesh: 5.1.1 -> 5.2.0
-Date: Sat, 24 Oct 2026 15:48:56 +0000
-Message-ID: <578349.c6386234248@nixpkgs.nixlore.dev>
-In-Reply-To: <578349@nixpkgs.nixlore.dev>
-References: <578349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kotlin: 2.4.20 -> 2.4.21
+Date: Sat, 24 Oct 2026 15:50:45 +0000
+Message-ID: <578358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578349#issuecomment-6386234248
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578358
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/JetBrains/kotlin/releases#release-v2.4.21
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 578349 --extra-nixpkgs-config '{  }'`
-Commit: `9da98bef6ade8c8dc751bf7fc6fca679360e4585`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 28 packages built:
-
-- python313Packages.fslpy
-- inkscape-extensions.inkstitch
-- python313Packages.alphashape
-- python313Packages.manifold3d
-- python313Packages.mujoco-mjx
-- python313Packages.mjviser
-- python313Packages.trimesh
-- python313Packages.viser
-- python313Packages.yourdfpy
-- python313Packages.gdsfactory
-- python314Packages.alphashape
-- python313Packages.pyrender
-- python313Packages.emmiai-noether
-- bambuddy
-- python314Packages.manifold3d
-- python314Packages.emmiai-noether
-- python313Packages.brax
-- python314Packages.fslpy
-- python314Packages.trimesh
-- python313Packages.evosax
-- python314Packages.yourdfpy
-- python314Packages.mujoco-mjx
-- python314Packages.viser
-- python314Packages.pyrender
-- python314Packages.mjviser
-- python314Packages.brax
-- python314Packages.evosax
-- rayforge
+GitHub: https://github.com/NixOS/nixpkgs/pull/578358
+base-commit: 76581aaf649c9d9ee72fbd7c7ca556151788d277
