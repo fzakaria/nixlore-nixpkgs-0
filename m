@@ -1,42 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.govee-local-api: disable failing test on darwin
-Date: Sat, 24 Oct 2026 22:00:13 +0000
-Message-ID: <578531.patch.9ba6283b65bb@nixpkgs.nixlore.dev>
-In-Reply-To: <578531@nixpkgs.nixlore.dev>
-References: <578531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: do not skip packages with excluded transitive imports
+Date: Sat, 24 Oct 2026 22:00:47 +0000
+Message-ID: <578530.r5640193877@nixpkgs.nixlore.dev>
+In-Reply-To: <578530@nixpkgs.nixlore.dev>
+References: <578530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578531/commits/9ba6283b65bb9ca155ee7ca7b99b33e6a76416ff
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578530#pullrequestreview-5640193877
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/govee-local-api/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/development/python-modules/govee-local-api/default.nix b/pkgs/development/python-modules/govee-local-api/default.nix
-index 599df154ec32..5b8788ff3541 100644
---- a/pkgs/development/python-modules/govee-local-api/default.nix
-+++ b/pkgs/development/python-modules/govee-local-api/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   poetry-core,
-@@ -30,6 +31,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "govee_local_api" ];
- 
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "test_reuseaddr_and_broadcast_are_set"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Library to communicate with Govee local API";
-     homepage = "https://github.com/Galorhallen/govee-local-api";
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
