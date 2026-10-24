@@ -1,49 +1,30 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boringssl: remove maintainer thoughtpolice
-Date: Sat, 24 Oct 2026 15:05:54 +0000
-Message-ID: <578348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boringssl: remove maintainer thoughtpolice
+Date: Sat, 24 Oct 2026 15:05:55 +0000
+Message-ID: <578348.patch.7c6c5087c996@nixpkgs.nixlore.dev>
+In-Reply-To: <578348@nixpkgs.nixlore.dev>
+References: <578348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578348/commits/7c6c5087c9969551f11978171c1355438f0db4b6
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice has added boringssl to nixpkgs [over 12 years ago](https://github.com/NixOS/nixpkgs/commit/8b96a44460d596b6bf5a994cdc17888cd950cf1a) (wow! :)) but hasn't reacted to any PRs since I took over its maintenance a year ago. If you prefer to stay listed as maintainer of boringssl, please let me know within a week.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578348
-base-commit: 5772e19988afd8bb223da0e260075f69205ea0d6
+ pkgs/by-name/bo/boringssl/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/bo/boringssl/package.nix b/pkgs/by-name/bo/boringssl/package.nix
+index cc8fc10938dc..501c428aeae1 100644
+--- a/pkgs/by-name/bo/boringssl/package.nix
++++ b/pkgs/by-name/bo/boringssl/package.nix
+@@ -58,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "bssl";
+     homepage = "https://boringssl.googlesource.com";
+     maintainers = with lib.maintainers; [
+-      thoughtpolice
+       niklaskorz
+     ];
+     license = with lib.licenses; [
