@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thomasjcf21" <thomasjcf21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] invidious: 2.20260804.1 -> 2.20261022.0
-Date: Sat, 24 Oct 2026 14:31:22 +0000
-Message-ID: <577943.merged.1792852282@nixpkgs.nixlore.dev>
-In-Reply-To: <577943@nixpkgs.nixlore.dev>
-References: <577943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: add support for wayland keyboard inhibit
+Date: Sat, 24 Oct 2026 14:32:02 +0000
+Message-ID: <577915.c6385435715@nixpkgs.nixlore.dev>
+In-Reply-To: <577915@nixpkgs.nixlore.dev>
+References: <577915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577943
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577915#issuecomment-6385435715
+X-GitHub-Login: thomasjcf21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4dfa74da22a27d79b8921dae153b23018e94ec11.
+@knightfemale, @dasJ, @helsinki-Jo as maintainers of `rustdesk-flutter` I'd like to know what your thoughts are on this? I'd be keen to get this merged as because I'm on a Wayland DE I'm unable to use it currently without overriding the package.
