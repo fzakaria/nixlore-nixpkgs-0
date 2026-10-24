@@ -1,80 +1,54 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rustPlatform.cargoSetupHook: fix linking for wasm targets
-Date: Sat, 24 Oct 2026 17:47:36 +0000
-Message-ID: <578407.patch.8a8734c45c15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jaq: support WASI
+Date: Sat, 24 Oct 2026 17:47:37 +0000
+Message-ID: <578407.patch.01d86fe5be17@nixpkgs.nixlore.dev>
 In-Reply-To: <578407@nixpkgs.nixlore.dev>
 References: <578407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578407/commits/8a8734c45c15f34552df3dae8a415b896b2195fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578407/commits/01d86fe5be17a8d64ec091996bec26e83161eeab
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this change, a Rust package for a wasm target, for example `pkgsCross.wasi32`, did not link:
+On WASI, remove the `with-file-history` feature of `rustyline`, because `fd-lock` does not support WASI. Disable the default `mimalloc` feature. Build only the `jaq` crate, because `jaq-play` needs `wasm-bindgen`.
 
-- rustc cannot find the linker flavor from the `-cc` suffix of the wrapper. It uses the wasm default, a bare `wasm-lld` flavor, and clang does not accept `-flavor`. Set `-Clinker-flavor=gcc`.
-- The wasip1 target uses the self-contained linker by default. The rustc in nixpkgs does not supply it. Set `-Clink-self-contained=no`.
-- The target spec gives clang `--target=wasm32-wasip1`. The wrapper triple is `wasm32-unknown-wasip1`, thus clang does not find the wrapper linker and runs a bare `wasm-ld`. Clang uses the last `--target`, thus add the wrapper triple as a link argument.
-
-The flags apply only to wasm targets. Other derivations do not change.
-
-Add `passthru.tests.testWasi` to `cargoSetupHook`.
+`pkgsCross.wasi32.jaq` gives `bin/jaq.wasm`, which runs in `wasmtime`.
 
 Assisted-by: Claude:claude-opus-5-5
 Claude-Session: https://claude.ai/code/session_015HBu8nx6hF1s4JaR6hhLHk
 ---
- pkgs/build-support/rust/hooks/default.nix      | 12 ++++++++++++
- pkgs/build-support/rust/hooks/test/default.nix |  3 ++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ pkgs/by-name/ja/jaq/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
-index d17c6c0b4a12..eac9272cb47e 100644
---- a/pkgs/build-support/rust/hooks/default.nix
-+++ b/pkgs/build-support/rust/hooks/default.nix
-@@ -92,6 +92,16 @@
-                 ''"-Ctarget-feature=${if stdenv.targetPlatform.isStatic then "+" else "-"}crt-static"''
-               ]
-               ++ lib.optional (!stdenv.targetPlatform.isx86_32) ''"-Cforce-frame-pointers=yes"''
-+              # rustc cannot infer the flavor from the `-cc` suffix and
-+              # falls back to the wasm default of a bare `wasm-ld`. The
-+              # target spec gives clang the LLVM triple, which can differ
-+              # from the wrapper triple. Then clang does not find the
-+              # wrapper linker. Clang uses the last `--target`.
-+              ++ lib.optionals stdenv.targetPlatform.isWasm [
-+                ''"-Clinker-flavor=gcc"''
-+                ''"-Clink-self-contained=no"''
-+                ''"-Clink-arg=--target=${stdenv.targetPlatform.config}"''
-+              ]
-             )
-           } ]
-         ''
-@@ -108,6 +118,8 @@
-       test = tests.rust-hooks.cargoSetupHook;
-       ${if stdenv.hostPlatform.isLinux then "testCross" else null} =
-         pkgsCross.riscv64.tests.rust-hooks.cargoSetupHook;
-+      ${if stdenv.hostPlatform.isLinux then "testWasi" else null} =
-+        pkgsCross.wasi32.tests.rust-hooks.cargoSetupHook;
-     };
-     meta.license = lib.licenses.mit;
-   } ./cargo-setup-hook.sh;
-diff --git a/pkgs/build-support/rust/hooks/test/default.nix b/pkgs/build-support/rust/hooks/test/default.nix
-index 505c3edd577a..21566833c648 100644
---- a/pkgs/build-support/rust/hooks/test/default.nix
-+++ b/pkgs/build-support/rust/hooks/test/default.nix
-@@ -1,4 +1,5 @@
+diff --git a/pkgs/by-name/ja/jaq/package.nix b/pkgs/by-name/ja/jaq/package.nix
+index 584deb5710af..8ea2cd8d1b79 100644
+--- a/pkgs/by-name/ja/jaq/package.nix
++++ b/pkgs/by-name/ja/jaq/package.nix
+@@ -1,5 +1,6 @@
  {
-+  lib,
+   lib,
++  stdenv,
    rustPlatform,
-   stdenv,
-   cargo,
-@@ -22,7 +23,7 @@
-     '';
-     installPhase = ''
-       mkdir -p $out/bin
--      mv target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/hello $out/bin/
-+      mv target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/hello${lib.optionalString stdenv.hostPlatform.isWasm ".wasm"} $out/bin/
-     '';
-   };
+   fetchFromGitHub,
+   versionCheckHook,
+@@ -22,6 +23,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
+   cargoHash = "sha256-zU7LNHoUK1H+BoK5KvOF59lyfc1Vy2TxbaaCiQ6/H9E=";
+ 
++  # `fd-lock` (file history) and `mimalloc` do not support WASI.
++  # `jaq-play` needs `wasm-bindgen`.
++  ${if stdenv.hostPlatform.isWasi then "postPatch" else null} = ''
++    substituteInPlace jaq/Cargo.toml \
++      --replace-fail ', features = ["with-file-history"]' ""
++  '';
++  ${if stdenv.hostPlatform.isWasi then "buildNoDefaultFeatures" else null} = true;
++  ${if stdenv.hostPlatform.isWasi then "cargoBuildFlags" else null} = [
++    "-p"
++    "jaq"
++  ];
++
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
