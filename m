@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: remove obsolete x86_64-darwin code
-Date: Sat, 24 Oct 2026 17:01:15 +0000
-Message-ID: <572291.c6387024207@nixpkgs.nixlore.dev>
-In-Reply-To: <572291@nixpkgs.nixlore.dev>
-References: <572291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microkit-sdk: init at 2.3.1
+Date: Sat, 24 Oct 2026 17:27:13 +0000
+Message-ID: <572133.c6387297915@nixpkgs.nixlore.dev>
+In-Reply-To: <572133@nixpkgs.nixlore.dev>
+References: <572133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572291#issuecomment-6387024207
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572133#issuecomment-6387297915
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't mind using this PR to capture notes for a follow-up. But let's focus on the minimally scoped changes for this PR. The scope in my mind is: "remove obsolete / redundant x86_64-darwin nix language constructions".
-
-Yep. As discussed, I’ll be opening a PR based on my local changes to make things build. I’ll mark it draft if this one is not merged first, so I don’t create merge conflicts you have to resolve. I’ll do a summary at the end, so I’m not pinging you for everything I’m changing.
+Guys, I used the `--llvm` option for now to build every platform using host tools. Also, I've added a patch for the QEMU PLIC fix from the master branch, but the rev is preserved to match the one inside the `microkit-manifest`.
