@@ -1,51 +1,69 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heroic-unwrapped: fix notification name and icon
-Date: Sat, 24 Oct 2026 01:01:16 +0000
-Message-ID: <578110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heroic-unwrapped: fix notification name and icon
+Date: Sat, 24 Oct 2026 01:01:17 +0000
+Message-ID: <578110.patch.b1a3c3ba35c3@nixpkgs.nixlore.dev>
+In-Reply-To: <578110@nixpkgs.nixlore.dev>
+References: <578110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578110/commits/b1a3c3ba35c318c80b8a4d138ff980d8a56cb7cd
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes notifications to match the behavior of Heroic flatpak.
-
-https://github.com/user-attachments/assets/f664ad94-e652-4245-95ca-3f1a2d9ddfaa
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578110
-base-commit: 52244d7a632f1c6df1bf9cdc06a788f6529318b0
+ .../he/heroic-unwrapped/fix-notification-name.patch   | 11 +++++++++++
+ pkgs/by-name/he/heroic-unwrapped/package.nix          |  7 +++++--
+ 2 files changed, 16 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/he/heroic-unwrapped/fix-notification-name.patch
+
+diff --git a/pkgs/by-name/he/heroic-unwrapped/fix-notification-name.patch b/pkgs/by-name/he/heroic-unwrapped/fix-notification-name.patch
+new file mode 100644
+index 000000000000..c7de9845ff35
+--- /dev/null
++++ b/pkgs/by-name/he/heroic-unwrapped/fix-notification-name.patch
+@@ -0,0 +1,11 @@
++--- a/src/backend/main.ts
+++++ b/src/backend/main.ts
++@@ -341,6 +341,8 @@
++     // try to fix notification app name on windows
++     if (isWindows) {
++       app.setAppUserModelId('Heroic Games Launcher')
+++    } else if (isLinux) {
+++      app.setName('Heroic Games Launcher')
++     }
++ 
++     runOnceWhenOnline(async () => {
+diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
+index 892ee51ae15d..badc3a3636f8 100644
+--- a/pkgs/by-name/he/heroic-unwrapped/package.nix
++++ b/pkgs/by-name/he/heroic-unwrapped/package.nix
+@@ -62,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # Make Heroic create Steam shortcuts (to non-steam games) with the correct path to heroic.
+     ./fix-non-steam-shortcuts.patch
++    ./fix-notification-name.patch
+   ];
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+@@ -76,7 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
+     pnpm --offline electron-builder \
+       --dir \
+       -c.electronDist=${electron.dist} \
+-      -c.electronVersion=${electron.version}
++      -c.electronVersion=${electron.version} \
++      -c.extraMetadata.desktopName=com.heroicgameslauncher.hgl.desktop
+ 
+     runHook postBuild
+   '';
+@@ -126,7 +128,8 @@ stdenv.mkDerivation (finalAttrs: {
+     install -D "flatpak/com.heroicgameslauncher.hgl.desktop" "$out/share/applications/com.heroicgameslauncher.hgl.desktop"
+     install -D "src/frontend/assets/heroic-icon.svg" "$out/share/icons/hicolor/scalable/apps/com.heroicgameslauncher.hgl.svg"
+     substituteInPlace "$out/share/applications/com.heroicgameslauncher.hgl.desktop" \
+-      --replace-fail "Exec=heroic-run" "Exec=heroic"
++      --replace-fail "Exec=heroic-run" "Exec=heroic" \
++      --replace-fail "StartupWMClass=heroic" "StartupWMClass=com.heroicgameslauncher.hgl"
+ 
+     runHook postInstall
+   '';
