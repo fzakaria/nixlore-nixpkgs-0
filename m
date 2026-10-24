@@ -1,53 +1,26 @@
-From: "Nikita Uvarov" <uv.nikita@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] filebrowser-quantum: fix updateScript
-Date: Sat, 24 Oct 2026 20:24:59 +0000
-Message-ID: <578487.patch.95055ae210dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filebrowser-quantum: 1.5.2-stable -> 2.0.2-stable
+Date: Sat, 24 Oct 2026 20:25:42 +0000
+Message-ID: <578487.r5639817908@nixpkgs.nixlore.dev>
 In-Reply-To: <578487@nixpkgs.nixlore.dev>
 References: <578487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578487/commits/95055ae210dc4cc77a9ca81880edfe6c450a0dd6
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578487#pullrequestreview-5639817908
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/fi/filebrowser-quantum/package.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/fi/filebrowser-quantum/package.nix b/pkgs/by-name/fi/filebrowser-quantum/package.nix
-index 315c33db8296..738ce19e31a0 100644
---- a/pkgs/by-name/fi/filebrowser-quantum/package.nix
-+++ b/pkgs/by-name/fi/filebrowser-quantum/package.nix
-@@ -61,6 +61,12 @@ buildGo127Module {
-     cp -r ${frontend}/* internal/web/embed/
-   '';
- 
-+  # goModules inherits preBuild, which would make it depend on the frontend;
-+  # nix-update then records the npmDepsHash mismatch as vendorHash
-+  overrideModAttrs = {
-+    preBuild = "";
-+  };
-+
-   postInstall = ''
-     mv $out/bin/backend $out/bin/filebrowser-quantum
-   '';
-@@ -72,7 +78,15 @@ buildGo127Module {
-     "-X github.com/gtsteffaniak/filebrowser/backend/internal/version.Version=testing"
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    inherit frontend;
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "frontend"
-+      ];
-+    };
-+  };
- 
-   meta = {
-     description = "Access and manage your files from the web";
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
