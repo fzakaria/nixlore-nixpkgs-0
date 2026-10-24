@@ -1,38 +1,44 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vectorscan: remove sqlite from build inputs
-Date: Sat, 24 Oct 2026 04:21:30 +0000
-Message-ID: <578163.patch.1d5b0d248fb6@nixpkgs.nixlore.dev>
-In-Reply-To: <578163@nixpkgs.nixlore.dev>
-References: <578163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookstack: 26.09.1 -> 26.09.2
+Date: Sat, 24 Oct 2026 04:26:26 +0000
+Message-ID: <578060.c6379838838@nixpkgs.nixlore.dev>
+In-Reply-To: <578060@nixpkgs.nixlore.dev>
+References: <578060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578163/commits/1d5b0d248fb6b2e0c64e910377b7c1f09fc67c7e
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578060#issuecomment-6379838838
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vectorscan/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/vectorscan/package.nix b/pkgs/by-name/ve/vectorscan/package.nix
-index f34100205caf..491cfaa7a1c7 100644
---- a/pkgs/by-name/ve/vectorscan/package.nix
-+++ b/pkgs/by-name/ve/vectorscan/package.nix
-@@ -9,7 +9,6 @@
-   python3,
-   boost,
-   simde,
--  sqlite,
-   enableShared ? !stdenv.hostPlatform.isStatic,
- }:
- 
-@@ -43,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     boost
--    sqlite
-   ]
-   ++
-     # FAT binaries on x86 linux can use SIMDe as fallback.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 578060`
+Commit: [`99c47fc25618e79765c6184a66af28546961401f`](https://github.com/NixOS/nixpkgs/commit/99c47fc25618e79765c6184a66af28546961401f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99c47fc25618e79765c6184a66af28546961401f..pull/578060/head))
+Merge: [`e691f651762bc90b6f52fe16c8340c6ba340c8e1`](https://github.com/NixOS/nixpkgs/commit/e691f651762bc90b6f52fe16c8340c6ba340c8e1)
+
+Triggered by @savyajha (3996019)
+Logs: https://github.com/savyajha/nixpkgs-review-gha/actions/runs/40062113404/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- bookstack
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- bookstack
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
