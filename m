@@ -1,44 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencadstudio,opencadstudio-web: init 2026.46
-Date: Sat, 24 Oct 2026 21:13:36 +0000
-Message-ID: <574732.c6389609622@nixpkgs.nixlore.dev>
-In-Reply-To: <574732@nixpkgs.nixlore.dev>
-References: <574732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.mcp: 1.29.0 -> 2.2.0
+Date: Sat, 24 Oct 2026 21:18:15 +0000
+Message-ID: <575004.c6389656597@nixpkgs.nixlore.dev>
+In-Reply-To: <575004@nixpkgs.nixlore.dev>
+References: <575004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574732#issuecomment-6389609622
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575004#issuecomment-6389656597
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 574732`
-Commit: `ca21a99b21731ee2df529aac4a1bc59c8b88d605`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- opencadstudio-web
-- opencadstudio
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- opencadstudio
-- opencadstudio-web
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- opencadstudio
-- opencadstudio-web
+The outfall of this PR rather big and completely avoidable. Breaking python3Packages.fastmcp-slim was in my opinion absolutely not necessary.
