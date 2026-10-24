@@ -1,48 +1,49 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] pgadmin4: pin flask-security
-Date: Sat, 24 Oct 2026 18:33:55 +0000
-Message-ID: <578423.patch.e8488f1304df@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] canaille: fix build with wtforms 3.3.2
+Date: Sat, 24 Oct 2026 18:33:56 +0000
+Message-ID: <578423.patch.d0e61d2aea5f@nixpkgs.nixlore.dev>
 In-Reply-To: <578423@nixpkgs.nixlore.dev>
 References: <578423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578423/commits/e8488f1304df578369f36b909483f0998b2acf66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578423/commits/d0e61d2aea5f2fc43af2b25a82fa86c3713f295c
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://gitlab.com/yaal/canaille/-/commit/0d399bb96bf3b5fdb37ade8583ac4c267b4fffc6
+
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- pkgs/by-name/pg/pgadmin4/package.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ pkgs/by-name/ca/canaille/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/pg/pgadmin4/package.nix b/pkgs/by-name/pg/pgadmin4/package.nix
-index e35249d42385..d6e13d5e466b 100644
---- a/pkgs/by-name/pg/pgadmin4/package.nix
-+++ b/pkgs/by-name/pg/pgadmin4/package.nix
-@@ -27,7 +27,23 @@ let
+diff --git a/pkgs/by-name/ca/canaille/package.nix b/pkgs/by-name/ca/canaille/package.nix
+index b1222080be3b..fc4250219579 100644
+--- a/pkgs/by-name/ca/canaille/package.nix
++++ b/pkgs/by-name/ca/canaille/package.nix
+@@ -3,6 +3,7 @@
+   stdenvNoCC,
+   python3,
+   fetchFromGitLab,
++  fetchpatch,
+   cacert,
+   openldap,
+   nixosTests,
+@@ -49,6 +50,15 @@ python.pkgs.buildPythonApplication (finalAttrs: {
  
-   # keep the scope, as it is used throughout the derivation and tests
-   # this also makes potential future overrides easier
--  pythonPackages = python3.pkgs.overrideScope (final: prev: { });
-+  pythonPackages = python3.pkgs.overrideScope (
-+    final: prev: {
-+      # Flask 5.9.4 is not yet compatible with pgadmin <= 9.19
-+      # see https://github.com/pgadmin-org/pgadmin4/pull/10933/changes/5d2b52b508d2f29ced846a550a983e94cbfc4afe
-+      flask-security = prev.flask-security.overridePythonAttrs (oldAttrs: {
-+        version = "5.8.4";
-+        src = oldAttrs.src.override {
-+          tag = "5.8.4";
-+          hash = "sha256-QYRg8ZQeUXVegjfLVNpeZspcOjpIW2VuRWP+VYGp4Dw=";
-+        };
-+        dependencies = oldAttrs.dependencies ++ [ python3.pkgs.bleach ];
-+        preCheck = ''
-+          pybabel compile --domain flask_security -d flask_security/translations
-+        '';
-+      });
-+    }
-+  );
+   inherit version src;
  
-   # don't bother to test kerberos authentication
-   # skip tests on macOS which fail due to an error in keyring, see https://github.com/NixOS/nixpkgs/issues/281214
++  patches = [
++    (fetchpatch {
++      name = "fix-build-with-wtforms-3-3-2.patch";
++      url = "https://gitlab.com/yaal/canaille/-/commit/0d399bb96bf3b5fdb37ade8583ac4c267b4fffc6.patch";
++      hash = "sha256-awuEd28Dd72pA0fBm1zukC8WVdb1w5RSM0oBm2umjNs=";
++      excludes = [ "CHANGES.rst" ];
++    })
++  ];
++
+   postPatch = ''
+     ln -s ${frontendDependencies} canaille/static/vendor
+   '';
