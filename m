@@ -1,17 +1,15 @@
-From: "hamidr" <hamidr@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybugdb: fix build with GCC 16
-Date: Sat, 24 Oct 2026 08:56:44 +0000
-Message-ID: <577903.r5637614828@nixpkgs.nixlore.dev>
-In-Reply-To: <577903@nixpkgs.nixlore.dev>
-References: <577903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-drivers: remove me from maintainers
+Date: Sat, 24 Oct 2026 09:05:41 +0000
+Message-ID: <577956.c6382330843@nixpkgs.nixlore.dev>
+In-Reply-To: <577956@nixpkgs.nixlore.dev>
+References: <577956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577903#pullrequestreview-5637614828
-X-GitHub-Login: hamidr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577956#issuecomment-6382330843
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hamidr <hamidr@users.noreply.github.com>
+thank you!
