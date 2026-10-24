@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettier: Enable structured attributes and strict dependencies
-Date: Sat, 24 Oct 2026 21:10:38 +0000
-Message-ID: <578441.c6389575821@nixpkgs.nixlore.dev>
-In-Reply-To: <578441@nixpkgs.nixlore.dev>
-References: <578441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hishel: 1.3.1 -> 1.4.0
+Date: Sat, 24 Oct 2026 21:11:48 +0000
+Message-ID: <578433.c6389587381@nixpkgs.nixlore.dev>
+In-Reply-To: <578433@nixpkgs.nixlore.dev>
+References: <578433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578441#issuecomment-6389575821
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578433#issuecomment-6389587381
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 578441`
-Commit: `1932e25d8ffda8770f22aef37b882ecd0c705374`
+Command: `nixpkgs-review pr 578433`
+Commit: `62bdb4ad0f7b98e9b915389ca67eb8b1112a9516`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 6 packages built:
 
-- prettier
-- jxscout
-- bat-extras.prettybat
+- python314Packages.hishel
+- python314Packages.githubkit
+- python313Packages.hishel
+- python313Packages.githubkit
+- pdm
+- spoolman
