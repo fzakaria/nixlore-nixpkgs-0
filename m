@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kneed: 0.8.6 -> 0.9.0
-Date: Sat, 24 Oct 2026 03:28:00 +0000
-Message-ID: <578150.patch.e5c86847fb91@nixpkgs.nixlore.dev>
-In-Reply-To: <578150@nixpkgs.nixlore.dev>
-References: <578150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upterm: 0.29.0 -> 0.41.1; upterm: add debtquity as maintainer
+Date: Sat, 24 Oct 2026 03:30:05 +0000
+Message-ID: <578147.c6379328883@nixpkgs.nixlore.dev>
+In-Reply-To: <578147@nixpkgs.nixlore.dev>
+References: <578147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578150/commits/e5c86847fb9191d98e0ec8fb076f10eb5d753253
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578147#issuecomment-6379328883
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kneed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/kneed/default.nix b/pkgs/development/python-modules/kneed/default.nix
-index ec762005aa7a..6be6c7d64428 100644
---- a/pkgs/development/python-modules/kneed/default.nix
-+++ b/pkgs/development/python-modules/kneed/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "kneed";
--  version = "0.8.6";
-+  version = "0.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "arvkevi";
-     repo = "kneed";
-     tag = "v${version}";
--    hash = "sha256-A9d5igX9Eqr3rgx93VMee9yFEs6WfO0bb/eCEFCxUJg=";
-+    hash = "sha256-P35E/3DyT+W9qtDTB5PQzGNgxHP4FwOj+vFlhClphc8=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578147 --tests`
+Commit: `2cbc8c8401ea8b6993ab1b1505ee678fc7cef7b3`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- upterm.tests.version
+- upterm.tests.uptermd
+
+  ✅ 1 package built:
+
+- upterm
